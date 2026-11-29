@@ -1350,7 +1350,7 @@ def selftest():
                     not in json.dumps(body8a):
                 v8_detail.append("lane-crash degraded shape drifted: {0}"
                                  .format(json.dumps(body8a)[:240]))
-        globals()["lane_git"] = saved_lane_git
+        globals()["lane_git"] = _v8_stub_git
         globals()["compose_verdict"] = _v8_boom_compose
         globals()["lane_api"] = _v8_stub_api
         globals()["lane_browser"] = _v8_stub_browser
