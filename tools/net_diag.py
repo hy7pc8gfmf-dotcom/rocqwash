@@ -1297,12 +1297,28 @@ def selftest():
     # V8: the must-answer law (20261130).  An injected lane-runner crash
     # and an injected assembly crash both still answer exactly one typed
     # degraded-verdict line (rc 1, fail-loud, the exception summary in
-    # degraded_reasons) - the pre-fix face was a bare traceback.  The
-    # budget stays pinned at 0.001s so the walk is honestly zero-wire.
+    # internal_errors) - the pre-fix face was a bare traceback.  20261130
+    # vector hardening: the three lanes are stubbed to the V1 healthy
+    # fixture (answered, zero spawn) so the walk deterministically reaches
+    # compose_verdict on every platform - the original 0.001s-budget form
+    # raced the deep-window early exit (all lanes budget-skipped never
+    # reach compose; hosted Linux rc=0 vs Windows rc=1 float/floor
+    # divergence, hosted red run 46318281289).
     v8_detail = []
     saved_env8 = os.environ.get(DIAG_BUDGET_ENV)
     saved_lane_git = globals()["lane_git"]
+    saved_lane_api = globals()["lane_api"]
+    saved_lane_browser = globals()["lane_browser"]
     saved_compose = globals()["compose_verdict"]
+
+    def _v8_stub_git(host, budget=None):
+        return {"transport": "ok", "evidence": "", "hijack_rows": []}
+
+    def _v8_stub_api(host, pool, budget=None):
+        return {"hot": ["140.82.112.3"], "cold": [], "rows": []}
+
+    def _v8_stub_browser(host, budget=None):
+        return {"transport": "ok", "evidence": "", "hijack_rows": []}
 
     def _v8_boom_lane(host, budget=None):
         raise RuntimeError("v8 injected lane failure")
@@ -1336,6 +1352,8 @@ def selftest():
                                  .format(json.dumps(body8a)[:240]))
         globals()["lane_git"] = saved_lane_git
         globals()["compose_verdict"] = _v8_boom_compose
+        globals()["lane_api"] = _v8_stub_api
+        globals()["lane_browser"] = _v8_stub_browser
         sink = _io.StringIO()
         with contextlib.redirect_stdout(sink):
             rc8b = main(["--action", "diagnose", "--host", DEFAULT_HOST])
@@ -1359,6 +1377,8 @@ def selftest():
                                  "{0}".format(json.dumps(body8b)[:240]))
     finally:
         globals()["lane_git"] = saved_lane_git
+        globals()["lane_api"] = saved_lane_api
+        globals()["lane_browser"] = saved_lane_browser
         globals()["compose_verdict"] = saved_compose
         if saved_env8 is None:
             os.environ.pop(DIAG_BUDGET_ENV, None)
