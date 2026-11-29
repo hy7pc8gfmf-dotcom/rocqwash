@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_http_backoff.py — 三器共享 HTTP 限流退避小模块（rocqwash tools/·v37 韧性层
+"""_http_backoff.py - 三器共享 HTTP 限流退避小模块（rocqwash tools/·v37 韧性层
 20261111 入账）
 
 被 ci_triage.py／pushci.py／cw_sentinel.py 的 _api（或等价 HTTP 客户端）import：
-tools/ 平铺脚本无 __init__ 包结构——各器 import 前以 sys.path 注入自身目录
+tools/ 平铺脚本无 __init__ 包结构 - 各器 import 前以 sys.path 注入自身目录
 （同目录共享·承 cw_sentinel netrc_token 副本先例的同一诉求·本模块化消除三份
 副本漂移）。
 
 纯函数三件（零 IO 零钟零随机·同参重跑恒同·--selftest 冻结向量）：
   is_retry_status(code)   403/429/5xx → True（限流/瞬断重试面·判例 403 Forbidden
                           /429 rate limit/5xx 服务端瞬断）；其余（含 401/404/
-                          409 等 4xx 语义面）→ False——语义面交调用方裁决不重试。
+                          409 等 4xx 语义面）→ False - 语义面交调用方裁决不重试。
   backoff_delays(retry_max, base=2.0)
                           重试帽 n → 指数退避延迟秒表 [base·2^0, base·2^1, …]
                           长度恰 n（判例 n=3·base=2 → [2,4,8]；n=0 → []·零重试
                           零等待）；负 n/非 int → ValueError（fail-loud）。
   parse_retry_after(val)  Retry-After 头秒数形（RFC 7231 delay-seconds）→ float
-                          ≥0；None/空/非数/负数/HTTP-date 形 → None——HTTP-date
+                          ≥0；None/空/非数/负数/HTTP-date 形 → None - HTTP-date
                           须墙钟换算故不猜（诚实律：解析不了的尊重形式落回指数
                           延迟·调用方响亮可查）。
 
 runner 惯例（循环各器自持·本模块只供判定与延迟计算·注入器 canned 路径一律
-不重试——离线可测铁律：canned 响应即确定性测试面）：
+不重试 - 离线可测铁律：canned 响应即确定性测试面）：
   逐 attempt：响应码∈重试面且重试未耗尽 → 延迟=parse_retry_after(头) 优先·
   无可解析头落 backoff_delays(retry_max)[attempt] → sleep → 重发；重试耗尽 →
   原错误原样上抛（fail-loud 口径各器自裁：ci_triage 9·pushci (code,body) 交

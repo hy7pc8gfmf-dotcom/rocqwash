@@ -280,7 +280,7 @@ def render_markdown(rep, out_name):
     total = rep["in_window"]
     dist = rep["outcome_distribution"]
     ls = []
-    ls.append("# %s — repair-outcome ledger weekly distribution face." %
+    ls.append("# %s - repair-outcome ledger weekly distribution face." %
               os.path.basename(out_name))
     ls.append("")
     ls.append("> **RepairWeeklyFace**: the weekly distribution of the")

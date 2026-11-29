@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""cw_doctor.py — aggregate health doctor: four-domain rollup (rocqwash tools/).
+"""cw_doctor.py - aggregate health doctor: four-domain rollup (rocqwash tools/).
 
 Purpose.  One-shot overall health assessment: orchestrates the existing
   per-domain tools over four domains by subprocess (write orchestration,
@@ -33,7 +33,7 @@ Exit-codes.  0 healthy (score >= 90); 1 degraded (<90; a domain failure
 # form), equidistant sampling at i*total//N indexes (N >= tree size means a
 # full census, no sampling), candidates TSV, probe_engine --fresh (a real probe
 # requires --world; --guard defaults to the ConstructiveWorld cpu_guard.sh
-# thermal wrapper — the same sanctioned default as toolchain_dyld_doctor,
+# thermal wrapper - the same sanctioned default as toolchain_dyld_doctor,
 # overridable via --guard), the probe ledger, chain_graph --top 1 (always runs
 # for real), the red-account rate over stats.rc1 union stats.other, and a TOP
 # entry (the first top_order name with its n and self washability) when a
@@ -43,7 +43,7 @@ Exit-codes.  0 healthy (score >= 90); 1 degraded (<90; a domain failure
 # malformed = tool failure 9; net/probe rc != 0 = tool failure 9.  A canned
 # probe ledger is written to the workdir verbatim and still feeds the real
 # chain_graph (real orchestration, never a puppet).
-# anchor canonical form: #R<seq>-<md5 first 8 lowercase hex> — the
+# anchor canonical form: #R<seq>-<md5 first 8 lowercase hex> - the
 # registry_union.md5_8_of product form; ANCHOR_RE mirrors registry_union.py:81
 # 1:1; comment lines and blank lines are not audited (the key_of semantics);
 # anchorless body rows count into no_anchor and stay out of the compliance-rate
@@ -55,7 +55,7 @@ Exit-codes.  0 healthy (score >= 90); 1 degraded (<90; a domain failure
 # else 0 (a failing result is data, not a tool failure).  Domain 2 net (20) =
 # subprocess net_probe --rounds 1 --interval 0 (the default four endpoints) ->
 # report verdict all-up|partial|all-down (without --stable-window, net_probe
-# exit 0 only means the probe completed — reachability is read from the
+# exit 0 only means the probe completed - reachability is read from the
 # report's verdict field, not the exit code) -> score = reachability rate x
 # 100.  Domain 3 registry (25) = --registry PATH explicit (missing ledger
 # fails loud 9) > env CW_SET /ConstructiveWorld_Live/order.txt probe (a
@@ -84,7 +84,7 @@ Exit-codes.  0 healthy (score >= 90); 1 degraded (<90; a domain failure
 # --world missing for a real probe / --guard missing / --src with zero
 # candidates / injector scenario missing, canned not covering / subprocess
 # tool failure / unrecognized report schema / registry decode failure).
-# evidence detail: chain_graph and the registry audit run for real — pure
+# evidence detail: chain_graph and the registry audit run for real - pure
 # stdlib; zero real otool, zero real network, zero real compiles; the full
 # enumeration: the four-domain all-green 100, the env-red 60.0 degradation,
 # the registry skip renormalization 86.67 plus the CW_SET missing-ledger
@@ -241,9 +241,9 @@ class Injector(object):
     """--injector DIR: canning the subprocess call layer (DIR/scenario.json;
     the unclog form).  Scenario JSON {engine key: {"rc": int, "stdout": str,
     "report": dict}}; key set = dyld/net/probe; a tool call whose key matches
-    always returns the canned response — no real subprocess.  The canned table
+    always returns the canned response - no real subprocess.  The canned table
     must cover every tool call this run will issue (checked up front in run();
-    a missing key -> 9 — it never silently falls through to the real tool on
+    a missing key -> 9 - it never silently falls through to the real tool on
     the real network; the cw_sentinel rule)."""
 
     KEYS = ("dyld", "net", "probe")
@@ -342,7 +342,7 @@ def domain_env(args, workdir, inj):
 def domain_net(args, workdir, inj):
     """Domain 2 net: subprocess net_probe --rounds 1 --interval 0 (the default
     four endpoints; --endpoints overridable).  Without --stable-window,
-    net_probe exit 0 only means the probe completed — reachability is read
+    net_probe exit 0 only means the probe completed - reachability is read
     from the report's verdict field; score = reachability rate x 100."""
     report_path = os.path.join(workdir, "net.json")
     if inj is not None:
@@ -411,7 +411,7 @@ def resolve_registry(args):
 
 def audit_registry(path):
     """Ledger anchor canonical-form audit (pure reads, zero subprocesses): on
-    non-empty non-comment lines (the registry_union key_of semantics — blank
+    non-empty non-comment lines (the registry_union key_of semantics - blank
     before the first # means comment/blank, skipped) take the first ANCHOR_RE
     match (the anchor_of first-hit-per-line form) -> a fullmatch judgment of
     the canonical form #R<seq>-<md5_8>.  The non-form list caps at NON_FORM_CAP
@@ -592,7 +592,7 @@ def advice_of(domains):
         out.append({"domain": "env",
                     "tool": "tools/toolchain_dyld_doctor.py",
                     "text": "env domain verdict=%s (%d external hard"
-                            " references missing) — run python3"
+                            " references missing) - run python3"
                             " tools/toolchain_dyld_doctor.py [--donor DIR] to"
                             " trace the missing libraries and restore them by"
                             " hand per the restore suggestions (advice only,"
@@ -601,21 +601,21 @@ def advice_of(domains):
     net = domains["net"]
     if net["status"] == "ok" and net["verdict"] != "all-up":
         out.append({"domain": "net", "tool": "tools/net_probe.py",
-                    "text": "net domain %s (%d/%d up) — before initiating a"
+                    "text": "net domain %s (%d/%d up) - before initiating a"
                             " run, take a two-probe stable window with python3"
                             " tools/net_probe.py --rounds 2 --stable-window"
                             % (net["verdict"], net["up"], net["total"])})
     reg = domains["registry"]
     if reg["status"] == "skip":
         out.append({"domain": "registry", "tool": "--registry",
-                    "text": "registry domain skipped (%s) — pass --registry"
+                    "text": "registry domain skipped (%s) - pass --registry"
                             " PATH (e.g."
                             " $CW_SET/ConstructiveWorld_Live/order.txt) and"
                             " re-run the check" % reg["reason"]})
     elif reg["verdict"] != "healthy":
         out.append({"domain": "registry", "tool": "tools/registry_union.py",
                     "text": "registry domain anchor-form compliance rate"
-                            " %.4f (%d non-form entries, cap %d listed) —"
+                            " %.4f (%d non-form entries, cap %d listed) -"
                             " re-anchor to the #R<seq>-<md5_8> canonical form"
                             " with python3 tools/registry_union.py --reanchor"
                             " <name> --anchor-src <DIR>"
@@ -624,7 +624,7 @@ def advice_of(domains):
     clog = domains["clog"]
     if clog["status"] == "skip":
         out.append({"domain": "clog", "tool": "--src",
-                    "text": "clog domain skipped (%s) — pass --src DIR"
+                    "text": "clog domain skipped (%s) - pass --src DIR"
                             " --sample N for a real probe (under the cpu_guard"
                             " thermal wrapper) and re-run the check"
                             % clog["reason"]})
@@ -634,7 +634,7 @@ def advice_of(domains):
             else "TOP1=none (no failing file has a missing-library chain root)"
         out.append({"domain": "clog", "tool": "tools/unclog.py",
                     "text": "clog domain red-account rate %.4f (%d failing"
-                            " of %d; chain root %s) — clear the blockages with"
+                            " of %d; chain root %s) - clear the blockages with"
                             " the python3 tools/unclog.py --src <DIR>"
                             " --world <DIR> closed loop"
                             % (clog["red_rate"], clog["red"],
@@ -645,7 +645,7 @@ def advice_of(domains):
 # ---- main flow ----
 
 def args_summary(args, reg_source):
-    """The args summary (always basenames — absolute paths never enter the report; the determinism discipline)."""
+    """The args summary (always basenames - absolute paths never enter the report; the determinism discipline)."""
     return {"sample": args.sample,
             "src": basename_of(args.src),
             "world": basename_of(args.world) if args.world else None,
@@ -680,7 +680,7 @@ def run(args):
               "tree (sanctioned cpu_guard default, registry ledger, probe "
               "world); offline canned runs stay available via --injector")
         sys.exit(9)
-    # tool presence precheck (9; orchestration adds no new engine — the four tools must be in place)
+    # tool presence precheck (9; orchestration adds no new engine - the four tools must be in place)
     for label, p in (("toolchain_dyld_doctor", TOOL_DYLD),
                      ("net_probe", TOOL_NET),
                      ("probe_engine", TOOL_PROBE),
@@ -773,7 +773,7 @@ def run(args):
 def selftest():
     """Vectors (tmp fixtures + injector subprocess-layer canning; zero real
     otool, zero real network, zero real compiles; chain_graph and the registry
-    audit run for real — pure stdlib):
+    audit run for real - pure stdlib):
     V1  four domains all green, score 100 (exit 0; empty advice; active
         weight 100)
     V2  env failing lowers the score (missing-libs -> env 0 -> 60.0;
@@ -1093,7 +1093,7 @@ def selftest():
               " missing ledger / clog TOP injection 88.75 / advice generation /"
               " JSON idempotence byte-identical / CLI four codes + canned full"
               " coverage / the registry-audit unit (mixed forms 2of6, cap 20,"
-              " zero anchors, the CW_SET positive probe) — all eight vectors"
+              " zero anchors, the CW_SET positive probe) - all eight vectors"
               " pass")
         return 0
     finally:

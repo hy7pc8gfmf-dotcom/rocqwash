@@ -654,7 +654,7 @@ class UnclogRun(object):
         if root not in self.report["wall"]:
             self.report["wall"][root] = {"root": root, "reason": reason,
                                          "detail": detail}
-            print("WALL: %s — %s (%s)" % (root, reason, detail))
+            print("WALL: %s - %s (%s)" % (root, reason, detail))
 
     def wall_from_graph(self, graph):
         """Top-list unwashable roots enter the wall (idempotent; a root already carrying its reason is not re-recorded)."""
@@ -995,7 +995,7 @@ def run_audit(args, engines, frozen_hit, events_fh, source, cands_tsv,
     def wall_add(root, reason, detail):
         if root not in wall:
             wall[root] = {"root": root, "reason": reason, "detail": detail}
-            print("WALL: %s — %s (%s)" % (root, reason, detail))
+            print("WALL: %s - %s (%s)" % (root, reason, detail))
 
     for lib in graph.get("top_order", []):
         s = graph["libs"][lib]["self"]
@@ -1070,7 +1070,7 @@ def run_audit(args, engines, frozen_hit, events_fh, source, cands_tsv,
         "verdict": "audit",
     }
     holder["report"] = report
-    print("AUDIT: %d failing files, %d wall entries — the baseline report"
+    print("AUDIT: %d failing files, %d wall entries - the baseline report"
           " applies nothing and writes nothing to the tree (exit 0)"
           % (len(red), len(wall)))
     return "audit", report
@@ -1084,7 +1084,7 @@ def run(args, holder):
         raise UnclogError("--rounds and --loop are mutually exclusive"
                           " (--rounds caps the rounds of one closed-loop pass;"
                           " the watch mode cycles whole passes and its"
-                          " per-pass cap stays the default 5 — passing both"
+                          " per-pass cap stays the default 5 - passing both"
                           " is rc=2, never a silent pick)", 2)
     if args.rounds is None:
         args.rounds = 5           # the default round cap (--rounds not given; the same value for once and loop)
@@ -1184,7 +1184,7 @@ def run(args, holder):
         print("ADVISE(thermal): --probe-parallel %d>1 means multiple"
               " in-machine rocqworkers running concurrently and a rising heat"
               " load (with --guard given, K<=2 is advised; this note is not"
-              " enforced — the user decides)"
+              " enforced - the user decides)"
               % args.probe_parallel)
 
     # the frozen roster (fail-closed precheck)
@@ -1224,7 +1224,7 @@ def run(args, holder):
                     break
                 if args.loop_max and cycle >= args.loop_max:
                     break
-                print("[cycle %d] %s — the watch mode rests %g s before the"
+                print("[cycle %d] %s - the watch mode rests %g s before the"
                       " next patrol"
                       % (cycle, verdict, args.interval * args.sleep_scale))
                 sleep_scaled(args.interval, args.sleep_scale)
@@ -1308,7 +1308,7 @@ def main():
                     help="the probe_engine --jobs parallelism passthrough"
                          " (default 1 = file-by-file serial with zero drift;"
                          " shared by --audit; with --guard given, K<=2 is"
-                         " advised for the thermal budget — the user decides)")
+                         " advised for the thermal budget - the user decides)")
     ap.add_argument("--rocq-cmd", dest="rocq_cmd",
                     default='rocq c -Q . "" {name}.v', metavar="TPL",
                     help="the probe command template passed through to"

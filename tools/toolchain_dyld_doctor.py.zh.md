@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""toolchain_dyld_doctor.py — dyld 工具链断链诊断器（rocqwash tools/·20261110
+"""toolchain_dyld_doctor.py - dyld 工具链断链诊断器（rocqwash tools/·20261110
 实战判例工具化·20261111 入账）
 
 背景判例（20261110）：CI 真编译件批量秒级 EXIT=134＝rocqworker 的 dyld 硬编码
 外部库失配（本机实证＝libgmp.10.dylib 于 ConstructiveWorld/Live/toolchain/gmp/
-lib/ 被移走）；SKIP 件全过＝环境非内容佐证。本器把判例固化为三步诊断——只诊断
+lib/ 被移走）；SKIP 件全过＝环境非内容佐证。本器把判例固化为三步诊断 - 只诊断
 ＋只打印 restore 建议命令，禁代执行（还原动作归操作者亲笔）：
   1 otool -L 解析 worker 全部加载库引用：剔除 /usr/lib/ 与 /System/ 系统前缀，
     其余保留为「外部硬引用」（dyld 启动即需、失配即 134 的那一批）。
   2 逐条 exists/missing（os.path.exists 字面判定）；missing 件在 --donor DIR 下
     溯源：先按「引用路径中 Live/toolchain/ 之后相对段」同位命中，再按同名库
-    （os.walk 每层 sorted·典序首个·确定性）兜底命中——命中只打印 cp 源→目标
+    （os.walk 每层 sorted·典序首个·确定性）兜底命中 - 命中只打印 cp 源→目标
     建议命令。诚实注记：@rpath 项按 spec 字面 os.path.exists 判定、不代 resolve
     LC_RPATH（判例机 worker 实证仅 libgmp＋libSystem 两条·无 @rpath 项）。
   3 --smoke 可选（缺省关）：经 cpu_guard 跑最小 coqc 冒烟（--coqc 显传），报
-    SMOKERC 与 .vo 魔数前 8 字节 hex（期望前缀 436f7121＝9.3 代判据之一——
+    SMOKERC 与 .vo 魔数前 8 字节 hex（期望前缀 436f7121＝9.3 代判据之一 -
     魔数只报不判）。
 
 worker 依序：--worker 显传 > env ROCWASH_ROCQWORKER > 缺省路径。缺省路径为本器
@@ -286,7 +286,7 @@ def selftest():
                                 "libgmp.10.dylib")
         assert donor_restore_source(mark_ref, donor_a) == os.path.join(
             donor_a, "gmp", "lib", "libgmp.10.dylib"), "相对段同位未命中"
-        # 同名兜底：ref 无标记 → donor 典序首同名（ref 须真缺失——GitHub macos-15
+        # 同名兜底：ref 无标记 → donor 典序首同名（ref 须真缺失 - GitHub macos-15
         # runner 预装 Homebrew gmp 使硬编码 /opt/... exists=True 破坏 fixture·
         # 20261112 改 tmp 合成保零环境依赖）
         donor_b = os.path.join(tmp, "donorB")

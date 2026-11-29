@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""doc_lint.py — the docs-vs-implementation consistency three-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).
+"""doc_lint.py - the docs-vs-implementation consistency three-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).
 Purpose.  Runs the three checks (purely local, zero network, zero
-  compiles, stdlib only, zero new engines — every parsing rule anchored
+  compiles, stdlib only, zero new engines - every parsing rule anchored
   to the current on-disk lines) and reports whether the documentation
   and the implementation agree.  Read-only by construction: nothing is
   ever written into the audited repository.
 Interface.  python3 tools/doc_lint.py [--repo DIR] [--json OUT]
   [--help-cap N] | --selftest.  Report schema rocqwash-doclint/1;
-  sort_keys on write, no wall-clock field, repo-relative paths — reruns
+  sort_keys on write, no wall-clock field, repo-relative paths - reruns
   byte-identical.  The --help-cap default is derived at run time
   (measured registry size + the margin constant; an explicit value
   wins).  The checks-row shape, the vector enumeration, and the
@@ -52,22 +52,22 @@ import tempfile
 # leading underscore in the module directory") without a case route is a
 # missing route.  help is a pseudo-route and does not compete (the cw.sh:49
 # header row plus the cw.sh:187 help|-h|--help special routing; hint_for has
-# no branch — the four places are asymmetric by design).
+# no branch - the four places are asymmetric by design).
 # check 2, the counts: the tests/run_tests.sh CASES count (the statically
 # rostered cases at run_tests.sh:140-192; the t_fail_probe FAIL_PROBE
 # self-check injection case is not counted, run_tests.sh:194-197) vs the
 # tests/README.md count lines (:12 "expected 52 passes" + :15 "coverage (52
 # cases)") vs the README.md case-count line (:59 "self-test suite (52 cases)
-# — test suite (52 cases)").  All three values must agree; a drift is listed;
+# - test suite (52 cases)").  All three values must agree; a drift is listed;
 # a missing count-line shape is listed as a missing count line.  The
 # "extended to N cases" history lines (README.md:83/92/101/112/123/139/156)
 # are versioned history, not current counts (per-round accretion is by
 # design, the same history-line form as the v38 cw.sh:2 "sixteen total") and
-# stay outside the reconciliation — only the four shapes above are anchored;
+# stay outside the reconciliation - only the four shapes above are anchored;
 # prefer fewer shapes over inventing new count forms.
 # check 3, the flags: every tool flag cited in README-cw.md / README.md /
 # examples/workflows/*.md / docs/*.md (docs recursive; *.zh.md and docs/zh/
-# archives are exempt — annotation standard card 5.2, archive files are not
+# archives are exempt - annotation standard card 5.2, archive files are not
 # canonical faces) is checked one by one against each tool's real --help
 # output (a real subprocess --help run; rc != 0 / timeout = tool failure,
 # fail-loud 9; capped at the --help-cap tools, the default cap derived at
@@ -79,7 +79,7 @@ import tempfile
 # unproven".
 # Attribution rules: tool references have two tiers (tier-1 strong = an
 # on-disk path form / cli/rocqwash / a cw.sh route form; tier-2 weak = a bare
-# name — a route name, a tool stem, or an on-disk out-of-scope tool stem); a
+# name - a route name, a tool stem, or an on-disk out-of-scope tool stem); a
 # flag is attributed to the nearest preceding tier-1 reference on its logical
 # line, else tier-2 (the README.md:232 "cli/rocqwash certify push_gate
 # union-freeze --world..." precedent: the bare-name union inside union-freeze
@@ -92,30 +92,30 @@ import tempfile
 # command itself (the strongest phantom-judgment face); a code-fence comment
 # line = block-pool attribution (the step-pushci.md:75-77 "# optional
 # additions: --pre-scan-gate4 / --merge..." real form).  Drift has two
-# directions: a missing flag (phantom / extra citation — the doc side cites a
+# directions: a missing flag (phantom / extra citation - the doc side cites a
 # flag the tool does not actually emit: the primary tool's real help lacks it,
 # the registry tools in the pool all lack it, and the pool has no verifiable
 # oos/unknown tool; the mechanical "the same flag token repeated >= 2 is
 # extra" rule was rejected by the README.md:232 union-freeze --world wa=...
 # --world wb=... legitimate multi-value precedent and is not used) plus a
-# dangling citation (the primary reference is unrecognized — a cw.sh
+# dangling citation (the primary reference is unrecognized - a cw.sh
 # non-route or a route target missing on disk, leaving the flag with no
 # provable tool; the cw.sh bogus-style exit-code example lines carry no flags
 # and are not mis-bitten).  Ownerless flags and pools containing oos/unknown
 # tools are counted honestly as unresolved, never judged drift (unprovable is
-# not drift — the docs/zh/architecture.md:54 ledger line "--json/--hits-csv"
+# not drift - the docs/zh/architecture.md:54 ledger line "--json/--hits-csv"
 # belongs to the scan-stage tool mac_stmt_scan with the context at the
 # document-section level; when the mechanical check cannot attribute it, no
 # drift is judged).  cli/rocqwash and non-registry tools' (certify/watch/
-# wrapper/work-stream files etc.) flags are outside this check — counted into
+# wrapper/work-stream files etc.) flags are outside this check - counted into
 # out_of_scope honestly (cli/rocqwash is the pre-v29 routing layer; its flags
 # belong to the sub-tools, cli/rocqwash:8-11 routing contract).
 # argparse wrap repair: break_on_hyphens splits tokens as "--on-red-<LF>arg"
-# (evidenced by the cw_sentinel --help output) — repaired via
+# (evidenced by the cw_sentinel --help output) - repaired via
 # (--tok)-\n<ws>(cont) before token extraction; the registry_union --help:14
 # "--ref-*" wording is glob prose, its truncated tokens are noise and harmless
 # to phantom judgment (this check is one-way doc->help: extra flags harvested
-# from help prose only cause missed reports, never false ones — precision
+# from help prose only cause missed reports, never false ones - precision
 # traded for zero false positives).
 # Former-header detail (carried out of the header on the RIS-15 budget cure,
 # verbatim in substance):
@@ -131,7 +131,7 @@ import tempfile
 #   vs 2; V4 a phantom flag citation (docs/note.md gains a --bogus-flag
 #   reference) -> rc 1, flag drift; V5 CLI codes (--help 0; --bogus 2;
 #   missing --repo 9) plus --help-cap 0 -> 2; V6 JSON idempotence (same
-#   repo, two runs, different --json paths, byte-identical — the report
+#   repo, two runs, different --json paths, byte-identical - the report
 #   never embeds its own json path); V7 the derived help cap (the default
 #   = the measured registry size + the margin: the cap auto-follows a new
 #   tools/ registration with zero manual steps; under an explicit smaller
@@ -171,18 +171,18 @@ def derived_help_cap(registry_rel):
 PSEUDO_ROUTES = ("help",)  # the pseudo-route (the cw.sh:49 header row; the cw.sh:187 special routing)
 
 # repo-level universal tool flags (excluded from phantom judgment): --help is
-# always present; --selftest follows the suite discipline — every rostered
+# always present; --selftest follows the suite discipline - every rostered
 # tool case in run_tests.sh really runs --selftest (t_scan_selftest /
 # t_cw_doctor twelve tools directly plus t_cw_sentinel / t_wash_shape /
 # t_unclog the same), and some tools handle it pre-argparse (the cw_doctor.py
-# `if "--selftest" in argv` form before argparse) so --help never lists it —
+# `if "--selftest" in argv` form before argparse) so --help never lists it -
 # judging it a phantom flag from its help absence would be a false positive,
 # hence it is always accepted.
 UNIVERSAL_FLAGS = ("--help", "--selftest")
 
 PLACE_ORDER = ("header", "usage", "hint", "case")
 
-# ---- check 1: the cw.sh four-place parsing regexes (anchored 1:1 to the current cw.sh lines; KEEP, data faces — these anchor the real cw.sh's own section headers) ----
+# ---- check 1: the cw.sh four-place parsing regexes (anchored 1:1 to the current cw.sh lines; KEEP, data faces - these anchor the real cw.sh's own section headers) ----
 ROUTE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ROW_PATH_RE = re.compile(r"^([a-z0-9][a-z0-9-]*)\s+.*->\s*(\S+)\s*$")
 CONT_PATH_RE = re.compile(r"^->\s*(\S+)\s*$")
@@ -193,7 +193,7 @@ HINT_PATH_RE = re.compile(r"->\s*(\S+)\s*$")
 CASE_RE = re.compile(
     r'^\s*([a-z0-9][a-z0-9-]*)\)\s+shift;\s*run_tool\s+\S+\s+"([^"]+)"')
 
-# ---- check 2: count-line shapes (anchored 1:1 to the current tests/README.md:12/:15 and README.md:59 lines; KEEP, data faces — these anchor the READMEs' own Chinese count-line formats) ----
+# ---- check 2: count-line shapes (anchored 1:1 to the current tests/README.md:12/:15 and README.md:59 lines; KEEP, data faces - these anchor the READMEs' own Chinese count-line formats) ----
 COUNT_PATTERNS = (
     ("tests/README.md", re.compile(r"覆盖面（(\d+) 例）"), "覆盖面（N 例）"),
     ("tests/README.md", re.compile(r"预期 (\d+) 过"), "预期 N 过"),
@@ -266,7 +266,7 @@ def parse_table_rows(lines, ln0):
     """Table body rows -> {name: {"path": str|None, "line": int}} (only the
     route-name shape ^[a-z0-9][a-z0-9-]*$ counts; three forms: a single line
     name desc -> path; a continuation line -> path; a wrapped pending name
-    whose path arrives on the next line — the cw.sh:25-26 doctor wrapped form
+    whose path arrives on the next line - the cw.sh:25-26 doctor wrapped form
     1:1).  Section-boundary rows like the routing-contract / exit-codes
     headers stop the scan (TABLE_STOP_RE)."""
     rows = {}
@@ -458,7 +458,7 @@ def check_counts(repo):
         raise ToolError("run_tests.sh shape unrecognized (no CASES=\" block): %s" % rt_path)
     # backslash continuations inside the bash quoted string (run_tests.sh:140
     # CASES="\ plus a trailing \ per line) are restored to whitespace before
-    # tokenizing — a literal \ is not a case name
+    # tokenizing - a literal \ is not a case name
     tokens = m.group(1).replace("\\\n", " ").split()
     cases_n = len(tokens)
     cases_line = line_no_of(rt_text, m.start())
@@ -563,7 +563,7 @@ def run_help_flags(repo, rel):
 class LintCtx(object):
     """Check 3 scanning context: the tool-set maps + the real help sets + the
     account books.  Tool references have two tiers: tier-1 strong (an on-disk
-    path form / cli/rocqwash / a cw.sh route form); tier-2 weak (a bare name —
+    path form / cli/rocqwash / a cw.sh route form); tier-2 weak (a bare name -
     a route name, a tool stem, or an on-disk out-of-scope tool stem).  The
     primary is the nearest preceding tier-1 reference on the line, else tier-2
     (this blocks the bare-name union inside union-freeze from stealing the
@@ -580,7 +580,7 @@ class LintCtx(object):
             if base.endswith(".py"):
                 self.stem_map[base[:-3]] = rel
         # on-disk out-of-scope tool stems (non-underscore .py in the module
-        # directories plus tools/*.sh, excluding the registry) — so bare file
+        # directories plus tools/*.sh, excluding the registry) - so bare file
         # name citations like "wash_engine.py" can be attributed as oos
         # (unprovable but attributable, not ownerless)
         self.oos_stem_map = {}
@@ -618,7 +618,7 @@ class LintCtx(object):
 
     def load_helps(self):
         """A real --help run per tool (canonical order, within the cap) -> the
-        help sets (unioned with the repo-level universal flags — see
+        help sets (unioned with the repo-level universal flags - see
         UNIVERSAL_FLAGS)."""
         for rel in self.help_order:
             self.help[rel] = run_help_flags(self.repo, rel) | set(
@@ -669,7 +669,7 @@ def doc_files(repo):
                 continue
             rel = rel_of(repo, os.path.join(dirpath, fn))
             # annotation standard card 5.2: archive files are not canonical
-            # faces — the sibling *.zh.md archives and the docs/zh/ directory
+            # faces - the sibling *.zh.md archives and the docs/zh/ directory
             # are frozen historical archives (their statements are not
             # maintained as the code evolves); a consistency check against the
             # living implementation is meaningless on them, so they are
@@ -684,7 +684,7 @@ def scan_doc(repo, rel, ctx):
     """Single-file check 3 scan -> (item, drift_n, refs_n).
     Three attribution routes: (1) prose paragraphs = whole paragraphs bounded
     by blank lines / fences / headings, processed in two passes (pass one
-    collects the paragraph reference pool; pass two attributes line by line —
+    collects the paragraph reference pool; pass two attributes line by line -
     a paragraph-initial flag like README-cw.md:77 "the --once/--loop dual
     mode" has no preceding tool reference, so the paragraph pool backs it
     up); (2) code-fence command lines = backslash continuations joined, then
@@ -693,14 +693,14 @@ def scan_doc(repo, rel, ctx):
     step-pushci.md:75-77 "# optional additions: --pre-scan-gate4..." real
     form) = block-pool attribution (the whole block's references collected in
     two passes).  Reference tiers: tier 1 (path/cli/route) > tier 2 (bare
-    name) — the primary is the nearest preceding tier-1, else tier 2.  Drift
-    has two directions: a missing flag (phantom / extra citation — the
+    name) - the primary is the nearest preceding tier-1, else tier 2.  Drift
+    has two directions: a missing flag (phantom / extra citation - the
     primary tool's real help lacks the flag, the registry tools in the pool
     all lack it, and the pool holds no verifiable oos/unknown tool); a
-    dangling citation (the primary reference is unrecognized — a cw.sh
+    dangling citation (the primary reference is unrecognized - a cw.sh
     non-route or a route target missing on disk).  Ownerless flags and pools
     containing oos/unknown tools are counted honestly as unresolved
-    (unprovable is not drift — the zh/en architecture ledger lines "--json/
+    (unprovable is not drift - the zh/en architecture ledger lines "--json/
     --hits-csv" belong to the scan-stage tool mac_stmt_scan: the context sits
     at the document-section level, and when the mechanical check cannot
     attribute a flag it does not judge drift).  Flag tokens are masked before
@@ -781,7 +781,7 @@ def scan_doc(repo, rel, ctx):
                 oos_local[0] += 1
             elif kind == "unknown":
                 out.append((no, "dangling citation: the nearest tool reference"
-                                " before the flag %s is unrecognized (%s) — no"
+                                " before the flag %s is unrecognized (%s) - no"
                                 " tool can prove it" % (tok, key)))
             else:
                 if any(tok in ctx.help.get(t, set()) for t in reg_pool):
@@ -1027,7 +1027,7 @@ def run(args):
 
 MINI_TOOL_A = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tool_a.py — 演示器甲（doc_lint --selftest 迷你仓夹具·旗标形制仿
+"""tool_a.py - 演示器甲（doc_lint --selftest 迷你仓夹具·旗标形制仿
 scan_v4_token --file/--json 形）"""
 import argparse
 ap = argparse.ArgumentParser(prog="tool_a",
@@ -1039,7 +1039,7 @@ ap.parse_args()
 
 MINI_TOOL_B = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tool_b.py — 演示器乙（doc_lint --selftest 迷你仓夹具·旗标形制仿
+"""tool_b.py - 演示器乙（doc_lint --selftest 迷你仓夹具·旗标形制仿
 cure_applier --dir/--apply 形）"""
 import argparse
 ap = argparse.ArgumentParser(prog="tool_b",
@@ -1074,7 +1074,7 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
               'tools/tool_b.py" ;;\n') if hint_drop != "b" else ""
     cw = (
         "#!/usr/bin/env bash\n"
-        "# cw.sh — mini fixture 统一入口（a/b 两器）\n"
+        "# cw.sh - mini fixture 统一入口（a/b 两器）\n"
         "#\n"
         "# 用法 Usage: bash cw.sh <tool> [args...]\n"
         "#\n"
@@ -1091,7 +1091,7 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
         "ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\n"
         "usage() {\n"
         "  cat <<'EOF'\n"
-        "cw.sh — mini fixture\n"
+        "cw.sh - mini fixture\n"
         "用法 Usage: bash cw.sh <tool> [args...]\n"
         "工具 Tools:\n"
         "  a           演示器甲 -> tools/tool_a.py\n"
@@ -1131,7 +1131,7 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
                  encoding="utf-8", newline="\n") as fh:
         fh.write(
             "#!/bin/bash\n"
-            "# run_tests.sh — mini fixture 套件\n"
+            "# run_tests.sh - mini fixture 套件\n"
             "set -u\n"
             "REPO=\"$(cd \"$(dirname \"$0\")/..\" && pwd)\"\n"
             "CASES=\"\\\n"
@@ -1144,7 +1144,7 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
     with io.open(os.path.join(root, "tests", "README.md"), "w",
                  encoding="utf-8", newline="\n") as fh:
         fh.write(
-            "# tests/ — mini\n"
+            "# tests/ - mini\n"
             "套件自检（注入一恒红例）：\n"
             "ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   "
             "# 预期 2 过 / 1 红 / EXIT 1\n"
@@ -1156,7 +1156,7 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
         fh.write(
             "# mini repo\n"
             "```\n"
-            "├── tests/  # 自测套件（2 例）— test suite (2 cases)\n"
+            "├── tests/  # 自测套件（2 例）- test suite (2 cases)\n"
             "```\n")
     with io.open(os.path.join(root, "README-cw.md"), "w",
                  encoding="utf-8", newline="\n") as fh:

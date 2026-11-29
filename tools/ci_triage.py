@@ -913,7 +913,7 @@ def classify(job, log_text=None, dump_filter=True, log_note=None):
                     "auth-state-red-maintained: the genuinely executed"
                     " GATE2-ATTEST-RED + 判定=CLEAN pair (after dump-line"
                     " filtering) = the attested-red auth-state shape stays"
-                    " UNREC — the maintained rationale rides automatically:"
+                    " UNREC - the maintained rationale rides automatically:"
                     " the E gate2-only cascade variant does not hold for"
                     " attested-red shapes; manual identification first; never"
                     " force-fitted (family unchanged, evidence enhanced;"
@@ -1004,7 +1004,7 @@ def classify(job, log_text=None, dump_filter=True, log_note=None):
                           "duration; conclusion=failure, not timed_out)" % dur)
             ev.append(
                 "runner-lost-candidate rationale: family stays UNRECOGNIZED "
-                "— runner-lost infra shape outside the taxonomy; the D "
+                "- runner-lost infra shape outside the taxonomy; the D "
                 "shape (cancelled + zero steps) does not cover failure; "
                 "evidence package only, no force-fit; manual identification "
                 "first")
@@ -1279,7 +1279,7 @@ def main():
         sys.exit(selftest())
     ap = argparse.ArgumentParser(
         prog=PROG,
-        description="CI failing-build triage tool — step-level table plus the"
+        description="CI failing-build triage tool - step-level table plus the"
                     " five-family taxonomy with the all-passing state,"
                     " prescribed actions, and an optional duration baseline"
                     " comparison")
@@ -1298,7 +1298,7 @@ def main():
     ap.add_argument("--no-dump-filter", action="store_true",
                     help="disable dump-line filtering (cyan script echo [36;1m"
                          " and ##[group] lines enter evidence and criteria"
-                         " verbatim — the review-ledger evidence trap re-forms"
+                         " verbatim - the review-ledger evidence trap re-forms"
                          " as-is; filtering is on by default; a run-level loud"
                          " note is emitted)")
     ap.add_argument("--netrc",
@@ -1866,7 +1866,7 @@ def selftest():
         # logs' own lines verbatim (the review-ledger ground truth); they are
         # fixture log content, never rewritten.
         BANNER_REAL = ("2026-11-06T13:22:43Z GATE-BANNER-ABSENT _chk_all.log"
-                       " 不在盘——coqchk 未产出日志（上游 gate4/build 夭折连带，"
+                       " 不在盘 - coqchk 未产出日志（上游 gate4/build 夭折连带，"
                        "红因看上游步）·非 COQLIB 代际失守")
         ATT_REAL = ("2026-11-07T17:18:52Z 判定=CLEAN(exit 0) Axioms段数=14"
                     " 公理总数=0 日志完整=True\n2026-11-07T17:18:53Z "
@@ -2308,7 +2308,7 @@ def selftest():
               " the three-marker R19 note on evidence only, the family face"
               " unchanged; two positives + four negatives + the canned-fixture"
               " end-to-end run with determinism)"
-              " — all pass")
+              " - all pass")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

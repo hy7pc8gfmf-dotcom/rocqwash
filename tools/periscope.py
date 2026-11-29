@@ -973,7 +973,7 @@ def render_draft(cfg, results, beats, clock_now, dry_run=False):
         verdict = c1_verdict(src, r.get("facts"), cfg)
         if verdict is None:
             continue
-        w("- %s: tip=%s frozen=%s fetched=%s → **%s** — %s"
+        w("- %s: tip=%s frozen=%s fetched=%s → **%s** - %s"
           % (r["key"], verdict["tip"] or "-", verdict["frozen"],
              r.get("fetched_at") or "-", verdict["verdict"], verdict["note"]))
     if not any(c1_verdict(_source_by_key(cfg, r["key"]), r.get("facts"), cfg)
@@ -989,7 +989,7 @@ def render_draft(cfg, results, beats, clock_now, dry_run=False):
     negatives = [r for r in results
                  if r["state"] in (ST_NEGATIVE_DEFINITE, ST_CAP_EXHAUSTED)]
     if not negatives:
-        w("(no negative finding this sweep — the mandatory four-element "
+        w("(no negative finding this sweep - the mandatory four-element "
           "shape is retained below; any source that closes not-obtained "
           "must answer all four)")
         w("")
@@ -998,7 +998,7 @@ def render_draft(cfg, results, beats, clock_now, dry_run=False):
         w("")
     else:
         for r in negatives:
-            w("### %s — %s" % (r["key"], r["state"]))
+            w("### %s - %s" % (r["key"], r["state"]))
             w("")
             w("1. %s: %s" % (NEG_SCANNED, _neg_scanned_sentence(r)))
             w("2. %s: (fill: the surfaces this sweep did not cover)"
@@ -1035,7 +1035,7 @@ def render_draft(cfg, results, beats, clock_now, dry_run=False):
          ", ".join(k for k in obtained if k not in first_shot) or "none"))
     w("4. 帽与协议 cap and protocol: shots used %d total; per source %s; "
       "cap=%d/源, stop-when-obtained, sleep-%ds change-param retry, 404 "
-      "stops without burning the cap — keep the protocol as built."
+      "stops without burning the cap - keep the protocol as built."
       % (shots_total,
          ", ".join("%s %d/%d" % (r["key"], len(r["shots"]), r["cap"])
                    for r in results),
@@ -1112,7 +1112,7 @@ def _neg_scanned_sentence(result):
 
 def _assert_four_elements_present(lines, results):
     """Draft invariant: every closed-not-obtained source carries all four
-    element labels — the renderer refuses to emit otherwise (fail-loud)."""
+    element labels - the renderer refuses to emit otherwise (fail-loud)."""
     text = "\n".join(lines)
     for r in results:
         if r["state"] in (ST_NEGATIVE_DEFINITE, ST_CAP_EXHAUSTED):
@@ -1709,7 +1709,7 @@ def main(argv=None):
         return dry_run(cfg, ctx)
     if not args.out:
         sys.stderr.write(
-            "periscope: refusing an implicit network sweep — pass --out "
+            "periscope: refusing an implicit network sweep - pass --out "
             "(and review --config), or use --dry-run\n")
         parser.print_usage(sys.stderr)
         return 2

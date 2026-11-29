@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""toolchain_dyld_doctor.py — dyld toolchain linkage-failure diagnostician (rocqwash tools/).
+"""toolchain_dyld_doctor.py - dyld toolchain linkage-failure diagnostician (rocqwash tools/).
 Purpose.  Diagnoses dyld external-library breakage in the rocqworker binary; diagnose-only:
   restore advice is printed, never executed (the restore action belongs to the operator).
   Precedent: real CI compile jobs exiting 134 within seconds = rocqworker's hardcoded external

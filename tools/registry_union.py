@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""registry_union.py — registry union tool for the order.txt/_CoqProject registry pair (rocqwash tools/)
+"""registry_union.py - registry union tool for the order.txt/_CoqProject registry pair (rocqwash tools/)
 
 Purpose.  Rebuild the registry after a branch/main tail-append collision: both sides appended to
 order.txt/_CoqProject and a line-by-line merge is impossible.  The current main registry is the

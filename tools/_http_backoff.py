@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_http_backoff.py — shared HTTP rate-limit backoff helper for the three
+"""_http_backoff.py - shared HTTP rate-limit backoff helper for the three
 retrying tools (rocqwash tools/, v37 resilience layer).
 
 Purpose.  The retry-status judgment, the exponential-backoff delay table and

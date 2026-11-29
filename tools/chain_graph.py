@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""chain_graph.py — merge probe ledgers into a chain-root graph and a top list (rocqwash tools/).
+"""chain_graph.py - merge probe ledgers into a chain-root graph and a top list (rocqwash tools/).
 
 Purpose.  Merges N probe ledgers (argv order = merge order; the
   `rocqwash-probe-ledger/1` "records" shell from `probe_engine` and the bare
   {name: record} dict form are both accepted) and emits: (1) the union merge
-  — later batches override earlier records on duplicate keys, every record
+  - later batches override earlier records on duplicate keys, every record
   accumulating its full `batches` label history (label = file name minus
-  .json, duplicates suffixed numerically); (2) missing-library extraction —
+  .json, duplicates suffixed numerically); (2) missing-library extraction -
   the record's `missing` field when present, else the regex
   unable-to-locate/cannot-find over the `red` text; (3) the chain-root graph
-  — rc=1 records grouped by missing library, each root carrying a `self`
+  - rc=1 records grouped by missing library, each root carrying a `self`
   block with its own merged-ledger rc/verdict (the three-way contract sits
-  on build_graph); (4) the top list — dependents descending, ties by
+  on build_graph); (4) the top list - dependents descending, ties by
   library name, markdown plus json.
 
 Interface.  python3 tools/chain_graph.py LEDGER1.json [...] [--json P]
@@ -96,9 +96,9 @@ def missing_of(rec):
 
 def build_graph(merged):
     # chain-root `self` block = the root's own record in the merged ledger:
-    # washable=true (rc=0) — treating this root unlocks every dependent;
-    # washable=false (rc!=0) — the root itself is blocked, a cycle in the
-    # chain, treat the root's cause first; probed=false — the root is absent
+    # washable=true (rc=0) - treating this root unlocks every dependent;
+    # washable=false (rc!=0) - the root itself is blocked, a cycle in the
+    # chain, treat the root's cause first; probed=false - the root is absent
     # from the candidate set (UNPROBED, pending probe).
     """Chain-root graph: rc=1 records grouped by missing library plus the
     root's own washability. -> (libs, stats, rc1_missing)."""

@@ -171,7 +171,7 @@ def load_jargon_map(path):
     except OSError as exc:
         fail("jargon map unreadable: " + path + " (" + str(exc) + ")", 9)
     # JSON seed form (schema rocqwash-jargon-map/1): entries[] carrying
-    # face/standard/exempts — the sync tool's cast shape (cast generation
+    # face/standard/exempts - the sync tool's cast shape (cast generation
     # in the ledger surface).
     # The md-table parser below stays for the docs/ detection-table form.
     if raw.lstrip().startswith("{"):
@@ -686,7 +686,7 @@ def write_output(path, content):
 
 
 def render_md(report):
-    out = ["# norm-lint report — " + SCHEMA, ""]
+    out = ["# norm-lint report - " + SCHEMA, ""]
     pol = report["policy"]
     s = report["summary"]
     out.append("- mode: " + report["mode"] + " · root: " + report["root"])
@@ -898,7 +898,7 @@ V5_SH = '''#!/bin/sh
 exit 0
 '''
 
-V5_MD = '''# v5_clean_md — clean vector.
+V5_MD = '''# v5_clean_md - clean vector.
 
 Purpose.  Fixture proving a compliant markdown face returns zero findings.
 
@@ -1073,7 +1073,7 @@ def run_selftest():
         shutil.rmtree(tmp, ignore_errors=True)
     ok_all = all(ok for _, ok, _ in results)
     for name, ok, detail in results:
-        print(("PASS " if ok else "FAIL ") + name + " — " + detail)
+        print(("PASS " if ok else "FAIL ") + name + " - " + detail)
     if not ok_all:
         sys.stderr.write(TOOL + ": selftest red\n")
         return 1

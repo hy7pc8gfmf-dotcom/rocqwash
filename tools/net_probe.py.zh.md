@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""net_probe.py — 网络窗探针（rocqwash tools/·双探稳窗律 20261110 判例工具化·
+"""net_probe.py - 网络窗探针（rocqwash tools/·双探稳窗律 20261110 判例工具化·
 20261111 入账）
 
 背景判例（20261110）：GitHub Actions artifact 上传端点 DNS 死窗（ENOTFOUND/
 Upload progress stalled）→ rerun 发射前须「双探稳窗」：连续两轮（默认 60s 间隔）
-全端点可达才准发射——单探 UP 禁发射（单轮假窗）。
+全端点可达才准发射 - 单探 UP 禁发射（单轮假窗）。
 
 可达性判据（纯代码化·裸 GET 语义）：
   urllib.request.urlopen(url, timeout=12)；拿到任何 HTTP 状态码（含 500/400 等
   HTTPError）＝TLS/DNS/HTTP 栈通＝可达即健康；URLError/超时/DNS 解析失败＝
-  不可达（http_code=null）。HTTPError 是 URLError 子类——异常一律先过
+  不可达（http_code=null）。HTTPError 是 URLError 子类 - 异常一律先过
   classify_error 分类（isinstance HTTPError→可达）再落码。
 
 用法（端点全参数化·除下述缺省四端点外零硬编码·selftest 零网络）：
@@ -23,7 +23,7 @@ Upload progress stalled）→ rerun 发射前须「双探稳窗」：连续两�
   uniform(0, S) 秒（抖散对齐性重试风暴·每端点独立一抖）；--seed N 固定
   jitter 随机 seed（缺省系统熵·selftest 用固定 seed 保证确定性）。抖值如实
   入报告 endpoints[].jitter_sec（加法式键·--jitter 缺省 0 时零键零行为
-  变化——既有报告面逐字节不漂）。
+  变化 - 既有报告面逐字节不漂）。
 
 缺省四端点（判例 artifact 上传面＋API 面·--endpoints 逗号分隔可覆盖）：
   https://results-receiver-actions.githubusercontent.com
@@ -32,7 +32,7 @@ Upload progress stalled）→ rerun 发射前须「双探稳窗」：连续两�
   https://github.com
 
 --rounds N（默认 1·须≥1）·--interval S（默认 60·轮间 sleep·末轮不 sleep·须≥0）。
---stable-window：须 --rounds ≥2（否则用法错 2——双探稳窗·a single-probe round must not initiate）；每轮每
+--stable-window：须 --rounds ≥2（否则用法错 2 - 双探稳窗·a single-probe round must not initiate）；每轮每
 端点全可达 → STABLE（exit 0），任一轮任一端点掉 → UNSTABLE（exit 1·每轮每端点
 码如实报）。无 --stable-window：probe 完成即 exit 0（exit 0 仅＝probe 完成·
 可达性看 verdict 字段），verdict 报三档 all-up|partial|all-down（跨轮汇总）。
@@ -43,7 +43,7 @@ Upload progress stalled）→ rerun 发射前须「双探稳窗」：连续两�
   （jitter_sec 仅 --jitter>0 时在册·加法式）
 verdict：--stable-window 时＝STABLE|UNSTABLE；否则＝all-up|partial|all-down。
 落盘 json.dump(indent=1, ensure_ascii=False, sort_keys=True)＋newline="\\n"；
-诚实注记：rounds[].at 为墙钟 UTC（活体探测逐轮可变——本轮报告即本轮证据·不跨
+诚实注记：rounds[].at 为墙钟 UTC（活体探测逐轮可变 - 本轮报告即本轮证据·不跨
 轮恒同）；端点序＝入参序确定性·其余字段确定性。
 """
 import argparse
@@ -82,7 +82,7 @@ def probe_once(url, timeout=TIMEOUT_SEC, _open=None):
     opener = _open if _open is not None else urllib.request.urlopen
     try:
         resp = opener(url, timeout=timeout)
-    except Exception as exc:  # noqa: BLE001 — 一切异常交 classify_error 裁决
+    except Exception as exc:  # noqa: BLE001 - 一切异常交 classify_error 裁决
         ok = classify_error(exc)
         code = getattr(exc, "code", None) if ok else None
         return code, ok, "%s: %s" % (type(exc).__name__, exc)

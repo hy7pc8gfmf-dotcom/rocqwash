@@ -599,7 +599,7 @@ def main():
               % (args.requires, args.world, stats.get("require_names", 0),
                  stats.get("stdlib_exempt", 0), stats.get("tree_checked", 0)))
         for f in findings:
-            print("FINDING %-12s %s — %s" % (f["code"], f["name"], f["detail"]))
+            print("FINDING %-12s %s - %s" % (f["code"], f["name"], f["detail"]))
         if findings:
             print("REQUIRES-RED: %d in-tree gaps (exit 1; add the missing"
                   " module or extend the STDLIB_ROOTS allowlist)"
@@ -649,7 +649,7 @@ def main():
              sum(len(n) for _, n in batches)))
     findings = audit(order_names, batches)
     for f in findings:
-        print("FINDING %-12s %s — %s" % (f["code"], f["name"], f["detail"]))
+        print("FINDING %-12s %s - %s" % (f["code"], f["name"], f["detail"]))
     if findings:
         print("AUDIT-RED: %d findings (exit 1; deduplicate and resubmit)" % len(findings))
         verdict = "RED"
