@@ -81,7 +81,7 @@ the marker does not read as a delta fact and is voided here by declaration.
 | jargon_apply.py | 51,479 | 1,160 | Y | Y | 0/10 | zero | none | flag | arg | yes |
 | jargon_map_sync.py | 81,054 | 1,749 | Y | Y | 0/6 | zero | none | flag | arg | yes |
 | lean_sweep.py | 57,056 | 1,089 | Y | Y | 0/16 | zero | lean(32), thermal(1) | token | arg | yes |
-| learning_feedback.py | 35,331 | 740 | Y | Y | 0/1 | zero | lean(5) | flag | arg | yes |
+| learning_feedback.py | 35,331 | 740 | Y | Y | 0/1 | zero | lean(5) | flag | arg | no |
 | ledger_sync.py | 26,938 | 549 | Y | Y | 0/5 | zero | none | token | arg | yes |
 | mcp_server.py | 103,772 | 2,009 | Y | Y | 0/1 | zero | env(3), ocaml(2), coq(11), lean(16), thermal(1) | flag | arg | yes |
 | net_probe.py | 28,501 | 612 | Y | Y | 0/7 | socket, ssl, urllib.request +bridge | none | token | arg | yes |
