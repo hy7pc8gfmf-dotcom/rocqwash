@@ -398,6 +398,88 @@ bash tools/cpu_guard.sh -Reg /tmp/my_reg -Front 0 -Mid 1 -- rocq c -native-compi
 # -Reg <dir> = a dedicated queue-registration lane; -Front/-Mid = ladder-queue tier cut-offs (FRONT tier runs nice 0, MID tier nice 10) — parameter reference: docs/en/architecture.md §6
 ```
 
+### Agent sessions（代理会话快速启动）
+
+代理会话（或任何脚本化消费者）不需要上面的导览。三条可整段复制的路径，
+每一条都在本节落岸之前端到端执行过一次：
+
+**0. 两命令路径（单文件 bootstrap）。** 取下 bootstrap 文件，让它完成
+克隆、接线输出与能力报告：
+
+```bash
+curl -L https://raw.githubusercontent.com/hy7pc8gfmf-dotcom/rocqwash/main/bootstrap.py -o bootstrap.py
+python3 bootstrap.py --install      # 缺省走 stable 通道；--track main 跟随移动尖端
+python3 bootstrap.py --mcp-config   # 输出 MCP stdio JSON（绝对路径＋环境块注入）
+python3 bootstrap.py --report       # 一页能力摘要
+```
+
+`--install` 在第二次运行时以 `git merge --ff-only` 对齐已存在的
+`~/.rocqwash`，所以同一命令就是升级面。缺省通道是 `stable`——机器验证的
+滚动 tag；请求的通道尚无 ref 时 install 面响亮拒绝，`--track main` 是
+显式后备。bootstrap 文件只用标准库，凭上面这一次 raw 取阅即可独立运行。
+
+**1. 克隆仓库并接线 MCP stdio 服务器。**
+
+```bash
+git clone --depth 1 https://github.com/hy7pc8gfmf-dotcom/rocqwash.git
+cd rocqwash
+python3 -I tools/mcp_server.py --selftest   # 接口形状向量；exit 0 = 绿
+```
+
+用一份 stdio 配置把 MCP 客户端指向该服务器（把每个 `$ROCWASH_PATH`
+替换成检出的绝对路径）：
+
+```json
+{
+  "mcpServers": {
+    "rocqwash": {
+      "command": "python3",
+      "args": ["-I", "-X", "utf8", "$ROCWASH_PATH/tools/mcp_server.py"],
+      "env": {
+        "ROCWASH_HOME": "$ROCWASH_PATH",
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
+```
+
+Windows 宿主请保留 `PYTHONUTF8=1` 与 `PYTHONIOENCODING=utf-8`：只有带上
+它们，JSON 线格式才能在 GBK 代码页控制台上保持 ASCII 安全。协议面（三个
+方法、线契约、安全姿态）在 `docs/mcp.md`；能力名册在
+`docs/CAPABILITY-INDEX.md`。`git pull` 之后请重启服务器进程：注册表与
+schema 表只在启动时装载一次。
+
+**2. 免克隆单件拉取（detached 形）。** 零本地兄弟 import 的工具可以从
+单个下载文件运行；仓库同步偏移读数器就是这样一个工具：
+
+```bash
+curl -L https://raw.githubusercontent.com/hy7pc8gfmf-dotcom/rocqwash/main/tools/repo_sync_status.py -o repo_sync_status.py
+python3 -I repo_sync_status.py --repo /path/to/a/local/rocqwash   # 对上次取过的 origin/main 读 ahead/behind
+python3 -I repo_sync_status.py --selftest                         # 六个夹具向量；exit 0 = 绿
+```
+
+**3. 跟随最新或钉住发布版。**
+
+```bash
+git clone --depth 1 https://github.com/hy7pc8gfmf-dotcom/rocqwash.git                              # 跟随 main
+git clone --depth 1 --branch rw-v0.1.1-20261117 https://github.com/hy7pc8gfmf-dotcom/rocqwash.git  # 钉住发布 tag
+# 存档快照：DOI 10.5281/zenodo.24225678（Zenodo record）
+```
+
+被钉住的树只对它自己取过的 ref 报告 `up_to_date`。MCP 服务器的
+`--require-fresh` 旗标是可选拒绝守卫：检出的树坐在上一次取过的远端 ref
+之后时拒绝服务（exit 1，拒绝信息给出刷新命令）；`repo_sync_status`
+能力按需报告同一偏移。
+
+机器面还维护一条滚动验证通道：main 分支 CI run 每次绿完成，self-heal
+工作流就把 `stable` tag 推进到该提交（`.github/scripts/stable_channel.py`；
+这个 tag 从不由人手移动）。通道存在后，`git clone --branch stable`
+跟随的就是最新的机器验证提交而非固定发布版，MCP initialize 版本块在这类
+检出上把 `stable` 名为 tag。单文件 bootstrap 缺省走这条通道；
+`--track main` 面显式选择跟随移动尖端。
+
 
 ## Platform Support
 
