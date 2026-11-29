@@ -4,7 +4,7 @@ titleZh: >-
   交替形术语行只存在于表格面，不进机器词表
 titleEn: >-
   Alternation-guard terminology rows live on the markdown face only
-tags: [tooling, terminology, seeds]
+tags: [face:termbase, tooling, terminology, seeds]
 type: tool-lesson
 related-skill: null
 provenance:

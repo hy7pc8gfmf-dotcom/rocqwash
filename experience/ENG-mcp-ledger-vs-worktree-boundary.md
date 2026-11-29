@@ -4,7 +4,7 @@ titleZh: >-
   MCP 记账工具写入的是服务自己的记录树，不是贡献工作树
 titleEn: >-
   The MCP exp_append ledger is not the contribution worktree
-tags: [mcp, tools, repo-hygiene]
+tags: [face:exp_append, face:exp_get, mcp, tools, repo-hygiene]
 type: tool-lesson
 related-skill: null
 provenance:

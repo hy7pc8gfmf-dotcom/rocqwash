@@ -4,7 +4,7 @@ titleZh: >-
   每个执行单元都继承的常设约束集
 titleEn: >-
   The standing constraint set every agent inherits
-tags: [process, constructivity, language-gates]
+tags: [face:axiom_guard, face:ai_flavor_detect, face:norm_lint, process, constructivity, language-gates]
 type: process-discipline
 related-skill: cw-wf-dispatch
 provenance:

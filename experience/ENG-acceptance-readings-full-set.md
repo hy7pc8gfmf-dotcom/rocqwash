@@ -4,7 +4,7 @@ titleZh: >-
   验收读数取自全量集合，而不是截断视图
 titleEn: >-
   Acceptance readings come from full sets, not truncated views
-tags: [verification, tooling, acceptance]
+tags: [face:ai_flavor_detect, face:baselinediff, verification, tooling, acceptance]
 type: tool-lesson
 related-skill: null
 provenance:

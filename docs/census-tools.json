@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-28T18:58:47Z",
+  "generated_at_utc": "2026-11-29T00:07:48Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
-  "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
-  "git_head_recorded": "3f5baf0 (origin/main==local main, 0 ahead/0 behind, verified via git fetch+rev-list during this ask; new main tip NOT taken — #175 unmerged, per iron rule stop-work)",
-  "py_files_censused": 83,
+  "tools_dir": "tools",
+  "git_head_recorded": "2b12bbf (stickiness increment rebased onto this live main base, generated on the branch tree, zero network; prior generation rode the uncommitted increment tree and had parked an align-usage essay in this field, cured at the stickiness landing 20261129)",
+  "py_files_censused": 84,
   "non_py_files_present": [
    "__pycache__",
    "_abl1_4b_compile.py.zh.md",
@@ -27,11 +27,11 @@
    "vacgen_env_note.md.zh.md"
   ],
   "summary": {
-   "with_argparse": 81,
+   "with_argparse": 82,
    "with_subcommands": 2,
-   "zero_network": 67,
+   "zero_network": 68,
    "needs_special_environment": 45,
-   "invocation_reconstructed": 81,
+   "invocation_reconstructed": 82,
    "invocation_usage_string": 0,
    "invocation_not_reconstructed": 2,
    "syntax_errors": 0
@@ -3267,9 +3267,9 @@
   },
   {
    "name": "contrib_intake.py",
-   "bytes": 62130,
-   "sha256": "07e664069c36c722510aafe9ac65293e6c1326119889fb18939fdd9230c704f7",
-   "lines": 1365,
+   "bytes": 65482,
+   "sha256": "8b22d4f54028d9017d6c6142697df075bd8c77d13c794ee3ff4650f514bcf25e",
+   "lines": 1422,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -7165,9 +7165,9 @@
   },
   {
    "name": "learning_feedback.py",
-   "bytes": 86875,
-   "sha256": "87c0768e34f782edf3804a3d0246715ebbedba44438c88b70e74cb5852bfa839",
-   "lines": 1795,
+   "bytes": 87841,
+   "sha256": "ca610923c0c18ff6d8fda83ed98fa8057b7aa2a714384a7c3d244d7051c799f6",
+   "lines": 1814,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -7294,6 +7294,13 @@
       "count": 5,
       "samples": [
        ".lean"
+      ]
+     },
+     {
+      "kind": "windows_guard",
+      "count": 1,
+      "samples": [
+       "Windows"
       ]
      }
     ],
@@ -7428,14 +7435,14 @@
   },
   {
    "name": "mcp_server.py",
-   "bytes": 291235,
-   "sha256": "a62682d5ea0c5ad70597b48f8c343cc2e0dd8b6cc4771f087486f8f68527877b",
-   "lines": 5941,
+   "bytes": 329368,
+   "sha256": "ea49598fc1bdafc094ec1a73fab7cb4e0b15564ab3b96586713c1249e3a63b5f",
+   "lines": 6774,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
-    "lines": 30,
+    "lines": 31,
     "head": "mcp_server.py - rocqwash MCP server, stdio plus optional HTTP transport (rocqwash tools/).\nPurpose.  Expose the repository tool capability surface over the Model\n  Context Protocol (MCP) through two transports served by one shared\n  dispatcher: the newline-delimited JSON-RPC 2.0 stdio face, and the\n  --http face (POST application/json on /mcp, streamable-style\n  request/response; Python stdlib http.server, zero new dependencies).\n  68 registered capabilities (64 standing plus the four async task\n  faces); default deny for the network and heavy capabilities,\n  credential zero contact, per-call "
    },
    "argparse": {
@@ -7509,6 +7516,7 @@
     "modules": [
      "argparse",
      "atexit",
+     "base64",
      "collections",
      "hashlib",
      "hmac",
@@ -7516,6 +7524,7 @@
      "http.server",
      "json",
      "os",
+     "shutil",
      "signal",
      "subprocess",
      "sys",
@@ -7535,7 +7544,7 @@
     "literal_face": [
      {
       "token": "https_url",
-      "count": 2
+      "count": 4
      }
     ],
     "subprocess_bridge_suspect": false,
@@ -7549,7 +7558,7 @@
     "markers": [
      {
       "kind": "env_rocwash",
-      "count": 28,
+      "count": 41,
       "samples": [
        "ROCWASH_COQCHK",
        "ROCWASH_HOME",
@@ -13784,6 +13793,112 @@
    },
    "invocation": {
     "form": "python tools/uplink.py <subcommand> [options]  # subcommands: verify, intake, pr-prep",
+    "basis": "argparse-reconstructed"
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true
+  },
+  {
+   "name": "usage_audit.py",
+   "bytes": 21574,
+   "sha256": "812283a3c8c1c37f5bcde2c67e4cccd0d2e1ad466ce32f6a6172b1fee555adb9",
+   "lines": 512,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 42,
+    "head": "usage_audit.py - the sticky-consumption auditor for MCP word-faces in\nreceipts and workflow markdown (check-only).\n\nPurpose.  One read-only audit of how a dispatched session's receipt or\n  workflow markdown actually consumed the MCP faces: the dispatch\n  protocol's three execution laws (skills/cw-dispatch-protocol/SKILL.md)\n  require in-session live fire to go through `mcp__rocqwash__<face>`\n  word-faces (law 1), honest not-applicable registration in a receipt\n  section when a face cannot serve (law 2, the section marker), and the\n  selftest exemption (law 3, out of this scanner's scope).  The"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "sticky-consumption auditor for MCP word-faces in receipts and workflow markdown (check-only)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--scan"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "receipt/workflow .md file or directory to scan"
+      }
+     },
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root supplying the live roster (default: cwd)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "default": null,
+       "help": "write the rocqwash-usage-audit/1 report to this caller-owned path"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the embedded selftest vectors against temp fixtures"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--scan",
+     "--repo",
+     "--json",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "ast",
+     "io",
+     "json",
+     "os",
+     "re",
+     "shutil",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [],
+    "needs_special_environment": false
+   },
+   "invocation": {
+    "form": "python tools/usage_audit.py [--scan] [--repo] [--json] [--selftest]",
     "basis": "argparse-reconstructed"
    },
    "selftest_flag": true,

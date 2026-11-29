@@ -4,7 +4,7 @@ titleZh: >-
   坑册编号是局部坐标，检索靠症状串
 titleEn: >-
   Pitfall numbers are local coordinates; retrieve by symptom string
-tags: [knowledge-base, references]
+tags: [face:exp_list, knowledge-base, references]
 type: process-discipline
 related-skill: cw-crossline-assets
 provenance:

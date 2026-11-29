@@ -4,7 +4,7 @@ titleZh: >-
   温控包裹的 -Command 串必须是 cmd 形，不是 PowerShell 形
 titleEn: >-
   The thermal-guard -Command string must be cmd form, not PowerShell
-tags: [windows, cmd, thermal-guard]
+tags: [face:abl1_4b_compile, windows, cmd, thermal-guard]
 type: tool-lesson
 related-skill: cw-dispatch-protocol
 provenance:

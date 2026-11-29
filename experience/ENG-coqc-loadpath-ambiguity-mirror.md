@@ -4,7 +4,7 @@ titleZh: >-
   用硬链接镜像诊断 coqc 装载路径二义
 titleEn: >-
   Diagnose coqc loadpath ambiguity with a hard-link mirror
-tags: [coq, loadpath, diagnostics]
+tags: [face:abl1_4b_compile, coq, loadpath, diagnostics]
 type: tool-lesson
 related-skill: coq-toy-replacement
 provenance:

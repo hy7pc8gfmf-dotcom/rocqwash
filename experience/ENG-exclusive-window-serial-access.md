@@ -4,7 +4,7 @@ titleZh: >-
   需要独占窗的执行单元必须串行或错峰获取
 titleEn: >-
   Agents needing an exclusive window must serialize or stagger
-tags: [scheduling, resources]
+tags: [face:scheduler_lite, face:abl1_4b_compile, scheduling, resources]
 type: process-discipline
 related-skill: cw-dispatch-protocol
 provenance:

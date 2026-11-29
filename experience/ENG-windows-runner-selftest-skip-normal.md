@@ -4,7 +4,7 @@ titleZh: >-
   Windows 自托管运行器跳过自检任务是常态，不是故障
 titleEn: >-
   A skipped self-test job on a Windows self-hosted runner is normal
-tags: [ci, windows, runners]
+tags: [face:pushci_status, face:ci_triage, ci, windows, runners]
 type: tool-lesson
 related-skill: cw-ci-sop
 provenance:

@@ -4,7 +4,7 @@ titleZh: >-
   exp_append 只吃标题加正文，整文件卡要先重铸
 titleEn: >-
   exp_append ingests title and body; reforge whole-file cards first
-tags: [mcp, knowledge-base]
+tags: [face:exp_append, face:exp_list, mcp, knowledge-base]
 type: tool-lesson
 related-skill: null
 provenance:
