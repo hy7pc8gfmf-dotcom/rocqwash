@@ -136,9 +136,22 @@ def face_install(track, install_dir):
     if action == "clone":
         code, out, err = _run_git(["clone", "--depth", "1", "--branch", track, REPO_URL, install_dir])
     else:
-        code, out, err = _run_git(["fetch", "origin", track], cwd=install_dir)
+        # Refresh the refs the pin and the freshness faces hang on, in one
+        # round trip: the pin tag ref (forced - a moved pin tag is by design
+        # a non-fast-forward ref update) and the main tracking ref that
+        # repo_sync_status reads.  The merge target is the freshly fetched
+        # ref itself, not FETCH_HEAD, so a stable upgrade leaves the tag
+        # ref local and the initialize tag face can name the pin.
+        if track == "stable":
+            specs = ["+refs/tags/stable:refs/tags/stable",
+                     "refs/heads/main:refs/remotes/origin/main"]
+            merge_ref = "refs/tags/stable"
+        else:
+            specs = ["refs/heads/main:refs/remotes/origin/main"]
+            merge_ref = "origin/main"
+        code, out, err = _run_git(["fetch", "origin"] + specs, cwd=install_dir)
         if code == 0:
-            code, out, err = _run_git(["merge", "--ff-only", "FETCH_HEAD"], cwd=install_dir)
+            code, out, err = _run_git(["merge", "--ff-only", merge_ref], cwd=install_dir)
     if code != 0:
         sys.stderr.write("install: git failed (exit {0})\n{1}\n".format(code, err or out))
         return 1
