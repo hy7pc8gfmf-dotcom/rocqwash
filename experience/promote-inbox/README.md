@@ -53,3 +53,33 @@ A queued candidate file carries:
 The approved change moves the file into `experience/`, flips `status` to
 canon, adds the entry to `experience/_index.json` in the same change, and
 appends the per-file md5 to the batch ledger.
+
+## The SOLVE channel (the solve_check face, November 30, 2026)
+
+This directory is also the landing buffer for the SOLVE command's
+draft cards (the format draft v1, 20261130 - the "solution-first"
+board move). The flow:
+
+1. A SOLVE floor comment is exported as a markdown report and run
+   through the pre-triage face `tools/solve_check.py` (the MCP face
+   `solve_check`, roster 72): five mechanical checks - seven-field
+   completeness, evidence command word-faces, distillation face names
+   against the live roster (a fabricated face is RED), fix-section
+   physical evidence (commit sha via the local `git cat-file`, an
+   on-disk file token, or the honest recipe-only degradation), and
+   the fuzzy duplicate-title reminder (advice, never a rejection).
+2. A RED report never enters this directory: the coordinator answers
+   the floor with the missing pieces named by the report and the
+   author revises in place (no penalty, no re-lodging).
+3. A GREEN report with `--emit-card experience/promote-inbox` drafts
+   an `ENG-<slug>.md` skeleton straight here: frontmatter with every
+   contract field filled, the five body sections (symptom / evidence
+   / root cause / fix / verification) prefilled verbatim from the
+   SOLVE floor, and `status: pending-review`.
+4. The draft is source wording, not distilled canon: the reviewer
+   distills the `## 中文正本` surface and fills the `## EN mirror`
+   per the candidate contract above, checks the duplicate reminder
+   the face reported, and only then does the same human PR gate of
+   this queue apply. `status` stays `pending-review` until that
+   review; the face itself never promotes, never writes to the canon
+   `experience/` set, and never self-approves.

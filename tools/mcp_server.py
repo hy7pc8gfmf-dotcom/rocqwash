@@ -261,10 +261,15 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # rocq_build, the thin submit-only compile/check face whose mode argument
 # routes onto the two new named slow lanes rocq_build (coqc) and coqchk;
 # the judgment half of the closure stays the existing verify_vo face --
-# execution and judgment are separate faces, never self-certified); a
-# roster change re-freezes
+# execution and judgment are separate faces, never self-certified), plus
+# the solve-check registration increment (one zero-network CLI face over
+# the landed tools/solve_check.py: the SOLVE entry-gate checker and
+# draft-card minter, five checks over a SOLVE report and one
+# caller-named card-draft write; the PR-URL reachability leg stays
+# CLI-side per the plan-first layer law - no such token can be formed
+# from the exposed argument set); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 71
+SELFTEST_ROSTER_COUNT = 72
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -4351,6 +4356,75 @@ TOOL_SPECS = [
             "modes": ["repin"],
             "modeParam": "action",
         },
+    },
+    # ---- the solve-check registration increment (one zero-network
+    # CLI face over the landed tools/solve_check.py: the SOLVE
+    # entry-gate checker and draft-card minter, the SOLVE format
+    # draft v1 (20261130) pre-triage face.  Five checks over one
+    # report: C1 seven-field completeness (missing fields listed item
+    # by item), C2 evidence-section reproducible command word-faces,
+    # C3 distillation face names against this live roster (an unknown
+    # face is a RED row - fabricating a face name is forbidden), C4
+    # fix-section physical evidence with any one leg sufficing (a
+    # commit sha via the local git cat-file, a file-list token on
+    # disk under --repo, or the literal recipe-only honest
+    # degradation; the PR-URL reachability leg stays CLI-side per the
+    # plan-first layer law -- no such token can be formed from the
+    # exposed argument set), and C5 the fuzzy duplicate-title
+    # reminder against the experience cards (advice, never a
+    # rejection).  --emit-card drafts the ENG-<slug>.md skeleton
+    # (frontmatter with every contract field, the five body sections
+    # prefilled verbatim, status pending-review) into the
+    # caller-named directory, the promote-inbox landing.  Zero
+    # network, ungated; the only subprocess is the local git
+    # cat-file read and the only writes are the caller-named --json
+    # path and the caller-named --emit-card directory)
+    {
+        "name": "solve_check",
+        "kind": "cli",
+        "cli": os.path.join("tools", "solve_check.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("report", "--report"),
+            ("repo", "--repo"),
+            ("emit_card", "--emit-card"),
+            ("json", "--json"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "report": {"type": "string", "description": "the SOLVE report markdown path; a missing report file is the CLI exit 9; --report is required unless selftest; CLI flag --report"},
+                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS), the physical-evidence walk (the local git cat-file, the on-disk file checks), and the duplicate-title card scan (experience/ and experience/promote-inbox/); default the server's ROCWASH_HOME working directory; a missing root, roster source, or emit-card directory is the CLI exit 9; CLI flag --repo"},
+                "emit_card": {"type": "string", "description": "draft the ENG-<slug>.md skeleton (frontmatter with every contract field, the five body sections prefilled verbatim, status: pending-review) into this caller-named directory - the promote-inbox landing is the coordinator's argument, the canon experience/ set is never written by this face; CLI flag --emit-card"},
+                "json": {"type": "string", "description": "mirror the rocqwash-solve-check/1 report to this caller-owned path; CLI flag --json"},
+                "selftest": {"type": "boolean", "description": "run the five frozen fixture vectors (the complete green form with the card-draft field assertions, the missing-fields form, the illegal-face-name form, the physical-evidence-missing form, the duplicate-reminder form) on private temporary directories; zero network; CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "SOLVE entry-gate checker and draft-card minter "
+            "(tools/solve_check.py, schema rocqwash-solve-check/1): "
+            "one mechanical pre-triage pass over a SOLVE report "
+            "before the coordinator spends a human triage minute.  "
+            "Five checks: C1 seven-field completeness (missing "
+            "fields listed item by item), C2 evidence-section "
+            "reproducible command word-faces, C3 distillation face "
+            "names against the live roster (an unknown face is a RED "
+            "row naming it - fabricating a face name is forbidden), "
+            "C4 fix-section physical evidence with any one leg "
+            "sufficing (a commit sha via the local git cat-file, a "
+            "file-list token on disk, or the literal recipe-only "
+            "honest degradation; the PR-URL reachability leg stays "
+            "CLI-side), and C5 the fuzzy duplicate-title reminder "
+            "against the experience cards (advice, never a "
+            "rejection).  Exit codes: 0 valid (GREEN or "
+            "GREEN-WITH-REMINDERS), 1 RED, 9 a missing path or "
+            "roster source - fail-loud, never a guessed empty "
+            "roster.  Zero network; the only subprocess is the "
+            "local git cat-file read; the only writes are the "
+            "caller-named --json path and the caller-named "
+            "--emit-card directory."
+        ),
     },
 ]
 

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-29T19:01:47Z",
+  "generated_at_utc": "2026-11-29T19:45:31Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
   "tools_dir": "D:/ComplexAnalysis/attn/_wt_rocqbuild_20261130/tools",
   "git_head_recorded": "c4bd108b7451b3f453b6649833688b800ccc4e52",
-  "py_files_censused": 85,
+  "py_files_censused": 86,
   "non_py_files_present": [
    "_abl1_4b_compile.py.zh.md",
    "_gen_fin_mac.py.zh.md",
@@ -34,6 +34,13 @@
    "invocation_usage_string": 0,
    "invocation_not_reconstructed": 2,
    "syntax_errors": 0
+  },
+  "rescan_generation": {
+   "added_this_generation": [
+    "solve_check.py"
+   ],
+   "generator": "tools/census_rescan.py v1",
+   "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
   }
  },
  "files": [
@@ -12370,6 +12377,149 @@
    },
    "selftest_flag": true,
    "selftest_token_face": true
+  },
+  {
+   "name": "solve_check.py",
+   "bytes": 42479,
+   "sha256": "615fc591cd49da1bb05a18f39c07a16ca47afe61ed7118fd9bfd5cac01dbd0d6",
+   "lines": 1055,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 59,
+    "head": "solve_check.py - the SOLVE entry-gate checker and draft-card minter\n(check-only plus one caller-named card-draft write).\n\nPurpose.  One mechanical pre-triage pass over a SOLVE report (the\n  \"solution-first\" board comment exported as markdown, format draft\n  v1 20261130) before the coordinator spends a human\n  triage minute on it.  Five checks, in the draft's order:\n  C1 seven-field completeness (the SOLVE title line plus the six body\n     labels 症状/证据/根因/修复/验证/蒸馏; every missing field is listed\n     item by item, never summarized away);\n  C2 evidence-section command word-faces (the draft's repr"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "SOLVE entry-gate checker and draft-card minter (five checks, one caller-named card write)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--report"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "the SOLVE report markdown path"
+      }
+     },
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root supplying the live roster (default: cwd)"
+      }
+     },
+     {
+      "flags": [
+       "--emit-card"
+      ],
+      "kwargs": {
+       "dest": "emit_card",
+       "default": null,
+       "help": "draft the ENG-<slug>.md skeleton into this directory (the promote-inbox landing is the caller's argument)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "default": null,
+       "help": "write the rocqwash-solve-check/1 report to this caller-owned path"
+      }
+     },
+     {
+      "flags": [
+       "--pr-net"
+      ],
+      "kwargs": {
+       "action": "store_true"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the five embedded vectors against temp fixtures"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--emit-card",
+     "--json",
+     "--pr-net",
+     "--repo",
+     "--report",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "ast",
+     "datetime",
+     "hashlib",
+     "io",
+     "json",
+     "os",
+     "re",
+     "shutil",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "urllib"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [
+     "urllib"
+    ],
+    "adjacent_imports": [],
+    "literal_face": [
+     "https://api.github.com/repos/%s/%s/pulls/%s"
+    ],
+    "subprocess_bridge_suspect": true,
+    "zero_network": false,
+    "git_subprocess_network_face": {
+     "present": true,
+     "tokens": [
+      "git"
+     ]
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 5,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/solve_check.py [--report] [--repo] [--emit-card] [--json] [--pr-net] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "source_fetch.py",
