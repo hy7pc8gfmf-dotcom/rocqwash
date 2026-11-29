@@ -4,7 +4,7 @@ titleZh: >-
   背靠背两次写盘让 mtime 严格比较成为概率性抖动
 titleEn: >-
   Back-to-back fixture writes make mtime strictness a flake
-tags: [testing, filesystem, flakiness]
+tags: [face:verify_vo, testing, filesystem, flakiness]
 type: tool-lesson
 related-skill: null
 provenance:

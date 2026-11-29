@@ -4,7 +4,7 @@ titleZh: >-
   逐字节相同先继承证书，再考虑复验
 titleEn: >-
   Inherit certificates on byte identity before re-verifying
-tags: [verification, inheritance, md5]
+tags: [face:verify_vo, verification, inheritance, md5]
 type: process-discipline
 related-skill: cw-ci-sop
 provenance:

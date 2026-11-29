@@ -4,7 +4,7 @@ titleZh: >-
   五项语言检查与以登记为准的豁免制
 titleEn: >-
   Five language gates with a registration-based exemption system
-tags: [language-gates, deliverables]
+tags: [face:ai_flavor_detect, face:norm_lint, face:doc_lint, language-gates, deliverables]
 type: process-discipline
 related-skill: cw-crossline-assets
 provenance:

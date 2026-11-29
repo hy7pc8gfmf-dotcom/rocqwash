@@ -4,7 +4,7 @@ titleZh: >-
   重件拆成叶子面，逐叶独立证书并行推进
 titleEn: >-
   Split heavy pieces into leaf faces with per-leaf certificates
-tags: [methodology, scheduling, splitting, parallelism]
+tags: [face:abl1_4b_compile, face:verify_vo, methodology, scheduling, splitting, parallelism]
 type: methodology
 related-skill: cw-dispatch-protocol
 provenance:

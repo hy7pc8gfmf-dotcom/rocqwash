@@ -5,7 +5,7 @@
 
 Purpose.  Spawn the expanded MCP stdio server as a child process and drive
   one newline-delimited JSON-RPC session line by line, asserting the
-  68-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
+  69-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
   the engine-body ticket's three capabilities (graduated from
   docs/drafts/mcp-tool-specs-engine-body.md by the integration agent), the
   symbiosis ticket's one read-only capability (symbiosis_status, a
@@ -78,12 +78,13 @@ Interface.  `python3 tests/t_mcp_face.py` (rostered in tests/run_tests.sh
 Probes (zero network; probes 1-6 run one session in order, probe 7 is a
   separate --help invocation, probe 4h a separate child session with the
   two ROCWASH toolchain keys stripped, probes 8-9 separate allow-net
-  sessions of the same child shape, and probe 13 two temp-port loopback
+  sessions of the same child shape, probe 13 two temp-port loopback
   HTTP child servers whose environment carries the token gate and pins
-  the intake directory and the upload ledger at temporary paths):
+  the intake directory and the upload ledger at temporary paths, and
+  probe 14 a separate child session over a temporary receipts fixture):
   1  initialize -> protocolVersion echo plus serverInfo name rocqwash-mcp
   2  notifications/initialized -> no response line
-  3  tools/list -> exactly the 68 expected names in registration order,
+  3  tools/list -> exactly the 69 expected names in registration order,
      each with a description and a closed-object inputSchema; plus the
      micro-ticket schema-face vectors over three faces (schema-only):
      exp_append carries the optional actor string
@@ -133,10 +134,19 @@ Probes (zero network; probes 1-6 run one session in order, probe 7 is a
      4h anchor_guard {"selftest": true} on a separate child session
         whose environment has ROCWASH_ROCQ and ROCWASH_COQCHK removed
         -> the honest skip face: isError true carrying "exit code: 111"
-        and the "SKIP:" line (the toolchain tier unconfigured, rc 111
+         and the "SKIP:" line (the toolchain tier unconfigured, rc 111
         honest skip deterministic on any host; the anchor-guard
         registration increment's face vector; zero network, the child
         writes only its own removed temporary directory)
+  14 usage_audit live spot (the usage-audit registration increment's
+     face vector, one separate child session, everything on temporary
+     fixtures): usage_audit {"scan": <tmp receipts dir>, "repo": REPO}
+     -> exit code: 0 with the rocqwash-usage-audit/1 CONSUMED verdict,
+     the roster triple, the scenario-C hit, and the four present
+     propositions; the rc-1 form (a missing scan object) and the rc-9
+     form (a missing repo root) surface as isError true with the exit
+     code named in the text (zero network, the child writes only its
+     own removed temporary directory)
   5  default deny -> tools/call net_probe returns isError true and names
      ROCQWASH_MCP_ALLOW_NET (the env is removed from the child); the
      same deny face is asserted for claim_watch (probe 5b), the net-gated
@@ -387,6 +397,14 @@ EXPECTED_TOOLS = [
     # failed finish is FAIL and never a false PASS, the never-started /
     # cancelled states are NOT-RUN, never mixed with failed)
     "tasks_create", "tasks_status", "tasks_cancel", "tasks_result",
+    # the usage-audit registration increment (one read-only
+    # sticky-consumption face over the landed tools/usage_audit.py: the
+    # receipt/workflow mcp__rocqwash__ word-face extraction, the law-2
+    # not-applicable registration sections, the live-roster
+    # classification (TOOL_SPECS AST joined with docs/census-tools.json),
+    # the five-scenario coverage table, and the stickiness four
+    # propositions; zero network, ungated)
+    "usage_audit",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -1839,7 +1857,7 @@ def main():
     # the intake directory and the upload ledger pinned at temporary
     # paths; zero network beyond 127.0.0.1, zero repository bytes).  The
     # roster stays untouched: the face is HTTP-only and adds zero MCP
-    # tools, asserted by probe 3's unchanged 68-name list and by the
+    # tools, asserted by probe 3's unchanged 69-name list and by the
     # server selftest V11.
     u_tmp = tempfile.mkdtemp(prefix="t_mcp_face_upload_")
     try:
@@ -2192,6 +2210,131 @@ def main():
         fails.append("probe4h anchor_guard exit 111 + SKIP honest-skip "
                      "face missing\n%s" % h2_text)
 
+    # Probe 14: the usage-audit live spot (the usage-audit registration
+    # increment's face vector, one separate child session, everything on
+    # temporary fixtures; zero network, the child writes only its own
+    # removed temporary directory).  u-a the rc-0 form: one temp receipts
+    # dir with a hit-form receipt (a tree_audit word-face plus the
+    # exp_append ledger line with actor and batch) scanned against the
+    # repository roster -> exit code: 0 and the rocqwash-usage-audit/1
+    # CONSUMED verdict with the roster triple, the scenario-C hit, and
+    # all four propositions present.  u-b the rc-1 form: a missing scan
+    # object -> isError true naming exit code: 1.  u-c the rc-9 form: a
+    # missing repo root -> isError true naming exit code: 9.
+    ua_dir = tempfile.mkdtemp(prefix="t_mcp_face_usage_audit_")
+    try:
+        ua_receipts = os.path.join(ua_dir, "receipts")
+        os.mkdir(ua_receipts)
+        with open(os.path.join(ua_receipts, "receipt-hit.md"), "w",
+                  encoding="utf-8", newline="\n") as h:
+            h.write("# fixture receipt\n\n"
+                    "ran: mcp__rocqwash__tree_audit --root .\n"
+                    "bookkeeping row: mcp__rocqwash__exp_append "
+                    "actor=desk-fixture batch=wave-fixture\n")
+        ua_requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {"name": "t_mcp_face"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "usage_audit",
+                        "arguments": {"scan": ua_receipts,
+                                      "repo": REPO}}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+             "params": {"name": "usage_audit",
+                        "arguments": {"scan": os.path.join(
+                            ua_dir, "no-such.md"),
+                            "repo": REPO}}},
+            {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+             "params": {"name": "usage_audit",
+                        "arguments": {"scan": ua_receipts,
+                                      "repo": os.path.join(
+                                          ua_dir, "no-such-repo")}}},
+        ]
+        ua_payload = "".join(
+            json.dumps(r) + "\n" for r in ua_requests)
+        ua_run = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+            input=ua_payload.encode("utf-8"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=REPO, env=_child_env(), timeout=120,
+        )
+        ua_lines = []
+        for raw in ua_run.stdout.decode("utf-8",
+                                        errors="replace").splitlines():
+            raw = raw.strip()
+            if raw:
+                ua_lines.append(json.loads(raw))
+        ua2 = _by_id(ua_lines, 2)
+        ua2_text = _result_text(ua2)
+        if not ua2 or ua2.get("result", {}).get("isError"):
+            fails.append("probe14 usage_audit hit form should not be an "
+                         "error\n%s" % ua2_text)
+        elif "exit code: 0" not in ua2_text \
+                or "rocqwash-usage-audit/1" not in ua2_text:
+            fails.append("probe14 usage_audit exit 0 + report schema face "
+                         "missing\n%s" % ua2_text)
+        else:
+            ua_body = None
+            try:
+                ua_body = json.loads(ua2_text.split("exit code: 0", 1)[1])
+            except ValueError as exc:
+                fails.append("probe14 usage_audit text after the exit "
+                             "header should be one JSON object (%s)\n%s"
+                             % (exc, ua2_text[:200]))
+            if ua_body is not None:
+                if ua_body.get("verdict") != "CONSUMED" \
+                        or ua_body.get("unknown_faces") != [] \
+                        or ua_body.get("red") != []:
+                    fails.append("probe14 usage_audit verdict face drifted "
+                                 "(CONSUMED, no unknown, no red)\n%s"
+                                 % json.dumps(ua_body)[:300])
+                roster = ua_body.get("roster") or {}
+                if roster.get("tool_specs") != len(EXPECTED_TOOLS):
+                    fails.append("probe14 usage_audit roster.tool_specs "
+                                 "should equal the live roster size %d\n%s"
+                                 % (len(EXPECTED_TOOLS),
+                                    json.dumps(roster)))
+                scen_c = (ua_body.get("scenarios") or {}).get("C") or {}
+                if scen_c.get("hit") != ["exp_append"] \
+                        or scen_c.get("missing") != ["ledger_sync"]:
+                    fails.append("probe14 usage_audit scenario-C coverage "
+                                 "face drifted\n%s" % json.dumps(scen_c))
+                stick = ua_body.get("stickiness") or {}
+                if sorted(stick.keys()) != ["p1_ledger_line",
+                                            "p2_exp_append", "p3_actor",
+                                            "p4_batch"] \
+                        or not all(v.get("present")
+                                   for v in stick.values()):
+                    props = {k: v.get("present") for k, v in
+                             stick.items()}
+                    fails.append("probe14 usage_audit stickiness four "
+                                 "propositions should all be present on "
+                                 "the hit fixture\n%s" % json.dumps(props))
+        ua3 = _by_id(ua_lines, 3)
+        ua3_text = _result_text(ua3)
+        if not ua3 or not ua3.get("result", {}).get("isError") \
+                or "exit code: 1" not in ua3_text:
+            fails.append("probe14 usage_audit missing scan object should "
+                         "be isError true with exit code: 1\n%s"
+                         % ua3_text)
+        ua4 = _by_id(ua_lines, 4)
+        ua4_text = _result_text(ua4)
+        if not ua4 or not ua4.get("result", {}).get("isError") \
+                or "exit code: 9" not in ua4_text:
+            fails.append("probe14 usage_audit missing repo root should be "
+                         "isError true with exit code: 9\n%s" % ua4_text)
+        if ua_run.returncode != 0:
+            fails.append("probe14 the server process should exit 0 on "
+                         "stdin EOF, got %d" % ua_run.returncode)
+        if "Traceback" in ua_run.stderr.decode("utf-8", errors="replace"):
+            fails.append("probe14 the server stderr carries a traceback\n%s"
+                         % ua_run.stderr.decode("utf-8",
+                                                errors="replace")[-500:])
+    finally:
+        shutil.rmtree(ua_dir, ignore_errors=True)
+
     # Probe 10: the M-U async-task live spot (one interactive session; the
     # task registry lives in the server process, so the create -> poll ->
     # result walk stays inside one session).  Burst: one generic task on
@@ -2528,8 +2671,8 @@ def main():
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (13 probe groups, "
-                     "%d capabilities, 20 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (14 probe groups, "
+                     "%d capabilities, 23 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 

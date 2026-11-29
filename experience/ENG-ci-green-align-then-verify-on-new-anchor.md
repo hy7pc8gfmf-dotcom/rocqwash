@@ -4,7 +4,7 @@ titleZh: >-
   云端检查全绿后立即对齐并基于新锚点复验
 titleEn: >-
   On CI green, align and verify against the new anchor immediately
-tags: [ci, alignment, git]
+tags: [face:pushci_status, face:repo_sync_status, ci, alignment, git]
 type: process-discipline
 related-skill: cw-ci-sop
 provenance:

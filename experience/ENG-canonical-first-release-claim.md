@@ -4,7 +4,7 @@ titleZh: >-
   认领题目先核对主干已落内容，再动工
 titleEn: >-
   Check what already landed before claiming a topic
-tags: [process, claiming, github-api]
+tags: [face:release_chain, face:repo_sync_status, process, claiming, github-api]
 type: process-discipline
 related-skill: null
 provenance:

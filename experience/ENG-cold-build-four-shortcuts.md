@@ -4,7 +4,7 @@ titleZh: >-
   一次冷编之后，重跑可走四条加速通路
 titleEn: >-
   After one cold build, four acceleration paths apply on re-runs
-tags: [methodology, build, verification]
+tags: [face:abl1_4b_compile, face:verify_vo, methodology, build, verification]
 type: methodology
 related-skill: coq-toy-replacement
 provenance:

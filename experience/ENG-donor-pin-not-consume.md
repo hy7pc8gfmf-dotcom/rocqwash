@@ -4,7 +4,7 @@ titleZh: >-
   外部携公理供体只钉接口，绝不进证明消费
 titleEn: >-
   Pin external axiom-carrying donors; never consume them in proofs
-tags: [coq, axioms, interface]
+tags: [face:axiom_guard, face:statement_probes, coq, axioms, interface]
 type: methodology
 related-skill: coq-toy-replacement
 provenance:

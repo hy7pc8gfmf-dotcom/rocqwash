@@ -4,7 +4,7 @@ titleZh: >-
   CI 绿监视脚本三种退出状态，各有各的下一步
 titleEn: >-
   CI green sentinel: three exit states, each with its own move
-tags: [ci, sentinel, scripting]
+tags: [face:sentinel_status, face:pushci_status, ci, sentinel, scripting]
 type: tool-lesson
 related-skill: cw-ci-sop
 provenance:

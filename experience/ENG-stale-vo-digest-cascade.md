@@ -4,7 +4,7 @@ titleZh: >-
   旧 .vo 的陈旧是摘要级联，由装载器报错驱动修复
 titleEn: >-
   Stale .vo staleness is a digest cascade driven by the loader error
-tags: [coq, build, caching]
+tags: [face:verify_vo, face:abl1_4b_compile, coq, build, caching]
 type: tool-lesson
 related-skill: coq-toy-replacement
 provenance:

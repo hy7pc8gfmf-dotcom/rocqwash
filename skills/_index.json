@@ -1,6 +1,6 @@
 {
  "schema": "rocqwash.skills.index/1",
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "spectrum": {
   "note": "workorder spectrum is called an eight-lineage map but only seven lineage names are documented (diagnosis/washing/audit/minting/certification/operations/documentation); the eighth name is not documented in the feed and is registered as missing, not guessed",
   "lineages": [
@@ -223,6 +223,51 @@
     "batch": "M-U16-canon-first"
    },
    "path": "skills/cw-wf-dispatch/SKILL.md"
+  },
+  {
+   "name": "rocqwash-mcp-calling",
+   "summaryZh": "rocqwash 工具面的 MCP 调用入口技能（黏性①入口附着本体）：两调知全貌（capability_index mode=summary ＋ skills_get 本技能）、五场景路由表给正典面名（含内建读面、task 慢车道、elicitation 闸与 HTTP upload 进料口）、三执行律（席内实弹必 MCP／不适用登记／fail-loud）与黏性环（用→exp_append 记账→gap_cluster 产票→usage_audit 验消费）；本文件不写任何名册计数，面名以活读数为准。",
+   "summaryEn": "Entry skill for calling rocqwash tool faces through MCP: two calls know the whole picture (capability_index in summary mode plus skills_get on this skill), a five-scenario routing table of canonical face names (builtin read faces, the async task slow lane, the elicitation gate, the HTTP upload intake), three execution laws (live calls ride MCP, non-applicable registration, fail loud), and the sticky loop (use, record via exp_append, ticket via gap_cluster, verify consumption via usage_audit). The file carries no roster count; the live reading governs.",
+   "governs": [
+    {
+     "lineage": "diagnosis",
+     "zh": "诊断"
+    },
+    {
+     "lineage": "washing",
+     "zh": "洗证"
+    },
+    {
+     "lineage": "audit",
+     "zh": "审计"
+    },
+    {
+     "lineage": "minting",
+     "zh": "铸造"
+    },
+    {
+     "lineage": "certification",
+     "zh": "认证"
+    },
+    {
+     "lineage": "operations",
+     "zh": "运维"
+    },
+    {
+     "lineage": "documentation",
+     "zh": "文档"
+    }
+   ],
+   "governsNote": "全谱系入口附着（黏性①）：本技能为 rocqwash 工具面调用入口，覆盖 spectrum 在册全部七个谱系；第八谱系名未在 feed 记载，按本索引 spectrum 注记登记缺失，不猜测。",
+   "version": "1.0.0",
+   "updated": "2026-11-29",
+   "source": {
+    "origin": "account-skills",
+    "account": "rocqwash-mcp-calling",
+    "accountUpdated": "2026-11-29",
+    "batch": "M-U16-canon-first"
+   },
+   "path": "skills/rocqwash-mcp-calling/SKILL.md"
   }
  ]
 }

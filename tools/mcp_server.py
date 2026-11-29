@@ -245,8 +245,12 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # root (env ROCQWASH_MEMORY_ROOT, else tests/fixtures/memory), served
 # in-process by the shared dispatcher, every payload passing the
 # serve-time credential scan (a hit is the typed CREDENTIAL-SCAN-REFUSAL
-# error result).
-SELFTEST_ROSTER_COUNT = 68
+# error result), plus the usage-audit registration increment (one
+# read-only sticky-consumption face over the landed
+# tools/usage_audit.py: the receipt/workflow word-face, not-applicable
+# section, live-roster, five-scenario, and stickiness audit; zero
+# network, ungated).
+SELFTEST_ROSTER_COUNT = 69
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -3977,6 +3981,47 @@ TOOL_SPECS = [
             "typed TASK-UNKNOWN-ID refusal (-32602)."
         ),
     },
+    # ---- the usage-audit registration increment (one read-only
+    # sticky-consumption face over the landed tools/usage_audit.py: the
+    # dispatch-law consumption audit of receipts and workflow markdown --
+    # the mcp__rocqwash__ word-face hits, the law-2 not-applicable
+    # registration sections, the live-roster classification, the
+    # five-scenario coverage table, and the stickiness four propositions;
+    # zero network, the only write is the caller-named --json path)
+    {
+        "name": "usage_audit",
+        "kind": "cli",
+        "cli": os.path.join("tools", "usage_audit.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("scan", "--scan"),
+            ("repo", "--repo"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "scan": {"type": "string", "description": "receipt/workflow .md file or directory of .md files to scan; a missing scan object is the CLI exit 1, never an empty report; CLI flag --scan"},
+                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS joined with docs/census-tools.json); default the server's ROCWASH_HOME working directory; a missing root or roster source is the CLI exit 9; CLI flag --repo"},
+                "selftest": {"type": "boolean", "description": "run the six frozen fixture vectors (the hit form, the not-applicable-registered form, the zero-hit form, the unknown-face RED row, the rc-1 missing scan object, the rc-9 missing repo path) on private temporary directories; zero network; CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "Sticky-consumption audit face (tools/usage_audit.py, schema "
+            "rocqwash-usage-audit/1): one read-only pass over a receipt or "
+            "workflow markdown extracting every mcp__rocqwash__<face> "
+            "word-face hit, counting the not-applicable registration "
+            "sections (dispatch law 2), classifying every hit against the "
+            "live roster (TOOL_SPECS AST joined with docs/census-tools.json), "
+            "rendering the five-scenario coverage report (frozen groups "
+            "A-E, per group the hit faces and the missing faces), and "
+            "checking the stickiness four propositions (the exp_append "
+            "ledger line with its actor and batch values).  Unknown faces, "
+            "stale scenario-table names, and unreadable scan files are "
+            "loud RED rows in the report, never a silent skip.  Zero "
+            "network; the only write is the caller-named --json path."
+        ),
+    },
 ]
 
 TOOLS_BY_NAME = {spec["name"]: spec for spec in TOOL_SPECS}
@@ -4690,7 +4735,8 @@ def _selftest():
     read-face registration increment of six: skills_list, skills_get,
     exp_list, exp_get, memory_list, memory_get, plus the M-U async-task
     registration increment of four: tasks_create, tasks_status,
-    tasks_cancel, tasks_result), the
+    tasks_cancel, tasks_result, plus the usage-audit registration
+    increment of one: usage_audit), the
     same freeze discipline as EXPECTED_TOOLS in tests/t_mcp_face.py; a
     roster change re-freezes both.
     """

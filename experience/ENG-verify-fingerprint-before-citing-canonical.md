@@ -4,7 +4,7 @@ titleZh: >-
   引用单源正本前先实测指纹
 titleEn: >-
   Re-measure the fingerprint before citing a single-source canonical
-tags: [process, single-source, integrity]
+tags: [face:uplink_verify, process, single-source, integrity]
 type: process-discipline
 related-skill: cw-crossline-assets
 provenance:
