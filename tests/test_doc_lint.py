@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_doc_lint.py — minimal selftest shell for tools/doc_lint.py (rocqwash tests/).
+"""test_doc_lint.py - minimal selftest shell for tools/doc_lint.py (rocqwash tests/).
 
 Purpose.  Wire the docs-vs-implementation consistency three-check tool
   (schema rocqwash-doclint/1) into the suite entry point (tests/run_tests.sh,

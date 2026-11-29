@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_wash_engine.py — wash/wash_engine.py 通用逐件洗引擎自测（rocqwash tests/）。
+"""test_wash_engine.py - wash/wash_engine.py 通用逐件洗引擎自测（rocqwash tests/）。
 
 与 tests/test_wash_fixture.py（测战役件 _abl1_wash.py·模块导入＋ROOT 补丁）平行：
 本测经 subprocess 走 wash_engine.py 真实 argv CLI（通用件无硬编码路径·无需补丁），

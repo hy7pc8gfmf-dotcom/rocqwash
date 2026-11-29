@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""test_erasure_classifier.py — regression coverage for
+"""test_erasure_classifier.py - regression coverage for
 verify/erasure_classifier.py.
 
 Vectors:
   1. classifier selftest (in-memory vectors: six clusters, coq_ prefix
-     forms, premise positions, multi-line inner-component stations) — rc 0.
+     forms, premise positions, multi-line inner-component stations) - rc 0.
   2. synthetic interface: conclusion clusters fire only on whole-conclusion
      erasures; inner-component positions stay advisory "other" with a
      name-pattern hint; a typed val is never a station.

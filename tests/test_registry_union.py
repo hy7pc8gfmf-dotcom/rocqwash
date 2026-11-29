@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_union.py — self-test for tools/registry_union.py (tests/)
+"""test_registry_union.py - self-test for tools/registry_union.py (tests/)
 
 Purpose.  Nine-section external test of the registry union tool: the tool
 contract must stay green and any regression must fail loud, using read-only
@@ -333,7 +333,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/9] %-14s OK — %s" % (n, name, note))
+            print("  [%d/9] %-14s OK - %s" % (n, name, note))
         print("TEST-REGISTRY-UNION PASS: 9/9 节全过")
         return 0
     except AssertionError as e:

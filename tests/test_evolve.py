@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_evolve.py — tests/ suite adapter for tools/evolve.py.
+"""test_evolve.py - tests/ suite adapter for tools/evolve.py.
 
 Purpose.  Brings the autonomous evolution engine (harvest→derive→draft,
   draft-only, human-review-gated) into the suite entry and adds usage-face

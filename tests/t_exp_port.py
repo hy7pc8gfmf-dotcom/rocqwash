@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""t_exp_port.py — tests/ suite shell for tools/exp_port.py.
+"""t_exp_port.py - tests/ suite shell for tools/exp_port.py.
 
 Purpose.  Hook the experience-bus port into the tests/ suite and smoke its
   usage face; the port's own fixture vector group (append/idempotent seen
@@ -78,7 +78,7 @@ def main():
     if rc != 9:
         fails.append("check3 query on an absent ledger should exit 9, got %d" % rc)
 
-    # Check 4: copy dry-run — a temporary copy of the repo ledger face;
+    # Check 4: copy dry-run - a temporary copy of the repo ledger face;
     # the port reports a would-be id and the copy stays byte-identical.
     tmp = tempfile.mkdtemp(prefix="t_exp_port_copy_")
     try:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_regen.py — tests/ suite shell for tools/registry_regen.py.
+"""test_registry_regen.py - tests/ suite shell for tools/registry_regen.py.
 
 Purpose.  Hook the contribution registration-row regenerator into the
   tests/ suite and smoke its usage face; the regenerator's own fixture

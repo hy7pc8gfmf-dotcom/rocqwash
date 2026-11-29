@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_fix_anchor.py — tests/ suite shell + anchor-face oracle
+"""test_registry_fix_anchor.py - tests/ suite shell + anchor-face oracle
 vectors for tools/registry_fix.py (REANCHOR class).
 
 Purpose.  Hook the registry fix-plan executor into the tests/ suite next to

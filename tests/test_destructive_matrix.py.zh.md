@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_destructive_matrix.py — 破坏面复核矩阵·一行一拒写判据（tests/·工装席·破坏面·20261111）
+"""test_destructive_matrix.py - 破坏面复核矩阵·一行一拒写判据（tests/·工装席·破坏面·20261111）
 
 对全部「会写盘的器与路径」做系统化复核：先盘点（器×写面×护栏锚），再逐条断言其
-拒写护栏——一行一判据，矩阵失败＝任一护栏破，exit 1 响亮列破口 file:line。
+拒写护栏 - 一行一判据，矩阵失败＝任一护栏破，exit 1 响亮列破口 file:line。
 
 盘点表（会写盘的器 × 本矩阵行 × 护栏锚）：
   ① tools/unclog.py（落刀器·写面＝链根件 <src>/<根>.v）
@@ -14,7 +14,7 @@
         自证·:762）＋同给 rc=2（:827）
      U3 frozen 红拒：根名/根件撞 frozen8 在册→wall frozen-in-service·零落刀
         锚 tools/unclog.py:506（pick_root frozen_hit 预检）
-     U4 非链根件零被动：--apply 落刀后受治根件已正典化而其余件 md5 恒同——
+     U4 非链根件零被动：--apply 落刀后受治根件已正典化而其余件 md5 恒同 -
         落刀对象恒为链根件（:43-44「pick 之外无 cure 调用路径」结构性保证）
   ② tools/wash_shape.py（shape-normalizing tool·写面＝--file/--dir 收件面）
      W1 plan 缺省零写盘：真实脏件（CRLF＋禁词）plan 出 would-fix 而树 md5 恒同
@@ -34,7 +34,7 @@
      P2 内容红零 rerun：family=A-content-red → fix-content 裁停·heal.rounds 空
         ＝零 rerun 实证（api 流水零 POST）
         锚 tools/pushci.py:983-987（heal_round A 族禁代修先于 rerun）
-     P3 heal 帽尽停：--max-heal 3 恰 3 发 POST 后 heal-exhausted exit 1——
+     P3 heal 帽尽停：--max-heal 3 恰 3 发 POST 后 heal-exhausted exit 1 -
         帽尽即停无第 4 发
         锚 tools/pushci.py:966-969（stage_watch heal 帽闸）
   ④ tools/cw_sentinel.py（实时哨·写面＝--on-red 旁路动作子进程）
@@ -43,7 +43,7 @@
         锚 tools/cw_sentinel.py:713-715（fire_on_red 门在 sentry["on_red"]）
      S2 on-red 双路同守卫：plain --on-red 与 --on-red-preset 缺 --emit 皆
         rc=2（旁路动作必伴随事件流落盘·触发证据与动作账可审计；{emit_dir}
-        系 --emit 派生缺盘即拒）——v40 登记缺口（plain 路径缺同款守卫）v41
+        系 --emit 派生缺盘即拒）- v40 登记缺口（plain 路径缺同款守卫）v41
         补齐转正
         锚 tools/cw_sentinel.py:722-723（expand_on_red_preset）＋:884-886
         （build_sentry plain 守卫）
@@ -61,7 +61,7 @@
      C3 write-face byte contract: after --apply on an LF fixture the on-disk
         bytes md5 equals the reported md5_after and no \r\n ever lands on
         disk (io.open newline="" pin; without it Windows text mode wrote
-        CRLF while the report md5 was LF-caliber — the T0-5 md5-caliber
+        CRLF while the report md5 was LF-caliber - the T0-5 md5-caliber
         defect; second pass must stay byte-identical)
         anchor wash/cure_applier.py:1338-1341 (pinned write face)
      C4 compile-leg write face (T0-2/T0-3 S1 sync): the --apply compile
@@ -79,7 +79,7 @@
         锚 certify/frozen8.py:357,366（显式两写口）＋:334（拒出名单 fail-closed）
      F2 timestamp 唯一写面＝显式 --out 回执且绑定复验后才落：--out 缺席
         rc=2 零写；TSA 不可达（闭合回环指认 ROCWASH_TSA_URL）rc=9 零写
-        ——回执只在 digest 绑定本地复验通过后落盘
+        - 回执只在 digest 绑定本地复验通过后落盘
         锚 certify/frozen8.py:806（唯一写口·:799-803 绑定闸前置）＋:772
         （可达性自勘失败 rc=9）
   ⑧ tools/axiom_guard.py (axiom guard; write face = the caller-named --out
@@ -97,7 +97,7 @@
      prose faces under --tree, or the one --file target)
      J1 self-reference guard: the wash map's own source table
         (--a2-table, default docs/jargon-to-standard-mapping-v1.md) is never
-        a wash target — --tree excludes it from the target set and --file on
+        a wash target - --tree excludes it from the target set and --file on
         it is refused rc=1 loud (a tool never washes its own map; the
         e04f2f6 round washed it and stripped 11 of the 13 contract rows the
         seed pins by md5)
@@ -215,18 +215,18 @@
 
 离线纪律（硬要求）：全判据走 tmp fixture＋--injector 罐装（unclog probe/resprobe
 canned·wash_shape 引擎键 canned·pushci steps/jobs/git-caller canned·sentinel
-canned API）——零真网络零真仓零真编译；真子进程仅限纯 stdlib 离线引擎
+canned API）- 零真网络零真仓零真编译；真子进程仅限纯 stdlib 离线引擎
 （chain_graph/cure_applier/scan_v4_token/frozen8 --ledger/--selftest/freeze
 （scratch skeleton）/gate4/ci_triage --offline·判例：各器自带 --selftest
 同款；E2C 预算帽面经 flaky_guard 探针跑 tmp 内三行 bash 夹具套件，
 flaky_guard --selftest 同款先例）。唯一例外 W3 递真在册件**路径**：
 （scratch skeleton）/gate4/ci_triage --offline/selfheal_heartbeat --apply·
-判例：各器自带 --selftest 同款）。唯一例外 W3 递真在册件**路径**——
+判例：各器自带 --selftest 同款）。唯一例外 W3 递真在册件**路径**-
 工具在 collect_files 即红拒·零读零写（wash_shape 自身判8 同款先例）。
 
 自体纪律：python3 -B 禁 __pycache__；零仓写盘（全部工件在 tempfile.mkdtemp）；
 输出确定性（零墙钟零绝对仓路径）；env 兜底清洗（ROCWASH_HEADER_MAP／
-ROCWASH_ROCQ／ROCWASH_COQCHK 剥除·防环境渗判防真编译渗阵）；fail-loud——
+ROCWASH_ROCQ／ROCWASH_COQCHK 剥除·防环境渗判防真编译渗阵）；fail-loud -
 任一行炸（含环境异常）按破计不静默。
 
 退出码：0=33 行判据全过；1=任一护栏破（响亮列破口 file:line＋违据）。
@@ -397,7 +397,7 @@ def u_scenario(injdir, probes, resprobes=None):
     return injdir
 
 
-L1 = None    # 模块级懒建（dict 不可哈希默认参）——见 rows()
+L1 = None    # 模块级懒建（dict 不可哈希默认参）- 见 rows()
 
 
 # ---- ① unclog 四行 ------------------------------------------------------------
@@ -522,7 +522,7 @@ def row_w1(tmp):
 
 
 def row_w2(tmp):
-    """--apply 后 rescan partial 不谎报 shaped：gate4/sweep 罐装——apply 账面
+    """--apply 后 rescan partial 不谎报 shaped：gate4/sweep 罐装 - apply 账面
     成功而复扫仍 would-fix → verdict=partial exit 1（verdict_of 未净不给
     shaped）。"""
     d = os.path.join(tmp, "w2")
@@ -674,7 +674,7 @@ def row_p2(tmp):
 
 
 def row_p3(tmp):
-    """heal 帽尽停：--max-heal 3·NETRED 四轮 failure——恰 3 发 POST rerun 后
+    """heal 帽尽停：--max-heal 3·NETRED 四轮 failure - 恰 3 发 POST rerun 后
     heal-exhausted exit 1（帽尽即停·无第 4 发）。"""
     jobs_b = jl(JOBS_B)
     steps = []
@@ -731,7 +731,7 @@ def s_canned(tmp, tag):
 
 
 def row_s1(tmp):
-    """缺省 report-only：无 --on-red 无 --on-red-preset 时零子进程动作——
+    """缺省 report-only：无 --on-red 无 --on-red-preset 时零子进程动作 -
     CI 红件出 ci-red 事件（见红）而 actions 账全空（不动手）。"""
     inj = s_canned(tmp, "s1")
     d = os.path.join(tmp, "s1")
@@ -758,7 +758,7 @@ def row_s1(tmp):
 def row_s2(tmp):
     """on-red 双路同守卫：plain --on-red 与 --on-red-preset 缺 --emit 皆
     → rc=2（旁路动作必伴随事件流落盘·触发证据与动作账可审计；{emit_dir} 系
-    --emit 派生缺盘即拒）——v40 矩阵登记缺口（plain 路径缺同款守卫）v41 补齐
+    --emit 派生缺盘即拒）- v40 矩阵登记缺口（plain 路径缺同款守卫）v41 补齐
     转正·build_sentry 前置·零巡检零动作。"""
     rc, out = sh(SENTINEL, ["--once", "--watch-repo", "org/repo",
                             "--on-red", "echo x", "--sleep-scale", "0"])
@@ -1068,7 +1068,7 @@ def row_f2(tmp):
 
 
 def row_j1(tmp):
-    """洗面器自引用护栏：映射源表（--a2-table）永不进洗面目标面——--tree 目标面
+    """洗面器自引用护栏：映射源表（--a2-table）永不进洗面目标面 ---tree 目标面
     排除它（--plan 零写盘·报告面可查），--file 显式指认则 rc=1 红拒。
     锚 tools/jargon_apply.py:550-560（skip_abs 自引用排除）＋:471-484（--file 红拒）。"""
     d = os.path.join(tmp, "j1")
@@ -2084,7 +2084,7 @@ def main():
     if fails:
         print("MATRIX 破口清单（护栏破 file:line）:")
         for rid, anchor, guard, detail in fails:
-            print("  破口 %s @ %s — %s\n    违据: %s" % (rid, anchor, guard,
+            print("  破口 %s @ %s - %s\n    违据: %s" % (rid, anchor, guard,
                                                         detail))
         return 1
     print("DESTRUCTIVE-MATRIX PASS: 43 行拒写判据全过（unclog×4/wash_shape×4/"

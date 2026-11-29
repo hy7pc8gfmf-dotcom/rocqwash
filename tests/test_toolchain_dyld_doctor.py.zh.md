@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_toolchain_dyld_doctor.py — tools/toolchain_dyld_doctor.py 最小自测壳（tests/·
+"""test_toolchain_dyld_doctor.py - tools/toolchain_dyld_doctor.py 最小自测壳（tests/·
 20261111 集成席四工具波挂接）
 
 dyld 工具链断链诊断器挂接件：诊断器自带 --selftest 全链离线向量组（otool 样例

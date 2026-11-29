@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_union.py — tools/registry_union.py 自测（tests/·20261110 实战
+"""test_registry_union.py - tools/registry_union.py 自测（tests/·20261110 实战
 手术工具化轮·20261111）
 
 注册册 union 手术器九节判：
@@ -8,7 +8,7 @@
   2 coq 夹具组  coq_base/main/branch 三件套 union：main 6＋unique 2＝union 8·
                 `-Q . ""` 旗标行保全·路径键（Deep/BrNew2.v→BrNew）去扩展名
   3 陷阱夹具组  order_trap 三件套：#40 世系同名不同形（C40 基线形 vs main 重锚
-                形）对 merge-base 判非独有必过滤——union 6＝main 4＋BrNew×2，
+                形）对 merge-base 判非独有必过滤 - union 6＝main 4＋BrNew×2，
                 C40 行不重插（若误对 main 提取即 A2 炸，正道零炸）
   4 重锚冻结向  anchor_src/C40.v 实件 md5 前 8＝1414cddb 冻结·保序号重写
                 #R40-deadbeef→#R40-1414cddb·缺件（MainAdd）与不在全表（Ghost）
@@ -325,7 +325,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/9] %-14s OK — %s" % (n, name, note))
+            print("  [%d/9] %-14s OK - %s" % (n, name, note))
         print("TEST-REGISTRY-UNION PASS: 9/9 节全过")
         return 0
     except AssertionError as e:

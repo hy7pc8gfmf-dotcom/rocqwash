@@ -1,5 +1,5 @@
 #!/bin/bash
-# test_cw_entry.sh — cw.sh 统一入口自测（tests/·v33 工具化·20261104）
+# test_cw_entry.sh - cw.sh 统一入口自测（tests/·v33 工具化·20261104）
 #
 # cw.sh = v29-v32 工具波统一入口（repo 根·bash 3.2 兼容·相对仓根路由）。
 # 本例四节判：
@@ -9,10 +9,10 @@
 #   2 功能透传         scan4 --json 落账／dual-scan --out 落账／chain 合成台账
 #                      --json 落账／sync-ledger 合成 probe×状态台账同步
 #                      （rc=1 系 ledger_sync 文档口径「同步完成带发现·新台账
-#                      仍已落盘」——tools/ledger_sync.py 头注退出码节）／
+#                      仍已落盘」- tools/ledger_sync.py 头注退出码节）／
 #                      cure --selftest／erasure --selftest／probe 无参
 #                      FAIL-LOUD 透传 rc=2
-#   3 零硬编码行为证   cw.sh 拷入空目录后 scan4 路由应 rc=9（目标脚本缺失）——
+#   3 零硬编码行为证   cw.sh 拷入空目录后 scan4 路由应 rc=9（目标脚本缺失）-
 #                      若入口硬编码绝对路径则该例必 rc=0，故本例是
 #                      「路径全部相对仓根」的行为级证明
 #   4 bash 3.2 兼容    /bin/bash -n 语法检（macOS 自带 bash 3.2 即 /bin/bash）
@@ -38,7 +38,7 @@ expect_rc() {  # $1=描述 $2=期望rc $3=实测rc
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — 期望 rc=$2 实测 rc=$3" >&2
+    echo "FAIL: $1 - 期望 rc=$2 实测 rc=$3" >&2
   fi
 }
 
@@ -47,7 +47,7 @@ expect_grep() {  # $1=描述 $2=期望次数 $3=实测次数
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — 期望命中 $2 次 实测 $3 次" >&2
+    echo "FAIL: $1 - 期望命中 $2 次 实测 $3 次" >&2
   fi
 }
 
@@ -56,7 +56,7 @@ expect_file_nonempty() {  # $1=描述 $2=路径
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — 文件缺失或空: $2" >&2
+    echo "FAIL: $1 - 文件缺失或空: $2" >&2
   fi
 }
 

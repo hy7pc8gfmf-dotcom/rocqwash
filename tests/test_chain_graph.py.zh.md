@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_chain_graph.py — tools/chain_graph.py 自测（tests/·v30 实战判例工具化·
+"""test_chain_graph.py - tools/chain_graph.py 自测（tests/·v30 实战判例工具化·
 承 W25 w25_merge_ledgers.py 工具化轮·20261103）
 
 多账合并链根图七节判：
@@ -197,7 +197,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/7] %-14s OK — %s" % (n, name, note))
+            print("  [%d/7] %-14s OK - %s" % (n, name, note))
         print("TEST-CHAIN-GRAPH PASS: 7/7 节全过")
         return 0
     except AssertionError as e:

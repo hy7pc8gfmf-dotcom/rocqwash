@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_retrofit_dryrun.py — verify/retrofit_gate7_irr.py 干跑自测（rocqwash tests/）。
+"""test_retrofit_dryrun.py - verify/retrofit_gate7_irr.py 干跑自测（rocqwash tests/）。
 
 被测件形制：retrofit_gate7_irr.py 无 CLI 参数，SRC/OUT/FROZEN_MD5 硬编码席位路径
 （retrofit_gate7_irr.py:7-11）。本测以模块导入＋常量补丁方式，把其真实 main()
 驱动到 tests/fixtures/retrofit_cn_sample.v（含中文注释样例）上，并守卫 io.open
-写通道——写请求被截获到内存，**任何字节都不落盘**（dry-run 不落盘的机械化证明）。
+写通道 - 写请求被截获到内存，**任何字节都不落盘**（dry-run 不落盘的机械化证明）。
 
 判据（全过 exit 0，任一失锐非零）：
   R1 fixture 与模块锚表 mod.M 机械同源（内存重建 md5 == present in the tree fixture md5）；
-  R2 dry run main() 全断言通过（含 token 流恒等、行数算术、输出 ASCII——main 内建）；
+  R2 dry run main() 全断言通过（含 token 流恒等、行数算术、输出 ASCII - main 内建）；
   R3 全程写模式 open 恰好 1 次、目标恰为补丁后的 OUT、该路径干跑后不存在（不落盘）；
   R4 干跑产物 CJK→0、非 ASCII→0、五字段齐备；
   R5 源样例件干跑前后 md5 不变（只读）。
@@ -128,7 +128,7 @@ def main(argv):
     mod.OUT = sentinel_out
 
     # 写通道守卫：所有写模式 open 截获到内存；已「虚拟写入」路径的后续读
-    # （main 末尾 md5_of(OUT) 回读，retrofit_gate7_irr.py:204）由内存副本供给——
+    # （main 末尾 md5_of(OUT) 回读，retrofit_gate7_irr.py:204）由内存副本供给 -
     # 全程零字节落盘。
     writes = []
     written = {}
@@ -154,7 +154,7 @@ def main(argv):
 
     mod.io = types.SimpleNamespace(open=guarded_open)
 
-    # R2: dry run main()——任一内建 fail-loud 断言（md5/行形/锚/coverage/ASCII/token 恒等）
+    # R2: dry run main()- 任一内建 fail-loud 断言（md5/行形/锚/coverage/ASCII/token 恒等）
     #     失败即抛 AssertionError → 本测非零退出。
     mod.main()
 

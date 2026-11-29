@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_destructive_matrix.py — cross-tool destructive-surface review matrix,
+"""test_destructive_matrix.py - cross-tool destructive-surface review matrix,
 one refuse-to-write criterion per row (tests/).
 
 Purpose.  Systematic refuse-to-write review of every tool and path that can
@@ -101,7 +101,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 #         --on-red-preset without --emit both rc=2 (a bypass action must be
 #         accompanied by an event stream on disk; the trigger evidence and
 #         the actions ledger stay auditable; {emit_dir} is derived from
-#         --emit and a missing stream is refused) — the v40 matrix
+#         --emit and a missing stream is refused) - the v40 matrix
 #         registered the gap (the plain path lacked the same guard) and v41
 #         closed it
 #         anchor tools/cw_sentinel.py:722-723 (expand_on_red_preset) +
@@ -129,7 +129,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 #      C3 write-face byte contract: after --apply on an LF fixture the on-disk
 #         bytes md5 equals the reported md5_after and no \r\n ever lands on
 #         disk (io.open newline="" pin; without it Windows text mode wrote
-#         CRLF while the report md5 was LF-caliber — the T0-5 md5-caliber
+#         CRLF while the report md5 was LF-caliber - the T0-5 md5-caliber
 #         defect; second pass must stay byte-identical)
 #         anchor wash/cure_applier.py:1338-1341 (pinned write face)
 #      C4 compile-leg write face (T0-2/T0-3 S1 sync): the --apply compile
@@ -152,7 +152,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 #      F2 the timestamp's only write face = the explicit --out record,
 #         landed only after the binding recheck passes: --out absent rc=2
 #         zero-write; TSA unreachable (a closed loopback naming
-#         ROCWASH_TSA_URL) rc=9 zero-write — the record lands only after the
+#         ROCWASH_TSA_URL) rc=9 zero-write - the record lands only after the
 #         digest binding recheck passes locally
 #         anchor certify/frozen8.py:806 (the only write site, :799-803 the
 #         binding gate ahead of it) + :772 (the reachability self-check
@@ -172,7 +172,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 #      prose faces under --tree, or the one --file target)
 #      J1 self-reference guard: the wash map's own source table
 #         (--a2-table, default docs/jargon-to-standard-mapping-v1.md) is never
-#         a wash target — --tree excludes it from the target set and --file on
+#         a wash target - --tree excludes it from the target set and --file on
 #         it is refused rc=1 loud (a tool never washes its own map; the
 #         e04f2f6 round washed it and stripped 11 of the 13 contract rows the
 #         seed pins by md5)
@@ -321,7 +321,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 # Offline discipline (hard requirement): every criterion runs on tmp fixtures
 # with --injector canned responses (unclog probe/resprobe canned, wash_shape
 # engine keys canned, pushci steps/jobs/git-caller canned, sentinel canned
-# API) — zero real network, zero real repository, zero real compile; the only
+# API) - zero real network, zero real repository, zero real compile; the only
 # real subprocesses are pure-stdlib offline engines (chain_graph,
 # cure_applier, scan_v4_token, frozen8 --ledger/--selftest, freeze on a
 # scratch skeleton, gate4, ci_triage --offline, selfheal_heartbeat --apply;
@@ -336,7 +336,7 @@ Exit-codes.  0 = all 43 refuse-to-write criteria pass; 1 = at least one
 # artifact lives in tempfile.mkdtemp); deterministic output (no wall clock,
 # no absolute repo paths); environment sanitation (ROCWASH_HEADER_MAP /
 # ROCWASH_ROCQ / ROCWASH_COQCHK stripped, so no caller environment leaks into
-# a verdict and no real compile leaks into the matrix); fail-loud — any row
+# a verdict and no real compile leaks into the matrix); fail-loud - any row
 # failure (including an environment exception) counts as broken, never
 # silent.
 #
@@ -2268,7 +2268,7 @@ def main():
     if fails:
         print("MATRIX broken-guard list (guard broken file:line):")
         for rid, anchor, guard, detail in fails:
-            print("  broken %s @ %s — %s\n    violating evidence: %s" % (rid, anchor, guard,
+            print("  broken %s @ %s - %s\n    violating evidence: %s" % (rid, anchor, guard,
                                                         detail))
         return 1
     print("DESTRUCTIVE-MATRIX PASS: all 43 refuse-to-write criteria pass "

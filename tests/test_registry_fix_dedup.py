@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_fix_dedup.py — DEDUP-family unit tests for tools/registry_fix.py (rocqwash tests/).
+"""test_registry_fix_dedup.py - DEDUP-family unit tests for tools/registry_fix.py (rocqwash tests/).
 
 Purpose.  Pin the DEDUP contract of tools/registry_fix.py (stage_dedup + --apply +
   assertion A-fix-1 + injectable blast hook) from the prescription producer's semantics

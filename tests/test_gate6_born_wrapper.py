@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_gate6_born_wrapper.py — selftest for wrapper/gate6_census.sh and
+"""test_gate6_born_wrapper.py - selftest for wrapper/gate6_census.sh and
 wrapper/born_world.sh (tests/; 21 subprocess judges, positive/negative
 pairs first).
 

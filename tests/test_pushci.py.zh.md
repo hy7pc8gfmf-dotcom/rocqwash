@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_pushci.py — tools/pushci.py 七场景铸例壳（tests/·pushci 一键流水线测试席·
+"""test_pushci.py - tools/pushci.py 七场景铸例壳（tests/·pushci 一键流水线测试席·
 20261111·v48 勘形小改②扩 Main 形 dry-run 一件）
 
 pushci single-command pipeline（preflight 发射闸→push→watch→NETRED automatic recovery rerun→verdict→可选
@@ -11,7 +11,7 @@ DIR/scenario.json·「canned 键即认」）驱动 tools/pushci.py 全离线全�
 
   1 工具自证    pushci --selftest 冻结矢量（rc 0·PUSHCI-SELFTEST PASS）
   2 helper 自证 tmp-git repository fixture：真 git 仅 init/add/commit/remote 层（repo_path
-                由 fixture 建仓·push 永不真跑——场景层 git 全走 --git-caller canned）
+                由 fixture 建仓·push 永不真跑 - 场景层 git 全走 --git-caller canned）
   3 S1 绿径     preflight 双闸（flat 形缺省绿·响亮注记在册）→push 注入（get-url/
                 rev-parse/push/ls-remote 四调·远端为准）→watch 2 轮 run success→
                 verdict success exit 0·零 heal（rounds 空 last_triage None）·零 merge
@@ -133,7 +133,7 @@ def base_env():
 
 def make_tmp_repo(root, name, branch, remote_url):
     """git init -b <branch>＋add＋commit＋remote add origin。push/ls-remote/fetch
-    真调用零发射——场景层 git 全走 --git-caller canned（实现注入点①）＋远端 URL
+    真调用零发射 - 场景层 git 全走 --git-caller canned（实现注入点①）＋远端 URL
     恒假域（结构性不可达）。"""
     repo = os.path.join(root, name)
     git = real_git()
@@ -499,7 +499,7 @@ def check_s7(scen, res):
     assert f["mode"] == "dry-run", "mode 应 dry-run 实测 %r" % f["mode"]
     assert f["plan"], "dry-run 应有计划输出（report.plan 非空）"
     # preflight 三闸计划行在册（toolchain/net/gate4·Main 形 gate 族在 plan 面
-    # 逐行实证——gate4 缺省未启形＝直推 main 路线 base...branch 差集退化的
+    # 逐行实证 - gate4 缺省未启形＝直推 main 路线 base...branch 差集退化的
     # 正确缺省·勘形档 §5.4。注意 report.plan 列为裸行·stdout 渲染时才加
     # 「PLAN 」前缀）
     assert any("[1] preflight.toolchain" in ln for ln in f["plan"]), f["plan"]
@@ -593,7 +593,7 @@ def guard(section, fails, fn):
     """分节执行壳：异常捕获→红账（file:line 定位·fail-loud 不吞）。"""
     try:
         return fn(), None
-    except Exception as exc:  # noqa: BLE001 — 全体异常记账汇总响亮（禁静默）
+    except Exception as exc:  # noqa: BLE001 - 全体异常记账汇总响亮（禁静默）
         msg = exc.args[0] if exc.args else str(exc)
         if not isinstance(exc, AssertionError):
             msg = "非断言异常 %s: %s" % (type(exc).__name__, msg)
@@ -716,7 +716,7 @@ def frame_loc(exc_info):
 def main():
     print("== test_pushci: pushci 七场景铸例壳（repo=%s）==" % REPO)
     if not os.path.isfile(PUSHCI):
-        print("FAIL-LOUD: tools/pushci.py 缺席——场景节不可跑（fail-loud）")
+        print("FAIL-LOUD: tools/pushci.py 缺席 - 场景节不可跑（fail-loud）")
         return 1
     fails = []
     notes = []

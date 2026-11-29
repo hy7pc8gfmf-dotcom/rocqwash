@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_unclog.py — selftest shell for tools/unclog.py (rocqwash tests/).
+"""test_unclog.py - selftest shell for tools/unclog.py (rocqwash tests/).
 
 Purpose.  Wire the blockage-clearing closed-loop engine (`probe` collection ->
   `chain_graph` root picking -> `cure_applier` apply -> rescan/`resprobe`

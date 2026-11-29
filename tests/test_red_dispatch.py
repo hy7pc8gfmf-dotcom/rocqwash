@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_red_dispatch.py — minimal selftest shell for tools/red_dispatch.py
+"""test_red_dispatch.py - minimal selftest shell for tools/red_dispatch.py
 (rocqwash tests/).
 
 Purpose.  Wire the red-event router `tools/red_dispatch.py` into the suite

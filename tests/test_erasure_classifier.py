@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""test_erasure_classifier.py — regression coverage for
+"""test_erasure_classifier.py - regression coverage for
 verify/erasure_classifier.py (tests/).
 
-Purpose.  Regression suite for the erasure classifier: four vectors — the
+Purpose.  Regression suite for the erasure classifier: four vectors - the
   classifier --selftest (six clusters, coq_ prefix forms, premise positions,
   multi-line inner-component stations), a synthetic .mli interface with
   per-name cluster/kind expectations, a CAPTURE cross-check against a

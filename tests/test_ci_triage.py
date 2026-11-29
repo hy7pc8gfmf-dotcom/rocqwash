@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_ci_triage.py — minimal selftest shell for tools/ci_triage.py (rocqwash tests/).
+"""test_ci_triage.py - minimal selftest shell for tools/ci_triage.py (rocqwash tests/).
 
 Purpose.  Wire the failing-build triage tool into the suite entry point
   (tests/run_tests.sh, lane `t_ci_triage`) and smoke its usage face; the

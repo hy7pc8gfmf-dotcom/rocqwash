@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_wash_shape.py — tools/wash_shape.py 自测壳（tests/·20261111 v37 洗形席挂接）
+"""test_wash_shape.py - tools/wash_shape.py 自测壳（tests/·20261111 v37 洗形席挂接）
 Purpose.  Suite-entry shell for tools/wash_shape.py, the shape-normalizing five-wash pipeline (schema rocqwash-shape/1): the tool's own frozen-vector selftest plus the usage-face smoke, wired into the suite entry.
 Interface.  Direct run (python tests/test_wash_shape.py); section 1 asserts the selftest banner word face, section 2 asserts the --help usage face.
 Dependencies.  Python 3 standard library only; the sibling tools/wash_shape.py.

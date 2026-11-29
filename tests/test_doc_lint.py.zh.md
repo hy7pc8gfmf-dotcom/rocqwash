@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_doc_lint.py — tools/doc_lint.py 自测壳（tests/·20261111 v39 集成席挂接·
-缺壳自补——器由工装席铸·总套挂接归集成席）
+"""test_doc_lint.py - tools/doc_lint.py 自测壳（tests/·20261111 v39 集成席挂接·
+缺壳自补 - 器由工装席铸·总套挂接归集成席）
 
 文档←→实现一致性三查器（schema rocqwash-doclint/1）挂接件：器自带 --selftest
 tmp 迷你仓冻结向量组（V1 一致仓 0 漂/V2 工具表缺一 hint/V3 计数漂/V4 旗标幻引/
@@ -9,7 +9,7 @@ V5 CLI 三码＋--help-cap 0→2/V6 JSON 幂等字节恒同·doc_lint.py --selft
 自述）已由铸席自证，本壳接进套件总入口并加用法面冒烟：
   1 --selftest rc=0 且 stdout 含 "DOC-LINT-SELFTEST PASS" 冻结标记
   2 --help rc=0（argparse 用法面在位）
-  3 --bogus rc=2／--help-cap 0 rc=2／--repo 缺目录 rc=9（退出码口径抽验——
+  3 --bogus rc=2／--help-cap 0 rc=2／--repo 缺目录 rc=9（退出码口径抽验 -
     器口径 0=consistent·1=drift·2=用法错·9=缺·被审仓必需输入缺失走 9）
 
 用法：

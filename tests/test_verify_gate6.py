@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_verify_gate6.py — verify/verify_gate6.py 自测（tests/·五课反馈轮·agent rqsupport·
+"""test_verify_gate6.py - verify/verify_gate6.py 自测（tests/·五课反馈轮·agent rqsupport·
 Purpose.  Self-test for verify/verify_gate6.py: the bare-Prop quantifier census gate on the EntropyUnsatMark case (five-lesson fixture arc, gate6 ch1).
 Interface.  Direct run (python tests/test_verify_gate6.py); the before/after case-report pair plus the fixture-tree census face over the sample fixture.
 Dependencies.  Python 3 standard library only; the sibling verify/verify_gate6.py and its report faces.
@@ -92,7 +92,7 @@ def main():
               "rc=%d" % p.returncode)
 
         # 4 薄调正判：正本真扫 fixtures 夹具树（eum 病面同形→ch1 词面命中）
-        #   census ch1＝语句面 \bProp\b 词面预筛（正本 PROP_WORD 口径）——夹具按
+        #   census ch1＝语句面 \bProp\b 词面预筛（正本 PROP_WORD 口径）- 夹具按
         #   eum L135 同病形给「语句面裸 Prop 量词」。
         tree = os.path.join(tmp, "tree")
         os.makedirs(tree)

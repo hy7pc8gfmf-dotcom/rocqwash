@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_netname_normalize.py — tools/netname_normalize.py 自测（tests/·本轮实战
+"""test_netname_normalize.py - tools/netname_normalize.py 自测（tests/·本轮实战
 判例工具化①·20261101）
 
 .v.v 双后缀名净名归一器（<净名>.v.v→<净名>.v）：

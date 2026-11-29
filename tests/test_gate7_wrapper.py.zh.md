@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_gate7_wrapper.py — wrapper/gate7_probe.sh ＋ wrapper/coqc_shim.sh 自测
+"""test_gate7_wrapper.py - wrapper/gate7_probe.sh ＋ wrapper/coqc_shim.sh 自测
 （tests/·Mac 适配席 rqadapt·20261031）
 
 十三判 subprocess 实跑（每例正/负判优先·零编译零网络零仓库写盘）：
