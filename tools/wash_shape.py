@@ -927,7 +927,7 @@ class WashShape(object):
             if self.is_forbidden(p):
                 raise UsageError("FATAL frozen-surface rejection: %s (on the "
                                  "certify/frozen8.py roster or the frozen ledger;"
-                                 " non-negotiable constraint — the shaper refuses)"
+                                 " non-negotiable constraint - the shaper refuses)"
                                  % p)
             add(p)
         for d in (args.dir or []):
@@ -2474,7 +2474,7 @@ def main():
             sys.exit(2)
         if args.header_map and args.header_map_preset:
             print("FAIL-LOUD: --header-map and --header-map-preset are"
-                  " same-slot exclusive (rc 2 same-slot rule — pass exactly one"
+                  " same-slot exclusive (rc 2 same-slot rule - pass exactly one"
                   " wash-3 template source)", file=sys.stderr)
             sys.exit(2)
         ws = WashShape(args)

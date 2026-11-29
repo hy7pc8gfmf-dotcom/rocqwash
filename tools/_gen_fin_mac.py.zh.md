@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_gen_fin_mac.py — censusFIN 模板 Mac 适配生成器（S 系 Prop 清除战役·工具链 Mac 适配席·20261022）
+"""_gen_fin_mac.py - censusFIN 模板 Mac 适配生成器（S 系 Prop 清除战役·工具链 Mac 适配席·20261022）
 
 模板血统：censusFIN/SortAlive_Probe_FIN1640.v（_set1640_S10FIN_sbx·S10 五证第④关 censusFIN
-对表器）——SortAlive __-census 检验：语句名清单→具名透明别名→**单命令多名一轮全提**
+对表器）- SortAlive __-census 检验：语句名清单→具名透明别名→**单命令多名一轮全提**
 Separate Extraction（§1·E 律 1 单命令多名全提律：逐命令重置输出 last-write-wins，多目标
-必须单命令全提）→解析 `(** val alive_N : ... **)` 型注与 let 体——RED iff "__"（提取擦除
+必须单命令全提）→解析 `(** val alive_N : ... **)` 型注与 let 体 - RED iff "__"（提取擦除
 语义·词表无关内核级判定，non-negotiable constraint②第六关）。
 
 Mac 适配三件：
-  ①本生成器——模块名/世界路径/依赖链全参数化（FIN1640 模板系 S10 专用死形，本器改活形）；
-  ②驱动 _fire_fin_<W>.sh——cpu_guard v3 Mac 形包裹（bash guard·-Front 1 -Mid 0）＋SW2 全字面
+  ①本生成器 - 模块名/世界路径/依赖链全参数化（FIN1640 模板系 S10 专用死形，本器改活形）；
+  ②驱动 _fire_fin_<W>.sh - cpu_guard v3 Mac 形包裹（bash guard·-Front 1 -Mid 0）＋SW2 全字面
     双 export COQLIB/ROCQLIB（Mac 形）＋cmd/exit/log 三件落箱（箱册纪律）；
-  ③解析 _parse_fin_mac.py——ann 正则 `:\\s*` 冒号-空格/换行双形容忍（§1·E 律 3 ann 正则
+  ③解析 _parse_fin_mac.py - ann 正则 `:\\s*` 冒号-空格/换行双形容忍（§1·E 律 3 ann 正则
     双形律·1572 伤），vo 魔数 436f712100015ff4 咬合＋新鲜度并查（绿判四件套复用）。
 
 用法：
@@ -20,7 +20,7 @@ Mac 适配三件：
       --world <worldT_dir> --world-name <W> --outdir <dir> [--requires S01_BaseRing,...]
   # 缺省 --requires＝梯世界链 S01_BaseRing..S09_EntropyReal（至 --module 为止）
 
-干跑验证（S10.vo 未绿·禁实跑 S10——用 worldT_mac S09 dry run，census 100/100 已证为期望底）：
+干跑验证（S10.vo 未绿·禁实跑 S10 - 用 worldT_mac S09 dry run，census 100/100 已证为期望底）：
   cd <outdir> && bash _fire_fin_<W>.sh && python3 _parse_fin_mac.py \
       SortAlive_Probe_<W>.ml --manifest manifest_<W>.json \
       --vo SortAlive_Probe_<W>.vo --source-v <source.v> --transcript _fin_<W>_build.log
@@ -49,11 +49,11 @@ COQLIB_MAC_DEFAULT = "/Users/apple/actions-runner/mac_rocq/lib/coq"
 GUARD_MAC_DEFAULT = "/Users/apple/Desktop/ConstructiveWorld/cpu_guard.sh"
 
 DRIVER_TMPL = r"""#!/bin/bash
-# censusFIN_mac fire driver — world <WNAME> (Mac form, guard-wrapped, SW2 double export)
+# censusFIN_mac fire driver - world <WNAME> (Mac form, guard-wrapped, SW2 double export)
 # 箱册纪律：cmd(本件)+exit+log 三件落箱；exit 码＝coqc 真码（guard 透传·无管道真取）。
 #
-# Mac 坑位注记（20261022 本席实测）：mac_rocq/bin/coqc 系 shim——内部 `source env.sh` 重跑
-# `opam env`（0.2s CPU·常规档瞬时·nice19 拥挤窗即冻）再 exec rocq——把环境解析带进 guard
+# Mac 坑位注记（20261022 本席实测）：mac_rocq/bin/coqc 系 shim - 内部 `source env.sh` 重跑
+# `opam env`（0.2s CPU·常规档瞬时·nice19 拥挤窗即冻）再 exec rocq - 把环境解析带进 guard
 # nice19 进程＝饥饿陷阱。本驱动改：env 预解析在驱动壳（常规档·非编译）＋guard 包真身
 # `rocq c`。编译本体仍全 guard 包裹（§R2 铁律不变）。
 set -u
@@ -71,8 +71,8 @@ if [ -x /Users/apple/Desktop/ConstructiveWorld/Live/toolchain/bin/opam ]; then
   eval "$({opam_env} 2>/dev/null)" || {{ echo "FAIL-LOUD: opam env pre-resolve failed" >&2; exit 9; }}
 fi
 # 拥挤窗注记（20261022 二次修正）：nice19 BACK 档对 rocq c 本体可用（piu_zz 判例 worker
-# 实得 24-33% CPU）——真坑是 shim 内 opam env 根锁（已由 env 预解析根治）。MaxWaitSec 维持
-# guard 默认 900s：候窗 15 min 后 BACK 发炮约 1-2 min 完成。勿拉长 MaxWaitSec——前有长件
+# 实得 24-33% CPU）- 真坑是 shim 内 opam env 根锁（已由 env 预解析根治）。MaxWaitSec 维持
+# guard 默认 900s：候窗 15 min 后 BACK 发炮约 1-2 min 完成。勿拉长 MaxWaitSec - 前有长件
 # 占位时候格队永不推进（slots 随命令全程持有·seq1 巨件＋seq3 冻结 coqchk 占位判例）。
 "$GUARD" -Front "${{FRONT:-{front}}}" -Mid "${{MID:-{mid}}}" -MaxWaitSec "${{MAXWAIT:-900}}" -- \
   "$COQC" "$COQARG" -native-compiler no -q -Q "$WORLD" "" SortAlive_Probe_{wname}.v \

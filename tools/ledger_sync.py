@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ledger_sync.py — probe-ledger x status-ledger TSV merge synchronizer (rocqwash tools/).
+"""ledger_sync.py - probe-ledger x status-ledger TSV merge synchronizer (rocqwash tools/).
 
 Purpose.  Merges a probe ledger (the `rocqwash-probe-ledger/1` "records"
   shell from `probe_engine`, a freeze-ledger `items` shell, or a bare
@@ -36,17 +36,17 @@ Exit-codes.  0 = SYNC-CLEAN (zero findings); 1 = SYNC-FINDINGS (any
 #                 row (deterministic); every dropped duplicate is counted and
 #                 reported loudly, never silently discarded.
 # E3 ghost        a name present in the probe ledger but absent from the status
-#                 ledger is recorded as a finding only — no row is written for
+#                 ledger is recorded as a finding only - no row is written for
 #                 it (a missing row is a ledger-completeness event; silent
 #                 backfill is forbidden).
 # MD5-DRIFT       a probe record whose md5 differs from the row's md5 annotates
-#                 only and never upgrades the row — the probe credential does
+#                 only and never upgrades the row - the probe credential does
 #                 not vouch for a source generation it does not match.
 # NO-MD5          a probe record without an md5 field (legacy bare ledgers,
 #                 freeze-ledger washed_md5 records) annotates only.
 # GEN-DIVERGENCE  a probe record carrying divergence_with/divergence_md5 (two
 #                 generations synthesized from multiple sources) annotates
-#                 `probe:gen-div:<dropped>` and reports per record loudly —
+#                 `probe:gen-div:<dropped>` and reports per record loudly -
 #                 the dropped generation is not discarded, the later intake
 #                 review decides, silent swallowing is forbidden.
 # Divergence precedence: of two same-name generations synthesized from
@@ -54,7 +54,7 @@ Exit-codes.  0 = SYNC-CLEAN (zero findings); 1 = SYNC-FINDINGS (any
 #   ledger's ledger_basis ranking consumes; the dropped one stays out of the
 #   probe records but is preserved in the divergence fields (the
 #   synthesizer's duty).  The sync side reports any record carrying the
-#   divergence fields and never adjudicates generations on its own — the
+#   divergence fields and never adjudicates generations on its own - the
 #   tool face never rules on generations silently.
 # Probe-ledger shape recognition: a top-level "records" dict is used as is; a
 #   top-level "items" dict (freeze-ledger shell) is used as is; any other
@@ -62,11 +62,11 @@ Exit-codes.  0 = SYNC-CLEAN (zero findings); 1 = SYNC-FINDINGS (any
 #   md5/rc/red/file/washed_md5), non-record keys (batch_meta/schema and other
 #   metadata) are counted per key into meta_skipped and reported loudly, and
 #   zero records after filtering is a loud rejection of the sync.
-# Per matched row: (1) annotate — append the probe tag to the `备注` column
+# Per matched row: (1) annotate - append the probe tag to the `备注` column
 #   (idempotent: a tag already present is not duplicated): rc=0 -> probe:rc0,
 #   rc=1 -> probe:rc1[:failure-class], rc=124 -> probe:timeout,
 #   NO_SRC -> probe:no-src, divergence fields -> probe:gen-div:<dropped>;
-#   (2) upgrade — only under --policy unprobed-only, only when the row's
+#   (2) upgrade - only under --policy unprobed-only, only when the row's
 #   `状态` is UNPROBED and the md5 matches: probe rc=0 -> WASHABLE, rc=1 ->
 #   DRIFT-BLOCKED (ledger-v2 judgment scale: WASHABLE = the probe rc0 closure
 #   is compatible; DRIFT-BLOCKED = the probe rc1 failure class is on record;
@@ -75,7 +75,7 @@ Exit-codes.  0 = SYNC-CLEAN (zero findings); 1 = SYNC-FINDINGS (any
 #   column.
 # Column validation (fail-loud, exit 2, nothing produced): missing required
 #   columns (`件名`/`md5`/`RED`/`状态`/`备注`), a row width differing from the
-#   header, an unrecognized probe-ledger shape — the sync is refused loudly.
+#   header, an unrecognized probe-ledger shape - the sync is refused loudly.
 # Idempotence: the same probe x the same ledger reruns byte-identical (tags
 #   already present are skipped; the traversal is deterministic).
 
@@ -210,7 +210,7 @@ def sync(probe_path, ledger_path, policy):
         if name in seen:
             findings.append({"code": "E1-DUP", "name": name,
                              "detail": "duplicate `件名` rows in the status "
-                                       "ledger — keeping the first row, "
+                                       "ledger - keeping the first row, "
                                        "dropping this one"})
             continue
         seen.add(name)
@@ -224,7 +224,7 @@ def sync(probe_path, ledger_path, policy):
     for name in sorted(probe_names - tsv_names):
         findings.append({"code": "E3-GHOST", "name": name,
                          "detail": "name present in the probe ledger but no "
-                                   "row in the status ledger — recorded "
+                                   "row in the status ledger - recorded "
                                    "only, no row written"})
 
     # row-by-row merge
@@ -250,7 +250,7 @@ def sync(probe_path, ledger_path, policy):
                 "code": "GEN-DIVERGENCE", "name": name,
                 "detail": "two-generation divergence: kept=%s (the "
                           "generation the downstream ledger basis consumes), "
-                          "dropped=%s (md5 %s) — annotation only, nothing "
+                          "dropped=%s (md5 %s) - annotation only, nothing "
                           "discarded; the later intake review decides"
                           % (",".join(rec.get("source_seats") or [name]),
                              div_with, rec.get("divergence_md5") or "?")})
@@ -259,12 +259,12 @@ def sync(probe_path, ledger_path, policy):
         if md5_p is None:
             findings.append({"code": "NO-MD5", "name": name,
                              "detail": "probe record has no md5 (legacy "
-                                       "ledger) — annotation only, no "
+                                       "ledger) - annotation only, no "
                                        "upgrade"})
         elif md5_p != r["md5"]:
             findings.append({"code": "MD5-DRIFT", "name": name,
                              "detail": "probe md5=%s != status-ledger "
-                                       "md5=%s — no upgrade, annotation "
+                                       "md5=%s - no upgrade, annotation "
                                        "only" % (md5_p, r["md5"])})
         else:
             can_upgrade = True
@@ -527,7 +527,7 @@ def main():
               "filtered (reported loudly): %s"
               % (len(meta_skipped), ",".join(sorted(meta_skipped))))
     for f in findings:
-        print("FINDING %-9s %s — %s" % (f["code"], f["name"], f["detail"]))
+        print("FINDING %-9s %s - %s" % (f["code"], f["name"], f["detail"]))
     if args.report:
         acc = {"schema": SCHEMA, "probe": args.probe, "ledger": args.ledger,
                "policy": args.policy, "rows": len(rows), "synced": n_synced,

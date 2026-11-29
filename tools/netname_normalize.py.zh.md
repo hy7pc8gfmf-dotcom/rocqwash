@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""netname_normalize.py — .v.v 双后缀名净名归一器（rocqwash tools/·本轮实战判例
+"""netname_normalize.py - .v.v 双后缀名净名归一器（rocqwash tools/·本轮实战判例
 工具化①·20261101 入账）
 
 世界内 .v 文件误存成双后缀 `.v.v`（编辑器追加/脚本拼接之典型病）即令 Require 面
-按净名找不到件——依赖网假性缺口。本器把「净名归一」机械化：
+按净名找不到件 - 依赖网假性缺口。本器把「净名归一」机械化：
 
   输入目录 → os.walk 全索引收 `*.v.v` → 产出净名映射表
       <净名>.v.v  →  <净名>.v
   （剥一个 `.v.v` 后缀即净名·目标名＝净名＋`.v`。`X.v.v.v` 形剥一层得
-  `X.v.v`——一层一归一，重跑再剥·如实出账不静默迭代。）
+  `X.v.v`- 一层一归一，重跑再剥·如实出账不静默迭代。）
 
 两态制（--dry-run 默认）：
   - **dry run（默认）**：只出映射表与发现，零字节落盘（唯一写面＝显式 --map/--json
     出账路径）；
   - **--apply**：逐件 os.rename 落盘改名，**改名前后 md5 一致性校验**（改名不改
-    字节·冻结律机械化）——前后 md5 不等即 MD5-MISMATCH failing。
+    字节·冻结律机械化）- 前后 md5 不等即 MD5-MISMATCH failing。
 
 判据（发现即红·exit 1）：
   PENDING      干跑面发现待归一 `.v.v` 件（世界净名面未闭）
-  COLLIDE      目标名 `<净名>.v` 已在盘——拒改名不覆写（对侧件内容保全·人工裁断）
-  DEGENERATE   剥后净名为空（文件名恰为 `.v.v`）——畸形不出名·跳过
+  COLLIDE      目标名 `<净名>.v` 已在盘 - 拒改名不覆写（对侧件内容保全·人工裁断）
+  DEGENERATE   剥后净名为空（文件名恰为 `.v.v`）- 畸形不出名·跳过
   MD5-MISMATCH 改名前后 md5 不等（正常经 os.rename 不可达·达即环境异常 fail-loud）
 
 用法（CLI 形制参照 tools/select_audit.py）：
@@ -90,11 +90,11 @@ def audit(world_dir):
     for netname, src, dst in scan_world(world_dir):
         if netname == "":
             findings.append({"code": "DEGENERATE", "name": src,
-                             "detail": "净名剥空（文件名恰为 .v.v）——跳过不出名"})
+                             "detail": "净名剥空（文件名恰为 .v.v）- 跳过不出名"})
             continue
         if os.path.exists(os.path.join(world_dir, dst)):
             findings.append({"code": "COLLIDE", "name": netname,
-                             "detail": "目标 %s 已在盘——拒改名不覆写（人工裁断）" % dst})
+                             "detail": "目标 %s 已在盘 - 拒改名不覆写（人工裁断）" % dst})
             continue
         entries.append((netname, src, dst))
     return entries, findings
@@ -107,9 +107,9 @@ def apply_renames(world_dir, entries):
     for netname, src, dst in entries:
         sp = os.path.join(world_dir, src)
         dp = os.path.join(world_dir, dst)
-        if os.path.exists(dp):  # 改名瞬间对侧件出现（并发写）——仍拒覆写
+        if os.path.exists(dp):  # 改名瞬间对侧件出现（并发写）- 仍拒覆写
             findings.append({"code": "COLLIDE", "name": netname,
-                             "detail": "改名时目标 %s 已在盘——拒覆写" % dst})
+                             "detail": "改名时目标 %s 已在盘 - 拒覆写" % dst})
             continue
         before = md5_of(sp)
         os.rename(sp, dp)
@@ -283,7 +283,7 @@ def main():
                                                 if f["code"] in ("COLLIDE", "DEGENERATE")),
              len(entries), len(findings)))
     for f in findings:
-        print("FINDING %-12s %s — %s" % (f["code"], f["name"], f["detail"]))
+        print("FINDING %-12s %s - %s" % (f["code"], f["name"], f["detail"]))
     applied = []
     if args.apply:
         applied, af = apply_renames(args.dir, entries)

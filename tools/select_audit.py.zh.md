@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""select_audit.py — 选件审计器：批选清单对树 order.txt 全表 grep 剔重（rocqwash tools/·
+"""select_audit.py - 选件审计器：批选清单对树 order.txt 全表 grep 剔重（rocqwash tools/·
 20261101 agent rqsupport·v6 判据轮打磨员 20261101 入账）
 
 五课反馈轮打磨件②（nw6 课＋dver2-enbig7 课工具化）：
   - **nw6 课**：选件勘定员必须**实读树 order.txt 全表 grep 剔重·禁凭记忆**。
-    判例源：`sandbox/seat_nw6/账/候批账-nw6批.md`（HansonLcm 混入实录在卷——同 agent 域
+    判例源：`sandbox/seat_nw6/账/候批账-nw6批.md`（HansonLcm 混入实录在卷 - 同 agent 域
     他席在飞件 `work/HansonLcm.v`（15:33:04）与本席批作业同域并行，靠冻结时点全表
     实扫才勘明零互覆；凭记忆报批即有混入他席件之险）。本器把「全表实读」机械化：
     每个候选名都对 order.txt **逐行**归一化比对，不做任何记忆/缓存捷径。
@@ -20,15 +20,15 @@ v6 判据轮（打磨员·判例日期 20261030·账 v6 节载入）：
     单行解析漏 Require Export／多名行。侧证（本席只读实勘）：ConstructiveWorld repository
     `.zcode/workflow-drafts/nw10九件勘定审计席.dwf.ts:9` 与 `abl6六件审计验证席.dwf.ts:10`
     两席工单原文均为「①逐件 grep Require/From 面」＋「③闭包判定：Requires ⊆ 树
-    197 ∪ 批内先序」——单行 grep 解析＋无白名单闭包式，即两坑源（空账回执本体不
+    197 ∪ 批内先序」- 单行 grep 解析＋无白名单闭包式，即两坑源（空账回执本体不
     present in the tree·如实记）。本器固化正确工法三件套：
       ① Python 正则**语句级全 Require 形式解析**（From X Require Import/Export
-        多名·多行·注释剥除）——parse_requires；
+        多名·多行·注释剥除）- parse_requires；
       ② **Stdlib 白名单豁免**（STDLIB_ROOTS 首段命中即豁免，不入树内缺口判定）；
-      ③ **世界内 .v/.vo 文件存在性闭包**——audit_requires(file, world_dir)。
+      ③ **世界内 .v/.vo 文件存在性闭包** - audit_requires(file, world_dir)。
     用法：python3 tools/select_audit.py --requires <file.v> --world <world_dir>
     实盘补件（v6 轮当场现形·同族坑二连）：判据首版对本机 Live 世界 569 文件
-    只读实扫即暴露两处解析面漏——①字符串字面量散文 Require（UpReqIndex.v:2821
+    只读实扫即暴露两处解析面漏 - ①字符串字面量散文 Require（UpReqIndex.v:2821
     起 `"FA-D1S12 … zero Require on mother …"` 形）令 on/mother/of/six/face/
     delta 六散文词伪名入账→单趟扫描剥字符串；②裸形/短路径 Stdlib 件
     （Lists.List×92／PeanoNat／Permutation／QArith_base／Qring／Qfield／Qabs／
@@ -52,7 +52,7 @@ Requires 面判（--requires 形·v6）：REQ-GAP 非豁免 Require 在世界内
 
 名归一（order 行与批选行同律）：剥首尾空白→剥 #注释→剥 #代签（`名.v#R0-d66910`
 与裸名与 `名.v` 三形同归一）→剥 .v 后缀。全词比对防前缀误咬（UpReqBanach ≠
-UpReqBanachExp——born_world assert_md5 同律；requires 面同律：世界有
+UpReqBanachExp - born_world assert_md5 同律；requires 面同律：世界有
 UpReqBanachExp.v 不判 UpReqBanach 闭）。
 
 退出码：0=AUDIT-CLEAN（四判零发现）；1=AUDIT-RED（任一发现）；2=用法错；
@@ -74,7 +74,7 @@ def normalize_line(line):
     """行→模块名：#注释/#代签剥离＋.v 后缀剥离＋空白剥离。空/注释行→None。
 
     名允许内嵌 `/` 路径形（实盘认证表 scripts/order.txt 671 行中有
-    `Local/LW0LeibSeparation.v#R160-eb42d3` 一行·20261101 实测）——审计器必须能
+    `Local/LW0LeibSeparation.v#R160-eb42d3` 一行·20261101 实测）- 审计器必须能
     实读整表，禁因个别行形拒表。
     """
     s = line.strip()
@@ -147,7 +147,7 @@ def audit(order_names, batches):
 
 
 def grep_rows(order_lines, name):
-    """单名全表 grep（勘定员实读替身）——返回命中的原始行列表。全词比对。"""
+    """单名全表 grep（勘定员实读替身）- 返回命中的原始行列表。全词比对。"""
     hits = []
     pat = re.compile(r"(^|[^A-Za-z0-9_])" + re.escape(name) + r"\.v(\s|$|#)")
     for line in order_lines:
@@ -166,7 +166,7 @@ def grep_rows(order_lines, name):
 #   `.zcode/workflow-drafts/nw10九件勘定审计席.dwf.ts:9` ＋
 #   `.zcode/workflow-drafts/abl6六件审计验证席.dwf.ts:10` 两席工单原文均为
 #   「①逐件 grep Require/From 面」＋「③闭包判定：Requires ⊆ 树 197 ∪ 批内先序」
-#   ——单行 grep 解析漏 Require Export／多名行，且无 Stdlib 白名单的闭包式把
+#   - 单行 grep 解析漏 Require Export／多名行，且无 Stdlib 白名单的闭包式把
 #   QArith/Lia/List/Extraction/Lqa/Morphisms 等标准件全数误判为树内缺口
 #   （空账回执本体不在盘·如实记；教训内容以上行工单为源转录）。
 # 正确工法三件套（下三件即固化）：
@@ -174,9 +174,9 @@ def grep_rows(order_lines, name):
 #     From 前缀／Import·Export 动词；Coq 块注释先剥（注释内 Require 不入账）；
 #     名区逐 token 扫描至终结点，越界即防停（畸形语句不产出垃圾名）。
 #   ② STDLIB_ROOTS：Require 名**首段（root）**命中即豁免（QArith.QArith 首段
-#     QArith·Lia 单段——与树内命名 S01_*／UpReq*／*Lcm 无碰撞面）。
+#     QArith·Lia 单段 - 与树内命名 S01_*／UpReq*／*Lcm 无碰撞面）。
 #   ③ audit_requires：非豁免名对 world_dir 全索引（os.walk 收 .v/.vo 相对
-#     路径）作「全等或 /路径结尾」存在性比对——兼容 -R 世界根前缀与 From
+#     路径）作「全等或 /路径结尾」存在性比对 - 兼容 -R 世界根前缀与 From
 #     目录形；全词结尾比对防前缀误咬（世界有 UpReqBanachExp.v ≠ UpReqBanach 闭）。
 # ---------------------------------------------------------------------------
 
@@ -184,7 +184,7 @@ def grep_rows(order_lines, name):
 # 实盘补件（v6 判据轮·工具链逐一验证）：Live 世界 569 文件 Require 面实扫发现
 #   Lists.List×92／PeanoNat×21／Permutation×18／Qring×7／ZArith_dec×7／Qabs×6/
 #   ZArithRing×5／micromega.Lqa×4／Sorting.Sorted×3／String×6／Ascii×2／Wf_nat×1
-#   等裸形/短路径 Stdlib 件首段不在册——逐件经本机工具链
+#   等裸形/短路径 Stdlib 件首段不在册 - 逐件经本机工具链
 #   `Live/toolchain/opam/live/lib/coq/user-contrib/Stdlib/**` 实证在库后补根：
 #   Lists/Strings/Sorting/String/Ascii/PeanoNat/Permutation/QArith_base/Qring/
 #   Qfield/Qabs/ZArith_dec/ZArithRing/Wf_nat/micromega/setoid_ring。
@@ -209,7 +209,7 @@ _REQ_HEAD_RE = re.compile(
     re.S)
 # 名 token：点路径形标识符
 _REQ_NAME_RE = re.compile(r"[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*")
-# 名区越界防停词（裸 token 命中即停——点路径 token 不受影响·Local.LW0 形合法收名）
+# 名区越界防停词（裸 token 命中即停 - 点路径 token 不受影响·Local.LW0 形合法收名）
 _VERNAC_STOP = frozenset((
     "Require", "From", "Import", "Export", "Definition", "Theorem",
     "Lemma", "Proof", "Qed", "Inductive", "CoInductive", "Fixpoint",
@@ -222,10 +222,10 @@ _VERNAC_STOP = frozenset((
 
 
 def _strip_coq_comments(text):
-    """剥 Coq 块注释（(* … *)·嵌套）与字符串字面量（"…"·\\ 转义）——单趟扫描。
+    """剥 Coq 块注释（(* … *)·嵌套）与字符串字面量（"…"·\\ 转义）- 单趟扫描。
 
     注释内 Require 不得入账（nw10/abl6 判据面）；字符串内散文 Require 同不
-    入账——实盘判例（v6 轮）：ConstructiveWorld_Live/UpReqIndex.v:2821 起三处
+    入账 - 实盘判例（v6 轮）：ConstructiveWorld_Live/UpReqIndex.v:2821 起三处
     `"FA-D1S12 … zero Require on mother …"` 字面量曾令 on/mother/of/six/face/
     delta 六散文词伪名入账，单趟剥离后根除。
     """
@@ -280,16 +280,16 @@ def parse_requires(text):
             while pos < len(text) and text[pos].isspace():
                 pos += 1
             if pos >= len(text):
-                break  # 未闭语句（EOF 无终结点）——按已收名入账·不产垃圾
+                break  # 未闭语句（EOF 无终结点）- 按已收名入账·不产垃圾
             ch = text[pos]
             if ch == ".":
                 break  # 语句终结
             tok_m = _REQ_NAME_RE.match(text, pos)
             if not tok_m:
-                break  # 括号等不可解析名区（如导出列 (x y)）——防停·已收名有效
+                break  # 括号等不可解析名区（如导出列 (x y)）- 防停·已收名有效
             tok = tok_m.group(0)
             if "." not in tok and tok in _VERNAC_STOP:
-                break  # 名区越界（畸形语句）——裸 vernacular 词防停
+                break  # 名区越界（畸形语句）- 裸 vernacular 词防停
             out.append((tok, frm, verb))
             pos = tok_m.end()
     return out
@@ -318,7 +318,7 @@ def world_index(world_dir):
 def _in_world(name, files):
     """闭包存在性判：点路径→/ 展开，全等或 /路径结尾 命中 .v/.vo 任一即闭。
 
-    结尾比对带 `/` 锚（全词同律防前缀误咬）——世界有 sub/UpReqBanachExp.v
+    结尾比对带 `/` 锚（全词同律防前缀误咬）- 世界有 sub/UpReqBanachExp.v
     不判 UpReqBanach 闭。
     """
     rel = "/".join(name.split("."))
@@ -356,7 +356,7 @@ def audit_requires(file, world_dir, stats=None):
     for name, _frm, verb in parsed:
         if name.split(".")[0] in STDLIB_ROOTS:
             n_exempt += 1
-            continue  # ② Stdlib 白名单豁免——不入树内缺口判定
+            continue  # ② Stdlib 白名单豁免 - 不入树内缺口判定
         if name in seen:
             continue
         seen.add(name)
@@ -466,7 +466,7 @@ def selftest():
         assert p.returncode == 1 and "NOT-IN-ORDER" in p.stdout \
             and "UpReqBanachExp" not in p.stdout, p.stdout
 
-        # ⑨ v6 判据·Require 面 RED 判：nw10/abl6 空账判例三坑全现形——
+        # ⑨ v6 判据·Require 面 RED 判：nw10/abl6 空账判例三坑全现形 -
         #   Stdlib 白名单豁免（QArith/Lia/List/Extraction/Lqa/Morphisms 不误判缺口）·
         #   多名多行/From/Export 全解析·注释内 Require 剥除·闭包存在性判缺口恰二
         #   （UpReqBanach 前缀不误咬 UpReqBanachExp.v）
@@ -582,7 +582,7 @@ def main():
               % (args.requires, args.world, stats.get("require_names", 0),
                  stats.get("stdlib_exempt", 0), stats.get("tree_checked", 0)))
         for f in findings:
-            print("FINDING %-12s %s — %s" % (f["code"], f["name"], f["detail"]))
+            print("FINDING %-12s %s - %s" % (f["code"], f["name"], f["detail"]))
         if findings:
             print("REQUIRES-RED: %d 树内缺口（exit 1·补件或扩 STDLIB_ROOTS 豁免）"
                   % len(findings))
@@ -630,7 +630,7 @@ def main():
              sum(len(n) for _, n in batches)))
     findings = audit(order_names, batches)
     for f in findings:
-        print("FINDING %-12s %s — %s" % (f["code"], f["name"], f["detail"]))
+        print("FINDING %-12s %s - %s" % (f["code"], f["name"], f["detail"]))
     if findings:
         print("AUDIT-RED: %d 发现（exit 1·剔重后重报）" % len(findings))
         verdict = "RED"

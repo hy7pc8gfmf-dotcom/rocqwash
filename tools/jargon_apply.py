@@ -408,7 +408,7 @@ def parse_md_rows(path):
     """Loader-grammar rows of an md pipe table: (lineno, face, standard).
 
     Face grammar mirrors tools/norm_lint.py:load_jargon_map: the face cell
-    is fullwidth-parenthetical-stripped first, then split on "/" and "／" —
+    is fullwidth-parenthetical-stripped first, then split on "/" and "／" -
     the same grammar the tools/jargon_map_sync.py admission uses, so the
     A2 index keys equal the map's md-sourced faces."""
     nlm = norm_lint_module()

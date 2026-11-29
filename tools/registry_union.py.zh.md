@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""registry_union.py — 注册册 union 手术器（rocqwash tools/·20261110 实战手术
+"""registry_union.py - 注册册 union 手术器（rocqwash tools/·20261110 实战手术
 工具化·20261111 入账）
 
-20261110 判例：分支撞 main 尾区——order.txt／_CoqProject 双方 tail-append，逐行
+20261110 判例：分支撞 main 尾区 - order.txt／_CoqProject 双方 tail-append，逐行
 merge 不可行。手术定式：**main 现版为底＋分支对 merge-base 真独有行尾插**。
-坑判例（本器存在理由）：独有行必须**对 merge-base 提取而非对 main**——main 侧
+坑判例（本器存在理由）：独有行必须**对 merge-base 提取而非对 main** - main 侧
 #40 世系同名不同形 12 行（键同锚异）若对 main 提取会被误判独有而重插成撞键。
 锚正典＝`名.v#R<序>-<md5 前 8 hex>`（md5 对 anchor-src 下落地实件重算）：
 顺序号形锚（`#R97` 无指纹）与跨批锚撞文本（他批原样携锚）皆此治愈。
 
 键提取式（--kind）：
-  order       行首到 `#R97`（首 `#` 代签/注释）或 `.v` 止——键含 `.v`（如
+  order       行首到 `#R97`（首 `#` 代签/注释）或 `.v` 止 - 键含 `.v`（如
               `Local/LW0.v`），与 tools/select_audit.py「剥 #代签」同律；
-  coqproject  末个 `/` 后去 `.v` 扩展名——键为裸名（如 `Arch/ToyR_01.v`→
+  coqproject  末个 `/` 后去 `.v` 扩展名 - 键为裸名（如 `Arch/ToyR_01.v`→
               `ToyR_01`）；无 `/` 行原样为键（`-Q . ""` 等旗标行两侧恒同即滤）。
 
 union 算法：main 行序为底（逐字保全，含无键行）＋ branch-unique（行在 branch
@@ -21,7 +21,7 @@ union 算法：main 行序为底（逐字保全，含无键行）＋ branch-uniq
 exit 2 并列清单、零写盘：
   A1 新增行内部键零撞   键级去重后置守卫（去重实现自证·内部自检断言）；
   A2 新增键 ∉ main 键集 对 base 提取的真独有键若已在 main（双方各增同名模块）
-                       即撞——坑判例的机检防线；
+                       即撞 - 坑判例的机检防线；
   A3 全表锚文本零新增重复 锚文本（`#R…` 尾段）重复对数 output ≤ main 基线，
                        main 既有病灶如实录不判（select_audit DUP-ORDER 同律），
                        union/重锚引入新对即炸。
@@ -450,12 +450,12 @@ def selftest():
     """内嵌冻结向量组（tmp 目录合成·零触真仓零网络零编译）：
 
     1 正 union（3+2=5·main 序底＋branch 原序尾插＋--apply 落盘）
-    2 同名不同形陷阱（branch 行≠main 行但键同·对 base 判非独有必过滤——
+    2 同名不同形陷阱（branch 行≠main 行但键同·对 base 判非独有必过滤 -
       若误对 main 提取该键即 A2 炸，正道零新增）
     3 reanchor md5 向量（已知内容→已知 md5-8＝77c2b9a8·正典形重写·缺件如实列）
     4 CRLF 保全（首 3KB 计 \\r·输出随 main·末行换行有无随 main）
     5 断言三炸各一例（A1 内部键撞内部守卫直证／A2 CLI 撞 main 键／A3 CLI
-      锚文本新增重复——各 exit 2 零写盘）
+      锚文本新增重复 - 各 exit 2 零写盘）
     6 干跑零写盘（--out 不落盘→--apply 落盘→幂等字节恒同）
     7 CLI 四码＋--json schema＋确定性（help0/bogus2/缺件9/无输入2/重跑恒同）
     8 git 三 ref 直读（tmp 仓合成·缺 git 让席 SKIP）

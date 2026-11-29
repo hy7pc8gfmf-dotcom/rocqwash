@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""render_events.py — cw_sentinel JSONL 事件流→markdown 台账渲染器（rocqwash
-tools/·工装席单件迷你波·纯消费端零网络零重造——承 cw_sentinel.py 事件流
+"""render_events.py - cw_sentinel JSONL 事件流→markdown 台账渲染器（rocqwash
+tools/·工装席单件迷你波·纯消费端零网络零重造 - 承 cw_sentinel.py 事件流
 rocqwash-sentinel-event/1（cw_sentinel.py:32·三路信号源 kind 全谱见
 cw_sentinel.py:17/22/28）与 chain_graph.py 渲染判例（计数降序 top_md·
 sort_keys 落盘 chain_graph.py:298）·20261111 入账）
 
-输入二形（互斥——--events 与 --dir 双给/双缺均 2）：
-  ① --events FILE：单份 JSONL 事件流（逐行一事件·行序即流序——watcher --emit
+输入二形（互斥 - --events 与 --dir 双给/双缺均 2）：
+  ① --events FILE：单份 JSONL 事件流（逐行一事件·行序即流序 - watcher --emit
     append 产出序·seq 事件流内单调跨进程续号·消费端不重排如实照映）；
   ② --dir DIR：目录下全部 *.jsonl（文件名典序读入）合并＝一条事件流，按
-    (seq, ts, 来源序, 行序) 排序恢复全局序（seq 主键 ts 次键——轮转代/
+    (seq, ts, 来源序, 行序) 排序恢复全局序（seq 主键 ts 次键 - 轮转代/
     多文件分片按 seq 跨代续号同属一条流·同键以来源序行序定·确定性）。
   不去重：流里有什么渲染什么（重复是流的真相非器的错·如实）。
   行容错（任务书④）：非 JSON 行／JSON 而非 dict 形坏行＝坏行→跳过＋计
     bad_lines＋stderr 逐行 WARN 响亮不中断（渲染继续出账照常·退出码 1
     表数据残缺）；空行跳过不计坏行不计事件。kind 非 ci-red/blocking/
     build-signal（cw_sentinel 三路信号源全谱）或缺失→计数归 other；
-    family/action 缺失或空→计数归 (none) 桶——三维计数恒可加·和恒等
+    family/action 缺失或空→计数归 (none) 桶 - 三维计数恒可加·和恒等
     events_total。
 
 渲染 --md 台账（确定性·同输入重跑字节级恒同）：
   标题→输入行（模式＋份数＋序口径）→events_total/bad_lines 行→三维分布
   表（kind/family/action 各一表·n 降序同数键典序·family 表 --top N 截断
   缺省全量）→逐事件 md 表（seq/kind/family/action/repo/run/branch/sha 前
-  8/evidence 首 2 条「；」连——kind 列 verbatim 照映流内真值·other 只进
+  8/evidence 首 2 条「；」连 - kind 列 verbatim 照映流内真值·other 只进
   统计；单元格竖线转义换行压空防冲表；缺字段空串）→verdict 注记
   （verdict/events_total/bad_lines/span）。
 
@@ -32,17 +32,17 @@ sort_keys 落盘 chain_graph.py:298）·20261111 入账）
   {schema, events_total, bad_lines, verdict(ok|empty), counts{kind,family,
    action}, span{first_ts,last_ts|null}, sources[实读文件·读入序/典序]}
   span＝流内全部非空 ts 的 min/max（字典序=ISO 8601 UTC 时序；全流无 ts
-  ——watcher --sleep-scale 0 关钟流→双双 null·--selftest 确定性同源）。
+  - watcher --sleep-scale 0 关钟流→双双 null·--selftest 确定性同源）。
   counts 恒全量（--top 截断只是 md family 表面·summary 不截）。
 verdict 口径：events_total>0→ok；=0（空文件/全坏行/空目录流）→empty。
-  空与红都是数据·如实渲染不装红（exit 0 如实——任务书④）。
+  空与红都是数据·如实渲染不装红（exit 0 如实 - 任务书④）。
 
 --top N：family 分布表截前 N 行（n 降序同数典序）＋「余 X 族未示」注记；
   缺省 0＝全量；N<0→2。
 
-退出码（0/1/2/9 四码）：0=渲染完成零坏行（verdict ok 或 empty 皆 0——
+退出码（0/1/2/9 四码）：0=渲染完成零坏行（verdict ok 或 empty 皆 0 -
   a failing result is data, not a tool failure·空也如实 0）；1=渲染完成但 bad_lines>0（出账照常不中断
-  ·数据残缺响亮——baseline_diff.py:50 degraded/ledger_sync.py:56
+  ·数据残缺响亮 - baseline_diff.py:50 degraded/ledger_sync.py:56
   SYNC-FINDINGS 同律）；2=用法错（--events/--dir 双给或双缺/--top 负/
   argparse 形错）；9=输入不可达（--events 文件缺·--dir 目录缺·目录无任何
   *.jsonl·文件不可读·出账不可写）。stdout 恒响亮一行 RENDER-EVENTS 总账
@@ -70,7 +70,7 @@ import sys
 PROG = "render_events"
 SCHEMA = "rocqwash-render-events/1"
 EVENT_SCHEMA = "rocqwash-sentinel-event/1"
-# cw_sentinel 三路信号源 kind 全谱（cw_sentinel.py:17/22/28）——谱外归 other
+# cw_sentinel 三路信号源 kind 全谱（cw_sentinel.py:17/22/28）- 谱外归 other
 KNOWN_KINDS = ("ci-red", "blocking", "build-signal")
 OTHER_KEY = "other"
 NONE_KEY = "(none)"
@@ -78,7 +78,7 @@ EVIDENCE_MAX = 2
 
 
 def fail(code, msg):
-    """fail-loud 即断（code: 2=用法错·9=输入/出账不可达）——stderr 响亮。"""
+    """fail-loud 即断（code: 2=用法错·9=输入/出账不可达）- stderr 响亮。"""
     print("FAIL-LOUD: %s" % msg, file=sys.stderr)
     sys.exit(code)
 
@@ -101,7 +101,7 @@ def seq_key(ev):
 
 
 def ts_of(ev):
-    """事件 ts（非空串才有效——watcher --sleep-scale 0 关钟流无 ts）。"""
+    """事件 ts（非空串才有效 - watcher --sleep-scale 0 关钟流无 ts）。"""
     t = ev.get("ts")
     return t if isinstance(t, str) and t else ""
 
@@ -157,7 +157,7 @@ def read_inputs(args):
 
     --events 单份：行序即流序（不重排如实照映）；--dir 合并：按
     (seq, ts, 来源序, 行序) 排序恢复全局序。缺输入面 fail 9（目录在而无
-    *.jsonl 同 9——输入面不存在是器况非流况·流内容空才是 empty）。
+    *.jsonl 同 9 - 输入面不存在是器况非流况·流内容空才是 empty）。
     """
     events, bad, sources = [], 0, []
     if args.events:
@@ -188,7 +188,7 @@ def read_inputs(args):
 
 
 def tally(events):
-    """三维分布计数（kind 谱外归 other·family/action 缺失归 (none)）——
+    """三维分布计数（kind 谱外归 other·family/action 缺失归 (none)）-
     三表和恒等 events_total（计数可加性=统计自洽的机械判据）。"""
     counts = {"kind": {}, "family": {}, "action": {}}
     for ev in events:
@@ -385,7 +385,7 @@ def selftest():
             and g["events_total"] == 0, g
         print("矢量③ 全坏行 empty rc1 两如实: PASS")
 
-        # 矢量④ --dir 乱序合并：seq 1,2 在 b 前·3,4,5 在 a——按 seq 跨文件归位
+        # 矢量④ --dir 乱序合并：seq 1,2 在 b 前·3,4,5 在 a - 按 seq 跨文件归位
         d = os.path.join(tmp, "streams")
         os.makedirs(d)
         dump_jsonl(os.path.join(d, "a_late.jsonl"), [
@@ -408,7 +408,7 @@ def selftest():
         p = run(["--dir", d, "--json", jd, "--md", mdir])
         assert p.returncode == 1, p.stdout
         md = io.open(mdir, encoding="utf-8").read()
-        # 逐事件节 seq 序抽取（^\| N \|——evidence 内转义竖线不扰列解析）
+        # 逐事件节 seq 序抽取（^\| N \| - evidence 内转义竖线不扰列解析）
         sec = md.split("## 逐事件", 1)[1]
         seqs = re.findall(r"^\| (\d+) \|", sec, re.M)
         assert seqs == ["1", "2", "3", "4", "5"], "seq+ts 跨文件归位破: %s" \

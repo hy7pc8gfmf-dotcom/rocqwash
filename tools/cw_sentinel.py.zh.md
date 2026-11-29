@@ -287,7 +287,7 @@ def _find_bash():
     stub (it cannot syntax-check a file; it prints a wsl-install notice and
     exits non-zero), so a Git-for-Windows installation is preferred and a
     PATH hit is only accepted outside System32. Returns None when no
-    functional bash exists — the caller prints a loud skip note for that
+    functional bash exists - the caller prints a loud skip note for that
     vector (fail-loud, never a silent pass). POSIX returns "bash" unchanged.
     (T0-5 platform-defect family, found by the selftest vector [15].)"""
     if os.name != "nt":
@@ -315,7 +315,7 @@ def _find_bash():
 # substitutes {repo}/{run} from the event = re-diagnose the same failing
 # run; cw-doctor with no arguments = full default checkup.
 # delegate interpreter: sys.executable (the interpreter actually running the
-# sentinel), quoted for shell=True, instead of a bare "python3" literal — on
+# sentinel), quoted for shell=True, instead of a bare "python3" literal - on
 # Windows a bare python3 resolves to the Microsoft Store stub (rc=9009,
 # command not recognized), which made every preset delegation a silent
 # non-execution off-POSIX (T0-5 platform-defect family).

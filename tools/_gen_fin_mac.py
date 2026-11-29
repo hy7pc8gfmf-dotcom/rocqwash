@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_gen_fin_mac.py — Mac adaptation generator for the censusFIN probe template (S-series
+"""_gen_fin_mac.py - Mac adaptation generator for the censusFIN probe template (S-series
     Prop-elimination effort · toolchain Mac-adaptation lane).
     Purpose.  Emit the Mac-form censusFIN probe triple from a source .v module: the probe skeleton
       (statement-name list → named transparent aliases → single-command multi-name Separate
       Extraction), the manifest, and the guard-wrapped fire driver. Lineage
-      censusFIN/SortAlive_Probe_FIN1640.v — the SortAlive __-census check: statement names →
+      censusFIN/SortAlive_Probe_FIN1640.v - the SortAlive __-census check: statement names →
       named aliases → one-command Separate Extraction (per-command output reset is
       last-write-wins, so multi-target must be one command) → parse `(** val alive_N : ... **)`
       annotations and let bodies; `RED` iff `"__"` (extraction-erasure semantics; the
@@ -19,7 +19,7 @@
       --source-v <source.v> --transcript _fin_<W>_build.log (verify on worldT_mac S09 while
       S10.vo is not passing; S10 live runs excluded; census 100/100 is the recorded expected baseline).
     Dependencies.  mac_stmt_names.py (<repo>/names, sys.path-injected; its extraction core is
-      reused so the statement list shares the census grain — same token walk, same list);
+      reused so the statement list shares the census grain - same token walk, same list);
       Python 3 standard library only; bash for the emitted driver.
     Evidence.  Field-verified at the October 22, 2026 Mac-adaptation pass (worldT_mac S09 dry run,
       census 100/100 recorded expected baseline; anomalies and the zero-statement case fail loud in main(), never silent).
@@ -49,12 +49,12 @@ COQLIB_MAC_DEFAULT = "/Users/apple/actions-runner/mac_rocq/lib/coq"
 GUARD_MAC_DEFAULT = "/Users/apple/Desktop/ConstructiveWorld/cpu_guard.sh"
 
 DRIVER_TMPL = r"""#!/bin/bash
-# censusFIN_mac fire driver — world <WNAME> (Mac form, guard-wrapped, SW2 double export)
+# censusFIN_mac fire driver - world <WNAME> (Mac form, guard-wrapped, SW2 double export)
 # box-ledger discipline: cmd (this file) + exit + log, three records per box; the exit code is coqc's real code (guard pass-through, no pipe).
 #
-# Mac pitfall note (measured at the October 22, 2026 Mac-adaptation pass): mac_rocq/bin/coqc is a shim — internally it
+# Mac pitfall note (measured at the October 22, 2026 Mac-adaptation pass): mac_rocq/bin/coqc is a shim - internally it
 # re-runs `source env.sh` -> `opam env` (0.2s CPU, transient at normal priority, frozen in a nice19 crowded window) then
-# exec rocq — environment resolution inside a guard nice19 process is a starvation trap. This driver pre-resolves the
+# exec rocq - environment resolution inside a guard nice19 process is a starvation trap. This driver pre-resolves the
 # env in the driver shell (normal priority, not a compile) and lets the guard wrap the real `rocq c`; the compile body stays fully guard-wrapped (the §R2 invariant is unchanged).
 set -u
 COQC="${{COQC:-{coqc}}}"
@@ -73,7 +73,7 @@ fi
 # crowded-window note (second correction, October 22, 2026): nice19 BACK tier is usable for the rocq c body itself (the
 # piu_zz precedent worker measured 24-33% CPU); the real pitfall was the shim's opam env root lock, cured by the env
 # pre-resolve. MaxWaitSec stays at the guard default 900s: after a 15 min window wait a BACK run finishes in 1-2 min.
-# Never lengthen MaxWaitSec — a long item holding a slot blocks the queue (slots held for the whole command; the seq1 giant-item + seq3 frozen-coqchk placeholder precedent).
+# Never lengthen MaxWaitSec - a long item holding a slot blocks the queue (slots held for the whole command; the seq1 giant-item + seq3 frozen-coqchk placeholder precedent).
 "$GUARD" -Front "${{FRONT:-{front}}}" -Mid "${{MID:-{mid}}}" -MaxWaitSec "${{MAXWAIT:-900}}" -- \
   "$COQC" "$COQARG" -native-compiler no -q -Q "$WORLD" "" SortAlive_Probe_{wname}.v \
   > _fin_{wname}_build.log 2>&1

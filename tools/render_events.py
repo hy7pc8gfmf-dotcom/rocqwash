@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""render_events.py — cw_sentinel JSONL event-stream renderer (markdown ledger + JSON summary).
+"""render_events.py - cw_sentinel JSONL event-stream renderer (markdown ledger + JSON summary).
 
     Purpose.  Render event streams into a deterministic markdown ledger plus a
       `rocqwash-render-events/1` JSON summary; accepted input shapes: native
