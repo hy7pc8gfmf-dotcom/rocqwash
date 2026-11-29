@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_tests.sh — rocqwash tests/ self-test suite entry point
+# run_tests.sh - rocqwash tests/ self-test suite entry point
 #
 # Purpose.  Run the statically rostered 91-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
@@ -499,7 +499,7 @@ t_netname_normalize() {
   # normalizer (tests/test_netname_normalize.py; nine sections: dry run by
   # default zero-write / --apply with md5 before-and-after verification
   # (rename without byte change) / COLLIDE refuses overwrite / CLI four codes
-  # help 0, unknown flag 2, missing dir 2, absent dir 9 — zero real-repo touch)
+  # help 0, unknown flag 2, missing dir 2, absent dir 9 - zero real-repo touch)
   "$PY" -B "$REPO/tests/test_netname_normalize.py"
 }
 
@@ -507,7 +507,7 @@ t_verify_fresh() {
   # this round's precedent toolification 2: the fresh-compile defense line
   # against the divmod_gen stale-vo spurious-pass precedent
   # (tests/test_verify_fresh.py; eight sections: --require-fresh dual judgment
-  # on the 9.1 magic number + freshness; either failing -> rc=9 fail-loud —
+  # on the 9.1 magic number + freshness; either failing -> rc=9 fail-loud -
   # zero real-repo touch, zero compile)
   "$PY" -B "$REPO/tests/test_verify_fresh.py"
 }
@@ -661,9 +661,9 @@ t_pushci() {
   # ten sections: selftest frozen vectors + tmp repository helper + S1 green
   # path + S2 NETRED healing + S3 content red zero rerun + S4 heal exhausted
   # + S5 merge + S6 dry-run + six-scenario idempotent byte-identical reruns
-  # + CLI five codes — fully offline, fully injected, zero real network, zero
+  # + CLI five codes - fully offline, fully injected, zero real network, zero
   # real push, zero compile, zero writes)
-  # work stream 41 registration: zero new pushci-tool vectors — this work
+  # work stream 41 registration: zero new pushci-tool vectors - this work
   # stream's pushci output = the guard agent's push_gate four-criteria
   # push-window x pushci preflight-check dual-door normalization assessment
   # (docs/push-gate-dual-door-assessment-v1.0-20261111.md; assessment only,
@@ -675,18 +675,18 @@ t_pushci() {
 
 t_cw_sentinel() {
   # 20261111 v37 hookup: the realtime watcher (tools/cw_sentinel.py; three
-  # signal sources — CI runs / local ledger chain roots / buildlog word faces
+  # signal sources - CI runs / local ledger chain roots / buildlog word faces
   # -> JSONL event stream; once/loop dual mode; ci_triage / chain_graph
   # subprocess orchestration, zero new engines; tests/test_cw_sentinel.py
   # minimal shell two checks: --selftest frozen marker CW-SENTINEL-SELFTEST
   # PASS + --help smoke; the watcher's own --selftest thirteen canned
   # injection vectors, zero real network, zero compile (v40 steady-state
   # expansion 11 --state-file crash recovery / 12 --emit-max-bytes JSONL
-  # rotation; v41 guard/preset expansion 9 on-red dual path same guard —
+  # rotation; v41 guard/preset expansion 9 on-red dual path same guard -
   # plain --on-red without --emit rc=2 (destructive-matrix S2 promoted) /
   # 13 the preset table extended to five chained presets; the v51 work
   # stream 14 resilience layer bounded retry on transport-layer transient
-  # breaks (--net-retries backoff 5s/15s/45s) + loop per-source skip — skip
+  # breaks (--net-retries backoff 5s/15s/45s) + loop per-source skip - skip
   # a round rather than crash; 15 the supervisor-shell deployment-form smoke
   # examples/sentinel_supervisor.sh bash -n + key-line static assertions;
   # zero execution, zero network)
@@ -698,7 +698,7 @@ t_wash_shape() {
   # steady-state re-expansion: the shape-normalizing tool, canonical-form
   # five-wash pipeline (tools/wash_shape.py; gate4 word face / scan_v4 +
   # cure_applier canonical pack / header template backfill / line-ending
-  # normalization / registry_union re-anchor — five washes, subprocess
+  # normalization / registry_union re-anchor - five washes, subprocess
   # orchestration; two-stage plan -> apply rerun recheck; schema
   # rocqwash-shape/1; tests/test_wash_shape.py minimal shell three checks:
   # --selftest frozen marker WASH-SHAPE-SELFTEST PASS (eighteen vector
@@ -716,7 +716,7 @@ t_wash_shape() {
 t_unclog() {
   # 20261111 v37 integration-agent hookup, v40 steady-state expansion, v41
   # performance expansion: the clear-blockages closed-loop engine
-  # (tools/unclog.py; manual five-step closed loop — probe collection ->
+  # (tools/unclog.py; manual five-step closed loop - probe collection ->
   # chain_graph root picking -> cure_applier apply -> rescan/resprobe
   # recheck -> verdict; schema rocqwash-unclog/1; tests/test_unclog.py
   # minimal shell three checks: --selftest frozen marker UNCLOG-SELFTEST
@@ -758,7 +758,7 @@ t_relay_e2e() {
   # full-file md5 inventory proves zero writes before and after; red seen
   # red_files=["B"]; a washable chain root emerges; walls empty; 3 the
   # JSONL-recorded unclog report path byte-compared against the actually
-  # written file, schema/verdict interlock — all canned, zero real network,
+  # written file, schema/verdict interlock - all canned, zero real network,
   # zero real compile, zero real-repo touch)
   "$PY" -B "$REPO/tests/test_relay_e2e.py"
 }
@@ -782,7 +782,7 @@ t_destructive_matrix() {
   # refuse-to-write guards row by row as writing-tool x write-face x guard
   # anchor file:line: unclog x4 / wash_shape x4 / pushci x3 /
   # cw_sentinel×2/registry_union×2/cure_applier×4/frozen8×2/axiom_guard×1/
-  # jargon_apply x1 — dry run zero-write / writes only under --apply / frozen
+  # jargon_apply x1 - dry run zero-write / writes only under --apply / frozen
   # refused red / content red zero rerun / heal stops at the cap /
   # report-only default zero action, and so on; the X6 work stream adds 10 rows
   # under whoever-writes-joins-the-matrix: scheduler_lite x2 (SL1 plan
@@ -792,7 +792,7 @@ t_destructive_matrix() {
   # allowlist refused red / AM3 the daily budget cap + duplicate refusal) +
   # repair_scope x1 (RS1 the --check query face zero-write + the shared
   # roster criterion interlock) + the four E-series guards x4 (E2A lane-extract
-  # / E2B roster-resync / E2C flaky-quarantine / E2D doc-count — all four
+  # / E2B roster-resync / E2C flaky-quarantine / E2D doc-count - all four
   # dry-run, zero writes, zero ledger, plus the exclusion check and the
   # budget cap recording only escalated rows); all tmp fixtures + injector
   # canned, zero real network, zero real repository, zero real compile (the
@@ -860,11 +860,11 @@ t_registry_fix() {
   # executor (tools/registry_fix.py; applies each registry_audit --fix-plan
   # prescription row by row; the three prescription classes DEDUP keep-first
   # / anchor refresh / ORPHAN-ADD skip; dry run by default; after --apply the
-  # assertions run — zero duplicate residue / no new anchor collisions / no
+  # assertions run - zero duplicate residue / no new anchor collisions / no
   # new orphans / zero treated-anchor residual (A-fix-6; two extra orphan
   # checks under --orphan-add); any failure rolls back; staging fully
   # in-memory, zero writes; the same-parameter discipline interlocks the
-  # audit and the executor verbatim; schema rocqwash-registry-fix/1 — the
+  # audit and the executor verbatim; schema rocqwash-registry-fix/1 - the
   # tool's --selftest eight vectors, all canned tmp fixtures; zero network,
   # zero compile, zero real-repo touch)
   "$PY" -B "$REPO/tools/registry_fix.py" --selftest
@@ -872,7 +872,7 @@ t_registry_fix() {
 
 t_registry_fix_dedup() {
   # RQW09 duplicates-family executor agent (20261114): DEDUP contract unit
-  # tests for tools/registry_fix.py — keep-first fix_plan direction pinned
+  # tests for tools/registry_fix.py - keep-first fix_plan direction pinned
   # from the registry_audit --fix-plan producer semantics, dry-run
   # zero-write, apply keep-first with exact per-item diff and post
   # re-audit duplicates=0, INJECT_BLAST post-write rollback, stale-plan
@@ -898,7 +898,7 @@ t_registry_fix_orphan_add() {
 t_registry_fix_anchor() {
   # REANCHOR-face tests for tools/registry_fix.py
   # (tests/test_registry_fix_anchor.py): the anchor residual gate
-  # (A-fix-6 treated_anchors_canonical) plus the suite shell face — the
+  # (A-fix-6 treated_anchors_canonical) plus the suite shell face - the
   # frozen --selftest marker, --help smoke, exit-code spot checks
   # (bogus=2/no-input=2/missing-audit-json=9), dry-run zero-write, apply
   # with the four assertion fields green, re-audit with executed keys
@@ -912,7 +912,7 @@ t_registry_fix_anchor() {
 t_norm_lint() {
   # annotation-face normalization linter hookup (tools/norm_lint.py;
   # tests/test_norm_lint.py minimal shell three checks: --selftest seven
-  # vectors + --help smoke + exit-code spot checks 2/9 — report-only first
+  # vectors + --help smoke + exit-code spot checks 2/9 - report-only first
   # form, baseline account reports emitted; zero network, zero compile, zero
   # real-repo touch)
   "$PY" -B "$REPO/tests/test_norm_lint.py"
@@ -920,7 +920,7 @@ t_norm_lint() {
 
 t_contrib_intake() {
   # contribution intake inspector (tools/contrib_intake.py): the protocol
-  # four-check pipeline in one read-only run — registry/norm/gate
+  # four-check pipeline in one read-only run - registry/norm/gate
   # expectation/isolation gates never short-circuit, a BLOCK verdict is
   # data and the exit code stays 0. tests/test_contrib_intake.py minimal
   # shell, three checks: --selftest rc=0 with the CONTRIB-INTAKE-SELFTEST
@@ -1332,7 +1332,7 @@ fi
 # ROCWASH_GATE_LEDGER_DIR opts this run into the standing gate-ledger face:
 # one row file <dir>/suite-<UTC-stamp>.txt carrying the run's rc, the UTC
 # timestamp, the roster mode (full-roster or selection), and the canonical
-# summary line — the standing suite-ledger data shape that tools/evolve.py
+# summary line - the standing suite-ledger data shape that tools/evolve.py
 # SUITE_SUMMARY_RE and tools/flaky_guard.py SUMMARY_RES parse (timestamped
 # row names sort chronologically, so the latest-wins lexicographic reading
 # stays wall-clock-free).  The row is emitted through "$PY" with \u escapes

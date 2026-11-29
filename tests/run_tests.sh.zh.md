@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_tests.sh — rocqwash tests/ 自测套件总入口（rocqwash tests/·20261030）
+# run_tests.sh - rocqwash tests/ 自测套件总入口（rocqwash tests/·20261030）
 #
 # 形制：
 #   - 逐例 PASS/FAIL 汇总；全绿 EXIT 0；任一红 EXIT 1。
@@ -36,9 +36,9 @@
 #       tools/netname_normalize.py .v.v 双后缀名净名归一器（tests/test_netname_normalize.py·
 #         九节·本轮实战判例工具化①：干跑默认零落盘/--apply md5 前后验讫/COLLIDE 拒覆写/CLI 四码）
 #       verify/verify_vo.py --require-fresh fresh-compile 防线（tests/test_verify_fresh.py·
-#         八节·本轮实战判例工具化②：divmod_gen 陈旧 vo 假绿判例——魔数＋新鲜度双判 rc=9 fail-loud）
+#         八节·本轮实战判例工具化②：divmod_gen 陈旧 vo 假绿判例 - 魔数＋新鲜度双判 rc=9 fail-loud）
 #       verify/extract_magic_check.py gate7 提取面 Obj.magic 逐件机检闸（tests/test_extract_magic.py·
-#         十一节·本轮实战判例工具化③：run97/98 gate7 三件涨账 28/4/1 坑账第十笔工具化——
+#         十一节·本轮实战判例工具化③：run97/98 gate7 三件涨账 28/4/1 坑账第十笔工具化 -
 #         Separate Extraction 解析→rocq 提取→ocamlc→grep -c Obj.magic→--max 判红绿·假桩全链零真编译；
 #         v15 增盲区补全节：首战 G09 Class/G13 Extraction 双红→DECL_SKIP_EXT 声明/命令
 #         vernacular 就地扩补·Class 声明夹具 census 不误判·未知 vernacular 仍红 9）
@@ -87,7 +87,7 @@
 #         tests/fixtures/ci_triage_gate2_only_{cancelled,failure}.json
 #         真形两件（v50 20261112 工装席入谱·retro 台账 run#7/#10 誊录·
 #         fixtures 九件套＝六件套＋Main 形＋gate2-only 两件；v51 20261112
-#         集成席登记：复核台账 token 二分限形——#10 认证态形转正 UNREC·
+#         集成席登记：复核台账 token 二分限形 -#10 认证态形转正 UNREC·
 #         banner-absent 形保持 E·两 fixture 增 canned job_logs 真执行行
 #         誊录＋dump 行滤除矢＋五 token 在册矢）
 #       tools/net_probe.py 网络窗探针（tests/test_net_probe.py·最小自测壳两判：
@@ -99,7 +99,7 @@
 #         六场景壳十节：selftest 冻结矢量/tmp repository helper/S1 绿径/S2 NETRED 愈合/
 #         S3 内容红零 rerun/S4 heal 耗尽/S5 merge/S6 dry-run/幂等字节恒同/
 #         CLI 五码·全离线全注入零真网络零真 push 零编译·v41 波器面零新矢量
-#         ——本波 pushci 相关新产出＝双门归一评估 docs/push-gate-dual-door-
+#         - 本波 pushci 相关新产出＝双门归一评估 docs/push-gate-dual-door-
 #         assessment-v1.0-20261111.md 只评估零代码变更）
 #       tools/cw_sentinel.py 实时动态哨（tests/test_cw_sentinel.py·最小自测壳
 #         两判：--selftest 冻结标记 CW-SENTINEL-SELFTEST PASS＋--help 冒烟·
@@ -134,7 +134,7 @@
 #         口径抽验 2/2/9·零网络零写盘·20261111 v39 集成席缺壳自补挂接）
 #       tests/test_destructive_matrix.py 破坏面复核矩阵（20261111 v40 破坏面席
 #         铸件·集成席挂接·17 行拒写判据一行一拒写：器×写面×护栏锚 file:line
-#         ——unclog×4（缺 --apply 零写盘/--audit 零写盘＋互斥/frozen 红拒/
+#         - unclog×4（缺 --apply 零写盘/--audit 零写盘＋互斥/frozen 红拒/
 #         非链根件零被动）＋wash_shape×4（plan 零写盘/rescan partial 不谎报
 #         shaped/冻结名红拒/同槽互斥）＋pushci×3（dry-run 零副作用/内容红零
 #         rerun/heal 帽尽停）＋cw_sentinel×2（缺省 report-only/preset 缺
@@ -163,7 +163,7 @@
 #         直挂八矢量：①干跑零写盘＋逐条 md5 账＋skip 清单全谱＋dry run report 重跑
 #         字节恒同②--apply 12 重复块→0＋断言三过＋md5 账对盘③77c2b9a8 锚刷
 #         md5 冻结向量＋同输同出④注入炸点回滚⑤自然炸点 A-fix-2 回滚⑥staging
-#         炸零写盘⑦CLI 四码⑧落刀确定性——registry_audit --fix-plan 处方逐条
+#         炸零写盘⑦CLI 四码⑧落刀确定性 - registry_audit --fix-plan 处方逐条
 #         apply·dry run by default·20261112 v47 集成席直挂）
 #       tools/norm_lint.py 注释面规范化检查器·report-only 首形（tests/
 #         test_norm_lint.py 最小自测壳三判：--selftest 六矢量 map-load/
@@ -174,17 +174,17 @@
 #         报告·全仓注释面现状如实）·套件挂接·零网络零编译零触真仓）
 #       tools/contrib_intake.py contribution intake inspector (tests/
 #         test_contrib_intake.py minimal shell, three checks: --selftest
-#         rc=0 with the CONTRIB-INTAKE-SELFTEST PASS frozen marker — the
+#         rc=0 with the CONTRIB-INTAKE-SELFTEST PASS frozen marker - the
 #         tool's own dual-git-clone four-gate vectors are attested by the
-#         tool, the suite shell is self-supplemented — plus --help smoke
+#         tool, the suite shell is self-supplemented - plus --help smoke
 #         plus exit-code spot checks bogus=2/no-input=2/missing-face=9/
 #         bad-ref=9; tmp fixtures only, zero writes, zero network)
 #       tools/registry_regen.py contribution registration-row regenerator
 #         (tests/test_registry_regen.py minimal shell, three checks:
 #         --selftest rc=0 with the REGISTRY-REGEN-SELFTEST PASS frozen
-#         marker — the tool's own tmp-fixture vectors attest topological
+#         marker - the tool's own tmp-fixture vectors attest topological
 #         regeneration, missing-dependency BLOCK, the frozen md5 vector,
-#         dry-run zero-write, blast/divergence and rerun-identity — plus
+#         dry-run zero-write, blast/divergence and rerun-identity - plus
 #         --help smoke plus exit-code spot checks bogus=2/no-input=2/
 #         apply-without-out=2/negative-seq=2/missing-base=9; tmp fixtures
 #         only, zero writes, zero network)
@@ -288,7 +288,7 @@ fi
 
 # ---------- 门控编译弧总开关（v47 波⑧A 案·缺省探测 20261112）----------
 # env 已设则尊（外部 clone 显式指认不受扰）；否则探测在卷正典/代役路径即 export
-# ——诸闸位判据语义不变（在即跑·缺才 SKIP），只翻缺省面：
+# - 诸闸位判据语义不变（在即跑·缺才 SKIP），只翻缺省面：
 #   ROCWASH_ROCQ        t_cure_pack 编译 check 段＋t_probe_engine 真 rocq 节
 #                       （探测 9.3 多路器·v43 第三发 27/27 同源实证 更新账.md:3753）
 #   GATE7_PROBE_SCRIPT  t_gate7_wrapper（Set repository gate7 正本·judge13 缺省解析同路径）
@@ -675,14 +675,14 @@ t_precedent_station() {
 t_netname_normalize() {
   # 本轮实战判例工具化①：.v.v 双后缀名净名归一器（tests/test_netname_normalize.py·
   # 九节：干跑默认零落盘/--apply md5 前后验讫（改名不改字节）/COLLIDE 拒覆写/
-  # CLI 四码 help0·未知形参2·缺dir2·9——零触真仓）
+  # CLI 四码 help0·未知形参2·缺dir2·9 - 零触真仓）
   "$PY" -B "$REPO/tests/test_netname_normalize.py"
 }
 
 t_verify_fresh() {
   # 本轮实战判例工具化②：divmod_gen 陈旧 vo 假绿判例 fresh-compile 防线
   # （tests/test_verify_fresh.py·八节：--require-fresh 9.1 魔数＋新鲜度双判·
-  # 任一不过 rc=9 fail-loud——零触真仓零编译）
+  # 任一不过 rc=9 fail-loud - 零触真仓零编译）
   "$PY" -B "$REPO/tests/test_verify_fresh.py"
 }
 
@@ -800,9 +800,9 @@ t_pushci() {
   # preflight 发射闸→push→watch→heal→verdict±merge·v35 四器 subprocess 编排
   # 零新引擎·tests/test_pushci.py 六场景壳十节：selftest 冻结矢量＋tmp repository
   # helper＋S1 绿径＋S2 NETRED 愈合＋S3 内容红零 rerun＋S4 heal 耗尽＋S5
-  # merge＋S6 dry-run＋六场景幂等字节恒同＋CLI 五码——全离线全注入零真网络
+  # merge＋S6 dry-run＋六场景幂等字节恒同＋CLI 五码 - 全离线全注入零真网络
   # 零真 push 零编译零写盘）
-  # v41 波登记：pushci 器面零新矢量——本波 pushci 相关新产出＝护栏席
+  # v41 波登记：pushci 器面零新矢量 - 本波 pushci 相关新产出＝护栏席
   # push_gate 推窗四判据×pushci preflight 发射闸双门归一评估（docs/
   # push-gate-dual-door-assessment-v1.0-20261111.md·只评估零代码变更·
   # 发射闸三闸 toolchain/net/gate4 与 verdict 七态不变；pushci P1-P3 矩阵
@@ -868,7 +868,7 @@ t_relay_e2e() {
   # rc=9 如实入账·旁路动作非器面·哨退出码仍 0 ②unclog --audit dry run rc=0·
   # --src 全文件 md5 清单跑前跑后自证零写盘·见红 red_files=["B"]·出可洗链根·
   # 墙空 ③JSONL 同盘 unclog report 路径与实落文件逐字节对拍 schema/verdict
-  # 咬合——全 canned 罐装零真网络零真编译零触真仓）
+  # 咬合 - 全 canned 罐装零真网络零真编译零触真仓）
   "$PY" -B "$REPO/tests/test_relay_e2e.py"
 }
 
@@ -886,7 +886,7 @@ t_destructive_matrix() {
   # （tests/test_destructive_matrix.py·现役 33 行会写盘器×写面×护栏锚
   # file:line 逐行断言拒写护栏：unclog×4/wash_shape×4/pushci×3/
   # cw_sentinel×2/registry_union×2/cure_applier×4/frozen8×2/axiom_guard×1/
-  # jargon_apply×1——干跑零写盘/--apply 才落刀/frozen 红拒/内容红零 rerun/
+  # jargon_apply×1 - 干跑零写盘/--apply 才落刀/frozen 红拒/内容红零 rerun/
   # heal 帽尽停/report-only 缺省零动作等；X6 波谁写谁进阵新入 10 行：
   # scheduler_lite×2（SL1 缺 --out 零写盘·dryRun 恒真／SL2 唯一写面=显式
   # --out 两跑字节恒同）＋auto_merge×3（AM1 缺 --apply 零写盘／AM2 hold 永不
@@ -941,14 +941,14 @@ t_registry_fix() {
   # skip·dry run by default·--apply 落刀后断言含 dup 零残留/锚撞零增/孤儿不增/被治锚
   # 键锚残量零（A-fix-6·--orphan-add 时另加孤儿两判）任一炸即回滚·
   # staging 全内存零写盘·同参纪律 audit↔执行器逐字咬合·schema
-  # rocqwash-registry-fix/1——器 --selftest 八矢量全 canned tmp fixture·
+  # rocqwash-registry-fix/1 - 器 --selftest 八矢量全 canned tmp fixture·
   # 零网络零编译零触真仓）
   "$PY" -B "$REPO/tools/registry_fix.py" --selftest
 }
 
 t_registry_fix_dedup() {
   # RQW09 duplicates-family executor agent (20261114): DEDUP contract unit
-  # tests for tools/registry_fix.py — keep-first fix_plan direction pinned
+  # tests for tools/registry_fix.py - keep-first fix_plan direction pinned
   # from the registry_audit --fix-plan producer semantics, dry-run
   # zero-write, apply keep-first with exact per-item diff and post
   # re-audit duplicates=0, INJECT_BLAST post-write rollback, stale-plan
@@ -974,7 +974,7 @@ t_registry_fix_orphan_add() {
 t_registry_fix_anchor() {
   # REANCHOR-face tests for tools/registry_fix.py
   # (tests/test_registry_fix_anchor.py): the anchor residual gate
-  # (A-fix-6 treated_anchors_canonical) plus the suite shell face — the
+  # (A-fix-6 treated_anchors_canonical) plus the suite shell face - the
   # frozen --selftest marker, --help smoke, exit-code spot checks
   # (bogus=2/no-input=2/missing-audit-json=9), dry-run zero-write, apply
   # with the four assertion fields green, re-audit with executed keys
@@ -988,13 +988,13 @@ t_registry_fix_anchor() {
 t_norm_lint() {
   # 注释面规范化检查器挂接（tools/norm_lint.py·tests/test_norm_lint.py
   # 最小自测壳三判：--selftest 六矢量＋--help 冒烟＋退出码口径抽验 2/9
-  # ——report-only 首形·基线账报告出账·零网络零编译零触真仓）
+  # - report-only 首形·基线账报告出账·零网络零编译零触真仓）
   "$PY" -B "$REPO/tests/test_norm_lint.py"
 }
 
 t_contrib_intake() {
   # contribution intake inspector (tools/contrib_intake.py): the protocol
-  # four-check pipeline in one read-only run — registry/norm/gate
+  # four-check pipeline in one read-only run - registry/norm/gate
   # expectation/isolation gates never short-circuit, a BLOCK verdict is
   # data and the exit code stays 0. tests/test_contrib_intake.py minimal
   # shell, three checks: --selftest rc=0 with the CONTRIB-INTAKE-SELFTEST
