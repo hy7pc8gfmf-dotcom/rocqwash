@@ -1,11 +1,12 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-29T19:45:31Z",
+  "generated_at_utc": "2026-11-29T22:36:04Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
-  "tools_dir": "D:/ComplexAnalysis/attn/_wt_rocqbuild_20261130/tools",
-  "git_head_recorded": "c4bd108b7451b3f453b6649833688b800ccc4e52",
-  "py_files_censused": 86,
+  "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
+  "git_head_recorded": "01290de4f4c2be0da4a8b6859b5118126e4e919e",
+  "py_files_censused": 88,
   "non_py_files_present": [
+   "__pycache__",
    "_abl1_4b_compile.py.zh.md",
    "_gen_fin_mac.py.zh.md",
    "_http_backoff.py.zh.md",
@@ -26,21 +27,14 @@
    "vacgen_env_note.md.zh.md"
   ],
   "summary": {
-   "with_argparse": 83,
+   "with_argparse": 86,
    "with_subcommands": 2,
-   "zero_network": 68,
-   "needs_special_environment": 46,
-   "invocation_reconstructed": 83,
+   "zero_network": 69,
+   "needs_special_environment": 47,
+   "invocation_reconstructed": 86,
    "invocation_usage_string": 0,
    "invocation_not_reconstructed": 2,
    "syntax_errors": 0
-  },
-  "rescan_generation": {
-   "added_this_generation": [
-    "solve_check.py"
-   ],
-   "generator": "tools/census_rescan.py v1",
-   "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
   }
  },
  "files": [
@@ -2871,6 +2865,112 @@
    },
    "invocation": {
     "form": "python tools/chain_graph.py <ledgers> [--json] [--md] [--top]",
+    "basis": "argparse-reconstructed"
+   },
+   "selftest_flag": false,
+   "selftest_token_face": true
+  },
+  {
+   "name": "change_card_gen.py",
+   "bytes": 24185,
+   "sha256": "8381318ea9e3123f1c1c6b71105f0d228014c5b0ff9c90ca2434f4bc484bd714",
+   "lines": 534,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 32,
+    "head": "change_card_gen.py - CHANGE card generator and VERSIONS.json refresher\n(rocqwash tools/).\nPurpose.  One mechanical change-record generation over the working\n  repository: the commit range from the previous docs/VERSIONS.json anchor\n  sha to HEAD, plus the word-face roster and census deltas between the\n  anchor tree and the working tree, rendered as one bilingual CHANGE card\n  (CHANGE-<sha12>.md, a Chinese canon section and an English mirror\n  section, face additions/removals, BREAKING markers on removed faces, and\n  the migration guidance) and one refreshed docs/VERSIONS.json (the new\n  anchor"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [],
+    "add_argument": [
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root to record (default: the working directory)"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-sha"
+      ],
+      "kwargs": {
+       "default": null,
+       "dest": "anchor_sha",
+       "help": "the previous anchor sha (default: the docs/VERSIONS.json latest_sha, else HEAD - the bootstrap form)"
+      }
+     },
+     {
+      "flags": [
+       "--out-dir"
+      ],
+      "kwargs": {
+       "default": null,
+       "dest": "out_dir",
+       "help": "write the CHANGE card here (default: docs/ beside VERSIONS.json)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "default": null,
+       "metavar": "OUT",
+       "help": "write the result JSON object to this path"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--repo",
+     "--anchor-sha",
+     "--out-dir",
+     "--json"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "json",
+     "os",
+     "re",
+     "shutil",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "time"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [],
+    "needs_special_environment": false
+   },
+   "invocation": {
+    "form": "python tools/change_card_gen.py [--repo] [--anchor-sha] [--out-dir] [--json]",
     "basis": "argparse-reconstructed"
    },
    "selftest_flag": false,
@@ -7441,9 +7541,9 @@
   },
   {
    "name": "mcp_server.py",
-   "bytes": 354954,
-   "sha256": "1c361174fc03459e5ade14d3c7ba2c6aece142483b0ba294fc18d61874fd94a3",
-   "lines": 7241,
+   "bytes": 369818,
+   "sha256": "29f3d219bd995435397d7bc077f6c4ecc77cb50d9b99d04b6705f165ba52f3d4",
+   "lines": 7446,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -7559,6 +7659,10 @@
      {
       "token": "https_url",
       "count": 4
+     },
+     {
+      "token": "ghproxy",
+      "count": 1
      }
     ],
     "subprocess_bridge_suspect": true,
@@ -7572,13 +7676,13 @@
     "markers": [
      {
       "kind": "env_rocwash",
-      "count": 64,
+      "count": 70,
       "samples": [
+       "ROCWASH_APPLY_LOG",
        "ROCWASH_COQCHK",
        "ROCWASH_GIT_CONFIG",
        "ROCWASH_HOME",
-       "ROCWASH_HOSTS_PATH",
-       "ROCWASH_LLM_"
+       "ROCWASH_HOSTS_PATH"
       ]
      },
      {
@@ -7628,6 +7732,13 @@
       "count": 18,
       "samples": [
        "cpu_guard"
+      ]
+     },
+     {
+      "kind": "selfhosted_runner",
+      "count": 2,
+      "samples": [
+       "self-hosted"
       ]
      }
     ],
@@ -11338,6 +11449,139 @@
    "selftest_token_face": true
   },
   {
+   "name": "repo_sync_apply.py",
+   "bytes": 30254,
+   "sha256": "8aff213e04d4612de64f2d7e216ed969447b92f66c44e258c32eefaff868929a",
+   "lines": 657,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 53,
+    "head": "repo_sync_apply.py - repository alignment executor: check / apply / verify\n(rocqwash tools/).\nPurpose.  One controlled alignment walk of the working repository against its\n  remote main.  Three modes over one face:\n  check   - net-gated measurement: `git fetch` (origin, with the\n            https://ghproxy.net/ reroute as the fallback transport for\n            https://github.com/ remotes exactly per the pushci convention),\n            then the offset object {current, latest, behind, newFaces} where\n            newFaces is the roster delta of the latest tree's\n            tools/mcp_server.py TO"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [],
+    "add_argument": [
+     {
+      "flags": [
+       "--mode"
+      ],
+      "kwargs": {
+       "required": true,
+       "choices": "<dynamic>",
+       "help": "check | apply | verify"
+      }
+     },
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root to align (default: the working directory)"
+      }
+     },
+     {
+      "flags": [
+       "--target-sha"
+      ],
+      "kwargs": {
+       "default": null,
+       "dest": "target_sha",
+       "help": "apply only: the caller-confirmed sha the walk is expected to land on (the elicitation identifier over MCP); a disagreeing landed head rolls back"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "default": null,
+       "metavar": "OUT",
+       "help": "write the result JSON object to this path"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--mode",
+     "--repo",
+     "--target-sha",
+     "--json"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "json",
+     "os",
+     "re",
+     "shutil",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "time"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [
+     {
+      "token": "github_com",
+      "count": 3
+     },
+     {
+      "token": "https_url",
+      "count": 5
+     },
+     {
+      "token": "ghproxy",
+      "count": 5
+     }
+    ],
+    "subprocess_bridge_suspect": true,
+    "zero_network": false,
+    "git_subprocess_network_face": {
+     "present": true,
+     "tokens": [
+      "clone",
+      "fetch",
+      "pull",
+      "push"
+     ]
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "env_rocwash",
+      "count": 6,
+      "samples": [
+       "ROCWASH_APPLY_LOG",
+       "ROCWASH_SYNC_TEST_TIMEOUT"
+      ]
+     }
+    ],
+    "needs_special_environment": true
+   },
+   "invocation": {
+    "form": "python tools/repo_sync_apply.py [--mode] [--repo] [--target-sha] [--json]",
+    "basis": "argparse-reconstructed"
+   },
+   "selftest_flag": false,
+   "selftest_token_face": true
+  },
+  {
    "name": "repo_sync_status.py",
    "bytes": 10348,
    "sha256": "87179afee9a277fcabbe94d17864b2cfbd0412591efb6dde7fd7f1779ddbd874",
@@ -12439,7 +12683,8 @@
        "--pr-net"
       ],
       "kwargs": {
-       "action": "store_true"
+       "action": "store_true",
+       "help": "<dynamic>"
       }
      },
      {
@@ -12454,11 +12699,11 @@
     ],
     "positionals": [],
     "optionals": [
+     "--report",
+     "--repo",
      "--emit-card",
      "--json",
      "--pr-net",
-     "--repo",
-     "--report",
      "--selftest"
     ],
     "subcommands": [],
@@ -12480,7 +12725,7 @@
      "subprocess",
      "sys",
      "tempfile",
-     "urllib"
+     "urllib.request"
     ],
     "third_party": [],
     "local": [],
@@ -12488,38 +12733,40 @@
    },
    "network": {
     "transport_imports": [
-     "urllib"
+     "urllib.request"
     ],
     "adjacent_imports": [],
     "literal_face": [
-     "https://api.github.com/repos/%s/%s/pulls/%s"
+     {
+      "token": "curl_subprocess",
+      "count": 2
+     },
+     {
+      "token": "api_github",
+      "count": 1
+     },
+     {
+      "token": "https_url",
+      "count": 1
+     }
     ],
     "subprocess_bridge_suspect": true,
     "zero_network": false,
     "git_subprocess_network_face": {
-     "present": true,
-     "tokens": [
-      "git"
-     ]
+     "present": false,
+     "tokens": []
     }
    },
    "skip_face": {
-    "markers": [
-     {
-      "kind": "coq_rocq",
-      "count": 5,
-      "samples": [
-       "rocqwash"
-      ]
-     }
-    ]
+    "markers": [],
+    "needs_special_environment": false
    },
-   "selftest_flag": true,
-   "selftest_token_face": true,
    "invocation": {
     "form": "python tools/solve_check.py [--report] [--repo] [--emit-card] [--json] [--pr-net] [--selftest]",
     "basis": "argparse-reconstructed"
-   }
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true
   },
   {
    "name": "source_fetch.py",

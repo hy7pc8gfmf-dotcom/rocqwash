@@ -267,9 +267,14 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # draft-card minter, five checks over a SOLVE report and one
 # caller-named card-draft write; the PR-URL reachability leg stays
 # CLI-side per the plan-first layer law - no such token can be formed
-# from the exposed argument set); a roster change re-freezes
+# from the exposed argument set), plus the alignment registration
+# increment (two faces over the landed alignment lane: repo_sync_apply,
+# the net-gated check/apply/verify walk whose apply mode carries the
+# elicitation strategy with identifierParam target_sha, and
+# change_card_gen, the zero-network CHANGE card generator and
+# VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 72
+SELFTEST_ROSTER_COUNT = 74
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -4440,6 +4445,129 @@ TOOL_SPECS = [
             "--emit-card directory."
         ),
     },
+    # ---- the alignment registration increment (two faces over the
+    # landed alignment lane; the R21 standing protocol's mechanical
+    # counterpart: repo_sync_apply is the controlled alignment walk
+    # (check measures the offset and the face delta without mutating;
+    # apply lands the remote tip ff-only behind the elicitation gate
+    # with identifierParam target_sha and rolls back on any credential
+    # gate red or timeout; verify re-runs the selftest and the count
+    # guard for the post-restart re-check), change_card_gen is the
+    # CHANGE card generator and VERSIONS.json refresher; the apply mode
+    # is the write-bearing face, hence the whole-face elicitation
+    # strategy; the check and apply fetch legs are the network faces,
+    # hence the face-level default-deny gate per the ALLOW_NET
+    # convention)
+    {
+        "name": "repo_sync_apply",
+        "kind": "cli",
+        "cli": os.path.join("tools", "repo_sync_apply.py"),
+        "net_gated": True,
+        "fixed_args": [],
+        "arg_map": (
+            ("mode", "--mode"),
+            ("repo", "--repo"),
+            ("target_sha", "--target-sha"),
+            ("json", "--json"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "mode": {"type": "string", "enum": ["check", "apply", "verify"], "description": "check = the net-gated offset measurement (git fetch with the ghproxy reroute fallback, then {current, latest, behind, newFaces} against docs/VERSIONS.json; any network failure is the typed NET-BLOCKED object with zero side effects); apply = the controlled landing (three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then git pull --ff-only, then the credential gate bash tests/run_tests.sh bounded by ROCWASH_SYNC_TEST_TIMEOUT default 900 s; gate red or timeout rolls back to the original sha with the typed CREDENTIAL-RED / CREDENTIAL-TIMEOUT object; an unresolvable gate runner (no bash on PATH or at the git installation root) is the typed CREDENTIAL-GATE-UNAVAILABLE object with the same rollback); verify = the post-restart re-verification (mcp_server --selftest plus count_guard, both local); CLI flag --mode"},
+                "repo": {"type": "string", "description": "repository root to align (default: the server's ROCWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
+                "target_sha": {"type": "string", "description": "apply only: the caller-confirmed sha the walk is expected to land on - the elicitation identifier, confirmed verbatim at the gate; a landed head that disagrees rolls back with the typed TARGET-SHA-MISMATCH object; CLI flag --target-sha"},
+                "json": {"type": "string", "description": "write the result JSON object to this caller-named path instead of stdout; CLI flag --json"},
+                "selftest": {"type": "boolean", "description": "run the seven frozen fixture vectors (the two check states, the NET-BLOCKED typed form, the diverged and dirty pre-refusals, the credential-gate red with rollback, the credential-gate green with landing) on private temporary git fixtures over local-filesystem remotes; zero real network; CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "Repository alignment executor (tools/repo_sync_apply.py, "
+            "schema rocqwash-repo-sync-apply/1): the controlled walk of "
+            "the working repository against its remote main.  check "
+            "measures the offset (current, latest, behind) plus the "
+            "newFaces delta of the latest tree's roster against "
+            "docs/VERSIONS.json, answering the typed NET-BLOCKED object "
+            "with zero side effects on any network failure.  apply is "
+            "the write-bearing landing: three typed pre-refusals "
+            "(DIVERGED when a fast-forward is impossible, DIRTY-TREE - "
+            "this face never stashes and never force-pulls, NET-BLOCKED), "
+            "then git pull --ff-only, then the credential gate "
+            "bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT "
+            "(default 900 s); gate green answers {updated: true, sha, "
+            "restartRequired: true, selftest: PASS, note: existing faces "
+            "serve new code immediately; new faces/schema need server "
+            "restart}; gate red or timeout rolls the tree back to the "
+            "original sha (git reset --hard) and answers the typed "
+            "{updated: false, reason: CREDENTIAL-RED | "
+            "CREDENTIAL-TIMEOUT, rolled_back: true}; a gate runner that "
+            "cannot launch (no bash resolves from PATH or the git "
+            "installation root) is the typed CREDENTIAL-GATE-UNAVAILABLE "
+            "refusal with the same rollback - a distinct fact, never a "
+            "guessed verdict.  verify re-runs the "
+            "server selftest and the count guard locally for the "
+            "post-restart re-check.  Every apply outcome lands one "
+            "append-only JSONL fact line at env ROCWASH_APPLY_LOG "
+            "(default docs/alignment-log.jsonl, lazily created - working "
+            "data, never a commit artifact).  Default deny: the check "
+            "and apply fetch legs are the network faces; requires "
+            "ROCQWASH_MCP_ALLOW_NET=1.  Elicitation: the apply mode is "
+            "the write-bearing face, hence the whole-face strategy with "
+            "identifierParam target_sha - the challenge releases only on "
+            "the verbatim sha the caller expects to land on."
+        ),
+        "elicitation": {
+            "identifierParam": "target_sha",
+            "message": (
+                "repo_sync_apply apply moves the working repository to "
+                "the remote tip (git pull --ff-only) and runs the "
+                "credential gate bash tests/run_tests.sh, rolling back "
+                "to the original sha on any red or timeout.  Confirm "
+                "the target sha this run is expected to land on before "
+                "release."
+            ),
+        },
+    },
+    {
+        "name": "change_card_gen",
+        "kind": "cli",
+        "cli": os.path.join("tools", "change_card_gen.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("repo", "--repo"),
+            ("anchor_sha", "--anchor-sha"),
+            ("out_dir", "--out-dir"),
+            ("json", "--json"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "repo": {"type": "string", "description": "repository root to record (default: the server's ROCWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
+                "anchor_sha": {"type": "string", "description": "the previous anchor sha (default: the docs/VERSIONS.json latest_sha, else HEAD - the bootstrap form, the roster delta then measured working tree against the anchor tree); a non-resolving anchor is CLI exit 9; CLI flag --anchor-sha"},
+                "out_dir": {"type": "string", "description": "write the CHANGE card into this caller-named directory (default: docs/ beside VERSIONS.json); the card is the bilingual CHANGE-<date>-<sha12>.md record; CLI flag --out-dir"},
+                "json": {"type": "string", "description": "write the result JSON object to this caller-named path instead of stdout; CLI flag --json"},
+                "selftest": {"type": "boolean", "description": "run the three frozen fixture vectors (the green two-generation generation, the breaking form with the BREAKING marker and the breaking list, the closed-shape and empty-range bootstrap form) on private temporary git fixtures; zero network; CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "CHANGE card generator and VERSIONS.json refresher "
+            "(tools/change_card_gen.py, schema rocqwash-change-card/1): "
+            "one mechanical change-record generation over the commit "
+            "range from the previous docs/VERSIONS.json anchor sha to "
+            "HEAD plus the word-face roster and census deltas between "
+            "the anchor tree and the working tree.  Renders the bilingual "
+            "CHANGE card (a Chinese canon section and an English mirror "
+            "section, face additions/removals, BREAKING markers on "
+            "removed faces, the migration guidance) and refreshes "
+            "docs/VERSIONS.json (anchor sha, latest sha, roster count "
+            "and list, breaking list, change-card link).  Every field is "
+            "measured from git and the word faces; an unmeasurable input "
+            "is exit 9 with the reason.  Zero network; the only writes "
+            "are the caller-named CHANGE card and the refreshed "
+            "docs/VERSIONS.json - the two documented data faces of this "
+            "generator."
+        ),
+    },
 ]
 
 TOOLS_BY_NAME = {spec["name"]: spec for spec in TOOL_SPECS}
@@ -4456,10 +4584,11 @@ _TYPE_CHECKS = {
 
 # ---- protocol elicitation (M-U8..U10) ----
 #
-# Eight write-bearing faces (registry_fix, registry_regen,
+# Nine write-bearing faces (registry_fix, registry_regen,
 # ai_flavor_apply_plan, release_chain, source_fetch, uplink_verify,
-# pushci_status, and the mode-scoped eighth net_diag) declare an
-# elicitation strategy {identifierParam,
+# pushci_status, the mode-scoped eighth net_diag, and the
+# alignment increment's repo_sync_apply whose apply mode is the
+# write-bearing face) declare an elicitation strategy {identifierParam,
 # message} in their spec.  A tools/call to a strategy face is a
 # challenge - response pair: the first call without both control fields
 # confirm_token/confirm_identifier is answered with the structured
@@ -5839,9 +5968,9 @@ def _selftest():
         == sorted([
             "registry_fix", "registry_regen", "ai_flavor_apply_plan",
             "pushci_status", "source_fetch", "release_chain",
-            "uplink_verify", "net_diag",
+            "uplink_verify", "net_diag", "repo_sync_apply",
         ]),
-        "the elicitation strategy face set drifted from the frozen eight",
+        "the elicitation strategy face set drifted from the frozen nine",
     )
     for spec in gated:
         strategy = spec["elicitation"]

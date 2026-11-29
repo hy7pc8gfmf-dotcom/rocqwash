@@ -310,7 +310,7 @@ rocqwash/
 - **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)——七律、七支柱、§7 2026-11-19/21 链实录。
 - **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5——19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
 - **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)——一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
-- **MCP stdio 服务器**：`tools/mcp_server.py`——stdio 上换行分隔 JSON-RPC 2.0、三方法、72 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 72` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
+- **MCP stdio 服务器**：`tools/mcp_server.py`——stdio 上换行分隔 JSON-RPC 2.0、三方法、74 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 74` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
 
 ## Quick Start
 
@@ -324,6 +324,15 @@ Prerequisites (three lines):
 git clone https://github.com/hy7pc8gfmf-dotcom/rocqwash.git
 cd rocqwash
 bash tests/run_tests.sh          # self-test suite; exit 0 = all green
+```
+
+仓库对齐（带闸拉取远端尖端）：
+
+```bash
+python3 tools/repo_sync_apply.py --mode check    # 偏移量 + 对照 docs/VERSIONS.json 的面增量；任何网络失败返回 NET-BLOCKED
+python3 tools/repo_sync_apply.py --mode apply    # ff-only 落岸，凭证闸把关，红了自动回滚
+python3 tools/repo_sync_apply.py --mode verify   # 重启后自检 + 计数看守复验
+python3 tools/change_card_gen.py                 # 双语 CHANGE 卡 + docs/VERSIONS.json 刷新
 ```
 
 First run — scan a demo source for statement-face Prop leakage:
