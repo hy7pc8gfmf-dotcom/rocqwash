@@ -306,11 +306,11 @@ rocqwash/
 2026-11-19 起工具链闭合自身环路：审计自己的树、修复自己的红例、验证自己的验证器。
 
 - **递归代工具族**（`tools/`）：`tree_audit.py`（只读树健康普查·`.v`/`.lean` 源树）、`axiom_guard.py`（全仓公理守卫·逐定理一枚 `Print Assumptions` 判决）、`auto_round.py`（轮次准入/提交/账本/回滚）、`scheduler_lite.py`（TODO-SEAT 阈值触发器）、`repair_scope.py`（修复面共享排除名册）、`repair_weekly.py`（修复结果周分布）、`selfevolve_round.py`（单发确定性机械轮：survey→apply→验证→提交→push→CI 判读）。
-- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙——82 器非 `_` 前缀 `tools/*.py`（85 件减 3 件 `_` 助手）——逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
+- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙——83 器非 `_` 前缀 `tools/*.py`（86 件减 3 件 `_` 助手）——逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
 - **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)——七律、七支柱、§7 2026-11-19/21 链实录。
 - **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5——19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
 - **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)——一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
-- **MCP stdio 服务器**：`tools/mcp_server.py`——stdio 上换行分隔 JSON-RPC 2.0、三方法、71 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 71` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
+- **MCP stdio 服务器**：`tools/mcp_server.py`——stdio 上换行分隔 JSON-RPC 2.0、三方法、72 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 72` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
 
 ## Quick Start
 

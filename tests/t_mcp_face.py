@@ -5,7 +5,7 @@
 
 Purpose.  Spawn the expanded MCP stdio server as a child process and drive
   one newline-delimited JSON-RPC session line by line, asserting the
-  71-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
+  72-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
   the engine-body ticket's three capabilities (graduated from
   docs/drafts/mcp-tool-specs-engine-body.md by the integration agent), the
   symbiosis ticket's one read-only capability (symbiosis_status, a
@@ -88,7 +88,7 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
   temporary paths so the repin walk writes zero real bytes):
   1  initialize -> protocolVersion echo plus serverInfo name rocqwash-mcp
   2  notifications/initialized -> no response line
-  3  tools/list -> exactly the 71 expected names in registration order,
+  3  tools/list -> exactly the 72 expected names in registration order,
      each with a description and a closed-object inputSchema; plus the
      micro-ticket schema-face vectors over three faces (schema-only):
      exp_append carries the optional actor string
@@ -279,6 +279,24 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      injection rides the lane) -> poll -> tasks_result verdict PASS with
      the checker's success line in the bound artifact (stdout carries
      only the banner; the success line rides the --- stderr --- section).
+  17 the solve-check registration increment's live spot (the
+     solve_check face vector, one separate child session, everything on
+     temporary fixtures except the duplicate-title scan which rides the
+     repository's own experience/ card set read-only; zero network, the
+     child writes only its own removed temporary directory): s-a the
+     rc-0 green form, a complete seven-field SOLVE fixture whose fix
+     section cites a real in-repo file and whose distillation names two
+     live roster faces -> exit code: 0, the rocqwash-solve-check/1
+     GREEN verdict, no red rows, no reminders, and faces.roster_size
+     equal to the live EXPECTED_TOOLS length; s-b the card draft, the
+     same fixture with emit_card set -> the ENG-<slug>.md skeleton on
+     disk carrying every frontmatter contract field (id: ENG-, titleZh,
+     titleEn, tags with the face names, type, related-skill,
+     provenance, updated, status: pending-review) plus the Chinese
+     canon section and the five prefilled body sections; s-c the rc-1
+     red form, the distillation naming a face outside the roster ->
+     isError true with exit code: 1 and the unknown face named in the
+     red row (fabrication forbidden).
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -479,6 +497,20 @@ EXPECTED_TOOLS = [
     # rides env redirections - ROCWASH_HOSTS_PATH / ROCWASH_GIT_CONFIG /
     # ROCWASH_NET_LOG - and the suite pins all three at temporary paths)
     "net_diag",
+    # the solve-check registration increment (one zero-network CLI face
+    # over the landed tools/solve_check.py: the SOLVE entry-gate checker
+    # and draft-card minter, the SOLVE format draft v1 (20261130)
+    # pre-triage face; five checks over one report - seven-field
+    # completeness, evidence command word-faces, distillation face names
+    # against the live roster, fix-section physical evidence with any
+    # one leg sufficing (local git cat-file / on-disk file token /
+    # recipe-only honest degradation; the PR-URL reachability leg stays
+    # CLI-side per the plan-first layer law) - and the fuzzy
+    # duplicate-title reminder against the experience cards, advice
+    # never rejection; --emit-card drafts the ENG-<slug>.md skeleton
+    # into the caller-named directory, the promote-inbox landing; zero
+    # network, ungated)
+    "solve_check",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -2031,7 +2063,7 @@ def main():
     # the intake directory and the upload ledger pinned at temporary
     # paths; zero network beyond 127.0.0.1, zero repository bytes).  The
     # roster stays untouched: the face is HTTP-only and adds zero MCP
-    # tools, asserted by probe 3's unchanged 71-name list and by the
+    # tools, asserted by probe 3's unchanged 72-name list and by the
     # server selftest V11.
     u_tmp = tempfile.mkdtemp(prefix="t_mcp_face_upload_")
     try:
@@ -3339,12 +3371,206 @@ def main():
             "precedent), the positive chain was NOT exercised\n"
             % (ROCQ_TOOLCHAIN_ENV, COQCHK_TOOLCHAIN_ENV))
 
+    # Probe 17: the solve-check registration increment's live spot (the
+    # solve_check face vector, one separate child session, everything on
+    # temporary fixtures except the duplicate-title scan which rides the
+    # repository's own experience/ card set read-only; zero network, the
+    # child writes only its own removed temporary directory).  s-a the
+    # rc-0 green form: a complete seven-field SOLVE fixture whose fix
+    # section cites a real in-repo file and whose distillation names two
+    # live roster faces -> exit code: 0, the rocqwash-solve-check/1
+    # GREEN verdict, no red rows, no reminders, and faces.roster_size
+    # equal to the live EXPECTED_TOOLS length.  s-b the card draft: the
+    # same fixture with emit_card set -> the ENG-<slug>.md skeleton on
+    # disk carrying every frontmatter contract field (id: ENG-, titleZh,
+    # titleEn, tags with the face names, type, related-skill,
+    # provenance, updated, status: pending-review) plus the Chinese
+    # canon section and the five prefilled body sections.  s-c the rc-1
+    # red form: the distillation naming a face outside the roster ->
+    # isError true with exit code: 1 and the unknown face named in the
+    # red row (fabrication forbidden).
+    sc_dir = tempfile.mkdtemp(prefix="t_mcp_face_solve_check_")
+    try:
+        sc_report = os.path.join(sc_dir, "report-green.md")
+        with open(sc_report, "w", encoding="utf-8", newline="\n") as h:
+            h.write(
+                "SOLVE: solve entry gate pre-triage face fixture\n"
+                "\u75c7\u72b6\uff1aSOLVE comment posts arrive with "
+                "missing fields and the coordinator triage burns "
+                "minutes\n"
+                "\u8bc1\u636e\uff1a\n"
+                "```\n"
+                "python -I tools/solve_check.py --selftest\n"
+                "```\n"
+                "\u6839\u56e0\uff1ano mechanical gate sat before the "
+                "human triage minute\n"
+                "\u4fee\u590d\uff1a\n"
+                "tools/solve_check.py\n"
+                "\u9a8c\u8bc1\uff1a\n"
+                "```\n"
+                "python -I tools/solve_check.py --selftest  # 5 "
+                "vector(s), 0 fail\n"
+                "```\n"
+                "\u84b8\u998f\uff1aface:solve_check face:usage_audit "
+                "\u5efa\u8bae\u53bb\u5411\uff1a\u5361\n")
+        sc_red_report = os.path.join(sc_dir, "report-red.md")
+        with open(sc_red_report, "w", encoding="utf-8", newline="\n") as h:
+            h.write(
+                "SOLVE: solve entry gate pre-triage face fixture\n"
+                "\u75c7\u72b6\uff1afixture\n"
+                "\u8bc1\u636e\uff1aruns python -I tools/solve_check.py"
+                "\n"
+                "\u6839\u56e0\uff1afixture\n"
+                "\u4fee\u590d\uff1atools/solve_check.py\n"
+                "\u9a8c\u8bc1\uff1aselftest green\n"
+                "\u84b8\u998f\uff1aface:no_such_roster_face_fixture "
+                "\u5efa\u8bae\u53bb\u5411\uff1a\u5361\n")
+        sc_cards = os.path.join(sc_dir, "cards")
+        os.mkdir(sc_cards)
+        sc_requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {"name": "t_mcp_face"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "solve_check",
+                        "arguments": {"report": sc_report,
+                                      "repo": REPO}}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+             "params": {"name": "solve_check",
+                        "arguments": {"report": sc_report,
+                                      "repo": REPO,
+                                      "emit_card": sc_cards}}},
+            {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+             "params": {"name": "solve_check",
+                        "arguments": {"report": sc_red_report,
+                                      "repo": REPO}}},
+        ]
+        sc_payload = "".join(
+            json.dumps(r) + "\n" for r in sc_requests)
+        sc_run = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+            input=sc_payload.encode("utf-8"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=REPO, env=_child_env(), timeout=120,
+        )
+        sc_lines = []
+        for raw in sc_run.stdout.decode("utf-8",
+                                        errors="replace").splitlines():
+            raw = raw.strip()
+            if raw:
+                sc_lines.append(json.loads(raw))
+        sc2 = _by_id(sc_lines, 2)
+        sc2_text = _result_text(sc2)
+        if not sc2 or sc2.get("result", {}).get("isError"):
+            fails.append("probe17 solve_check green form should not be "
+                         "an error\n%s" % sc2_text)
+        elif "exit code: 0" not in sc2_text \
+                or "rocqwash-solve-check/1" not in sc2_text:
+            fails.append("probe17 solve_check exit 0 + report schema "
+                         "face missing\n%s" % sc2_text)
+        else:
+            sc_body = None
+            try:
+                sc_body = json.loads(sc2_text.split("exit code: 0", 1)[1])
+            except ValueError as exc:
+                fails.append("probe17 solve_check text after the exit "
+                             "header should be one JSON object (%s)\n%s"
+                             % (exc, sc2_text[:200]))
+            if sc_body is not None:
+                if sc_body.get("verdict") != "GREEN" \
+                        or sc_body.get("red") != [] \
+                        or sc_body.get("reminders") != [] \
+                        or sc_body.get("exit_code") != 0:
+                    fails.append("probe17 solve_check verdict face "
+                                 "drifted (GREEN, no red, no "
+                                 "reminders)\n%s"
+                                 % json.dumps(sc_body)[:400])
+                sc_faces = sc_body.get("faces") or {}
+                if sc_faces.get("roster_size") != len(EXPECTED_TOOLS) \
+                        or sc_faces.get("unknown") != [] \
+                        or sc_faces.get("declared") != ["solve_check",
+                                                        "usage_audit"]:
+                    fails.append("probe17 solve_check roster face "
+                                 "should equal the live roster size %d "
+                                 "with both fixture faces live\n%s"
+                                 % (len(EXPECTED_TOOLS),
+                                    json.dumps(sc_faces)))
+                sc_missing = (sc_body.get("fields") or {}).get("missing")
+                if sc_missing != []:
+                    fails.append("probe17 solve_check seven fields "
+                                 "should be complete on the green "
+                                 "fixture\n%s" % json.dumps(
+                                     sc_body.get("fields")))
+        sc3 = _by_id(sc_lines, 3)
+        sc3_text = _result_text(sc3)
+        if not sc3 or sc3.get("result", {}).get("isError") \
+                or "exit code: 0" not in sc3_text:
+            fails.append("probe17 solve_check card draft should answer "
+                         "exit code: 0\n%s" % sc3_text)
+        else:
+            sc_cards_out = [n for n in os.listdir(sc_cards)
+                            if n.startswith("ENG-")
+                            and n.endswith(".md")]
+            if len(sc_cards_out) != 1:
+                fails.append("probe17 solve_check card draft should "
+                             "emit exactly one ENG-<slug>.md\n%s"
+                             % sc_cards_out)
+            else:
+                with open(os.path.join(sc_cards, sc_cards_out[0]),
+                          "r", encoding="utf-8") as h:
+                    card_text = h.read()
+                fm_tokens = ("id: ENG-", "titleZh: >-", "titleEn: >-",
+                             "tags: [face:solve_check, face:usage_audit,"
+                             " solve]", "type: tool-lesson",
+                             "related-skill: null", "provenance:",
+                             "updated: ", "status: pending-review")
+                missing_tok = [t for t in fm_tokens if t not in card_text]
+                if missing_tok:
+                    fails.append("probe17 solve_check card skeleton "
+                                 "frontmatter fields missing %s\n%s"
+                                 % (missing_tok, card_text[:400]))
+                if "## \u4e2d\u6587\u6b63\u672c" not in card_text \
+                        or "## EN mirror" not in card_text:
+                    fails.append("probe17 solve_check card skeleton "
+                                 "should carry the Chinese canon "
+                                 "section and the EN mirror\n%s"
+                                 % card_text[:400])
+                body_labels = ("\u75c7\u72b6", "\u8bc1\u636e",
+                               "\u6839\u56e0", "\u4fee\u590d",
+                               "\u9a8c\u8bc1")
+                missing_lbl = [t for t in body_labels
+                               if t not in card_text]
+                if missing_lbl:
+                    fails.append("probe17 solve_check card five "
+                                 "prefilled sections missing %s\n%s"
+                                 % (missing_lbl, card_text[:400]))
+        sc4 = _by_id(sc_lines, 4)
+        sc4_text = _result_text(sc4)
+        if not sc4 or not sc4.get("result", {}).get("isError") \
+                or "exit code: 1" not in sc4_text \
+                or "no_such_roster_face_fixture" not in sc4_text:
+            fails.append("probe17 solve_check illegal face name should "
+                         "be isError true with exit code: 1 and the "
+                         "unknown face named\n%s" % sc4_text)
+        if sc_run.returncode != 0:
+            fails.append("probe17 the server process should exit 0 on "
+                         "stdin EOF, got %d" % sc_run.returncode)
+        if "Traceback" in sc_run.stderr.decode("utf-8", errors="replace"):
+            fails.append("probe17 the server stderr carries a "
+                         "traceback\n%s"
+                         % sc_run.stderr.decode("utf-8",
+                                                errors="replace")[-500:])
+    finally:
+        shutil.rmtree(sc_dir, ignore_errors=True)
+
     if fails:
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (16 probe groups, "
-                     "%d capabilities, 31 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (17 probe groups, "
+                     "%d capabilities, 34 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 
