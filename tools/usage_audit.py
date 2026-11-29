@@ -13,7 +13,7 @@ Purpose.  One read-only audit of how a dispatched session's receipt or
   extracts every word-face hit, counts the not-applicable registration
   sections, classifies every hit against the live roster (the AST of
   tools/mcp_server.py TOOL_SPECS joined with docs/census-tools.json),
-  renders the five-scenario coverage report (scenario groups A-E, each a
+  renders the six-scenario coverage report (scenario groups A-F, each a
   frozen set of roster faces; per group the hit faces and the missing
   faces), and checks the stickiness four propositions (the ledger-line
   facts: an exp_append line present, the exp_append token present, the
@@ -67,7 +67,7 @@ NOT_APPLICABLE_RX = re.compile(r"\u3010\u4e0d\u9002\u7528\u767b\u8bb0\u3011")
 # remainder rides the honest "more" count, never dropped silently.
 EVIDENCE_CAP = 8
 
-# The frozen five-scenario consumption table (scenario groups A-E).  Each
+# The frozen six-scenario consumption table (scenario groups A-F).  Each
 # group is one consumption scenario of the dispatch discipline system and
 # lists the roster faces a receipt is expected to name for it; the table
 # is validated against the live roster on every run and a stale name is
@@ -84,6 +84,8 @@ SCENARIO_GROUPS = (
      ("sweep_verdict", "verdict_diff")),
     ("E", "dispatch plan audit (the selection and resync faces)",
      ("select_audit", "roster_resync")),
+    ("F", "network ops diagnosis (the net-diagnosis face, repin mode)",
+     ("net_diag",)),
 )
 
 # The stickiness four propositions: the ledger-line facts a compliant
@@ -348,7 +350,7 @@ def _fixture_repo(root):
     names = ["capability_index", "exp_append", "ledger_sync",
              "registry_audit", "roster_resync", "select_audit",
              "sweep_verdict", "tree_audit", "verdict_diff",
-             "capability_ratchet"]
+             "capability_ratchet", "net_diag"]
     specs = "".join('    {"name": "%s"},\n' % n for n in names)
     _w(root, "tools/mcp_server.py",
        "SELFTEST_ROSTER_COUNT = %d\nTOOL_SPECS = [\n%s]\n"
@@ -372,7 +374,7 @@ def selftest():
     base = tempfile.mkdtemp(prefix="usage-audit-selftest-")
     try:
         # V1 hit form: real roster faces named as word-faces, the
-        # ledger-line facts present -> rc 0, CONSUMED, groups B/C hit,
+        # ledger-line facts present -> rc 0, CONSUMED, groups B/C/F hit,
         # all four propositions present.
         root = os.path.join(base, "v1")
         os.makedirs(root)
@@ -384,7 +386,9 @@ def selftest():
            "first: mcp__rocqwash__tree_audit --root .\n"
            "then: mcp__rocqwash__exp_append --tool tree_audit "
            "--points 'x' --actor desk-1 --batch wave9\n"
-           "ledger row: exp_append actor=desk-1 batch=wave9\n")
+           "ledger row: exp_append actor=desk-1 batch=wave9\n"
+           "net gate: mcp__rocqwash__net_diag --action repin "
+           "--target-ip 127.0.0.1\n")
         rep = run_audit(rc_dir, root)
         ok = (rep["verdict"] == "CONSUMED"
               and rep["hits"]["faces"].get("tree_audit") == 1
@@ -394,6 +398,8 @@ def selftest():
               and rep["scenarios"]["A"]["hit"] == []
               and rep["scenarios"]["A"]["missing"] ==
               ["capability_index", "registry_audit"]
+              and rep["scenarios"]["F"]["hit"] == ["net_diag"]
+              and rep["scenarios"]["F"]["missing"] == []
               and all(rep["stickiness"][p]["present"] for p, _ in
                       STICKINESS_PROPS)
               and not rep["unknown_faces"] and not rep["red"])

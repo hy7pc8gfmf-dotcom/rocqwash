@@ -268,6 +268,31 @@
     "batch": "M-U16-canon-first"
    },
    "path": "skills/rocqwash-mcp-calling/SKILL.md"
+  },
+  {
+   "name": "rocqwash-net-ops",
+   "summaryZh": "网络运维入口技能（双钉 hosts 蒸馏·黏性②入口）：症状→动作路由（ls-remote 红/API 000/HTTP 500→net_diag 先 diagnose 后 prescribe）、五族判别表（dead-pin/bridge-hijacked/probe-masked/deep-window/WAF-异网 各一行·治法与不可行项如实）、三路判别式五律（桥劫检查先行/ghproxy 掩盖律/MinGW curl 不读 hosts/PowerShell 真读/DNS 勿作判据）、repin elicitation 纪律（identifier=目标 IP 逐字·平台自动提权·审计账·ROCWASH_HOSTS_PATH 重定向 temp）与喂镜联动指路（镜面滞后族→attn/_feed_mirror_rocqwash.py）。",
+   "summaryEn": "Network-operations entry skill (dual-pin hosts distillation, sticky entry): symptom-to-action routing (ls-remote red / API 000 / HTTP 500 to the net_diag face, diagnose first then prescribe), a five-family discriminating table (dead-pin, bridge-hijacked, probe-masked, deep-window, WAF-offnet - one row each with cures and honestly registered infeasibles), the three-path discriminant as five laws (bridge-hijack check first, ghproxy masking, MinGW curl ignores hosts, PowerShell really reads hosts, DNS is never a verdict), repin elicitation discipline (identifier equals the target IP verbatim, platform-side auto-elevation, audit lines, ROCWASH_HOSTS_PATH temp redirect), and the feed-mirror linkage routing the mirror-lag family to attn/_feed_mirror_rocqwash.py.",
+   "governs": [
+    {
+     "lineage": "operations",
+     "zh": "运维"
+    },
+    {
+     "lineage": "diagnosis",
+     "zh": "诊断"
+    }
+   ],
+   "governsNote": "席位判映射（ask 原文 governs=环境温控+网络运维）：网络运维=operations 主域；diagnosis 副域（五族判别式·席位判）；环境温控在本索引七谱系名中无专列——第八谱系名未在 feed 记载，按本索引 spectrum 注记登记缺失不猜测，温控面由 cw-ci-sop（certification+diagnosis）承载。",
+   "version": "1.0.0",
+   "updated": "2026-11-29",
+   "source": {
+    "origin": "repo-minted",
+    "account": "rocqwash-net-ops",
+    "accountUpdated": "2026-11-29",
+    "batch": "wf-netops-20261129"
+   },
+   "path": "skills/rocqwash-net-ops/SKILL.md"
   }
  ]
 }

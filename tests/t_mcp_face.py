@@ -75,16 +75,20 @@ Interface.  `python3 tests/t_mcp_face.py` (rostered in tests/run_tests.sh
   derived one-way from the CASES block in tests/run_tests.sh by doc_lint's
   second check).
 
-Probes (zero network; probes 1-6 run one session in order, probe 7 is a
+Probes (zero network except probe 15's one live diagnose spot; probes 1-6
+  run one session in order, probe 7 is a
   separate --help invocation, probe 4h a separate child session with the
   two ROCWASH toolchain keys stripped, probes 8-9 separate allow-net
   sessions of the same child shape, probe 13 two temp-port loopback
   HTTP child servers whose environment carries the token gate and pins
-  the intake directory and the upload ledger at temporary paths, and
-  probe 14 a separate child session over a temporary receipts fixture):
+  the intake directory and the upload ledger at temporary paths,
+  probe 14 a separate child session over a temporary receipts fixture,
+  and probe 15 one allow-net interactive session whose environment pins
+  ROCWASH_HOSTS_PATH / ROCWASH_GIT_CONFIG / ROCWASH_NET_LOG at
+  temporary paths so the repin walk writes zero real bytes):
   1  initialize -> protocolVersion echo plus serverInfo name rocqwash-mcp
   2  notifications/initialized -> no response line
-  3  tools/list -> exactly the 69 expected names in registration order,
+  3  tools/list -> exactly the 70 expected names in registration order,
      each with a description and a closed-object inputSchema; plus the
      micro-ticket schema-face vectors over three faces (schema-only):
      exp_append carries the optional actor string
@@ -232,6 +236,25 @@ Probes (zero network; probes 1-6 run one session in order, probe 7 is a
      GET /upload -> 405 with Allow: POST.  u7 on a second child whose
      environment pins ROCWASH_UPLOAD_MAX_BYTES=16: a payload past the
      cap (class txt, correct sha256) -> 413 policy-size
+  15 the net-diag registration increment's face vectors (one allow-net
+     interactive session, ROCQWASH_MCP_ALLOW_NET=1, the hosts/git/audit
+     paths pinned at temporary files): n1 a repin call without the
+     confirm fields -> the structured elicitationRequired challenge
+     naming identifierParam target_ip (the mode-scoped strategy: only
+     the repin mode is challenged); n2 the verbatim confirmation
+     releases the call -> exit code: 0, the rocqwash-net-diag-repin/1
+     report, the marker block + pin line in the temporary hosts file,
+     the curloptResolve key in the temporary git config, and three
+     audit fact lines in the temporary ledger; n3 a repin re-call with
+     a non-verbatim identifier -> the typed ELICITATION-REFUSED-
+     IDENTIFIER-MISMATCH refusal, no write; n4 the live diagnose spot
+     (the suite's one real-network item, the same allow-net opt-in):
+     exit code: 0, the rocqwash-net-diag-diagnosis/1 schema token, and
+     the verdict field inside the frozen five-family set - the verdict
+     itself is machine-state data, never asserted to a specific family;
+     diagnose and prescribe/pool carry no challenge (the mode-scoping
+     proof rides n4).  The mode-scoped challenge face and the default
+     deny are asserted in probes 3i and 5e.
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -239,8 +262,11 @@ Dependencies.  Python 3 stdlib only; the server and every called CLI are
   at a temporary file (ROCWASH_ELICITATION_LOG, M-U10) so no repository
   byte is written; probe 13's two HTTP children serve loopback ports only
   and pin the intake directory, the upload ledger, and the token at
-  temporary values, so a suite run writes zero repository bytes; zero
-  network beyond 127.0.0.1.
+  temporary values, so a suite run writes zero repository bytes; probe
+  15 pins the hosts, git config, and repin audit ledgers at temporary
+  paths (zero real hosts, zero real git config) and its n4 diagnose spot
+  is the suite's one real-network item (the gated opt-in, bounded by the
+  lane timeouts); zero network beyond that spot and 127.0.0.1.
 
 Evidence.  Every probe asserts a first-hand response line from the child
   server on this machine; nothing is inferred from source reading.
@@ -402,9 +428,19 @@ EXPECTED_TOOLS = [
     # receipt/workflow mcp__rocqwash__ word-face extraction, the law-2
     # not-applicable registration sections, the live-roster
     # classification (TOOL_SPECS AST joined with docs/census-tools.json),
-    # the five-scenario coverage table, and the stickiness four
+    # the six-scenario coverage table, and the stickiness four
     # propositions; zero network, ungated)
     "usage_audit",
+    # the net-diag registration increment (one net-gated face of four
+    # modes over the landed tools/net_diag.py: diagnose (the three-lane
+    # typed verdict: healthy / dead-pin / bridge-hijacked / probe-masked /
+    # deep-window) and pool are the network faces (default deny),
+    # prescribe is the offline pure decision tree, repin is the
+    # controlled hosts/git repair carrying the mode-scoped elicitation
+    # strategy (identifierParam target_ip, modes ["repin"]); every write
+    # rides env redirections - ROCWASH_HOSTS_PATH / ROCWASH_GIT_CONFIG /
+    # ROCWASH_NET_LOG - and the suite pins all three at temporary paths)
+    "net_diag",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -510,6 +546,18 @@ EXPECTED_VACGEN_COQ_ARGS = ["from_v", "taxonomy", "out", "limit", "selftest"]
 # --selftest is a pre-argparse route that shares the flag name, so it
 # stays in this face; the repo-sync registration increment).
 EXPECTED_REPO_SYNC_STATUS_ARGS = ["repo", "json", "selftest"]
+
+# Frozen net_diag vector: the full argparse flag face of tools/net_diag.py
+# (action, symptom, host, target_ip, confirm_ip, pool, unset_pin,
+# skip_flush, json) in argparse declaration order; the net_diag schema
+# properties must match this list one-to-one, exactly the
+# EXPECTED_REPO_SYNC_STATUS_ARGS discipline (the tool's --selftest is a
+# real argparse store_true flag, but it stays unexposed over the wire -
+# the selftest face rides the CLI and the tool's own six-vector suite,
+# never the MCP call form; the net-diag registration increment).
+EXPECTED_NET_DIAG_ARGS = ["action", "symptom", "host", "target_ip",
+                          "confirm_ip", "pool", "unset_pin", "skip_flush",
+                          "json_out"]
 
 # Frozen builtin read-face vectors (the skills/experience/memory
 # registration increment): the wire parameter face of each new builtin
@@ -658,6 +706,19 @@ def _json_text(line):
         return None
 
 
+def _read_file_or_note(path, fails, tag):
+    """Read one temporary product file for the probe assertions; a missing
+    file is a recorded probe failure (fail-loud as data, never a suite
+    crash) and the helper answers None so the caller skips the content
+    checks that depend on it."""
+    if not os.path.isfile(path):
+        fails.append("%s the expected temporary product %s does not exist "
+                     "(the child never wrote it)\n" % (tag, path))
+        return None
+    with open(path, "r", encoding="utf-8") as h:
+        return h.read()
+
+
 def _by_id(lines, msg_id):
     for line in lines:
         if line.get("id") == msg_id and ("result" in line or "error" in line):
@@ -786,6 +847,9 @@ def main():
             {"jsonrpc": "2.0", "id": 28, "method": "tools/call",
              "params": {"name": "skills_get",
                         "arguments": {"name": "no/slash/name"}}},
+            {"jsonrpc": "2.0", "id": 29, "method": "tools/call",
+             "params": {"name": "net_diag",
+                        "arguments": {"action": "diagnose"}}},
             "this line is not json",
         ]
         rc, lines, err = _session(requests)
@@ -1124,6 +1188,42 @@ def main():
             if token not in vc_desc:
                 fails.append("probe3h vacgen_coq_generate description "
                              "should name the contract token %s" % token)
+
+        # Probe 3i: the net-diag registration increment's schema-face
+        # vectors (the schema shape mirrors the tool's real argparse flag
+        # face one-to-one; the action property pins the four modes in the
+        # schema enum and stays the only required property; the spec
+        # description declares the default-deny net gate, the
+        # mode-scoped elicitation law with the target_ip identifierParam,
+        # the env redirections of the write mode, and the verdict
+        # families).
+        nd_spec = by_name.get("net_diag") or {}
+        nd_props = list((nd_spec.get("inputSchema") or {})
+                        .get("properties") or {})
+        if nd_props != EXPECTED_NET_DIAG_ARGS:
+            fails.append("probe3i net_diag schema flags must match the "
+                         "argparse face one-to-one\nexpected=%r\nactual=%r"
+                         % (EXPECTED_NET_DIAG_ARGS, nd_props))
+        nd_action = ((nd_spec.get("inputSchema") or {})
+                     .get("properties") or {}).get("action") or {}
+        if nd_action.get("enum") != ["diagnose", "prescribe", "pool",
+                                     "repin"]:
+            fails.append("probe3i net_diag action should pin the four "
+                         "modes in the schema enum\n%s" % json.dumps(
+                             nd_action))
+        if ((nd_spec.get("inputSchema") or {}).get("required") or []) \
+                != ["action"]:
+            fails.append("probe3i net_diag should require exactly the "
+                         "action property")
+        nd_desc = nd_spec.get("description") or ""
+        for token in ("ROCQWASH_MCP_ALLOW_NET", "target_ip", "repin",
+                      "ROCWASH_HOSTS_PATH", "ROCWASH_NET_LOG",
+                      "bridge-hijacked", "deep-window", "probe-masked",
+                      "_feed_mirror_rocqwash.py", "curloptResolve",
+                      "HOSTS-EACCES"):
+            if token not in nd_desc:
+                fails.append("probe3i net_diag description should declare "
+                             "the contract token %s" % token)
 
         # Probe 3x: the skills/experience/memory builtin read-face
         # registration increment's schema vectors.  Each builtin face has
@@ -1477,6 +1577,21 @@ def main():
             fails.append("probe5d denial should name ROCQWASH_MCP_ALLOW_NET"
                          "\n%s" % text17)
 
+        # Probe 5e: the net-diag registration increment is net-gated too
+        # (the same default-deny face: the diagnose/pool modes are the
+        # network faces; the offline prescribe mode and the repin repair
+        # face stay behind the same face-level gate, and the mode-scoped
+        # elicitation challenge never runs ahead of it - the deny is the
+        # outermost server gate)
+        r29 = _by_id(lines, 29)
+        text29 = _result_text(r29)
+        if not r29 or not r29.get("result", {}).get("isError"):
+            fails.append("probe5e net_diag should be denied by default\n%s"
+                         % text29)
+        elif "ROCQWASH_MCP_ALLOW_NET" not in text29:
+            fails.append("probe5e denial should name ROCQWASH_MCP_ALLOW_NET"
+                         "\n%s" % text29)
+
         # Probe 6: error faces
         r7 = _by_id(lines, 7)
         if not r7 or r7.get("error", {}).get("code") != -32601:
@@ -1824,16 +1939,18 @@ def main():
                                  % (outcome, json.dumps(e_outcomes)))
             # The shared suite ledger also carries probe 9's release_chain
             # dance (the env pin covers every child session); every event
-            # must name one of the seven strategy faces, the registry_fix
+            # must name one of the eight strategy faces (the standing
+            # seven plus the mode-scoped net_diag), the registry_fix
             # events of this walk must all be present, and the registry_fix
             # walk shares one canonical args-digest across its events.
             e_gated = {"registry_fix", "registry_regen",
                        "ai_flavor_apply_plan", "pushci_status",
-                       "source_fetch", "release_chain", "uplink_verify"}
+                       "source_fetch", "release_chain", "uplink_verify",
+                       "net_diag"}
             if not e_events or any(ev.get("tool") not in e_gated
                                    for ev in e_events):
                 fails.append("probe12 every audit event must name one of "
-                             "the seven strategy faces\n%s"
+                             "the eight strategy faces\n%s"
                              % json.dumps(e_events[:3]))
             e_fix_events = [ev for ev in e_events
                             if ev.get("tool") == "registry_fix"]
@@ -1857,7 +1974,7 @@ def main():
     # the intake directory and the upload ledger pinned at temporary
     # paths; zero network beyond 127.0.0.1, zero repository bytes).  The
     # roster stays untouched: the face is HTTP-only and adds zero MCP
-    # tools, asserted by probe 3's unchanged 69-name list and by the
+    # tools, asserted by probe 3's unchanged 70-name list and by the
     # server selftest V11.
     u_tmp = tempfile.mkdtemp(prefix="t_mcp_face_upload_")
     try:
@@ -2215,10 +2332,12 @@ def main():
     # temporary fixtures; zero network, the child writes only its own
     # removed temporary directory).  u-a the rc-0 form: one temp receipts
     # dir with a hit-form receipt (a tree_audit word-face plus the
-    # exp_append ledger line with actor and batch) scanned against the
+    # exp_append ledger line with actor and batch, and the net_diag
+    # word-face for the scenario-F hit form) scanned against the
     # repository roster -> exit code: 0 and the rocqwash-usage-audit/1
-    # CONSUMED verdict with the roster triple, the scenario-C hit, and
-    # all four propositions present.  u-b the rc-1 form: a missing scan
+    # CONSUMED verdict with the roster triple, the scenario-C and
+    # scenario-F hits, and all four propositions present.  u-b the rc-1
+    # form: a missing scan
     # object -> isError true naming exit code: 1.  u-c the rc-9 form: a
     # missing repo root -> isError true naming exit code: 9.
     ua_dir = tempfile.mkdtemp(prefix="t_mcp_face_usage_audit_")
@@ -2230,7 +2349,9 @@ def main():
             h.write("# fixture receipt\n\n"
                     "ran: mcp__rocqwash__tree_audit --root .\n"
                     "bookkeeping row: mcp__rocqwash__exp_append "
-                    "actor=desk-fixture batch=wave-fixture\n")
+                    "actor=desk-fixture batch=wave-fixture\n"
+                    "net gate: mcp__rocqwash__net_diag --action repin "
+                    "--target-ip 127.0.0.1\n")
         ua_requests = [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize",
              "params": {"protocolVersion": "2024-11-05",
@@ -2301,6 +2422,11 @@ def main():
                         or scen_c.get("missing") != ["ledger_sync"]:
                     fails.append("probe14 usage_audit scenario-C coverage "
                                  "face drifted\n%s" % json.dumps(scen_c))
+                scen_f = (ua_body.get("scenarios") or {}).get("F") or {}
+                if scen_f.get("hit") != ["net_diag"] \
+                        or scen_f.get("missing") != []:
+                    fails.append("probe14 usage_audit scenario-F coverage "
+                                 "face drifted\n%s" % json.dumps(scen_f))
                 stick = ua_body.get("stickiness") or {}
                 if sorted(stick.keys()) != ["p1_ledger_line",
                                             "p2_exp_append", "p3_actor",
@@ -2334,6 +2460,207 @@ def main():
                                                 errors="replace")[-500:])
     finally:
         shutil.rmtree(ua_dir, ignore_errors=True)
+
+    # Probe 15: the net-diag registration increment's face vectors (one
+    # allow-net interactive session; the repin write face rides the env
+    # redirections pinned at temporary paths - ROCWASH_HOSTS_PATH /
+    # ROCWASH_GIT_CONFIG / ROCWASH_NET_LOG - so the walk writes zero real
+    # bytes; the elicitation audit ledger stays pinned by _child_env at
+    # the shared temporary file).  n1 repin without the confirm fields ->
+    # the structured elicitationRequired challenge naming the
+    # identifierParam target_ip (the mode-scoped strategy: only the repin
+    # mode is challenged).  n3 a non-verbatim identifier -> the typed
+    # ELICITATION-REFUSED-IDENTIFIER-MISMATCH refusal (the nonce stays
+    # unconsumed, no write).  n2 the verbatim confirmation releases the
+    # call -> exit code: 0, the rocqwash-net-diag-repin/1 report, the
+    # marker block and pin line in the temporary hosts file, the
+    # curloptResolve key in the temporary git config, and the three
+    # audit fact lines in the temporary ledger.  n4 the live diagnose
+    # spot - the suite's one real-network item under the same allow-net
+    # opt-in: exit code: 0, the rocqwash-net-diag-diagnosis/1 schema
+    # token, and the verdict inside the frozen five-family set (the
+    # verdict itself is machine-state data, never asserted to a specific
+    # family); diagnose carries no challenge - the mode-scoping proof.
+    nd_tmp = tempfile.mkdtemp(prefix="t_mcp_face_netdiag_")
+    try:
+        nd_hosts = os.path.join(nd_tmp, "hosts")
+        with open(nd_hosts, "w", encoding="utf-8", newline="") as h:
+            h.write("127.0.0.1 localhost\n")
+        nd_gitcfg = os.path.join(nd_tmp, "gitconfig")
+        nd_audit = os.path.join(nd_tmp, "net-diag-audit.jsonl")
+        nd_ip = "203.0.113.7"
+        nd_args = {"action": "repin", "target_ip": nd_ip,
+                   "confirm_ip": nd_ip, "host": "github.com",
+                   "skip_flush": True}
+        nd_env = _child_env()
+        nd_env["ROCQWASH_MCP_ALLOW_NET"] = "1"
+        nd_env["ROCWASH_HOSTS_PATH"] = nd_hosts
+        nd_env["ROCWASH_GIT_CONFIG"] = nd_gitcfg
+        nd_env["ROCWASH_NET_LOG"] = nd_audit
+        nd_proc, nd_call = _interactive_session(nd_env)
+        try:
+            nd_call({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                     "params": {"protocolVersion": "2024-11-05",
+                                "capabilities": {},
+                                "clientInfo": {"name": "t_mcp_face"}}},
+                   deadline_s=60)
+            nd_call({"jsonrpc": "2.0",
+                     "method": "notifications/initialized"}, deadline_s=10)
+
+            def _nd_call(req_id, arguments, deadline_s=240):
+                return nd_call({"jsonrpc": "2.0", "id": req_id,
+                                "method": "tools/call",
+                                "params": {"name": "net_diag",
+                                           "arguments": arguments}},
+                               deadline_s=deadline_s)
+
+            # n1: the mode-scoped challenge (only repin is challenged).
+            n1 = _nd_call(2, dict(nd_args))
+            n1_body = _json_text(n1)
+            if n1_body is None:
+                fails.append("probe15 net_diag repin without confirm "
+                             "fields should carry the structured "
+                             "elicitationRequired challenge\n%s"
+                             % _result_text(n1))
+                n1_body = {}
+            if n1_body.get("elicitationRequired") is not True \
+                    or n1_body.get("identifierParam") != "target_ip" \
+                    or not n1_body.get("challenge"):
+                fails.append("probe15 the challenge must name the "
+                             "target_ip identifierParam with a "
+                             "non-empty nonce\n%s" % json.dumps(n1_body))
+            nd_nonce = n1_body.get("challenge", "")
+
+            # n3: the non-verbatim identifier is the typed refusal (no
+            # write; the nonce stays unconsumed for n2).
+            n3 = _nd_call(3, dict(nd_args, confirm_token=nd_nonce,
+                                  confirm_identifier="10.9.9.9"))
+            n3_text = _result_text(n3)
+            if not n3 or not n3.get("result", {}).get("isError") \
+                    or not n3_text.startswith(
+                        "ELICITATION-REFUSED-IDENTIFIER-MISMATCH:"):
+                fails.append("probe15 a wrong confirm_identifier should "
+                             "be the typed IDENTIFIER-MISMATCH refusal\n%s"
+                             % n3_text)
+            if os.path.isfile(nd_hosts) and "203.0.113.7" \
+                    in open(nd_hosts, "r", encoding="utf-8").read():
+                fails.append("probe15 the refused repin must not have "
+                             "written the pin (no write on a mismatch)")
+
+            # n2: the verbatim identifier releases the original call.
+            n2 = _nd_call(4, dict(nd_args, confirm_token=nd_nonce,
+                                  confirm_identifier=nd_ip))
+            n2_text = _result_text(n2)
+            if not n2 or n2.get("result", {}).get("isError") \
+                    or "exit code: 0" not in n2_text \
+                    or "rocqwash-net-diag-repin/1" not in n2_text:
+                fails.append("probe15 the verbatim confirmation should "
+                             "release the repin to the exit-0 report\n%s"
+                             % n2_text[:400])
+            nd_hosts_text = _read_file_or_note(nd_hosts, fails, "probe15")
+            if nd_hosts_text is not None:
+                if "# rocqwash-net-diag begin" not in nd_hosts_text \
+                        or "203.0.113.7 github.com" not in nd_hosts_text \
+                        or "127.0.0.1 localhost" not in nd_hosts_text:
+                    fails.append("probe15 the temporary hosts file should "
+                                 "carry the marker block with the pin line "
+                                 "and keep the original content\n%s"
+                                 % nd_hosts_text[:300])
+            nd_git_text = _read_file_or_note(nd_gitcfg, fails, "probe15")
+            if nd_git_text is not None:
+                # the semantic check: git itself must read the pin back
+                # from the redirected config file (git stores the key in
+                # its sectioned form, never as the flat option name)
+                nd_git_get = subprocess.run(
+                    ["git", "config", "--file", nd_gitcfg, "--get",
+                     "http.https://github.com/.curloptResolve"],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    timeout=30)
+                nd_git_value = nd_git_get.stdout.decode(
+                    "utf-8", errors="replace").strip()
+                if nd_git_get.returncode != 0 \
+                        or nd_git_value != "github.com:443:203.0.113.7":
+                    fails.append("probe15 the temporary git config should "
+                                 "carry the curloptResolve key with the "
+                                 "pin (git --get rc=%d value=%r)\n%s"
+                                 % (nd_git_get.returncode, nd_git_value,
+                                    nd_git_text[:300]))
+            nd_audit_lines = []
+            nd_audit_text = _read_file_or_note(nd_audit, fails, "probe15")
+            if nd_audit_text is not None:
+                for raw in nd_audit_text.splitlines():
+                    raw = raw.strip()
+                    if raw:
+                        nd_audit_lines.append(json.loads(raw))
+            nd_actions = {row.get("action") for row in nd_audit_lines}
+            if not {"hosts-pin", "git-set",
+                    "flushdns-skipped"}.issubset(nd_actions):
+                fails.append("probe15 the repin audit ledger should carry "
+                             "the hosts-pin, git-set and flushdns-skipped "
+                             "fact lines (observed %s)\n%s"
+                             % (sorted(nd_actions),
+                                json.dumps(nd_audit_lines)[:300]))
+
+            # n4: the live diagnose spot (no confirm fields, no challenge:
+            # the mode-scoping proof; the one real-network item).
+            n4 = _nd_call(5, {"action": "diagnose"})
+            n4_text = _result_text(n4)
+            n4_body = None
+            if not n4 or n4.get("result", {}).get("isError") \
+                    or "exit code: 0" not in n4_text:
+                fails.append("probe15 the live diagnose spot should be "
+                             "exit code: 0 (probe failures are report "
+                             "data, never an error)\n%s" % n4_text[:400])
+            else:
+                try:
+                    n4_body = json.loads(n4_text.split("exit code: 0", 1)[1])
+                except ValueError as exc:
+                    fails.append("probe15 diagnose text after the exit "
+                                 "header should be one JSON object (%s)\n%s"
+                                 % (exc, n4_text[:200]))
+            if n4_body is not None:
+                if n4_body.get("schema") != "rocqwash-net-diag-diagnosis/1":
+                    fails.append("probe15 diagnose should answer the "
+                                 "rocqwash-net-diag-diagnosis/1 schema\n%s"
+                                 % json.dumps(n4_body)[:200])
+                if n4_body.get("verdict") not in (
+                        "healthy", "dead-pin", "bridge-hijacked",
+                        "probe-masked", "deep-window"):
+                    fails.append("probe15 diagnose verdict must land in "
+                                 "the frozen five-family set\n%s"
+                                 % json.dumps(n4_body)[:200])
+                nd_lanes = n4_body.get("lanes") or {}
+                if sorted(nd_lanes.keys()) != ["api", "browser", "git"]:
+                    fails.append("probe15 diagnose should carry the three "
+                                 "lane keys git/api/browser\n%s"
+                                 % json.dumps(sorted(nd_lanes.keys())))
+        finally:
+            try:
+                nd_proc.stdin.close()
+            except OSError:
+                pass
+            nd_proc.wait(timeout=30)
+
+        # the shared elicitation ledger carries this walk's three net_diag
+        # outcomes (challenge-issued, refused-mismatch, confirmed).
+        nd_events = []
+        nd_ledger_text = _read_file_or_note(_ELICITATION_LOG_PATH, fails,
+                                            "probe15")
+        if nd_ledger_text is not None:
+            for raw in nd_ledger_text.splitlines():
+                raw = raw.strip()
+                if raw:
+                    nd_events.append(json.loads(raw))
+        nd_outcomes = {row.get("outcome")
+                       for row in nd_events if row.get("tool") == "net_diag"}
+        if not {"challenge-issued", "confirmed",
+                "refused-mismatch"}.issubset(nd_outcomes):
+            fails.append("probe15 the elicitation ledger should carry the "
+                         "net_diag challenge-issued, confirmed and "
+                         "refused-mismatch outcomes (observed %s)"
+                         % sorted(nd_outcomes))
+    finally:
+        shutil.rmtree(nd_tmp, ignore_errors=True)
 
     # Probe 10: the M-U async-task live spot (one interactive session; the
     # task registry lives in the server process, so the create -> poll ->
@@ -2671,8 +2998,8 @@ def main():
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (14 probe groups, "
-                     "%d capabilities, 23 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (15 probe groups, "
+                     "%d capabilities, 25 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 
