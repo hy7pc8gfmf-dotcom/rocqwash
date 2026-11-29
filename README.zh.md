@@ -497,7 +497,7 @@ git clone --depth 1 --branch rw-v0.1.1-20261117 https://github.com/hy7pc8gfmf-do
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
 3. **Canonical face-mapping wash** (Qlt→QltT / Qle→QleT' / ==→QeqT / bare=→Id+id_cong / nat≤→NatLe)
-4. **Compile verification** (RC=0 / magic `436f712100015ff4`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none)
+4. **Compile verification** (RC=0 / magic `436f7121000160bc`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none)
 5. **R4 three-source conjunction** (bare full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0)
 6. **gate7 English化 adaptation** (CJK→0 + five-field header 30-line cap)
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
@@ -546,3 +546,4 @@ verifies and certifies.
 - **Audit documents:** `docs/audits/**` and release assets of tags `f1p-audit-*` are CC-BY-4.0, free to reuse with attribution.
 - Zenodo record (audit package): DOI 10.5281/zenodo.24238998
 - Zenodo (tool release v0.1.0): DOI 10.5281/zenodo.24225678
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L500]

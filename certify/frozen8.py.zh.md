@@ -182,7 +182,8 @@ LEDGER8 = (
     ("seam/seam_probe.py", "7a01359a22b8960b352191f1a4490b37"),
     ("tools/cpu_guard.sh", "442be5a2cb24af0a6847036f8c0cf5c5"),
     ("verify/gate4_comment_guard.py", "3615027b14b63ce38d247da44957f145"),
-    ("verify/verify_vo.py", "9d061d679dcceb0dcbbeb24e165eac7f"),
+    # ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
+    ("verify/verify_vo.py", "8ffc5769a3d1b8c946e87e85083b1584"),
     ("wash/wash_engine.py", "664446bc717395d8496c8c30a5af9ccf"),
 )
 LEDGER_MAP = dict(LEDGER8)  # rel -> md5

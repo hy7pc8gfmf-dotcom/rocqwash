@@ -249,7 +249,7 @@ Additional requirements:
   N=N ordered equality, plus the idempotent-replay output
   `applied=0 skipped=N`).
 - **Compile-touching changes**: always wrap them in `tools/cpu_guard.sh`
-  (§5), and check the `.vo` magic `436f712100015ff4` and mtime freshness
+  (§5), and check the `.vo` magic `436f7121000160bc` and mtime freshness
   (four-point pass criterion).
 - **Doc changes**: keep the zh/en mirrors in sync and keep `make demo` at
   exit 0.
@@ -413,3 +413,4 @@ The authoritative per-tool contract face is
 (24 capabilities) is [`docs/mcp.md`](docs/mcp.md); the language-engine
 stack (ai-flavor / jargon / termbase / i18n pipeline / auto-round) is
 registered in [`seeds/engines/ENGINES.md`](seeds/engines/ENGINES.md).
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L252]

@@ -3622,16 +3622,22 @@ TOOL_SPECS = [
                 "rc": {"type": "integer", "description": "compile exit code (mutually exclusive with exit_file, rc 2 if both passed); CLI flag --rc"},
                 "exit_file": {"type": "string", "description": "file whose first line holds the compile exit code (mutually exclusive with rc, rc 2 if both passed); CLI flag --exit-file"},
                 "log": {"type": "string", "description": "compile log path (read-only; judged for zero Error lines); CLI flag --log"},
-                "magic": {"type": "string", "description": "expected .vo magic bytes in hex (default 436f712100015ff4, the frozen Rocq 9.1 header); CLI flag --magic"},
+                # ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
+                "magic": {"type": "string", "description": "expected .vo magic bytes in hex (default 436f7121000160bc, the frozen Rocq 9.3.0 header); CLI flag --magic"},
                 "json_out": {"type": "string", "description": "per-piece ledger JSON output path (the only disk face this tool writes, caller-named); CLI flag --json"},
                 "selftest": {"type": "boolean", "description": "run the embedded frozen vector group (thirteen judgments) and exit; standalone, checked first; CLI flag --selftest"},
             }
         ),
+        # ERRATUM 20261130: the "frozen Rocq 9.1 header" wording below became the
+        # frozen Rocq 9.3.0 header - magic anchor migrated 9.1(436f712100015ff4) ->
+        # 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain;
+        # evidence: probe16 red run 46299484165 local self-hosted 20261129; old
+        # anchor retained in history.
         "description": (
             "Four-piece green-verdict machine check over a .v/.vo pair "
             "(verify/verify_vo.py): compile exit code (from --rc or "
             "--exit-file), compile log with zero Error lines, .vo "
-            "leading 8-byte magic equal to the frozen Rocq 9.1 header, "
+            "leading 8-byte magic equal to the frozen Rocq 9.3.0 header, "
             "and .vo mtime strictly fresher than .v.  Exit contract: 0 "
             "PASS / 1 FAIL / 2 usage / 9 missing path or fresh-compile "
             "reject (rc 9 is fail-loud and never merged into ordinary "

@@ -8,7 +8,10 @@ _parse_fin_mac.py:82-108）泛化为 argv 驱动的逐件机检：给一对 (.v,
 
   ①exit      ：编译退出码 == 0（--rc 直接给，或 --exit-file 读首行）；
   ②log       ：编译 log 零 Error 行（承 _parse_fin_mac.py:76 `"Error" in ln` 口径）；
-  ③vo 魔数   ：.vo 前 8 字节 hex == 436f712100015ff4（--magic 可覆写）；
+  ③vo 魔数   ：.vo 前 8 字节 hex == 436f7121000160bc（--magic 可覆写）；
+    ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
+    0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
+    local self-hosted 20261129; old anchor retained in history.
   ④vo 新鲜度 ：.vo mtime 严格新于 .v mtime（陈 vo＝假绿通道）。
 
 诚实律落地：
@@ -33,8 +36,11 @@ fresh-compile 防线（--require-fresh·本轮实战判例工具化②·20261101
   世界里躺着一件带真魔数的旧 vo（或同名假绿残骸）时，只查魔数即假绿。防线双判
   （全过 rc=0 FRESH-OK；任一不过 rc=9 fail-loud 不模拟）：
     ① 新鲜度 ：.vo mtime 严格新于 .v mtime（承 ④ 口径·严格大于）；
-    ② 魔数   ：.vo 头 8 字节 hex == 436f712100015ff4（Rocq 9.1 冻结口径——
-      本机工具链 rocq 9.1.0 产物 _reproPC2/S01_BaseRing.vo 头 8 字节实证）。
+    ② 魔数   ：.vo 头 8 字节 hex == 436f7121000160bc（Rocq 9.3.0 冻结口径——
+      本机工具链 Rocq 9.3.0 产物头 8 字节实证，0x160BC=90300 恰等版本号）。
+      ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
+      0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
+      local self-hosted 20261129; old anchor retained in history.
   与四件套形互斥（--v/--vo 同给 → rc=2）；路径缺失 → rc=9（fail-loud 同律）。
 
 退出码：0=PASS（已检各件全绿；--require-fresh 形=FRESH-OK）；1=FAIL（任一已检件
@@ -49,7 +55,8 @@ import json
 import os
 import sys
 
-VO_MAGIC_HEX = "436f712100015ff4"  # 承 _parse_fin_mac.py:28 冻结口径
+VO_MAGIC_HEX = "436f7121000160bc"  # 承 _parse_fin_mac.py 冻结口径（链根同值）
+# ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
 PROG = "verify_vo"
 
 
@@ -123,7 +130,10 @@ def check_four_piece(v_path, vo_path, rc=None, exit_file=None, log=None, magic=V
 def require_fresh(v_path, vo_path):
     """fresh-compile 防线（divmod_gen 陈旧 vo 假绿判例工具化）：双判并查。
 
-    ① .vo mtime 严格新于 .v；② .vo 头 8 字节 = VO_MAGIC_HEX（9.1 冻结口径）。
+    ① .vo mtime 严格新于 .v；② .vo 头 8 字节 = VO_MAGIC_HEX（9.3.0 冻结口径）。
+    ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
+    0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
+    local self-hosted 20261129; old anchor retained in history.
     全过 → 出账 FRESH-OK rc=0；任一不过 → FAIL-LOUD 逐件出账 rc=9（fail-loud
     不模拟——陈 vo 假绿通道按缺件级硬错处理）。
     """
@@ -146,7 +156,7 @@ def require_fresh(v_path, vo_path):
     if not ok:
         print("FRESH-REJECT: 防线拦下（rc=9 fail-loud）", file=sys.stderr)
         sys.exit(9)
-    print("FRESH-OK: vo 新鲜（mtime 严格新于 .v）且 9.1 魔数在头——fresh-compile 坐实")
+    print("FRESH-OK: vo 新鲜（mtime 严格新于 .v）且 9.3.0 魔数在头——fresh-compile 坐实")
     sys.exit(0)
 
 
@@ -163,6 +173,13 @@ def selftest():
             fh.write("Lemma t : True.\nProof. exact I. Qed.\n")
         with open(vo, "wb") as f:
             f.write(bytes.fromhex(VO_MAGIC_HEX) + b"\x00JUNK")
+        # jitter pin (ERRATUM 20261130): the initial v/vo back-to-back writes
+        # (the second documented disease site, tests/test_verify_fresh.py
+        # header) can land on one host mtime tick and flip the very first
+        # freshness judge; pin v = vo - 10s so the positive judge tests
+        # semantics only.  No judgment or vector touched.
+        vo_m0 = os.path.getmtime(vo)
+        os.utime(v, (vo_m0 - 10.0, vo_m0 - 10.0))
 
         # 正判：魔数对＋新鲜 → PASS（exit/log 缺席＝NOT-RUN 不计绿也不计红）
         rc = run_args(["--v", v, "--vo", vo])
@@ -184,6 +201,16 @@ def selftest():
         os.utime(v, None)
         with open(vo, "wb") as f:  # 重写 vo 保证新鲜（负判②的残效清账）
             f.write(bytes.fromhex(VO_MAGIC_HEX))
+        # jitter pin (ERRATUM 20261130, red-heal under the anchor-migration
+        # worktree): the back-to-back os.utime(v, None) + vo rewrite above can
+        # land on one host mtime tick, so "vo strictly fresher than v" flips at
+        # random (the documented disease of tests/test_verify_fresh.py header,
+        # same-tick 26/40 rounds measured; it fired on the clean-log judge at
+        # L4a).  Pin v = vo - 10s explicitly so every later freshness judge
+        # tests semantics, not write- timing; all thirteen judgments kept, no
+        # vector removed.
+        vo_m = os.path.getmtime(vo)
+        os.utime(v, (vo_m - 10.0, vo_m - 10.0))
 
         # log 双判：带 Error 行 → 1；净 log → 0
         logbad = os.path.join(tmp, "bad.log")
@@ -262,8 +289,13 @@ def main():
     ap.add_argument("--require-fresh", nargs=2, default=None,
                     metavar=("<file.v>", "<file.vo>"),
                     help="fresh-compile 防线：.vo mtime 严格新于 .v 且头 8 字节="
-                         "436f712100015ff4（9.1 魔数），否则 rc=9 fail-loud"
+                         "436f7121000160bc（9.3.0 魔数），否则 rc=9 fail-loud"
                          "（divmod_gen 陈旧 vo 假绿判例工具化）")
+    # ERRATUM 20261130 (help text + selftest vectors): magic anchor migrated
+    # 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the
+    # pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted
+    # 20261129; old anchor retained in history.  The selftest vector group derives
+    # every positive vector from VO_MAGIC_HEX via bytes.fromhex (no literal kept).
     ap.add_argument("--json", default=None, help="逐件账 JSON 出账路径")
     ap.add_argument("--selftest", action="store_true", help="内嵌冻结向量组自证")
     args = ap.parse_args()

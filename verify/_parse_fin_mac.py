@@ -37,7 +37,8 @@ import os
 import re
 import sys
 
-VO_MAGIC_HEX = "436f712100015ff4"
+VO_MAGIC_HEX = "436f7121000160bc"
+# ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
 
 
 def parse_census(ml_path, manifest, transcript=None):

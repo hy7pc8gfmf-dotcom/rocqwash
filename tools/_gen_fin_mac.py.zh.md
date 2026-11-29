@@ -13,7 +13,7 @@ Mac 适配三件：
   ②驱动 _fire_fin_<W>.sh - cpu_guard v3 Mac 形包裹（bash guard·-Front 1 -Mid 0）＋SW2 全字面
     双 export COQLIB/ROCQLIB（Mac 形）＋cmd/exit/log 三件落箱（箱册纪律）；
   ③解析 _parse_fin_mac.py - ann 正则 `:\\s*` 冒号-空格/换行双形容忍（§1·E 律 3 ann 正则
-    双形律·1572 伤），vo 魔数 436f712100015ff4 咬合＋新鲜度并查（绿判四件套复用）。
+    双形律·1572 伤），vo 魔数 436f7121000160bc 咬合＋新鲜度并查（绿判四件套复用）。
 
 用法：
   python3 _gen_fin_mac.py --source <Module.v> --module <ModuleName> \
@@ -164,3 +164,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L16]

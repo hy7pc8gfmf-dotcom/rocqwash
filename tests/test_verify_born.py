@@ -34,7 +34,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WRAP = os.path.join(REPO, "wrapper", "verify_born.py")
 CANON = os.path.join(REPO, "verify", "verify_vo.py")
 FAKE_MD5 = "0123456789abcdef0123456789abcdef"
-MAGIC = "436f712100015ff4"   # 承 verify_vo.py:40 冻结口径
+MAGIC = "436f7121000160bc"   # 承 verify_vo.py VO_MAGIC_HEX 冻结口径
+# ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
 
 
 def md5_of(path):

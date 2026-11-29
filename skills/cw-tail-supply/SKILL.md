@@ -51,6 +51,7 @@ cd <沙箱池> && nice -19 rocq c -native-compiler no -Q <统一缓存根绝对�
 - 统一缓存根（vo_local_world_unified_0930 式，497 vo 全量在册）作只读依赖——单件秒-分钟级，**免冷编**；
 - 道闸：`ps -axo comm | grep -ci rocq` ≤1 方起编；单道顺序；先写后编（每 Lemma 落盘即编）；
 - **绿判四件套**：EXIT=0 真取／真错行 `grep -Eq '^Error|Error:'` 计 0（**禁 naive grep "Error"**——件名含 Error 子串假红判例 PadeErrorIntegral）+PA Closed／.vo 头 8 字节 `436f712100015ff4`／.vo 新于 .v；
+> ERRATUM 20261130 (annotation only, historical text retained): magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.  The magic value above is 9.1-era toolchain evidence, not the current frozen contract.
 - 检查器 9.1 实名=**rocqchk**（coqchk 名不存在，exit 127）；大件 ulimit -s 65532 预置（栈溢出墙）。
 - 道闸检计 `grep -ci` 返 0 即退码 1，闸检须独立跑勿入 && 链（E-STAGING-R84-GATECHAIN-EXIT1）
 

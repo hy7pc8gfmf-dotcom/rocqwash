@@ -3,10 +3,10 @@
   "certify/frozen8.py",
   "certify/push_gate.py"
  ],
- "freeze_commit": "46f71eed61ceb66bb8b8937f25e80cb14326c506",
+ "freeze_commit": "2fae855a8e8a713ec8e188e16df89ff42d56af0e",
  "ledger_source": "更新账.md §三（在役八组件冻结自证·账载口径）",
  "n_files": 10,
- "root": "D:\\ComplexAnalysis\\attn\\_offpeak_wt_rec_t1",
+ "root": "D:\\ComplexAnalysis\\_wt_magicfix",
  "schema": "rocqwash-frozen8-manifest/2",
  "tier1": [
   [
@@ -15,7 +15,7 @@
   ],
   [
    "certify/frozen8.py",
-   "387c99afffa1436b7fceaf11f58cc92b"
+   "1fd8e2989006feaefaf54c636b2368a7"
   ],
   [
    "certify/push_gate.py",
@@ -43,12 +43,12 @@
   ],
   [
    "verify/verify_vo.py",
-   "9d061d679dcceb0dcbbeb24e165eac7f"
+   "8ffc5769a3d1b8c946e87e85083b1584"
   ],
   [
    "wash/wash_engine.py",
    "b06bd886d4e47bb9cd2be1dd4e857e81"
   ]
  ],
- "tier2_md5_of_tier1_text": "3b6d151149e36a48e957398495c5599c"
+ "tier2_md5_of_tier1_text": "d97fd22f7a83ffe34ce9d800dd85a6ee"
 }

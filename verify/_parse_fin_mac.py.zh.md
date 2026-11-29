@@ -10,8 +10,9 @@
   - 缺席方＝真判据（§1·E 律 1：单命令全提结果中缺席＝Prop 擦除）——missing 逐名出账 fail-loud。
 
 绿判四件套并查（本探针炮自身）：
-  ①exit 码（驱动透传真码）②log 零 Error＋尾段无异常 ③.vo 魔数 436f712100015ff4
+  ①exit 码（驱动透传真码）②log 零 Error＋尾段无异常 ③.vo 魔数 436f7121000160bc
   ④.vo mtime 新于探针 .v——任一不齐即 fail-loud 拒判（探针红≠模块红·探针自身须先绿）。
+  ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
 
 用法：
   python3 _parse_fin_mac.py SortAlive_Probe_<W>.ml --manifest manifest_<W>.json \
@@ -25,7 +26,8 @@ import os
 import re
 import sys
 
-VO_MAGIC_HEX = "436f712100015ff4"
+VO_MAGIC_HEX = "436f7121000160bc"
+# ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
 
 
 def parse_census(ml_path, manifest, transcript=None):
