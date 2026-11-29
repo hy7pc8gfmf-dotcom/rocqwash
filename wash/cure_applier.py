@@ -1248,7 +1248,7 @@ def main():
         new_text, report = run_pack(text, patterns)
     except ExclusiveGroupConflict as e:
         print("EXCLUSIVE-GROUP-CONFLICT: %s" % e.groups)
-        print("variant cures for one red family both matched — pick one "
+        print("variant cures for one red family both matched - pick one "
               "via --only (file untouched)")
         if args.json:
             out = dict(file=args.file, mode=mode, md5_before=before,

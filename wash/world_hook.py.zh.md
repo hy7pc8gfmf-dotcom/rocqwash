@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""world_hook.py — wash_engine 世界基校验钩子（rocqwash wash/·20261101 agent rqsupport）
+"""world_hook.py - wash_engine 世界基校验钩子（rocqwash wash/·20261101 agent rqsupport）
 
 五课反馈轮打磨件①（nw5 课工具化）：**born 世界必须=RUNTREE 认证代 cp·禁自带旧代**。
 判例源：`sandbox/seat_nw5ver/账/world_md5_assert*.txt`（树世界 md5 对源断言 manifest·
 20261031 15:08 定格）＋`world_md5_assert_npw.txt` ASSERT4（seat_nw5 自带旧代 world 副本
-对 tree 副本 WDIFF×14／WMISS×2 实录——自带旧代即雷）。本钩子把该纪律接到洗刀 born 前：
+对 tree 副本 WDIFF×14／WMISS×2 实录 - 自带旧代即雷）。本钩子把该纪律接到洗刀 born 前：
 **洗产物落盘（born）之前**，先机械断言目标世界目录的 .vo 基座与认证代锚逐件全等；
 断言不过＝exit 9 fail-loud，洗引擎一步都不跑（零半态）。
 
@@ -15,7 +15,7 @@
     （push_gate→freeze_manifest 同款只读 import 判例·certify/push_gate.py:81-86）；
   - 旁注：`wrapper/born_world.sh`（rqadapt 轮）已在 born 层固化 .v 源侧三防线（现拷/
     --assert-md5/清陈产物）；本件补的是**洗刀侧**（wash_engine 台账洗 born 前）的
-    世界基 .vo 断言——两层并存不互代：born_world 管世界怎么建，本件管洗产物能不能落。
+    世界基 .vo 断言 - 两层并存不互代：born_world 管世界怎么建，本件管洗产物能不能落。
 
 认证代锚（参数化可配）：
   - 缺省＝nw5ver 判例在册五锚（20261031 15:08 复拍定格·.vo 口径）：
@@ -25,10 +25,10 @@
       UpReqLpoEquiv=7c15280b116da4f63323c45dc95a6377
       EntropyUnsatMark=4792cb7c7c0f66e9f72850d85e81b24d
   - `--manifest <file>` 整表换锚（两行形皆收：「<md5>␠␠<名>.vo…」表列形＝
-    world_md5_assert.txt 实盘形；「MD5 (<名>.vo) = <md5>」默认形。只认 .vo 行——
+    world_md5_assert.txt 实盘形；「MD5 (<名>.vo) = <md5>」默认形。只认 .vo 行 -
     世界基是编译产物面；#注释行忽略；无可解析 .vo 锚行＝畸形 exit 2）；
   - `--anchor 名=md5` 单点加锚/覆锚（覆盖缺省同名锚）。
-  世界若重建过新代，锚必随代换——禁拿旧代锚冒充认证代（判例：Set 树 S01 vo
+  世界若重建过新代，锚必随代换 - 禁拿旧代锚冒充认证代（判例：Set 树 S01 vo
   07dccf47 系 Oct18 旧代·候批账-nw6批.md §三实录）。
 
 用法：
@@ -55,7 +55,7 @@ import sys
 
 PROG = "world_hook"
 
-# —— nw5ver 判例在册五锚（world_md5_assert.txt 15:08 复拍定格·.vo 口径）——————
+# - nw5ver 判例在册五锚（world_md5_assert.txt 15:08 复拍定格·.vo 口径）---
 BUILTIN_ANCHORS = {
     "S01_BaseRing": "7c769ae31caa921d214d74484e1e962a",
     "S02_CauchyComplete": "b8c5df6c1a77bbfb3af3ac3bc4699a0c",
@@ -65,7 +65,7 @@ BUILTIN_ANCHORS = {
 }
 
 _MD5_RE = re.compile(r"[0-9a-fA-F]{32}")
-# 全词匹配 <名>.vo——防 UpReqBanach 误咬 UpReqBanachExp（born_world assert_md5 同律）
+# 全词匹配 <名>.vo - 防 UpReqBanach 误咬 UpReqBanachExp（born_world assert_md5 同律）
 _ROW_RE = lambda name: re.compile(r"(^|[^A-Za-z0-9_])" + re.escape(name) + r"\.vo([^A-Za-z0-9_]|$)")
 
 
@@ -82,7 +82,7 @@ def parse_manifest(path):
 
     行形 A（world_md5_assert.txt 实盘表列形）: "7c769ae…  S01_BaseRing.vo  OK"
     行形 B（md5 默认形）:                     "MD5 (S01_BaseRing.vo) = 7c769ae…"
-    无任何 .vo 锚行＝畸形，raise HookError（宁 fail-loud 不哑比——world 断言面
+    无任何 .vo 锚行＝畸形，raise HookError（宁 fail-loud 不哑比 - world 断言面
     拿错账比没账更危险·nw5 雷防线②同律「只认源行」的 .vo 镜像）。
     """
     anchors = {}
@@ -126,9 +126,9 @@ def assert_world_base(world_dir, anchors):
     """世界基断言：逐锚对 world/<名>.vo 现拍 md5。返回 (ok, rows)。
 
     rows 三态（判例词面）：
-      MATCH  — md5 全等（判例形「ANCHOR <名>.vo <md5> MATCH」）
-      WDIFF  — 在场但 md5 不等（自带旧代＝nw5 雷·npw ASSERT4 WDIFF 判例词）
-      WMISS  — 缺件（npw ASSERT4 WMISS 判例词）
+      MATCH  - md5 全等（判例形「ANCHOR <名>.vo <md5> MATCH」）
+      WDIFF  - 在场但 md5 不等（自带旧代＝nw5 雷·npw ASSERT4 WDIFF 判例词）
+      WMISS  - 缺件（npw ASSERT4 WMISS 判例词）
     ok=False 当且仅当存在 WDIFF/WMISS。
     """
     rows, ok = [], True
@@ -177,7 +177,7 @@ def selftest():
 
     try:
         A = "a" * 32
-        # —— 世界夹具：内置五锚名各一 .vo（内容互异·现拍 md5 为「认证代」）——
+        # - 世界夹具：内置五锚名各一 .vo（内容互异·现拍 md5 为「认证代」）-
         world = os.path.join(tmp, "world")
         os.makedirs(world)
         s = {}
@@ -320,7 +320,7 @@ def main():
         print("FAIL-LOUD: --world 目录缺失: %s" % args.world, file=sys.stderr)
         sys.exit(9)
 
-    # —— 锚装配：缺省判例五锚 ← manifest 整表 ← --anchor 单点（后者逐层覆前者）——
+    # - 锚装配：缺省判例五锚 ← manifest 整表 ← --anchor 单点（后者逐层覆前者）-
     try:
         anchors = dict(BUILTIN_ANCHORS)
         if args.manifest:
@@ -333,7 +333,7 @@ def main():
         print("FAIL-LOUD: %s" % e, file=sys.stderr)
         sys.exit(2)
 
-    # —— born 前断言（引擎一步未跑·零半态）——
+    # - born 前断言（引擎一步未跑·零半态）-
     print("WORLD-BASE-ASSERT world=%s anchors=%d source=%s" %
           (args.world, len(anchors),
            "manifest" if args.manifest else ("anchors+builtin" if args.anchor else "builtin-nw5判例")))
@@ -351,7 +351,7 @@ def main():
         sys.exit(9)
     print("WORLD-BASE-OK: %d/%d 锚全等（认证代）" % (len(rows), len(rows)))
 
-    # —— 透传形：断言过才交引擎（只读 import·冻结件零字节复用）——
+    # - 透传形：断言过才交引擎（只读 import·冻结件零字节复用）-
     if engine_args is None:
         sys.exit(0)
     here = os.path.dirname(os.path.abspath(__file__))

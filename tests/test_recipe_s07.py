@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_recipe_s07.py — selftest for the recipe face
+"""test_recipe_s07.py - selftest for the recipe face
 recipes/S07_projection_reanchor_E5.md (rocqwash tests/; five checks,
 precedent-anchored; check roster in the extended contract comment below).
 
 Purpose.  Guard the S07 projection re-anchor recipe in the tree: the
   recipe face must stay present with its precedent anchor word face
   complete, and the E5 machine check must keep its judgment on fixture
-  statements — a sick statement face hits, comment-masked tokens hit
-  zero, a cured face hits zero — with the frozen sanitize engine imported
+  statements - a sick statement face hits, comment-masked tokens hit
+  zero, a cured face hits zero - with the frozen sanitize engine imported
   read-only as the masking oracle and the engine md5 re-asserted against
   the registered value.
 
@@ -87,7 +87,7 @@ def statement_bare_hits(text):
     engine state machine, read-only import), find bare projection tokens on
     statement surfaces.  A statement surface runs from a statement-head line
     to the period that closes it (the precedent signature faces are
-    multi-line runs — `forall ...` continuation lines share the head-line
+    multi-line runs - `forall ...` continuation lines share the head-line
     treatment).  Returns hits [(line, token)].  The cured face (real_eq and
     the other concrete names) carries no bare token shape and hits zero
     naturally."""
@@ -169,7 +169,7 @@ def main():
             print("TEST-RECIPE-S07 FAIL: %d/%d failing" % (len(fails), len(checks)))
             return 1
         print("TEST-RECIPE-S07 PASS: recipe anchors / E5 sick-face hits / comment "
-              "masking zero hits / cured face zero hits / frozen collateral — all "
+              "masking zero hits / cured face zero hits / frozen collateral - all "
               "five checks pass (five-lesson fixture 5, S07 projection re-anchor E5)")
         return 0
     finally:

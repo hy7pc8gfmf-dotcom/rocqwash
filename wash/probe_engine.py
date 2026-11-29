@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""probe_engine.py — batch closure-compatibility probe engine (rocqwash wash/).
+"""probe_engine.py - batch closure-compatibility probe engine (rocqwash wash/).
 
     Purpose.  Probes closure compatibility in batch: for each candidate in the TSV manifest, copy
       `<name>.v` from --src into the seeded world directory (read-only seeded .vo closure) and run
@@ -13,7 +13,7 @@
       --logdir DIR [--rocq-cmd TPL] [--guard PATH --guard-reg DIR --guard-front N --guard-mid N
       --guard-maxwait N] [--timeout S] [--ulimit-stack N] [--jobs K] [--fresh] | --selftest;
       manifest columns located by name: `件名`/`md5` required, `RED` optional (statement-face RED
-      line count; without it an rc0 record is reported as RC0 — the three-way split is undecidable);
+      line count; without it an rc0 record is reported as RC0 - the three-way split is undecidable);
       verdict ∈ {`WASHABLE`, `BORN-CLEAN`, `RC0`, `TIMEOUT`, `NO-SRC`} ∪ {`RED-MISSING_LIB`,
       `RED-ILLEGAL_APP`, `RED-NO_SUBTERM`, `RED-FACE`, `RED-OTHER`, `RED-UNKNOWN`}; failure-class
       regexes apply in order, first match wins (MISSING_LIB captures the library name); ledger
@@ -164,7 +164,7 @@ def verdict_rc1(red_text):
 
 def verdict_of_rc(rc, red_count):
     """rc0/124/NO_SRC verdict split (without the RED column an rc0 record is
-    reported as RC0 — the three-way split is undecidable)."""
+    reported as RC0 - the three-way split is undecidable)."""
     if rc == "NO_SRC":
         return "NO-SRC"
     if rc == 124:
@@ -284,7 +284,7 @@ def _run_batch_parallel(cands, src_dir, world_dir, logdir, args, records):
     the guard FRONT tier clamps concurrency on its own under the same -Reg
     registry) → the main thread records in candidate dictionary order and
     writes to disk (fut order = pending order = candidate dictionary order;
-    completion order never reorders output — determinism invariant;
+    completion order never reorders output - determinism invariant;
     records/skipped/probes carry the same meaning and shape as the serial
     path, with the same incremental per-candidate ledger write).  Duplicate
     candidate names fail loud rc=2 (concurrent copyfile/compile/cleanup
@@ -500,7 +500,7 @@ def selftest():
               "resume idempotence with byte-identical ledger/--jobs K=1 "
               "differential comparison byte-identical to the default serial "
               "output + K=3 result equivalence with order unchanged (canned "
-              "stub parallel path) + --jobs 0 rc=2/four CLI codes — six "
+              "stub parallel path) + --jobs 0 rc=2/four CLI codes - six "
               "criteria all pass")
         return 0
     finally:
@@ -587,7 +587,7 @@ def main():
     if args.jobs > 1:
         print("ADVISE(thermal): --jobs %d > 1 means multiple concurrent "
               "rocqworker processes on this machine and a higher thermal load "
-              "(with --guard, K <= 2 advised; advisory, not enforced — the "
+              "(with --guard, K <= 2 advised; advisory, not enforced - the "
               "caller decides)" % args.jobs)
 
     try:
