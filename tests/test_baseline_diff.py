@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_baseline_diff.py — minimal selftest shell for tools/baseline_diff.py (rocqwash tests/).
+"""test_baseline_diff.py - minimal selftest shell for tools/baseline_diff.py (rocqwash tests/).
 
 Purpose.  Wire the blockage-record baseline comparator (schema
   rocqwash-baseline-diff/1) into the suite entry point (tests/run_tests.sh,
@@ -24,7 +24,7 @@ Evidence.  The comparator's --selftest frozen vector group (improved / degraded
   incomparable (candidate-set difference, non-audit form) / md output / CLI four
   codes with malformed-form rejection) is self-documented in tools/baseline_diff.py;
   this shell re-asserts the marker and usage face and samples the exit-code
-  convention (0=improved/stable, 1=degraded/incomparable — a failing result is
+  convention (0=improved/stable, 1=degraded/incomparable - a failing result is
   data, not a tool failure; 2=usage error or malformed input; 9=path missing).
 
 Exit-codes.  0 = all three checks pass; 1 = at least one check failing

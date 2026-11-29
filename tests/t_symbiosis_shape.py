@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""t_symbiosis_shape.py — tests/ suite shell for tools/symbiosis_bus.py.
+"""t_symbiosis_shape.py - tests/ suite shell for tools/symbiosis_bus.py.
 
     Purpose.  Smoke the cross-repository symbiosis bus offline: the CLI face
       naming, the export schema matrix (rocqwash-symbio/1 envelope with the
@@ -25,7 +25,7 @@
 
     Dependencies.  Python 3 stdlib only; every check runs on temporary
       fixtures under one mkdtemp root; nothing in the repository is
-      written; zero network — all four faces run on offline files by
+      written; zero network - all four faces run on offline files by
       design (NETRED: no network by construction).
 
     Evidence.  Every check runs the tool in a subprocess and asserts the

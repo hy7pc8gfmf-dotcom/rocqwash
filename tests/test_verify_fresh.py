@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_verify_fresh.py — verify/verify_vo.py --require-fresh fresh-compile 防线自测
+"""test_verify_fresh.py - verify/verify_vo.py --require-fresh fresh-compile 防线自测
 Purpose.  Self-test for the verify/verify_vo.py --require-fresh fresh-compile defense line: the toolified defense against the stale-vo spurious-pass precedent (the divmod_gen case).
 Interface.  Direct run (python tests/test_verify_fresh.py); eight sections over temporary fixtures, zero real-repository touch, zero compile.
 Dependencies.  Python 3 standard library only; the sibling verify/verify_vo.py.
@@ -13,7 +13,7 @@ divmod_gen 陈旧 vo 假绿判例的工具化防线直测（--require-fresh <v> 
   1 自证        verify_vo --selftest 十三判全过（rc 0·含防线四判）
   2 正判        魔数对＋vo 新鲜 → rc 0·FRESH-OK 词面
   3 陈 vo 负例  v mtime 拨未来 → rc 9·FAIL-LOUD 陈 vo 假绿通道词面（fail-loud）
-  4 坏魔数负例  头 8 字节非 436f712100015ff4 → rc 9（新鲜也拦——非本链产物）
+  4 坏魔数负例  头 8 字节非 436f712100015ff4 → rc 9（新鲜也拦 - 非本链产物）
   5 缺件        缺 v／缺 vo → rc 9
   6 用法        单参（nargs=2）→ rc 2／与 --v/--vo 混用 → rc 2
   7 CLI 形制    --help 0／未知形参 2
@@ -24,7 +24,7 @@ divmod_gen 陈旧 vo 假绿判例的工具化防线直测（--require-fresh <v> 
 抖动隔离（20261116 F3 agent）：v/vo 背靠背写盘间隔可小于本机 mtime 粒度（实测
 ~1ms·检验 40 轮 26 轮同刻）→「vo 严格新于 v」随机翻转（单跑/套件内皆翻）。
 夹具在正判前显式钉 v=vo−10s，使判据只验语义不赌写盘时刻；判据本体在
-verify/verify_vo.py（frozen8 冻结件·红禁修）不动——其 selftest 内两处背靠背
+verify/verify_vo.py（frozen8 冻结件·红禁修）不动 - 其 selftest 内两处背靠背
 写盘（:162-165/:184-186）同病残留，待 frozen8 重签波治理（E2-3 台账升级行）。
 退出码：0=八节全过；1=任一红。
 """

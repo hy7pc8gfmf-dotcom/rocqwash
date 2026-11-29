@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_pushci.py — scenario shell for tools/pushci.py, the push-CI single-command pipeline (rocqwash tests/).
+"""test_pushci.py - scenario shell for tools/pushci.py, the push-CI single-command pipeline (rocqwash tests/).
 
 Purpose.  Drive the pipeline (preflight check, push, watch, NETRED
   automatic recovery rerun, verdict, optional merge) end to end offline:
@@ -40,7 +40,7 @@ Exit-codes.  0 = all eleven sections pass; 1 = any section failing
 #                         PUSHCI-SELFTEST PASS)
 #   2 helper selftest     tmp-git repository fixture: real git only the
 #                         init/add/commit/remote-add layer (the repo is
-#                         built by the fixture; push never really runs —
+#                         built by the fixture; push never really runs -
 #                         scenario-layer git all goes through the
 #                         --git-caller canned form)
 #   3 S1 green path       preflight two checks (flat shape default
@@ -180,7 +180,7 @@ def base_env():
 
 def make_tmp_repo(root, name, branch, remote_url):
     """git init -b <branch> + add + commit + remote add origin.  The
-    push/ls-remote/fetch real calls never launch — scenario-layer git all
+    push/ls-remote/fetch real calls never launch - scenario-layer git all
     goes through the --git-caller canned form (implementation injection
     point 1) and the remote URL is always the fake domain (structurally
     unreachable)."""
@@ -566,7 +566,7 @@ def check_s7(scen, res):
     assert f["mode"] == "dry-run", "mode expected dry-run, observed %r" % f["mode"]
     assert f["plan"], "a dry run must produce plan output (report.plan non-empty)"
     # the preflight three-check plan lines registered (toolchain/net/gate4; in
-    # the main form the gate family is attested line by line in the plan face —
+    # the main form the gate family is attested line by line in the plan face -
     # gate4 default-off is the correct default for the refs/heads/main
     # direct-push route, where the base...branch diff degenerates; the
     # multi-repo Main-adaptation survey record of November 12, 2026, section
@@ -670,7 +670,7 @@ def guard(section, fails, fn):
     (file:line located, fail-loud, never swallowed)."""
     try:
         return fn(), None
-    except Exception as exc:  # noqa: BLE001 — every exception is recorded and reported loudly (never silent)
+    except Exception as exc:  # noqa: BLE001 - every exception is recorded and reported loudly (never silent)
         msg = exc.args[0] if exc.args else str(exc)
         if not isinstance(exc, AssertionError):
             msg = "non-assertion exception %s: %s" % (type(exc).__name__, msg)
@@ -796,7 +796,7 @@ def frame_loc(exc_info):
 def main():
     print("== test_pushci: pushci scenario shell (repo=%s) ==" % REPO)
     if not os.path.isfile(PUSHCI):
-        print("FAIL-LOUD: tools/pushci.py missing — the scenario sections cannot run (fail-loud)")
+        print("FAIL-LOUD: tools/pushci.py missing - the scenario sections cannot run (fail-loud)")
         return 1
     fails = []
     notes = []

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_contrib_intake.py — tests/ suite shell for tools/contrib_intake.py.
+"""test_contrib_intake.py - tests/ suite shell for tools/contrib_intake.py.
 
 Purpose.  Hook the contribution intake inspector into the tests/ suite and
   smoke its usage face; the inspector's own dual-clone four-gate vector
@@ -11,7 +11,7 @@ Interface.  `python3 tests/test_contrib_intake.py` (suite entry:
   tests/run_tests.sh case t_contrib_intake).  Three checks: --selftest
   rc=0 with the `CONTRIB-INTAKE-SELFTEST PASS` marker; --help rc=0 with a
   usage face; exit-code convention spot checks (--bogus=2, no input=2,
-  missing contrib face=9, unresolvable contrib ref=9 — the same four-code
+  missing contrib face=9, unresolvable contrib ref=9 - the same four-code
   shape the tool's own selftest asserts).
 
 Dependencies.  Python 3 stdlib only; the inspected tool is stdlib-only and

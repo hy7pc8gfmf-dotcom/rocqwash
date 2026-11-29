@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_comment_pack.py — selftest for wash/comment_pack.json and
+"""test_comment_pack.py - selftest for wash/comment_pack.json and
 wash/comment_sweep.py (rocqwash tests/; v31 toolification of the
 W39/W44/W52/W54 comment-Englishization sweep precedent).
 
@@ -45,7 +45,7 @@ PACK = os.path.join(REPO, "wash", "comment_pack.json")
 FIXTURE = os.path.join(HERE, "fixtures", "comment_sweep_fixture.v")
 
 HEADER_MAP = {
-    "fixture": """(* ConstructiveWorld — comment-sweep demonstration file. *)
+    "fixture": """(* ConstructiveWorld - comment-sweep demonstration file. *)
 
 (** * fixture: comment-domain sweep demonstration.
 

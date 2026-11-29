@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""test_scan_v4_token.py — regression coverage for scan/scan_v4_token.py.
+"""test_scan_v4_token.py - regression coverage for scan/scan_v4_token.py.
 
 Purpose.  Pin the v4 token-level scanner contract: the scanner must see the
   shadow-hazard stations that the historic line-level masking method misses.
@@ -58,7 +58,7 @@ bare_re = re.compile(r"(^|[^.A-Za-z_0-9])S($|[^A-Za-z_0-9])")
 qual_re = re.compile(r"[A-Za-z_'][A-Za-z0-9_']*\.S\b")
 legacy = []
 for i, l in enumerate(text.split("\n"), 1):
-    code = l.split("(*")[0]  # crude comment cut — the historic method's level
+    code = l.split("(*")[0]  # crude comment cut - the historic method's level
     if bare_re.search(code) and not qual_re.search(code):
         legacy.append(i)
 check("legacy misses 20/22/24 (masking)",
@@ -73,8 +73,8 @@ check("qualified counted", ctx["qualified"] >= 4)
 check("shadow source recorded", len(res["shadow_sources"]) == 1
       and res["shadow_sources"][0]["name"] == "S")
 
-# optional tree check — zero stations on the named post-wash canonical pieces
-# (the acceptance scope: the washed reference files, not the whole tree —
+# optional tree check - zero stations on the named post-wash canonical pieces
+# (the acceptance scope: the washed reference files, not the whole tree -
 # unwashed files legitimately carry bare references until their wash round)
 WASHED = ("LW0FactGrowth.v", "G08_Gibbs.v", "LW3KnzValue.v")
 samples = os.environ.get("ROCWASH_TREE_SAMPLES", "")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""t_periscope_shape.py — tests/ suite shell for tools/periscope.py.
+"""t_periscope_shape.py - tests/ suite shell for tools/periscope.py.
 
 Purpose.  Hook the periscope sweep tool into the tests/ suite and smoke its
   shape offline: the tool's own frozen vector group (CLI face, config
@@ -24,7 +24,7 @@ Interface.  `python3 tests/t_periscope_shape.py` (rostered in
 
 Dependencies.  Python 3 stdlib only; the inspected tool is stdlib-only;
   every check runs on temporary fixtures or nonexistent scratch paths;
-  nothing in the repository is written; zero network — the --selftest and
+  nothing in the repository is written; zero network - the --selftest and
   --dry-run faces cannot reach the transport layer by construction, and
   both faces complete on this machine without any curl invocation.
 
@@ -170,7 +170,7 @@ def main():
                 fails.append("check5 dry-run skeleton misses the mandatory "
                              "element %r" % label)
 
-        # Check 6: the dry-run writes zero bytes — its --out path never
+        # Check 6: the dry-run writes zero bytes - its --out path never
         # materializes and the scratch root stays empty.
         out_dir = os.path.join(tmp, "out_never")
         rc, out = run(["--config", good, "--out", out_dir, "--dry-run"])

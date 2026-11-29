@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_retrofit_dryrun.py — dry-run selftest for `verify/retrofit_gate7_irr.py` (rocqwash tests/).
+"""test_retrofit_dryrun.py - dry-run selftest for `verify/retrofit_gate7_irr.py` (rocqwash tests/).
 
 Purpose.  Drive the real main() of `verify/retrofit_gate7_irr.py` over the fixture
   `tests/fixtures/retrofit_cn_sample.v` (a Chinese-comment sample) and mechanically prove
@@ -12,7 +12,7 @@ Purpose.  Drive the real main() of `verify/retrofit_gate7_irr.py` over the fixtu
   R1 the fixture and the module anchor table mod.M are mechanically co-sourced
     (in-memory rebuild md5 == on-tree fixture md5);
   R2 the dry-run main() passes all built-in assertions (token-stream identity,
-    line-count arithmetic, output ASCII — asserted inside main);
+    line-count arithmetic, output ASCII - asserted inside main);
   R3 exactly one write-mode open, target exactly the patched OUT, and that
     path does not exist after the dry run (nothing on disk);
   R4 output CJK -> 0, non-ASCII -> 0, all five fields present;
@@ -146,7 +146,7 @@ def main(argv):
 
     # Write-channel guard: every write-mode open is intercepted into memory;
     # a later read of a virtually written path (the md5_of(OUT) readback at the
-    # end of main, retrofit_gate7_irr.py:204) is served from the memory copy —
+    # end of main, retrofit_gate7_irr.py:204) is served from the memory copy -
     # zero bytes reach disk for the whole run.
     writes = []
     written = {}
@@ -172,7 +172,7 @@ def main(argv):
 
     mod.io = types.SimpleNamespace(open=guarded_open)
 
-    # R2: dry-run main() — any built-in fail-loud assertion (md5/line shape/
+    # R2: dry-run main() - any built-in fail-loud assertion (md5/line shape/
     #     anchors/coverage/ASCII/token identity) raises AssertionError and the
     #     test exits nonzero.
     mod.main()

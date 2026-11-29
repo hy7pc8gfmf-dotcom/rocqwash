@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_verify_born.py — wrapper/verify_born.py 自测（tests/·Mac 适配席 rqadapt·20261031）
+"""test_verify_born.py - wrapper/verify_born.py 自测（tests/·Mac 适配席 rqadapt·20261031）
 Purpose.  Self-test for wrapper/verify_born.py, the born-round green-verdict adapter over verify/verify_vo.py: nine subprocess checks, each with its positive and negative verdict, temporary-directory driven with zero repository writes.
 Interface.  Direct run (python tests/test_verify_born.py); no flags; every check runs the sibling tool as a subprocess.
 Dependencies.  Python 3 standard library only; the sibling tool wrapper/verify_born.py on disk.
@@ -19,7 +19,7 @@ Exit-codes.  0 all checks pass; 1 at least one check failed.
   8 --json 出账       正本逐件账 JSON 落临时目录·verdict=PASS
   9 伪断言败拒        --expect-md5 <伪> → rc=2 且卡出 FAIL（不带病判绿）
 
-幂等：正本/repository/agent 域零写盘——全部工件（.v/.vo/born.rc/log/json）落 tempfile
+幂等：正本/repository/agent 域零写盘 - 全部工件（.v/.vo/born.rc/log/json）落 tempfile
 mkdtemp，finally 兜底清理。退出码：0=九判全过；1=任一红。
 """
 import io
