@@ -4345,9 +4345,17 @@ TOOL_SPECS = [
             "http.<origin>.curloptResolve set/unset under env "
             "ROCWASH_GIT_CONFIG (default git --global), and ipconfig "
             "/flushdns (skip_flush to omit), every action audited as one "
-            "JSONL fact line at env ROCWASH_NET_LOG.  Default deny: the "
-            "diagnose and pool faces are the network faces; requires "
-            "ROCQWASH_MCP_ALLOW_NET=1.  Elicitation: the repin mode carries "
+            "JSONL fact line at env ROCWASH_NET_LOG.  Budget (20261130): "
+            "diagnose runs under one in-plane wall-clock budget, env "
+            "ROCWASH_NET_DIAG_BUDGET (seconds, default 20; sub-budgets git "
+            "6s / api 2s per candidate over the first four / browser 6s) - "
+            "budget exhaustion answers the verdict from the collected "
+            "evidence with degraded true and degraded_reasons (evidence "
+            "insufficiency takes the deep-window family), and every "
+            "diagnose path answers exactly one typed JSON line.  Default "
+            "deny: the diagnose and pool faces are the network faces; "
+            "requires ROCQWASH_MCP_ALLOW_NET=1.  Elicitation: the repin "
+            "mode carries "
             "the strategy with identifierParam target_ip (challenge - "
             "response, the identifier verbatim); diagnose/pool/prescribe "
             "calls are mode-scoped outside the challenge."
@@ -5051,6 +5059,28 @@ def _handle_tools_call(msg_id, params):
                 True,
             )
         return _tool_result(msg_id, text, False)
+    if name == "net_diag":
+        # Dispatch-layer fallback for the net-diag face (20261130, the
+        # red-case cure for run 46305261745 / job 141479036006): the whole
+        # net_diag handler execution rides one try/except, so an internal
+        # exception (argv build, child run, result assembly) answers the
+        # typed -32603 error envelope with the exception summary instead
+        # of a bare raise up the dispatcher stack - the face must always
+        # answer one response line.
+        try:
+            return _run_cli_spec(msg_id, spec, name, home, arguments)
+        except Exception as exc:
+            _log("net_diag internal error: {0!r}".format(exc))
+            return _error(
+                msg_id, INTERNAL_ERROR,
+                "Internal error: net_diag: {0}".format(exc))
+    return _run_cli_spec(msg_id, spec, name, home, arguments)
+
+
+def _run_cli_spec(msg_id, spec, name, home, arguments):
+    """The shared CLI face: the argv build over the registered arg_map, one
+    captured child run with the hard timeout, and the 'exit code: N' text
+    result assembly (isError mirrors the child's exit code)."""
     cli_path = os.path.join(home, spec["cli"])
     if not os.path.isfile(cli_path):
         return _tool_result(

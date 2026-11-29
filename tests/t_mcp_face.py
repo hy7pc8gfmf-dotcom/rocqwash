@@ -247,11 +247,25 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      the curloptResolve key in the temporary git config, and three
      audit fact lines in the temporary ledger; n3 a repin re-call with
      a non-verbatim identifier -> the typed ELICITATION-REFUSED-
-     IDENTIFIER-MISMATCH refusal, no write; n4 the live diagnose spot
-     (the suite's one real-network item, the same allow-net opt-in):
-     exit code: 0, the rocqwash-net-diag-diagnosis/1 schema token, and
-     the verdict field inside the frozen five-family set - the verdict
-     itself is machine-state data, never asserted to a specific family;
+     IDENTIFIER-MISMATCH refusal, no write.  20261130 probe hardening
+     (the red-case cure for run 46305261745 / job 141479036006): _nd_call
+     catches queue.Empty / TimeoutExpired / TimeoutError -> the
+     structured {"error": {"code": -32000, "message": "nd-timeout"}}
+     face, the session teardown wait is hardened, and every nd-timeout
+     face is a recorded FAIL row - a starved call is probe data, never a
+     suite traceback; n4 the diagnose spot rides separate one-shot
+     sessions and is env-gated: the online spot (the suite's one
+     real-network diagnose item) runs only under ROCWASH_NET_LIVE_SPOT=1
+     in the runner environment (the claim_watch offline-selftest
+     separation precedent), and without the gate the suite asserts the
+     two offline faces - ALLOW_NET missing -> the typed default-deny
+     refusal naming ROCQWASH_MCP_ALLOW_NET, and ALLOW_NET=1 with
+     ROCWASH_NET_DIAG_BUDGET pinned at 0.001s (zero-wire) -> the
+     must-answer form: exit code: 0, the rocqwash-net-diag-diagnosis/1
+     schema token, one JSON verdict inside the budget with degraded true
+     and the verdict inside the frozen five-family set (under the gate
+     the live spot asserts the same shape at the standing default
+     budget, degraded machine-state data, elapsed_s inside the budget);
      diagnose and prescribe/pool carry no challenge (the mode-scoping
      proof rides n4).  The mode-scoped challenge face and the default
      deny are asserted in probes 3i and 5e.
@@ -798,6 +812,52 @@ def _read_file_or_note(path, fails, tag):
         return h.read()
 
 
+def _nd_timeout_face(line):
+    """True when a hardened net_diag probe call answered the nd-timeout
+    error shape {"error": {"code": -32000, ...}} (20261130 probe
+    hardening, the red-case cure for run 46305261745 / job 141479036006):
+    the caller records one FAIL row for the face and the dependent
+    assertions judge the missing response as derived FAIL rows - a starved
+    call is probe data, never a suite crash."""
+    return isinstance(line, dict) \
+        and line.get("error", {}).get("code") == -32000
+
+
+def _nd_oneshot(env, arguments, timeout_s=120):
+    """One one-shot net_diag session (the probe-8 claim_watch
+    offline-selftest separation shape): initialize, initialized, one
+    tools/call; returns (returncode, lines).  A session that outlives the
+    timeout answers (None, []) - the timeout face is the caller's FAIL
+    row, never a suite crash (20261130 probe hardening)."""
+    requests = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {"name": "t_mcp_face"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+         "params": {"name": "net_diag", "arguments": arguments}},
+    ]
+    payload = "".join(
+        (r if isinstance(r, str) else json.dumps(r)) + "\n" for r in requests
+    )
+    try:
+        run = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+            input=payload.encode("utf-8"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=REPO, env=env, timeout=timeout_s,
+        )
+    except subprocess.TimeoutExpired:
+        return None, []
+    lines = []
+    for raw in run.stdout.decode("utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if raw:
+            lines.append(json.loads(raw))
+    return run.returncode, lines
+
+
 def _by_id(lines, msg_id):
     for line in lines:
         if line.get("id") == msg_id and ("result" in line or "error" in line):
@@ -1274,8 +1334,9 @@ def main():
         # schema enum and stays the only required property; the spec
         # description declares the default-deny net gate, the
         # mode-scoped elicitation law with the target_ip identifierParam,
-        # the env redirections of the write mode, and the verdict
-        # families).
+        # the env redirections of the write mode, the diagnose wall-clock
+        # budget law (ROCWASH_NET_DIAG_BUDGET, the degraded marker,
+        # 20261130), and the verdict families).
         nd_spec = by_name.get("net_diag") or {}
         nd_props = list((nd_spec.get("inputSchema") or {})
                         .get("properties") or {})
@@ -1297,6 +1358,7 @@ def main():
         nd_desc = nd_spec.get("description") or ""
         for token in ("ROCQWASH_MCP_ALLOW_NET", "target_ip", "repin",
                       "ROCWASH_HOSTS_PATH", "ROCWASH_NET_LOG",
+                      "ROCWASH_NET_DIAG_BUDGET", "degraded",
                       "bridge-hijacked", "deep-window", "probe-masked",
                       "_feed_mirror_rocqwash.py", "curloptResolve",
                       "HOSTS-EACCES"):
@@ -2564,12 +2626,34 @@ def main():
     # call -> exit code: 0, the rocqwash-net-diag-repin/1 report, the
     # marker block and pin line in the temporary hosts file, the
     # curloptResolve key in the temporary git config, and the three
-    # audit fact lines in the temporary ledger.  n4 the live diagnose
-    # spot - the suite's one real-network item under the same allow-net
-    # opt-in: exit code: 0, the rocqwash-net-diag-diagnosis/1 schema
-    # token, and the verdict inside the frozen five-family set (the
-    # verdict itself is machine-state data, never asserted to a specific
-    # family); diagnose carries no challenge - the mode-scoping proof.
+    # audit fact lines in the temporary ledger.
+    #
+    # 20261130 probe hardening (the red-case cure for run 46305261745 /
+    # job 141479036006, where a starved diagnose turned queue.Empty then
+    # nd_proc.wait TimeoutExpired into a suite traceback): _nd_call
+    # catches queue.Empty / TimeoutError / TimeoutExpired and answers the
+    # structured {"error": {"code": -32000, "message": "nd-timeout"}}
+    # shape; the session teardown wait is equally hardened; every
+    # nd-timeout face is reclassified as a recorded FAIL row - a starved
+    # call is probe data, never a crash, and no vector is removed.
+    #
+    # n4 the diagnose spot, env-gated: the online spot - the suite's one
+    # real-network diagnose item - runs only under ROCWASH_NET_LIVE_SPOT=1
+    # in the runner environment (the claim_watch offline-selftest
+    # separation precedent, probe 8's separate one-shot session shape).
+    # Without the gate the suite asserts the two offline faces instead:
+    # n4-off (ALLOW_NET missing) the typed default-deny refusal naming
+    # ROCQWASH_MCP_ALLOW_NET; n4-budget (ALLOW_NET=1 with
+    # ROCWASH_NET_DIAG_BUDGET pinned at 0.001s so every lane slice lands
+    # below the 0.5s spawn floor - honestly zero-wire) the must-answer
+    # degraded-verdict form: exit code: 0, the rocqwash-net-diag-
+    # diagnosis/1 schema token, exactly one JSON verdict inside the
+    # budget, the verdict inside the frozen five-family set, degraded
+    # true.  Under the gate the live spot asserts the same shape with the
+    # standing default budget (degraded is machine-state data there) and
+    # that the report's own elapsed_s stayed inside the budget.  The
+    # diagnose spot rides separate one-shot sessions (the mode-scoping
+    # proof: diagnose carries no challenge).
     nd_tmp = tempfile.mkdtemp(prefix="t_mcp_face_netdiag_")
     try:
         nd_hosts = os.path.join(nd_tmp, "hosts")
@@ -2597,14 +2681,40 @@ def main():
                      "method": "notifications/initialized"}, deadline_s=10)
 
             def _nd_call(req_id, arguments, deadline_s=240):
-                return nd_call({"jsonrpc": "2.0", "id": req_id,
-                                "method": "tools/call",
-                                "params": {"name": "net_diag",
-                                           "arguments": arguments}},
-                               deadline_s=deadline_s)
+                """One net_diag tools/call with the timeout-hardened face
+                (20261130, the red-case cure for run 46305261745 / job
+                141479036006): a starved or hung child no longer
+                propagates queue.Empty / TimeoutExpired / TimeoutError as
+                a suite crash - it answers the structured nd-timeout
+                error shape, which the probe assertions reclassify as
+                FAIL rows; a closed stdout (the child died) answers the
+                nd-server-closed shape.  Never a bare raise."""
+                try:
+                    return nd_call({"jsonrpc": "2.0", "id": req_id,
+                                    "method": "tools/call",
+                                    "params": {"name": "net_diag",
+                                               "arguments": arguments}},
+                                   deadline_s=deadline_s)
+                except (queue.Empty, TimeoutError, subprocess.TimeoutExpired):
+                    return {"error": {"code": -32000,
+                                      "message": "nd-timeout"},
+                            "id": req_id}
+                except RuntimeError as exc:
+                    return {"error": {"code": -32000,
+                                      "message": "nd-server-closed: {0}"
+                                                 .format(exc)},
+                            "id": req_id}
 
             # n1: the mode-scoped challenge (only repin is challenged).
             n1 = _nd_call(2, dict(nd_args))
+            if _nd_timeout_face(n1):
+                # 20261130 probe hardening: the nd-timeout face is one
+                # recorded FAIL row, never a suite crash; the dependent
+                # assertions below then judge the missing response as the
+                # derived FAIL rows (no vector removed, nothing skipped).
+                fails.append("probe15 n1 the challenge call hit the "
+                             "nd-timeout face (starved child, recorded "
+                             "FAIL row)\n%s" % json.dumps(n1))
             n1_body = _json_text(n1)
             if n1_body is None:
                 fails.append("probe15 net_diag repin without confirm "
@@ -2624,6 +2734,10 @@ def main():
             # write; the nonce stays unconsumed for n2).
             n3 = _nd_call(3, dict(nd_args, confirm_token=nd_nonce,
                                   confirm_identifier="10.9.9.9"))
+            if _nd_timeout_face(n3):
+                fails.append("probe15 n3 the mismatch-refusal call hit the "
+                             "nd-timeout face (starved child, recorded "
+                             "FAIL row)\n%s" % json.dumps(n3))
             n3_text = _result_text(n3)
             if not n3 or not n3.get("result", {}).get("isError") \
                     or not n3_text.startswith(
@@ -2639,6 +2753,10 @@ def main():
             # n2: the verbatim identifier releases the original call.
             n2 = _nd_call(4, dict(nd_args, confirm_token=nd_nonce,
                                   confirm_identifier=nd_ip))
+            if _nd_timeout_face(n2):
+                fails.append("probe15 n2 the confirmed-repin call hit the "
+                             "nd-timeout face (starved child, recorded "
+                             "FAIL row)\n%s" % json.dumps(n2))
             n2_text = _result_text(n2)
             if not n2 or n2.get("result", {}).get("isError") \
                     or "exit code: 0" not in n2_text \
@@ -2690,45 +2808,178 @@ def main():
                              % (sorted(nd_actions),
                                 json.dumps(nd_audit_lines)[:300]))
 
-            # n4: the live diagnose spot (no confirm fields, no challenge:
-            # the mode-scoping proof; the one real-network item).
-            n4 = _nd_call(5, {"action": "diagnose"})
-            n4_text = _result_text(n4)
-            n4_body = None
-            if not n4 or n4.get("result", {}).get("isError") \
-                    or "exit code: 0" not in n4_text:
-                fails.append("probe15 the live diagnose spot should be "
-                             "exit code: 0 (probe failures are report "
-                             "data, never an error)\n%s" % n4_text[:400])
-            else:
-                try:
-                    n4_body = json.loads(n4_text.split("exit code: 0", 1)[1])
-                except ValueError as exc:
-                    fails.append("probe15 diagnose text after the exit "
-                                 "header should be one JSON object (%s)\n%s"
-                                 % (exc, n4_text[:200]))
-            if n4_body is not None:
-                if n4_body.get("schema") != "rocqwash-net-diag-diagnosis/1":
-                    fails.append("probe15 diagnose should answer the "
-                                 "rocqwash-net-diag-diagnosis/1 schema\n%s"
-                                 % json.dumps(n4_body)[:200])
-                if n4_body.get("verdict") not in (
-                        "healthy", "dead-pin", "bridge-hijacked",
-                        "probe-masked", "deep-window"):
-                    fails.append("probe15 diagnose verdict must land in "
-                                 "the frozen five-family set\n%s"
-                                 % json.dumps(n4_body)[:200])
-                nd_lanes = n4_body.get("lanes") or {}
-                if sorted(nd_lanes.keys()) != ["api", "browser", "git"]:
-                    fails.append("probe15 diagnose should carry the three "
-                                 "lane keys git/api/browser\n%s"
-                                 % json.dumps(sorted(nd_lanes.keys())))
+            # n4 the diagnose spot now rides separate one-shot sessions
+            # after the teardown (env-gated, see the block comment); in
+            # here only the mode-scoping repin walk runs.
         finally:
             try:
                 nd_proc.stdin.close()
             except OSError:
                 pass
-            nd_proc.wait(timeout=30)
+            try:
+                nd_proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                # 20261130 probe hardening (the red-case chain's second
+                # crash face): a session child that will not exit is one
+                # recorded FAIL row plus a kill, never a suite traceback.
+                fails.append("probe15 the allow-net net_diag session child "
+                             "did not exit within 30s of stdin close "
+                             "(recorded FAIL row; killed the child)\n")
+                nd_proc.kill()
+                try:
+                    nd_proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    pass
+
+        # n4-off: the offline refusal form (always asserted, both gate
+        # states): a diagnose call with ROCQWASH_MCP_ALLOW_NET absent (the
+        # _child_env default) is the typed default-deny refusal naming the
+        # env key - the server session itself still exits 0 (the typed
+        # denial is a result face, not a crash; the rc semantics face).
+        off_rc, off_lines = _nd_oneshot(_child_env(), {"action": "diagnose"},
+                                        timeout_s=120)
+        off_resp = _by_id(off_lines, 2)
+        off_text = _result_text(off_resp)
+        if off_rc != 0:
+            fails.append("probe15 n4-off the refusal session server should "
+                         "exit 0 (the typed denial is a result face), got "
+                         "%r\n%s" % (off_rc, off_text[:200]))
+        if off_resp is None:
+            fails.append("probe15 n4-off the diagnose call got no response "
+                         "line (the deny face must always answer)\n")
+        elif not off_resp.get("result", {}).get("isError") \
+                or "ROCQWASH_MCP_ALLOW_NET" not in off_text:
+            fails.append("probe15 n4-off diagnose without ALLOW_NET should "
+                         "be the typed default-deny refusal naming "
+                         "ROCQWASH_MCP_ALLOW_NET\n%s" % off_text[:300])
+
+        # n4-budget / n4-live: the env-gated diagnose spot.  The online
+        # spot (the suite's one real-network diagnose item) runs only
+        # under ROCWASH_NET_LIVE_SPOT=1 in the runner environment (the
+        # claim_watch offline-selftest separation precedent).  Without the
+        # gate the suite asserts the offline must-answer form instead:
+        # ALLOW_NET=1 with ROCWASH_NET_DIAG_BUDGET pinned at 0.001s (every
+        # lane slice below the 0.5s spawn floor - honestly zero-wire) must
+        # still answer one exit-0 typed verdict inside the budget.
+        VERDICT_FAMILIES_ND = ("healthy", "dead-pin", "bridge-hijacked",
+                               "probe-masked", "deep-window")
+
+        def _nd_assert_diagnosis(tag, body, budget_s=None):
+            """The shared diagnose-report shape assertions (schema token,
+            one verdict inside the frozen five-family set, the degraded
+            marker as a bool, the budget echo, and the must-answer law:
+            the report's own measured elapsed_s stayed inside the budget
+            with a CI-generous 2x + 10s spawn-overhead allowance - the
+            session wall clock only meets the 120s subprocess backstop)."""
+            if body.get("schema") != "rocqwash-net-diag-diagnosis/1":
+                fails.append("probe15 %s diagnose should answer the "
+                             "rocqwash-net-diag-diagnosis/1 schema\n%s"
+                             % (tag, json.dumps(body)[:200]))
+            if body.get("verdict") not in VERDICT_FAMILIES_ND:
+                fails.append("probe15 %s diagnose verdict must land in "
+                             "the frozen five-family set\n%s"
+                             % (tag, json.dumps(body)[:200]))
+            if not isinstance(body.get("degraded"), bool):
+                fails.append("probe15 %s diagnose should carry the "
+                             "degraded bool marker\n%s"
+                             % (tag, json.dumps(body)[:200]))
+            if not isinstance(body.get("degraded_reasons"), list):
+                fails.append("probe15 %s diagnose should carry the "
+                             "degraded_reasons list\n%s"
+                             % (tag, json.dumps(body)[:200]))
+            nd_budget = body.get("budget") or {}
+            if budget_s is not None:
+                if nd_budget.get("budget_s") != budget_s:
+                    fails.append("probe15 %s diagnose should echo the "
+                                 "budget_s=%r\n%s"
+                                 % (tag, budget_s,
+                                    json.dumps(nd_budget)[:200]))
+                rep_elapsed = nd_budget.get("elapsed_s")
+                if not isinstance(rep_elapsed, (int, float)) \
+                        or rep_elapsed > budget_s * 2.0 + 10.0:
+                    fails.append("probe15 %s diagnose answered outside "
+                                 "the budget (report elapsed_s=%r, "
+                                 "budget_s=%r)\n"
+                                 % (tag, rep_elapsed, budget_s))
+            nd_lanes = body.get("lanes") or {}
+            if sorted(nd_lanes.keys()) != ["api", "browser", "git"]:
+                fails.append("probe15 %s diagnose should carry the three "
+                             "lane keys git/api/browser\n%s"
+                             % (tag, json.dumps(sorted(nd_lanes.keys()))))
+
+        def _nd_assert_exit0_json(tag, text):
+            """Parse the 'exit code: 0' + one-JSON-object face; returns the
+            body or None after recording the FAIL row."""
+            try:
+                return json.loads(text.split("exit code: 0", 1)[1])
+            except (ValueError, IndexError) as exc:
+                fails.append("probe15 %s diagnose text after the exit "
+                             "header should be one JSON object (%s)\n%s"
+                             % (tag, exc, text[:200]))
+                return None
+
+        if os.environ.get("ROCWASH_NET_LIVE_SPOT") == "1":
+            # n4-live: the online spot under the standing default budget.
+            live_env = _child_env()
+            live_env["ROCQWASH_MCP_ALLOW_NET"] = "1"
+            live_env.pop("ROCWASH_NET_DIAG_BUDGET", None)
+            live_rc, live_lines = _nd_oneshot(live_env,
+                                              {"action": "diagnose"},
+                                              timeout_s=120)
+            live_resp = _by_id(live_lines, 2)
+            live_text = _result_text(live_resp)
+            if live_rc is None:
+                fails.append("probe15 n4-live the live diagnose session "
+                             "outlived the 120s backstop (recorded FAIL "
+                             "row, not a crash)\n")
+            elif live_rc != 0:
+                fails.append("probe15 n4-live the live diagnose session "
+                             "server should exit 0, got %d\n%s"
+                             % (live_rc, live_text[:200]))
+            live_body = None
+            if live_resp is None or live_resp.get("result", {}) \
+                    .get("isError") or "exit code: 0" not in live_text:
+                fails.append("probe15 n4-live the live diagnose spot "
+                             "should be exit code: 0 inside the budget "
+                             "(probe failures are report data, never an "
+                             "error)\n%s" % live_text[:400])
+            else:
+                live_body = _nd_assert_exit0_json("n4-live", live_text)
+            if live_body is not None:
+                _nd_assert_diagnosis("n4-live", live_body, budget_s=20.0)
+        else:
+            # n4-budget: the offline must-answer form (no live-spot gate).
+            b_env = _child_env()
+            b_env["ROCQWASH_MCP_ALLOW_NET"] = "1"
+            b_env["ROCWASH_NET_DIAG_BUDGET"] = "0.001"
+            b_rc, b_lines = _nd_oneshot(b_env, {"action": "diagnose"},
+                                        timeout_s=120)
+            b_resp = _by_id(b_lines, 2)
+            b_text = _result_text(b_resp)
+            if b_rc is None:
+                fails.append("probe15 n4-budget the zero-wire budgeted "
+                             "diagnose session outlived the 120s backstop "
+                             "(recorded FAIL row, not a crash)\n")
+            elif b_rc != 0:
+                fails.append("probe15 n4-budget the budgeted diagnose "
+                             "session server should exit 0, got %d\n%s"
+                             % (b_rc, b_text[:200]))
+            b_body = None
+            if b_resp is None or b_resp.get("result", {}).get("isError") \
+                    or "exit code: 0" not in b_text:
+                fails.append("probe15 n4-budget the zero-wire budgeted "
+                             "diagnose should be the exit-0 must-answer "
+                             "form (budget exhaustion is report data, "
+                             "never an error)\n%s" % b_text[:400])
+            else:
+                b_body = _nd_assert_exit0_json("n4-budget", b_text)
+            if b_body is not None:
+                _nd_assert_diagnosis("n4-budget", b_body, budget_s=0.001)
+                if b_body.get("degraded") is not True:
+                    fails.append("probe15 n4-budget the 0.001s budget must "
+                                 "degrade the verdict (every lane below "
+                                 "the spawn floor)\n%s"
+                                 % json.dumps(b_body)[:240])
 
         # the shared elicitation ledger carries this walk's three net_diag
         # outcomes (challenge-issued, refused-mismatch, confirmed).
