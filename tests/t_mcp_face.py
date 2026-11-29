@@ -5,7 +5,7 @@
 
 Purpose.  Spawn the expanded MCP stdio server as a child process and drive
   one newline-delimited JSON-RPC session line by line, asserting the
-  72-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
+  74-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
   the engine-body ticket's three capabilities (graduated from
   docs/drafts/mcp-tool-specs-engine-body.md by the integration agent), the
   symbiosis ticket's one read-only capability (symbiosis_status, a
@@ -88,7 +88,7 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
   temporary paths so the repin walk writes zero real bytes):
   1  initialize -> protocolVersion echo plus serverInfo name rocqwash-mcp
   2  notifications/initialized -> no response line
-  3  tools/list -> exactly the 72 expected names in registration order,
+  3  tools/list -> exactly the 74 expected names in registration order,
      each with a description and a closed-object inputSchema; plus the
      micro-ticket schema-face vectors over three faces (schema-only):
      exp_append carries the optional actor string
@@ -159,7 +159,9 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      the two net-gated v2-B audit-line faces, whose live faces are the
      network faces and whose offline faces stay outside the wire face
      (source_fetch's --selftest route) or behind the gate (release_chain
-     probe 9)
+     probe 9), and for the alignment increment's repo_sync_apply
+     (probe 5f), the net-gated alignment face whose check and apply
+     fetch legs are the network faces
   6  error faces -> resources/list -32601; unknown tool -32602; unknown
      argument on a new capability -32602; an array item starting with "-"
      -32602; a withheld enum choice on a command-shaped capability (the
@@ -280,9 +282,14 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      same typed refusal; an unknown mode = refused -32602 at the schema
      enum guard naming the mode choices; a flag item on a Rocq lane =
      the typed TASK-ARGS-FLAG refusal (positional items only).  The
-     positive chain (only when both toolchain tiers resolve; otherwise
-     the honest refusal face above plus a printed notice -- the
-     anchor-guard honest-skip precedent, never a silent pass) is the
+     positive chain (only when both toolchain tiers resolve AND their
+     generation matches the pinned judgment tier -- verify_vo's frozen
+     criterion anchors the vo magic at the Rocq 9.3.0 generation, the
+     ERRATUM 20261130; a host whose toolchain resolves but whose
+     generation cannot serve the pinned tier joins the same honest face,
+     the printed notice naming the measured and the pinned generations;
+     the anchor-guard honest-skip precedent, never a silent pass and
+     never a false red) is the
      full L4 rehearsal: a minimal temp .v, submit mode=coqc (the
      admission returns in seconds, never a compile wait) -> tasks_status
      polling -> tasks_result verdict PASS with rc 0 and the artifact md5
@@ -311,6 +318,19 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      red form, the distillation naming a face outside the roster ->
      isError true with exit code: 1 and the unknown face named in the
      red row (fabrication forbidden).
+  18 the alignment registration increment's face vectors (probe 18, one
+     default-deny session request plus one separate allow-net child
+     session, everything on temporary git fixtures, zero real network):
+     5f the default-deny refusal of the net-gated repo_sync_apply face
+     (the check call without the ALLOW_NET opt-in -> isError true naming
+     ROCQWASH_MCP_ALLOW_NET); 18-a the apply call without the confirm
+     fields -> the structured elicitationRequired challenge naming the
+     identifierParam target_sha (the M-U8 outer pre-gate; no fixture git
+     state is consulted and zero side effects land); 18-b the
+     change_card_gen call on a temporary two-commit fixture -> exit
+     code: 0 with the rocqwash-change-card/1 result, the bilingual
+     CHANGE card and the refreshed VERSIONS.json on disk carrying the
+     closed eight-key face.
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -525,6 +545,31 @@ EXPECTED_TOOLS = [
     # into the caller-named directory, the promote-inbox landing; zero
     # network, ungated)
     "solve_check",
+    # the alignment registration increment (two faces over the landed
+    # alignment lane, registration order as listed: repo_sync_apply, the
+    # net-gated check/apply/verify alignment walk over the landed
+    # tools/repo_sync_apply.py - check measures the offset and the
+    # newFaces delta against docs/VERSIONS.json answering the typed
+    # NET-BLOCKED object with zero side effects on any network failure,
+    # apply lands the remote tip ff-only behind the elicitation strategy
+    # (identifierParam target_sha, the whole face gated because the apply
+    # mode is the write-bearing face) with the three typed pre-refusals
+    # DIVERGED / DIRTY-TREE / NET-BLOCKED, the credential gate
+    # bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT default
+    # 900 s, and the rollback-to-original-sha on any red or timeout,
+    # every outcome audited as one JSONL fact line at env
+    # ROCWASH_APPLY_LOG (default docs/alignment-log.jsonl, lazily
+    # created, never a commit artifact), verify re-runs the server
+    # selftest and the count guard locally; change_card_gen, the
+    # zero-network CHANGE card generator and VERSIONS.json refresher
+    # over the landed tools/change_card_gen.py - the bilingual
+    # CHANGE-<date>-<sha12>.md record (Chinese canon + English mirror,
+    # BREAKING markers on removed faces, the migration guidance) plus
+    # the refreshed docs/VERSIONS.json (anchor sha, latest sha, roster
+    # count and list, breaking list, change-card link); the default
+    # deny is asserted at probe 5f and the alignment vectors run at
+    # probe 18)
+    "repo_sync_apply", "change_card_gen",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -989,6 +1034,9 @@ def main():
             {"jsonrpc": "2.0", "id": 29, "method": "tools/call",
              "params": {"name": "net_diag",
                         "arguments": {"action": "diagnose"}}},
+            {"jsonrpc": "2.0", "id": 30, "method": "tools/call",
+             "params": {"name": "repo_sync_apply",
+                        "arguments": {"mode": "check"}}},
             "this line is not json",
         ]
         rc, lines, err = _session(requests)
@@ -1743,6 +1791,21 @@ def main():
             fails.append("probe5e denial should name ROCQWASH_MCP_ALLOW_NET"
                          "\n%s" % text29)
 
+        # Probe 5f: the alignment registration increment's repo_sync_apply
+        # is net-gated too (the same default-deny face: the check and
+        # apply fetch legs are the network faces; the check call is the
+        # suite's offline refusal vector - the gate is the outermost
+        # server face, so no fetch and no fixture git state is consulted,
+        # zero side effects)
+        r30 = _by_id(lines, 30)
+        text30 = _result_text(r30)
+        if not r30 or not r30.get("result", {}).get("isError"):
+            fails.append("probe5f repo_sync_apply should be denied by "
+                         "default\n%s" % text30)
+        elif "ROCQWASH_MCP_ALLOW_NET" not in text30:
+            fails.append("probe5f denial should name ROCQWASH_MCP_ALLOW_NET"
+                         "\n%s" % text30)
+
         # Probe 6: error faces
         r7 = _by_id(lines, 7)
         if not r7 or r7.get("error", {}).get("code") != -32601:
@@ -2090,18 +2153,19 @@ def main():
                                  % (outcome, json.dumps(e_outcomes)))
             # The shared suite ledger also carries probe 9's release_chain
             # dance (the env pin covers every child session); every event
-            # must name one of the eight strategy faces (the standing
-            # seven plus the mode-scoped net_diag), the registry_fix
+            # must name one of the nine strategy faces (the standing
+            # seven plus the mode-scoped net_diag plus the alignment
+            # increment's repo_sync_apply), the registry_fix
             # events of this walk must all be present, and the registry_fix
             # walk shares one canonical args-digest across its events.
             e_gated = {"registry_fix", "registry_regen",
                        "ai_flavor_apply_plan", "pushci_status",
                        "source_fetch", "release_chain", "uplink_verify",
-                       "net_diag"}
+                       "net_diag", "repo_sync_apply"}
             if not e_events or any(ev.get("tool") not in e_gated
                                    for ev in e_events):
                 fails.append("probe12 every audit event must name one of "
-                             "the eight strategy faces\n%s"
+                             "the nine strategy faces\n%s"
                              % json.dumps(e_events[:3]))
             e_fix_events = [ev for ev in e_events
                             if ev.get("tool") == "registry_fix"]
@@ -2125,7 +2189,7 @@ def main():
     # the intake directory and the upload ledger pinned at temporary
     # paths; zero network beyond 127.0.0.1, zero repository bytes).  The
     # roster stays untouched: the face is HTTP-only and adds zero MCP
-    # tools, asserted by probe 3's unchanged 72-name list and by the
+    # tools, asserted by probe 3's unchanged 74-name list and by the
     # server selftest V11.
     u_tmp = tempfile.mkdtemp(prefix="t_mcp_face_upload_")
     try:
@@ -3344,10 +3408,13 @@ def main():
     # (execution and judgment never self-certify).  The toolchain
     # resolves from the ROCWASH_ROCQ / ROCWASH_COQCHK keys the suite
     # environment carries, falling back to a PATH lookup; on a host with
-    # neither tier the positive chain cannot run, and the honest face is
-    # the negative vector below (the typed TASK-TOOLCHAIN-MISSING
-    # admission refusal) plus a printed notice -- the anchor-guard
-    # honest-skip precedent, never a silent pass.  Negative vectors (a
+    # neither tier - or with a toolchain whose generation cannot serve
+    # verify_vo's pinned Rocq 9.3 judgment tier (the ERRATUM 20261130
+    # anchor migration) - the positive chain cannot run, and the honest
+    # face is the negative vector below (the typed TASK-TOOLCHAIN-MISSING
+    # admission refusal) plus a printed notice naming the measured and
+    # pinned generations -- the anchor-guard honest-skip precedent,
+    # never a silent pass and never a false red.  Negative vectors (a
     # stripped child session, run on every host): a coqchk-lane admission
     # without ROCWASH_COQCHK = the typed -32602 TASK-TOOLCHAIN-MISSING
     # refusal (the thin face forwards to the same lane law), an unknown
@@ -3455,10 +3522,50 @@ def main():
             fails.append("probe16 the negative-session server stderr carries "
                          "a traceback\n%s" % n_err[-500:])
 
-    # 16p the positive chain: only when both toolchain tiers resolve (this
-    # host carries Rocq 9.1; the unconfigured face is the honest refusal
-    # asserted above plus the printed notice).
-    if rb_rocq and rb_coqchk:
+    # 16p the positive chain: only when both toolchain tiers resolve AND
+    # their generation matches the pinned judgment tier -- verify_vo's
+    # frozen criterion anchors the vo magic at the Rocq 9.3.0 generation
+    # (ERRATUM 20261130, verify/verify_vo.py:11-13; the anchor migrated
+    # from the 9.1 generation).  A host whose toolchain resolves but whose
+    # generation cannot serve the pinned judgment tier joins the same
+    # honest face as an unconfigured host: the negative vectors above plus
+    # a printed notice naming both the measured and the pinned generation -
+    # the anchor-guard honest-skip precedent, never a silent pass and
+    # never a false red.
+    PINNED_ROCQ_GENERATION = (9, 3)
+
+    def _toolchain_generation(exe):
+        """(major, minor) of one toolchain executable's --version face;
+        None when the executable does not resolve or its version face is
+        unreadable (the honest-skip notice then names the failure)."""
+        try:
+            completed = subprocess.run(
+                [exe, "--version"], stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=60, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        m = re.search(r"version (\d+)\.(\d+)",
+                      completed.stdout.decode("utf-8", "replace"))
+        if m is None:
+            return None
+        return (int(m.group(1)), int(m.group(2)))
+
+    rb_rocq_gen = _toolchain_generation(rb_rocq) if rb_rocq else None
+    rb_coqchk_gen = _toolchain_generation(rb_coqchk) if rb_coqchk else None
+    p16_pinned = (rb_rocq and rb_coqchk
+                  and rb_rocq_gen == PINNED_ROCQ_GENERATION
+                  and rb_coqchk_gen == PINNED_ROCQ_GENERATION)
+    if not p16_pinned:
+        sys.stdout.write(
+            "[probe16] honest skip: the positive chain is a toolchain-tier "
+            "face and this host cannot serve the pinned judgment tier "
+            "(measured coqc generation %s, coqchk %s; pinned %s per the "
+            "verify_vo ERRATUM 20261130); the negative vectors above are "
+            "the asserted face - the anchor-guard honest-skip precedent, "
+            "never a silent pass\n"
+            % (rb_rocq_gen, rb_coqchk_gen, (PINNED_ROCQ_GENERATION,)))
+    if p16_pinned:
         p16_env = _child_env()
         p16_env[ROCQ_TOOLCHAIN_ENV] = rb_rocq
         p16_env[COQCHK_TOOLCHAIN_ENV] = rb_coqchk
@@ -3816,12 +3923,180 @@ def main():
     finally:
         shutil.rmtree(sc_dir, ignore_errors=True)
 
+    # Probe 18: the alignment registration increment's face vectors (one
+    # separate allow-net child session over a temporary git fixture; zero
+    # real network - the apply call is answered by the elicitation outer
+    # pre-gate before any child process and no fetch leg ever runs, and
+    # the generator call is zero-network by contract).  18-a the apply
+    # call without the confirm fields -> the structured
+    # elicitationRequired challenge naming the identifierParam
+    # target_sha (the missing-elicitation refusal shape; the same
+    # fixture later serves the generator, so no child of this session
+    # writes outside the removed temporary directory).  18-b the
+    # change_card_gen call on the two-commit fixture -> exit code: 0
+    # with the rocqwash-change-card/1 result, exactly one bilingual
+    # CHANGE card on disk carrying both the Chinese canon and the
+    # English mirror sections, and the refreshed VERSIONS.json carrying
+    # the closed eight-key face.
+    al_dir = tempfile.mkdtemp(prefix="t_mcp_face_align_")
+    try:
+        al_repo = os.path.join(al_dir, "repo")
+        os.makedirs(al_repo)
+
+        def _al_git(args):
+            subprocess.run(args, cwd=al_repo, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           timeout=60, check=False)
+
+        _al_git(["git", "init", "-q"])
+        _al_git(["git", "symbolic-ref", "HEAD", "refs/heads/main"])
+        with open(os.path.join(al_repo, "f.txt"), "w", encoding="utf-8",
+                  newline="\n") as al_h:
+            al_h.write("one\n")
+        al_tools = os.path.join(al_repo, "tools")
+        os.makedirs(al_tools)
+        with open(os.path.join(al_tools, "mcp_server.py"), "w",
+                  encoding="utf-8", newline="\n") as al_mh:
+            al_mh.write("TOOL_SPECS = [\n"
+                        "    {\n        \"name\": \"fixture_face_one\",\n"
+                        "        \"kind\": \"cli\",\n    },\n]\n")
+        _al_git(["git", "add", "f.txt"])
+        _al_git(["git", "add", "tools/mcp_server.py"])
+        _al_git(["git", "-c", "user.email=t@local", "-c", "user.name=t",
+                 "commit", "-q", "-m", "one"])
+        al_env = _child_env()
+        al_env["ROCQWASH_MCP_ALLOW_NET"] = "1"
+        al_requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {"name": "t_mcp_face"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "repo_sync_apply",
+                        "arguments": {"mode": "apply", "repo": al_repo}}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+             "params": {"name": "change_card_gen",
+                        "arguments": {"repo": al_repo,
+                                      "out_dir": os.path.join(al_repo,
+                                                              "docs")}}},
+        ]
+        al_payload = "".join(
+            (r if isinstance(r, str) else json.dumps(r)) + "\n"
+            for r in al_requests
+        )
+        al_run = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+            input=al_payload.encode("utf-8"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=REPO, env=al_env, timeout=120,
+        )
+        al_lines = []
+        for raw in al_run.stdout.decode("utf-8", errors="replace") \
+                .splitlines():
+            raw = raw.strip()
+            if raw:
+                al_lines.append(json.loads(raw))
+        al2 = _by_id(al_lines, 2)
+        al2_text = _result_text(al2)
+        if not al2 or al2.get("result", {}).get("isError"):
+            fails.append("probe18 repo_sync_apply apply without the "
+                         "confirm fields should answer the structured "
+                         "elicitationRequired challenge, never an "
+                         "error\n%s" % al2_text)
+        else:
+            al_body = None
+            try:
+                al_body = json.loads(al2_text)
+            except ValueError as exc:
+                fails.append("probe18 the challenge text should be one "
+                             "JSON object (%s)\n%s"
+                             % (exc, al2_text[:200]))
+            if al_body is not None and (
+                    not al_body.get("elicitationRequired")
+                    or not al_body.get("challenge")
+                    or al_body.get("identifierParam") != "target_sha"
+                    or not al_body.get("message")):
+                fails.append("probe18 the challenge must carry "
+                             "elicitationRequired true, the nonce, the "
+                             "identifierParam target_sha and the "
+                             "message\n%s" % json.dumps(al_body)[:300])
+        al3 = _by_id(al_lines, 3)
+        al3_text = _result_text(al3)
+        if not al3 or al3.get("result", {}).get("isError"):
+            fails.append("probe18 change_card_gen should exit 0 on the "
+                         "two-commit fixture\n%s" % al3_text)
+        else:
+            al_body3 = None
+            try:
+                al_body3 = json.loads(al3_text.split("exit code: 0", 1)[1])
+            except (ValueError, IndexError) as exc:
+                fails.append("probe18 the generator text after the exit "
+                             "header should be one JSON object (%s)\n%s"
+                             % (exc, al3_text[:200]))
+            if al_body3 is not None and (
+                    al_body3.get("schema") != "rocqwash-change-card/1"
+                    or al_body3.get("faces_removed") != []
+                    or not al_body3.get("change_card")):
+                fails.append("probe18 the generator result face drifted "
+                             "from rocqwash-change-card/1\n%s"
+                             % json.dumps(al_body3)[:300])
+            al_docs = os.path.join(al_repo, "docs")
+            al_versions_path = os.path.join(al_docs, "VERSIONS.json")
+            if not os.path.isfile(al_versions_path):
+                fails.append("probe18 the refreshed VERSIONS.json is "
+                             "missing at %s" % al_versions_path)
+            else:
+                with open(al_versions_path, encoding="utf-8") as al_vh:
+                    try:
+                        al_versions = json.load(al_vh)
+                    except ValueError as exc:
+                        al_versions = None
+                        fails.append("probe18 the refreshed "
+                                     "VERSIONS.json is unreadable "
+                                     "(%s)" % exc)
+                if al_versions is not None and set(al_versions.keys()) \
+                        != {"schema", "anchor_sha", "latest_sha",
+                            "roster_count", "roster", "breaking",
+                            "change_card", "updated_at"}:
+                    fails.append("probe18 the refreshed VERSIONS.json "
+                                 "key set drifted from the closed "
+                                 "eight-key face\n%s"
+                                 % json.dumps(sorted(al_versions.keys())))
+            al_cards = [n for n in (os.listdir(al_docs)
+                                    if os.path.isdir(al_docs) else [])
+                        if n.startswith("CHANGE-") and n.endswith(".md")]
+            if len(al_cards) != 1:
+                fails.append("probe18 exactly one CHANGE card expected "
+                             "in the fixture docs/, observed %s"
+                             % al_cards)
+            else:
+                with open(os.path.join(al_docs, al_cards[0]),
+                          encoding="utf-8") as al_ch:
+                    al_card_text = al_ch.read()
+                if "\u4e2d\u6587\u6b63\u672c" not in al_card_text \
+                        or "## English mirror" not in al_card_text:
+                    fails.append("probe18 the CHANGE card should carry "
+                                 "both the Chinese canon and the English "
+                                 "mirror sections\n%s"
+                                 % al_card_text[:300])
+        if al_run.returncode != 0:
+            fails.append("probe18 the server process should exit 0 on "
+                         "stdin EOF, got %d" % al_run.returncode)
+        if "Traceback" in al_run.stderr.decode("utf-8", errors="replace"):
+            fails.append("probe18 the server stderr carries a "
+                         "traceback\n%s"
+                         % al_run.stderr.decode("utf-8",
+                                                errors="replace")[-500:])
+    finally:
+        shutil.rmtree(al_dir, ignore_errors=True)
+
     if fails:
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (17 probe groups, "
-                     "%d capabilities, 34 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (18 probe groups, "
+                     "%d capabilities, 37 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 

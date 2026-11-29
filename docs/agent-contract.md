@@ -69,6 +69,8 @@ connection that is not restarted sees no change notification.
 before you integrate your work; after aligning, rerun the selftest before
 consuming any face.
 
+**Align precision (D1, session-boundary upgrade law).** 中文正本（机检承载）：升级＝验过的原子操作＋restartRequired：check 定目标、apply 带证过闸、verify 断言收口；既有面重启即生效，新面候平台刷新；禁半更新，禁跨半拉对齐消费任何面。EN mirror: an upgrade counts as done only as a verified atomic operation plus restartRequired - check fixes the target, apply passes the gate with the confirmation, verify asserts the landing; faces already in the server spec take effect at restart, faces new to the roster wait for the platform refresh; no half-update, and no face is consumed across a half-applied alignment. Contract of record: `docs/spec/SPEC-repo-sync-apply.md`; operating canon: `experience/OPS-ALIGN-alignment.md`.
+
 **Version bookkeeping.** Call the `repo_sync_status` face (or read the
 version block of the server's initialize response) and record the HEAD sha
 the session consumed. Every consumption leaves a version trace; an audit
@@ -115,6 +117,10 @@ The groups below are the applicability map; membership is read live from the
 8. **Verdict consumption.** A CI verdict is consumed through the JSON
    verdict face with its exit-code contract, with UTF-8 I/O declared
    explicitly; workflow names are matched by prefix, not by exact label.
+9. **ff-only dirty-tree refuse (D2).** 中文正本：对齐写面一律快进；树不净（有未交改动）先拒后拉，先清或先交本地改动再对齐；拒是数据不是故障。EN mirror: the alignment write face pulls fast-forward only; a dirty tree (uncommitted changes) is refused before any pull - clear or commit the local changes first, then align; the refusal is data, not a fault.
+10. **Credential red auto-rollback (D3).** 中文正本：apply 中途凭证检查红，面自动回滚到对齐前 HEAD 并按 GAP 报入账；凭证留本地、不进配置（律 6 的写面特化）。EN mirror: a credential check gone red mid-apply rolls the tree back to the pre-apply HEAD automatically and is filed as a GAP report; credentials stay local and never enter configuration (the write-face specialization of law 6).
+11. **NET-BLOCKED is non-fatal (D4).** 中文正本：闸未开或 fetch 红属可重试态：稍后再试；不影响已做调用，不影响其他面消费；网络 lane 治好再回来。EN mirror: a closed gate or a red fetch is a retryable state - try again later; calls already made and every other face stay valid; return to apply once the network lane is cured.
+12. **Face contract compatibility (D5).** 中文正本：面向后兼容，旧客户端调新名册照常工作，字段只增；破坏性变更须 CHANGE 卡标记＋迁移指引先于落岸；未标记即红发现。EN mirror: the face surface is backward compatible - old clients keep working against the new roster and fields are additive only; a breaking change lands only with a CHANGE card and a migration guide ahead of it; an unmarked breaking change is a red finding.
 
 ## 4. Forbidden actions and escalation
 
