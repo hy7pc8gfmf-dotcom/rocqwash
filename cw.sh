@@ -217,6 +217,8 @@
 #                 cw.sh repo-sync-status [--repo DIR] [--json OUT] | --selftest
 #   usage-audit  sticky-consumption auditor (the receipt/workflow markdown consumption audit under the dispatch protocol's three execution laws: every mcp__rocqwash__<face> word-face hit extracted with file:line evidence, the law-2 registration sections counted, every hit classified against the live roster (the mcp_server.py TOOL_SPECS AST joined with docs/census-tools.json), the frozen five-scenario coverage table, and the stickiness four propositions; unknown faces, stale scenario names, and unreadable files are loud RED rows; zero network) -> tools/usage_audit.py
 #                 cw.sh usage-audit --scan PATH [--repo DIR] [--json OUT] | --selftest
+#   net-diag  network self-diagnosis with controlled repair (three probe lanes - git direct with the real insteadOf table read first, api candidate pool, browser via the host stack - resolved to one typed verdict family from the rocqwash-net-ops discriminant table: healthy / dead-pin / bridge-hijacked / probe-masked / deep-window; prescribe is the offline decision tree from a symptom family to a prescription (self-healing families carry net_repin steps); pool probes the candidate table hot/cold; repin performs the controlled repair (hosts pin, git http.curloptResolve set/unset, dns flush) with one audit JSONL line per action under env ROCWASH_NET_LOG; the MCP face is net-gated server-side per the ROCQWASH_MCP_ALLOW_NET convention; --selftest and prescribe are zero network and zero real-file) -> tools/net_diag.py
+#                 cw.sh net-diag --action diagnose|prescribe|pool|repin [--symptom FAMILY] [--host HOSTNAME] [--target-ip IP] [--confirm-ip IP] [--pool IP,IP,..] [--unset-pin] [--skip-flush] [--json OUT] | --selftest
 #   help        this help (help <tool> = the tool's one-line usage hint)
 #
 # Routing contract:
@@ -451,6 +453,8 @@ Tools:
                 cw.sh repo-sync-status [--repo DIR] [--json OUT] | --selftest
   usage-audit  sticky-consumption auditor (the receipt/workflow markdown consumption audit under the dispatch protocol's three execution laws: every mcp__rocqwash__<face> word-face hit extracted with file:line evidence, the law-2 registration sections counted, every hit classified against the live roster (the mcp_server.py TOOL_SPECS AST joined with docs/census-tools.json), the frozen five-scenario coverage table, and the stickiness four propositions; unknown faces, stale scenario names, and unreadable files are loud RED rows; zero network) -> tools/usage_audit.py
                 cw.sh usage-audit --scan PATH [--repo DIR] [--json OUT] | --selftest
+  net-diag  network self-diagnosis with controlled repair (three probe lanes - git direct with the real insteadOf table read first, api candidate pool, browser via the host stack - resolved to one typed verdict family from the rocqwash-net-ops discriminant table: healthy / dead-pin / bridge-hijacked / probe-masked / deep-window; prescribe is the offline decision tree from a symptom family to a prescription (self-healing families carry net_repin steps); pool probes the candidate table hot/cold; repin performs the controlled repair (hosts pin, git http.curloptResolve set/unset, dns flush) with one audit JSONL line per action under env ROCWASH_NET_LOG; the MCP face is net-gated server-side per the ROCQWASH_MCP_ALLOW_NET convention; --selftest and prescribe are zero network and zero real-file) -> tools/net_diag.py
+                cw.sh net-diag --action diagnose|prescribe|pool|repin [--symptom FAMILY] [--host HOSTNAME] [--target-ip IP] [--confirm-ip IP] [--pool IP,IP,..] [--unset-pin] [--skip-flush] [--json OUT] | --selftest
 
   help        this help (help <tool> = the tool's one-line usage hint)
 
@@ -553,6 +557,7 @@ hint_for() {  # $1=tool
     capability-ratchet) echo "cw.sh capability-ratchet [--repo DIR] [--measure [--json [PATH]]] [--gate --baseline FILE] [--compare FILE] [--append FILE [--allow-dirty-anchor]] [--from-sha SHA] | --selftest   # nine-metric capability ratchet (append-only readings re-derived from source accounts, never hand-filled; unmeasured is null, never 0; --append is the only write face; zero network) -> tools/capability_ratchet.py" ;;
     repo-sync-status) echo "cw.sh repo-sync-status [--repo DIR] [--json OUT] | --selftest   # local repository sync offset reader (ahead/behind against the last fetched origin/main, {value, basis} fields, up_to_date verdict; zero network; unmeasurable is exit 9 with the reason) -> tools/repo_sync_status.py" ;;
     usage-audit) echo "cw.sh usage-audit --scan PATH [--repo DIR] [--json OUT] | --selftest   # sticky-consumption auditor (mcp__rocqwash__ word-face hits, not-applicable sections, live-roster classification, five-scenario coverage, stickiness propositions; unknown faces RED; zero network) -> tools/usage_audit.py" ;;
+    net-diag) echo "cw.sh net-diag --action diagnose|prescribe|pool|repin [--symptom FAMILY] [--host HOSTNAME] [--target-ip IP] [--confirm-ip IP] [--unset-pin] [--skip-flush] [--json OUT] | --selftest   # network self-diagnosis with controlled repair (three lanes one typed verdict family; prescribe offline decision tree; pool hot/cold; repin audited controlled repair; --selftest zero network) -> tools/net_diag.py" ;;
     *) return 1 ;;
   esac
 }
@@ -661,6 +666,7 @@ case "${1:-}" in
   capability-ratchet) shift; run_tool capability-ratchet "tools/capability_ratchet.py" "$@" ;;
   repo-sync-status) shift; run_tool repo-sync-status "tools/repo_sync_status.py" "$@" ;;
   usage-audit) shift; run_tool usage-audit "tools/usage_audit.py" "$@" ;;
+  net-diag) shift; run_tool net-diag "tools/net_diag.py" "$@" ;;
   help|-h|--help)
     if [ "$#" -ge 2 ]; then
       if hint_for "$2"; then
