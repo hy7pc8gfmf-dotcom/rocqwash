@@ -446,7 +446,7 @@ def main(argv=None):
                 print("[FAIL] %s missing: no --selftest face declared in"
                       " source and no registered exemption marker" % rel)
             continue
-        rc, excerpt = run_selftest(path, args.timeout)
+        rc, excerpt = run_selftest(path, args.timeout, full=True)
         if rc == 0:
             passed += 1
             print("[PASS] %s" % rel)
@@ -458,13 +458,18 @@ def main(argv=None):
             continue
         failed += 1
         fails.append(rel)
+        run_out = excerpt
         if rc is None:
             print("[FAIL] %s timeout: exceeded %ss" % (rel, args.timeout))
         else:
             detail = "red: --selftest exited rc=%s" % rc
-            if excerpt:
-                detail += " excerpt: %s" % excerpt
             print("[FAIL] %s %s" % (rel, detail))
+            # 20261130: the 3-line excerpt cannot carry a failing vector's own
+            # detail line (net_diag on hosted Linux hid it past the cap) - the
+            # full deciding-run output rides the log for every red tool
+            # (keeper, same class as run_tests.sh FAIL-detail block).
+            for ln in run_out.splitlines()[:200]:
+                print("  %s" % ln)
     print("[SUMMARY] pass=%d skip=%d exempt=%d fail=%d total=%d"
           " universe=tools/*.py (leading-'_' names excluded) timeout=%ss"
           % (passed, skipped, exempted, failed, len(names), args.timeout))
