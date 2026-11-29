@@ -5,13 +5,27 @@
 Purpose.  One face, four modes.  diagnose runs three independent probe lanes
   against one host and answers one typed verdict family from the
   rocqwash-net-ops discriminant table: healthy / dead-pin / bridge-hijacked /
-  probe-masked / deep-window.  The git lane reads the real global insteadOf
-  table first (a file:// mirror rewrite is the bridge-hijack signature) and
-  then runs git ls-remote with GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM scrubbed
-  from the child environment (the direct face).  The api lane walks the
-  candidate IP pool with curl --resolve.  The browser lane rides PowerShell
-  Invoke-WebRequest, whose .NET stack reads the real hosts file - so a
-  disagreement between the lanes is itself evidence (probe-masked).
+  probe-masked / deep-window.  Since 20261130 diagnose runs under one
+  in-plane wall-clock budget - env ROCWASH_NET_DIAG_BUDGET (default 20s) -
+  split into lane sub-budgets (git 6s, api 2s per candidate over at most
+  the first four candidates, browser 6s; every subprocess timeout is
+  clamped to the remaining budget, so the lanes can never outrun it).
+  Budget exhaustion is not an error: the verdict is answered from the
+  evidence already collected, evidence-insufficient runs fall to the
+  deep-window family, and the report carries "degraded": true plus
+  degraded_reasons naming what was cut (a file:// bridge row found in the
+  offline config read stays decisive - the budget cannot degrade that
+  face).  The must-answer law: every diagnose path writes exactly one
+  typed response line - a budget-degraded verdict, or on an internal
+  lane/assembly failure a degraded verdict carrying the exception summary
+  (rc 1, fail-loud) - never silence, never a bare traceback.  The git lane
+  reads the real global insteadOf table first (a file:// mirror rewrite is
+  the bridge-hijack signature) and then runs git ls-remote with
+  GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM scrubbed from the child environment
+  (the direct face).  The api lane walks the candidate IP pool with curl
+  --resolve.  The browser lane rides PowerShell Invoke-WebRequest, whose
+  .NET stack reads the real hosts file - so a disagreement between the
+  lanes is itself evidence (probe-masked).
   prescribe is the offline pure decision tree from a symptom family to a
   prescription: self-healing families carry net_repin steps, non-self-healing
   families point at the window, the off-net lane, or the mirror feed
@@ -30,12 +44,20 @@ Dependencies.  Python 3 standard library only; diagnose/pool/repin ride the
   face is net-gated server-side per the ROCQWASH_MCP_ALLOW_NET convention;
   --selftest and prescribe are zero network and zero real-file (all writes
   on temporary paths).
-Evidence.  --selftest six frozen vectors V1-V6 (verdict fixtures, bridge
-  row parse, prescription tree, temp-hosts repin walk, the confirm
-  refusals); the real hosts file is never touched by a test.
+Evidence.  --selftest nine frozen vector groups V1-V9 (verdict fixtures,
+  bridge row parse, prescription tree, temp-hosts repin walk, the confirm
+  refusals; V7 the budget-degraded shapes - the budget tracker clamp law
+  and one end-to-end zero-budget diagnose answered as the typed
+  deep-window degraded verdict; V8 the must-answer law - an injected lane
+  crash and an injected assembly crash both still answer one typed
+  degraded-verdict line; V9 the bounded timeout reap - a hanging child is
+  killed tree-wide and answered near its slice); the real hosts file is
+  never touched by a test and no vector ever reaches the wire.
 Exit-codes.  0 = the mode completed (a probe failure is data, never an
-  error); 1 = mode-level fail-loud (a refused repin, an unwritable audit
-  ledger, a red selftest vector); 2 = usage error.
+  error; a budget-degraded diagnose completed - degraded:true is report
+  data); 1 = mode-level fail-loud (a refused repin, an unwritable audit
+  ledger, a diagnose internal failure answered as the degraded-verdict
+  line, a red selftest vector); 2 = usage error.
 """
 
 # Extended contract (kept outside the five-field header):
@@ -70,12 +92,33 @@ Exit-codes.  0 = the mode completed (a probe failure is data, never an
 # Schemas: rocqwash-net-diag-diagnosis/1, rocqwash-net-diag-prescription/1,
 #   rocqwash-net-diag-pool/1, rocqwash-net-diag-repin/1 - every report
 #   carries its schema token and "at" (wall-clock UTC); probe failures are
-#   report data, never rc.
+#   report data, never rc.  Since 20261130 the diagnosis report also
+#   carries "budget" {budget_s, elapsed_s, source}, "degraded" (bool) and
+#   "degraded_reasons" (the cut faces: lane-*-unanswered, api-walk-partial,
+#   budget-exhausted, internal-error:*); the lane dicts carry
+#   "budget_skipped": true when the budget cut the lane before its probe
+#   spawned, and the api lane carries "unprobed" rows for the candidates
+#   the budget never reached (an unprobed candidate is never counted cold).
+#
+# Diagnose budget law (20261130, the red-case cure for run 46305261745 /
+#   job 141479036006, where an unbudgeted diagnose starved its MCP caller):
+#   one in-plane wall-clock budget, env ROCWASH_NET_DIAG_BUDGET (seconds,
+#   default 20), split into lane sub-budgets git 6s / api 2s per candidate
+#   over at most the first four / browser 6s; every subprocess timeout is
+#   min(lane cap, remaining budget) and a slice below the 0.5s spawn floor
+#   skips the probe entirely (a probe that cannot live half a second is
+#   spawn noise, not measurement).  Budget exhaustion or an internal lane
+#   failure degrades the verdict: evidence-insufficient runs answer the
+#   deep-window family (the safe wait-and-retry face, never a blind repair
+#   on partial lanes) with "degraded": true, except that a file:// bridge
+#   row found by the offline config read stays decisive (bridge-hijacked).
+#   Every diagnose path answers exactly one typed JSON line.
 #
 # Defaults: host github.com; the built-in candidate pool is the frozen
 #   GitHub front-end array (env ROCWASH_NET_POOL overrides, comma
-#   separated); the diagnose api lane walks the first four candidates to
-#   keep the lane inside its wall-clock budget (pool mode walks all).
+#   separated); the diagnose api lane walks the first four candidates
+#   inside the budget's api sub-budget (pool mode walks all, standing
+#   timeouts).
 
 import argparse
 import ipaddress
@@ -113,11 +156,23 @@ HOSTS_PATH_ENV = "ROCWASH_HOSTS_PATH"
 GIT_CONFIG_ENV = "ROCWASH_GIT_CONFIG"
 NET_LOG_ENV = "ROCWASH_NET_LOG"
 NET_POOL_ENV = "ROCWASH_NET_POOL"
+DIAG_BUDGET_ENV = "ROCWASH_NET_DIAG_BUDGET"
 
 LANE_TIMEOUT_GIT = 30
 LANE_TIMEOUT_PS = 25
 CURL_MAX_TIME = "12"
 CURL_CONNECT_TIMEOUT = "8"
+
+# Diagnose budget law constants (20261130): one wall-clock budget for the
+# whole diagnose face, split into the lane sub-budgets below.  Every
+# subprocess timeout is clamped to min(lane cap, remaining budget); a
+# slice below DIAG_MIN_SLICE_S skips the probe (spawn noise, not
+# measurement) so a near-zero budget is honestly zero-wire.
+DIAG_BUDGET_DEFAULT_S = 20.0
+DIAG_LANE_SUB_GIT_S = 6.0
+DIAG_LANE_SUB_API_CANDIDATE_S = 2.0
+DIAG_LANE_SUB_BROWSER_S = 6.0
+DIAG_MIN_SLICE_S = 0.5
 
 DEAD_PATTERNS = (
     "could not resolve", "connection timed out", "failed to connect",
@@ -277,26 +332,66 @@ def build_prescription(family):
 
 # ---- subprocess lanes (the network faces; failures are data) ----
 
+def _kill_tree(proc):
+    """Kill one timed-out child and its process tree, then release the
+    pipe handles with a bounded reap (20261130).  On Windows
+    subprocess.run's internal timeout path kills only the direct child and
+    then re-drains the pipes, which blocks until a grandchild
+    (git-remote-https riding the killed git.exe) exits - the walk then
+    outruns the diagnose budget by tens of seconds, the exact starvation
+    this budget law exists to cure.  The tree kill is the mcp_server
+    _tasks_kill_tree law: taskkill /T /F best effort, kill fallback,
+    bounded wait, never raise."""
+    if platform.system() == "Windows":
+        try:
+            subprocess.run(
+                ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, timeout=10, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+    for handle in (proc.stdout, proc.stderr, proc.stdin):
+        try:
+            if handle is not None:
+                handle.close()
+        except OSError:
+            pass
+    try:
+        proc.wait(timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
 def _run(argv, timeout_s, extra_env_remove=()):
     """One hard-timeout subprocess; returns (rc, stdout, stderr) or
-    (None, "", reason) on spawn/timeout failure.  Never raises."""
+    (None, "", reason) on spawn/timeout failure.  Never raises.  Since
+    20261130 the call rides manual Popen control: the timeout kill takes
+    the whole child tree (see _kill_tree), so a hanging probe is bounded
+    by its slice even when a killed git leaves a grandchild holding the
+    pipes."""
     env = dict(os.environ)
     for key in extra_env_remove:
         env.pop(key, None)
     try:
-        completed = subprocess.run(
+        proc = subprocess.Popen(
             argv, env=env, stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            timeout=timeout_s, check=False,
         )
-        return (completed.returncode,
-                completed.stdout.decode("utf-8", errors="replace"),
-                completed.stderr.decode("utf-8", errors="replace"))
     except FileNotFoundError:
         return None, "", "binary not found: {0}".format(argv[0])
     except PermissionError as exc:
         return None, "", "spawn refused: {0}".format(exc)
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+        return (proc.returncode,
+                (out or b"").decode("utf-8", errors="replace"),
+                (err or b"").decode("utf-8", errors="replace"))
     except subprocess.TimeoutExpired:
+        _kill_tree(proc)
         return None, "", "timeout after {0}s".format(timeout_s)
 
 
@@ -314,10 +409,78 @@ def _classify_git_stderr(text):
     return "dead", (text.strip()[:160] or "rc nonzero")
 
 
-def lane_git(host):
+class _DiagBudget(object):
+    """The diagnose wall-clock budget tracker (monotonic clock; 20261130).
+
+    One total budget for the whole diagnose face.  A lane asks for its
+    subprocess timeout through slice(): the answer is min(lane cap,
+    remaining budget), so the lanes can never outrun the total no matter
+    how slow each spawn is.  A slice at or below zero - or below the
+    DIAG_MIN_SLICE_S spawn floor - means the probe is skipped entirely
+    (budget_skipped evidence), never half-spawned."""
+
+    def __init__(self, total_s):
+        self.total = max(float(total_s), 0.0)
+        self.t0 = time.monotonic()
+
+    def remaining(self):
+        """Seconds of budget left (never negative in the slice math)."""
+        return self.total - (time.monotonic() - self.t0)
+
+    def slice(self, cap_s):
+        """One subprocess timeout: min(lane cap, remaining); 0.0 once the
+        budget is gone."""
+        return max(min(float(cap_s), self.remaining()), 0.0)
+
+    def below_floor(self, cap_s):
+        """True when this slice would not fund a real probe (at or below
+        the DIAG_MIN_SLICE_S spawn floor)."""
+        return self.slice(cap_s) < DIAG_MIN_SLICE_S
+
+    def exhausted(self):
+        return self.remaining() <= 0.0
+
+    def elapsed(self):
+        return time.monotonic() - self.t0
+
+
+def _diag_budget():
+    """The diagnose wall-clock budget: env ROCWASH_NET_DIAG_BUDGET first
+    (seconds; zero or negative is legal - every lane is cut and the
+    verdict degrades), else the 20s default.  An unparsable value is loud
+    stderr data and the default face: the budget must never silence the
+    verdict (the must-answer law).  Returns (budget_s, source)."""
+    raw = os.environ.get(DIAG_BUDGET_ENV, "")
+    if not raw:
+        return DIAG_BUDGET_DEFAULT_S, "default"
+    try:
+        value = float(raw)
+    except ValueError:
+        sys.stderr.write(
+            "NET-DIAG-BUDGET-INVALID: {0}={1!r} is not a number; using the "
+            "default {2}s\n".format(DIAG_BUDGET_ENV, raw,
+                                    DIAG_BUDGET_DEFAULT_S))
+        return DIAG_BUDGET_DEFAULT_S, "default (invalid env fallback)"
+    return max(value, 0.0), "env:{0}".format(DIAG_BUDGET_ENV)
+
+
+def _lane_answered(lane):
+    """True when the lane produced a real measurement: not budget-skipped
+    (the probe never spawned) and not internal-error (the runner raised).
+    A standing environment face (binary missing, non-windows browser lane)
+    counts as answered - the probe ran and measured the environment."""
+    if not isinstance(lane, dict):
+        return False
+    return not lane.get("budget_skipped") and not lane.get("internal_error")
+
+
+def lane_git(host, budget=None):
     """The git lane: the real insteadOf bridge check first (read-only,
-    against the real global config), then the direct ls-remote with
-    GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM scrubbed from the child env."""
+    against the real global config; a local file read, standing timeout),
+    then the direct ls-remote with GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM
+    scrubbed from the child env.  Under a diagnose budget the ls-remote
+    timeout is clamped to min(git sub-budget, remaining budget); below the
+    spawn floor the probe is budget-skipped (never half-spawned)."""
     rc, out, err = _run(
         ["git", "config", "--global", "--get-regexp",
          r"^url\..+\.insteadof$"], 15)
@@ -328,8 +491,23 @@ def lane_git(host):
         hijack_rows = []
     url = "https://{0}/git/git.git".format(host) if host == DEFAULT_HOST \
         else "https://{0}".format(host)
+    lane = {
+        "bridge_hijack": any(row["hijack"] for row in hijack_rows),
+        "hijack_rows": hijack_rows,
+        "url": url,
+    }
+    if budget is not None and budget.below_floor(DIAG_LANE_SUB_GIT_S):
+        lane["transport"] = "unavailable"
+        lane["evidence"] = (
+            "budget slice {0:.3f}s below the {1}s spawn floor; git "
+            "ls-remote not probed".format(
+                budget.slice(DIAG_LANE_SUB_GIT_S), DIAG_MIN_SLICE_S))
+        lane["budget_skipped"] = True
+        return lane
+    timeout_s = LANE_TIMEOUT_GIT if budget is None \
+        else budget.slice(DIAG_LANE_SUB_GIT_S)
     rc2, out2, err2 = _run(
-        ["git", "ls-remote", url, "HEAD"], LANE_TIMEOUT_GIT,
+        ["git", "ls-remote", url, "HEAD"], timeout_s,
         extra_env_remove=("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM"))
     if rc2 == 0:
         transport, evidence = "ok", "ls-remote answered {0} line(s)".format(
@@ -338,25 +516,26 @@ def lane_git(host):
         transport, evidence = "unavailable", err2
     else:
         transport, evidence = _classify_git_stderr(err2 or out2)
-    return {
-        "transport": transport,
-        "bridge_hijack": any(row["hijack"] for row in hijack_rows),
-        "hijack_rows": hijack_rows,
-        "evidence": evidence,
-        "url": url,
-    }
+    lane["transport"] = transport
+    lane["evidence"] = evidence
+    return lane
 
 
-def _curl_resolve(host, ip):
+def _curl_resolve(host, ip, timeout_s=20.0):
     """One curl --resolve attempt (HEAD: headers only, no body download);
-    returns (hot, http_code, evidence)."""
+    returns (hot, http_code, evidence).  The subprocess timeout is
+    timeout_s; curl's own --max-time/--connect-timeout are clamped to it
+    (standing face: 20s subprocess, 12s max-time, 8s connect-timeout -
+    %g keeps the integral standing values byte-identical)."""
+    max_time = min(float(CURL_MAX_TIME), timeout_s)
+    connect_timeout = min(float(CURL_CONNECT_TIMEOUT), timeout_s)
     argv = [
-        "curl", "-sS", "-I", "--max-time", CURL_MAX_TIME,
-        "--connect-timeout", CURL_CONNECT_TIMEOUT,
+        "curl", "-sS", "-I", "--max-time", "%g" % max_time,
+        "--connect-timeout", "%g" % connect_timeout,
         "-w", "%{http_code}", "--resolve", "{0}:443:{1}".format(host, ip),
         "https://{0}".format(host),
     ]
-    rc, out, err = _run(argv, 20)
+    rc, out, err = _run(argv, timeout_s)
     code = (out or "").strip().splitlines()[-1].strip() \
         if (out or "").strip() else ""
     if rc == 0 and code.isdigit() and int(code) > 0:
@@ -364,41 +543,83 @@ def _curl_resolve(host, ip):
     return False, None, (err.strip().splitlines() or [""])[-1][:160]
 
 
-def lane_api(host, pool):
+def lane_api(host, pool, budget=None):
     """The api lane: walk the candidate pool with curl --resolve; the
-    diagnose budget walks the first DIAG_POOL_WALK candidates, pool mode
-    walks all."""
-    hot, cold, rows = [], [], []
+    diagnose budget walks the first DIAG_POOL_WALK candidates with each
+    curl timeout clamped to min(api per-candidate sub-budget, remaining
+    budget) and stops when the budget is gone - candidates the budget
+    never reached are reported in "unprobed" and are never counted cold;
+    pool mode (budget None) walks all with the standing timeouts."""
+    hot, cold, rows, unprobed = [], [], [], []
     for ip in pool:
         probe_ip, probe_host = (ip.split("=", 1) + [host])[:2] \
             if "=" in ip else (ip, host)
-        got, code, evidence = _curl_resolve(probe_host, probe_ip)
+        if budget is not None:
+            if budget.below_floor(DIAG_LANE_SUB_API_CANDIDATE_S):
+                unprobed.append({
+                    "ip": probe_ip, "host": probe_host,
+                    "evidence": "budget slice {0:.3f}s below the {1}s spawn "
+                                "floor; candidate not probed".format(
+                                    budget.slice(
+                                        DIAG_LANE_SUB_API_CANDIDATE_S),
+                                    DIAG_MIN_SLICE_S),
+                })
+                continue
+            got, code, evidence = _curl_resolve(
+                probe_host, probe_ip,
+                timeout_s=budget.slice(DIAG_LANE_SUB_API_CANDIDATE_S))
+        else:
+            got, code, evidence = _curl_resolve(probe_host, probe_ip)
         if got:
             hot.append(probe_ip)
         else:
             cold.append(probe_ip)
         rows.append({"ip": probe_ip, "host": probe_host, "http_code": code,
                      "hot": got, "evidence": evidence})
-    return {"hot": hot, "cold": cold, "rows": rows}
+    lane = {"hot": hot, "cold": cold, "rows": rows}
+    if budget is not None:
+        lane["unprobed"] = unprobed
+        if not rows:
+            # the budget cut the lane before any candidate was measured
+            lane["budget_skipped"] = True
+            lane["evidence"] = ("diagnose budget exhausted before the api "
+                                "lane; {0} candidate(s) not probed"
+                                .format(len(unprobed)))
+    return lane
 
 
-def lane_browser(host):
+def lane_browser(host, budget=None):
     """The browser lane: PowerShell Invoke-WebRequest (HEAD); the .NET
     stack reads the real hosts file, so this lane disagrees with the
-    cleared-env git lane exactly when a local pin intercepts."""
+    cleared-env git lane exactly when a local pin intercepts.  Under a
+    diagnose budget the subprocess timeout is clamped to min(browser
+    sub-budget, remaining budget); below the spawn floor the lane is
+    budget-skipped."""
     if platform.system() != "Windows":
         return {"transport": "unavailable",
                 "evidence": "powershell lane is the Windows face; "
                             "non-windows platform",
                 "status": None}
+    if budget is not None and budget.below_floor(DIAG_LANE_SUB_BROWSER_S):
+        return {
+            "transport": "unavailable",
+            "budget_skipped": True,
+            "status": None,
+            "evidence": "budget slice {0:.3f}s below the {1}s spawn floor; "
+                        "browser lane not probed".format(
+                            budget.slice(DIAG_LANE_SUB_BROWSER_S),
+                            DIAG_MIN_SLICE_S),
+        }
     script = (
         "try {{ $r = Invoke-WebRequest -Uri 'https://{0}' -UseBasicParsing "
         "-Method Head -TimeoutSec 15; Write-Output $r.StatusCode }} catch {{ "
         "Write-Output ('ERR ' + $_.Exception.Message); exit 1 }}".format(host)
     )
+    timeout_s = LANE_TIMEOUT_PS if budget is None \
+        else budget.slice(DIAG_LANE_SUB_BROWSER_S)
     rc, out, err = _run(
         ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-        LANE_TIMEOUT_PS)
+        timeout_s)
     text = (out or "").strip()
     if rc == 0 and text.isdigit():
         return {"transport": "ok", "status": int(text),
@@ -612,29 +833,120 @@ def mode_repin(args):
 # ---- diagnose / pool / prescribe ----
 
 def mode_diagnose(args):
-    """The three-lane diagnosis; probe failures are data, exit 0."""
+    """The three-lane diagnosis under the wall-clock budget; probe failures
+    are data, exit 0 - and the must-answer law (20261130): every path
+    answers exactly one typed JSON response line, never silence, never a
+    bare traceback.  A budget-degraded run completes (rc 0, degraded
+    report data); an internal lane or assembly failure still answers the
+    degraded-verdict line and fails loud (rc 1) with the exception summary
+    in degraded_reasons."""
+    try:
+        return _mode_diagnose_body(args)
+    except Exception as exc:  # the must-answer law: a crash face is typed
+        try:
+            host = args.host or DEFAULT_HOST
+        except Exception:
+            host = DEFAULT_HOST
+        fallback = {
+            "schema": SCHEMA_DIAG,
+            "at": _now(),
+            "host": host,
+            "verdict": "deep-window",
+            "verdict_families": list(VERDICT_FAMILIES),
+            "degraded": True,
+            "degraded_reasons": ["internal-error: {0!r}".format(exc)],
+            "budget": {"budget_s": None, "elapsed_s": None,
+                       "source": "unmeasured (internal failure)"},
+            "lanes": {},
+            "prescription": build_prescription("deep-window"),
+        }
+        print(json.dumps(fallback, sort_keys=True))
+        _maybe_json(args, fallback)
+        return 1
+
+
+def _mode_diagnose_body(args):
+    """The budgeted diagnose walk: git -> api -> browser, every subprocess
+    timeout clamped to min(lane sub-budget, remaining budget), the verdict
+    answered from the collected evidence (evidence-insufficient runs take
+    the deep-window family with degraded:true; a file:// bridge row from
+    the offline config read stays decisive), and rc 1 only for internal
+    failures."""
     host = args.host or DEFAULT_HOST
     pool = _pool()
-    git_lane = lane_git(host)
-    api_lane = lane_api(host, pool[:DIAG_POOL_WALK])
-    browser_lane = lane_browser(host)
-    verdict = compose_verdict(git_lane, api_lane, browser_lane)
+    budget_s, budget_source = _diag_budget()
+    budget = _DiagBudget(budget_s)
+    lanes = {}
+    internal_errors = []
+    for name, runner in (
+        ("git", lambda: lane_git(host, budget)),
+        ("api", lambda: lane_api(host, pool[:DIAG_POOL_WALK], budget)),
+        ("browser", lambda: lane_browser(host, budget)),
+    ):
+        try:
+            lanes[name] = runner()
+        except Exception as exc:  # must-answer: a lane crash is evidence
+            internal_errors.append("{0}: {1!r}".format(name, exc))
+            lanes[name] = {
+                "transport": "unavailable",
+                "internal_error": True,
+                "evidence": "internal error: {0!r}".format(exc),
+            }
+    git_lane = lanes["git"]
+    api_lane = lanes["api"]
+    browser_lane = lanes["browser"]
+
+    reasons = []
+    if not _lane_answered(git_lane):
+        reasons.append("lane-git-unanswered")
+    if not _lane_answered(api_lane):
+        reasons.append("lane-api-unanswered")
+    planned = min(len(pool), DIAG_POOL_WALK)
+    probed = len(api_lane.get("rows") or [])
+    if 0 < probed < planned:
+        reasons.append("api-walk-partial:{0}of{1}".format(probed, planned))
+    if not _lane_answered(browser_lane):
+        reasons.append("lane-browser-unanswered")
+    for item in internal_errors:
+        reasons.append("internal-error:{0}".format(item))
+    degraded = bool(reasons)
+    if degraded and budget.exhausted():
+        reasons.append("budget-exhausted")
+
+    hijack_decisive = any(row.get("hijack")
+                          for row in git_lane.get("hijack_rows") or [])
+    if degraded and not hijack_decisive:
+        verdict = "deep-window"
+    else:
+        verdict = compose_verdict(git_lane, api_lane, browser_lane)
+
+    api_report = {k: api_lane[k] for k in ("hot", "cold", "rows")}
+    for key in ("unprobed", "budget_skipped", "evidence"):
+        if key in api_lane:
+            api_report[key] = api_lane[key]
     report = {
         "schema": SCHEMA_DIAG,
         "at": _now(),
         "host": host,
         "verdict": verdict,
         "verdict_families": list(VERDICT_FAMILIES),
+        "degraded": degraded,
+        "degraded_reasons": reasons,
+        "budget": {
+            "budget_s": budget_s,
+            "elapsed_s": round(budget.elapsed(), 3),
+            "source": budget_source,
+        },
         "lanes": {
             "git": git_lane,
-            "api": {k: api_lane[k] for k in ("hot", "cold", "rows")},
+            "api": api_report,
             "browser": browser_lane,
         },
         "prescription": build_prescription(verdict),
     }
     print(json.dumps(report, sort_keys=True))
     _maybe_json(args, report)
-    return 0
+    return 1 if internal_errors else 0
 
 
 def mode_pool(args):
@@ -719,10 +1031,12 @@ def _audit_action(line):
 
 
 def selftest():
-    """V1..V6: the verdict fixtures, the bridge row parse, the prescription
-    tree, the temp-hosts repin walk, and the confirm refusals.  Every write
-    rides a TemporaryDirectory; the real hosts file, the real git config,
-    and the network are never touched."""
+    """V1..V9: the verdict fixtures, the bridge row parse, the prescription
+    tree, the temp-hosts repin walk, the confirm refusals, the
+    budget-degraded shapes, and the must-answer law.  Every write rides a
+    TemporaryDirectory; the real hosts file, the real git config, and the
+    network are never touched (V7/V8 pin the budget at 0.001s so every
+    lane slice lands below the spawn floor - honestly zero-wire)."""
     results = []
     t0 = time.time()
 
@@ -905,6 +1219,177 @@ def selftest():
                     "V6 confirm refusals (the elicitation negative twin)",
                     "; ".join(v6_detail)))
 
+    # V7: the budget-degraded shapes (20261130).  V7a pins the tracker
+    # clamp law pure (slice = min(lane cap, remaining), zero budget is
+    # honestly zero, the 0.5s spawn floor decides skip vs probe).  V7b
+    # answers one end-to-end zero-budget diagnose: the global config faces
+    # are pinned at temporary empty files (no real insteadOf row can leak
+    # machine state into the frozen shape), ROCWASH_NET_DIAG_BUDGET=0.001
+    # puts every lane slice below the spawn floor, nothing reaches the
+    # wire, and the must-answer law still emits exactly one typed
+    # degraded deep-window verdict (rc 0 - the mode completed).
+    v7_detail = []
+    budget_v7 = _DiagBudget(2.5)
+    if budget_v7.slice(6.0) > 2.5 or budget_v7.slice(1.0) != 1.0:
+        v7_detail.append("slice clamp law drifted")
+    if _DiagBudget(0.0).slice(DIAG_LANE_SUB_GIT_S) != 0.0 \
+            or not _DiagBudget(0.0).exhausted():
+        v7_detail.append("zero budget is not honestly zero")
+    if not _DiagBudget(0.4).below_floor(DIAG_LANE_SUB_BROWSER_S) \
+            or _DiagBudget(DIAG_BUDGET_DEFAULT_S).below_floor(
+                DIAG_LANE_SUB_BROWSER_S):
+        v7_detail.append("spawn-floor law drifted")
+    tmp7 = tempfile.mkdtemp(prefix="net-diag-selftest-v7-")
+    try:
+        empty_global = os.path.join(tmp7, "empty-global.cfg")
+        empty_system = os.path.join(tmp7, "empty-system.cfg")
+        for path in (empty_global, empty_system):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("")
+        saved7 = {k: os.environ.get(k) for k in
+                  (DIAG_BUDGET_ENV, "GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")}
+        try:
+            os.environ[DIAG_BUDGET_ENV] = "0.001"
+            os.environ["GIT_CONFIG_GLOBAL"] = empty_global
+            os.environ["GIT_CONFIG_SYSTEM"] = empty_system
+            sink = _io.StringIO()
+            with contextlib.redirect_stdout(sink):
+                rc7 = main(["--action", "diagnose", "--host", DEFAULT_HOST])
+            v7_text = sink.getvalue()
+        finally:
+            for k, v in saved7.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        v7_lines = [ln for ln in v7_text.strip().splitlines() if ln.strip()]
+        v7_body = None
+        if rc7 != 0 or len(v7_lines) != 1:
+            v7_detail.append("zero-budget diagnose rc={0!r} lines={1!r}"
+                             .format(rc7, len(v7_lines)))
+        else:
+            try:
+                v7_body = json.loads(v7_lines[0])
+            except ValueError as exc:
+                v7_detail.append("degraded verdict not one JSON object: "
+                                 "{0}".format(exc))
+        if v7_body is not None:
+            if v7_body.get("schema") != SCHEMA_DIAG \
+                    or v7_body.get("verdict") != "deep-window" \
+                    or v7_body.get("degraded") is not True \
+                    or not v7_body.get("degraded_reasons"):
+                v7_detail.append("degraded shape drifted: {0}".format(
+                    json.dumps(v7_body)[:240]))
+            b7 = v7_body.get("budget") or {}
+            if b7.get("budget_s") != 0.001:
+                v7_detail.append("budget echo drifted: {0!r}".format(b7))
+            api7 = (v7_body.get("lanes") or {}).get("api") or {}
+            if api7.get("rows") or not api7.get("unprobed") \
+                    or not api7.get("budget_skipped"):
+                v7_detail.append("api lane should be zero-probed with "
+                                 "unprobed rows: {0}".format(
+                                     json.dumps(api7)[:240]))
+    finally:
+        shutil.rmtree(tmp7, ignore_errors=True)
+    results.append((not v7_detail, "V7 budget-degraded shapes",
+                    "; ".join(v7_detail)))
+
+    # V8: the must-answer law (20261130).  An injected lane-runner crash
+    # and an injected assembly crash both still answer exactly one typed
+    # degraded-verdict line (rc 1, fail-loud, the exception summary in
+    # degraded_reasons) - the pre-fix face was a bare traceback.  The
+    # budget stays pinned at 0.001s so the walk is honestly zero-wire.
+    v8_detail = []
+    saved_env8 = os.environ.get(DIAG_BUDGET_ENV)
+    saved_lane_git = globals()["lane_git"]
+    saved_compose = globals()["compose_verdict"]
+
+    def _v8_boom_lane(host, budget=None):
+        raise RuntimeError("v8 injected lane failure")
+
+    def _v8_boom_compose(git_lane, api_lane, browser_lane):
+        raise RuntimeError("v8 injected assembly failure")
+
+    try:
+        os.environ[DIAG_BUDGET_ENV] = "0.001"
+        globals()["lane_git"] = _v8_boom_lane
+        sink = _io.StringIO()
+        with contextlib.redirect_stdout(sink):
+            rc8a = main(["--action", "diagnose", "--host", DEFAULT_HOST])
+        lines8a = [ln for ln in sink.getvalue().strip().splitlines()
+                   if ln.strip()]
+        body8a = None
+        if rc8a != 1 or len(lines8a) != 1:
+            v8_detail.append("lane-crash face rc={0!r} lines={1!r}"
+                             .format(rc8a, len(lines8a)))
+        else:
+            try:
+                body8a = json.loads(lines8a[0])
+            except ValueError:
+                v8_detail.append("lane-crash face not one JSON object")
+        if body8a is not None:
+            if body8a.get("verdict") != "deep-window" \
+                    or body8a.get("degraded") is not True \
+                    or "v8 injected lane failure" \
+                    not in json.dumps(body8a):
+                v8_detail.append("lane-crash degraded shape drifted: {0}"
+                                 .format(json.dumps(body8a)[:240]))
+        globals()["lane_git"] = saved_lane_git
+        globals()["compose_verdict"] = _v8_boom_compose
+        sink = _io.StringIO()
+        with contextlib.redirect_stdout(sink):
+            rc8b = main(["--action", "diagnose", "--host", DEFAULT_HOST])
+        lines8b = [ln for ln in sink.getvalue().strip().splitlines()
+                   if ln.strip()]
+        body8b = None
+        if rc8b != 1 or len(lines8b) != 1:
+            v8_detail.append("assembly-crash face rc={0!r} lines={1!r}"
+                             .format(rc8b, len(lines8b)))
+        else:
+            try:
+                body8b = json.loads(lines8b[0])
+            except ValueError:
+                v8_detail.append("assembly-crash face not one JSON object")
+        if body8b is not None:
+            if body8b.get("verdict") != "deep-window" \
+                    or body8b.get("degraded") is not True \
+                    or "v8 injected assembly failure" \
+                    not in json.dumps(body8b):
+                v8_detail.append("assembly-crash degraded shape drifted: "
+                                 "{0}".format(json.dumps(body8b)[:240]))
+    finally:
+        globals()["lane_git"] = saved_lane_git
+        globals()["compose_verdict"] = saved_compose
+        if saved_env8 is None:
+            os.environ.pop(DIAG_BUDGET_ENV, None)
+        else:
+            os.environ[DIAG_BUDGET_ENV] = saved_env8
+    results.append((not v8_detail,
+                    "V8 must-answer law (typed degraded verdict on "
+                    "internal failures)",
+                    "; ".join(v8_detail)))
+
+    # V9: the bounded timeout reap (20261130).  One deliberately hanging
+    # child under _run's hard timeout must answer near the timeout, not
+    # near the child's own lifetime - the pre-cure face (subprocess.run's
+    # Windows timeout path re-draining the pipes until a killed git's
+    # grandchild exits) is what let a diagnose walk outrun its budget and
+    # starve its MCP caller (run 46305261745 / job 141479036006 chain).
+    # Zero network: the hanging child sleeps, it never touches a wire.
+    v9_detail = []
+    t9 = time.monotonic()
+    rc9, out9, err9 = _run([sys.executable, "-I", "-c",
+                            "import time; time.sleep(30)"], 1)
+    elapsed9 = time.monotonic() - t9
+    if rc9 is not None or "timeout after 1s" not in err9:
+        v9_detail.append("timeout face drifted rc={0!r} err={1!r}"
+                         .format(rc9, err9))
+    if elapsed9 > 15:
+        v9_detail.append("reap not bounded: {0:.2f}s for a 1s slice"
+                         .format(elapsed9))
+    results.append((not v9_detail, "V9 bounded timeout reap",
+                    "; ".join(v9_detail)))
+
     elapsed = time.time() - t0
     fails = 0
     for ok, name, detail in results:
@@ -952,8 +1437,9 @@ def main(argv=None):
                              "path")
     parser.add_argument("--selftest", dest="selftest",
                         action="store_true",
-                        help="run the six frozen vectors on temporary "
-                             "paths (zero network, zero real files)")
+                        help="run the nine frozen vector groups on "
+                             "temporary paths (zero network, zero real "
+                             "files)")
     args = parser.parse_args(argv)
     if args.selftest:
         return selftest()
