@@ -5,7 +5,7 @@
 
 Purpose.  Spawn the expanded MCP stdio server as a child process and drive
   one newline-delimited JSON-RPC session line by line, asserting the
-  69-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
+  71-capability face: the RQW08 legacy 8, the RQW13 batch-1 zero-network 13,
   the engine-body ticket's three capabilities (graduated from
   docs/drafts/mcp-tool-specs-engine-body.md by the integration agent), the
   symbiosis ticket's one read-only capability (symbiosis_status, a
@@ -88,7 +88,7 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
   temporary paths so the repin walk writes zero real bytes):
   1  initialize -> protocolVersion echo plus serverInfo name rocqwash-mcp
   2  notifications/initialized -> no response line
-  3  tools/list -> exactly the 70 expected names in registration order,
+  3  tools/list -> exactly the 71 expected names in registration order,
      each with a description and a closed-object inputSchema; plus the
      micro-ticket schema-face vectors over three faces (schema-only):
      exp_append carries the optional actor string
@@ -255,6 +255,30 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      diagnose and prescribe/pool carry no challenge (the mode-scoping
      proof rides n4).  The mode-scoped challenge face and the default
      deny are asserted in probes 3i and 5e.
+  16 the compile/coqchk specialization's live spot (the rocq_build thin
+     face, two child sessions, everything on a temporary fixture -- zero
+     repository bytes): the negative vectors run on every host in a
+     stripped child session with both toolchain keys removed (the
+     probe 4h shape): a coqchk-lane tasks_create admission without
+     ROCWASH_COQCHK = the typed -32602 TASK-TOOLCHAIN-MISSING refusal;
+     the thin face forwards to the same lane law (the same typed
+     refusal); a rocq_build-lane admission without ROCWASH_ROCQ = the
+     same typed refusal; an unknown mode = refused -32602 at the schema
+     enum guard naming the mode choices; a flag item on a Rocq lane =
+     the typed TASK-ARGS-FLAG refusal (positional items only).  The
+     positive chain (only when both toolchain tiers resolve; otherwise
+     the honest refusal face above plus a printed notice -- the
+     anchor-guard honest-skip precedent, never a silent pass) is the
+     full L4 rehearsal: a minimal temp .v, submit mode=coqc (the
+     admission returns in seconds, never a compile wait) -> tasks_status
+     polling -> tasks_result verdict PASS with rc 0 and the artifact md5
+     recomputed over the artifact bytes -> verify_vo, the separate
+     judgment face, certifying the four-piece green over the .v/.vo pair
+     with the task rc and the bound artifact log; then submit
+     mode=coqchk on the compiled .vo (the -bytecode-compiler yes
+     injection rides the lane) -> poll -> tasks_result verdict PASS with
+     the checker's success line in the bound artifact (stdout carries
+     only the banner; the success line rides the --- stderr --- section).
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -266,7 +290,9 @@ Dependencies.  Python 3 stdlib only; the server and every called CLI are
   15 pins the hosts, git config, and repin audit ledgers at temporary
   paths (zero real hosts, zero real git config) and its n4 diagnose spot
   is the suite's one real-network item (the gated opt-in, bounded by the
-  lane timeouts); zero network beyond that spot and 127.0.0.1.
+  lane timeouts); zero network beyond that spot and 127.0.0.1; probe 16
+  compiles the temporary fixture through the local Rocq toolchain when
+  configured (a local compile face, no network tier).
 
 Evidence.  Every probe asserts a first-hand response line from the child
   server on this machine; nothing is inferred from source reading.
@@ -423,6 +449,18 @@ EXPECTED_TOOLS = [
     # failed finish is FAIL and never a false PASS, the never-started /
     # cancelled states are NOT-RUN, never mixed with failed)
     "tasks_create", "tasks_status", "tasks_cancel", "tasks_result",
+    # the compile/coqchk specialization registration increment (one
+    # in-server face of spec kind task: rocq_build, the thin submit-only
+    # compile/check face -- mode routes onto the two new named slow lanes
+    # rocq_build (coqc wrapped in the cpu_guard v3 pre-check, compiler
+    # from ROCWASH_ROCQ, GBK-safe artifact log) and coqchk
+    # (-bytecode-compiler yes mechanically injected, checker from
+    # ROCWASH_COQCHK, a missing key the typed TASK-TOOLCHAIN-MISSING
+    # admission refusal); the face only submits and returns the taskId at
+    # once, and the judgment half of the closure stays the existing
+    # verify_vo face -- execution and judgment are separate faces, never
+    # self-certified; registration order as listed)
+    "rocq_build",
     # the usage-audit registration increment (one read-only
     # sticky-consumption face over the landed tools/usage_audit.py: the
     # receipt/workflow mcp__rocqwash__ word-face extraction, the law-2
@@ -581,9 +619,15 @@ EXPECTED_TASKS_CREATE_ARGS = ["lane", "tool", "args"]
 EXPECTED_TASKS_STATUS_ARGS = ["taskId"]
 EXPECTED_TASKS_CANCEL_ARGS = ["taskId"]
 EXPECTED_TASKS_RESULT_ARGS = ["taskId"]
+# Frozen thin rocq_build vector (the compile/coqchk specialization): the
+# wire parameter face of the submit-only face, one-to-one against its
+# schema properties, exactly the EXPECTED_MEMORY_GET_ARGS discipline (a
+# task face declares no CLI argv mapping, so the vector pins the params
+# tuple instead; the mode argument carries the closed two-choice enum).
+EXPECTED_ROCQ_BUILD_ARGS = ["mode", "target", "args"]
 EXPECTED_TASKS_LANES = [
     "ratchet_measure", "meta_selftests", "run_tests", "vacgen_batch",
-    "generic",
+    "rocq_build", "coqchk", "generic",
 ]
 # The typed guard-refusal tokens of the task faces (the suite asserts the
 # token in the -32602 message, the code in the probe group).
@@ -591,9 +635,12 @@ TASK_TOKENS = [
     "TASK-LANE-UNKNOWN", "TASK-LANE-BUSY", "TASK-QUEUE-FULL",
     "TASK-TOOL-CONFLICT", "TASK-ARGS-CONFLICT", "TASK-ARGS-FLAG",
     "TASK-ARGS-EMPTY", "TASK-TOOL-UNKNOWN", "TASK-NET-GATED",
+    "TASK-TOOLCHAIN-MISSING",
     "TASK-UNKNOWN-ID", "TASK-NOT-CANCELLABLE", "TASK-NOT-TERMINAL",
 ]
 TASKS_TIMEOUT_ENV = "ROCQWASH_MCP_TASKS_TIMEOUT"
+ROCQ_TOOLCHAIN_ENV = "ROCWASH_ROCQ"
+COQCHK_TOOLCHAIN_ENV = "ROCWASH_COQCHK"
 
 # The memory fixture ids minted for this suite (tests/fixtures/memory/;
 # the third card is the negative vector: its body carries fake
@@ -1272,16 +1319,21 @@ def main():
         # vectors.  Each task face has no CLI argv, so the frozen vector
         # pins the wire parameter face one-to-one, exactly the
         # EXPECTED_MEMORY_GET_ARGS discipline; the create face must pin
-        # the closed lane enum (the five-lane frozen table), every face
+        # the closed lane enum (the seven-lane frozen table), every face
         # description must carry the typed refusal tokens of its law and
         # the M-U5 routing note, and the tasks_create schema must refuse
-        # an undeclared lane at the guard (the enum enforcement).
+        # an undeclared lane at the guard (the enum enforcement).  The
+        # compile/coqchk specialization's rocq_build vector pins the thin
+        # submit-only face the same way (its slow-lane semantics tokens:
+        # the cpu_guard v3 wrap, the two toolchain keys, the mechanical
+        # -bytecode-compiler yes injection, the GBK-safe log, and the
+        # verify_vo judgment pairing).
         task_vectors = [
             ("tasks_create", EXPECTED_TASKS_CREATE_ARGS,
              ("ratchet_measure", "meta_selftests", "run_tests",
-              "vacgen_batch", "generic", "TASK-QUEUE-FULL",
-              "TASK-LANE-BUSY", "TASK-TOOL-UNKNOWN", "TASK-NET-GATED",
-              "M-U5")),
+              "vacgen_batch", "rocq_build", "coqchk", "generic",
+              "TASK-QUEUE-FULL", "TASK-LANE-BUSY", "TASK-TOOL-UNKNOWN",
+              "TASK-NET-GATED", "TASK-TOOLCHAIN-MISSING", "M-U5")),
             ("tasks_status", EXPECTED_TASKS_STATUS_ARGS,
              ("queued", "running", "done", "failed", "cancelled",
               "not-run", "TASK-UNKNOWN-ID", "M-U6", "M-U7")),
@@ -1291,6 +1343,11 @@ def main():
             ("tasks_result", EXPECTED_TASKS_RESULT_ARGS,
              ("PASS", "FAIL", "NOT-RUN", "md5", "stdoutTail",
               "TASK-NOT-TERMINAL", "TASK-UNKNOWN-ID", "M-U6")),
+            ("rocq_build", EXPECTED_ROCQ_BUILD_ARGS,
+             ("coqc", "coqchk", "cpu_guard v3", "ROCWASH_ROCQ",
+              "ROCWASH_COQCHK", "-bytecode-compiler yes", "GBK-safe",
+              "TASK-TOOLCHAIN-MISSING", "ROCQ-BUILD-MODE-UNKNOWN",
+              "verify_vo", "slow lane", "M-U5")),
         ]
         for face_name, want_args, tokens in task_vectors:
             tk_spec = by_name.get(face_name) or {}
@@ -1311,7 +1368,7 @@ def main():
                         .get("enum"))
         if tk_lane_enum != EXPECTED_TASKS_LANES:
             fails.append("probe3t tasks_create lane enum must be the frozen "
-                         "five-lane table\nexpected=%r\nactual=%r"
+                         "seven-lane table\nexpected=%r\nactual=%r"
                          % (EXPECTED_TASKS_LANES, tk_lane_enum))
 
         # Probe 4a: http_backoff live call
@@ -1974,7 +2031,7 @@ def main():
     # the intake directory and the upload ledger pinned at temporary
     # paths; zero network beyond 127.0.0.1, zero repository bytes).  The
     # roster stays untouched: the face is HTTP-only and adds zero MCP
-    # tools, asserted by probe 3's unchanged 70-name list and by the
+    # tools, asserted by probe 3's unchanged 71-name list and by the
     # server selftest V11.
     u_tmp = tempfile.mkdtemp(prefix="t_mcp_face_upload_")
     try:
@@ -2994,12 +3051,300 @@ def main():
             fails.append("probe11 the server stderr carries a traceback\n%s"
                          % p_err[-500:])
 
+    # Probe 16: the compile/coqchk specialization's live spot (the
+    # rocq_build thin face, one interactive session per leg, everything on
+    # a temporary fixture -- zero repository bytes).  This is the full
+    # L4 rehearsal of the specialization: submit (the thin face returns
+    # the taskId in seconds) -> tasks_status polling -> tasks_result
+    # (rc, verdict, artifact md5 recomputed over the artifact bytes) ->
+    # verify_vo, the separate judgment face, green over the .v/.vo pair
+    # (execution and judgment never self-certify).  The toolchain
+    # resolves from the ROCWASH_ROCQ / ROCWASH_COQCHK keys the suite
+    # environment carries, falling back to a PATH lookup; on a host with
+    # neither tier the positive chain cannot run, and the honest face is
+    # the negative vector below (the typed TASK-TOOLCHAIN-MISSING
+    # admission refusal) plus a printed notice -- the anchor-guard
+    # honest-skip precedent, never a silent pass.  Negative vectors (a
+    # stripped child session, run on every host): a coqchk-lane admission
+    # without ROCWASH_COQCHK = the typed -32602 TASK-TOOLCHAIN-MISSING
+    # refusal (the thin face forwards to the same lane law), an unknown
+    # mode = refused -32602 at the schema enum guard, a flag item on a
+    # Rocq lane = the typed TASK-ARGS-FLAG refusal.
+    rb_dir = os.path.join(tmp, "rocq_build_fixture")
+    os.mkdir(rb_dir)
+    rb_v = os.path.join(rb_dir, "rb_min_fixture.v").replace("\\", "/")
+    rb_vo = os.path.join(rb_dir, "rb_min_fixture.vo").replace("\\", "/")
+    with open(rb_v, "w", encoding="utf-8", newline="\n") as h:
+        h.write("Definition rb_two := 2.\n")
+
+    def _resolve_tool(env_key, exe):
+        """The suite-side toolchain resolution: the environment key wins,
+        a PATH lookup is the fallback; empty string = unconfigured."""
+        value = os.environ.get(env_key, "")
+        if value:
+            return value
+        return shutil.which(exe) or ""
+
+    rb_rocq = _resolve_tool(ROCQ_TOOLCHAIN_ENV, "coqc")
+    rb_coqchk = _resolve_tool(COQCHK_TOOLCHAIN_ENV, "coqchk")
+
+    # 16n the negative vectors: one stripped child session (both
+    # toolchain keys removed -- the probe 4h shape), assertions on every
+    # host.
+    n_env = _child_env()
+    n_env.pop(ROCQ_TOOLCHAIN_ENV, None)
+    n_env.pop(COQCHK_TOOLCHAIN_ENV, None)
+    n_proc, n_call = _interactive_session(n_env)
+    try:
+        n_call({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                "params": {"protocolVersion": "2024-11-05",
+                           "capabilities": {},
+                           "clientInfo": {"name": "t_mcp_face"}}},
+               deadline_s=60)
+        n_call({"jsonrpc": "2.0", "method": "notifications/initialized"},
+               deadline_s=10)
+        n_lane = n_call({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                         "params": {"name": "tasks_create",
+                                    "arguments": {"lane": "coqchk",
+                                                  "args": [rb_vo]}}},
+                        deadline_s=30)
+        if not n_lane or n_lane.get("error", {}).get("code") != -32602 \
+                or "TASK-TOOLCHAIN-MISSING" not in n_lane.get("error", {}).get("message", ""):
+            fails.append("probe16 the coqchk lane without ROCWASH_COQCHK "
+                         "must be the typed -32602 TASK-TOOLCHAIN-MISSING "
+                         "refusal\n%s" % json.dumps(n_lane))
+        n_thin = n_call({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                         "params": {"name": "rocq_build",
+                                    "arguments": {"mode": "coqchk",
+                                                  "target": rb_vo}}},
+                        deadline_s=30)
+        if not n_thin or n_thin.get("error", {}).get("code") != -32602 \
+                or "TASK-TOOLCHAIN-MISSING" not in n_thin.get("error", {}).get("message", ""):
+            fails.append("probe16 the thin face without ROCWASH_COQCHK must "
+                         "forward to the same typed TASK-TOOLCHAIN-MISSING "
+                         "refusal\n%s" % json.dumps(n_thin))
+        n_lane_rb = n_call({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                            "params": {"name": "tasks_create",
+                                       "arguments": {"lane": "rocq_build",
+                                                     "args": [rb_v]}}},
+                           deadline_s=30)
+        if not n_lane_rb or n_lane_rb.get("error", {}).get("code") != -32602 \
+                or "TASK-TOOLCHAIN-MISSING" not in n_lane_rb.get("error", {}).get("message", ""):
+            fails.append("probe16 the rocq_build lane without ROCWASH_ROCQ "
+                         "must be the typed -32602 TASK-TOOLCHAIN-MISSING "
+                         "refusal\n%s" % json.dumps(n_lane_rb))
+        n_mode = n_call({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+                         "params": {"name": "rocq_build",
+                                    "arguments": {"mode": "bogus",
+                                                  "target": rb_v}}},
+                        deadline_s=30)
+        n_mode_msg = (n_mode or {}).get("error", {}).get("message", "")
+        if not n_mode or n_mode.get("error", {}).get("code") != -32602 \
+                or "mode" not in n_mode_msg or "must be one of" not in n_mode_msg:
+            fails.append("probe16 an unknown mode must be refused -32602 at "
+                         "the schema enum guard naming the mode choices\n%s"
+                         % json.dumps(n_mode))
+        n_flag = n_call({"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+                         "params": {"name": "rocq_build",
+                                    "arguments": {"mode": "coqc",
+                                                  "target": rb_v,
+                                                  "args": ["-noinit"]}}},
+                        deadline_s=30)
+        if not n_flag or n_flag.get("error", {}).get("code") != -32602 \
+                or "TASK-ARGS-FLAG" not in n_flag.get("error", {}).get("message", ""):
+            fails.append("probe16 a flag item on a Rocq lane must be the "
+                         "typed -32602 TASK-ARGS-FLAG refusal (positional "
+                         "items only)\n%s" % json.dumps(n_flag))
+    finally:
+        try:
+            n_proc.stdin.close()
+        except OSError:
+            pass
+        try:
+            n_proc.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            n_proc.kill()
+        n_err = n_proc.stderr.read().decode("utf-8", errors="replace")
+        if n_proc.returncode not in (0, None):
+            fails.append("probe16 the negative-session server should exit 0 "
+                         "on stdin EOF, got %s" % n_proc.returncode)
+        if "Traceback" in n_err:
+            fails.append("probe16 the negative-session server stderr carries "
+                         "a traceback\n%s" % n_err[-500:])
+
+    # 16p the positive chain: only when both toolchain tiers resolve (this
+    # host carries Rocq 9.1; the unconfigured face is the honest refusal
+    # asserted above plus the printed notice).
+    if rb_rocq and rb_coqchk:
+        p16_env = _child_env()
+        p16_env[ROCQ_TOOLCHAIN_ENV] = rb_rocq
+        p16_env[COQCHK_TOOLCHAIN_ENV] = rb_coqchk
+        r_proc, r_call = _interactive_session(p16_env)
+
+        def _submit(req_id, arguments):
+            return r_call({"jsonrpc": "2.0", "id": req_id,
+                           "method": "tools/call",
+                           "params": {"name": "rocq_build",
+                                      "arguments": arguments}},
+                          deadline_s=30)
+
+        def _poll_terminal(req_id, tid, budget_s=240):
+            end = time.time() + budget_s
+            snap = {}
+            line = None
+            while time.time() < end:
+                line = r_call({"jsonrpc": "2.0", "id": req_id,
+                               "method": "tools/call",
+                               "params": {"name": "tasks_status",
+                                          "arguments": {"taskId": tid}}},
+                              deadline_s=30)
+                snap = _json_text(line) or {}
+                if snap.get("status") in ("done", "failed", "cancelled",
+                                          "not-run"):
+                    return line, snap
+                time.sleep(0.3)
+            return None, snap
+
+        def _task_result(req_id, tid):
+            return r_call({"jsonrpc": "2.0", "id": req_id,
+                           "method": "tools/call",
+                           "params": {"name": "tasks_result",
+                                      "arguments": {"taskId": tid}}},
+                          deadline_s=30)
+
+        try:
+            r_call({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                    "params": {"protocolVersion": "2024-11-05",
+                               "capabilities": {},
+                               "clientInfo": {"name": "t_mcp_face"}}},
+                   deadline_s=60)
+            r_call({"jsonrpc": "2.0", "method": "notifications/initialized"},
+                   deadline_s=10)
+
+            # 16p1 the coqc leg: thin-face submit returns in seconds (the
+            # admission never waits on the compile), the poll walks to
+            # done/rc 0, the result face binds artifact + md5, and the
+            # separate verify_vo judgment face certifies the four-piece
+            # green over the .v/.vo pair with the task rc and the bound
+            # artifact log.
+            t0 = time.time()
+            sub1 = _submit(2, {"mode": "coqc", "target": rb_v})
+            submit_s = time.time() - t0
+            b1 = _json_text(sub1) or {}
+            task_c = b1.get("taskId", "tsk_missing_coqc")
+            if b1.get("lane") != "rocq_build" or b1.get("mode") != "coqc" \
+                    or b1.get("status") != "queued" or not b1.get("taskId"):
+                fails.append("probe16 the coqc submit should return one JSON "
+                             "line {taskId, lane:rocq_build, mode:coqc, "
+                             "status:queued}\n%s" % _result_text(sub1))
+            if submit_s >= 15.0:
+                fails.append("probe16 the thin submit must return in seconds "
+                             "(admission only, never a compile wait); took "
+                             "%.1fs\n%s" % (submit_s, _result_text(sub1)))
+            _sline, s_c = _poll_terminal(3, task_c)
+            if s_c.get("status") != "done" or s_c.get("rc") != 0:
+                fails.append("probe16 the coqc lane task should land done "
+                             "with rc 0 on the minimal fixture\n%s"
+                             % json.dumps(s_c))
+            else:
+                if not os.path.isfile(rb_vo):
+                    fails.append("probe16 the coqc lane should have produced "
+                                 "the .vo next to the fixture .v\n%s"
+                                 % json.dumps(s_c))
+            res_c = _task_result(4, task_c)
+            r_c = _json_text(res_c) or {}
+            if r_c.get("verdict") != "PASS" or r_c.get("rc") != 0 \
+                    or not r_c.get("artifactPath") or not r_c.get("md5"):
+                fails.append("probe16 the coqc result must be the PASS "
+                             "verdict with the bound artifact path and md5\n%s"
+                             % _result_text(res_c))
+            else:
+                with open(r_c["artifactPath"], "rb") as h:
+                    digest_c = hashlib.md5(h.read()).hexdigest()
+                if r_c["md5"] != digest_c:
+                    fails.append("probe16 the result md5 must match the "
+                                 "artifact bytes\n%s" % json.dumps(r_c))
+                v_call = r_call({"jsonrpc": "2.0", "id": 5,
+                                 "method": "tools/call",
+                                 "params": {"name": "verify_vo",
+                                            "arguments": {"v": rb_v,
+                                                          "vo": rb_vo,
+                                                          "rc": 0,
+                                                          "log": r_c["artifactPath"]}}},
+                                deadline_s=60)
+                v_text = _result_text(v_call)
+                if not v_call or v_call.get("result", {}).get("isError") \
+                        or "exit code: 0" not in v_text \
+                        or "VERDICT: PASS" not in v_text:
+                    fails.append("probe16 the verify_vo judgment face must "
+                                 "certify the coqc leg green (four-piece "
+                                 "ledger all pass, VERDICT: PASS, exit 0)\n%s"
+                                 % v_text)
+
+            # 16p2 the coqchk leg: thin-face submit on the compiled .vo,
+            # the -bytecode-compiler yes injection rides the lane, the
+            # poll walks to done/rc 0 and the verdict is PASS.
+            sub2 = _submit(6, {"mode": "coqchk", "target": rb_vo})
+            b2 = _json_text(sub2) or {}
+            task_k = b2.get("taskId", "tsk_missing_coqchk")
+            if b2.get("lane") != "coqchk" or b2.get("mode") != "coqchk" \
+                    or not b2.get("taskId"):
+                fails.append("probe16 the coqchk submit should return one "
+                             "JSON line {taskId, lane:coqchk, mode:coqchk, "
+                             "status:queued}\n%s" % _result_text(sub2))
+            _sline2, s_k = _poll_terminal(7, task_k)
+            if s_k.get("status") != "done" or s_k.get("rc") != 0:
+                fails.append("probe16 the coqchk lane task should land done "
+                             "with rc 0 on the compiled .vo\n%s"
+                             % json.dumps(s_k))
+            res_k = _task_result(8, task_k)
+            r_k = _json_text(res_k) or {}
+            if r_k.get("verdict") != "PASS" or r_k.get("rc") != 0:
+                fails.append("probe16 the coqchk result must be the PASS "
+                             "verdict\n%s" % _result_text(res_k))
+            else:
+                # The checker's success line rides stderr (stdout carries
+                # only the banner), so the evidence is read from the bound
+                # artifact (stdout then the --- stderr --- section), not
+                # from the stdout tail.
+                k_art_text = _read_file_or_note(r_k.get("artifactPath"),
+                                                fails, "probe16")
+                if k_art_text is not None \
+                        and "successfully checked" not in k_art_text:
+                    fails.append("probe16 the coqchk artifact (stdout + "
+                                 "stderr sections) should carry the "
+                                 "checker's success line\n%s"
+                                 % k_art_text[:400])
+        finally:
+            try:
+                r_proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                r_proc.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                r_proc.kill()
+            r_err = r_proc.stderr.read().decode("utf-8", errors="replace")
+            if r_proc.returncode not in (0, None):
+                fails.append("probe16 the positive-session server should "
+                             "exit 0 on stdin EOF, got %s" % r_proc.returncode)
+            if "Traceback" in r_err:
+                fails.append("probe16 the positive-session server stderr "
+                             "carries a traceback\n%s" % r_err[-500:])
+    else:
+        sys.stdout.write(
+            "probe16 note: the Rocq toolchain is unconfigured on this host "
+            "(%s / %s empty and PATH-unresolvable); the live chain leg ran "
+            "in its honest typed-refusal face (the anchor-guard honest-skip "
+            "precedent), the positive chain was NOT exercised\n"
+            % (ROCQ_TOOLCHAIN_ENV, COQCHK_TOOLCHAIN_ENV))
+
     if fails:
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (15 probe groups, "
-                     "%d capabilities, 25 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (16 probe groups, "
+                     "%d capabilities, 31 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 

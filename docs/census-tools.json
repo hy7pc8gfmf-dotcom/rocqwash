@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-29T17:03:39Z",
+  "generated_at_utc": "2026-11-29T19:01:47Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
-  "tools_dir": "D:/ComplexAnalysis/_wt_netops/tools",
-  "git_head_recorded": "8dcb9496f354a2fe548f245aadc13d6edf230f97",
+  "tools_dir": "D:/ComplexAnalysis/attn/_wt_rocqbuild_20261130/tools",
+  "git_head_recorded": "c4bd108b7451b3f453b6649833688b800ccc4e52",
   "py_files_censused": 85,
   "non_py_files_present": [
    "_abl1_4b_compile.py.zh.md",
@@ -7434,9 +7434,9 @@
   },
   {
    "name": "mcp_server.py",
-   "bytes": 336971,
-   "sha256": "953e9d89e2f6076aaffa87af0aa36577198159c35b802f1ece7377a56b96682e",
-   "lines": 6885,
+   "bytes": 354954,
+   "sha256": "1c361174fc03459e5ade14d3c7ba2c6aece142483b0ba294fc18d61874fd94a3",
+   "lines": 7241,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -7565,7 +7565,7 @@
     "markers": [
      {
       "kind": "env_rocwash",
-      "count": 45,
+      "count": 64,
       "samples": [
        "ROCWASH_COQCHK",
        "ROCWASH_GIT_CONFIG",
@@ -7584,9 +7584,10 @@
      },
      {
       "kind": "coq_rocq",
-      "count": 15,
+      "count": 84,
       "samples": [
        "",
+       "c",
        "chk"
       ]
      },
@@ -7603,7 +7604,7 @@
      },
      {
       "kind": "windows_guard",
-      "count": 4,
+      "count": 5,
       "samples": [
        "Windows"
       ]
@@ -7617,7 +7618,7 @@
      },
      {
       "kind": "thermal_wrapper",
-      "count": 2,
+      "count": 18,
       "samples": [
        "cpu_guard"
       ]

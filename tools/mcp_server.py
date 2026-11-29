@@ -256,9 +256,15 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # faces (default deny), prescribe is the offline pure decision tree, and
 # repin is the controlled hosts/git repair carrying the mode-scoped
 # elicitation strategy (identifierParam target_ip, modes ["repin"] - the
-# other modes release without a challenge); a roster change re-freezes
+# other modes release without a challenge), plus the compile/coqchk
+# specialization increment (one in-server face of spec kind task:
+# rocq_build, the thin submit-only compile/check face whose mode argument
+# routes onto the two new named slow lanes rocq_build (coqc) and coqchk;
+# the judgment half of the closure stays the existing verify_vo face --
+# execution and judgment are separate faces, never self-certified); a
+# roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 70
+SELFTEST_ROSTER_COUNT = 71
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -750,17 +756,26 @@ def _face_memory_get(msg_id, arguments):
 # repository bytes) with its md5 taken at finalize, the verdict is PASS
 # only for a done task with rc 0, every failed finish is FAIL, and the
 # never-started / cancelled states are NOT-RUN -- NOT-RUN and failed
-# never mix.  Routing (M-U5): the four named lanes
-# (ratchet_measure / meta_selftests / run_tests / vacgen_batch) are the
+# never mix.  Routing (M-U5): the six named lanes
+# (ratchet_measure / meta_selftests / run_tests / vacgen_batch /
+# rocq_build / coqchk) are the
 # recommended route for all long-running lane work; the generic lane
 # runs one registered tools/ CLI face of this server with only the flags
 # its own registered MCP faces already expose, so no withheld write face
-# can be formed from the task wire.  Typed guard refusals ride the
+# can be formed from the task wire.  The two Rocq lanes carry the
+# compile/coqchk specialization: the rocq_build lane wraps coqc in the
+# cpu_guard v3 wrapper (the queue/thermal pre-check rides ahead of the
+# compiler), resolves the compiler from the ROCWASH_ROCQ environment key,
+# and lands its log GBK-safe; the coqchk lane mechanically injects
+# -bytecode-compiler yes and resolves the checker from ROCWASH_COQCHK; on
+# either lane a missing toolchain env key is the typed
+# TASK-TOOLCHAIN-MISSING admission refusal, never a mid-run surprise.
+# Typed guard refusals ride the
 # shared -32602 wire code with the token in the message
 # (TASK-LANE-UNKNOWN, TASK-LANE-BUSY, TASK-QUEUE-FULL, TASK-TOOL-CONFLICT,
 # TASK-ARGS-CONFLICT, TASK-ARGS-FLAG, TASK-ARGS-EMPTY, TASK-TOOL-UNKNOWN,
-# TASK-NET-GATED, TASK-UNKNOWN-ID, TASK-NOT-CANCELLABLE,
-# TASK-NOT-TERMINAL).
+# TASK-NET-GATED, TASK-TOOLCHAIN-MISSING, TASK-UNKNOWN-ID,
+# TASK-NOT-CANCELLABLE, TASK-NOT-TERMINAL).
 
 TASKS_QUEUE_CAP = 4
 TASKS_DEFAULT_TIMEOUT_S = 1800
@@ -787,14 +802,70 @@ _TASKS_SHUTDOWN = False
 
 # The frozen slow-lane table (the M-U5 route): each named lane fixes its
 # whole child command line; only the generic lane takes a caller-named
-# tool and only the generic and vacgen_batch lanes take caller args.
+# tool and only the generic, vacgen_batch, and Rocq lanes take caller
+# args (on the Rocq lanes the args tail is positional only -- the .v file
+# or target; flags are the typed TASK-ARGS-FLAG refusal).
 _TASKS_LANES = (
     "ratchet_measure",
     "meta_selftests",
     "run_tests",
     "vacgen_batch",
+    "rocq_build",
+    "coqchk",
     "generic",
 )
+
+# The compile/coqchk specialization's toolchain resolution keys and the
+# cpu_guard v3 wrapper (the same ROCWASH_ROCQ / ROCWASH_COQCHK pair the
+# tools/anchor_guard.py toolchain tier already reads).  A missing or
+# empty key is the typed TASK-TOOLCHAIN-MISSING admission refusal.
+ROCQ_TOOLCHAIN_ENV = "ROCWASH_ROCQ"
+COQCHK_TOOLCHAIN_ENV = "ROCWASH_COQCHK"
+CPU_GUARD_REL = os.path.join("tools", "cpu_guard.sh")
+
+
+def _tasks_toolchain_path(lane, env_name):
+    """Resolve one Rocq toolchain binary from its environment key (the
+    compile/coqchk specialization): a missing or empty key is the typed
+    TASK-TOOLCHAIN-MISSING admission refusal, raised while the argv is
+    built -- before any child is spawned and before any taskId is minted
+    (fail loud at admission, never a mid-run surprise)."""
+    value = os.environ.get(env_name, "")
+    if not value:
+        raise InvalidParams(
+            "TASK-TOOLCHAIN-MISSING: lane '{0}' requires the {1} environment "
+            "key holding the toolchain binary path; set it and re-admit "
+            "the task".format(lane, env_name)
+        )
+    return value
+
+
+def _tasks_rocq_build_argv(home, args_tail):
+    """The rocq_build lane's pinned command line: coqc wrapped in the
+    cpu_guard v3 wrapper -- the wrapper's queue/thermal pre-check rides
+    ahead of the compiler (bash tools/cpu_guard.sh -- <coqc> <args...>,
+    the standing wrap discipline for every compile face).  The wrapper
+    file itself is a pre-checked input: a missing tools/cpu_guard.sh under
+    the repository root is the typed TASK-TOOLCHAIN-MISSING refusal.  The
+    caller args tail is positional only (the .v file to compile)."""
+    wrapper = os.path.join(home, CPU_GUARD_REL) if home else CPU_GUARD_REL
+    if not os.path.isfile(wrapper):
+        raise InvalidParams(
+            "TASK-TOOLCHAIN-MISSING: the rocq_build lane requires the "
+            "cpu_guard v3 wrapper at tools/cpu_guard.sh under the repository "
+            "root; resolved '{0}' does not exist".format(wrapper)
+        )
+    coqc = _tasks_toolchain_path("rocq_build", ROCQ_TOOLCHAIN_ENV)
+    return ["bash", wrapper, "--", coqc] + list(args_tail)
+
+
+def _tasks_coqchk_argv(args_tail):
+    """The coqchk lane's pinned command line: the checker resolved from
+    ROCWASH_COQCHK with -bytecode-compiler yes mechanically injected.
+    The injection sits before the caller args tail (coqchk takes options
+    before the target modules), so the caller can never shadow it."""
+    coqchk = _tasks_toolchain_path("coqchk", COQCHK_TOOLCHAIN_ENV)
+    return [coqchk, "-bytecode-compiler", "yes"] + list(args_tail)
 
 
 def _tasks_lane_argv(lane, home, tool, args_tail):
@@ -802,7 +873,10 @@ def _tasks_lane_argv(lane, home, tool, args_tail):
 
     Named lanes pin their whole command line; generic resolves the
     registered face's underlying CLI under the repository root; the
-    caller args tail rides only where the lane law allows it."""
+    caller args tail rides only where the lane law allows it.  The two
+    Rocq lanes resolve their toolchain here at admission time, so a
+    missing ROCWASH_ROCQ / ROCWASH_COQCHK key is the typed
+    TASK-TOOLCHAIN-MISSING refusal on the admission call itself."""
     if lane == "ratchet_measure":
         return [
             sys.executable, "-I",
@@ -818,6 +892,10 @@ def _tasks_lane_argv(lane, home, tool, args_tail):
         return ["bash", os.path.join("tests", "run_tests.sh")]
     if lane == "vacgen_batch":
         return [sys.executable, "-I", os.path.join(home, "tools", "vacgen.py")] + list(args_tail)
+    if lane == "rocq_build":
+        return _tasks_rocq_build_argv(home, args_tail)
+    if lane == "coqchk":
+        return _tasks_coqchk_argv(args_tail)
     if lane == "generic":
         cli_path = os.path.join(home, TOOLS_BY_NAME[tool]["cli"])
         return [sys.executable, "-I", cli_path] + list(args_tail)
@@ -1054,6 +1132,23 @@ def _tasks_public(task_id):
         }
 
 
+def _tasks_decode_log(data):
+    """GBK-safe log decode (the compile/coqchk specialization's third
+    mechanical protection, carried by the shared artifact writer): child
+    output is decoded utf-8 first, then gbk (the Windows host codepage the
+    Rocq toolchain can emit), and only a byte string valid under neither
+    encoding degrades to the replacement-character form -- the artifact
+    log never crashes on console-codepage bytes and keeps its text
+    readable.  The artifact itself is re-encoded utf-8 at finalize, so the
+    bound md5 stays the digest of exactly the written bytes."""
+    for encoding in ("utf-8", "gbk"):
+        try:
+            return data.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return data.decode("utf-8", "replace")
+
+
 def _tasks_worker():
     """The daemon slow-lane worker: pop one queued task, spawn its child,
     drain the child pipes while it runs, watch the deadline, and
@@ -1102,9 +1197,10 @@ def _tasks_worker():
 
         def _drain(handle, sink):
             """One pipe drainer: read the child stream to EOF so the pipe
-            never fills and blocks the child."""
+            never fills and blocks the child; the bytes land GBK-safe (the
+            _tasks_decode_log face)."""
             try:
-                sink.append(handle.read().decode("utf-8", "replace"))
+                sink.append(_tasks_decode_log(handle.read()))
             except (OSError, ValueError):
                 sink.append("")
 
@@ -1175,13 +1271,16 @@ def _tasks_shutdown():
         _tasks_kill_tree(pid)
 
 
-def _face_tasks_create(msg_id, arguments):
-    """tasks_create: validate the lane, admit under the bounded queue,
-    return the taskId immediately; the worker spawns the lane child in
-    the background."""
-    lane = arguments["lane"]
-    tool = arguments.get("tool")
-    args = arguments.get("args", [])
+def _tasks_admit_lane(lane, tool, args):
+    """The shared slow-lane admission core (M-U5): validate the lane and
+    its per-lane law, build the child argv (the Rocq lanes resolve their
+    toolchain here, so a missing key is the typed admission refusal),
+    admit under the bounded queue, mint the tsk_ serial, and return the
+    one JSON body {taskId, lane, status:\"queued\"}.  The worker spawns
+    the lane child in the background; the caller never blocks on lane
+    work.  Both wire faces of the admission law (tasks_create and the
+    thin rocq_build face) ride this one core, so no second admission path
+    can drift from the lane law."""
     if lane not in _TASKS_LANES:
         raise InvalidParams(
             "TASK-LANE-UNKNOWN: lane '{0}' is not one of: {1}".format(
@@ -1214,6 +1313,18 @@ def _face_tasks_create(msg_id, arguments):
                 "no tool argument"
             )
         args_tail = _tasks_check_args(lane, _tasks_vacgen_batch_flags(), args)
+    elif lane in ("rocq_build", "coqchk"):
+        # The compile/coqchk specialization: each lane pins its own
+        # toolchain command; the args tail is positional only (the .v file
+        # or the target to compile/check).  The empty allowed-flag set
+        # refuses every flag item with the typed TASK-ARGS-FLAG refusal --
+        # no flag face rides the Rocq lanes.
+        if tool:
+            raise InvalidParams(
+                "TASK-TOOL-CONFLICT: the {0} lane pins its own toolchain "
+                "command; no tool argument".format(lane)
+            )
+        args_tail = _tasks_check_args(lane, set(), args)
     else:
         if tool:
             raise InvalidParams(
@@ -1251,7 +1362,49 @@ def _face_tasks_create(msg_id, arguments):
         _TASKS_QUEUE.append(task_id)
         _tasks_ensure_worker_locked()
         _TASKS_COND.notify_all()
-    body = {"taskId": task_id, "lane": lane, "status": "queued"}
+    return {"taskId": task_id, "lane": lane, "status": "queued"}
+
+
+def _face_tasks_create(msg_id, arguments):
+    """tasks_create: validate the lane, admit under the bounded queue,
+    return the taskId immediately; the worker spawns the lane child in
+    the background."""
+    body = _tasks_admit_lane(
+        arguments["lane"], arguments.get("tool"), arguments.get("args", [])
+    )
+    return _tool_result(msg_id, json.dumps(body, sort_keys=True), False)
+
+
+# The compile/coqchk specialization: the two named slow lanes the thin
+# rocq_build face routes onto, keyed by its mode argument.
+ROCQ_BUILD_MODES = ("coqc", "coqchk")
+
+
+def _face_rocq_build(msg_id, arguments):
+    """rocq_build: the thin submit-only compile/check face (the
+    compile/coqchk specialization).  Validate the mode, map it onto its
+    named slow lane (mode coqc -> the rocq_build lane, mode coqchk -> the
+    coqchk lane), then ride the one shared admission core and return the
+    taskId at once -- the response never waits on the compile (no 30s
+    cap: a slow lane child is the worker's business, tasks_status is the
+    truth afterwards).  The typed mode refusal here is the second line of
+    defense; the schema enum guard refuses an unknown mode first on the
+    wire.  Judgment closure: pair the finished task with the existing
+    verify_vo face -- execution and judgment are separate faces and the
+    build never certifies itself."""
+    mode = arguments["mode"]
+    if mode not in ROCQ_BUILD_MODES:
+        raise InvalidParams(
+            "ROCQ-BUILD-MODE-UNKNOWN: mode '{0}' is not one of: {1}".format(
+                mode, ", ".join(ROCQ_BUILD_MODES)
+            )
+        )
+    target = arguments["target"]
+    extra = arguments.get("args", [])
+    lane = "rocq_build" if mode == "coqc" else "coqchk"
+    body = _tasks_admit_lane(lane, None, [target] + list(extra))
+    body = dict(body)
+    body["mode"] = mode
     return _tool_result(msg_id, json.dumps(body, sort_keys=True), False)
 
 
@@ -3849,8 +4002,12 @@ TOOL_SPECS = [
                         "tools/capability_ratchet.py --measure, meta_selftests = "
                         "tests/test_tool_selftests.py, run_tests = tests/run_tests.sh, "
                         "vacgen_batch = tools/vacgen.py with the caller --in/--out "
-                        "family, generic = one registered tools/ CLI face of this "
-                        "server; the four named lanes are the recommended route for "
+                        "family, rocq_build = coqc wrapped in the cpu_guard v3 "
+                        "pre-check (compiler from ROCWASH_ROCQ), coqchk = coqchk "
+                        "with -bytecode-compiler yes injected (checker from "
+                        "ROCWASH_COQCHK; both Rocq lanes take positional args "
+                        "only), generic = one registered tools/ CLI face of this "
+                        "server; the six named lanes are the recommended route for "
                         "all long-running lane work"
                     ),
                 },
@@ -3866,10 +4023,13 @@ TOOL_SPECS = [
                 "args": {
                     "type": "array",
                     "description": (
-                        "generic and vacgen_batch lanes only: the argv tail after the "
+                        "generic, vacgen_batch, and Rocq lanes only: the argv tail after the "
                         "CLI path; every flag item must already be exposed on the "
                         "tool's registered MCP faces (TASK-ARGS-FLAG otherwise), "
-                        "empty items refused (TASK-ARGS-EMPTY); forbidden on the "
+                        "empty items refused (TASK-ARGS-EMPTY); on the "
+                        "rocq_build/coqchk lanes the tail is positional only "
+                        "(the .v file or target; every flag item refused "
+                        "TASK-ARGS-FLAG); forbidden on the "
                         "ratchet_measure/meta_selftests/run_tests lanes "
                         "(TASK-ARGS-CONFLICT)"
                     ),
@@ -3888,9 +4048,13 @@ TOOL_SPECS = [
             "root, PYTHONUTF8=1 forced, captured pipes) and the result text is "
             "one JSON line {taskId, lane, status:\"queued\"} -- the tsk_ serial "
             "returned at admission time; tasks_status is the truth for "
-            "everything after.  Routing (M-U5): the four named lanes "
-            "(ratchet_measure / meta_selftests / run_tests / vacgen_batch) are "
-            "the recommended route for all long-running lane work.  The generic "
+            "everything after.  Routing (M-U5): the six named lanes "
+            "(ratchet_measure / meta_selftests / run_tests / vacgen_batch / "
+            "rocq_build / coqchk) are "
+            "the recommended route for all long-running lane work; the two "
+            "Rocq lanes resolve their toolchain at admission, so a missing "
+            "ROCWASH_ROCQ / ROCWASH_COQCHK key is the typed "
+            "TASK-TOOLCHAIN-MISSING refusal.  The generic "
             "lane whitelist is the registered tool names only (TASK-TOOL-UNKNOWN "
             "otherwise), its flags must "
             "already be exposed on the tool's own registered MCP faces so no "
@@ -3987,6 +4151,82 @@ TOOL_SPECS = [
             "and stdoutTail is the last 2KB of child stdout.  A queued or "
             "running task is the typed TASK-NOT-TERMINAL refusal; unknown id the "
             "typed TASK-UNKNOWN-ID refusal (-32602)."
+        ),
+    },
+    # ---- the compile/coqchk specialization registration increment (one
+    # in-server face of spec kind task: rocq_build, the thin submit-only
+    # compile/check face; mode routes onto the two new named slow lanes
+    # rocq_build (coqc, cpu_guard v3 wrapped) and coqchk
+    # (-bytecode-compiler yes injected); the judgment half of the closure
+    # is the existing verify_vo face -- execution and judgment separate)
+    {
+        "name": "rocq_build",
+        "kind": "task",
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (),
+        "params": ("mode", "target", "args"),
+        "dash_exempt_arrays": ("args",),
+        "handler": _face_rocq_build,
+        "schema": _object_schema(
+            {
+                "mode": {
+                    "type": "string",
+                    "enum": ["coqc", "coqchk"],
+                    "description": (
+                        "the compile/check mode: coqc routes onto the rocq_build "
+                        "slow lane (coqc wrapped in the cpu_guard v3 pre-check), "
+                        "coqchk routes onto the coqchk slow lane "
+                        "(-bytecode-compiler yes mechanically injected); an "
+                        "unknown mode is refused"
+                    ),
+                },
+                "target": {
+                    "type": "string",
+                    "description": (
+                        "the target passed to the lane child: for coqc the .v "
+                        "file path to compile; for coqchk the .vo path (or "
+                        "module target) to check"
+                    ),
+                },
+                "args": {
+                    "type": "array",
+                    "description": (
+                        "optional extra positional items passed through to the "
+                        "lane child after the target (the one dash-exempt "
+                        "array); flags are refused (TASK-ARGS-FLAG: the Rocq "
+                        "lanes take positional items only), empty items "
+                        "refused (TASK-ARGS-EMPTY)"
+                    ),
+                },
+            },
+            required=("mode", "target"),
+        ),
+        "description": (
+            "Submit one compile/check job and return its taskId immediately "
+            "(in-server face, spec kind task, the compile/coqchk "
+            "specialization): a thin submit-only face -- the mode validates, "
+            "maps onto its named slow lane (coqc -> the rocq_build lane, "
+            "coqchk -> the coqchk lane), and rides the one shared "
+            "tasks_create admission core (bounded queue, duplicate-lane "
+            "debounce), so the response is one JSON line {taskId, lane, mode, "
+            "status:\"queued\"} in seconds and never waits on the compile "
+            "(no long-call cap: the slow-lane child is the daemon worker's "
+            "business and tasks_status is the truth afterwards).  Slow-lane "
+            "semantics (M-U5): the rocq_build lane wraps coqc in the "
+            "cpu_guard v3 wrapper (the queue/thermal pre-check rides ahead "
+            "of the compiler), resolves the compiler from the ROCWASH_ROCQ "
+            "environment key, and lands its log GBK-safe; the coqchk lane "
+            "mechanically injects -bytecode-compiler yes and resolves the "
+            "checker from ROCWASH_COQCHK; a missing toolchain key is the "
+            "typed TASK-TOOLCHAIN-MISSING admission refusal (fail loud at "
+            "admission, never mid-run).  Judgment closure: this face "
+            "executes only -- pair the finished task with the existing "
+            "verify_vo face (the four-piece green verdict over the .v/.vo "
+            "pair, the task rc and the bound artifact log); execution and "
+            "judgment are separate faces and the build never certifies "
+            "itself.  Typed refusals ride -32602 (ROCQ-BUILD-MODE-UNKNOWN, "
+            "TASK-TOOLCHAIN-MISSING, TASK-ARGS-FLAG)."
         ),
     },
     # ---- the usage-audit registration increment (one read-only
@@ -4816,7 +5056,11 @@ def _selftest():
     ROCWASH_MCP_HTTP_SMOKE=1 against one ephemeral loopback server.
     V9, the task-registry vectors of the M-U async-task increment, runs
     offline and in process (admission law, verdict law, tail bound, lane
-    enum pin) with no lane child ever spawned.  V11, the upload-face
+    enum pin) with no lane child ever spawned; V9b, the compile/coqchk
+    specialization vectors, runs the same offline face over the thin
+    rocq_build admission law (the typed mode and toolchain-key refusals,
+    the positional-only args law, and the pinned cpu_guard v3 wrap and
+    -bytecode-compiler yes injection argv shapes).  V11, the upload-face
     vectors of the M-U11..U13 HTTP intake increment, runs offline and in
     process through the same _upload_handle_body face the /upload
     endpoint serves (policy table, digest ambiguity/mismatch law, size
@@ -4840,7 +5084,8 @@ def _selftest():
     registration increment of four: tasks_create, tasks_status,
     tasks_cancel, tasks_result, plus the usage-audit registration
     increment of one: usage_audit, plus the net-diag registration
-    increment of one: net_diag), the
+    increment of one: net_diag, plus the compile/coqchk specialization
+    increment of one: rocq_build), the
     same freeze discipline as EXPECTED_TOOLS in tests/t_mcp_face.py; a
     roster change re-freezes both.
     """
@@ -5357,6 +5602,117 @@ def _selftest():
         and _tasks_tail("") == "",
         "the stdout tail face drifted from the 2KB bound",
     )
+    check(
+        "V9 GBK-safe decode",
+        _tasks_decode_log(b"plain ascii") == "plain ascii"
+        and _tasks_decode_log(b"\xc4\xe3\xba\xc3") == "你好"
+        and "\ufffd" not in _tasks_decode_log(b"\xc4\xe3\xba\xc3"),
+        "the GBK-safe log decode drifted (ascii and gbk bytes must land "
+        "readable, never replacement soup)",
+    )
+
+    # V9b compile/coqchk specialization vectors (offline, in process, no
+    # spawn): the thin rocq_build face's admission law -- the typed
+    # ROCQ-BUILD-MODE-UNKNOWN refusal (the handler-side second line of
+    # defense behind the schema enum guard), the typed
+    # TASK-TOOLCHAIN-MISSING refusal on a missing or empty ROCWASH_ROCQ /
+    # ROCWASH_COQCHK key (fail loud at admission, before any child could
+    # spawn), the positional-only args law (TASK-ARGS-FLAG), the
+    # TASK-TOOL-CONFLICT law, and the pinned argv shapes (the cpu_guard v3
+    # wrap with the -- separator for the rocq_build lane, the mechanical
+    # -bytecode-compiler yes injection ahead of the caller target for the
+    # coqchk lane).  The toolchain env keys are saved and restored
+    # in-block; no lane child is ever started.
+    _saved_rocq_env = os.environ.get(ROCQ_TOOLCHAIN_ENV)
+    _saved_coqchk_env = os.environ.get(COQCHK_TOOLCHAIN_ENV)
+    try:
+        os.environ.pop(ROCQ_TOOLCHAIN_ENV, None)
+        os.environ.pop(COQCHK_TOOLCHAIN_ENV, None)
+        try:
+            _tasks_lane_argv("rocq_build", ".", None, ["x.v"])
+        except InvalidParams as exc:
+            check(
+                "V9b rocq_build lane missing toolchain key",
+                "TASK-TOOLCHAIN-MISSING" in str(exc),
+                "the missing-key refusal did not carry the typed token: {0}".format(exc),
+            )
+        else:
+            check("V9b rocq_build lane missing toolchain key", False,
+                  "a missing ROCWASH_ROCQ key built an argv")
+        os.environ[COQCHK_TOOLCHAIN_ENV] = ""
+        try:
+            _tasks_lane_argv("coqchk", ".", None, ["x.vo"])
+        except InvalidParams as exc:
+            check(
+                "V9b coqchk lane empty toolchain key",
+                "TASK-TOOLCHAIN-MISSING" in str(exc),
+                "the empty-key refusal did not carry the typed token: {0}".format(exc),
+            )
+        else:
+            check("V9b coqchk lane empty toolchain key", False,
+                  "an empty ROCWASH_COQCHK key built an argv")
+        try:
+            _face_rocq_build(0, {"mode": "bogus", "target": "x.v"})
+        except InvalidParams as exc:
+            check(
+                "V9b thin face unknown mode",
+                "ROCQ-BUILD-MODE-UNKNOWN" in str(exc),
+                "the unknown-mode refusal did not carry the typed token: {0}".format(exc),
+            )
+        else:
+            check("V9b thin face unknown mode", False,
+                  "an unknown mode was admitted")
+        try:
+            _tasks_check_args("coqchk", set(), ["-noinit"])
+        except InvalidParams as exc:
+            check(
+                "V9b Rocq lane flag refusal",
+                "TASK-ARGS-FLAG" in str(exc),
+                "the flag-item refusal did not carry the typed token: {0}".format(exc),
+            )
+        else:
+            check("V9b Rocq lane flag refusal", False,
+                  "a flag item rode a Rocq lane")
+        try:
+            _tasks_admit_lane("coqchk", "not_a_tool", [])
+        except InvalidParams as exc:
+            check(
+                "V9b Rocq lane tool conflict",
+                "TASK-TOOL-CONFLICT" in str(exc),
+                "the tool-argument refusal did not carry the typed token: {0}".format(exc),
+            )
+        else:
+            check("V9b Rocq lane tool conflict", False,
+                  "a tool argument rode a pinned-toolchain lane")
+        os.environ[ROCQ_TOOLCHAIN_ENV] = "coqc-dummy"
+        os.environ[COQCHK_TOOLCHAIN_ENV] = "coqchk-dummy"
+        argv_ck = _tasks_lane_argv("coqchk", ".", None, ["x.vo"])
+        check(
+            "V9b coqchk argv injection pinned",
+            argv_ck[:3] == ["coqchk-dummy", "-bytecode-compiler", "yes"]
+            and argv_ck[3:] == ["x.vo"],
+            "the -bytecode-compiler yes injection drifted: {0!r}".format(argv_ck),
+        )
+        _repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        argv_rb = _tasks_lane_argv("rocq_build", _repo_root, None, ["x.v"])
+        check(
+            "V9b rocq_build argv wrap pinned",
+            argv_rb[0] == "bash"
+            and argv_rb[1].endswith("cpu_guard.sh")
+            and argv_rb[2] == "--"
+            and argv_rb[3] == "coqc-dummy"
+            and argv_rb[4:] == ["x.v"],
+            "the cpu_guard v3 wrap drifted: {0!r}".format(argv_rb),
+        )
+    finally:
+        if _saved_rocq_env is None:
+            os.environ.pop(ROCQ_TOOLCHAIN_ENV, None)
+        else:
+            os.environ[ROCQ_TOOLCHAIN_ENV] = _saved_rocq_env
+        if _saved_coqchk_env is None:
+            os.environ.pop(COQCHK_TOOLCHAIN_ENV, None)
+        else:
+            os.environ[COQCHK_TOOLCHAIN_ENV] = _saved_coqchk_env
 
     # V10 elicitation vectors (M-U8..U10, offline, in process, zero
     # writes, zero sockets): the strategy-declaration law over the eight
