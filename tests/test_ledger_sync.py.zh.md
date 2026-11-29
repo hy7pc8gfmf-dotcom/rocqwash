@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_ledger_sync.py — tools/ledger_sync.py 自测（tests/·v30 实战判例工具化·
+"""test_ledger_sync.py - tools/ledger_sync.py 自测（tests/·v30 实战判例工具化·
 20261103 台账 v2 底册工艺工具化轮；v2.1 20261103 承 W59 支撑席合账草案发现增补
 九/十两节）
 
@@ -17,7 +17,7 @@ probe×状态台账合并同步十节判：
                 记录（red_count/md5_match）直吞
   8 CLI＋列校验 四码（help0/bogus2/缺参2/缺件9）＋缺必需列 rc2 不产出＋
                 行宽不齐 rc2＋幂等重跑字节恒同
-  9 items 壳    席位冻结账形（items 子键）直吞——records 使用、壳键零幽灵；
+  9 items 壳    席位冻结账形（items 子键）直吞 - records 使用、壳键零幽灵；
                 裸 dict 形 batch_meta 元数据键响亮滤除（PROBE-META-SKIP·零
                 幽灵误报）；全元数据零记录 → rc2 fail-loud 不产出
   10 分歧出账   divergence_with 记录 → GEN-DIVERGENCE 逐笔响亮＋行注记
@@ -254,7 +254,7 @@ def sec9_items_shell_and_meta(tmp):
     assert "E3-GHOST" not in out_txt, "壳键漏读误报幽灵＝v2.1 前缺陷复现"
     _, rows = read_rows(out)
     assert rows[0]["状态"] == "WASHABLE" and rows[0]["备注"] == "probe:rc0", rows[0]
-    # 9b: bare-dict form with batch_meta sibling — meta skipped loudly,
+    # 9b: bare-dict form with batch_meta sibling - meta skipped loudly,
     # zero phantom ghost, record synced
     tsv = wf(os.path.join(tmp, "t9b.tsv"),
              "件名\t行数\tmd5\tRED\t状态\t备注\n"
@@ -274,7 +274,7 @@ def sec9_items_shell_and_meta(tmp):
     assert acc["meta_skipped"] == ["batch_meta"], acc.get("meta_skipped")
     _, rows = read_rows(out)
     assert rows[0]["状态"] == "WASHABLE", rows[0]
-    # 9c: bare-dict all-meta (zero records) — fail-loud rc2, no output
+    # 9c: bare-dict all-meta (zero records) - fail-loud rc2, no output
     probe = wf(os.path.join(tmp, "all_meta.json"),
                json.dumps({"schema": "x/1", "batch_meta": {"seat": "W9"}}))
     out = os.path.join(tmp, "t9cout.tsv")
@@ -340,7 +340,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/10] %-12s OK — %s" % (n, name, note))
+            print("  [%d/10] %-12s OK - %s" % (n, name, note))
         print("TEST-LEDGER-SYNC PASS: 10/10 节全过")
         return 0
     except AssertionError as e:

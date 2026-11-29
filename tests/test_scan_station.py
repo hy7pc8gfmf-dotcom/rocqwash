@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_scan_station.py — selftest for wrapper/scan_station.py (rocqwash tests/).
+"""test_scan_station.py - selftest for wrapper/scan_station.py (rocqwash tests/).
 
 Purpose.  Nine subprocess checks against the scan-station wrapper, expected
   outcome pinned per check:

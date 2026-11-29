@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_extract_magic.py — verify/extract_magic_check.py 自测（tests/·本轮实战判例
+"""test_extract_magic.py - verify/extract_magic_check.py 自测（tests/·本轮实战判例
 工具化③·gate7 涨账工具化轮·20261101；v15 增第十一节·首战判例盲区补全·20261102）
 
 gate7 提取面 Obj.magic 逐件机检闸（坑账第十笔工具化·run97/98 三件涨账 28/4/1 承
@@ -222,7 +222,7 @@ def main():
         check("grep_c口径", (n, hits) == (2, [1, 3]), "%s %s" % (n, hits))
 
         # 11 v15 盲区补全（首战判例·gate7 四件 2 PASS/2 Class 盲区 fail-loud）：
-        #    Class 声明夹具 census 不再误判异常——声明/命令 vernacular 不入目标·
+        #    Class 声明夹具 census 不再误判异常 - 声明/命令 vernacular 不入目标·
         #    唯真主定义入账；DECL_SKIP_EXT 在册；未知 vernacular 仍 fail-loud rc=9
         cls_fixture = (
             "Declare Scope req_scope.\n"

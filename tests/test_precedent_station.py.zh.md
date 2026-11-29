@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_precedent_station.py — wrapper/precedent_station.py 三判例验收站自测
+"""test_precedent_station.py - wrapper/precedent_station.py 三判例验收站自测
 （tests/·巡检打磨轮·agent rqsup4·20261101）
 
 五课件⑤【三判例剧本 toolify】：E7 载体中继／R23 记号重载／E5 投影重锚三判例共用
 验收链（①names cross-check against the reference→②gate4→③gate7 可选）一站化。本测试只打**轻链①②**与站级
-形制面（③gate7 为真编译重步·其 launcher 形制归 t_gate7_wrapper 判例——本件不重跑）。
+形制面（③gate7 为真编译重步·其 launcher 形制归 t_gate7_wrapper 判例 - 本件不重跑）。
 
   1 站自检      --station-selftest 十判 rc=0
-  2 正判烟      fixture 刀后件/基件（语句面全等·证明体异——E7 判例「语句零动」形）
+  2 正判烟      fixture 刀后件/基件（语句面全等·证明体异 - E7 判例「语句零动」形）
                 → steps names,gate4 → exit 0·站账 verdict=PASS·knife 记名在账
   3 负判        刀后件多一语句（语句面动刀违 E7 铁律）→ names rc=2 → exit 1·FAIL
   4 REVIEW 升格 --gate4-length-cap 压帽（头注超标复核级）→ gate4 rc=2 → exit 2
@@ -35,7 +35,7 @@ GATE4 = os.path.join(REPO, "verify", "gate4_comment_guard.py")
 NAMES_FROZEN_MD5 = "9e26c0db2c60ced3629a13a821bdf615"   # 更新账.md §三在册值
 GATE4_FROZEN_MD5 = "d7ab397c5f0243d0c7320f91d0f14481"   # 更新账.md §三在册值
 
-HEADER = """(* precedent_station_fixture.v — 三判例验收站夹具（rocqwash tests/自造·零外部素材）。
+HEADER = """(* precedent_station_fixture.v - 三判例验收站夹具（rocqwash tests/自造·零外部素材）。
 
    Mission.  Exercise the three-precedent acceptance chain lightly (names+gate4).
    Dependencies.  Rocq standard library only.

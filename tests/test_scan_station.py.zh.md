@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_scan_station.py — wrapper/scan_station.py 自测（tests/·Mac 适配席 rqadapt·20261031）
+"""test_scan_station.py - wrapper/scan_station.py 自测（tests/·Mac 适配席 rqadapt·20261031）
 
 九判 subprocess 实跑（每例正/负判优先）：
   1 裸调指认卡        rc=0·卡含正本绝对路径与 md5·pin_match=True

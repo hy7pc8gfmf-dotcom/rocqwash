@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_audit.py — minimal selftest shell for tools/registry_audit.py
+"""test_registry_audit.py - minimal selftest shell for tools/registry_audit.py
 (rocqwash tests/).
 
 Purpose.  Wire the registry hygiene auditor `tools/registry_audit.py` into

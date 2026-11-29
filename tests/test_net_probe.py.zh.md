@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_net_probe.py — tools/net_probe.py 最小自测壳（tests/·20261111 集成席四工具波挂接）
+"""test_net_probe.py - tools/net_probe.py 最小自测壳（tests/·20261111 集成席四工具波挂接）
 
 网络窗探针挂接件：探针自带 --selftest 零网络向量组（classify_error 分类
 HTTPError 可达/URLError·超时不可达/canned 注入探针/稳窗判定/CLI 四码）已由

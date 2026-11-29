@@ -1,4 +1,4 @@
-"""test_evolve_flag_contract.py — evolve.py flag-face contract pin (tests lane).
+"""test_evolve_flag_contract.py - evolve.py flag-face contract pin (tests lane).
 
 Purpose.  Pin the engine's user-facing flag contract that the growth-cycle
     ask surface depends on: (1) the six cycle-3 ask flags exist verbatim in
@@ -59,7 +59,7 @@ def evolve_child(args):
 
 
 def check(name, ok, detail):
-    print(("PASS" if ok else "FAIL") + " " + name + (" — " + detail if detail else ""))
+    print(("PASS" if ok else "FAIL") + " " + name + (" - " + detail if detail else ""))
     return ok
 
 
@@ -123,7 +123,7 @@ def main():
     probe = run(["git", "-C", REPO, "ls-tree", "HEAD", "--name-only"])
     books = ("order.txt" in probe.stdout) or ("_CoqProject" in probe.stdout)
     if books:
-        print("SKIP registry-pair pin — books present at HEAD now")
+        print("SKIP registry-pair pin - books present at HEAD now")
     else:
         r3 = evolve_child([
             "--draft-out", os.path.join(tmp, "d3.md"),

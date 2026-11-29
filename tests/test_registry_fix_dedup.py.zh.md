@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_fix_dedup.py — DEDUP-family unit tests for tools/registry_fix.py
+"""test_registry_fix_dedup.py - DEDUP-family unit tests for tools/registry_fix.py
 (tests/ · RQW09 duplicates-family executor agent · 20261114)
 
 The DUP-family apply path already exists in tools/registry_fix.py

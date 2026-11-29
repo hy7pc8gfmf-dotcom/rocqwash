@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_select_audit.py — tools/select_audit.py 自测（tests/·五课反馈轮·agent rqsupport·
+"""test_select_audit.py - tools/select_audit.py 自测（tests/·五课反馈轮·agent rqsupport·
 20261101·v6 判据轮打磨员扩 20261101）
 
 五课负例②【nw6 选件重复】＋负例③【dver2-enbig7 同域撞】＋ v6 判据【nw10/abl6 空账】：

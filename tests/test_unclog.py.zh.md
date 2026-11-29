@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_unclog.py — tools/unclog.py 自测壳（tests/·20261111 v37 集成席挂接）
+"""test_unclog.py - tools/unclog.py 自测壳（tests/·20261111 v37 集成席挂接）
 
 疏通堵塞闭环引擎（probe 归集→chain_graph 挑根→cure_applier apply→rescan/
 resprobe 复核→verdict 判定·五步闭环·schema rocqwash-unclog/1）挂接件：器自带

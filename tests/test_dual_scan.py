@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""test_dual_scan.py — regression coverage for scan/dual_scan.py (v32).
+"""test_dual_scan.py - regression coverage for scan/dual_scan.py (v32).
 
 Purpose.  Pin the dual-scanner differential contract of `scan/dual_scan.py`:
   mac_stmt_scan and scan_v4_token run over the same targets, and a one-sided

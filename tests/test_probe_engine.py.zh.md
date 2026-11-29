@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_probe_engine.py — wash/probe_engine.py 自测（tests/·v30 实战判例工具化·
+"""test_probe_engine.py - wash/probe_engine.py 自测（tests/·v30 实战判例工具化·
 承 W13 probe_batch.py 工具化轮·20261103）
 
 批量闭包相容探针引擎十一节判（编号＝执行序）：
@@ -19,7 +19,7 @@
  10 TIMEOUT 树收割 超时须收割整棵进程树（编译器是孙进程·仍握管道写端·
                 只杀直接子进程会把 2s 超时拖到 30s·回归向量）
  11 真 rocq 门控节（ROCWASH_ROCQ 环境门控·缺省 SKIP 不充红）：repository fixtures
-     probe_pass_sample.v（passing）＋probe_red_sample.v（缺库红）全链——guard 包裹
+     probe_pass_sample.v（passing）＋probe_red_sample.v（缺库红）全链 - guard 包裹
      ＋世界纯度（探针后五件产物移出·世界零残留）＋logdir 留证
 
 零触律：全部夹具在临时目录自造（桩脚本＋迷你源树/世界）＋repository fixtures 只读复制；
@@ -144,7 +144,7 @@ def sec3_no_src(tmp):
     led = os.path.join(stage, "ledger.json")
     # 删源件制造 NO-SRC
     os.remove(os.path.join(src, "GhostCand.v"))
-    # 桩对其余名 exit 0——清单仅含 GhostCand（无源）
+    # 桩对其余名 exit 0 - 清单仅含 GhostCand（无源）
     rc, out = run(["--candidates", cands, "--src", src, "--world", world,
                    "--out", led, "--logdir", logdir,
                    "--rocq-cmd", stub + " {name}.v"])
@@ -211,7 +211,7 @@ def sec6_guard_wrap(tmp):
     acc = json.load(io.open(led, encoding="utf-8"))
     r = acc["records"]["GuardCand"]
     assert r["rc"] == 7, "guard 透传 rc 应真取 7·实测 %r" % r["rc"]
-    # guard 横幅在被捕获的探针流（引擎写入 logdir 留证）——读留证日志验证包裹
+    # guard 横幅在被捕获的探针流（引擎写入 logdir 留证）- 读留证日志验证包裹
     with io.open(os.path.join(logdir, "GuardCand.stderr.log"),
                  encoding="utf-8") as fh:
         plog = fh.read()
@@ -323,7 +323,7 @@ def sec8_cli_codes(tmp):
 def sec9_real_rocq(tmp):
     rocq = os.environ.get("ROCWASH_ROCQ", "").strip()
     if not rocq:
-        print("  （真 rocq 节 SKIP：ROCWASH_ROCQ 未设·缺省不充红——真编译归席位"
+        print("  （真 rocq 节 SKIP：ROCWASH_ROCQ 未设·缺省不充红 - 真编译归席位"
               "沙箱/门控轮）")
         return "真 rocq 门控节 SKIP（未门控）"
     stage = os.path.join(tmp, "s9")
@@ -385,7 +385,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/11] %-22s OK — %s" % (n, name, note))
+            print("  [%d/11] %-22s OK - %s" % (n, name, note))
         print("TEST-PROBE-ENGINE PASS: 11/11 节全过")
         return 0
     except AssertionError as e:

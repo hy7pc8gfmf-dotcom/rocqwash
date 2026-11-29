@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_audit.py — tools/registry_audit.py 自测壳（tests/·20261112
-v46 集成席挂接·缺壳自补——器由铸席铸·总套挂接归集成席）
+"""test_registry_audit.py - tools/registry_audit.py 自测壳（tests/·20261112
+v46 集成席挂接·缺壳自补 - 器由铸席铸·总套挂接归集成席）
 
 注册册卫生审计器（order.txt/_CoqProject 双册只读四账出账：重复行/锚撞文本/
 顺序号形/形怪/缺锚/孤儿/live 拓扑引用＋--fix-plan 确定性处方零写盘·--apply
@@ -9,7 +9,7 @@ v46 集成席挂接·缺壳自补——器由铸席铸·总套挂接归集成席
 schema rocqwash-registry-audit/1）挂接件：器自带 --selftest tmp 合成 v35
 真账形态矢量组（四账判类全谱/处方保首＋77c2b9a8 md5 冻结向量＋占位/只读
 实证双册与 live 树前后 md5 恒同/确定性重跑字节恒同/--git 直读 tmp clone＋
-坏 ref 9/CLI 四码——registry_audit.py --selftest 矢量表自述·零触真仓零网络
+坏 ref 9/CLI 四码 - registry_audit.py --selftest 矢量表自述·零触真仓零网络
 零编译）已由铸席自证，本壳接进套件总入口并加用法面冒烟：
   1 --selftest rc=0 且 stdout 含 "REGISTRY-AUDIT-SELFTEST PASS" 冻结标记
   2 --help rc=0（argparse 用法面在位）

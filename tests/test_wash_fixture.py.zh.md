@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_wash_fixture.py — wash/_abl1_wash.py exact-string+count 断言自测（rocqwash tests/）。
+"""test_wash_fixture.py - wash/_abl1_wash.py exact-string+count 断言自测（rocqwash tests/）。
 
 被测件形制：_abl1_wash.py 无 CLI 参数，ROOT 硬编码战役席位路径（_abl1_wash.py:10）。
 本测以模块导入＋ROOT 补丁方式，把其真实 main() 驱动到临时 fixture 目录上
@@ -9,7 +9,7 @@
   正判 pos ：全账本播种 → APPLY 全量（applied=N skipped=0 fail=NO·exit 0），
              逐 tag 落盘核 count(new)==expect 且 count(old)==0（old⊂new 的 tag 除外）；
   幂等 idem：同一目录重放 → old⊄new 的 tag 全 SKIP；old⊂new 的 tag（实测恰
-             abl_audit_base_v7.v:require——new 以 old 为前缀）会再 APPLY；
+             abl_audit_base_v7.v:require - new 以 old 为前缀）会再 APPLY；
              exit 仍 0、fail=NO。此为工具 SKIP 判据（c_old==0 才 skip）的实测行为，
              非猜测；
   反判 neg ：播种后破坏首个 tag 的 old 精确串 → 该 tag FAIL、该文件不落盘

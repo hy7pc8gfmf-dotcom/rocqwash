@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_comment_pack.py — wash/comment_pack.json + wash/comment_sweep.py 自测
+"""test_comment_pack.py - wash/comment_pack.json + wash/comment_sweep.py 自测
 （tests/·v31 工具化·承 W39/W44/W52/W54 四席注释英化 sweep 工法判例工具化）
 
 六节判：
-  1 工具自证    comment_sweep --selftest 四判全过（rc 0）——注释域旗词换形/
+  1 工具自证    comment_sweep --selftest 四判全过（rc 0）- 注释域旗词换形/
                 字符串与嵌套注释免疫/头注换代/w7 code 行全等投影/幂等
   2 pack 完整   comment_pack.json 解析：engine=comment-state-machine、旗词表
                 （载体→carrier 单词现役）、header_spec 五字段英形＋行上界
@@ -34,7 +34,7 @@ PACK = os.path.join(REPO, "wash", "comment_pack.json")
 FIXTURE = os.path.join(HERE, "fixtures", "comment_sweep_fixture.v")
 
 HEADER_MAP = {
-    "fixture": """(* ConstructiveWorld — comment-sweep demonstration file. *)
+    "fixture": """(* ConstructiveWorld - comment-sweep demonstration file. *)
 
 (** * fixture: comment-domain sweep demonstration.
 

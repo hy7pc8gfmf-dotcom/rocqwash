@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_relay_e2e.py — 接驳实战核 e2e：cw_sentinel --on-red-preset unclog
+"""test_relay_e2e.py - 接驳实战核 e2e：cw_sentinel --on-red-preset unclog
 全链三判（tests/·20261111 v38 工装席·tmp fixture 零真网络零真编译）
 
 把「见红即疏通（dry run）」接驳链在 tmp 全链实跑一遍，三判各证一环：
-  判1 事件触发——watcher --once + injector canned CI 红炉（run 178 failure→
+  判1 事件触发 - watcher --once + injector canned CI 红炉（run 178 failure→
       ci_triage 子进程真判类 A-content-red）→ ci-red 事件落 --emit JSONL
       → --on-red-preset unclog 代跑：actions 账 cmd=preset 逐字展开（含
       unclog report 路径 {emit_dir}/unclog_{run}.json）·代跑 rc=9 如实入账
-      （fixture 无 --world·fail-loud·哨退出码仍 0——旁路动作非器面铁律）。
+      （fixture 无 --world·fail-loud·哨退出码仍 0 - 旁路动作非器面铁律）。
       判例承 tools/cw_sentinel.py selftest ⑨ 触发捕获（cw_sentinel.py:1240-1265
       「代跑 unclog（fixture 无 --world）应 rc=9 入账」）＋ preset 表
       cw_sentinel.py:150-159。
-  判2 unclog dry run rc=0 且零写盘——同一 fixture 树 unclog --audit（只读基线：
+  判2 unclog dry run rc=0 且零写盘 - 同一 fixture 树 unclog --audit（只读基线：
       单遍 canned probe 归集→chain_graph 真跑→堵账基线报告·final=audit·
       cures 恒 0·--src 全文件 md5 清单跑前跑后自证恒同）→ rc=0·见红
       （red_files=["B"]）·出可洗链根（A washable）·墙空。取形判例承
@@ -20,16 +20,16 @@
       零真编译＋tree_manifest 零写盘自证）·audit 契约 unclog.py:49-63。
       注：preset 代跑形（--src 单参·无 --world/--injector）离线必 rc=9
       （probe 真探针须 world·unclog.py:295-296），故疏通干跑 proper 由本判
-      以 audit 罐装形实证——audit 是唯一「见红＋rc=0＋零写盘自证」的合法
+      以 audit 罐装形实证 - audit 是唯一「见红＋rc=0＋零写盘自证」的合法
       干跑形（failing canned 红账 dry-run 闭环形 verdict=rounds-exhausted rc=1·
       unclog selftest 矢量⑤ unclog.py:1208-1227 同判）。
-  判3 JSONL 同盘 unclog report 路径——判1 的 actions[0].cmd 所记
+  判3 JSONL 同盘 unclog report 路径 - 判1 的 actions[0].cmd 所记
       {emit_dir}/unclog_178.json（emit_dir=--emit JSONL 所在目录·预设出账
       与事件流同盘 cw_sentinel.py:53-55）与判2 实落 report 逐字节对拍：
       该路径文件存在·schema=rocqwash-unclog/1·verdict=audit。
       口径注记（如实）：watcher --emit JSONL 事件流仅载事件（emit_event 四类
       ci-red/blocking/build-signal/sentinel-error·cw_sentinel.py:503/568/612/
-      868），actions 账（含 unclog report 路径）走 --json report——v38 实况
+      868），actions 账（含 unclog report 路径）走 --json report - v38 实况
       如此；故本判以「JSONL 同盘＋actions 账所记路径与实落文件对拍」落判。
 
 真实输出样例（2026-11-11 工装席 tmp 演练实跑·非手写·全文样例落
@@ -39,10 +39,10 @@ docs/ops-realtime-service-v1.0-20261111.md）：
   src md5 清单前后 diff 空（零写盘）。
 
 fixture 三件（全金标引据·无自创形）：
-  ①watcher injector canned runs/jobs——cw_sentinel.py:987-1006 selftest 同文；
+  ①watcher injector canned runs/jobs - cw_sentinel.py:987-1006 selftest 同文；
   ②fixture src A.v=canonical cure_pack v1.3 体（unclog.py:1041-1043 CURE13_BODY
     同文）·B.v=Require Import A.（unclog.py:1068-1080 fixture 同形）；
-  ③unclog scenario canned probe_ledger——unclog.py:1082-1097 led/rec0/rec1
+  ③unclog scenario canned probe_ledger - unclog.py:1082-1097 led/rec0/rec1
     同形（L1：A 绿可洗·B 缺 A）。
 
 用法：
@@ -50,7 +50,7 @@ fixture 三件（全金标引据·无自创形）：
   （run_tests.sh 总套挂接归集成席·本席零触总套）
 
 零触律：零真网络零真编译零触真仓（watcher/unclog 全 canned 罐装·真子进程编排
-真跑——ci_triage/chain_graph/cure_applier/scan_v4_token/frozen8 纯 stdlib
+真跑 - ci_triage/chain_graph/cure_applier/scan_v4_token/frozen8 纯 stdlib
 零编译·probe_engine.py:10 判例真编译才须 guard）；tmp 自管（mkdtemp 进
 finally rmtree）＋代跑 unclog mkdtemp 残留清扫（cw_sentinel.py:1263-1265
 同款）；python3 -B 禁 __pycache__。
@@ -185,7 +185,7 @@ def main():
             fails.append("判1 哨 report 应可读: %s" % e)
         acts = rep.get("actions") or []
         # the preset embeds the sentinel's own interpreter (sys.executable,
-        # quoted), not a bare "python3" literal — on Windows a bare python3
+        # quoted), not a bare "python3" literal - on Windows a bare python3
         # resolves to the Store stub (T0-5 platform-defect family); this test
         # spawns the sentinel with sys.executable (run() at :80), so the
         # expected expansion carries the same interpreter.

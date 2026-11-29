@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_gate7_wrapper.py — selftest for wrapper/gate7_probe.sh and
+"""test_gate7_wrapper.py - selftest for wrapper/gate7_probe.sh and
 wrapper/coqc_shim.sh (tests/; 13 subprocess judges, positive/negative
 pairs first).
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_ci_triage.py — tools/ci_triage.py 最小自测壳（tests/·20261111 集成席四工具波挂接）
+"""test_ci_triage.py - tools/ci_triage.py 最小自测壳（tests/·20261111 集成席四工具波挂接）
 
 CI 红炉分诊器挂接件：分诊器自带 --selftest 离线样张向量组（五族+绿炉判类谱六
 样张全命中/基线 13.3x 判例/判类谱外 UNRECOGNIZED·零网络零写盘）已由铸席自证，

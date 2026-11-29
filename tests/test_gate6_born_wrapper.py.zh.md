@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_gate6_born_wrapper.py — wrapper/gate6_census.sh ＋ wrapper/born_world.sh 自测
+"""test_gate6_born_wrapper.py - wrapper/gate6_census.sh ＋ wrapper/born_world.sh 自测
 （tests/·Mac 适配席 rqadapt·20261031）
 
 二十一判 subprocess 实跑（每例正/负判优先·零编译零网络零仓库写盘·临时目录即写即清）：

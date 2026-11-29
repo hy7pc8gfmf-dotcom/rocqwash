@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_red_dispatch.py — tools/red_dispatch.py 自测壳（tests/·20261112 v46
-集成席挂接·缺壳自补——器由铸席铸·总套挂接归集成席）
+"""test_red_dispatch.py - tools/red_dispatch.py 自测壳（tests/·20261112 v46
+集成席挂接·缺壳自补 - 器由铸席铸·总套挂接归集成席）
 
 红事件路由器（哨红事件→动作预设路由·三档 preset report-only/suggest/auto·
 缺省零执行·auto 显式才代跑 60s 帽 rc≠0 入账不改退出码·防重 state＋cooldown·
@@ -9,7 +9,7 @@
 rocqwash-red-route/1）挂接件：器自带 --selftest tmp 假仓根十二矢量组
 （①路由表全族覆盖/②占位替换/③auto 执行实证/④state 防重/⑤cooldown/
 ⑥report-only 缺省零执行/⑦JSONL stdin 多事件/⑧fail-loud 面/⑨rc≠0 不改
-退出码/⑩A 族 fix 清单＋C 族定令/⑪确定性/⑫整体单对象兜底——red_dispatch.py
+退出码/⑩A 族 fix 清单＋C 族定令/⑪确定性/⑫整体单对象兜底 - red_dispatch.py
 --selftest 矢量表自述·离线零网络零编译）已由铸席自证，本壳接进套件总入口
 并加用法面冒烟：
   1 --selftest rc=0 且 stdout 含 "RED-DISPATCH-SELFTEST PASS" 冻结标记

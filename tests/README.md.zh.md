@@ -1,4 +1,4 @@
-# tests/ — rocqwash 自测套件
+# tests/ - rocqwash 自测套件
 
 ## 运行
 
@@ -12,7 +12,7 @@ bash tests/run_tests.sh          # 全绿 EXIT 0；任一红 EXIT 1；幂等可�
 ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failing / EXIT 1
 ```
 
-## 覆盖面（86 例）——现役数以 tests/run_tests.sh CASES 名册为准（加测后同步）
+## 覆盖面（86 例）- 现役数以 tests/run_tests.sh CASES 名册为准（加测后同步）
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
@@ -52,21 +52,21 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 - **席位硬编码件的驱动方式**：`retrofit_gate7_irr.py` 与 `_abl1_wash.py` 无 CLI、
   路径硬编码席位（`retrofit_gate7_irr.py:7-11`、`_abl1_wash.py:10`）。测试以模块
   导入＋常量补丁把真实 `main()` 驱动到 fixture 上；硬编码席位路径永不被触碰
-  （adaptation dry run的写请求全部截获到内存——不write / persist to disk的机械化证明；wash 只写 mkdtemp
+  （adaptation dry run的写请求全部截获到内存 - 不write / persist to disk的机械化证明；wash 只写 mkdtemp
   临时目录，测毕即删）。
 - **幂等**：`python3 -B` 禁 `__pycache__`；临时日志 mktemp+trap 清理；对仓库零写入。
   重复运行输出逐字节恒同。
 - **已知实测行为（非缺陷猜测）**：`_abl1_wash.py` 重放时 `abl_audit_base_v7.v:require`
-  会再 APPLY 一次——其 `new` 以 `old` 为前缀，工具 SKIP 判据要求 `c_old==0`，
+  会再 APPLY 一次 - 其 `new` 以 `old` 为前缀，工具 SKIP 判据要求 `c_old==0`，
   该 tag 恒不满足（`test_wash_fixture.py` 幂等判按 old⊂new 集合动态断言）。
 - 退出码口径承 [CONTRIBUTING.md §4](../CONTRIBUTING.md)：`0`=通过、`2`=断言失败
-  （`--expect` 等）、`9`=缺件；套件层 `0`=全绿（**含 SKIP**——SKIP 不计红）、
+  （`--expect` 等）、`9`=缺件；套件层 `0`=全绿（**含 SKIP**- SKIP 不计红）、
   `1`=任一红；例级 `111`=SKIP（正本环境缺卷让席·正本机恒全量真扫）。
 
-> **gate4 预扫三铁则（口径段旁注·20261101 v10 轮入册）**——gate4
+> **gate4 预扫三铁则（口径段旁注·20261101 v10 轮入册）**- gate4
 > （`verify/gate4_comment_guard.py`）对 Set 仓树预扫描必守三则：
 > ① **预扫必须自 Set 仓根用绝对路径跑**（cwd 错位伪绿判例）：相对 `--tree` 在错位
-> cwd 下解析到别棵present in the tree树即扫错面出伪绿——工具侧仅对「树不存在」设防（FATAL rc=2，
+> cwd 下解析到别棵present in the tree树即扫错面出伪绿 - 工具侧仅对「树不存在」设防（FATAL rc=2，
 > `gate4_comment_guard.py:747-750`），对「存在但非目标树」不设防；
 > ② **头注 ≤30 行硬上限（CI 全树口径）**：`--length-cap` 默认 30
 > （`gate4_comment_guard.py:732`、`check_file` 形参 `:379`、超标检 `:527-534`）；
@@ -77,10 +77,10 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 ## 五课反馈轮补记（20261101·agent rqsupport·用例 26–29）
 
-> 编号承接套件current state（run_tests.sh 已在册 25 例——其中 22–25（`t_quad8`/`t_quad8_check`/
+> 编号承接套件current state（run_tests.sh 已在册 25 例 - 其中 22–25（`t_quad8`/`t_quad8_check`/
 > `t_frozen_call`/`t_gate6_born_wrapper`）四行为前轮新增、本表未及同步；本席只补本轮
 > 四行，不代前轮补表。〔rqsup4 巡检打磨轮补注：上四行已由该席据 run_tests.sh 用例
-> 注释与前账账段于 20261101 补齐如上——非前轮原笔，判据描述以 run_tests.sh 为准。〕）
+> 注释与前账账段于 20261101 补齐如上 - 非前轮原笔，判据描述以 run_tests.sh 为准。〕）
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
@@ -108,7 +108,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 34 | `t_extract_magic` | `verify/extract_magic_check.py`（gate7 提取面 Obj.magic 逐件机检闸·本轮工具化③） | `tests/test_extract_magic.py` 十一节 23 判：selftest 十二判／E2E 红判（假 rocq/ocamlc 桩全链·默认 max=0 魔数 2→rc 1·上下文逐行 L1/L2·VERDICT: FAIL）＋ledger (data surface) / record list (generic prose)咬合（verdict/magic_ml/max/magic_lines/ocamlc status）／E2E 绿判（--max 2→rc 0 PASS·mode=driver·targets 咬合·md5_v 对模块级）／inline 形（.v 自带 Separate Extraction→mode=inline·commands 逐名）／driver 形（本仓自带 `fixtures/names_sample.v` 只读fallback收 census 7 名含 Unicode 名道＋driver 稿词面 Stdlib Extraction 前奏present in the tree）／提取红（假 rocq rc=1→fail-loud·rocq_tail 随账）／ml 未产出红（不可计数≠passing）／ocamlc 面红（在卷实跑红→rc 1）＋缺卷让席（NOT-RUN 不计红·魔数面独立判）／CLI 四码（help 0·未知形参 2·缺 --world 2·缺 v 9·world .vo 未编译 9）／grep -c 口径（行计数·一行多魔数计一）模块级咬合／**v15 盲区补全节（首战判例·gate7 四件 2 PASS/2 Class 盲区 fail-loud）**：Class 声明夹具（Class/Record/Scheme/Canonical/Context/Declare/Extraction/About/Close 全形）census 不再误判异常——声明/命令 vernacular 不入目标·唯真主定义 cls_pick/req_inst 入账·DECL_SKIP_EXT 十五 token 在册／G13 形裸 Extraction 命令同治／未知 vernacular 仍 fail-loud rc=9（盲区收窄≠静默扩容·token 集常量定位＝冻结件 names/mac_stmt_names.py:38–51 frozen8 tier1·扩补落工具 import 面·冻结件字节零触碰）。假桩全链零真编译零触真仓（真链 E2E 归席位沙箱不入套件·承 precedent_station 判例口径） |
+| 34 | `t_extract_magic` | `verify/extract_magic_check.py`（gate7 提取面 Obj.magic 逐件机检闸·本轮工具化③） | `tests/test_extract_magic.py` 十一节 23 判：selftest 十二判／E2E 红判（假 rocq/ocamlc 桩全链·默认 max=0 魔数 2→rc 1·上下文逐行 L1/L2·VERDICT: FAIL）＋ledger (data surface) / record list (generic prose)咬合（verdict/magic_ml/max/magic_lines/ocamlc status）／E2E 绿判（--max 2→rc 0 PASS·mode=driver·targets 咬合·md5_v 对模块级）／inline 形（.v 自带 Separate Extraction→mode=inline·commands 逐名）／driver 形（本仓自带 `fixtures/names_sample.v` 只读fallback收 census 7 名含 Unicode 名道＋driver 稿词面 Stdlib Extraction 前奏present in the tree）／提取红（假 rocq rc=1→fail-loud·rocq_tail 随账）／ml 未产出红（不可计数≠passing）／ocamlc 面红（在卷实跑红→rc 1）＋缺卷让席（NOT-RUN 不计红·魔数面独立判）／CLI 四码（help 0·未知形参 2·缺 --world 2·缺 v 9·world .vo 未编译 9）／grep -c 口径（行计数·一行多魔数计一）模块级咬合／**v15 盲区补全节（首战判例·gate7 四件 2 PASS/2 Class 盲区 fail-loud）**：Class 声明夹具（Class/Record/Scheme/Canonical/Context/Declare/Extraction/About/Close 全形）census 不再误判异常 - 声明/命令 vernacular 不入目标·唯真主定义 cls_pick/req_inst 入账·DECL_SKIP_EXT 十五 token 在册／G13 形裸 Extraction 命令同治／未知 vernacular 仍 fail-loud rc=9（盲区收窄≠静默扩容·token 集常量定位＝冻结件 names/mac_stmt_names.py:38–51 frozen8 tier1·扩补落工具 import 面·冻结件字节零触碰）。假桩全链零真编译零触真仓（真链 E2E 归席位沙箱不入套件·承 precedent_station 判例口径） |
 
 
 ## v29 判例工具化轮补记（20261103·用例 35–37·v30 轮代补记）
@@ -132,7 +132,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 42 | `t_dual_scan` | `scan/dual_scan.py`（双器differential comparison驱动·v32 工具化·承 agent / agent-worker_wash66 w66_dual_scan.py） | `tests/test_dual_scan.py` 十节：净样例双器 0/0＋双端空 diff／语句面站 only_stmt 非空 only_v4 空（单侧情·报而不决——器共识非全集证）／token 站 only_v4 非空 only_stmt 空／确定性（同目标两跑报告字节恒同）／CLI 四码（无目标 2·缺 dir 2·缺 file 9·缺器 9·help 0）。临时目录夹具驱动零触真仓零网络 |
+| 42 | `t_dual_scan` | `scan/dual_scan.py`（双器differential comparison驱动·v32 工具化·承 agent / agent-worker_wash66 w66_dual_scan.py） | `tests/test_dual_scan.py` 十节：净样例双器 0/0＋双端空 diff／语句面站 only_stmt 非空 only_v4 空（单侧情·报而不决 - 器共识非全集证）／token 站 only_v4 非空 only_stmt 空／确定性（同目标两跑报告字节恒同）／CLI 四码（无目标 2·缺 dir 2·缺 file 9·缺器 9·help 0）。临时目录夹具驱动零触真仓零网络 |
 | 36（v32 扩节） | `t_cure_pack` | `wash/cure_pack.json` v1.2＋`cure_applier.py`（S07 世系适配五式＋line-insert/station-report 两引擎＋exclusive-group --json 器修） | cure32_A 壳除（型注＋binder 双站·:=-binding-right 右位排除）／cure32_B 记号重绑（末个 Import 行后插 Notation 行·file_include＋裸 R 门·幂等跳过）／cure32_C(a) 桥裸名（face+proof 域·8 名交替）／cure32_C(b) 谓词面收敛（lt→real_lt/req→real_eq·mult 等含 lt 子串词零触碰·收敛目标=供给引理结论常量名机械断言）／cure32_station binder 壳站（report-only·术前 1/术后残差 0·--apply 幂等残差排除 report 型）／conflict 器修回归（--json write / persist to disk＋rc=4＋零 traceback） |
 
 ## v34 E2/E3 提取面缺陷族 cure 扩节（20261104·用例 36 扩节·CI #178 逆向修订轮）
@@ -145,7 +145,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 > 编号承接套件current state（run_tests.sh 在册 47 例）：44（`t_registry_union`）由铸席随件
 > 在册（run_tests.sh t_registry_union·本表此前未及）、45–47 为本轮集成席补的最小
-> 自测壳三行；43（`t_cw_entry`·v33 轮）此前亦未及入表——遵「不代前轮补表」先例
+> 自测壳三行；43（`t_cw_entry`·v33 轮）此前亦未及入表 - 遵「不代前轮补表」先例
 > 本轮不代补，留主会话定夺。
 
 | # | 用例 | 被测 | 判据 |
@@ -159,12 +159,12 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 48 | `t_pushci` | `tools/pushci.py`（推送 CI single-command pipeline编排器·五段管线 preflight initiate / emit闸→push→watch→heal→verdict±merge·v35 四器 subprocess 编排零新引擎·verdict 七态 success/fix-content/toolchain/unstable/heal-exhausted/gate4-block/dry-run） | `tests/test_pushci.py` 十节：selftest 冻结矢量（rc 0·`PUSHCI-SELFTEST PASS`）／tmp-git repository helper 自证（repo_path 由夹具建仓·push 永不真跑——场景层 git 全走 --git-caller canned）／S1 绿径（preflight 双闸→push 四调 get-url/rev-parse/push/ls-remote 远端为准→watch 2 轮 success→verdict success exit 0·零 heal 零 merge）／S2 NETRED 愈合（B 族 canned.jobs 真classification→probe STABLE→rerun 201 run_id 咬合→attempt2 success exit 0·heal_rounds==1）／S3 内容红（A 族→verdict fix-content exit 2·零 rerun 实证＝rounds 空＋fired_total==0＋api_calls 零 POST·classification outcome 在册 last_triage）／S4 heal 耗尽（NETRED×3·--max-heal 2→heal-exhausted exit 1）／S5 merge 流（--pr 42 PUT merge 200→merge_sha 非空 exit 0）／S6 dry-run（计划输出·api_calls.json==[] 零 git calls.json==[]→verdict dry-run exit 0）／幂等（六场景各两跑 report 字节恒同·漂移叶限墙钟类窄键名）／CLI 五码（help 0·未知形参 2·缺必给 2·repo 缺失 9·injector-git-caller 单边 2）。夹具 `fixtures/pushci_scenarios/s1…s6` GitHub API 真形 canned 按轮次序列·远端恒指不可达假域 pushci.invalid·--sleep-scale 0＋--netrc 恒指不存在路径——结构性零真网络零真 push 零编译零写盘 |
+| 48 | `t_pushci` | `tools/pushci.py`（推送 CI single-command pipeline编排器·五段管线 preflight initiate / emit闸→push→watch→heal→verdict±merge·v35 四器 subprocess 编排零新引擎·verdict 七态 success/fix-content/toolchain/unstable/heal-exhausted/gate4-block/dry-run） | `tests/test_pushci.py` 十节：selftest 冻结矢量（rc 0·`PUSHCI-SELFTEST PASS`）／tmp-git repository helper 自证（repo_path 由夹具建仓·push 永不真跑 - 场景层 git 全走 --git-caller canned）／S1 绿径（preflight 双闸→push 四调 get-url/rev-parse/push/ls-remote 远端为准→watch 2 轮 success→verdict success exit 0·零 heal 零 merge）／S2 NETRED 愈合（B 族 canned.jobs 真classification→probe STABLE→rerun 201 run_id 咬合→attempt2 success exit 0·heal_rounds==1）／S3 内容红（A 族→verdict fix-content exit 2·零 rerun 实证＝rounds 空＋fired_total==0＋api_calls 零 POST·classification outcome 在册 last_triage）／S4 heal 耗尽（NETRED×3·--max-heal 2→heal-exhausted exit 1）／S5 merge 流（--pr 42 PUT merge 200→merge_sha 非空 exit 0）／S6 dry-run（计划输出·api_calls.json==[] 零 git calls.json==[]→verdict dry-run exit 0）／幂等（六场景各两跑 report 字节恒同·漂移叶限墙钟类窄键名）／CLI 五码（help 0·未知形参 2·缺必给 2·repo 缺失 9·injector-git-caller 单边 2）。夹具 `fixtures/pushci_scenarios/s1…s6` GitHub API 真形 canned 按轮次序列·远端恒指不可达假域 pushci.invalid·--sleep-scale 0＋--netrc 恒指不存在路径 - 结构性零真网络零真 push 零编译零写盘 |
 
 ## v37 工作流三器补记（20261111·用例 49–51·集成席本轮补表）
 
 > 三例随 v37 轮已在 run_tests.sh 在册（run_tests.sh t_cw_sentinel/t_wash_shape/
-> t_unclog）；本表此前未及——本轮集成席据 run_tests.sh 在册注释补表，判据描述
+> t_unclog）；本表此前未及 - 本轮集成席据 run_tests.sh 在册注释补表，判据描述
 > 以 run_tests.sh 为准（遵「不代前轮补表」例外：本轮任务书钦定「计数同步」）。
 
 | # | 用例 | 被测 | 判据 |
@@ -177,31 +177,31 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 52 | `t_cw_doctor` | `tools/cw_doctor.py`（综合体检器·四域聚合：环境 dyld／网络 net_probe／注册册锚正典形审计／堵账 probe_engine＋chain_graph 抽样真探→综合健康分 0-100＋verdict healthy/degraded＋advice 处置清单·schema rocqwash-cwdoctor/1·只诊断禁代执行） | `tests/test_cw_doctor.py` 最小自测壳两判：--selftest rc=0 且含 `CW-DOCTOR-SELFTEST PASS` 冻结标记（九节向量全 --injector canned 罐装 tmp fixture：四域全绿 100／环境红降 60／注册 skip normalize 86.67／堵账 TOP 注入 88.75／advice 生成／JSON 幂等字节恒同／CLI 四码＋罐装全覆盖／注册审计单元——零真 otool 零真网络零真编译，chain_graph/注册审计真跑纯 stdlib 由铸席自证）／--help rc=0（缺壳由本集成席自补·零触真仓零写盘） |
+| 52 | `t_cw_doctor` | `tools/cw_doctor.py`（综合体检器·四域聚合：环境 dyld／网络 net_probe／注册册锚正典形审计／堵账 probe_engine＋chain_graph 抽样真探→综合健康分 0-100＋verdict healthy/degraded＋advice 处置清单·schema rocqwash-cwdoctor/1·只诊断禁代执行） | `tests/test_cw_doctor.py` 最小自测壳两判：--selftest rc=0 且含 `CW-DOCTOR-SELFTEST PASS` 冻结标记（九节向量全 --injector canned 罐装 tmp fixture：四域全绿 100／环境红降 60／注册 skip normalize 86.67／堵账 TOP 注入 88.75／advice 生成／JSON 幂等字节恒同／CLI 四码＋罐装全覆盖／注册审计单元 - 零真 otool 零真网络零真编译，chain_graph/注册审计真跑纯 stdlib 由铸席自证）／--help rc=0（缺壳由本集成席自补·零触真仓零写盘） |
 
 ## v39 文档核与接驳实战轮补记（20261111·用例 53–54·集成席）
 
 > 53（`t_relay_e2e`）为工装席铸件（tests/test_relay_e2e.py present in the tree·总套挂接归集成席）；
-> 54（`t_doclint`）为 doc_lint 器自补最小自测壳（缺壳自补——器由工装席铸·壳由
+> 54（`t_doclint`）为 doc_lint 器自补最小自测壳（缺壳自补 - 器由工装席铸·壳由
 > 本集成席仿既有最小自测壳形铸）。两例经 run_tests.sh 在跑全绿实证（本轮集成席
 > 全绿验证 54/50/0red/4skip）。
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 53 | `t_relay_e2e` | `tests/test_relay_e2e.py`（接驳实战核 e2e：cw_sentinel `--on-red-preset unclog` 全链·工装席铸件） | 三判：①事件触发——watcher --once＋injector canned CI 红炉（run 178 failure→ci_triage 子进程真classification A-content-red）→ci-red 事件落 --emit JSONL→preset 代跑 unclog：actions 账 cmd=preset 逐字展开（含 unclog report 路径 `{emit_dir}/unclog_{run}.json`）·代跑 rc=9 如实入账（fixture 无 --world·fail-loud·哨退出码仍 0——旁路动作非器面invariant / hard requirement）②unclog dry run rc=0 且零写盘——同 fixture 树 unclog --audit（只读堵账基线：final=audit·cures 恒 0·--src 全文件 md5 清单跑前跑后自证恒同）·见红 red_files=["B"]·出可洗链根 A washable·墙空 ③JSONL 同盘 unclog report 路径——判1 actions 账所记路径与判2 实落 report 逐字节differential comparison（存在·schema=rocqwash-unclog/1·verdict=audit）。全 canned 罐装零真网络零真编译零触真仓（tmp 自管 mkdtemp 进 finally rmtree） |
-| 54 | `t_doclint` | `tools/doc_lint.py`（文档←→实现一致性三查器·工具表查 cw.sh 四处互检＋tools/ 通用入口reconcile／计数查 CASES vs tests/README.md vs README.md／旗标查 doc 引用旗标 vs 各器 --help 实出·schema rocqwash-doclint/1） | `tests/test_doc_lint.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `DOC-LINT-SELFTEST PASS` 冻结标记（tmp 迷你仓六矢量 V1 一致仓 0 漂／V2 工具表缺一 hint／V3 计数漂／V4 旗标幻引／V5 CLI 三码＋--help-cap 0→2／V6 JSON 幂等字节恒同——由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／--help-cap 0=2／--repo 缺目录=9）。零网络零写盘零触真仓 |
+| 53 | `t_relay_e2e` | `tests/test_relay_e2e.py`（接驳实战核 e2e：cw_sentinel `--on-red-preset unclog` 全链·工装席铸件） | 三判：①事件触发 - watcher --once＋injector canned CI 红炉（run 178 failure→ci_triage 子进程真classification A-content-red）→ci-red 事件落 --emit JSONL→preset 代跑 unclog：actions 账 cmd=preset 逐字展开（含 unclog report 路径 `{emit_dir}/unclog_{run}.json`）·代跑 rc=9 如实入账（fixture 无 --world·fail-loud·哨退出码仍 0 - 旁路动作非器面invariant / hard requirement）②unclog dry run rc=0 且零写盘 - 同 fixture 树 unclog --audit（只读堵账基线：final=audit·cures 恒 0·--src 全文件 md5 清单跑前跑后自证恒同）·见红 red_files=["B"]·出可洗链根 A washable·墙空 ③JSONL 同盘 unclog report 路径 - 判1 actions 账所记路径与判2 实落 report 逐字节differential comparison（存在·schema=rocqwash-unclog/1·verdict=audit）。全 canned 罐装零真网络零真编译零触真仓（tmp 自管 mkdtemp 进 finally rmtree） |
+| 54 | `t_doclint` | `tools/doc_lint.py`（文档←→实现一致性三查器·工具表查 cw.sh 四处互检＋tools/ 通用入口reconcile／计数查 CASES vs tests/README.md vs README.md／旗标查 doc 引用旗标 vs 各器 --help 实出·schema rocqwash-doclint/1） | `tests/test_doc_lint.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `DOC-LINT-SELFTEST PASS` 冻结标记（tmp 迷你仓六矢量 V1 一致仓 0 漂／V2 工具表缺一 hint／V3 计数漂／V4 旗标幻引／V5 CLI 三码＋--help-cap 0→2／V6 JSON 幂等字节恒同 - 由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／--help-cap 0=2／--repo 缺目录=9）。零网络零写盘零触真仓 |
 
 ## v40 破坏面矩阵与基线对比轮补记（20261111·用例 55–56·集成席）
 
 > 55（`t_destructive_matrix`）为破坏面席铸件（tests/test_destructive_matrix.py present in the tree·
 > 总套挂接归集成席）；56（`t_baseline_diff`）为 baseline_diff 器自补最小自测壳
-> （缺壳自补——器由工装席铸·壳由本集成席仿既有最小自测壳形铸）。两例经
+> （缺壳自补 - 器由工装席铸·壳由本集成席仿既有最小自测壳形铸）。两例经
 > run_tests.sh 在跑全绿实证（本轮集成席全绿验证·见 submit 账）。
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 55 | `t_destructive_matrix` | `tests/test_destructive_matrix.py`（破坏面复核矩阵·一行一拒写判据·破坏面席铸件） | 33 行拒写判据：器×写面×护栏锚 file:line 逐行断言——unclog×4（U1 缺 --apply 零写盘 tmp 树 md5 恒同／U2 --audit 零写盘＋与 --apply 互斥 rc2／U3 frozen 在册红拒 frozen8 实取／U4 非链根件零被动）＋wash_shape×4（W1 plan 零写盘／W2 --apply 后 rescan partial 不谎报 shaped／W3 冻结名显式指认红拒 rc2 收件即拒／W4 同槽互斥 rc2）＋pushci×3（P1 --dry-run api_calls/git-caller 双流水空／P2 内容红零 rerun heal.rounds 空＋api 零 POST／P3 heal 帽尽停 --max-heal 3 恰 3 发）＋cw_sentinel×2（S1 缺省 report-only actions 账空／S2 on-red 双路缺 --emit 皆 rc2）＋registry_union×2（R1 dry run --out 给而不落／R2 --apply 才apply＋无 --out rc2）＋cure_applier×4（C1 dry run目标件 md5 恒同／C2 --apply 才apply＋幂等断言败 IDEMPOTENCE-FAIL rc1 零字节动／C3 apply字节契约 on-disk md5==report md5_after 无 CRLF／C4 compile-leg temp-only＋缺件 rc=9 拒写）＋frozen8×2（F1 freeze 只落显式 --out/--tier2＋账载漂移拒出名单／F2 timestamp 唯一写面=显式 --out execution record绑定复验后落）＋axiom_guard×1（G1 compile-leg temp-only·rc111 诚实 skip／缺件 rc=9 先于一切工作面）＋jargon_apply×1（J1 器不洗自己的地图）＋X6 波谁写谁进阵 10 行：scheduler_lite×2（SL1 plan 缺 --out 零写盘·dryRun 恒真／SL2 唯一写面=显式 --out 两跑字节恒同）＋auto_merge×3（AM1 缺 --apply 零写盘／AM2 hold 永不授权＋越权分支allowlist红拒／AM3 日预算帽＋重复拒账不增）＋repair_scope×1（RS1 --check 查询零写盘＋共享名册conclusion咬合）＋E 波四守卫×4（E2A lane-extract／E2B roster-resync／E2C flaky-quarantine／E2D doc-count·dry run零写零账＋排除闸＋预算帽只落升格行）。全 tmp fixture＋injector 罐装零真网络零真仓零真编译；failing＝护栏破 exit 1 响亮列破口 file:line |
-| 56 | `t_baseline_diff` | `tools/baseline_diff.py`（堵账基线对比器·两份 unclog --audit 基线→三清单＋score_delta·verdict 四态·工装席铸件） | `tests/test_baseline_diff.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `BASELINE-DIFF-SELFTEST PASS` 冻结标记（六矢量①improved 红减②degraded 红增＋墙因变③stable＋timing 不入对比＋json/md 幂等字节恒同＋零写输入④incomparable 候选集异＋非 audit 形⑤md 输出⑥CLI 四码＋形坏拒判零出账——tmp 合成基线由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／缺两账=2／缺账文件=9）。零网络零编译零触真仓 |
+| 55 | `t_destructive_matrix` | `tests/test_destructive_matrix.py`（破坏面复核矩阵·一行一拒写判据·破坏面席铸件） | 33 行拒写判据：器×写面×护栏锚 file:line 逐行断言 - unclog×4（U1 缺 --apply 零写盘 tmp 树 md5 恒同／U2 --audit 零写盘＋与 --apply 互斥 rc2／U3 frozen 在册红拒 frozen8 实取／U4 非链根件零被动）＋wash_shape×4（W1 plan 零写盘／W2 --apply 后 rescan partial 不谎报 shaped／W3 冻结名显式指认红拒 rc2 收件即拒／W4 同槽互斥 rc2）＋pushci×3（P1 --dry-run api_calls/git-caller 双流水空／P2 内容红零 rerun heal.rounds 空＋api 零 POST／P3 heal 帽尽停 --max-heal 3 恰 3 发）＋cw_sentinel×2（S1 缺省 report-only actions 账空／S2 on-red 双路缺 --emit 皆 rc2）＋registry_union×2（R1 dry run --out 给而不落／R2 --apply 才apply＋无 --out rc2）＋cure_applier×4（C1 dry run目标件 md5 恒同／C2 --apply 才apply＋幂等断言败 IDEMPOTENCE-FAIL rc1 零字节动／C3 apply字节契约 on-disk md5==report md5_after 无 CRLF／C4 compile-leg temp-only＋缺件 rc=9 拒写）＋frozen8×2（F1 freeze 只落显式 --out/--tier2＋账载漂移拒出名单／F2 timestamp 唯一写面=显式 --out execution record绑定复验后落）＋axiom_guard×1（G1 compile-leg temp-only·rc111 诚实 skip／缺件 rc=9 先于一切工作面）＋jargon_apply×1（J1 器不洗自己的地图）＋X6 波谁写谁进阵 10 行：scheduler_lite×2（SL1 plan 缺 --out 零写盘·dryRun 恒真／SL2 唯一写面=显式 --out 两跑字节恒同）＋auto_merge×3（AM1 缺 --apply 零写盘／AM2 hold 永不授权＋越权分支allowlist红拒／AM3 日预算帽＋重复拒账不增）＋repair_scope×1（RS1 --check 查询零写盘＋共享名册conclusion咬合）＋E 波四守卫×4（E2A lane-extract／E2B roster-resync／E2C flaky-quarantine／E2D doc-count·dry run零写零账＋排除闸＋预算帽只落升格行）。全 tmp fixture＋injector 罐装零真网络零真仓零真编译；failing＝护栏破 exit 1 响亮列破口 file:line |
+| 56 | `t_baseline_diff` | `tools/baseline_diff.py`（堵账基线对比器·两份 unclog --audit 基线→三清单＋score_delta·verdict 四态·工装席铸件） | `tests/test_baseline_diff.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `BASELINE-DIFF-SELFTEST PASS` 冻结标记（六矢量①improved 红减②degraded 红增＋墙因变③stable＋timing 不入对比＋json/md 幂等字节恒同＋零写输入④incomparable 候选集异＋非 audit 形⑤md 输出⑥CLI 四码＋形坏拒判零出账 - tmp 合成基线由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／缺两账=2／缺账文件=9）。零网络零编译零触真仓 |
 
 ## v46 红事件路由与注册册卫生审计轮补记（20261112·用例 57–58·集成席）
 
@@ -211,14 +211,14 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 57 | `t_red_dispatch` | `tools/red_dispatch.py`（红事件路由器·哨红事件→动作预设路由·三档 preset report-only/suggest/auto·缺省零执行·auto 显式才代跑 60s 帽 rc≠0 入账不改退出码·防重 state＋cooldown·五路由全挂既有 cw.sh 路由零新引擎·A 族内容红禁代修） | `tests/test_red_dispatch.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `RED-DISPATCH-SELFTEST PASS` 冻结标记（十二矢量①路由表全族覆盖②占位替换③auto 执行实证④state 防重⑤cooldown⑥report-only 缺省零执行⑦JSONL stdin 多事件⑧fail-loud 面⑨rc≠0 不改退出码⑩A 族 fix 清单＋C 族定令⑪确定性⑫整体单对象fallback——tmp 假仓根标记文件实证·由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／--dry-run 缺 auto 档=2／事件文件缺=9）。零网络零编译零触真仓 |
-| 58 | `t_registry_audit` | `tools/registry_audit.py`（注册册卫生审计器·order.txt/_CoqProject 双册只读四账出账：重复行/锚撞/顺序号形/形怪/缺锚/孤儿/live 拓扑＋--fix-plan 确定性处方零写盘·--apply 不存在·键式/锚正典直用 registry_union 零重造·病灶是数据恒 exit 0·v35 判例代码化） | `tests/test_registry_audit.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `REGISTRY-AUDIT-SELFTEST PASS` 冻结标记（五判矢量：四账classification全谱 total=19／处方保首＋77c2b9a8 md5 冻结向量＋占位／只读实证双册与 live 树前后 md5 恒同＋--apply 不存在 rc2／确定性重跑字节恒同／git 直读 tmp clone＋坏 ref 9／CLI 四码——tmp 合成 v35 真账形态由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／无输入面=2／半册=2／缺册=9）。零网络零编译零触真仓 |
+| 57 | `t_red_dispatch` | `tools/red_dispatch.py`（红事件路由器·哨红事件→动作预设路由·三档 preset report-only/suggest/auto·缺省零执行·auto 显式才代跑 60s 帽 rc≠0 入账不改退出码·防重 state＋cooldown·五路由全挂既有 cw.sh 路由零新引擎·A 族内容红禁代修） | `tests/test_red_dispatch.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `RED-DISPATCH-SELFTEST PASS` 冻结标记（十二矢量①路由表全族覆盖②占位替换③auto 执行实证④state 防重⑤cooldown⑥report-only 缺省零执行⑦JSONL stdin 多事件⑧fail-loud 面⑨rc≠0 不改退出码⑩A 族 fix 清单＋C 族定令⑪确定性⑫整体单对象fallback - tmp 假仓根标记文件实证·由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／--dry-run 缺 auto 档=2／事件文件缺=9）。零网络零编译零触真仓 |
+| 58 | `t_registry_audit` | `tools/registry_audit.py`（注册册卫生审计器·order.txt/_CoqProject 双册只读四账出账：重复行/锚撞/顺序号形/形怪/缺锚/孤儿/live 拓扑＋--fix-plan 确定性处方零写盘·--apply 不存在·键式/锚正典直用 registry_union 零重造·病灶是数据恒 exit 0·v35 判例代码化） | `tests/test_registry_audit.py` 最小自测壳三判（缺壳由本集成席自补）：--selftest rc=0 且含 `REGISTRY-AUDIT-SELFTEST PASS` 冻结标记（五判矢量：四账classification全谱 total=19／处方保首＋77c2b9a8 md5 冻结向量＋占位／只读实证双册与 live 树前后 md5 恒同＋--apply 不存在 rc2／确定性重跑字节恒同／git 直读 tmp clone＋坏 ref 9／CLI 四码 - tmp 合成 v35 真账形态由铸席 --selftest 自证）／--help rc=0／退出码口径抽验 2/2/9（--bogus=2／无输入面=2／半册=2／缺册=9）。零网络零编译零触真仓 |
 
 ## v47 门控编译弧翻绿与注册册处方执行器轮补记（20261112·用例 59·集成席）
 
 > 门控编译弧总开关（路线图④⑧A 案）已入 run_tests.sh（翻绿席铸·缺省探测四路径
 > ROCWASH_ROCQ/GATE7_PROBE_SCRIPT/GATE6_SCRIPT/BORN_WORLD_ROCQ·env 已设则尊·
-> 诸闸位判据语义零改动·env 缺且缺卷仍 SKIP）——门控弧两例（t_cure_pack 编译
+> 诸闸位判据语义零改动·env 缺且缺卷仍 SKIP）- 门控弧两例（t_cure_pack 编译
 > check 段/t_probe_engine 真 rocq 节）本在册恒跑，翻绿面以套件实跑 SKIP current state为准；
 > t_quad8_check 系四仓副本群缺卷族（另族）不在本案。59 例为集成席直挂
 > （tools/registry_fix.py 在库·器 --selftest 八矢量全 canned tmp fixture·零触真仓）。
@@ -232,9 +232,9 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # 预期 86 过 / 1 failin
 
 | # | 用例 | 被测 | 判据 |
 |---|------|------|------|
-| 61 | `t_contrib_intake` | `tools/contrib_intake.py`（contribution intake inspector: read-only four-gate verdicts — registry / norm / gate expectation / isolation — over a contribution face vs a base face; gates never short-circuit, BLOCK is data, exit stays 0） | `tests/test_contrib_intake.py` minimal shell, three checks: --selftest rc=0 with `CONTRIB-INTAKE-SELFTEST PASS`（the tool's own dual-git-clone vectors attest the four gates: clean/collision/jargon/overlap plus read-only/determinism/archive parity/probe outcomes/CLI）／--help rc=0／exit-code spot checks bogus=2, no-input=2, missing-face=9, bad-ref=9。tmp fixtures only, zero writes, zero network, zero real-repository contact |
+| 61 | `t_contrib_intake` | `tools/contrib_intake.py`（contribution intake inspector: read-only four-gate verdicts - registry / norm / gate expectation / isolation - over a contribution face vs a base face; gates never short-circuit, BLOCK is data, exit stays 0） | `tests/test_contrib_intake.py` minimal shell, three checks: --selftest rc=0 with `CONTRIB-INTAKE-SELFTEST PASS`（the tool's own dual-git-clone vectors attest the four gates: clean/collision/jargon/overlap plus read-only/determinism/archive parity/probe outcomes/CLI）／--help rc=0／exit-code spot checks bogus=2, no-input=2, missing-face=9, bad-ref=9。tmp fixtures only, zero writes, zero network, zero real-repository contact |
 | 62 | `t_registry_regen` | `tools/registry_regen.py`（contribution registration-row regenerator: merge-target books verbatim as the draft bottom + canonical `#R<seq>-<md5-8>` rows tail-appended in dependency order; dry run by default, `--apply` writes only under an explicit `--out`） | `tests/test_registry_regen.py` minimal shell, three checks: --selftest rc=0 with `REGISTRY-REGEN-SELFTEST PASS`（the tool's own tmp-fixture vectors attest three-piece topological regeneration / missing-dependency BLOCK / the frozen md5 vector / dry-run zero-write / blast and divergence cases / CLI codes / rerun identity）／--help rc=0／exit-code spot checks bogus=2, no-input=2, apply-without-out=2, negative-seq=2, missing-base=9。tmp fixtures only, zero writes, zero network, zero real-repository contact |
-| 63 | `t_evolve` | `tools/evolve.py`（autonomous evolution engine v1: harvest five signal classes by subprocess of the existing engines — norm-lint fitness with frozen surfaces excluded / sentinel `--once` dual-repo new ci-red events / suite last state / registry audit accounts with increment / maintained UNRECOGNIZED sentinel events; derive fixed-rule scored candidates plus genetic standing candidates from the ledger lineage; draft the constitution three-law-preamble task brief; draft-only, never executes a candidate, never writes the repository） | `tests/test_evolve.py` minimal shell, three checks: --selftest rc=0 with ten PASS vector groups（canned signal injection via real subprocesses / candidate rules / draft formation / frozen exclusion / sentinel seen-idempotence / deterministic double run）／--help rc=0／exit-code spot checks bogus=2, no-draft=2, no-signal=2, watch-without-state=2, two-suite-sources=2, missing-baseline=9, missing-parent=9。tmp fixtures only, zero writes, zero network, zero real-repository contact |
+| 63 | `t_evolve` | `tools/evolve.py`（autonomous evolution engine v1: harvest five signal classes by subprocess of the existing engines - norm-lint fitness with frozen surfaces excluded / sentinel `--once` dual-repo new ci-red events / suite last state / registry audit accounts with increment / maintained UNRECOGNIZED sentinel events; derive fixed-rule scored candidates plus genetic standing candidates from the ledger lineage; draft the constitution three-law-preamble task brief; draft-only, never executes a candidate, never writes the repository） | `tests/test_evolve.py` minimal shell, three checks: --selftest rc=0 with ten PASS vector groups（canned signal injection via real subprocesses / candidate rules / draft formation / frozen exclusion / sentinel seen-idempotence / deterministic double run）／--help rc=0／exit-code spot checks bogus=2, no-draft=2, no-signal=2, watch-without-state=2, two-suite-sources=2, missing-baseline=9, missing-parent=9。tmp fixtures only, zero writes, zero network, zero real-repository contact |
 | 64 | `t_clean_mode` | clean-mode switch selftest（ROCWASH_CLEAN=1·canonical-dependency census in `docs/clean-mode-manual-20261114.md`：available / SKIP / degraded / unavailable four tiers） | `tests/test_clean_mode.py` 18 vectors, zero compile / zero network / zero writes outside mkdtemp: six unavailable-face positive vectors report `requires canonical environment` rc=9（scan_station `--baseline`／dyld_doctor default worker chain／cw_doctor real rollup without `--injector`／probe_engine default `--rocq-cmd` template／quad8 freeze·check without `--roots-file`／frozen_call default frozen manifest or effort / work stream call log）／`tools/_abl1_4b_compile.py` clean adds the report line while keeping its own exit-1 toolchain contract（V16·V17）／default-mode negative vectors assert no report（V2·V5·V10·V17）／selftest faces are switch-invariant（rc under clean == rc under default·V4·V9·V12·V15）／caller-owned faces stay available（`--registry` print V13·explicit `--manifest`+`--log`）／suite gate word face present（V18） |
 | 65 | `t_registry_fix_anchor` | REANCHOR-face tests for `tools/registry_fix.py`（anchor residual gate A-fix-6 `treated_anchors_canonical`: after a treated `--apply`, every executed REANCHOR key must carry no `anchor-seq-form` / `anchor-malformed` finding in the same-parameter re-audit; the oracle is the audit producer's own classification in registry_audit sections.anchors, so no anchor semantics are defined in the test or the gate） | `tests/test_registry_fix_anchor.py` four checks: --selftest rc=0 with the `REGISTRY-FIX-SELFTEST PASS` frozen marker／--help rc=0 usage face／exit-code spot checks bogus=2, no-input=2, missing --audit-json=9／anchor-face oracle vectors on a canned mkdtemp fixture（tool's own builder）: dry-run zero-write with assertions honestly NOT-RUN, apply with the four assertion fields PASS（treated_anchors_canonical included）, re-audit duplicates=0 with executed keys residual-free while skip-class keys（missing entity, missing anchor）stay by design, plus six unit vectors on the residual gate（blast ASSERT-TREATED-ANCHOR-NONZERO on treated seq-form/malformed; silent for untreated keys, anchor-collision kind, anchor-missing kind）. tmp fixtures only, zero writes outside mkdtemp, zero network, zero compile, zero real-repository contact |
 

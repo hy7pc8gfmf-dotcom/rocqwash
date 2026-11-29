@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_norm_lint.py — tests/ suite adapter for tools/norm_lint.py.
+"""test_norm_lint.py - tests/ suite adapter for tools/norm_lint.py.
 
 Purpose.  Brings the annotation-face normalization lint (report-only first
   form) into the suite entry and adds usage-face smoke checks.  The tool's

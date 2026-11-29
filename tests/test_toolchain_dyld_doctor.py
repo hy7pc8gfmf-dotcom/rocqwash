@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_toolchain_dyld_doctor.py — minimal selftest shell for tools/toolchain_dyld_doctor.py (tests/).
+"""test_toolchain_dyld_doctor.py - minimal selftest shell for tools/toolchain_dyld_doctor.py (tests/).
 Purpose.  Hooks the dyld toolchain linkage-failure diagnostician into the suite
   entry: the tool carries its own full offline --selftest vector group (otool
   sample parsing / system-prefix drop with external keep / exists-missing /

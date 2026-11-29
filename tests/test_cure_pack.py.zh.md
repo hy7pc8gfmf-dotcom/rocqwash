@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""test_cure_pack.py — regression coverage for the consumer-cure canonical pack
+"""test_cure_pack.py - regression coverage for the consumer-cure canonical pack
 (wash/cure_pack.json + wash/cure_applier.py).
 
 Vectors:
   1. applier selftest (in-memory mechanics: legacy five patterns plus the
      v1.1 face-regex patterns cure6..cure14, trigger gates, guards,
-     idempotence, exclusive-group conflict) — rc 0.
+     idempotence, exclusive-group conflict) - rc 0.
   2. pack integrity: JSON parses, the legacy five pattern ids present with
      their trigger/template/idempotence fields, the nine v1.1 patterns
      present with idempotence notes and lineage fields.
@@ -21,14 +21,14 @@ Vectors:
   5. compile check (env-gated): with ROCWASH_ROCQ set to the rocq binary
      (Rocq/Coq 9.x), tests/fixtures/cure_examples.v compiles rc=0 in a temp
      dir, and a negative-control variant (bare reflexivity directly on the
-     carrier face) fails — the opacity the cure3 pattern addresses.  The
+     carrier face) fails - the opacity the cure3 pattern addresses.  The
      v1.4.1 compile-leg arc runs here too: the old-class disease form is
      intercepted by the --apply compile leg (rc 1, file untouched), the
      shipped class cures canonically, the cured face compiles after the
      documented proof re-fit, and the leg records a real compile-ok pass.
      Skipped (rc 111) when ROCWASH_ROCQ is unset, so external clones pass
      without a toolchain.
-  6. v1.2 S07-lineage flows: the cure32 adaptation arc — pre-cure station
+  6. v1.2 S07-lineage flows: the cure32 adaptation arc - pre-cure station
      count (report-only, file untouched), full-pack dry-run counts on the
      base fixture, apply + documented binder surgery + all-zero re-run,
      and the exclusive-group conflict regression (rc 4 with --json, report
@@ -43,14 +43,14 @@ Vectors:
      families (dry-run counts on the pre-fix miniatures, apply, all-zero
      re-run, report-only station residual), and the env-gated compile arc:
      the miniature world compiles, both pre-fix consumers compile green
-     (these families are extraction-time defects, not compile-time ones —
+     (these families are extraction-time defects, not compile-time ones -
      the red face of record is the extraction census), the cured consumers
      compile rc=0, and the extraction census shows magic 0/0 with the
      monomorphic station faces (E3 shim call; E2 "val unann : nat -> nat"
      on the .mli).  Compile sections are skipped (rc 111) when ROCWASH_ROCQ
      is unset, so external clones pass without a toolchain.
   8. v1.4 corpus-survey flow (cure39, b48-52 wash-work stream citation): the
-     interface-quantified connective qualification — dry-run station
+     interface-quantified connective qualification - dry-run station
      count on the T13 miniature (10 = two compat statements x five
      connective stations), apply rc=0 with the qualified faces and the
      guarded negatives (Definition face, binder declaration, already-
@@ -217,7 +217,7 @@ SHADOW_PLAIN_F = os.path.join(HERE, "fixtures", "cure31_shadow_plain_fixture.v")
 
 tmp = tempfile.mkdtemp(prefix="rw_cure31_")
 try:
-    # 4a. qle fixture: full pack — downshifts + refl opener + guarded negatives
+    # 4a. qle fixture: full pack - downshifts + refl opener + guarded negatives
     tgt = os.path.join(tmp, "qle.v")
     shutil.copy(QLE_F, tgt)
     r = run([sys.executable, "-B", APPLIER, "--file", tgt, "--apply"])
@@ -302,7 +302,7 @@ try:
           and "Import RealInterfaceEnhancedMod." in cured
           and "Definition shadow_binder (log : nat) (n : nat) := n + log."
           in cured)
-    # negative: same bare shape without the Import — zero matches
+    # negative: same bare shape without the Import - zero matches
     r = run([sys.executable, "-B", APPLIER, "--file", SHADOW_PLAIN_F])
     check("no-import file: both variants at zero matches",
           "total matches: 0" in r.stdout.decode("utf-8", "replace"))
@@ -345,7 +345,7 @@ try:
 
     # 5c. apply the mechanical cures, then the documented manual binder
     #     surgery (the pair (R : Set) {RIS : ...} goes away together with
-    #     the intros names — the station's reported positions), then the
+    #     the intros names - the station's reported positions), then the
     #     re-run is all-zero
     r = run([sys.executable, "-B", APPLIER, "--file", tgt, "--apply"])
     check("S07 fixture apply rc=0", r.returncode == 0,
@@ -466,7 +466,7 @@ finally:
 #    (cure39, b48-52 wash-work stream citation commit 9a51c74, UpAblT13
 #    re-anchor form).  --only run: the miniature also carries the
 #    shadowing Import line the campaign added, which cure11 (full pack)
-#    would delete — the interplay is documented in the fixture header.
+#    would delete - the interplay is documented in the fixture header.
 T13_F = os.path.join(HERE, "fixtures", "cure39_t13_fixture.v")
 T13_PLAIN_F = os.path.join(HERE, "fixtures", "cure39_plain_fixture.v")
 
@@ -505,7 +505,7 @@ try:
     check("cure39 re-run zero matches",
           dry["report"]["cure39_ifq_connective_qualify"]["matches"] == 0)
     # negative: same bare shape under a differently-named context
-    # variable (RI, not RI0) — the file_include gate keeps it at zero
+    # variable (RI, not RI0) - the file_include gate keeps it at zero
     r = run([sys.executable, "-B", APPLIER, "--file", T13_PLAIN_F,
              "--only", "cure39_ifq_connective_qualify"])
     check("differently-named context: zero matches (gate)",
@@ -583,7 +583,7 @@ Qed.
             "From Stdlib Require Import Extraction.\n"
             "Require Import Cure32S07Fixture.\n"
             "Separate Extraction Cure32S07Fixture.ufx_sample.\n")
-        # extraction output lands in the driver's cwd — pin it to extdir so
+        # extraction output lands in the driver's cwd - pin it to extdir so
         # nothing leaks into the repo
         r = run(BASH_ARGV + [guard, "-Reg", reg, "-Front", "0", "-Mid", "1",
                  "-MaxWaitSec", "600", "--", rocq, "c",
@@ -609,7 +609,7 @@ Qed.
 
         # v34 E2/E3 arc: the miniature world compiles, both pre-fix
         # consumers compile green (these families are extraction-time
-        # defects — the red face of record is the extraction census, the
+        # defects - the red face of record is the extraction census, the
         # CI #178 shape), the cured consumers compile rc=0, and the
         # extraction census shows magic 0/0 with the monomorphic station
         # faces (E3 shim call; E2 "val unann : nat -> nat" on the .mli).

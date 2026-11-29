@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_recipe_s07.py — recipes/S07_projection_reanchor_E5.md 处方件自测
+"""test_recipe_s07.py - recipes/S07_projection_reanchor_E5.md 处方件自测
 （tests/·五课反馈轮·agent rqsupport·20261101）
 
 五课夹具⑤【三判例剧本·S07 投影重锚 E5】：Class 字段投影承载语句面 → 提取
@@ -58,7 +58,7 @@ def md5_of(path):
 
 def statement_bare_hits(text):
     """E5 病面机检：注释/字符串掩蔽后（冻结引擎状态机·只读 import），语句面找裸投影
-    token。语句面＝自语句头行起、至句点收束的整段（判例签名面系多行连排——
+    token。语句面＝自语句头行起、至句点收束的整段（判例签名面系多行连排 -
     `forall …` 续行与头行同治）。返回命中 [(行号, token)]。愈面（real_eq 等具体面）
     不含裸 token 形，天然零命中。"""
     sys.path.insert(0, os.path.dirname(ENGINE))

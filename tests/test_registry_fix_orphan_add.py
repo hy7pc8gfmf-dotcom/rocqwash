@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_registry_fix_orphan_add.py — ORPHAN-ADD apply-path tests for tools/registry_fix.py (rocqwash tests/).
+"""test_registry_fix_orphan_add.py - ORPHAN-ADD apply-path tests for tools/registry_fix.py (rocqwash tests/).
 
 Purpose.  Pin the ORPHAN-ADD apply path behind the opt-in flag --orphan-add: registry_audit --fix-plan
   emits ORPHAN-ADD prescriptions in two directions.  order-only prescriptions are mechanically solvable

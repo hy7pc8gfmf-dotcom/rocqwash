@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_probe_engine.py — selftest for wash/probe_engine.py, the batch
+"""test_probe_engine.py - selftest for wash/probe_engine.py, the batch
 closure-compatibility probe engine (tests/; eleven sections, numbered by
 execution order).
 
@@ -381,7 +381,7 @@ def sec8_cli_codes(tmp):
 def sec9_real_rocq(tmp):
     rocq = os.environ.get("ROCWASH_ROCQ", "").strip()
     if not rocq:
-        print("  （真 rocq 节 SKIP：ROCWASH_ROCQ 未设·缺省不充红——真编译归席位"
+        print("  （真 rocq 节 SKIP：ROCWASH_ROCQ 未设·缺省不充红 - 真编译归席位"
               "沙箱/门控轮）")
         return "真 rocq 门控节 SKIP（未门控）"
     stage = os.path.join(tmp, "s9")
@@ -444,7 +444,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/11] %-22s OK — %s" % (n, name, note))
+            print("  [%d/11] %-22s OK - %s" % (n, name, note))
         print("TEST-PROBE-ENGINE PASS: 11/11 节全过")
         return 0
     except AssertionError as e:

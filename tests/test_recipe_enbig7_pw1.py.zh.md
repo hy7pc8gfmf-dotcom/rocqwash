@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_recipe_enbig7_pw1.py — recipes/ENBIG7_same_domain_collision_PW1.md 处方件自测
+"""test_recipe_enbig7_pw1.py - recipes/ENBIG7_same_domain_collision_PW1.md 处方件自测
 （tests/·巡检打磨轮·agent rqsup4·20261101）
 
 五课件③【dver2-enbig7 同域撞·私占世界重建 PW1】：越界席写穿他席独占写域→世界面
