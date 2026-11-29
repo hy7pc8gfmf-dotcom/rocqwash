@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_relay_e2e.py — end-to-end relay check for the cw_sentinel
+"""test_relay_e2e.py - end-to-end relay check for the cw_sentinel
 --on-red-preset unclog chain (tests/).
 
     Purpose.  Drives the sentinel->unclog relay end to end on tmp
-      fixtures: (1) event trigger — the canned failing CI build (run 178)
+      fixtures: (1) event trigger - the canned failing CI build (run 178)
       emits the ci-red event into the --emit JSONL and the unclog preset
       delegate-runs the tool (cmd expansion and the delegate rc=9 are
       recorded honestly in the actions account; the watcher exit code
-      stays 0 — side actions sit outside the verdict surface); (2) unclog
-      dry run — --audit rc=0 with zero tree writes, failure seen
+      stays 0 - side actions sit outside the verdict surface); (2) unclog
+      dry run - --audit rc=0 with zero tree writes, failure seen
       (red_files=["B"]), chain root A washable, `wall` empty; (3) the
       report path recorded by check (1) byte-compared against check
       (2)'s report (schema `rocqwash-unclog/1`, verdict=audit).
@@ -127,7 +127,7 @@ def build_fixture(tmp):
 
 def main():
     # zero-touch law: zero real network, zero real compilation, zero
-    # real-repo touch — the real subprocess chain only orchestrates pure-
+    # real-repo touch - the real subprocess chain only orchestrates pure-
     # stdlib helpers (unclog.py:192-193); only a real `rocq c` compile
     # needs the cpu_guard (the probe_engine contract).  tmp is self-managed
     # (mkdtemp removed in finally) and `python3 -B` keeps __pycache__ off.
@@ -182,7 +182,7 @@ def main():
                          % e)
         acts = rep.get("actions") or []
         # the preset embeds the sentinel's own interpreter (sys.executable,
-        # quoted), not a bare "python3" literal — on Windows a bare python3
+        # quoted), not a bare "python3" literal - on Windows a bare python3
         # resolves to the Store stub (T0-5 platform-defect family); this test
         # spawns the sentinel with sys.executable, so the expected expansion
         # carries the same interpreter.
@@ -265,7 +265,7 @@ def main():
                              "apply=false; got %s" % urep.get("mode"))
         man_after = tree_manifest(src)
         if man_before != man_after or not man_before:
-            fails.append("check 2: the zero-write self-proof broke — the src "
+            fails.append("check 2: the zero-write self-proof broke - the src "
                          "md5 inventory should be identical and non-empty "
                          "before and after; before=%s after=%s"
                          % (man_before, man_after))

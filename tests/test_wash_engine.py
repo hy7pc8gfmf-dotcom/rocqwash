@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_wash_engine.py — selftest for the generic sanitize engine `wash/wash_engine.py` (rocqwash tests/).
+"""test_wash_engine.py - selftest for the generic sanitize engine `wash/wash_engine.py` (rocqwash tests/).
 
 Purpose.  Parallel to `tests/test_wash_fixture.py` (module import plus a ROOT patch on
   the instance file `wash/_abl1_wash.py`); this test drives the generic engine through
   its real argv CLI via subprocess (no hardcoded paths, no patching) on a mkdtemp
   fixture. Six checks: pos (two-tag patch ledger -> all APPLY, exit 0, on-disk
   count(new)==expect and count(old)==0, nested comment `(* nest (* deep *) outer *)`
-  preserved verbatim — comment masking does not damage body text); idem (same ledger
+  preserved verbatim - comment masking does not damage body text); idem (same ledger
   replayed on the sanitized file -> all SKIP, applied=0 skipped=N, exit 0, output
-  byte-identical — the idempotent-replay evidence CONTRIBUTING section 4 attaches to
+  byte-identical - the idempotent-replay evidence CONTRIBUTING section 4 attaches to
   sanitize PRs); neg (exact `old` string of the first tag corrupted -> that tag FAIL,
-  exit 1, output untouched — fail-loud); bracket-neg (`old` with unbalanced parentheses,
+  exit 1, output untouched - fail-loud); bracket-neg (`old` with unbalanced parentheses,
   nesting-aware -> exit 2, zero writes); isolation (--out == --file -> exit 2);
   CLI contract (bare or positional call without --patch -> exit 3, SKIP semantics in
   the `examples/Makefile` demo; missing --file -> exit 2; missing --file/--patch paths -> exit 9).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_cw_doctor.py — minimal selftest shell for tools/cw_doctor.py (rocqwash tests/).
+"""test_cw_doctor.py - minimal selftest shell for tools/cw_doctor.py (rocqwash tests/).
 
 Purpose.  Wire the aggregate health doctor `tools/cw_doctor.py` into the
   suite entry point (tests/run_tests.sh, lane `t_cw_doctor`) and smoke its
@@ -22,7 +22,7 @@ Evidence.  The doctor's --selftest frozen vectors attest the canned faces
   (V1 four domains all green 100; V2 env failing 60.0; V3 registry skip
   renormalize 86.67 + the CW_SET honest skip; V4 clog TOP injection 88.75;
   V5 advice generation; V6 JSON idempotence byte-identical; V7 CLI four
-  codes; V8 the registry-audit unit — all --injector canned tmp fixtures,
+  codes; V8 the registry-audit unit - all --injector canned tmp fixtures,
   zero real otool/network/compiles); this shell re-asserts the marker and
   the usage face on every suite run.
 

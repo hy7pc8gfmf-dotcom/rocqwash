@@ -1,18 +1,18 @@
 #!/bin/bash
-# test_cw_entry.sh — selftest of the cw.sh unified entry (tests/).
+# test_cw_entry.sh - selftest of the cw.sh unified entry (tests/).
 #
 # Purpose.  Behavioral check of the cw.sh routing layer, four sections:
-#   (1) help-and-routing smoke — full tool table via help, no-arg usage
+#   (1) help-and-routing smoke - full tool table via help, no-arg usage
 #   face, one-line hints, rc=2 on unknown tools, seven-tool --help
 #   passthrough (argparse usage lines carry the target-script markers);
-#   (2) functional passthrough — scan4 --json, dual-scan --out, chain on
+#   (2) functional passthrough - scan4 --json, dual-scan --out, chain on
 #   a synthetic probe ledger, sync-ledger on a synthetic pair (rc=1 is
 #   the ledger_sync documented "sync completed with findings; the new
 #   ledger is still written" convention), cure --selftest, erasure
 #   --selftest, no-arg probe FAIL-LOUD rc=2;
-#   (3) zero-hardcoding proof — an empty-directory cw.sh copy routes scan4
+#   (3) zero-hardcoding proof - an empty-directory cw.sh copy routes scan4
 #   to rc=9 (missing target script), proving repo-root-relative routing;
-#   (4) bash 3.2 compatibility — /bin/bash -n syntax check.
+#   (4) bash 3.2 compatibility - /bin/bash -n syntax check.
 #
 # Interface.  bash tests/test_cw_entry.sh (no arguments); registered as
 #   the t_cw_entry lane of tests/run_tests.sh; the expect_rc / expect_grep /
@@ -49,7 +49,7 @@ expect_rc() {  # $1=description $2=expected rc $3=observed rc
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — expected rc=$2, observed rc=${3:-<empty>}" >&2
+    echo "FAIL: $1 - expected rc=$2, observed rc=${3:-<empty>}" >&2
   fi
 }
 
@@ -58,7 +58,7 @@ expect_grep() {  # $1=description $2=expected hit count $3=observed hit count
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — expected $2 hits, observed ${3:-<empty>}" >&2
+    echo "FAIL: $1 - expected $2 hits, observed ${3:-<empty>}" >&2
   fi
 }
 
@@ -67,7 +67,7 @@ expect_file_nonempty() {  # $1=description $2=path
     PASS=$((PASS + 1))
   else
     FAIL=$((FAIL + 1))
-    echo "FAIL: $1 — file missing or empty: $2" >&2
+    echo "FAIL: $1 - file missing or empty: $2" >&2
   fi
 }
 

@@ -25,7 +25,7 @@ Dependencies.  Python 3 standard library only; subprocess drives the real
 Evidence.  Six checks: (1) --selftest rc=0 with the SYNC-SELFTEST PASS
   frozen marker; (2) --help rc=0 (the usage face); (3) --bogus=2;
   (4) a missing --map file =9; (5) the live plan face read-only IN-SYNC
-  (rc=0, VERDICT IN-SYNC, map md5 unchanged, count label == entries) —
+  (rc=0, VERDICT IN-SYNC, map md5 unchanged, count label == entries) -
   the standing post-sync contract; (6) a tmp end-to-end arc: plan exits 1
   pending with zero bytes written, --apply writes once, a second --apply
   is a byte-identical no-op.

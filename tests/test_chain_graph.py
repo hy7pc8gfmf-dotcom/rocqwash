@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_chain_graph.py — self-test for tools/chain_graph.py (tests/).
+"""test_chain_graph.py - self-test for tools/chain_graph.py (tests/).
 
     Purpose.  Checks the multi-ledger merge chain-root graph tool in seven
       sections: selftest; dual-shape merge (`records` shell × bare dict);
@@ -13,7 +13,7 @@
     Interface.  python3 tests/test_chain_graph.py (no arguments); drives
       `tools/chain_graph.py` via subprocess with `--selftest`, `--json`,
       `--md`, `--top`, and positional ledger paths; prints `[n/7] <name>
-      OK — <note>` per section and the `TEST-CHAIN-GRAPH PASS` token.
+      OK - <note>` per section and the `TEST-CHAIN-GRAPH PASS` token.
 
     Dependencies.  Python 3 standard library only (importlib.util, io, json,
       os, shutil, subprocess, sys, tempfile); `tools/chain_graph.py` resolved
@@ -208,7 +208,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/7] %-14s OK — %s" % (n, name, note))
+            print("  [%d/7] %-14s OK - %s" % (n, name, note))
         print("TEST-CHAIN-GRAPH PASS: 7/7 sections pass")
         return 0
     except AssertionError as e:

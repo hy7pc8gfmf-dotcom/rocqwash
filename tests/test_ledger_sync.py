@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_ledger_sync.py — self-test for tools/ledger_sync.py (tests/).
+"""test_ledger_sync.py - self-test for tools/ledger_sync.py (tests/).
 
     Purpose.  Self-test for the probe-records-to-status-ledger merge sync,
       ten sections: (1) tool selftest, thirteen checks; (2) the CLEAN full
-      chain — zero findings exit 0 (`SYNC-CLEAN`), `UNPROBED` promoted
+      chain - zero findings exit 0 (`SYNC-CLEAN`), `UNPROBED` promoted
       rc0 -> `WASHABLE` / rc1 -> `DRIFT-BLOCKED` row by row, full-field
       probe records consumed directly; (3) E1 dedup; (4) E3 ghosts;
       (5) special tags (`probe:timeout` / `probe:no-src`); (6) NO-MD5;
@@ -14,7 +14,7 @@
 
     Interface.  python3 tests/test_ledger_sync.py (no arguments); drives
       `tools/ledger_sync.py` via subprocess (`--selftest`, `--probe`,
-      `--ledger`, `--out`, `--report`); prints `[n/10] <name> OK — <note>`
+      `--ledger`, `--out`, `--report`); prints `[n/10] <name> OK - <note>`
       per section and the `TEST-LEDGER-SYNC PASS` token.
 
     Dependencies.  Python 3 standard library only (importlib.util, io, json,
@@ -257,7 +257,7 @@ def sec9_items_shell_and_meta(tmp):
     assert "E3-GHOST" not in out_txt, "shell keys misread as probe names would raise phantom ghosts (the pre-v2.1 defect)"
     _, rows = read_rows(out)
     assert rows[0]["状态"] == "WASHABLE" and rows[0]["备注"] == "probe:rc0", rows[0]
-    # 9b: bare-dict form with batch_meta sibling — meta skipped loudly,
+    # 9b: bare-dict form with batch_meta sibling - meta skipped loudly,
     # zero phantom ghost, record synced
     tsv = wf(os.path.join(tmp, "t9b.tsv"),
              "件名\t行数\tmd5\tRED\t状态\t备注\n"
@@ -277,7 +277,7 @@ def sec9_items_shell_and_meta(tmp):
     assert acc["meta_skipped"] == ["batch_meta"], acc.get("meta_skipped")
     _, rows = read_rows(out)
     assert rows[0]["状态"] == "WASHABLE", rows[0]
-    # 9c: bare-dict all-meta (zero records) — fail-loud rc2, no output
+    # 9c: bare-dict all-meta (zero records) - fail-loud rc2, no output
     probe = wf(os.path.join(tmp, "all_meta.json"),
                json.dumps({"schema": "x/1", "batch_meta": {"seat": "W9"}}))
     out = os.path.join(tmp, "t9cout.tsv")
@@ -343,7 +343,7 @@ def main():
         for name, fn in secs:
             note = fn()
             n += 1
-            print("  [%d/10] %-12s OK — %s" % (n, name, note))
+            print("  [%d/10] %-12s OK - %s" % (n, name, note))
         print("TEST-LEDGER-SYNC PASS: 10/10 sections pass")
         return 0
     except AssertionError as e:
