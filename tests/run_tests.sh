@@ -1307,8 +1307,10 @@ for c in $CASES; do
     else
       FAIL=$((FAIL + 1)); REDS="$REDS $c"
       printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$TOTAL" "$NCASES" "$c" "$rc"
-      echo "-------- $c output (first 40 lines) --------"
-      sed -n '1,40p' "$LOG"
+      echo "-------- $c output (first 120 lines) --------"
+      sed -n '1,120p' "$LOG"
+      echo "-------- $c FAIL-detail lines --------"
+      grep -nE 'FAIL|RED|Error|Traceback' "$LOG" | head -60
       echo "-------- $c output (last 20 lines) --------"
       tail -20 "$LOG"
       echo "------------------------------------"
