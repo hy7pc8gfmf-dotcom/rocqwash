@@ -37,7 +37,7 @@ Exit-codes.  0 green (selftest pass, --help, stdin end of file); 1 selftest
 #
 # Default deny: the network and heavy capabilities (sentinel_status,
 #   net_probe, ci_triage, pushci_status, claim_watch, source_fetch,
-#   release_chain) fail until ROCWASH_MCP_ALLOW_NET=1; a failed tool
+#   release_chain) fail until ROCQWASH_MCP_ALLOW_NET=1; a failed tool
 #   result names that variable.
 # Credential zero contact: no credential store, token file or netrc path
 #   is read; child stdout and stderr are captured, never merged into the
@@ -248,9 +248,17 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # error result), plus the usage-audit registration increment (one
 # read-only sticky-consumption face over the landed
 # tools/usage_audit.py: the receipt/workflow word-face, not-applicable
-# section, live-roster, five-scenario, and stickiness audit; zero
-# network, ungated).
-SELFTEST_ROSTER_COUNT = 69
+# section, live-roster, six-scenario, and stickiness audit; zero
+# network, ungated), plus the net-diag registration increment (one
+# net-gated face of four modes over the landed tools/net_diag.py:
+# diagnose (the three-lane typed verdict: healthy / dead-pin /
+# bridge-hijacked / probe-masked / deep-window) and pool are the network
+# faces (default deny), prescribe is the offline pure decision tree, and
+# repin is the controlled hosts/git repair carrying the mode-scoped
+# elicitation strategy (identifierParam target_ip, modes ["repin"] - the
+# other modes release without a challenge); a roster change re-freezes
+# this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
+SELFTEST_ROSTER_COUNT = 70
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -3986,7 +3994,7 @@ TOOL_SPECS = [
     # dispatch-law consumption audit of receipts and workflow markdown --
     # the mcp__rocqwash__ word-face hits, the law-2 not-applicable
     # registration sections, the live-roster classification, the
-    # five-scenario coverage table, and the stickiness four propositions;
+    # six-scenario coverage table, and the stickiness four propositions;
     # zero network, the only write is the caller-named --json path)
     {
         "name": "usage_audit",
@@ -4013,14 +4021,96 @@ TOOL_SPECS = [
             "word-face hit, counting the not-applicable registration "
             "sections (dispatch law 2), classifying every hit against the "
             "live roster (TOOL_SPECS AST joined with docs/census-tools.json), "
-            "rendering the five-scenario coverage report (frozen groups "
-            "A-E, per group the hit faces and the missing faces), and "
+            "rendering the six-scenario coverage report (frozen groups "
+            "A-F, per group the hit faces and the missing faces), and "
             "checking the stickiness four propositions (the exp_append "
             "ledger line with its actor and batch values).  Unknown faces, "
             "stale scenario-table names, and unreadable scan files are "
             "loud RED rows in the report, never a silent skip.  Zero "
             "network; the only write is the caller-named --json path."
         ),
+    },
+    # ---- the net-diag registration increment (one net-gated face of
+    # four modes over the landed tools/net_diag.py: diagnose walks the
+    # three independent probe lanes and answers one typed verdict family
+    # (healthy / dead-pin / bridge-hijacked / probe-masked / deep-window,
+    # the rocqwash-net-ops discriminant); prescribe is the offline pure
+    # decision tree; pool reports the candidate hot/cold table; repin is
+    # the controlled hosts/git repair and the only write mode - its
+    # elicitation strategy is mode-scoped (modes ["repin"], modeParam
+    # "action"), so diagnose/pool/prescribe release without a challenge)
+    {
+        "name": "net_diag",
+        "kind": "cli",
+        "cli": os.path.join("tools", "net_diag.py"),
+        "net_gated": True,
+        "fixed_args": [],
+        "arg_map": (
+            ("action", "--action"),
+            ("symptom", "--symptom"),
+            ("host", "--host"),
+            ("target_ip", "--target-ip"),
+            ("confirm_ip", "--confirm-ip"),
+            ("pool", "--pool"),
+            ("unset_pin", "--unset-pin"),
+            ("skip_flush", "--skip-flush"),
+            ("json_out", "--json"),
+        ),
+        "schema": _object_schema(
+            {
+                "action": {"type": "string", "enum": ["diagnose", "prescribe", "pool", "repin"], "description": "MODE KEY: diagnose (three probe lanes, one typed verdict family healthy/dead-pin/bridge-hijacked/probe-masked/deep-window), prescribe (offline pure decision tree, zero network), pool (candidate hot/cold report), repin (the controlled repair: hosts pin + git curloptResolve + flushdns)"},
+                "symptom": {"type": "string", "description": "prescribe input: a verdict family (healthy/dead-pin/bridge-hijacked/probe-masked/deep-window) or mirror-lag (points at _feed_mirror_rocqwash.py) or waf-offnet; unknown families are the CLI usage exit 2; CLI flag --symptom"},
+                "host": {"type": "string", "description": "target host (default github.com); CLI flag --host"},
+                "target_ip": {"type": "string", "description": "repin: the IP literal to pin - the elicitation identifierParam; the challenge releases only on this value verbatim (and the CLI demands the same via confirm_ip); CLI flag --target-ip"},
+                "confirm_ip": {"type": "string", "description": "repin: must equal target_ip verbatim (the CLI-side twin of the server release law; CONFIRM-MISSING/CONFIRM-MISMATCH typed refusals before any write); CLI flag --confirm-ip"},
+                "pool": {"type": "string", "description": "pool mode: comma separated candidate IPs overriding env ROCWASH_NET_POOL for this call; CLI flag --pool"},
+                "unset_pin": {"type": "boolean", "description": "repin: remove the hosts marker block and unset the git key instead of pinning; CLI flag --unset-pin"},
+                "skip_flush": {"type": "boolean", "description": "repin: skip the ipconfig /flushdns leg (audited as flushdns-skipped); CLI flag --skip-flush"},
+                "json_out": {"type": "string", "description": "mirror the report JSON to this caller-owned path; CLI flag --json"},
+            },
+            required=["action"],
+        ),
+        "description": (
+            "Network self-diagnosis with controlled repair (tools/net_diag.py, "
+            "schemas rocqwash-net-diag-*/1). diagnose walks three independent "
+            "probe lanes - git ls-remote after reading the real global "
+            "insteadOf table (a file:// mirror rewrite is the bridge-hijack "
+            "signature) with GIT_CONFIG_GLOBAL/SYSTEM scrubbed from the "
+            "child env for the direct face, curl --resolve over the candidate "
+            "pool, and PowerShell Invoke-WebRequest whose .NET stack reads "
+            "the real hosts file - and answers one typed verdict family "
+            "(healthy / dead-pin / bridge-hijacked / probe-masked / "
+            "deep-window) with the matching prescription; prescribe is the "
+            "offline pure decision tree (dead-pin self-heals via repin "
+            "steps; deep-window waits; bridge-hijacked points at the "
+            "insteadOf table; mirror-lag points at _feed_mirror_rocqwash.py; "
+            "waf-offnet leaves the machine); pool reports the candidate "
+            "table hot/cold (env ROCWASH_NET_POOL overrides the built-in "
+            "GitHub front-end array); repin is the controlled repair: the "
+            "hosts marker block written under env ROCWASH_HOSTS_PATH "
+            "(default the platform hosts path; EACCES is the typed "
+            "HOSTS-EACCES guidance - platform elevation stays the "
+            "environment's responsibility), the git "
+            "http.<origin>.curloptResolve set/unset under env "
+            "ROCWASH_GIT_CONFIG (default git --global), and ipconfig "
+            "/flushdns (skip_flush to omit), every action audited as one "
+            "JSONL fact line at env ROCWASH_NET_LOG.  Default deny: the "
+            "diagnose and pool faces are the network faces; requires "
+            "ROCQWASH_MCP_ALLOW_NET=1.  Elicitation: the repin mode carries "
+            "the strategy with identifierParam target_ip (challenge - "
+            "response, the identifier verbatim); diagnose/pool/prescribe "
+            "calls are mode-scoped outside the challenge."
+        ),
+        "elicitation": {
+            "identifierParam": "target_ip",
+            "message": (
+                "net_diag repin writes a hosts pin and a git curloptResolve "
+                "for the target IP (a system-level repair). Confirm the "
+                "target IP of this run before release."
+            ),
+            "modes": ["repin"],
+            "modeParam": "action",
+        },
     },
 ]
 
@@ -4038,9 +4128,10 @@ _TYPE_CHECKS = {
 
 # ---- protocol elicitation (M-U8..U10) ----
 #
-# Seven write-bearing faces (registry_fix, registry_regen,
+# Eight write-bearing faces (registry_fix, registry_regen,
 # ai_flavor_apply_plan, release_chain, source_fetch, uplink_verify,
-# pushci_status) declare an elicitation strategy {identifierParam,
+# pushci_status, and the mode-scoped eighth net_diag) declare an
+# elicitation strategy {identifierParam,
 # message} in their spec.  A tools/call to a strategy face is a
 # challenge - response pair: the first call without both control fields
 # confirm_token/confirm_identifier is answered with the structured
@@ -4050,6 +4141,10 @@ _TYPE_CHECKS = {
 # identifierParam value releases the original call (outcome confirmed);
 # an unknown or expired nonce, or a non-verbatim identifier, is the
 # typed ELICITATION-REFUSED error result (outcome refused-mismatch).
+# The net_diag strategy is mode-scoped: it carries modes ["repin"] with
+# modeParam "action", so only the repin calls are challenged and the
+# diagnose/pool/prescribe calls release without one; the standing seven
+# carry no "modes" key, which keeps the whole face gated as before.
 # The nonce is single use, binds the exact (tool, arguments) pair via
 # the canonical args digest, and lives 300 s (ELICITATION_TTL_S); a
 # repeat challenge of the same arguments inside the TTL is idempotent
@@ -4242,6 +4337,14 @@ def _elicitation_gate(msg_id, name, spec, arguments):
     (a confirmation that fails the release law)."""
     strategy = spec.get("elicitation")
     if strategy is None or not isinstance(arguments, dict):
+        return None
+    # Mode-scoped strategies (the net_diag registration increment): the
+    # challenge law rides only the named modes of the face; a call whose
+    # modeParam value is outside the strategy's modes is released without
+    # a challenge.  The standing seven strategies carry no "modes" key,
+    # which keeps every call of those faces gated exactly as before.
+    modes = strategy.get("modes")
+    if modes and arguments.get(strategy.get("modeParam", "action")) not in modes:
         return None
     token = arguments.pop("confirm_token", None)
     identifier = arguments.pop("confirm_identifier", None)
@@ -4736,7 +4839,8 @@ def _selftest():
     exp_list, exp_get, memory_list, memory_get, plus the M-U async-task
     registration increment of four: tasks_create, tasks_status,
     tasks_cancel, tasks_result, plus the usage-audit registration
-    increment of one: usage_audit), the
+    increment of one: usage_audit, plus the net-diag registration
+    increment of one: net_diag), the
     same freeze discipline as EXPECTED_TOOLS in tests/t_mcp_face.py; a
     roster change re-freezes both.
     """
@@ -5255,8 +5359,9 @@ def _selftest():
     )
 
     # V10 elicitation vectors (M-U8..U10, offline, in process, zero
-    # writes, zero sockets): the strategy-declaration law over the seven
-    # gated faces, plus the release-law walk over the challenge store
+    # writes, zero sockets): the strategy-declaration law over the eight
+    # gated faces (the standing seven plus the mode-scoped net_diag),
+    # plus the release-law walk over the challenge store
     # with a fabricated spec and a fixed clock.  The store is module
     # state, so the walk runs under a cleared-and-restored regime (the
     # V5b env-block pattern) and the audit writer is never invoked (the
@@ -5268,17 +5373,23 @@ def _selftest():
         == sorted([
             "registry_fix", "registry_regen", "ai_flavor_apply_plan",
             "pushci_status", "source_fetch", "release_chain",
-            "uplink_verify",
+            "uplink_verify", "net_diag",
         ]),
-        "the elicitation strategy face set drifted from the frozen seven",
+        "the elicitation strategy face set drifted from the frozen eight",
     )
     for spec in gated:
         strategy = spec["elicitation"]
+        modes = strategy.get("modes")
         shape_ok = (
             isinstance(strategy, dict)
             and strategy.get("identifierParam") in spec["schema"]["properties"]
             and isinstance(strategy.get("message"), str)
             and strategy["message"]
+            and (not modes
+                 or (isinstance(modes, list) and modes
+                     and all(isinstance(m, str) for m in modes)
+                     and strategy.get("modeParam")
+                     in spec["schema"]["properties"]))
         )
         check(
             "V10 strategy {0}".format(spec["name"]),

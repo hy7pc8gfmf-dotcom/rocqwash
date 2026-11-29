@@ -1,12 +1,11 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-29T00:07:48Z",
+  "generated_at_utc": "2026-11-29T17:03:39Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
-  "tools_dir": "tools",
-  "git_head_recorded": "2b12bbf (stickiness increment rebased onto this live main base, generated on the branch tree, zero network; prior generation rode the uncommitted increment tree and had parked an align-usage essay in this field, cured at the stickiness landing 20261129)",
-  "py_files_censused": 84,
+  "tools_dir": "D:/ComplexAnalysis/_wt_netops/tools",
+  "git_head_recorded": "8dcb9496f354a2fe548f245aadc13d6edf230f97",
+  "py_files_censused": 85,
   "non_py_files_present": [
-   "__pycache__",
    "_abl1_4b_compile.py.zh.md",
    "_gen_fin_mac.py.zh.md",
    "_http_backoff.py.zh.md",
@@ -27,11 +26,11 @@
    "vacgen_env_note.md.zh.md"
   ],
   "summary": {
-   "with_argparse": 82,
+   "with_argparse": 83,
    "with_subcommands": 2,
    "zero_network": 68,
-   "needs_special_environment": 45,
-   "invocation_reconstructed": 82,
+   "needs_special_environment": 46,
+   "invocation_reconstructed": 83,
    "invocation_usage_string": 0,
    "invocation_not_reconstructed": 2,
    "syntax_errors": 0
@@ -114,15 +113,15 @@
   },
   {
    "name": "_gen_fin_mac.py",
-   "bytes": 9774,
-   "sha256": "1eff2bff3fb76db7abb55ab447c9237f9c98cbe9352d722fa1880ce726da9dd2",
+   "bytes": 9760,
+   "sha256": "40a877289262396e76032f88aec82d89960cc230c55b74b951f2a685afde7346",
    "lines": 166,
    "underscore_prefix": true,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 24,
-    "head": "_gen_fin_mac.py — Mac adaptation generator for the censusFIN probe template (S-series\nProp-elimination effort · toolchain Mac-adaptation lane).\nPurpose.  Emit the Mac-form censusFIN probe triple from a source .v module: the probe skeleton\n  (statement-name list → named transparent aliases → single-command multi-name Separate\n  Extraction), the manifest, and the guard-wrapped fire driver. Lineage\n  censusFIN/SortAlive_Probe_FIN1640.v — the SortAlive __-census check: statement names →\n  named aliases → one-command Separate Extraction (per-command output reset is\n  last-write-wins, so multi-targe"
+    "head": "_gen_fin_mac.py - Mac adaptation generator for the censusFIN probe template (S-series\nProp-elimination effort · toolchain Mac-adaptation lane).\nPurpose.  Emit the Mac-form censusFIN probe triple from a source .v module: the probe skeleton\n  (statement-name list → named transparent aliases → single-command multi-name Separate\n  Extraction), the manifest, and the guard-wrapped fire driver. Lineage\n  censusFIN/SortAlive_Probe_FIN1640.v - the SortAlive __-census check: statement names →\n  named aliases → one-command Separate Extraction (per-command output reset is\n  last-write-wins, so multi-targe"
    },
    "argparse": {
     "imported": true,
@@ -265,15 +264,15 @@
   },
   {
    "name": "_http_backoff.py",
-   "bytes": 5755,
-   "sha256": "6f6533850652b7bedd7d206d4334f76aa878a7e16cbb395332ccb7f2bac33727",
+   "bytes": 5753,
+   "sha256": "bc22f969226d981f6357b64c79b3a7604f0a14bd7d753234493d5b063570b172",
    "lines": 126,
    "underscore_prefix": true,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 27,
-    "head": "_http_backoff.py — shared HTTP rate-limit backoff helper for the three\nretrying tools (rocqwash tools/, v37 resilience layer).\n\nPurpose.  The retry-status judgment, the exponential-backoff delay table and\n  the Retry-After header parser live here once and are imported by\n  `tools/ci_triage.py`, `tools/pushci.py` and `tools/cw_sentinel.py`, so the\n  three inline copies cannot drift again.  Pure functions only: zero IO, zero\n  wall clock, zero randomness; identical arguments give identical results;\n  --selftest pins the frozen vectors.\nInterface.  Module import, not a CLI (tools/ is a flat direc"
+    "head": "_http_backoff.py - shared HTTP rate-limit backoff helper for the three\nretrying tools (rocqwash tools/, v37 resilience layer).\n\nPurpose.  The retry-status judgment, the exponential-backoff delay table and\n  the Retry-After header parser live here once and are imported by\n  `tools/ci_triage.py`, `tools/pushci.py` and `tools/cw_sentinel.py`, so the\n  three inline copies cannot drift again.  Pure functions only: zero IO, zero\n  wall clock, zero randomness; identical arguments give identical results;\n  --selftest pins the frozen vectors.\nInterface.  Module import, not a CLI (tools/ is a flat direc"
    },
    "argparse": {
     "imported": false,
@@ -2761,15 +2760,15 @@
   },
   {
    "name": "chain_graph.py",
-   "bytes": 14854,
-   "sha256": "ede0ea1ee8399b0614e25516052d952cc745c56facfa4d5a805c29fae50d1889",
+   "bytes": 14838,
+   "sha256": "52e3230865cf8ec8ac3097eb0e48038e112271f030d063f084a6465385d0568a",
    "lines": 335,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 29,
-    "head": "chain_graph.py — merge probe ledgers into a chain-root graph and a top list (rocqwash tools/).\n\nPurpose.  Merges N probe ledgers (argv order = merge order; the\n  `rocqwash-probe-ledger/1` \"records\" shell from `probe_engine` and the bare\n  {name: record} dict form are both accepted) and emits: (1) the union merge\n  — later batches override earlier records on duplicate keys, every record\n  accumulating its full `batches` label history (label = file name minus\n  .json, duplicates suffixed numerically); (2) missing-library extraction —\n  the record's `missing` field when present, else the regex\n  "
+    "head": "chain_graph.py - merge probe ledgers into a chain-root graph and a top list (rocqwash tools/).\n\nPurpose.  Merges N probe ledgers (argv order = merge order; the\n  `rocqwash-probe-ledger/1` \"records\" shell from `probe_engine` and the bare\n  {name: record} dict form are both accepted) and emits: (1) the union merge\n  - later batches override earlier records on duplicate keys, every record\n  accumulating its full `batches` label history (label = file name minus\n  .json, duplicates suffixed numerically); (2) missing-library extraction -\n  the record's `missing` field when present, else the regex\n  "
    },
    "argparse": {
     "imported": true,
@@ -2872,8 +2871,8 @@
   },
   {
    "name": "ci_triage.py",
-   "bytes": 128855,
-   "sha256": "6be3655274d60e8061dda91dfc78fb83d45e76e119d2b3b6c8ef27392828cc2b",
+   "bytes": 128842,
+   "sha256": "922a639a934da7936458af97b0878d56dac9057a1b52d72ea26d02ecbb5da66b",
    "lines": 2318,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -2885,7 +2884,7 @@
    "argparse": {
     "imported": true,
     "parser_descriptions": [
-     "CI failing-build triage tool — step-level table plus the five-family taxonomy with the all-passing state, prescribed actions, and an optional duration baseline comparison"
+     "CI failing-build triage tool - step-level table plus the five-family taxonomy with the all-passing state, prescribed actions, and an optional duration baseline comparison"
     ],
     "add_argument": [
      {
@@ -2934,7 +2933,7 @@
       ],
       "kwargs": {
        "action": "store_true",
-       "help": "disable dump-line filtering (cyan script echo [36;1m and ##[group] lines enter evidence and criteria verbatim — the review-ledger evidence trap re-forms as-is; filtering is on by default; a run-level loud note is emitted)"
+       "help": "disable dump-line filtering (cyan script echo [36;1m and ##[group] lines enter evidence and criteria verbatim - the review-ledger evidence trap re-forms as-is; filtering is on by default; a run-level loud note is emitted)"
       }
      },
      {
@@ -3712,15 +3711,15 @@
   },
   {
    "name": "cw_doctor.py",
-   "bytes": 59813,
-   "sha256": "ebf4336d00c6bad74e73465d6a022612cb54da532ea5f0e740ce5ccf2365d204",
+   "bytes": 59775,
+   "sha256": "bc27a466b6e8a13fcca57aa7be9a89a7e9868be088bd65f0bfb58c92c54fc307",
    "lines": 1188,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 26,
-    "head": "cw_doctor.py — aggregate health doctor: four-domain rollup (rocqwash tools/).\n\nPurpose.  One-shot overall health assessment: orchestrates the existing\n  per-domain tools over four domains by subprocess (write orchestration,\n  never re-implementation; a tool failure or malformed report is\n  fail-loud; zero new engines) and aggregates them into an overall\n  health score 0-100, a per-domain verdict, and an advice list.  The\n  domain scoring, score formula, advice table, injector contract,\n  determinism rules, and exit-code detail are specified in the extended\n  contract below the header.\nInterfac"
+    "head": "cw_doctor.py - aggregate health doctor: four-domain rollup (rocqwash tools/).\n\nPurpose.  One-shot overall health assessment: orchestrates the existing\n  per-domain tools over four domains by subprocess (write orchestration,\n  never re-implementation; a tool failure or malformed report is\n  fail-loud; zero new engines) and aggregates them into an overall\n  health score 0-100, a per-domain verdict, and an advice list.  The\n  domain scoring, score formula, advice table, injector contract,\n  determinism rules, and exit-code detail are specified in the extended\n  contract below the header.\nInterfac"
    },
    "argparse": {
     "imported": true,
@@ -3986,8 +3985,8 @@
   },
   {
    "name": "cw_sentinel.py",
-   "bytes": 139143,
-   "sha256": "4172a9fc2f639197d8359fef49f3bab891deeb9226218da0b33c34d7963f2679",
+   "bytes": 139139,
+   "sha256": "f19e091ac9eb2760f11b3d362f69fee7529a891922fcb2b84b0014a4eb39a34b",
    "lines": 2589,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -4384,15 +4383,15 @@
   },
   {
    "name": "doc_lint.py",
-   "bytes": 69976,
-   "sha256": "2f0a2b7a469c533e3a8a4addfc8259772a5743a08de4ff4c28a50217a371d3f3",
+   "bytes": 69900,
+   "sha256": "672866d56707db706a94e38d9de4b446750bd420233cb9c5fcedcf78b3bdb8a8",
    "lines": 1440,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 22,
-    "head": "doc_lint.py — the docs-vs-implementation consistency three-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).\nPurpose.  Runs the three checks (purely local, zero network, zero\n  compiles, stdlib only, zero new engines — every parsing rule anchored\n  to the current on-disk lines) and reports whether the documentation\n  and the implementation agree.  Read-only by construction: nothing is\n  ever written into the audited repository.\nInterface.  python3 tools/doc_lint.py [--repo DIR] [--json OUT]\n  [--help-cap N] | --selftest.  Report schema rocqwash-do"
+    "head": "doc_lint.py - the docs-vs-implementation consistency three-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).\nPurpose.  Runs the three checks (purely local, zero network, zero\n  compiles, stdlib only, zero new engines - every parsing rule anchored\n  to the current on-disk lines) and reports whether the documentation\n  and the implementation agree.  Read-only by construction: nothing is\n  ever written into the audited repository.\nInterface.  python3 tools/doc_lint.py [--repo DIR] [--json OUT]\n  [--help-cap N] | --selftest.  Report schema rocqwash-do"
    },
    "argparse": {
     "imported": true,
@@ -6223,8 +6222,8 @@
   },
   {
    "name": "jargon_apply.py",
-   "bytes": 51870,
-   "sha256": "f53948e16237e76ec0784e9b26b0e193650f3ebb24692b56d6cf79f5ee155c8b",
+   "bytes": 51868,
+   "sha256": "17f680bc68f5ceb55a4f6a220804e44a37fb4e191c2a12edd9808c6f701d0065",
    "lines": 1166,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -7315,15 +7314,15 @@
   },
   {
    "name": "ledger_sync.py",
-   "bytes": 26938,
-   "sha256": "7b8769dd3eaa592663374499a72cccdb1cd8cbec0fea8c20dab7a05ec70272a5",
+   "bytes": 26910,
+   "sha256": "b7151a418fb7f920b364f0746c34e6fc688e59902b07422caed5170e3cbb0951",
    "lines": 549,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 29,
-    "head": "ledger_sync.py — probe-ledger x status-ledger TSV merge synchronizer (rocqwash tools/).\n\nPurpose.  Merges a probe ledger (the `rocqwash-probe-ledger/1` \"records\"\n  shell from `probe_engine`, a freeze-ledger `items` shell, or a bare\n  {name: record} dict) into a status-ledger TSV (the `件名`/`行数`/`md5`/\n  `RED`/`状态`/`备注` column family) row by row and writes the new\n  status-ledger TSV.  Five mechanisms, every finding reported loudly and\n  counted, none silently dropped: E1 dedup, E3 ghost, MD5-DRIFT, NO-MD5,\n  GEN-DIVERGENCE (per-mechanism contract in the comment block below).\n\nInterface.  python"
+    "head": "ledger_sync.py - probe-ledger x status-ledger TSV merge synchronizer (rocqwash tools/).\n\nPurpose.  Merges a probe ledger (the `rocqwash-probe-ledger/1` \"records\"\n  shell from `probe_engine`, a freeze-ledger `items` shell, or a bare\n  {name: record} dict) into a status-ledger TSV (the `件名`/`行数`/`md5`/\n  `RED`/`状态`/`备注` column family) row by row and writes the new\n  status-ledger TSV.  Five mechanisms, every finding reported loudly and\n  counted, none silently dropped: E1 dedup, E3 ghost, MD5-DRIFT, NO-MD5,\n  GEN-DIVERGENCE (per-mechanism contract in the comment block below).\n\nInterface.  python"
    },
    "argparse": {
     "imported": true,
@@ -7435,9 +7434,9 @@
   },
   {
    "name": "mcp_server.py",
-   "bytes": 329368,
-   "sha256": "ea49598fc1bdafc094ec1a73fab7cb4e0b15564ab3b96586713c1249e3a63b5f",
-   "lines": 6774,
+   "bytes": 336971,
+   "sha256": "953e9d89e2f6076aaffa87af0aa36577198159c35b802f1ece7377a56b96682e",
+   "lines": 6885,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -7543,11 +7542,19 @@
     "adjacent_imports": [],
     "literal_face": [
      {
+      "token": "curl_subprocess",
+      "count": 1
+     },
+     {
+      "token": "github_com",
+      "count": 1
+     },
+     {
       "token": "https_url",
       "count": 4
      }
     ],
-    "subprocess_bridge_suspect": false,
+    "subprocess_bridge_suspect": true,
     "zero_network": false,
     "git_subprocess_network_face": {
      "present": false,
@@ -7558,13 +7565,13 @@
     "markers": [
      {
       "kind": "env_rocwash",
-      "count": 41,
+      "count": 45,
       "samples": [
        "ROCWASH_COQCHK",
+       "ROCWASH_GIT_CONFIG",
        "ROCWASH_HOME",
-       "ROCWASH_LLM_",
-       "ROCWASH_MCP_ALLOW_NET",
-       "ROCWASH_MCP_HTTP_SMOKE"
+       "ROCWASH_HOSTS_PATH",
+       "ROCWASH_LLM_"
       ]
      },
      {
@@ -7731,6 +7738,220 @@
    },
    "invocation": {
     "form": "python tools/mutant_manifest.py [--library] [--module] [--families] [--out] [--selftest]",
+    "basis": "argparse-reconstructed"
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true
+  },
+  {
+   "name": "net_diag.py",
+   "bytes": 41311,
+   "sha256": "81b287c309b90cb62c88fa6d01ed6bb549b0e15ff60601fdba22066de1503e51",
+   "lines": 973,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 36,
+    "head": "net_diag.py - network self-diagnosis with controlled repair (rocqwash tools/).\n\nPurpose.  One face, four modes.  diagnose runs three independent probe lanes\n  against one host and answers one typed verdict family from the\n  rocqwash-net-ops discriminant table: healthy / dead-pin / bridge-hijacked /\n  probe-masked / deep-window.  The git lane reads the real global insteadOf\n  table first (a file:// mirror rewrite is the bridge-hijack signature) and\n  then runs git ls-remote with GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM scrubbed\n  from the child environment (the direct face).  The api lane walks the\n"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "network self-diagnosis with controlled repair"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--action"
+      ],
+      "kwargs": {
+       "dest": "action",
+       "choices": "<dynamic>",
+       "help": "the mode: diagnose (three lanes, one typed verdict family), prescribe (offline decision tree), pool (candidate hot/cold), repin (the controlled repair)"
+      }
+     },
+     {
+      "flags": [
+       "--symptom"
+      ],
+      "kwargs": {
+       "dest": "symptom",
+       "default": null,
+       "help": "prescribe input: a verdict family or mirror-lag / waf-offnet"
+      }
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "kwargs": {
+       "dest": "host",
+       "default": null,
+       "help": "target host (default github.com)"
+      }
+     },
+     {
+      "flags": [
+       "--target-ip"
+      ],
+      "kwargs": {
+       "dest": "target_ip",
+       "default": null,
+       "help": "repin: the IP literal to pin (the elicitation identifierParam twin)"
+      }
+     },
+     {
+      "flags": [
+       "--confirm-ip"
+      ],
+      "kwargs": {
+       "dest": "confirm_ip",
+       "default": null,
+       "help": "repin: must equal --target-ip verbatim (the CLI-side twin of the server release law)"
+      }
+     },
+     {
+      "flags": [
+       "--pool"
+      ],
+      "kwargs": {
+       "dest": "pool",
+       "default": null,
+       "help": "pool mode: comma separated candidate IPs (env ROCWASH_NET_POOL is the default source)"
+      }
+     },
+     {
+      "flags": [
+       "--unset-pin"
+      ],
+      "kwargs": {
+       "dest": "unset_pin",
+       "action": "store_true",
+       "help": "repin: remove the marker block and unset the git key instead of pinning"
+      }
+     },
+     {
+      "flags": [
+       "--skip-flush"
+      ],
+      "kwargs": {
+       "dest": "skip_flush",
+       "action": "store_true",
+       "help": "repin: skip the ipconfig /flushdns leg (audited)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "default": null,
+       "help": "mirror the report JSON to this caller-owned path"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "dest": "selftest",
+       "action": "store_true",
+       "help": "run the six frozen vectors on temporary paths (zero network, zero real files)"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--action",
+     "--symptom",
+     "--host",
+     "--target-ip",
+     "--confirm-ip",
+     "--pool",
+     "--unset-pin",
+     "--skip-flush",
+     "--json",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "contextlib",
+     "io",
+     "ipaddress",
+     "json",
+     "os",
+     "platform",
+     "re",
+     "shutil",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "time"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [
+     "ipaddress"
+    ],
+    "literal_face": [
+     {
+      "token": "curl_subprocess",
+      "count": 6
+     },
+     {
+      "token": "github_com",
+      "count": 5
+     },
+     {
+      "token": "https_url",
+      "count": 9
+     }
+    ],
+    "subprocess_bridge_suspect": true,
+    "zero_network": false,
+    "git_subprocess_network_face": {
+     "present": true,
+     "tokens": [
+      "ls-remote"
+     ]
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "env_rocwash",
+      "count": 14,
+      "samples": [
+       "ROCWASH_GIT_CONFIG",
+       "ROCWASH_HOSTS_PATH",
+       "ROCWASH_NET_LOG",
+       "ROCWASH_NET_POOL"
+      ]
+     },
+     {
+      "kind": "windows_guard",
+      "count": 5,
+      "samples": [
+       "Windows"
+      ]
+     }
+    ],
+    "needs_special_environment": true
+   },
+   "invocation": {
+    "form": "python tools/net_diag.py [--action] [--symptom] [--host] [--target-ip] [--confirm-ip] [--pool] [--unset-pin] [--skip-flush] [--json] [--selftest]",
     "basis": "argparse-reconstructed"
    },
    "selftest_flag": true,
@@ -8019,8 +8240,8 @@
   },
   {
    "name": "norm_lint.py",
-   "bytes": 45102,
-   "sha256": "cb3780e45d1781601f25ff81d414ba2ae9c7f4e6faab3536506e86fd18989450",
+   "bytes": 45094,
+   "sha256": "bc0f309700e51b29acd0cfa3769216816f90cbce7a27ad384fe9112e8c1b6365",
    "lines": 1121,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -8273,8 +8494,8 @@
   },
   {
    "name": "periscope.py",
-   "bytes": 76153,
-   "sha256": "6270f40a212286999f8b82b5e8df95a59a6506c394fc7f5ee999495c7e71855d",
+   "bytes": 76141,
+   "sha256": "4d12f76e53ae871d14f3fa1f48516f2997bde7c9e0300c953e47fdc2a8082b03",
    "lines": 1724,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -10132,15 +10353,15 @@
   },
   {
    "name": "registry_union.py",
-   "bytes": 42603,
-   "sha256": "50cde9b81465e98a5ce2340d8a2099d4282f9a41a09fd22d38fd0feeb4924f9c",
+   "bytes": 42601,
+   "sha256": "58d9250a2d3485be7631585f922f06e3d22094dabe18a4476a4b54dbfc61703e",
    "lines": 949,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 28,
-    "head": "registry_union.py — registry union tool for the order.txt/_CoqProject registry pair (rocqwash tools/)\n\nPurpose.  Rebuild the registry after a branch/main tail-append collision: both sides appended to\norder.txt/_CoqProject and a line-by-line merge is impossible.  The current main registry is the\nbase; branch lines truly unique against the merge-base are appended in branch order.  Uniqueness\nis judged against the merge-base, never against main: main-side rows sharing a key but carrying\na different anchor (the same-key-different-shape lineage trap) would be misjudged unique and\nre-inserted as col"
+    "head": "registry_union.py - registry union tool for the order.txt/_CoqProject registry pair (rocqwash tools/)\n\nPurpose.  Rebuild the registry after a branch/main tail-append collision: both sides appended to\norder.txt/_CoqProject and a line-by-line merge is impossible.  The current main registry is the\nbase; branch lines truly unique against the merge-base are appended in branch order.  Uniqueness\nis judged against the merge-base, never against main: main-side rows sharing a key but carrying\na different anchor (the same-key-different-shape lineage trap) would be misjudged unique and\nre-inserted as col"
    },
    "argparse": {
     "imported": true,
@@ -10567,15 +10788,15 @@
   },
   {
    "name": "render_events.py",
-   "bytes": 26759,
-   "sha256": "a32e66f1290a7840d408027a85a67899cd43c0d6ce06509c6865e6f595494721",
+   "bytes": 26757,
+   "sha256": "7cec74051b094cec52c8cac27189dbc45e14b024d19fe4b29802bbbe78991cc4",
    "lines": 578,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 30,
-    "head": "render_events.py — cw_sentinel JSONL event-stream renderer (markdown ledger + JSON summary).\n\nPurpose.  Render event streams into a deterministic markdown ledger plus a\n  `rocqwash-render-events/1` JSON summary; accepted input shapes: native\n  `rocqwash-sentinel-event/1` and any JSON-object-per-line stream (measured:\n  `rocqwash-exp/1` rows, bad_lines=0; missing kind `other`, family/action\n  `(none)`); a failing result is data, not a tool failure.\n\nInterface.  Exactly one input mode: `--events FILE.jsonl` (single file; line order\n  is stream order) or `--dir DIR` (all `*.jsonl` merged in filen"
+    "head": "render_events.py - cw_sentinel JSONL event-stream renderer (markdown ledger + JSON summary).\n\nPurpose.  Render event streams into a deterministic markdown ledger plus a\n  `rocqwash-render-events/1` JSON summary; accepted input shapes: native\n  `rocqwash-sentinel-event/1` and any JSON-object-per-line stream (measured:\n  `rocqwash-exp/1` rows, bad_lines=0; missing kind `other`, family/action\n  `(none)`); a failing result is data, not a tool failure.\n\nInterface.  Exactly one input mode: `--events FILE.jsonl` (single file; line order\n  is stream order) or `--dir DIR` (all `*.jsonl` merged in filen"
    },
    "argparse": {
     "imported": true,
@@ -10910,8 +11131,8 @@
   },
   {
    "name": "repair_weekly.py",
-   "bytes": 34095,
-   "sha256": "91ace94e54f56ddef348ba0a8a07c39666fb0eb069ed39b28d955938dc39a01b",
+   "bytes": 34093,
+   "sha256": "710cc3f52f8b9f116f1c0d0120a5b2a5a54c277a1643ead0d074341f70dc9889",
    "lines": 769,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -11892,8 +12113,8 @@
   },
   {
    "name": "select_audit.py",
-   "bytes": 32094,
-   "sha256": "6eb2dc81b25ffc66ef3d39ad3142cb511b343c934ebb2652c5bd3bc12ead06f3",
+   "bytes": 32090,
+   "sha256": "48ffe942186214892f89675016b01fb9a8483a4061d9f5f71d04913c8f10b116",
    "lines": 675,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -12843,15 +13064,15 @@
   },
   {
    "name": "toolchain_dyld_doctor.py",
-   "bytes": 26422,
-   "sha256": "b59409b49e28d4742fa37c54cdb0f05cf980478186e8879c46b2f4c74c2c0085",
+   "bytes": 26420,
+   "sha256": "f6e2c4e9c8abe708162e836e9e22a533c7174be3a15c8be6556cb3a80a343c9b",
    "lines": 542,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
     "lines": 29,
-    "head": "toolchain_dyld_doctor.py — dyld toolchain linkage-failure diagnostician (rocqwash tools/).\nPurpose.  Diagnoses dyld external-library breakage in the rocqworker binary; diagnose-only:\n  restore advice is printed, never executed (the restore action belongs to the operator).\n  Precedent: real CI compile jobs exiting 134 within seconds = rocqworker's hardcoded external\n  dylib references gone stale (machine-verified: libgmp.10.dylib moved away from\n  ConstructiveWorld/Live/toolchain/gmp/lib/; SKIP-only runs all passing pinned the environment,\n  not the content).  Steps: (1) parse every `otool -L` "
+    "head": "toolchain_dyld_doctor.py - dyld toolchain linkage-failure diagnostician (rocqwash tools/).\nPurpose.  Diagnoses dyld external-library breakage in the rocqworker binary; diagnose-only:\n  restore advice is printed, never executed (the restore action belongs to the operator).\n  Precedent: real CI compile jobs exiting 134 within seconds = rocqworker's hardcoded external\n  dylib references gone stale (machine-verified: libgmp.10.dylib moved away from\n  ConstructiveWorld/Live/toolchain/gmp/lib/; SKIP-only runs all passing pinned the environment,\n  not the content).  Steps: (1) parse every `otool -L` "
    },
    "argparse": {
     "imported": true,
@@ -13129,8 +13350,8 @@
   },
   {
    "name": "unclog.py",
-   "bytes": 103272,
-   "sha256": "89e376fa4b1b73817655ecd0f04301af62911232b91927a372c9e22e87681dd5",
+   "bytes": 103258,
+   "sha256": "d2972aef8c3f3cce005e59fc76120be0c4e4daf7a87f885d41c38d85571b3b4a",
    "lines": 1943,
    "underscore_prefix": false,
    "has_main_guard": true,
@@ -13277,7 +13498,7 @@
        "type": "<dynamic>",
        "default": 1,
        "metavar": "K",
-       "help": "the probe_engine --jobs parallelism passthrough (default 1 = file-by-file serial with zero drift; shared by --audit; with --guard given, K<=2 is advised for the thermal budget — the user decides)"
+       "help": "the probe_engine --jobs parallelism passthrough (default 1 = file-by-file serial with zero drift; shared by --audit; with --guard given, K<=2 is advised for the thermal budget - the user decides)"
       }
      },
      {
@@ -13800,9 +14021,9 @@
   },
   {
    "name": "usage_audit.py",
-   "bytes": 21574,
-   "sha256": "812283a3c8c1c37f5bcde2c67e4cccd0d2e1ad466ce32f6a6172b1fee555adb9",
-   "lines": 512,
+   "bytes": 21899,
+   "sha256": "6629783d5002430dd3ddad9ed7a271edd1fd8c387b892f5095c0a4c86ee20094",
+   "lines": 518,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
@@ -14503,8 +14724,8 @@
   },
   {
    "name": "wash_shape.py",
-   "bytes": 122719,
-   "sha256": "9fc1ac87d4c3f481876a855270b1d090d48b05b146877ac80944cd7210c5ffea",
+   "bytes": 122715,
+   "sha256": "a75da0887345c86ae60e9d649d0f036efe0054c61e70e1609a29b35a7909148d",
    "lines": 2501,
    "underscore_prefix": false,
    "has_main_guard": true,
