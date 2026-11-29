@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_recipe_enbig7_pw1.py — selftest for the recipe face
+"""test_recipe_enbig7_pw1.py - selftest for the recipe face
 recipes/ENBIG7_same_domain_collision_PW1.md (rocqwash tests/; five checks,
 precedent-anchored; check roster in the extended contract comment below).
 
@@ -8,9 +8,9 @@ Purpose.  Guard the ENBIG7 same-domain-collision recipe (PW1) in the tree:
   the recipe face must stay present with its precedent anchor word face
   complete, the collision-precursor machine check must keep failing a
   duplicate module claim, and the world base assertions must keep their
-  judgment on the private-world rebuild — a substituted world intercepted,
+  judgment on the private-world rebuild - a substituted world intercepted,
   a certified-generation world passing with the pass-through engine really
-  running — with the frozen engine md5 re-asserted against the registered
+  running - with the frozen engine md5 re-asserted against the registered
   value.
 
 Interface.  python3 -B tests/test_recipe_enbig7_pw1.py; suite lane
@@ -189,7 +189,7 @@ def main():
             print("TEST-RECIPE-PW1 FAIL: %d/%d failing" % (len(fails), len(checks)))
             return 1
         print("TEST-RECIPE-PW1 PASS: recipe anchors / precursor DUP-CROSS / skew "
-              "WDIFF interception / cured WORLD-BASE-OK / frozen collateral — all "
+              "WDIFF interception / cured WORLD-BASE-OK / frozen collateral - all "
               "five checks pass (lesson 3 of the five-lesson ledger: same-domain "
               "collision private-world rebuild PW1)")
         return 0

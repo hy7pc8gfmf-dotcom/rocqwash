@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_precedent_station.py — three-precedent acceptance station self-test (tests/).
+"""test_precedent_station.py - three-precedent acceptance station self-test (tests/).
 
     Purpose.  Drives `wrapper/precedent_station.py`, the acceptance station for
       the E7 carrier relay / R23 notation overload / E5 projection re-anchor
@@ -45,7 +45,7 @@ GATE4 = os.path.join(REPO, "verify", "gate4_comment_guard.py")
 NAMES_FROZEN_MD5 = "9e26c0db2c60ced3629a13a821bdf615"   # frozen value registered in the update ledger section three
 GATE4_FROZEN_MD5 = "3615027b14b63ce38d247da44957f145"   # frozen value registered in the update ledger section three
 
-HEADER = """(* precedent_station_fixture.v — 三判例验收站夹具（rocqwash tests/自造·零外部素材）。
+HEADER = """(* precedent_station_fixture.v - 三判例验收站夹具（rocqwash tests/自造·零外部素材）。
 
    Mission.  Exercise the three-precedent acceptance chain lightly (names+gate4).
    Dependencies.  Rocq standard library only.
@@ -112,7 +112,7 @@ def main():
                           + "\nLemma ps_fix_extra : forall x : Q, QleT x x.\n"
                             "Proof. intros x. apply Qle_refl.\nQed.\n")
 
-        # check 2: positive smoke — light chain steps 1-2 pass, station
+        # check 2: positive smoke - light chain steps 1-2 pass, station
         # account records the --knife name
         sj = os.path.join(tmp, "station_pos.json")
         p = run(["--cured", cured, "--baseline", baseline,
@@ -127,7 +127,7 @@ def main():
               and acc.get("steps", {}).get("gate4", {}).get("rc") == 0,
               "rc=%d acc=%s out=%s" % (p.returncode, json.dumps(acc)[:200], p.stdout[-300:]))
 
-        # check 3: negative — one extra statement sentence -> step 1 rc=2
+        # check 3: negative - one extra statement sentence -> step 1 rc=2
         # FAIL -> station exit 1 (the hard step wins; no short-circuit, the
         # step-2 account is still emitted)
         p = run(["--cured", cured_bad, "--baseline", baseline,
@@ -136,14 +136,14 @@ def main():
               and "①对表" in p.stdout and "②gate4" in p.stdout,
               "rc=%d out=%s" % (p.returncode, p.stdout[-300:]))
 
-        # check 4: REVIEW escalation — --gate4-length-cap 5 (the fixture
+        # check 4: REVIEW escalation - --gate4-length-cap 5 (the fixture
         # header is 9 lines, over the review-grade cap) -> exit 2
         p = run(["--cured", cured, "--baseline", baseline,
                  "--gate4-length-cap", "5"])
         check("REVIEW escalation exit2", p.returncode == 2 and "REVIEW" in p.stdout,
               "rc=%d out=%s" % (p.returncode, p.stdout[-300:]))
 
-        # check 5: gate7 shape — gate7 in the steps but --gate7-module
+        # check 5: gate7 shape - gate7 in the steps but --gate7-module
         # missing -> station-level usage error exit 2, zero steps opened;
         # module named but its .v file absent from the world tree ->
         # preflight exit 9, zero steps opened
@@ -157,12 +157,12 @@ def main():
               c5a and p.returncode == 9 and "①对表" not in p.stdout,
               "rc9=%d out=%s" % (p.returncode, p.stdout[-300:]))
 
-        # check 6: apply-face naming — unknown apply face refused, exit 2
+        # check 6: apply-face naming - unknown apply face refused, exit 2
         p = run(["--cured", cured, "--baseline", baseline, "--knife", "bogus-knife"])
         check("unknown apply face refused exit2", p.returncode == 2 and "未知刀面" in p.stdout,
               "rc=%d out=%s" % (p.returncode, p.stdout[-300:]))
 
-        # check 7: frozen side evidence — both canonical files' md5 equal the
+        # check 7: frozen side evidence - both canonical files' md5 equal the
         # registered frozen values (the station pin asserts the same source)
         check("frozen files zero-touch", md5_of(NAMES) == NAMES_FROZEN_MD5
               and md5_of(GATE4) == GATE4_FROZEN_MD5,
@@ -177,7 +177,7 @@ def main():
         print("TEST-PRECEDENT-STATION PASS: station selftest / positive smoke "
               "knife naming / negative exit1 / REVIEW escalation exit2 / "
               "gate7 shape exit9 / unknown apply face exit2 / frozen side "
-              "evidence — all seven checks pass (three-precedent acceptance station)")
+              "evidence - all seven checks pass (three-precedent acceptance station)")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

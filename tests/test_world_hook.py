@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_world_hook.py — selftest for `wash/world_hook.py` (rocqwash tests/).
+"""test_world_hook.py - selftest for `wash/world_hook.py` (rocqwash tests/).
 
 Purpose.  The world born into a sanitize run must equal the RUNTREE certified-generation copy;
   a self-carried stale generation is forbidden.  This face reproduces the recorded failure case
   (ASSERT4 in `sandbox/seat_nw5ver/账/world_md5_assert_npw.txt`: a self-carried world copy
   differing from the tree copy by WDIFF x14 / WMISS x2) as five suite-level checks, a parallel
   witness to the tool's --selftest:
-  1 selftest — the tool --selftest twelve vectors pass (rc 0)
-  2 stale-world neg — skewed world (stale-generation .vo) + engine passthrough -> rc 9, WDIFF
+  1 selftest - the tool --selftest twelve vectors pass (rc 0)
+  2 stale-world neg - skewed world (stale-generation .vo) + engine passthrough -> rc 9, WDIFF
     on stdout, --out never written (the pre-born assertion intercepts; the engine never runs)
-  3 WMISS neg — a certified base file missing -> rc 9, WMISS on stdout
-  4 pos passthrough — certified-generation world (fixture anchors re-measured) -> rc 0, the
+  3 WMISS neg - a certified base file missing -> rc 9, WMISS on stdout
+  4 pos passthrough - certified-generation world (fixture anchors re-measured) -> rc 0, the
     engine runs, the artifact lands
-  5 frozen side-evidence — md5 of `wash/wash_engine.py` equals the frozen record
+  5 frozen side-evidence - md5 of `wash/wash_engine.py` equals the frozen record
     b06bd886d4e47bb9cd2be1dd4e857e81 (read-only reuse; zero bytes touched)
 
 Interface.  python3 tests/test_world_hook.py; no flags; drives the hook via subprocess
@@ -102,7 +102,7 @@ def main():
         p = run(["--selftest"])
         check("selftest", p.returncode == 0 and "PASS" in p.stdout, p.stdout[-400:])
 
-        # 2: stale-world neg — the pre-born assertion intercepts; the engine writes nothing
+        # 2: stale-world neg - the pre-born assertion intercepts; the engine writes nothing
         stale_root = os.path.join(tmp, "stale")
         os.makedirs(stale_root)
         world_s, _ = make_world(stale_root, stale_first=True)
@@ -128,14 +128,14 @@ def main():
         check("WMISS_neg", p.returncode == 9 and "WMISS" in p.stdout,
               "rc=%d" % p.returncode)
 
-        # 4: pos — certified-generation world + engine passthrough -> rc 0, artifact lands
+        # 4: pos - certified-generation world + engine passthrough -> rc 0, artifact lands
         out_v2 = os.path.join(fresh_root, "vec_washed.v")
         p = run(["--world", world_f, "--manifest", man, "--",
                  "--file", src_v, "--patch", lp, "--out", out_v2])
         check("pos_passthrough", p.returncode == 0 and os.path.isfile(out_v2)
               and "WORLD-BASE-OK" in p.stdout, "rc=%d" % p.returncode)
 
-        # 5: frozen side-evidence — the engine md5 still equals the frozen record
+        # 5: frozen side-evidence - the engine md5 still equals the frozen record
         check("frozen_engine_untouched", md5_of(ENGINE) == ENGINE_FROZEN_MD5,
               "md5=%s" % md5_of(ENGINE))
 
@@ -146,7 +146,7 @@ def main():
             print("TEST-WORLD-HOOK FAIL: %d/%d failing" % (len(fails), len(checks)))
             return 1
         print("TEST-WORLD-HOOK PASS: selftest / stale-world WDIFF neg / WMISS neg / "
-              "pos passthrough / frozen side-evidence — all five checks passed")
+              "pos passthrough / frozen side-evidence - all five checks passed")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

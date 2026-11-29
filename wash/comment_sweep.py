@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""comment_sweep.py — comment-domain sweep sidecar (comment_pack.json applier).
+"""comment_sweep.py - comment-domain sweep sidecar (comment_pack.json applier).
 
     Purpose.  Applies the comment_pack.json sweeps to a Rocq/Coq source file: flag-word exchange
-      inside comment spans only (nested-comment and string-literal aware state machine — never
+      inside comment spans only (nested-comment and string-literal aware state machine - never
       inside strings, never in code positions, never before the first code character), plus an
       optional leading-header replacement from a --header-map JSON file ({basename: header text};
       the leading comment region before the first code character is replaced wholesale with the
@@ -81,7 +81,7 @@ def walk(text):
 
 def first_code_offset(text):
     """Offset of the first code character (depth==0, not in a string, not
-    whitespace) — the boundary of the leading-header region."""
+    whitespace) - the boundary of the leading-header region."""
     n = len(text)
     i = 0
     depth = 0
@@ -376,7 +376,7 @@ def main():
         print("  header-finding: %s" % p)
     rc = 0
     if not report["code_lines_equal"]:
-        print("CODE-LINE-DRIFT: code projection changed — the sweep touched "
+        print("CODE-LINE-DRIFT: code projection changed - the sweep touched "
               "code; file NOT written (fail-loud)")
         rc = 1
     elif args.apply:

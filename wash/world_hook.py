@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""world_hook.py — world-base assertion hook in front of `wash/wash_engine.py` (rocqwash wash/).
+"""world_hook.py - world-base assertion hook in front of `wash/wash_engine.py` (rocqwash wash/).
 
 Purpose.  Before a sanitized product may land on disk (born), mechanically assert that the target world
   directory's `.vo` base matches the certified-generation anchors item by item; on any mismatch exit 9
@@ -118,10 +118,10 @@ def assert_world_base(world_dir, anchors):
     """World-base assertion: re-measure the md5 of world/<name>.vo per anchor. Returns (ok, rows).
 
     rows three states (precedent wording):
-      MATCH  — md5 identical (precedent form "ANCHOR <name>.vo <md5> MATCH")
-      WDIFF  — present but md5 differs (a stale generation is the recorded hazard;
+      MATCH  - md5 identical (precedent form "ANCHOR <name>.vo <md5> MATCH")
+      WDIFF  - present but md5 differs (a stale generation is the recorded hazard;
                ASSERT4 WDIFF precedent word)
-      WMISS  — file missing (ASSERT4 WMISS precedent word)
+      WMISS  - file missing (ASSERT4 WMISS precedent word)
     ok=False iff any WDIFF/WMISS exists.
     """
     rows, ok = [], True
@@ -273,7 +273,7 @@ def selftest():
         #   (no byte changed; import-face reuse)
         print("WORLD-HOOK-SELFTEST PASS: pos / wdiff stale-generation neg / wmiss / manifest both forms / "
               "malformed x2 / missing dir / passthrough pos / born interception / engine passthrough 3 / "
-              "frozen read-only reuse — twelve vectors passed")
+              "frozen read-only reuse - twelve vectors passed")
         print("  engine_md5=%s (frozen record b06bd886d4e47bb9cd2be1dd4e857e81; zero-byte read-only reuse)"
               % md5_of(engine))
         return 0
