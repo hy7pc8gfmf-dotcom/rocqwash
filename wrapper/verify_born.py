@@ -61,9 +61,13 @@ CANONICAL_REL = "verify/verify_vo.py"
 
 # 嵌记（pin）＝对正本实测 md5。初嵌 20261031 rqadapt（81524ed0…）；20261101
 # 工单令正本增补 --require-fresh fresh-compile 防线（divmod_gen 陈 vo 假绿判例
-# 工具化）——冻终权威改版，承上行律对实盘重嵌记（更新账 v9 节解禁重冻在卷）。
-PINNED_MD5 = "9d061d679dcceb0dcbbeb24e165eac7f"
-PINNED_NOTE = "20261101 toolify 轮重嵌记（初嵌 20261031 rqadapt）"
+# 工具化）——冻终权威改版，承上行律对实盘重嵌记（更新账 v9 节解禁重冻在卷）；
+# 20261130 锚换代工单令正本 VO 魔数锚 9.1→9.3.0 换代（含 L4a 红-治愈一环：
+# selftest 背靠背写盘 mtime 抖动钉·判例在 test_verify_fresh 头注）——冻终权威再改版，
+# 同律对实盘重嵌记（更新账世代三换账在卷）。
+# ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
+PINNED_MD5 = "8ffc5769a3d1b8c946e87e85083b1584"
+PINNED_NOTE = "20261130 锚换代轮重嵌记（20261101 toolify 轮重嵌记·初嵌 20261031 rqadapt）"
 
 # 正本 --exit-file 读法（承 verify_vo.py:69-70）：全文 strip → 首行 strip。
 # 本件 rc 形核用同一算法，保证裸形原件直喂时正本读数与本件读数恒同。
@@ -284,13 +288,16 @@ def station_selftest():
     """本件自身自检（九判·临时目录驱动·零仓写）。回 pass 布尔。
 
     向量组：裸形正/负·前缀形正/负·陈 vo 负·脏 log 负·缺件 9·形不识别 2·嵌记断言。
-    魔数取正本冻结口径 verify_vo.py:40 VO_MAGIC_HEX="436f712100015ff4"——正判向量
+    魔数取正本冻结口径 verify_vo.py VO_MAGIC_HEX="436f7121000160bc"——正判向量
     须经正本实判 rc=0，故本自检同时耦合证明正本魔数口径未漂。
+    ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
+    0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
+    local self-hosted 20261129; old anchor retained in history.
     """
     ok = True
     tmp = tempfile.mkdtemp(prefix="verify_born_self_")
     try:
-        MAGIC = "436f712100015ff4"   # 承 verify_vo.py:40 冻结口径
+        MAGIC = "436f7121000160bc"   # 承 verify_vo.py VO_MAGIC_HEX 冻结口径（20261130 锚换代·erratum 在卷）
         v = os.path.join(tmp, "probe.v")
         vo = os.path.join(tmp, "probe.vo")
         with io.open(v, "w", encoding="utf-8", newline="") as fh:

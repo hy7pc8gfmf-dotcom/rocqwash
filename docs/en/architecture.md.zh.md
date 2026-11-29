@@ -63,7 +63,7 @@ Derivation Chain (input → wash → verify → land → certify → push)
 | probe | candidates TSV + source tree + world dir | batch closure-compatibility ledger JSON (rc triage + red-cause classes; resume-idempotent) | implemented (`wash/probe_engine.py`; every probe compile wrapped by cpu_guard) |
 | names | one or two `.v` | ordered statement-name list + N=N ordered-equality assertion | implemented |
 | wash | single `.v` + ledger JSON | washed `.v` (exact-string + count, idempotent) | implemented (`wash_engine.py`, ledger must be explicit); effort / work stream batch tool also landed |
-| compile | `.v` | `.vo` (magic `436f712100015ff4` check) | via cpu_guard |
+| compile | `.v` | `.vo` (magic `436f7121000160bc` check) | via cpu_guard |
 | verify(R4) | `.v`+`.vo` pair (± rc/log evidence) | green-verdict four-pack per-piece ledger + verdict | implemented (`verify_vo.py`); full R4 three-source unified entry is TODO (see §4 note) |
 | seam | single `.v` | W13 four-mechanism fingerprint candidate list + prescription mapping | implemented (`seam_probe.py`, candidates not verdicts) |
 | certify | dir / multi-world + manifest | two-tier freeze manifest freeze/check + push-window four-criteria + UNION v2 + frozen-eight registry check | implemented (`freeze_manifest.py` + `push_gate.py` + `frozen8.py`, see note ③) |
@@ -82,7 +82,7 @@ NOT auto-run by the unified entry (invoke directly with `python3`).
 | `names/` | `mac_stmt_names.py` | generic per-file | **implemented** | Top-level statement-name ordinal extractor: census scope (9 kinds, no Let) / `--include-let` rendezvous scope; `--compare` ordered 1:1 equality assertion between two files (N=N form, exit 2 on mismatch); `--expect` count assertion; `--kinds` filter; ARM2 proof-body consumption; Unicode identifiers; fail-loud throughout |
 | `wash/` | `wash_engine.py` | generic per-file | **implemented** (2026-10-31) | Generic per-file canonical wash engine: the `_abl1_wash.py` apply loop generalized 1:1 into an argv-driven ledger executor — exact-string + count assertions + idempotent (skip when new form present and old gone) + nested-bracket awareness (bracket-balance checked after comment/string masking) + write isolation (never rewrites `--file`) + fail-loud (any FAIL → that file not written). Ledger JSON = field-for-field translation of the PATCHES ledger (tag/old/new/expect). No ledger → exit 3 (nothing guessed; SKIP semantics). `--selftest` seven frozen vectors |
 | `wash/` | `_abl1_wash.py` | effort / work stream tool | landed | Seat-abl1 batch wash tool: exact-string + count assertions + idempotent (skip when new form already on disk); nested-bracket aware; `ROOT` hardcoded to an external effort / work stream sandbox, no argv |
-| `verify/` | `verify_vo.py` | generic per-file | **implemented** (2026-10-31) | Generic per-file green-verdict four-pack checker: a (.v, .vo) pair plus optional rc/log evidence — ① exit==0 (`--rc`/`--exit-file`) ② log with zero Error lines ③ .vo magic `436f712100015ff4` ④ .vo strictly newer than .v; criteria inherited frozen from `_parse_fin_mac.py:82-108`; missing evidence = NOT-RUN, explicitly ledgered, never counted green (③④ always checked); `--selftest` nine frozen vectors |
+| `verify/` | `verify_vo.py` | generic per-file | **implemented** (2026-10-31) | Generic per-file green-verdict four-pack checker: a (.v, .vo) pair plus optional rc/log evidence — ① exit==0 (`--rc`/`--exit-file`) ② log with zero Error lines ③ .vo magic `436f7121000160bc` ④ .vo strictly newer than .v; criteria inherited frozen from `_parse_fin_mac.py:82-108`; missing evidence = NOT-RUN, explicitly ledgered, never counted green (③④ always checked); `--selftest` nine frozen vectors |
 | `verify/` | `_parse_fin_mac.py` | effort / work stream tool | landed | censusFIN_mac parse lane: extraction-erasure semantics (RED iff `__` appears in let body / type annotation, incl. Set-cloaked Prop) + green-verdict four-pack (exit code / log zero Error / `.vo` magic / `.vo` mtime freshness) + ann-regex dual-form law |
 | `verify/` | `gate4_comment_guard.py` | effort / work stream tool | landed | Gate-4 header-comment five-field mechanical guard v2.1: five lexeme families + three domains + judging principle; zero compile / zero network / zero tree writes |
 | `verify/` | `retrofit_gate7_irr.py` | effort / work stream tool | landed | Gate-7 English adaptation: touches comments only, never code tokens; frozen-md5 + token-stream identity assertions, fail-loud no-write |
@@ -215,7 +215,7 @@ bash tools/cpu_guard.sh [-Front 2] [-Mid 2] [-MaxWaitSec 900] [-Direct]
   → ②three-state triage (true-wash / bridge-retain = exception registry / UNCERTAIN =
   probe-first) → ③canonical face-mapping wash (Qlt→QltT / Qle→QleT' / `==`→QeqT /
   bare `=`→Id+id_cong / nat≤→NatLe) → ④compile verification (RC=0 / magic
-  `436f712100015ff4` / vo newer than v / PA Closed / coqchk Axioms:none) → ⑤R4
+  `436f7121000160bc` / vo newer than v / PA Closed / coqchk Axioms:none) → ⑤R4
   three-source conjunction (bare full-extraction magic=0 + probe dual-face magic=0 +
   five-pattern grep=0) → ⑥gate7 English adaptation (CJK→0 + five-field header 30-line
   cap) → ⑦N=N name-table assertion (`mac_stmt_names.py` ordinal full-equality) + freeze md5. Any
@@ -236,3 +236,4 @@ bash tools/cpu_guard.sh [-Front 2] [-Mid 2] [-MaxWaitSec 900] [-Direct]
 - Full-chain demo: [`../../examples/README.md`](../../examples/README.md)
 - Test suite: [`../../tests/README.md`](../../tests/README.md) (`bash tests/run_tests.sh`)
 - Project overview: [`../../README.md`](../../README.md)
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L66, L85, L218]

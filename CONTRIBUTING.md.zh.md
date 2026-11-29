@@ -213,7 +213,7 @@ cli/rocqwash names examples/demo_prop_leak.v \
   且 `--selftest` 全绿。
 - **洗/改写类 PR**：附 ②④ 式断言（改前改后 N=N ＋ 幂等重放输出 `applied=0 skipped=N`）。
 - **涉编译的改动**：一律经 `tools/cpu_guard.sh` 包裹（见 §5），并核
-  `.vo` 魔数 `436f712100015ff4` 与 mtime 新鲜度（four-point pass criterion口径）。
+  `.vo` 魔数 `436f7121000160bc` 与 mtime 新鲜度（four-point pass criterion口径）。
 - **文档改动**：zh/en 双镜像同步，`make demo` 仍 exit 0。
 - **零新增红判据**：改动后套件红集 ⊆ 改前基线红集（failing=数据·Windows 宿主面spurious failure族照
   `tests/README.md` 名册cross-check against the reference·过/略不减）；自致计数失配（自己改动造成的账面过时）必须当场同步，
@@ -393,3 +393,4 @@ per-tool contract face is [`docs/CAPABILITY-INDEX.md`](docs/CAPABILITY-INDEX.md)
 the MCP surface (24 capabilities) is [`docs/mcp.md`](docs/mcp.md); the language-engine
 stack (ai-flavor / jargon / termbase / i18n pipeline / auto-round) is registered in
 [`seeds/engines/ENGINES.md`](seeds/engines/ENGINES.md).
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L216]

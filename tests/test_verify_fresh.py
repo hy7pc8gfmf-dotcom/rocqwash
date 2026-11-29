@@ -13,12 +13,16 @@ divmod_gen 陈旧 vo 假绿判例的工具化防线直测（--require-fresh <v> 
   1 自证        verify_vo --selftest 十三判全过（rc 0·含防线四判）
   2 正判        魔数对＋vo 新鲜 → rc 0·FRESH-OK 词面
   3 陈 vo 负例  v mtime 拨未来 → rc 9·FAIL-LOUD 陈 vo 假绿通道词面（fail-loud）
-  4 坏魔数负例  头 8 字节非 436f712100015ff4 → rc 9（新鲜也拦 - 非本链产物）
+  4 坏魔数负例  头 8 字节非 436f7121000160bc → rc 9（新鲜也拦 - 非本链产物）
   5 缺件        缺 v／缺 vo → rc 9
   6 用法        单参（nargs=2）→ rc 2／与 --v/--vo 混用 → rc 2
   7 CLI 形制    --help 0／未知形参 2
-  8 魔数口径    冻结向量 436f712100015ff4＝Rocq 9.1 真机产物头 8 字节
-                （_reproPC2/S01_BaseRing.vo xxd 实证·本测以 bytes.fromhex 冻结在卷）
+  8 魔数口径    冻结向量 436f7121000160bc＝Rocq 9.3.0 真机产物头 8 字节
+                （本机 9.3.0 工具链 coqc 产物 od 实拍 20261130·本测以 bytes.fromhex
+                冻结在卷）
+  ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
+  0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
+  local self-hosted 20261129; old anchor retained in history.
 
 幂等：临时目录即写即清·零仓库写盘·零网络·零触真仓零编译。
 抖动隔离（20261116 F3 agent）：v/vo 背靠背写盘间隔可小于本机 mtime 粒度（实测
@@ -38,7 +42,7 @@ import shutil
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(REPO, "verify", "verify_vo.py")
 
-VO_MAGIC_HEX = "436f712100015ff4"  # 承 verify_vo.py 冻结口径（9.1 真机产物实证）
+VO_MAGIC_HEX = "436f7121000160bc"  # 承 verify_vo.py 冻结口径（9.3.0 真机产物实证·20261130 锚换代）
 
 
 def run(args):
@@ -89,11 +93,12 @@ def main():
               and "陈 vo" in p.stdout, "rc=%d" % p.returncode)
         os.utime(v, None)
 
-        # 4 坏魔数负例：新鲜但非 9.1 头 → rc 9
+        # 4 坏魔数负例：新鲜但非 9.3.0 头 → rc 9
         with open(vo, "wb") as f:
             f.write(b"\xde\xad\xbe\xef\x00\x01\x02\x03")
         p = run(["--require-fresh", v, vo])
-        check("坏魔数_rc9", p.returncode == 9 and "436f712100015ff4" in p.stdout,
+        # ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
+        check("坏魔数_rc9", p.returncode == 9 and "436f7121000160bc" in p.stdout,
               "rc=%d" % p.returncode)
         with open(vo, "wb") as f:
             f.write(bytes.fromhex(VO_MAGIC_HEX))

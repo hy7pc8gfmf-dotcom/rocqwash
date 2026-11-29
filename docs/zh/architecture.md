@@ -55,7 +55,7 @@ Derivation Chain 推导链（input → wash → verify → land → certify → 
 | probe | 候选清单 TSV＋源树＋世界目录 | 批量闭包相容台账 JSON（rc 分流＋红因分类·resume 幂等） | 已实现（`wash/probe_engine.py`·一切探针编译经 cpu_guard） |
 | names | 单件或两件 `.v` | 有序语句名清单＋ N=N 有序全等断言 | 已实现 |
 | wash | 单件 `.v` ＋ 台账 JSON | 洗后 `.v`（exact-string+count·幂等） | 已实现（`wash_engine.py`·台账须显式给）；战役批量工装亦在库 |
-| compile | `.v` | `.vo`（魔数 `436f712100015ff4` 咬合） | 经 cpu_guard |
+| compile | `.v` | `.vo`（魔数 `436f7121000160bc` 咬合） | 经 cpu_guard |
 | verify(R4) | `.v`+`.vo` 对（±rc/log 旁证） | 绿判四件套逐件账＋判定 | 已实现（`verify_vo.py`）；R4 全三源统一入口待办（见 §4 注②） |
 | seam | 单件 `.v` | W13 四机制指纹候选清单＋处方映射 | 已实现（`seam_probe.py`·候选非定谳） |
 | certify | 目录/多世界＋清单 | 两层冻结清单 freeze/check＋推窗四判据＋UNION v2＋八件冻结名单机检 | 已实现（`freeze_manifest.py`＋`push_gate.py`＋`frozen8.py`·见注③） |
@@ -73,7 +73,7 @@ Derivation Chain 推导链（input → wash → verify → land → certify → 
 | `names/` | `mac_stmt_names.py` | 通用逐件 | **已实现** | 顶层语句名有序清单提取器：census 口径（9 kind·不含 Let）／`--include-let` 会师口径；`--compare` 两件有序 1:1 全等断言（N=N 形·不等 exit 2）；`--expect` 计数断言；`--kinds` 过滤；ARM2 证明体独立成臂消费；Unicode 名道；fail-loud 全程 |
 | `wash/` | `wash_engine.py` | 通用逐件 | **已实现**（2026-10-31） | 通用逐件规范洗引擎：`_abl1_wash.py` 应用循环 1:1 泛化为 argv 台账驱动——exact-string＋count 断言＋幂等（new 在盘且 old 绝迹=skip）＋嵌套括号感知（注释/字符串掩蔽后括号自平衡机检）＋写隔离（永不回写 `--file`）＋fail-loud（任一 FAIL 该文件整笔不落盘）。台账 JSON＝PATCHES 账本逐字段直译（tag/old/new/expect）。无台账 exit 3（不猜·SKIP 语义）。`--selftest` 七判冻结向量 |
 | `wash/` | `_abl1_wash.py` | 战役专用 | 已落库 | 席 abl1 批洗工装：exact-string ＋ count 断言 ＋ 幂等（new 已在盘=skip）；嵌套括号感知；`ROOT` 硬编码外部战役沙箱、不接 argv |
-| `verify/` | `verify_vo.py` | 通用逐件 | **已实现**（2026-10-31） | 通用逐件绿判四件套机检：(.v,.vo) 对＋可选 rc/log 旁证——①exit==0（`--rc`/`--exit-file`）②log 零 Error 行 ③.vo 魔数 `436f712100015ff4` ④.vo 严格新于 .v；判据承 `_parse_fin_mac.py:82-108` 冻结口径；缺席旁证＝NOT-RUN 显式出账不计绿（③④必检）；`--selftest` 九判冻结向量 |
+| `verify/` | `verify_vo.py` | 通用逐件 | **已实现**（2026-10-31） | 通用逐件绿判四件套机检：(.v,.vo) 对＋可选 rc/log 旁证——①exit==0（`--rc`/`--exit-file`）②log 零 Error 行 ③.vo 魔数 `436f7121000160bc` ④.vo 严格新于 .v；判据承 `_parse_fin_mac.py:82-108` 冻结口径；缺席旁证＝NOT-RUN 显式出账不计绿（③④必检）；`--selftest` 九判冻结向量 |
 | `verify/` | `_parse_fin_mac.py` | 战役专用 | 已落库 | censusFIN_mac 解析道：提取擦除语义（RED iff `__` 现于 let 体/型注·含 Set-cloaked Prop）＋绿判四件套并查（exit 码/log 零 Error/`.vo` 魔数/`.vo` mtime 新鲜度）＋ann 正则双形律 |
 | `verify/` | `gate4_comment_guard.py` | 战役专用 | 已落库 | 闸④头注五字段机检守卫 v2.1：词面族谱五族＋三域覆盖＋判定原则；零编译零网络零树写 |
 | `verify/` | `retrofit_gate7_irr.py` | 战役专用 | 已落库 | gate7 英化 retrofit：只动注释不动物义 token；md5 冻结断言＋token 流恒等断言，fail-loud 不落盘 |
@@ -184,7 +184,7 @@ bash tools/cpu_guard.sh [-Front 2] [-Mid 2] [-MaxWaitSec 900] [-Direct]
 - **wash 七步规范（不可跳）**：①cp 源入沙箱（写隔离）→ ②三态分诊（true-wash／
   bridge-retain=例外登记／UNCERTAIN=probe-first）→ ③规范面映射洗（Qlt→QltT／
   Qle→QleT'／`==`→QeqT／裸`=`→Id+id_cong／nat≤→NatLe）→ ④编译验证（RC=0／魔数
-  `436f712100015ff4`／vo 新于 v／PA Closed／coqchk Axioms:none）→ ⑤R4 三源合取
+  `436f7121000160bc`／vo 新于 v／PA Closed／coqchk Axioms:none）→ ⑤R4 三源合取
   （bare 全提取 magic=0＋probe 双面 magic=0＋五式 grep=0）→ ⑥gate7 英化 retrofit
   （CJK→0＋五字段头注 30 行帽）→ ⑦N=N 名表断言（`mac_stmt_names.py` 有序全等）＋freeze md5。任何失败＝诚实 WIP，
   禁假绿。
@@ -199,3 +199,4 @@ bash tools/cpu_guard.sh [-Front 2] [-Mid 2] [-MaxWaitSec 900] [-Direct]
 - 全链演示：[`../../examples/README.md`](../../examples/README.md)
 - 自测套件：[`../../tests/README.md`](../../tests/README.md)（`bash tests/run_tests.sh`）
 - 项目总览：[`../../README.md`](../../README.md)
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L58, L76, L187]

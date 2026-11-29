@@ -33,7 +33,7 @@ These capabilities are structural properties of Coq/Rocq type theory, not strong
 | Missing-dependency detection | guesses Require chains | Require line-by-line scan plus Set-tree diff |
 | Seam classification | reads error text and guesses a direction | four-mechanism generation-gap fingerprint probe with prescription mapping (candidates, adjudicated by a human) |
 | Wash rewriting | generates tactics that may not replay | exact-string plus count-asserted replacements, idempotent by construction |
-| Compile verification | trusts self-report | subprocess exit codes plus `.vo` magic-byte check (`436f712100015ff4`) |
+| Compile verification | trusts self-report | subprocess exit codes plus `.vo` magic-byte check (`436f7121000160bc`) |
 | Extraction audit | may miss spots | bare full-extraction magic count plus probe dual-face plus five-pattern grep (extraction-side conjunction currently partial, see [Honest boundaries](#honest-boundaries)) |
 | N=N name table | may miscount | ordinal full-equality assertion (`names/mac_stmt_names.py`) |
 | Multi-world integrity | may skip dependency copies | per-piece md5 manifests (freeze + UNION v2) |
@@ -233,3 +233,4 @@ Environment limits, stated as recorded rather than as aspirations:
 ## License
 
 AGPL-3.0-or-later. See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for attribution and the authorship statement. Contributions are made under the Individual Contributor License Agreement ([CLA/ICLA.md](CLA/ICLA.md)) before a first merged contribution, and represent substantial human authorship with AI tools allowed as instruments (CONTRIBUTING.md, section 0.5).
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L36]
