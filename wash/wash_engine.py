@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""wash_engine.py — generic per-item norm sanitize engine (rocqwash wash/).
+"""wash_engine.py - generic per-item norm sanitize engine (rocqwash wash/).
 Purpose.  Argv-driven per-item executor for the norm-surface mapping sanitize (step 3
   of the seven-step standard): exact-string replace with count assertion, idempotent
   replay (post-apply signature face = SKIP; provenance-undecidable SKIP rows are
@@ -63,7 +63,7 @@ def strip_comments_strings(text):
     regions become spaces so line numbers survive.
 
     1:1 frozen inheritance from scan/mac_stmt_scan.py:104-125 (word-face
-    check v3, E364 T8/T3) — re-implemented locally without an import; the
+    check v3, E364 T8/T3) - re-implemented locally without an import; the
     equivalence is machine-attested by the --selftest nested-comment vectors.
     """
     out = []
@@ -154,7 +154,7 @@ class LedgerError(Exception):
 
 
 def apply_patches(content, plist, fname="<mem>"):
-    """The apply loop — derived from wash/_abl1_wash.py:130-151 with the
+    """The apply loop - derived from wash/_abl1_wash.py:130-151 with the
     provenance-honest SKIP face (the 20261126 divergence is recorded in the
     module docstring; the batch tool keeps its own criterion, outside this
     ticket's write face).
@@ -380,7 +380,7 @@ def main():
     has_patch = any(a == "-p" or a == "--patch" or a.startswith("--patch=") for a in argv)
     has_selftest = any(a == "--selftest" for a in argv)
     if not has_patch and not has_selftest:
-        print("wash_engine: 未给 --patch——洗目标永不猜（七步③须显式台账）。", file=sys.stderr)
+        print("wash_engine: 未给 --patch--洗目标永不猜（七步③须显式台账）。", file=sys.stderr)
         print("  用法: wash_engine.py --file <in.v> --patch <ledger.json> --out <out.v>", file=sys.stderr)
         print("  （无台账=SKIP 语义 exit 3；台账形制见本文件 docstring）", file=sys.stderr)
         sys.exit(3)
@@ -421,7 +421,7 @@ def main():
         sys.exit(9)
 
     if args.out and os.path.abspath(args.out) == os.path.abspath(src):
-        print("FAIL-LOUD: 写隔离——--out 不得等于 --file（%s）" % src, file=sys.stderr)
+        print("FAIL-LOUD: 写隔离----out 不得等于 --file（%s）" % src, file=sys.stderr)
         sys.exit(2)
 
     with io.open(src, encoding="utf-8", newline="") as fh:
