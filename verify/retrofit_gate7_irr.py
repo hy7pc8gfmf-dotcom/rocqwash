@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""retrofit_gate7_irr.py — gate7 English-surface adaptation for UpReqIrrationalCriterion.v.
+"""retrofit_gate7_irr.py - gate7 English-surface adaptation for UpReqIrrationalCriterion.v.
 
     Purpose.  Comment-only rewrite of an external frozen Coq source into its
       English-surface form: the 34-line legacy header zone is replaced
       wholesale by a two-part five-field English header, and every
       CJK-bearing body comment line is replaced by its mapped English
-      counterpart.  Statement tokens are never touched — the comment-stripped
+      counterpart.  Statement tokens are never touched - the comment-stripped
       token stream must be identical before and after.
 
     Interface.  No CLI arguments: hardcoded work paths SEAT/SRC/OUT and
@@ -25,7 +25,7 @@
       (zero bytes on disk).
 
     Exit-codes.  0 = adaptation written; nonzero = fail-loud assertion
-      (md5/line-shape/anchor/coverage/cap/token-divergence/residual) — exits
+      (md5/line-shape/anchor/coverage/cap/token-divergence/residual) - exits
       without writing the output.
 """
 import hashlib, io, re, sys
@@ -145,7 +145,7 @@ M = {
  548: ("除以 (n+K)!：n!·X < 1", "  (* Divide by (n+K)!: n!*X < 1. *)"),
  554: ("除以 n!：X < 1/n!", "  (* Divide by n!: X < 1/n!. *)"),
  564: ("尾控实例：|exp_series k 1 − exp_series n 1| = 尾和 < 1/n!（n ≥ 1）", "(* Tail-control instance: |exp_series k 1 - exp_series n 1| = tail sum < 1/n! (n >= 1)."),
- 565: ("（QltT 目标先降 Qlt Prop 层再做 Qeq 换元——lic_qltt_comp_r 同款 idiom；", "   The QltT goal is first lowered to the Qlt Prop layer, then Qeq-substituted (the"),
+ 565: ("（QltT 目标先降 Qlt Prop 层再做 Qeq 换元--lic_qltt_comp_r 同款 idiom；", "   The QltT goal is first lowered to the Qlt Prop layer, then Qeq-substituted (the"),
  566: ("lic_rsum_lt/lic_exp_diff/lic_rsum_ge0 洗后 Set 面经桥件回落 Prop 脚手架） *)", "   lic_qltt_comp_r idiom; the Set-face inputs are lowered to Prop scaffolding by bridges). *)"),
  584: ("窗宽消失实例：1/n! -> 0（显式 N := den(eps)+1：n > den ⟹ 1/n ≤ 1/n! < eps；", "(* Vanishing instance: 1/n! -> 0 (explicit N := den(eps)+1: n > den implies 1/n <= 1/n! < eps;"),
  585: ("Q 层链：1/eps ≤ den(eps) < n ≤ n! ，末步 Qinv_lt_contravar 转置）", "   Q-layer chain 1/eps <= den(eps) < n <= n!, last step by Qinv_lt_contravar)."),
@@ -164,7 +164,7 @@ M = {
  725: ("洗形站2：界谓词 (≤)%nat→NatLe（sif_enum Set 树判例同款）） *)", "   bound predicate (<=)%nat on the NatLe face, as in the sif_enum instance) *)"),
  772: ("e 实例窗口供给：每个 q 有 n ≥ 1 使 1/n! < |q − s_n|。", "(* Window supply for the e instance: every q has some n >= 1 with 1/n! < |q - s_n|."),
  773: ("枚举失败支由平移窗 + 零点两步逃逸（复用 sif_zero_escape/sif_hit_of_dd/", "   The failed-enumeration branch derives a contradiction from the shifted window + two-step"),
- 774: ("sif_abs_frac）导出矛盾——构造性 exfalso（Empty_set 消去）。", "   zero escape (reusing sif_zero_escape/sif_hit_of_dd/sif_abs_frac): a constructive"),
+ 774: ("sif_abs_frac）导出矛盾--构造性 exfalso（Empty_set 消去）。", "   zero escape (reusing sif_zero_escape/sif_hit_of_dd/sif_abs_frac): a constructive"),
  775: ("lic_enum 洗后 NatLe 面经 NatLe_lift 进位；sif_zero_escape Set 树 Id 面", "   exfalso (Empty_set elimination); the NatLe bounds carry through NatLe_lift, and"),
  776: ("经 J-消去桥＋Z.ltb_lt 回落 Prop 严格序） *)", "   sif_zero_escape is consumed on its Id face via J-elimination + Z.ltb_lt onto the Prop strict order) *)"),
  817: ("S4：e 实例回验装配（真走母定理）+ 提取检验 + 公理面自审", "(* S4. e-instance verification assembly (through the mother theorem) + extraction   *)"),
