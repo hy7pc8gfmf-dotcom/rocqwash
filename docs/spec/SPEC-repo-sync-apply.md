@@ -75,6 +75,7 @@ Exit-codes.  None of its own; exit-code semantics are pinned in field 3 as the r
 
 - 本卡不写名册计数；面名以 `tools/list`／`capability_index` 活读数为准。
 - 注册态（20261130 实勘）：server spec 已注册、spawn `tools/list` 已暴露（74 面含此名）；`docs/mcp.md`／`docs/CAPABILITY-INDEX.md` 注册行未落（`capability_index` 活读仅 `repo_sync_status`）；会话平台连接未暴露。平台刷新前按契约 §三·2 不适用登记，刷新后 check／apply 实弹走 ALLOW_NET 闸＋§5b 挑战应答，verify 离线复核。
+- 勘形更新（20261201）：注册行已落岸——`docs/mcp.md` 注册注与计数链行、`docs/CAPABILITY-INDEX.md` §1 两行（树面 88／名册 74）均现役在岸；本席会话平台连接已实载本面（会话 `tools/list` 含此名），字段六的第二层在本席会话已闭；重启前旧连接无变更通知（`tools/listChanged` false），各自刷新后方见。
 
 ## EN mirror
 
@@ -97,3 +98,5 @@ Pure mirror of the Chinese master above; the Chinese surface stays the machine-c
 **Field 7 - compatibility promise (carried by the D5 law).** Old clients calling the new face equals backward compatibility: fields are additive only (no rename, no removal); exit-code semantics stay stable; old call shapes keep working against the new roster. A breaking change (renamed face, removed or changed required parameter, changed exit-code semantics) must carry a CHANGE card and a migration guide ahead of landing (contract §3 D5 law); an unmarked breaking change is handled as a red finding, never a silent landing.
 
 **Self-check.** This card writes no roster count; every face name defers to the live `tools/list`/`capability_index` reading. Registration state (surveyed first-hand 2026-11-30): the server spec registers the face and a spawned `tools/list` exposes it (74 faces including this name); the `docs/mcp.md` and `docs/CAPABILITY-INDEX.md` registration rows are not landed yet (the live `capability_index` read carries only `repo_sync_status`); the session platform connection does not expose it yet. Until the platform refresh, consume under the non-applicable-registration law (contract §3·2); after the refresh, check/apply fire live behind the ALLOW_NET gate plus the §5b challenge-response, and verify re-checks offline.
+
+Re-surveyed (2026-12-01): the registration rows are landed - the `docs/mcp.md` registration note and count-chain line, and the two `docs/CAPABILITY-INDEX.md` section-1 rows (tree files 88, MCP roster 74) - and this session's own platform connection exposes the face in its `tools/list`: field 6's second effect layer is closed on this session; connections opened before the server restart keep the stale roster until each refreshes (`tools/listChanged` stays false).

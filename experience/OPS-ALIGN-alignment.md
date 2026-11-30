@@ -62,11 +62,15 @@ apply 成功报文带 `restartRequired:true`。生效分两层，两层都做完
 
 「check 先行定目标，apply 带证过闸，verify 断言收口；红了走树不猜：BLOCKED 稍后再试、ff-only 先清树、凭证红看回滚按 GAP 报。」
 
+勘形更新（20261201）：注册行已落岸（`docs/mcp.md` 注册注与计数链行·`docs/CAPABILITY-INDEX.md` §1 两行 88/74）；本席会话平台连接已实载本面（会话 `tools/list` 含此名），生效两层中的第二层在本席会话已闭；重启前旧连接无变更通知，各自刷新后方见。
+
 ## EN mirror
 
 Pure mirror of the Chinese master above; the Chinese surface stays the machine-check carrier (bilingual canon, `experience/_index.json`).
 
 **Registration status.** Surveyed first-hand 2026-11-30, the face seat landed the same day: the server spec table registers `repo_sync_apply` (`tools/mcp_server.py`, kind cli, net-gated, elicitation identifierParam target_sha) - a fresh stdio spawn answers `tools/list` with 74 faces including this name; the CLI carrier `tools/repo_sync_apply.py` is on disk; but the `docs/mcp.md` and `docs/CAPABILITY-INDEX.md` registration rows are not landed yet (the live `capability_index` read carries only `repo_sync_status`), and this session's platform connection does not expose the face either (an existing connection gets no change notification) - which is the restartRequired second layer seen alive. In-session consumption rule: until the platform refresh exposes it, consume under the non-applicable-registration law (contract §3·2, the work record states the reason and the substitute form); after the refresh it fires live; never silence, never an invented face name. Contract of record: `docs/spec/SPEC-repo-sync-apply.md` (seven fields).
+
+Re-surveyed (2026-12-01): the registration rows are landed (the `docs/mcp.md` registration note and count-chain line; the two `docs/CAPABILITY-INDEX.md` section-1 rows, tree files 88 and MCP roster 74), and this session's platform connection exposes the face in its own `tools/list` - the second of the two effect layers is closed on this session; connections opened before the server restart keep the stale roster until each refreshes.
 
 **1. When to align.** Two triggers only, never a pull on a hunch: (1) `repo_sync_apply` check reports behind>0; (2) the user asks for alignment explicitly. Alignment happens only at a session boundary (contract §3·5): once at session start, once before landing work; no hot upgrade inside a session. The offset is measurable at any time: the zero-network read-only form is `repo_sync_status` (local HEAD against the last fetched `refs/remotes/origin/main`); the `repo_sync_apply` check mode carries a fetch and is a network leg behind the ALLOW_NET gate (dated correction 2026-11-30, aligned with the landed implementation - check's origin side is the fetched remote tip, not a pure local reading). Every consumed face leaves a HEAD-sha version trace (contract §1).
 
