@@ -66,7 +66,7 @@ CANONICAL_REL = "verify/verify_vo.py"
 # selftest 背靠背写盘 mtime 抖动钉·判例在 test_verify_fresh 头注）——冻终权威再改版，
 # 同律对实盘重嵌记（更新账世代三换账在卷）。
 # ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.
-PINNED_MD5 = "8ffc5769a3d1b8c946e87e85083b1584"
+PINNED_MD5 = "f2b5617bbfe55f4577a26ec8b80c1abc"
 PINNED_NOTE = "20261130 锚换代轮重嵌记（20261101 toolify 轮重嵌记·初嵌 20261031 rqadapt）"
 
 # 正本 --exit-file 读法（承 verify_vo.py:69-70）：全文 strip → 首行 strip。

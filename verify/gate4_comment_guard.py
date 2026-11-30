@@ -122,7 +122,7 @@ REVIEW_ONLY_WORDS = {"腿"}  # single-character residue judged by context, revie
 # double reading; direct evidence: 105 carrier uses in the carrier supply
 # section and the canonical Real carrier, GATE4-EXT report section 3;
 # scanned at review grade until the whitepaper section-4 backfill ruling).
-CONTEXT_REVIEW_WORDS = {"载体": "语境双义（数学 carrier／工程隐喻）——人工复核"}
+CONTEXT_REVIEW_WORDS = {"载体": "语境双义（数学 carrier／工程隐喻）--人工复核"}
 
 # agent-role vocabulary (from v1.0): up to 12 consecutive word characters
 # followed by the agent suffix
@@ -428,7 +428,7 @@ def check_file(path, length_cap=30, length_fail=False, principle=True):
             elif name == "使命" and MISSION_HEURISTIC_RE.search(hdr_text):
                 found.append(name)
                 add_review(hdr[0][0], "使命启发式",
-                           "无「使命」标签，以「本件形式化」启发式判定存在——人工复核")
+                           "无「使命」标签，以「本件形式化」启发式判定存在--人工复核")
         rep["header_fields"] = found
         missing = [n for n, _ in FIELD_SPECS
                    if n not in found and n not in OPTIONAL_FIELDS]
@@ -559,7 +559,7 @@ def scan_tree(tree):
     subdirs = [n for n in names if os.path.isdir(os.path.join(tree, n))]
     if subdirs:
         print(f"[gate4ext] 警示(非递归)：树 {tree} 下有 {len(subdirs)} 个子目录未扫"
-              f"（gate1 三树教训——如需子目录请逐个 --tree 传入，"
+              f"（gate1 三树教训--如需子目录请逐个 --tree 传入，"
               f"v2.1 起可 --tree-recursive 深扫）: "
               f"{', '.join(subdirs[:8])}{'…' if len(subdirs) > 8 else ''}",
               file=sys.stderr)
@@ -621,7 +621,7 @@ def baseline_compare(results, baseline_path):
             tag = "普查违规-守卫过（候查：已清洗新代件/口径差）"
         else:
             summary["guard_bad_census_ok"] += 1
-            tag = "守卫违规-普查洁（响亮——机检/人工口径分歧，须逐条核对）"
+            tag = "守卫违规-普查洁（响亮--机检/人工口径分歧，须逐条核对）"
         per.append({"file": name, "guard": r["verdict"], "tag": tag})
     return summary, per
 
@@ -683,17 +683,17 @@ def emit_exempt_ledger(results, out_path, tsv_path, scan_time):
             if (base, ln) in in_force:
                 rec = in_force[(base, ln)]
                 status, reg = "在册", rec.get("first_registry", "")
-                action = "豁免有效——维持 REVIEW 不降档（豁免≠降档，黄面口径§三）"
+                action = "豁免有效--维持 REVIEW 不降档（豁免≠降档，黄面口径§三）"
                 n_force += 1
             elif base in hist:
                 rec = hist[base]
                 status = "已清偿/词面重排"
                 reg = rec.get("_registry_fallback", "")
-                action = "历史在册已清偿——人工确认词面重排后豁免归档"
+                action = "历史在册已清偿--人工确认词面重排后豁免归档"
                 n_hist += 1
             else:
                 status, reg = "未登", ""
-                action = "候选新登——人工复核后回填豁免台账 TSV"
+                action = "候选新登--人工复核后回填豁免台账 TSV"
                 n_new += 1
             entries.append({
                 "file": base, "line": ln, "domain": dom, "rule": typ,
@@ -737,7 +737,7 @@ def main():
     ap.add_argument("--length-cap", type=int, default=30, help="头注行数上限（默认 30）")
     ap.add_argument("--length-fail", action="store_true", help="超标升格硬违规（默认复核级）")
     ap.add_argument("--no-principle", action="store_true",
-                    help="关闭判定原则启发式（默认开——review 级不硬红）")
+                    help="关闭判定原则启发式（默认开--review 级不硬红）")
     ap.add_argument("--json", dest="jsonout", default=None)
     ap.add_argument("--emit-ledger", dest="emit_ledger", metavar="PATH", default=None,
                     help="v2.2：同步出机读豁免台账 JSON（语境双义复核桶；默认关，零变）")
@@ -803,11 +803,11 @@ def main():
     for r in results:
         if r["verdict"] == "PASS" and not r["review"]:
             print(f"  PASS {r['file']}  头注{r['header_lines']}行 "
-                  f"字段={','.join(r['header_fields']) or '—'} 三域={r['domains']}")
+                  f"字段={','.join(r['header_fields']) or '-'} 三域={r['domains']}")
     for r in results:
         if r["verdict"] != "PASS" or r["review"]:
             print(f"  {r['verdict']} {r['file']}  头注{r['header_lines']}行 "
-                  f"字段={','.join(r['header_fields']) or '—'} 三域={r['domains']}")
+                  f"字段={','.join(r['header_fields']) or '-'} 三域={r['domains']}")
             for (ln, dom, typ, d) in r["hard"][:40]:
                 print(f"    HIT {r['file']}:{ln}  [{dom}] {typ}  {d}")
             if len(r["hard"]) > 40:
@@ -837,7 +837,7 @@ def main():
             os.path.dirname(os.path.abspath(__file__)),
             "carrier_exemption_ledger_final.tsv")
         if not os.path.isfile(tsv):
-            print(f"[gate4ext] FATAL: 豁免台账 TSV 不存在: {tsv} —— --emit-ledger "
+            print(f"[gate4ext] FATAL: 豁免台账 TSV 不存在: {tsv} -- --emit-ledger "
                   f"需权威台账对表（--ledger-tsv 显式传入，或将 TSV 置于 "
                   f"scripts/gates/ 同目录）；禁静默降级", file=sys.stderr)
             return 2
