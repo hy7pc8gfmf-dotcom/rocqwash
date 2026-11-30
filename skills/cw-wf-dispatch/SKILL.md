@@ -12,6 +12,17 @@ descriptionEn: >-
 
 把工单/战役铸成自足外发工作流包。本 SOP 沉淀六包判例（20261111-12），四族约束令为强制底座；其余约束按 §三裁决补充。
 
+Purpose.  The work-order package minting SOP: turning any work order into an outgoing
+  workflow-ready package with its script, order, README, and data faces.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-wf-dispatch` when minting, routing, adapting, or workflowizing a work order.
+Dependencies.  The four-family constraint base as the forced floor, the sibling skill
+  `cw-dispatch-protocol`, and the rocqwash MCP audit-chain priority law.
+Evidence.  The four mint self-checks and the six-package precedent constraints carry
+  the mint acceptance; the survey-first rule gates every mint.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## 零、适用判定与包形
 
 触发词：生成工作流工单／派发／外派给其他会话／工作流化／缓存命中率模式／四族约束／王小雪适配／曾栢源侧／我方新开会话执行。

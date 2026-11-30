@@ -11,6 +11,17 @@ tags: ["face:net_diag", "face:net_probe", "net:red", "hosts:pin", "elicitation",
 
 本技能是网络自感知与受控修复的**黏性②入口**（黏性①＝`rocqwash-mcp-calling`）：任何会话撞网络红，先经本技能对表再动手。蒸馏源与正本链：NETRED 卡族（`D:/ComplexAnalysis/ConstructiveWorld/演变/经验/cards/E-STAGING-NETRED-*.md`，含 E-STAGING-2006-NETRED-REPIN 与 E-STAGING-NETRED-ROOTCAUSE-HOSTS-PIN-20261015）＋`skills/cw-ci-sop/SKILL.md` §5 网络红／NETRED 配方 v2／CI 操作时机律＋喂镜回执（`attn/跨线资产/分析与工单/回执-喂镜根治并入巡检波-20261129.md`）。本文件＝入口与判别面，处置全文以卡族为正本，此处只给指针不抄全文。正本在仓 `skills/rocqwash-net-ops/SKILL.md`（机检承载面）；`C:/Users/Live/.zcode/skills/` 与 `D:/ComplexAnalysis/knowledge/skills/` 两处为分发镜像，md5 必须与正本一致（双宿主纪律）。零网络、纯 stdlib；本文件不写任何名册计数。探针面 net-gated 照 `ROCWASH_MCP_ALLOW_NET` 惯例（`tools/mcp_server.py` 闸形：离线 env 缺＝typed refusal，闸是工具级，禁绕行）。real hosts 零触碰——一切 hosts 写测走 env `ROCWASH_HOSTS_PATH` 重定向 temp。
 
+Purpose.  The network operations entry skill: symptom-to-action routing on the
+  net_diag face, the five-family discriminating table, and the repin discipline.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `rocqwash-net-ops` on any network red before acting, diagnose first then prescribe.
+Dependencies.  The MCP calling entry skill `rocqwash-mcp-calling` and the NETRED
+  experience-card family it distills.
+Evidence.  The three-point self-check (face registered, five families five rows, md5
+  three-way identical) and the dual-host mirror discipline carry verification.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## 一、症状→动作路由（先 diagnose 后 prescribe）
 
 | 症状 | 首动作 | 次动作 |

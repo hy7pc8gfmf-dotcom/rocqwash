@@ -10,6 +10,17 @@ descriptionEn: >-
 
 本技能是 rocqwash 工具面的**黏性①入口附着本体**：任何会话要消费本仓任何工具面，先经本技能对表再动手。权威链（契约 Interface 节）：`docs/agent-contract.md` → `docs/mcp.md` → `docs/CAPABILITY-INDEX.md` → 活体 `capability_index` 面。正本在仓 `skills/rocqwash-mcp-calling/SKILL.md`（机检承载面）；`C:/Users/Live/.zcode/skills/` 与 `D:/ComplexAnalysis/knowledge/skills/` 两处为分发镜像，md5 必须与正本一致（双宿主纪律）。零网络、纯 stdlib；本文件不写任何名册计数——面名以活读数为准（见 §五自检句）。
 
+Purpose.  The entry skill for calling any rocqwash repository tool face through MCP:
+  the scenario routing table, the two-picture calls, and the three execution laws.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `rocqwash-mcp-calling` before touching any rocqwash face in the five scenarios.
+Dependencies.  The network operations entry skill `rocqwash-net-ops` for the network
+  scenario and the experience ledger faces the sticky loop records through.
+Evidence.  The sticky loop closes its own cycle (use, record via exp_append, ticket
+  via gap_cluster, verify consumption via usage_audit); each law names its face.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## 一、一键知全貌（两调）
 
 1. `capability_index`，`mode=summary`——逐器一行（器名、一句话用途、MCP 面数）；会话连接暴露时经 `mcp__rocqwash__capability_index` 调。
