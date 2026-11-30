@@ -1,11 +1,11 @@
-(* cure39_plain_fixture.v — negative fixture for
+(* cure39_plain_fixture.v - negative fixture for
    cure39_ifq_connective_qualify: the same bare-connective statement
    shape but under a DIFFERENTLY-named section context variable
    (RI, not RI0).  The file_include gate (the exact RI0 section-context
-   face — note this header deliberately does NOT spell that face out,
+   face - note this header deliberately does NOT spell that face out,
    because the gate regex is matched against the whole file and a
    comment mention would open it) must keep the pattern at zero
-   matches — the qualified target hardcodes the RI0 context name, and
+   matches - the qualified target hardcodes the RI0 context name, and
    a differently-named context is manual-surgery territory (dry-run
    visible, never silently rewritten).  Mirrors the campaign arc: the
    b48-52 re-anchor (commit 9a51c74) names its context variables

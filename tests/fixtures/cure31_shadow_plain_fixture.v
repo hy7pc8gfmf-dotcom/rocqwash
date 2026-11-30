@@ -1,4 +1,4 @@
-(* cure31 negative fixture — same bare statement shape as
+(* cure31 negative fixture - same bare statement shape as
    cure31_shadow_fixture.v but WITHOUT the shadowing Import line: the
    file_include precondition must keep every shadow variant at zero matches. *)
 

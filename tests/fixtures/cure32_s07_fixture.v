@@ -1,4 +1,4 @@
-(* cure32_s07_fixture.v — S07-lineage adaptation red-face miniature
+(* cure32_s07_fixture.v - S07-lineage adaptation red-face miniature
    (consumer side).
 
    BASE state (this file, uncured) raises

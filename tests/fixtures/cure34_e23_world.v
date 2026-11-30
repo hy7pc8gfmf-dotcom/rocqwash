@@ -1,10 +1,10 @@
-(* Cure34E23World — miniature generic-interface world for the cure34
+(* Cure34E23World - miniature generic-interface world for the cure34
    E2/E3 extraction-defect-family fixtures (self-contained: the stdlib
    prelude only).
 
    E3 surface (generic-interface instantiation): the carrier-parameterized
    interface Class MetaIF supplies the generic one-step lemma gstep whose
-   parameters carry the abstract carrier — consumer stations instantiate it
+   parameters carry the abstract carrier - consumer stations instantiate it
    through the explicit abstract-carrier application form
    "gstep Real natIF x" (compiles green everywhere; the CI #178 gate7
    whole-tree census shape, LW3 four-module family).  The E3 cure
@@ -20,7 +20,7 @@
    and adapts the downstream arity stations (cure34_E2_use_arity).
 
    Honesty boundary (fixture-world generation): this world is written in
-   the extraction-clean generation — no Obj.magic appears in any world-side
+   the extraction-clean generation - no Obj.magic appears in any world-side
    extraction unit.  A defect-generation world whose field accessors
    themselves cast ("Obj.magic w.wf __ x") is world-generation debt owned
    by the entity-repair workflow; a consumer-side text cure cannot reach

@@ -1,9 +1,9 @@
-(* cure34_e3_fixture.v — E3 generic-interface-instantiation red-face
+(* cure34_e3_fixture.v - E3 generic-interface-instantiation red-face
    miniature (consumer side).
 
    BASE state (this file, uncured) compiles green against the miniature
    world (fixture cure34_e23_world.v): the E3 family is an extraction-time
-   defect, not a compile-time one — the consumer stations instantiate the
+   defect, not a compile-time one - the consumer stations instantiate the
    generic supply lemma through the explicit abstract-carrier application
    form, which rides the polymorphic face at extraction (the CI #178 gate7
    census shape).  The cured canonical form rewrites every station to the

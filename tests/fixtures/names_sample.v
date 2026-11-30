@@ -1,4 +1,4 @@
-(* names_sample.v — mac_stmt_names.py --expect 自测最小样例（rocqwash tests/）。
+(* names_sample.v - mac_stmt_names.py --expect 自测最小样例（rocqwash tests/）。
    构形账本（census 口径·不含 Let）：7 条顶层语句；
    --include-let 口径：8 条。注释内诱饵名不得计入（注释被状态机掩蔽）。 *)
 

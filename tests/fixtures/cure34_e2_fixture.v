@@ -1,11 +1,11 @@
-(* cure34_e2_fixture.v — E2 record-polymorphic-field red-face miniature
+(* cure34_e2_fixture.v - E2 record-polymorphic-field red-face miniature
    (consumer side).
 
    BASE state (this file, uncured) compiles green against the miniature
    world (fixture cure34_e23_world.v): the consumer Definition unann
    consumes the record's inside-polymorphic field wf without an explicit
    type annotation, so the extracted face stays polymorphic
-   ("val unann : 'a1 -> 'a1" — the E2 shape of the CI #178 census; the
+   ("val unann : 'a1 -> 'a1" - the E2 shape of the CI #178 census; the
    UpAblMetaWindow born-clean landing recorded magic=0 while CI counted
    13).  The cured canonical form restates the consumption as the
    explicit-type-annotated middleware Definition

@@ -1,4 +1,4 @@
-(* gate4_dirty_sample.v — 闸④守卫脏样例（rocqwash tests/）。
+(* gate4_dirty_sample.v - 闸④守卫脏样例（rocqwash tests/）。
    反判专用：五字段缺失＋基座禁词＋扩展族词面＋席次/战役叙述＋日期戳
    ＋承认式英文词面全命中，预期 verdict=FAIL 且退出码 1。本件永不编译。 *)
 
