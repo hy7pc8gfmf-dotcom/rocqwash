@@ -59,7 +59,8 @@ LEDGER8 = (
     # ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.  verify_vo.py row re-embedded per the ledger-generation law (anchor-migration workorder; prior value 9d061d679dcceb0dcbbeb24e165eac7f = the 9.1-era freeze).
     ("verify/gate4_comment_guard.py", "c044b2b3179e5717afb760750db2f84c"),
     ("verify/verify_vo.py", "f2b5617bbfe55f4577a26ec8b80c1abc"),
-    ("wash/wash_engine.py", "b06bd886d4e47bb9cd2be1dd4e857e81"),
+    # ERRATUM 20261201: em-dash display-face cure of wash/wash_engine.py (5 docstring/FAIL-LOUD lines, word-seq identity 7/7; rt8-3 re-pin workorder; prior value b06bd886d4e47bb9cd2be1dd4e857e81 = the generation-2..4 freeze).
+    ("wash/wash_engine.py", "7a24b59eed17c54acea38238d16017dd"),
 )
 LEDGER_MAP = dict(LEDGER8)  # rel -> md5
 
