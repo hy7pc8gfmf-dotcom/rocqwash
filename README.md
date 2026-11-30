@@ -1,6 +1,6 @@
-> **rocqwash** — operating as **rocqos**, the *Rocq operations suite*: a self-evolving operations layer for Rocq-based constructive-proof repositories. Built on Rocq 9.3. The "rocq" prefix is used with attribution to the [Rocq prover](https://rocq-prover.org) and its community; rocqos is an independent operations layer, not affiliated with Inria and not part of the Rocq distribution.
+> **rocqwash** - operating as **rocqos**, the *Rocq operations suite*: a self-evolving operations layer for Rocq-based constructive-proof repositories. Built on Rocq 9.3. The "rocq" prefix is used with attribution to the [Rocq prover](https://rocq-prover.org) and its community; rocqos is an independent operations layer, not affiliated with Inria and not part of the Rocq distribution.
 
-# rocqwash — Coq/Rocq Constructive Proof Unblocking Engine
+# rocqwash - Coq/Rocq Constructive Proof Unblocking Engine
 > English main page · Chinese mirror: [README.zh.md](README.zh.md) · English project page: [README_EN.md](README_EN.md)
 
 [![CI](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml) [![macOS advisory](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml) [![certification](https://img.shields.io/badge/certification-machine--checked-brightgreen)](docs/ci-whitepaper-recursive-era-v1-20261116.md) [![Rocq](https://img.shields.io/badge/Rocq-9.3.0-blue)](https://rocq-prover.org) [![tag](https://img.shields.io/badge/tag-rw--v0.1.1--20261117-blue)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/tree/rw-v0.1.1-20261117)
@@ -17,7 +17,7 @@
 
 ## Status Snapshots
 
-> **Service layer overview**: [service layer overview v1.0](docs/service-layer-overview-v1.0-20261111.md) (three chains in one map, plus the tool-face index) · [service effort total v1.0](docs/rocqwash-service-campaign-total-v1.0-20261111.md) (cumulative report of the seven work streams, v35-v41) · [ops live run log](docs/ops-live-run-log-20261111.md) (verbatim record of the three-gate conclude/close) · [roadmap v43+](docs/roadmap-v43-plus-20261111.md) (candidate pool — decision material, not a scheduling order; items ①②④⑦ already executed in the v47 and v48 addenda below; ③⑤⑥⑧ await designation) · [resident watcher ops manual v1.0](docs/ops-sentinel-长驻手册-v1.0-20261112.md) (deployment, usage, rotation and recovery) · [multi-repo Main adaptation survey](docs/勘形-multi-repo-Main仓适配-20261112.md) (roadmap item 7, Main repository CI shape survey; adaptation grading 4 ready-to-use / 3 minor-change / 2 medium-change)
+> **Service layer overview**: [service layer overview v1.0](docs/service-layer-overview-v1.0-20261111.md) (three chains in one map, plus the tool-face index) · [service effort total v1.0](docs/rocqwash-service-campaign-total-v1.0-20261111.md) (cumulative report of the seven work streams, v35-v41) · [ops live run log](docs/ops-live-run-log-20261111.md) (verbatim record of the three-gate conclude/close) · [roadmap v43+](docs/roadmap-v43-plus-20261111.md) (candidate pool - decision material, not a scheduling order; items ①②④⑦ already executed in the v47 and v48 addenda below; ③⑤⑥⑧ await designation) · [resident watcher ops manual v1.0](docs/ops-sentinel-长驻手册-v1.0-20261112.md) (deployment, usage, rotation and recovery) · [multi-repo Main adaptation survey](docs/勘形-multi-repo-Main仓适配-20261112.md) (roadmap item 7, Main repository CI shape survey; adaptation grading 4 ready-to-use / 3 minor-change / 2 medium-change)
 
 > **v55 snapshot (November 13, 2026, signal-to-task-brief generator round, constitution law-three body)**: tool `tools/evolve.py` (in substance a signal-to-task-brief generator; the module-title face `autonomous evolution engine v1` keeps its name pending rename adjudication; schema `rocqwash-evolve/1`: the harvest→derive→draft pipeline with the autonomous-execution gate kept at human review: harvest five signal classes by subprocess of the existing engines (norm-lint fitness vs the v53 baseline with the frozen surfaces excluded / sentinel one-shot dual-repo new ci-red events with seen-idempotence / suite last state / registry-audit accounts with increment / maintained UNRECOGNIZED sentinel events) → derive fixed-rule scored candidates (impact × evidence / effort, evidence clamped 10) plus genetic standing candidates from the ledger lineage → draft the constitution three-law-preamble task brief to `--draft-out`; **draft-only spawn gate: never executes a candidate, never writes the repository**; adverse signals are data, exit 0/2/9); `--selftest` rc=0 (ten PASS vector groups); round-one live cycle (demo record `docs/演示-evolve首轮-20261113.md`: real signals S1 norm account / S2 sentinel dual-repo / S3 registry audit, zero mocks; task-brief draft `docs/evolve-draft-cycle1-20261113.md`: candidates C1–C5, TOP1 = C1 red-triage score 12.0, curable-error reduction rate honestly 0.00% (frozen ledger excluded, error 1960→1960) plus the curable-basis measurement rule registered for the engine spec; companion engine draft `docs/draft-evolve-v55-20261113.md`; ops manual `docs/ops-evolve-手册-v1.0-20261113.md`: variation/selection/inheritance mapped to implemented machinery, draft-only safety invariants); suite hook-up (`t_evolve` case in `tests/run_tests.sh` · cw.sh routes `evolve`, six-place sync, 28 tools · `doc_lint` `DEFAULT_HELP_CAP` 27→28 on the registered-tool precedent · counts synced to 63 in `tests/README.md` + `README.md`); three-gate close: doc_lint consistent (help_run=28/28·drift=0) / suite passing twice (81 cases 62 pass 0 failing 1 skip ×2, skip=t_quad8_check) / `bash -n` pass (cw.sh + run_tests.sh); norm_lint tree re-run against the v53 baseline: 152 files error 2441→2449 warn 1036→1106: the +8 error delta sits entirely on the frozen ledger's committed v54 append (`更新账.md` byte-identical to HEAD this turn, zero writes); the two new engine/suite faces (`tools/evolve.py`·`tests/test_evolve.py`) carry 0 error 0 warn, the four new doc faces carry 0 error (warn = CJK residue data per the account-doc convention).
 
@@ -25,16 +25,16 @@ One-line snapshots, newest first; each links the docs/ faces of its round.
 The full entry prose lives in the git history of this file (CHANGELOG.md
 carries v35-v39, v53, and v58-v66).
 
-- **v57 (November 13, 2026) — evolve cycle-2 execution round**: six tool faces Englished per the annotation standard card (combined norm_lint error mass 111→0) and two triage evidence-note vectors added with the unrecognized-failure class kept un-inflated; norm_lint v3 baseline landed (`docs/norm-lint-baseline-20261113.{json,md}`); documentation check, full suite, and shell-syntax checks all passing.
-- **v56 (November 13, 2026) — nine-tool translation close**: nine tool faces translated with the interface boundary machine-verified zero-change (AST comparison, 9/9 identical) and 7 new zh archives; norm_lint reconciliation error 2441→2377 against the v53 baseline (`docs/norm-lint-baseline-20261113.json`).
-- **v55 (November 13, 2026) — signal-to-task-brief generator**: `tools/evolve.py` (draft-only gate: it never executes a candidate and never writes the repository); first live cycle on real signals (`docs/演示-evolve首轮-20261113.md`).
-- **v54 (November 13, 2026) — contributor-isolation tooling**: protocol `docs/contrib-isolation-protocol-v1.0-20261113.md`, the read-only four-gate intake inspector `tools/contrib_intake.py`, and the dry-run-by-default prescription regenerator `tools/registry_regen.py`; pipeline live-run on Set PR#48.
-- **v53 (November 13, 2026) — annotation-face normalization foundation**: annotation standard card v1.0, jargon-to-standard mapping table v1, the `tools/norm_lint.py` checker, and the first repository-wide baseline account (`docs/norm-lint-baseline-20261113.{json,md}`); full entry in [CHANGELOG.md](CHANGELOG.md).
-- **v52 (November 13, 2026) — Main survey and first live closed loop**: Main new-content survey; a CI regression classified and then auto-recovered by a sibling commit in ≈20 minutes with zero manual steps (`docs/判例-R3复发-route2tierA自愈-20261113.md`); a watcher-event consumption drill.
-- **v51 (November 12, 2026) — watcher resilience round**: transport-layer bounded retries with backoff and per-source fallback, the triage E-variant conclusion-position check, and the supervisor-shell deployment shape (`examples/sentinel_supervisor.sh`).
-- **v50 (November 12, 2026) — 14-event classification cross-validation**: triage tool against manual review, run-level agreement 5/8 and row-level 10/14; every disagreement registered, the recognized-failure spectrum deliberately not inflated.
-- **v49 (November 12, 2026) — Main repository adaptation round**: Main CI shape fixtures with triage/pushci consumption faces, the Main full-history triage ledger (369 runs), and service effort total report v2.0 (`docs/rocqwash-service-campaign-total-v2.0-20261112.md`).
-- **v42 (November 11, 2026) — conclude/close ledger round**: total report, drill record, and roadmap landed in docs/ (linked in the overview line above); baseline green (documentation consistency drift=0, destructive-surface matrix 17/17, full suite zero-failing).
+- **v57 (November 13, 2026) - evolve cycle-2 execution round**: six tool faces Englished per the annotation standard card (combined norm_lint error mass 111→0) and two triage evidence-note vectors added with the unrecognized-failure class kept un-inflated; norm_lint v3 baseline landed (`docs/norm-lint-baseline-20261113.{json,md}`); documentation check, full suite, and shell-syntax checks all passing.
+- **v56 (November 13, 2026) - nine-tool translation close**: nine tool faces translated with the interface boundary machine-verified zero-change (AST comparison, 9/9 identical) and 7 new zh archives; norm_lint reconciliation error 2441→2377 against the v53 baseline (`docs/norm-lint-baseline-20261113.json`).
+- **v55 (November 13, 2026) - signal-to-task-brief generator**: `tools/evolve.py` (draft-only gate: it never executes a candidate and never writes the repository); first live cycle on real signals (`docs/演示-evolve首轮-20261113.md`).
+- **v54 (November 13, 2026) - contributor-isolation tooling**: protocol `docs/contrib-isolation-protocol-v1.0-20261113.md`, the read-only four-gate intake inspector `tools/contrib_intake.py`, and the dry-run-by-default prescription regenerator `tools/registry_regen.py`; pipeline live-run on Set PR#48.
+- **v53 (November 13, 2026) - annotation-face normalization foundation**: annotation standard card v1.0, jargon-to-standard mapping table v1, the `tools/norm_lint.py` checker, and the first repository-wide baseline account (`docs/norm-lint-baseline-20261113.{json,md}`); full entry in [CHANGELOG.md](CHANGELOG.md).
+- **v52 (November 13, 2026) - Main survey and first live closed loop**: Main new-content survey; a CI regression classified and then auto-recovered by a sibling commit in ≈20 minutes with zero manual steps (`docs/判例-R3复发-route2tierA自愈-20261113.md`); a watcher-event consumption drill.
+- **v51 (November 12, 2026) - watcher resilience round**: transport-layer bounded retries with backoff and per-source fallback, the triage E-variant conclusion-position check, and the supervisor-shell deployment shape (`examples/sentinel_supervisor.sh`).
+- **v50 (November 12, 2026) - 14-event classification cross-validation**: triage tool against manual review, run-level agreement 5/8 and row-level 10/14; every disagreement registered, the recognized-failure spectrum deliberately not inflated.
+- **v49 (November 12, 2026) - Main repository adaptation round**: Main CI shape fixtures with triage/pushci consumption faces, the Main full-history triage ledger (369 runs), and service effort total report v2.0 (`docs/rocqwash-service-campaign-total-v2.0-20261112.md`).
+- **v42 (November 11, 2026) - conclude/close ledger round**: total report, drill record, and roadmap landed in docs/ (linked in the overview line above); baseline green (documentation consistency drift=0, destructive-surface matrix 17/17, full suite zero-failing).
 
 
 ## Architecture: Three Chains in One
@@ -53,17 +53,17 @@ The vocabulary below is used throughout without further explanation. Fuller
 definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 [README_EN.md](README_EN.md) (the "What it is" and "Why" sections).
 
-- **Prop leakage** — a statement still stated over the `Prop` sort instead of a Set-carried predicate form; the scanner flags such lines as RED stations. `Set` and `Prop` are mutually exclusive sorts in Coq/Rocq type theory, so the distinction is a mechanical fact, not a style preference.
-- **wash** — rewriting flagged statements onto canonical Set-carried forms by exact-string, count-asserted replacement (Qlt→QltT, Qle→QleT', ==→QeqT, …); idempotent by construction, so a second run changes nothing.
-- **QeqT / QltT / QleT'** — the Set-carried predicate forms the wash targets; Qeq/Qlt/Qle are the standard Prop-carried originals. A QeqT goal rejects Qeq-equality rewriting — a corollary of the Set/Prop mutual exclusion.
-- **-face** — the region of a `.v` file a tool operates on: statement-face = statement lines, annotation-face = comment/header text, as opposed to proof bodies.
-- **station** — a reported location: the (name, line) pair a scanner or probe lists for human adjudication; RED station = flagged as Prop leakage.
-- **probe** — a trial compile: candidate files are compiled with `rocq c` inside a world and triaged by exit code into washable / born-clean / red-cause classes.
-- **gate4 / gate6 / gate7** — numbered checkpoints on the canonical path: gate4 = comment hygiene; gate6 = census wrapper (`verify/verify_gate6.py`); gate7 = English adaptation (CJK→0 plus the five-field header cap).
-- **W13** — the generation-gap seam probe (`seam/seam_probe.py`): classifies why a washed statement still fails, by four mechanism fingerprints, each mapped to a prescription.
-- **R4** — the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean (the extraction side is currently partial — see the honest-boundaries register in README_EN.md).
-- **N=N** — the name-table assertion: the extractor reads N statement names before the wash and asserts the washed file declares exactly those N names in the same order (exit 2 on mismatch).
-- **world** — a self-contained copy of a source tree with its own dependency closure; probes compile against a world, and multi-world (UNION v2) manifests freeze per-world md5 trees.
+- **Prop leakage** - a statement still stated over the `Prop` sort instead of a Set-carried predicate form; the scanner flags such lines as RED stations. `Set` and `Prop` are mutually exclusive sorts in Coq/Rocq type theory, so the distinction is a mechanical fact, not a style preference.
+- **wash** - rewriting flagged statements onto canonical Set-carried forms by exact-string, count-asserted replacement (Qlt→QltT, Qle→QleT', ==→QeqT, …); idempotent by construction, so a second run changes nothing.
+- **QeqT / QltT / QleT'** - the Set-carried predicate forms the wash targets; Qeq/Qlt/Qle are the standard Prop-carried originals. A QeqT goal rejects Qeq-equality rewriting - a corollary of the Set/Prop mutual exclusion.
+- **-face** - the region of a `.v` file a tool operates on: statement-face = statement lines, annotation-face = comment/header text, as opposed to proof bodies.
+- **station** - a reported location: the (name, line) pair a scanner or probe lists for human adjudication; RED station = flagged as Prop leakage.
+- **probe** - a trial compile: candidate files are compiled with `rocq c` inside a world and triaged by exit code into washable / born-clean / red-cause classes.
+- **gate4 / gate6 / gate7** - numbered checkpoints on the canonical path: gate4 = comment hygiene; gate6 = census wrapper (`verify/verify_gate6.py`); gate7 = English adaptation (CJK→0 plus the five-field header cap).
+- **W13** - the generation-gap seam probe (`seam/seam_probe.py`): classifies why a washed statement still fails, by four mechanism fingerprints, each mapped to a prescription.
+- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean (the extraction side is currently partial - see the honest-boundaries register in README_EN.md).
+- **N=N** - the name-table assertion: the extractor reads N statement names before the wash and asserts the washed file declares exactly those N names in the same order (exit 2 on mismatch).
+- **world** - a self-contained copy of a source tree with its own dependency closure; probes compile against a world, and multi-world (UNION v2) manifests freeze per-world md5 trees.
 
 ## Components
 
@@ -78,9 +78,9 @@ definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 | `watch/` | CI monitoring + pin-IP push (push pinned to a fixed remote IP) + thermal guard | Deterministic workflow vs LLM instability |
 | `tools/` | cpu_guard.sh thermal wrapper + shared utilities | Hardware-aware process control |
 | `wrapper/` | Adapter layers for frozen / out-of-repo pieces: `coqc_shim.sh` + `gate7_probe.sh` (gate7 probe chain → local `rocq c`, guard-wrapped launcher) + `guard.sh` + `scan_station.py` | Canonical argv/env adaptation; criteria stay solely with the original tools |
-| `scan/scan_v4_token.py` | Token-level qualified-identifier census (bare vs dotted constructor references, binder-aware) — closes the mixed-line masking blind spot of line-level filters | Token census is exhaustive at token granularity; line-level `grep -v` drops lines that carry both forms |
+| `scan/scan_v4_token.py` | Token-level qualified-identifier census (bare vs dotted constructor references, binder-aware) - closes the mixed-line masking blind spot of line-level filters | Token census is exhaustive at token granularity; line-level `grep -v` drops lines that carry both forms |
 | `wash/cure_pack.json` + `wash/cure_applier.py` | Consumer-cure canonical pack: 25 deterministic idempotent rewrite patterns (measured at pack v1.4.1: the legacy five plus statement-face, S07-lineage and CI-extraction-defect families), applied by a face/proof-scoped regex engine with per-face token guards plus a line-insert and a station-report engine; the per-pattern inventory is the pack itself (`wash/cure_pack.json`) | Exact trigger + template + second-run-zero-change assertion; LLM-generated rewrites are not idempotently replayable |
-| `scan/dual_scan.py` | Dual-scanner cross-check driver: runs scan_v4_token + mac_stmt_scan over the same candidate files and reports per-file station counts plus a diff (only_v4 / only_stmt / common) — turns shared scanner blindness (application/type-face red causes) into a mechanical fact per file instead of a silent assumption | Both scanners' exit codes and station line-sets are mechanical; scanner consensus is reported, never blessed as completeness |
+| `scan/dual_scan.py` | Dual-scanner cross-check driver: runs scan_v4_token + mac_stmt_scan over the same candidate files and reports per-file station counts plus a diff (only_v4 / only_stmt / common) - turns shared scanner blindness (application/type-face red causes) into a mechanical fact per file instead of a silent assumption | Both scanners' exit codes and station line-sets are mechanical; scanner consensus is reported, never blessed as completeness |
 | `verify/erasure_classifier.py` | Extraction-erasure station classifier: six clusters with disposition suggestions, CAPTURE cross-check, markdown adjudication ledger | Deterministic pattern rules over extraction artifacts; advisory output for human adjudication, never a verdict |
 | `wash/probe_engine.py` | Batch closure-compatibility probe engine: candidates TSV × world dir → per-file `rocq c` under cpu_guard → rc triage (WASHABLE / BORN-CLEAN / red-cause classes incl. MISSING_LIB) → idempotent ledger JSON | Real exit codes + red-cause regex classification are mechanical; LLM guesses at closure compatibility |
 | `tools/chain_graph.py` | Multi-ledger merger → missing-lib chain-root graph (dependents count + root self-washability) → TOP ranking markdown + JSON | Union/override merge and dependents counting are deterministic; LLM loses track across ledgers |
@@ -92,21 +92,21 @@ definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 
 ```
 rocqwash/
-├── cli/rocqwash          # 统一 CLI 入口 — unified CLI entry (scan/names/wash/verify/seam/certify/watch)
+├── cli/rocqwash          # 统一 CLI 入口 - unified CLI entry (scan/names/wash/verify/seam/certify/watch)
 ├── docs/
-│   ├── zh/architecture.md  # 架构文档（中文）— architecture doc (Chinese)
-│   └── en/architecture.md  # 架构文档（英文镜像）— architecture doc (English mirror)
+│   ├── zh/architecture.md  # 架构文档（中文）- architecture doc (Chinese)
+│   └── en/architecture.md  # 架构文档（英文镜像）- architecture doc (English mirror)
 ├── CONTRIBUTING.md       # 贡献指南（流程/代码规范/测试要求/cpu_guard 使用说明）
-├── examples/             # 全链演示样例 + Makefile — single-file full-chain demo (scan→names→N=N→wash→verify)
-├── scan/  names/         # 已实现通用逐件工具（mac_stmt_scan.py / scan_v4_token.py / dual_scan.py）— implemented generic tools
-├── tools/                # cpu_guard.sh 温控包裹 + 战役工装 — thermal guard + work-stream tools
-├── wrapper/              # 适配层族（gate7 探针链 shim/启动器＋cpu_guard 直通＋scan 指认包装）— adapter layers (gate7 shim/probe, guard pass-through, scan station)
-├── wash/                 # wash_engine.py 通用逐件洗引擎 + probe_engine.py 批量闭包探针 + 治愈包/战役批洗 — generic wash engine + batch probe engine + cure pack + work-stream tools
-├── verify/               # verify_vo.py four-point pass criterion + 战役验证工装 — four-pack green verdict + work-stream verify tools
-├── seam/                 # seam_probe.py W13 四机制指纹探针 — W13 four-mechanism fingerprint probe
-├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 — two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
-├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 — CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（92 例）/ CI 工作流占位 — test suite (92 cases) / CI placeholder
+├── examples/             # 全链演示样例 + Makefile - single-file full-chain demo (scan→names→N=N→wash→verify)
+├── scan/  names/         # 已实现通用逐件工具（mac_stmt_scan.py / scan_v4_token.py / dual_scan.py）- implemented generic tools
+├── tools/                # cpu_guard.sh 温控包裹 + 战役工装 - thermal guard + work-stream tools
+├── wrapper/              # 适配层族（gate7 探针链 shim/启动器＋cpu_guard 直通＋scan 指认包装）- adapter layers (gate7 shim/probe, guard pass-through, scan station)
+├── wash/                 # wash_engine.py 通用逐件洗引擎 + probe_engine.py 批量闭包探针 + 治愈包/战役批洗 - generic wash engine + batch probe engine + cure pack + work-stream tools
+├── verify/               # verify_vo.py four-point pass criterion + 战役验证工装 - four-pack green verdict + work-stream verify tools
+├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
+├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
+├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
+├── tests/  workflows/    # 自测套件（92 例）/ CI 工作流占位 - test suite (92 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -126,10 +126,10 @@ rocqwash/
 > the `verify/` unified entry is concluded/closed (explicit sub-verb routing `cli/rocqwash verify gate4|verify_vo|verify_gate6|retrofit`,
 > rqadapt landed the three sub-verbs on October 31, 2026; a fourth inspection pass added verify_gate6 on November 1, 2026); `certify/`
 > carries the same explicit routing `cli/rocqwash certify freeze|push_gate|frozen8` (a fifth inspection pass added
-> frozen8 on November 1, 2026) — the frozen pieces zero-change; the R4 extraction-side three sources remain open work.
+> frozen8 on November 1, 2026) - the frozen pieces zero-change; the R4 extraction-side three sources remain open work.
 > v30 addendum (November 3, 2026, probe-effort tooling round): `wash/probe_engine.py` batch closure-compatibility
 > probe (tool citation) / check (generic sense) engine + `tools/chain_graph.py` multi-ledger chain-root graph + `tools/ledger_sync.py`
-> probe × status-ledger synchronizer (E1 dedup / E3 ghost / column validation fail-loud) — generalizing the W13/W25/ledger
+> probe × status-ledger synchronizer (E1 dedup / E3 ghost / column validation fail-loud) - generalizing the W13/W25/ledger
 > v2 three prototypes 1:1, all paths parameterized with zero hard-coding; self-test suite grown to 40 cases, all passing.
 > v31 addendum (November 3, 2026, shape-normalization effort field-precedent tooling round): `wash/cure_pack.json` v1.1
 > five patterns → fourteen (Qle/Qlt carrier-face downshift, two forms · refl bridge opener · Import-shadow direct-face two variants
@@ -138,36 +138,36 @@ rocqwash/
 > file-level preconditions) + `wash/comment_pack.json` + `comment_sweep.py` comment-domain sweep
 > sidecar (nested-comment-and-string-aware state machine · flag-word exchange · data-driven header replacement · w7 code-line full-equality
 > projection idempotence assertion) + `tools/ledger_sync.py` v2.1 (items subkey shell recognition + bare dict metadata
-> key loud filtering + GEN-DIVERGENCE two-generation divergence surfaced — divergence precedence written down: the kept generation = the generation the downstream account
+> key loud filtering + GEN-DIVERGENCE two-generation divergence surfaced - divergence precedence written down: the kept generation = the generation the downstream account
 > basis ranking consumes, the dropped generation noted but never discarded); self-test suite grown to 41 cases, all passing.
 > v32 addendum (November 3, 2026, S07 lineage adaptation-pattern tooling round, W66 support-agent proposal implemented):
 > `wash/cure_pack.json` v1.1→v1.2, fourteen → nineteen patterns (cure32_A parameterized-shell removal with a
 > :=-binding-right guard / cure32_B notation-rebind line-insert engine / cure32_C projection-bridge
-> bare-name form over the face+proof domain / predicate-face convergence token_map — rename targets must take the consuming supply lemma's conclusion-face
+> bare-name form over the face+proof domain / predicate-face convergence token_map - rename targets must take the consuming supply lemma's conclusion-face
 > same constant names · delta-equivalent renamed compiles pass but extraction inserts Obj.magic / binder-shell report-only
-> station — the manual-operation jurisdiction reports a station, the post-operation station count returns to zero) + `scan/dual_scan.py` two-scanner differential comparison driver
+> station - the manual-operation jurisdiction reports a station, the post-operation station count returns to zero) + `scan/dual_scan.py` two-scanner differential comparison driver
 > (scan_v4 + mac_stmt_scan dual scan × per-file difference report only_v4/only_stmt) + cure_applier
 > tool fix (exclusive-group conflicts + --json path report write / persist to disk, rc=4 documented value);
 > self-test suite grown to 42 cases, all passing (gated S07 compile arc: failing → mechanical cure → binder operation → passing →
 > extraction Obj.magic 0/0).
 > v34 addendum (November 4, 2026, the CI #178 extraction-face defect-family reverse-revision round): `wash/cure_pack.json`
-> v1.2→v1.3, nineteen → twenty-four patterns — the two defect families finally established in the task instruction enter the cure: E3 generic-interface instantiation
+> v1.2→v1.3, nineteen → twenty-four patterns - the two defect families finally established in the task instruction enter the cure: E3 generic-interface instantiation
 > (cure34_E3_use_station_spec: abstract-carrier application stations rewritten to a specialized shim call + cure34_E3_spec_shim
 > line-insert generating the concrete-carrier intermediate Definition after the last Import; the shim body keeps the specialized abstract
 > application, face_exclude protects the body against second-pass self-entanglement) + E2 record polymorphic field (cure34_E2_field_annot
 > the un-annotated consumption face restated as an explicit-type-annotated intermediate Definition + cure34_E2_use_arity downstream arity
-> station alongside + cure34_E2_station_unannot report-only clearing station) — five patterns all reuse the v32 engine,
+> station alongside + cure34_E2_station_unannot report-only clearing station) - five patterns all reuse the v32 engine,
 > zero new engines; gated E2/E3 compile arc first-hand: pre-fix compile passing (the defect family appears at extraction), post-fix passing,
 > the E2 consumption face `'a1 -> 'a1`→`nat -> nat`, the consuming unit magic 0/0, the world accessor debt=1
 > mechanically pinned (real-repair work stream domain, canonical_note records the boundary). Self-test suite 43 cases.
 > v36 addendum (November 11, 2026, the push-CI single-command pipeline round): `tools/pushci.py`, the post-fix push-CI
-> single-command pipeline orchestrator — five-stage pipeline: preflight initiate / emit check (dyld doctor verdict + net-probe
+> single-command pipeline orchestrator - five-stage pipeline: preflight initiate / emit check (dyld doctor verdict + net-probe
 > stable-window double check · optional gate4 header pre-scan · the no-initiate/emit-on-single-probe rule codified) → push (3 retries at 45s +
 > ghproxy re-route for https://github.com/ remotes · pushed_sha = ls-remote remote tip) → watch
 > (status-only polling · updated_at frozen is not a zombie verdict) → heal (ci_triage family
 > routing: B/E families → stable window passed → rerun · capped at --max-heal 3 · A content-failing never auto-fixed · C toolchain stops ·
 > off-table families never auto-rerun, manual attribution) → verdict ± merge (seven states success/fix-content/
-> toolchain/unstable/heal-exhausted/gate4-block/dry-run · exit codes 0/1/2/9) —
+> toolchain/unstable/heal-exhausted/gate4-block/dry-run · exit codes 0/1/2/9) -
 > the v35 four tools (doctor/net-probe/triage/union) orchestrated via subprocess, zero new engines; offline-testable
 > injection built in (--injector/--git-caller/--sleep-scale · zero real network, zero real push); self-test
 > suite grown to 48 cases.
@@ -178,7 +178,7 @@ rocqwash/
 > pipeline (word-face/token/header/line-end/anchor, all five washes orchestrating existing engines via subprocess · plan defaults to zero disk writes ·
 > --apply re-runs the five washes after applying for verification) + `tools/unclog.py` blockage-clearing closed-loop engine (probe collection
 > → chain_graph root picking → cure_applier apply → rescan/resprobe re-check → verdict
-> unclogged/wall/rounds-exhausted · dry run by default · frozen-registry entries refused as failing · honest walls never forced) —
+> unclogged/wall/rounds-exhausted · dry run by default · frozen-registry entries refused as failing · honest walls never forced) -
 > the three tools' common interface discipline, five rules: JSON-in/JSON-out (--json report · schemas
 > rocqwash-sentinel/1 · rocqwash-shape/1 · rocqwash-unclog/1 · sort_keys byte-identical) ·
 > exit codes 0/1/2/9 (a failing result is data, not a tool failure · loud stdout) · --once/--loop dual mode (--interval
@@ -190,7 +190,7 @@ rocqwash/
 > v38 addendum (November 11, 2026, workflow integration and comprehensive checkup round, four agents cast together + integration-agent close):
 > `tools/cw_doctor.py` comprehensive checkup tool, four-domain aggregation (1 environment = toolchain_dyld_doctor orchestration
 > 2 network = net_probe --rounds 1 3 registry-anchor canonical-form audit 4 blockage account = probe_engine real probes
-> + chain_graph chain roots — each domain orchestrates one existing tool via subprocess, zero new engines → composite health score 0-100
+> + chain_graph chain roots - each domain orchestrates one existing tool via subprocess, zero new engines → composite health score 0-100
 > + per-domain verdict + advice disposition list · schema rocqwash-cwdoctor/1 · --injector
 > offline-testable · diagnose-only, never executes · a failing result is data, not a tool failure · healthy=0/degraded=1); workflow integration
 > face: `examples/workflows/` three nested-segment canonical samples (backend-sentinel background watcher / step-pushci
@@ -209,7 +209,7 @@ rocqwash/
 > `tools/doc_lint.py` document ↔ implementation consistency three-check tool (1 tool-table check = cw.sh header/usage/
 > hint/case four-place cross-check + tools/ generic entry reconcile 2 count check = tests/run_tests.sh CASES
 > vs tests/README.md vs README.md three-way reconcile 3 flag check = docs-cited flags vs each tool's
-> --help actual output, flag by flag (--help really run · cap 20 tools) — schema rocqwash-doclint/1 ·
+> --help actual output, flag by flag (--help really run · cap 20 tools) - schema rocqwash-doclint/1 ·
 > verdict consistent|drift · a failing result is data, not a tool failure · --selftest tmp mini-repo six vectors ·
 > zero network, zero disk writes); relay live-run verification: `tests/test_relay_e2e.py` cw_sentinel
 > --on-red-preset unclog full-chain three-check e2e (event trigger → --audit dry run rc=0, zero disk writes,
@@ -220,7 +220,7 @@ rocqwash/
 > rocqwash-header-map/1 · mutually exclusive in the same slot as --header-map) + cure_pack v1.4 corpus survey
 > round single-pattern growth: `cure39_ifq_connective_qualify` interface quantifier connective qualification (November 11, 2026
 > evidence-gated survey · b48-52 wash-work stream citation commit 9a51c74 · RI0 context-piece statement-face bare
-> lt/le/plus pinned at the @S01_BaseRing projection form · tree canonical form; survey discipline held — thinner-cited forms
+> lt/le/plus pinned at the @S01_BaseRing projection form · tree canonical form; survey discipline held - thinner-cited forms
 > all left pending, none cast · fixtures cure39_t13/cure39_plain). The `cw.sh` entry grows to seventeen tools
 > (doc-lint route · four-place sync); self-test suite grown to 54 cases (t_relay_e2e three-check e2e +
 > t_doclint minimal selftest shell three checks · missing shells self-supplemented by the integration agent).
@@ -228,7 +228,7 @@ rocqwash/
 > blockage-account baseline comparator (two unclog --audit blockage baselines, argv order old→new → new_blocks/
 > resolved_blocks/persistent three lists + score_delta · verdict improved/degraded/
 > stable/incomparable · account self-consistency precheck rejects hand-edited baselines · candidate-face four-tuple cross-set comparison honestly refuses to judge ·
-> the timing segment stays out of the comparison = the baseline's only non-deterministic segment — schema rocqwash-baseline-diff/1 · failing is
+> the timing segment stays out of the comparison = the baseline's only non-deterministic segment - schema rocqwash-baseline-diff/1 · failing is
 > data, not tool failure) + `examples/baselines/` blockage-baseline in-repo procedure (naming rule
 > audit-<domain>-<yyyymmdd>.json · produced by real-tree dry run · timing note · cast by the tooling agent); destructive-surface re-check matrix
 > `tests/test_destructive_matrix.py` 17 rows of write-refusal criteria, one refusal per row (disk-writing tools × write faces × guardrail
@@ -279,11 +279,11 @@ rocqwash/
 > missing shells self-supplemented by the integration agent).
 > v47 addendum (November 12, 2026, the gated compile arc turns passing and the registry prescription executor round, three agents cast + integration-agent close):
 > the gated compile arc master switch turns passing (roadmap candidate 4 · task-brief number 8A case · of the two paths A taken = pointing at the 9.3
-> multiplexer `mac93_install_work/opam93/rocq93/bin/rocq` · the v43 third run 27/27 same-source proof) — `tests/run_tests.sh` master switch default-probes four paths (env set wins · external clone
+> multiplexer `mac93_install_work/opam93/rocq93/bin/rocq` · the v43 third run 27/27 same-source proof) - `tests/run_tests.sh` master switch default-probes four paths (env set wins · external clone
 > explicit designation undisturbed): `ROCWASH_ROCQ` → the t_cure_pack compile check segment + the t_probe_engine
 > real rocq section; `GATE7_PROBE_SCRIPT`/`GATE6_SCRIPT` → Set repository gate7/gate6 originals on record
 > designation unlocks t_gate7_wrapper/t_verify_gate6; `BORN_WORLD_ROCQ` → CW Live rocq missing
-> 9.3 substitute unlocks t_gate6_born_wrapper — all gate criteria semantics zero-change (present = run · missing = SKIP ·
+> 9.3 substitute unlocks t_gate6_born_wrapper - all gate criteria semantics zero-change (present = run · missing = SKIP ·
 > env missing and volume missing still SKIP), only the default face flips; the t_quad8_check four-repository-copy missing-volume family (another family)
 > not in this case; the flip is "current world generation" passing, not a 9.1 recovery (honest record per the v43 9.3 gated arc
 > 27/27 same standard). + `tools/registry_fix.py` registry prescription executor (applies registry_audit
@@ -296,16 +296,16 @@ rocqwash/
 > mounted by the integration agent).
 > v48 addendum (November 12, 2026, the DS4 three-account close + the resident-watcher ops manual + the Main repository survey round, three agents cast + integration-agent close):
 > roadmap item 1, the DS4 K=3 account `examples/baselines/audit-k3-20261112.json`, a real-tree blockage baseline landed in the repo
-> (27 pieces RC0 failing=0 · timing jobs=3 · probe_chain_s=165.202/total_s=169.684) — with K=1/K=2
+> (27 pieces RC0 failing=0 · timing jobs=3 · probe_chain_s=165.202/total_s=169.684) - with K=1/K=2
 > same candidate faces, baseline_diff both directions verdict=stable, three accounts agree (190.728/101.916/165.202 ·
 > speedup 1.87× at the K=2 tier, the current inflection point · the K=3 negative marginal speedup recorded honestly · perf-profile section 5 three-line placeholder
 > backfilled by the coordinating session with the real numbers);
 > roadmap item 2, `docs/ops-sentinel-长驻手册-v1.0-20261112.md` resident-watcher ops manual completed
 > (deployment placement spec / event-stream consumption and the render_events/red_dispatch interfaces / rotation and recovery discipline /
-> v44-v48 evidence citations — zero code changes, zero new tools, zero new flags);
+> v44-v48 evidence citations - zero code changes, zero new tools, zero new flags);
 > roadmap item 7, `docs/勘形-multi-repo-Main仓适配-20261112.md` Main repository CI shape survey document
 > (read-only, zero code touched · api.github.com live capture of the active coq93.yml shape · adaptation grading verdict =
-> 4 ready-to-use / 3 minor-change / 2 medium-change — the pushci PR route mirror-blind bite mismatch is the biggest gap ·
+> 4 ready-to-use / 3 minor-change / 2 medium-change - the pushci PR route mirror-blind bite mismatch is the biggest gap ·
 > cross-repo unauthorized disk writes stay a non-negotiable constraint).
 > Component-level details in [docs/zh/architecture.md](docs/zh/architecture.md) /
 > [docs/en/architecture.md](docs/en/architecture.md); contributing workflow in
@@ -317,18 +317,18 @@ Since November 19, 2026 the toolchain closes its own loop: it audits its own
 tree, repairs its own failing cases, and verifies its own verifiers.
 
 - **Recursive tool family** (`tools/`): `tree_audit.py` (read-only tree health census over `.v`/`.lean` sources), `axiom_guard.py` (repo-wide axiom guard, one `Print Assumptions` verdict per theorem), `auto_round.py` (round admission, commit, ledger, rollback), `scheduler_lite.py` (TODO-SEAT threshold trigger), `repair_scope.py` (shared exclusion roster for the repair faces), `repair_weekly.py` (repair-outcome weekly distribution), `selfevolve_round.py` (one deterministic mechanical round: census → apply → verify → commit → push → CI judge).
-- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe — the 85 non-underscore-prefixed `tools/*.py` (88 files minus 3 `_` helpers) — and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
-- **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) — the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
-- **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 — the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
-- **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) — one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
-- **MCP stdio server**: `tools/mcp_server.py` — newline-delimited JSON-RPC 2.0 over stdio, three methods, a 74-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 74`); protocol and security face in [docs/mcp.md](docs/mcp.md).
+- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 85 non-underscore-prefixed `tools/*.py` (88 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
+- **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) - the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
+- **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 - the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
+- **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) - one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
+- **MCP stdio server**: `tools/mcp_server.py` - newline-delimited JSON-RPC 2.0 over stdio, three methods, a 74-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 74`); protocol and security face in [docs/mcp.md](docs/mcp.md).
 
 ## Quick Start
 
 Prerequisites (three lines):
 
-- `python3` ≥ 3.9 — no third-party packages required
-- a Rocq/Coq 9.x toolchain on `PATH` — needed only for the compile-verification pieces; everything else runs without it
+- `python3` ≥ 3.9 - no third-party packages required
+- a Rocq/Coq 9.x toolchain on `PATH` - needed only for the compile-verification pieces; everything else runs without it
 - Windows: use Git Bash as your shell (the toolchain is bash + python3)
 
 ```bash
@@ -346,14 +346,14 @@ python3 tools/repo_sync_apply.py --mode verify   # selftest + count guard re-che
 python3 tools/change_card_gen.py                 # bilingual CHANGE card + docs/VERSIONS.json refresh
 ```
 
-First run — scan a demo source for statement-face Prop leakage:
+First run - scan a demo source for statement-face Prop leakage:
 
 ```bash
 python3 scan/mac_stmt_scan.py --file examples/demo_prop_leak.v
 # RED stations: ['demo_eq_self', 'demo_eq_sym', 'demo_le_eq', 'demo_le_self', 'demo_mixed']
 ```
 
-First verification — comment-hygiene gate on a clean sample:
+First verification - comment-hygiene gate on a clean sample:
 
 ```bash
 python3 verify/gate4_comment_guard.py --file tests/fixtures/gate4_clean_sample.v
@@ -369,7 +369,7 @@ python3 scan/scan_v4_token.py --file path/to/file.v --json census.json
 
 
 ```bash
-# Scan a .v file for Prop leakage — via the unified CLI entry
+# Scan a .v file for Prop leakage - via the unified CLI entry
 cli/rocqwash scan --file my_proof.v
 
 # Wash with an explicit exact-string ledger (idempotent, fail-loud, no guessing); writes my_proof_washed.v
@@ -400,7 +400,7 @@ cli/rocqwash certify push_gate union-check --manifest union.json
 # CI in-flight monitoring (offline evidence mode; online read-only query also available)
 python3 watch/watch.py ci --runs-json runs.json
 
-# Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address — --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header — so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
+# Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address - --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header - so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
 python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com
 
 # Post-push ls-remote double-read confirmation
@@ -415,7 +415,7 @@ make -C examples demo
 
 # Compile with thermal guard
 bash tools/cpu_guard.sh -Reg /tmp/my_reg -Front 0 -Mid 1 -- rocq c -native-compiler no -Q . "" my_proof.v
-# -Reg <dir> = a dedicated queue-registration lane; -Front/-Mid = ladder-queue tier cut-offs (FRONT tier runs nice 0, MID tier nice 10) — parameter reference: docs/en/architecture.md §6
+# -Reg <dir> = a dedicated queue-registration lane; -Front/-Mid = ladder-queue tier cut-offs (FRONT tier runs nice 0, MID tier nice 10) - parameter reference: docs/en/architecture.md §6
 ```
 
 ### Agent sessions
@@ -517,7 +517,7 @@ channel; its `--track main` face will opt into the moving tip.
 |---|---|---|
 | macOS | full | `tools/cpu_guard.sh` thermal gate uses `pmset` (macOS-only); queue/nice lanes are POSIX |
 | Windows | Git Bash + python3 | light-load direct runs; bring your own thermal policy if needed (`cpu_guard.sh` thermal reading degrades gracefully without `pmset`) |
-| Linux | same path as Windows | unverified by this project's CI — reported as-is, no claims |
+| Linux | same path as Windows | unverified by this project's CI - reported as-is, no claims |
 
 ## Seven Canonical Steps (all mandatory, in order)
 
@@ -569,7 +569,7 @@ verifies and certifies.
 | N=N name-table | LLM may miscount | `mac_stmt_names.py` ordinal full-equality assertion = mechanical |
 | UNION world integrity | LLM may skip dependency copies | Per-piece md5 manifest = mechanical leak-proof |
 
-**Core barrier**: These capabilities are not "better prompts" — they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
+**Core barrier**: These capabilities are not "better prompts" - they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
 
 ## License
 

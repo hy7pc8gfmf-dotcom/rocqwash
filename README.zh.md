@@ -1,6 +1,6 @@
-> **rocqwash** — operating as **rocqos**, the *Rocq operations suite*: a self-evolving operations layer for Rocq-based constructive-proof repositories. Built on Rocq 9.3. The "rocq" prefix is used with attribution to the [Rocq prover](https://rocq-prover.org) and its community; rocqos is an independent operations layer, not affiliated with Inria and not part of the Rocq distribution.
+> **rocqwash** - operating as **rocqos**, the *Rocq operations suite*: a self-evolving operations layer for Rocq-based constructive-proof repositories. Built on Rocq 9.3. The "rocq" prefix is used with attribution to the [Rocq prover](https://rocq-prover.org) and its community; rocqos is an independent operations layer, not affiliated with Inria and not part of the Rocq distribution.
 
-# rocqwash — Coq/Rocq Constructive Proof Unblocking Engine
+# rocqwash - Coq/Rocq Constructive Proof Unblocking Engine
 > 中文镜像 · 英文正本：[README.md](README.md) · 英文项目页：[README_EN.md](README_EN.md)
 
 [![CI](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml) [![macOS advisory](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml) [![certification](https://img.shields.io/badge/certification-machine--checked-brightgreen)](docs/ci-whitepaper-recursive-era-v1-20261116.md) [![Rocq](https://img.shields.io/badge/Rocq-9.3.0-blue)](https://rocq-prover.org) [![tag](https://img.shields.io/badge/tag-rw--v0.1.1--20261117-blue)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/tree/rw-v0.1.1-20261117)
@@ -10,7 +10,7 @@
 > **Core Principle**: 凡可用类型论结构性判据机检的，一律不交给概率模型猜。
 > (What can be mechanically verified via type-theoretic structural criteria shall never be delegated to probabilistic models.)
 
-> **服务层总览**: [docs/service-layer-overview-v1.0-20261111.md](docs/service-layer-overview-v1.0-20261111.md)（三链一图全景＋器面索引）· [docs/rocqwash-service-campaign-total-v1.0-20261111.md](docs/rocqwash-service-campaign-total-v1.0-20261111.md)（v35-v41 七波累账总报告）· [docs/ops-live-run-log-20261111.md](docs/ops-live-run-log-20261111.md)（conclude / close三闸实录）· [docs/roadmap-v43-plus-20261111.md](docs/roadmap-v43-plus-20261111.md)（v43+ 候选池·决策料非排程令：①②④⑦ 已执行——④ 见下方 v47 增补、①②⑦ 见下方 v48 增补；③⑤⑥⑧ 待指派）· [docs/ops-sentinel-长驻手册-v1.0-20261112.md](docs/ops-sentinel-长驻手册-v1.0-20261112.md)（哨长驻运维手册 v1.0·部署/使用/轮转恢复）· [docs/勘形-multi-repo-Main仓适配-20261112.md](docs/勘形-multi-repo-Main仓适配-20261112.md)（路线图⑦ Main repository CI 形制勘察·适配分级即用 4／小改 3／中改 2）
+> **服务层总览**: [docs/service-layer-overview-v1.0-20261111.md](docs/service-layer-overview-v1.0-20261111.md)（三链一图全景＋器面索引）· [docs/rocqwash-service-campaign-total-v1.0-20261111.md](docs/rocqwash-service-campaign-total-v1.0-20261111.md)（v35-v41 七波累账总报告）· [docs/ops-live-run-log-20261111.md](docs/ops-live-run-log-20261111.md)（conclude / close三闸实录）· [docs/roadmap-v43-plus-20261111.md](docs/roadmap-v43-plus-20261111.md)（v43+ 候选池·决策料非排程令：①②④⑦ 已执行--④ 见下方 v47 增补、①②⑦ 见下方 v48 增补；③⑤⑥⑧ 待指派）· [docs/ops-sentinel-长驻手册-v1.0-20261112.md](docs/ops-sentinel-长驻手册-v1.0-20261112.md)（哨长驻运维手册 v1.0·部署/使用/轮转恢复）· [docs/勘形-multi-repo-Main仓适配-20261112.md](docs/勘形-multi-repo-Main仓适配-20261112.md)（路线图⑦ Main repository CI 形制勘察·适配分级即用 4／小改 3／中改 2）
 
 单行快照，最新在上；每条链接该轮的 docs/ 件面。完整条目原文见本文件的 git
 历史（CHANGELOG.md 收录 v35-v39、v53、v58-v66）。
@@ -42,17 +42,17 @@ Derivation Chain (input → wash → verify → land → certify → push)
 [docs/zh/architecture.md](docs/zh/architecture.md) 与英文项目页
 [README_EN.md](README_EN.md)（"What it is" 与 "Why" 两节）。
 
-- **Prop 泄漏（Prop leakage）** — 语句仍以 `Prop` sort 陈述、未落到 Set 载体谓词形；扫描器把此类行标为 RED station。`Set` 与 `Prop` 在 Coq/Rocq 类型论中互斥，故此区分是机检事实而非风格偏好。
-- **洗（wash）** — 用逐字精确串替换＋计数断言把被标记语句改写到正典 Set 载体形（Qlt→QltT、Qle→QleT'、==→QeqT 等）；构造上幂等，第二遍零改动。
-- **QeqT / QltT / QleT'** — 洗的目标 Set 载体谓词形；Qeq/Qlt/Qle 为标准 Prop 载体原形。QeqT 目标拒绝 Qeq 等式改写——Set/Prop 互斥的推论。
-- **-face（面）** — 工具操作的 `.v` 文件区域：statement-face＝语句行，annotation-face＝注释/头注文本，区别于证明体。
-- **station（站）** — 一处被报告的位置：扫描器/探针列出的（名称， 行）对，交人工裁决；RED station＝判为 Prop 泄漏。
-- **probe（检验）** — 试编译：候选文件在 world 内以 `rocq c` 编译，按退出码分拣为可洗／生而净／红因各类。
-- **gate4 / gate6 / gate7** — 正典路径上的编号检查点：gate4＝注释卫生；gate6＝普查包装（`verify/verify_gate6.py`）；gate7＝英文化适配（CJK→0＋五字段头注帽）。
-- **W13** — generation-gap 世代缝隙指纹探针（`seam/seam_probe.py`）：按四种机制指纹分类洗后语句仍红的原因，逐一映射到处方。
-- **R4** — 提取侧三源审计：裸全提取 magic 计数、探针双面、五式 grep 三源须全净（提取侧合取现为部分完成——见英文项目页诚实边界册）。
-- **N=N** — 名表断言：洗前读出 N 条语句名，断言洗后文件按同序恰有这 N 条名（不符即退出码 2）。
-- **world（世界）** — 带自身依赖闭包的源树自足副本；探针对着 world 编译，多世界（UNION v2）清单逐世界冻结 md5 树。
+- **Prop 泄漏（Prop leakage）** - 语句仍以 `Prop` sort 陈述、未落到 Set 载体谓词形；扫描器把此类行标为 RED station。`Set` 与 `Prop` 在 Coq/Rocq 类型论中互斥，故此区分是机检事实而非风格偏好。
+- **洗（wash）** - 用逐字精确串替换＋计数断言把被标记语句改写到正典 Set 载体形（Qlt→QltT、Qle→QleT'、==→QeqT 等）；构造上幂等，第二遍零改动。
+- **QeqT / QltT / QleT'** - 洗的目标 Set 载体谓词形；Qeq/Qlt/Qle 为标准 Prop 载体原形。QeqT 目标拒绝 Qeq 等式改写--Set/Prop 互斥的推论。
+- **-face（面）** - 工具操作的 `.v` 文件区域：statement-face＝语句行，annotation-face＝注释/头注文本，区别于证明体。
+- **station（站）** - 一处被报告的位置：扫描器/探针列出的（名称， 行）对，交人工裁决；RED station＝判为 Prop 泄漏。
+- **probe（检验）** - 试编译：候选文件在 world 内以 `rocq c` 编译，按退出码分拣为可洗／生而净／红因各类。
+- **gate4 / gate6 / gate7** - 正典路径上的编号检查点：gate4＝注释卫生；gate6＝普查包装（`verify/verify_gate6.py`）；gate7＝英文化适配（CJK→0＋五字段头注帽）。
+- **W13** - generation-gap 世代缝隙指纹探针（`seam/seam_probe.py`）：按四种机制指纹分类洗后语句仍红的原因，逐一映射到处方。
+- **R4** - 提取侧三源审计：裸全提取 magic 计数、探针双面、五式 grep 三源须全净（提取侧合取现为部分完成--见英文项目页诚实边界册）。
+- **N=N** - 名表断言：洗前读出 N 条语句名，断言洗后文件按同序恰有这 N 条名（不符即退出码 2）。
+- **world（世界）** - 带自身依赖闭包的源树自足副本；探针对着 world 编译，多世界（UNION v2）清单逐世界冻结 md5 树。
 
 ## Components
 
@@ -67,9 +67,9 @@ Derivation Chain (input → wash → verify → land → certify → push)
 | `watch/` | CI monitoring + pin-IP push (push pinned to a fixed remote IP) + thermal guard | Deterministic workflow vs LLM instability |
 | `tools/` | cpu_guard.sh thermal wrapper + shared utilities | Hardware-aware process control |
 | `wrapper/` | Adapter layers for frozen / out-of-repo pieces: `coqc_shim.sh` + `gate7_probe.sh` (gate7 probe chain → local `rocq c`, guard-wrapped launcher) + `guard.sh` + `scan_station.py` | Canonical argv/env adaptation; criteria stay solely with the original tools |
-| `scan/scan_v4_token.py` | Token-level qualified-identifier census (bare vs dotted constructor references, binder-aware) — closes the mixed-line masking blind spot of line-level filters | Token census is exhaustive at token granularity; line-level `grep -v` drops lines that carry both forms |
+| `scan/scan_v4_token.py` | Token-level qualified-identifier census (bare vs dotted constructor references, binder-aware) - closes the mixed-line masking blind spot of line-level filters | Token census is exhaustive at token granularity; line-level `grep -v` drops lines that carry both forms |
 | `wash/cure_pack.json` + `wash/cure_applier.py` | Consumer-cure canonical pack: 25 deterministic idempotent rewrite patterns (measured at pack v1.4.1: the legacy five plus statement-face, S07-lineage and CI-extraction-defect families), applied by a face/proof-scoped regex engine with per-face token guards plus a line-insert and a station-report engine; the per-pattern inventory is the pack itself (`wash/cure_pack.json`) | Exact trigger + template + second-run-zero-change assertion; LLM-generated rewrites are not idempotently replayable |
-| `scan/dual_scan.py` | Dual-scanner cross-check driver: runs scan_v4_token + mac_stmt_scan over the same candidate files and reports per-file station counts plus a diff (only_v4 / only_stmt / common) — turns shared scanner blindness (application/type-face red causes) into a mechanical fact per file instead of a silent assumption | Both scanners' exit codes and station line-sets are mechanical; scanner consensus is reported, never blessed as completeness |
+| `scan/dual_scan.py` | Dual-scanner cross-check driver: runs scan_v4_token + mac_stmt_scan over the same candidate files and reports per-file station counts plus a diff (only_v4 / only_stmt / common) - turns shared scanner blindness (application/type-face red causes) into a mechanical fact per file instead of a silent assumption | Both scanners' exit codes and station line-sets are mechanical; scanner consensus is reported, never blessed as completeness |
 | `verify/erasure_classifier.py` | Extraction-erasure station classifier: six clusters with disposition suggestions, CAPTURE cross-check, markdown adjudication ledger | Deterministic pattern rules over extraction artifacts; advisory output for human adjudication, never a verdict |
 | `wash/probe_engine.py` | Batch closure-compatibility probe engine: candidates TSV × world dir → per-file `rocq c` under cpu_guard → rc triage (WASHABLE / BORN-CLEAN / red-cause classes incl. MISSING_LIB) → idempotent ledger JSON | Real exit codes + red-cause regex classification are mechanical; LLM guesses at closure compatibility |
 | `tools/chain_graph.py` | Multi-ledger merger → missing-lib chain-root graph (dependents count + root self-washability) → TOP ranking markdown + JSON | Union/override merge and dependents counting are deterministic; LLM loses track across ledgers |
@@ -81,21 +81,21 @@ Derivation Chain (input → wash → verify → land → certify → push)
 
 ```
 rocqwash/
-├── cli/rocqwash          # 统一 CLI 入口 — unified CLI entry (scan/names/wash/verify/seam/certify/watch)
+├── cli/rocqwash          # 统一 CLI 入口 - unified CLI entry (scan/names/wash/verify/seam/certify/watch)
 ├── docs/
-│   ├── zh/architecture.md  # 架构文档（中文）— architecture doc (Chinese)
-│   └── en/architecture.md  # 架构文档（英文镜像）— architecture doc (English mirror)
+│   ├── zh/architecture.md  # 架构文档（中文）- architecture doc (Chinese)
+│   └── en/architecture.md  # 架构文档（英文镜像）- architecture doc (English mirror)
 ├── CONTRIBUTING.md       # 贡献指南（流程/代码规范/测试要求/cpu_guard 使用说明）
-├── examples/             # 全链演示样例 + Makefile — single-file full-chain demo (scan→names→N=N→wash→verify)
-├── scan/  names/         # 已实现通用逐件工具（mac_stmt_scan.py / scan_v4_token.py / dual_scan.py）— implemented generic tools
-├── tools/                # cpu_guard.sh 温控包裹 + 战役工装 — thermal guard + work-stream tools
-├── wrapper/              # 适配层族（gate7 探针链 shim/启动器＋cpu_guard 直通＋scan 指认包装）— adapter layers (gate7 shim/probe, guard pass-through, scan station)
-├── wash/                 # wash_engine.py 通用逐件洗引擎 + probe_engine.py 批量闭包探针 + 治愈包/战役批洗 — generic wash engine + batch probe engine + cure pack + work-stream tools
-├── verify/               # verify_vo.py four-point pass criterion + 战役验证工装 — four-pack green verdict + work-stream verify tools
-├── seam/                 # seam_probe.py W13 四机制指纹探针 — W13 four-mechanism fingerprint probe
-├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 — two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
-├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 — CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（91 例）/ CI 工作流占位 — test suite (91 cases) / CI placeholder
+├── examples/             # 全链演示样例 + Makefile - single-file full-chain demo (scan→names→N=N→wash→verify)
+├── scan/  names/         # 已实现通用逐件工具（mac_stmt_scan.py / scan_v4_token.py / dual_scan.py）- implemented generic tools
+├── tools/                # cpu_guard.sh 温控包裹 + 战役工装 - thermal guard + work-stream tools
+├── wrapper/              # 适配层族（gate7 探针链 shim/启动器＋cpu_guard 直通＋scan 指认包装）- adapter layers (gate7 shim/probe, guard pass-through, scan station)
+├── wash/                 # wash_engine.py 通用逐件洗引擎 + probe_engine.py 批量闭包探针 + 治愈包/战役批洗 - generic wash engine + batch probe engine + cure pack + work-stream tools
+├── verify/               # verify_vo.py four-point pass criterion + 战役验证工装 - four-pack green verdict + work-stream verify tools
+├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
+├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
+├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
+├── tests/  workflows/    # 自测套件（91 例）/ CI 工作流占位 - test suite (91 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -115,10 +115,10 @@ rocqwash/
 > `verify/` 统一入口已conclude / close（显式子动词分派 `cli/rocqwash verify gate4|verify_vo|verify_gate6|retrofit`·
 > rqadapt 落三子动词 2026-10-31·rqsup4 四巡补 verify_gate6 20261101）；`certify/`
 > 同款显式分派 `cli/rocqwash certify freeze|push_gate|frozen8`（rqsup4 五巡补
-> frozen8 20261101）——冻结件零改动；R4 提取侧三源为待办。
+> frozen8 20261101）--冻结件零改动；R4 提取侧三源为待办。
 > v30 增补（20261103·探测战役工具化轮）：`wash/probe_engine.py` 批量闭包相容
 > probe (tool citation) / check (generic sense)引擎＋`tools/chain_graph.py` 多账合并链根图＋`tools/ledger_sync.py`
-> probe×状态ledger同步器（E1 去重/E3 幽灵/列校验 fail-loud）——承 W13/W25/ledger
+> probe×状态ledger同步器（E1 去重/E3 幽灵/列校验 fail-loud）--承 W13/W25/ledger
 > v2 三原型 1:1 泛化，全路径参数化零硬编码；自测套件扩至 40 例全绿。
 > v31 增补（20261103·shape normalization战役实战判例工具化轮）：`wash/cure_pack.json` v1.1
 > 五式→十四式（Qle/Qlt 载体面降移两形·refl 桥开门·Import 遮蔽直通面双变体
@@ -127,36 +127,36 @@ rocqwash/
 > 文件级前置条件）＋`wash/comment_pack.json`＋`comment_sweep.py` 注释域 sweep
 > 旁车（嵌套注释+字符串感知状态机·旗词换形·数据驱动头注换代·w7 code 行全等
 > 投影幂等断言）＋`tools/ledger_sync.py` v2.1（items 子键壳识别＋裸 dict 元数据
-> 键响亮滤除＋GEN-DIVERGENCE 双代分歧出账——分歧优先序成文：kept 代＝下游账
+> 键响亮滤除＋GEN-DIVERGENCE 双代分歧出账--分歧优先序成文：kept 代＝下游账
 > basis 榜系消费代，dropped 代只注记不弃账）；自测套件扩至 41 例全绿。
 > v32 增补（20261103·S07 世系适配式工具化轮·W66 支撑席提案实装）：
 > `wash/cure_pack.json` v1.1→v1.2 十四式→十九式（cure32_A 参数化壳去除·
 > :=-binding-right 守卫／cure32_B 记号重绑 line-insert 引擎／cure32_C 投影桥
-> 裸名形 face+proof 域／谓词面收敛 token_map——换名目标须取消费供给引理结论面
+> 裸名形 face+proof 域／谓词面收敛 token_map--换名目标须取消费供给引理结论面
 > 同一常量名·delta 等价异名编译绿而提取插 Obj.magic／binder 壳 report-only
-> 站型——手刀辖区报站·术后站数归零）＋`scan/dual_scan.py` 双器differential comparison驱动
+> 站型--手刀辖区报站·术后站数归零）＋`scan/dual_scan.py` 双器differential comparison驱动
 > （scan_v4＋mac_stmt_scan 双扫×逐件差异报告 only_v4/only_stmt）＋cure_applier
 > 器修（exclusive-group 冲突＋--json 路径 report write / persist to disk·rc=4 文档值）；
 > 自测套件扩至 42 例全绿（门控 S07 编译弧：failing→机械 cure→binder operation→passing→
 > 提取 Obj.magic 0/0）。
 > v34 增补（20261104·CI #178 提取面缺陷族逆向修订轮）：`wash/cure_pack.json`
-> v1.2→v1.3 十九式→二十四式——task instructionfinally established两类缺陷族入 cure：E3 泛型接口实例化
+> v1.2→v1.3 十九式→二十四式--task instructionfinally established两类缺陷族入 cure：E3 泛型接口实例化
 > （cure34_E3_use_station_spec 抽象载体应用站改写特化 shim 调用＋cure34_E3_spec_shim
 > line-insert 末个 Import 后生成具体载体中间 Definition；shim 体保留被特化的抽象
 > 应用、face_exclude 护体防二遍自缠）＋E2 记录多态字段（cure34_E2_field_annot
 > 无标注消费面重述为显式类型标注中间 Definition＋cure34_E2_use_arity 下游元数
-> 站随行＋cure34_E2_station_unannot report-only 清账站）——五式全复用 v32 引擎
+> 站随行＋cure34_E2_station_unannot report-only 清账站）--五式全复用 v32 引擎
 > 零新引擎；门控 E2/E3 编译弧第一手：pre-fix 编译绿（提取时缺陷族）、修后绿、
 > E2 消费面 `'a1 -> 'a1`→`nat -> nat`、消费单元 magic 0/0、world 访问器债=1
 > 机械钉（实体修复工作流域·canonical_note 记界）。自测套件 43 例。
 > v36 增补（20261111·推送 CI single-command pipeline轮）：`tools/pushci.py` 修复后推送 CI
-> single-command pipeline编排器——五段管线：preflight initiate / emit闸（dyld doctor verdict＋net-probe
+> single-command pipeline编排器--五段管线：preflight initiate / emit闸（dyld doctor verdict＋net-probe
 > 稳窗双闸·可选 gate4 头注预扫·禁initiate / emit律代码化）→push（重试 3 发×45s＋
 > https://github.com/ 形 ghproxy 换路·pushed_sha=ls-remote 远端 tip）→watch
 > （status-only 口径轮询·updated_at 冻结非僵尸判据）→heal（ci_triage family
 > 分派：B/E 族→稳窗过→rerun·帽 --max-heal 3·A 内容红禁代修·C toolchain 停·
 > 表外族禁自动 rerun 人工指认）→verdict±merge（七态 success/fix-content/
-> toolchain/unstable/heal-exhausted/gate4-block/dry-run·退出码 0/1/2/9）——
+> toolchain/unstable/heal-exhausted/gate4-block/dry-run·退出码 0/1/2/9）--
 > v35 四器（doctor/net-probe/triage/union）subprocess 编排零新引擎；离线可测
 > 注入内建（--injector/--git-caller/--sleep-scale·零真网络零真 push）；自测
 > 套件扩至 48 例。
@@ -167,7 +167,7 @@ rocqwash/
 > 流水（词面/token/头注/行尾/锚五洗全 subprocess 编排既有引擎·plan 缺省零写盘·
 > --apply apply后复跑五洗复核）＋`tools/unclog.py` clear blockages堵塞闭环引擎（probe 归集
 > →chain_graph 挑根→cure_applier apply→rescan/resprobe 复核→verdict
-> unclogged/wall/rounds-exhausted·dry run by default·frozen 在册红拒·诚实墙禁硬凑）——
+> unclogged/wall/rounds-exhausted·dry run by default·frozen 在册红拒·诚实墙禁硬凑）--
 > 三器共同接口纪律五条：JSON-in/JSON-out（--json report·schema designated
 > rocqwash-sentinel/1·rocqwash-shape/1·rocqwash-unclog/1·sort_keys 字节恒同）·
 > 退出码 0/1/2/9（a failing result is data, not a tool failure·响亮 stdout）·--once/--loop 双模（--interval
@@ -179,7 +179,7 @@ rocqwash/
 > v38 增补（20261111·工作流集成与综合体检轮·四席并铸＋集成席conclude / close）：
 > `tools/cw_doctor.py` 综合体检器·四域聚合（①环境＝toolchain_dyld_doctor 编排
 > ②网络＝net_probe --rounds 1 ③注册册锚正典形审计 ④堵账＝probe_engine 真探
-> ＋chain_graph 链根——逐域 subprocess 编排既有一器零新引擎→综合健康分 0-100
+> ＋chain_graph 链根--逐域 subprocess 编排既有一器零新引擎→综合健康分 0-100
 > ＋per-domain verdict＋advice 处置清单·schema rocqwash-cwdoctor/1·--injector
 > 离线可测·只诊断禁代执行·a failing result is data, not a tool failure healthy=0/degraded=1）；工作流集成
 > 面：`examples/workflows/` 三嵌段正典样例（backend-sentinel 后台哨／step-pushci
@@ -198,7 +198,7 @@ rocqwash/
 > `tools/doc_lint.py` 文档←→实现一致性三查器（①工具表查＝cw.sh 头注/usage/
 > hint/case 四处互检＋tools/ 通用入口reconcile ②计数查＝tests/run_tests.sh CASES
 > vs tests/README.md vs README.md 三处reconcile ③旗标查＝docs 引用旗标 vs 各器
-> --help 实出逐枚对照（--help 真跑·帽 20 器）——schema rocqwash-doclint/1·
+> --help 实出逐枚对照（--help 真跑·帽 20 器）--schema rocqwash-doclint/1·
 > verdict consistent|drift·a failing result is data, not a tool failure·--selftest tmp 迷你仓六矢量·
 > 零网络零写盘）；接驳实战核：`tests/test_relay_e2e.py` cw_sentinel
 > --on-red-preset unclog 全链三判 e2e（事件触发→--audit dry run rc=0 零写盘
@@ -209,7 +209,7 @@ rocqwash/
 > rocqwash-header-map/1·与 --header-map 同槽互斥）＋cure_pack v1.4 语料survey
 > 轮单式扩容：`cure39_ifq_connective_qualify` 接口量化连接词限定（20261111
 > 证据门控survey·b48-52 wash-work stream 引据 commit 9a51c74·RI0 语境件语句面裸
-> lt/le/plus 钉 @S01_BaseRing 投影形·树正典形；survey纪律 held——引据较薄之形
+> lt/le/plus 钉 @S01_BaseRing 投影形·树正典形；survey纪律 held--引据较薄之形
 > 全数留 pending 不铸·夹具 cure39_t13/cure39_plain）。`cw.sh` 入口扩至十七工具
 > （doc-lint 路由·四处同步）；自测套件扩至 54 例（t_relay_e2e 三判 e2e＋
 > t_doclint 最小自测壳三判·缺壳集成席自补）。
@@ -217,7 +217,7 @@ rocqwash/
 > 堵账基线对比器（两份 unclog --audit 堵账基线 argv 序=旧→新→new_blocks/
 > resolved_blocks/persistent 三清单＋score_delta·verdict improved/degraded/
 > stable/incomparable·账面自洽预检拒手编基线·候选面四元组两账比对跨集如实拒判·
-> timing 段不入对比＝基线唯一非确定段——schema rocqwash-baseline-diff/1·红是
+> timing 段不入对比＝基线唯一非确定段--schema rocqwash-baseline-diff/1·红是
 > 数据非器红）＋`examples/baselines/` 堵账基线入仓规程（命名律
 > audit-<域>-<yyyymmdd>.json·真树dry run产·timing 注记·工装席铸）；破坏面复核矩阵
 > `tests/test_destructive_matrix.py` 17 行拒写判据一行一拒写（会写盘器×写面×护栏
@@ -269,11 +269,11 @@ rocqwash/
 > v47 增补（20261112·门控编译弧翻绿与注册册处方执行器轮·三席铸＋集成席conclude / close）：
 > 门控编译弧总开关翻绿（路线图候选④·任务书编号 ⑧A 案·两路径取 A＝指 9.3
 > 多路器 `mac93_install_work/opam93/rocq93/bin/rocq`·v43 第三发 27/27 同源
-> 实证）——`tests/run_tests.sh` 总开关缺省探测四路径（env 已设则尊·外部 clone
+> 实证）--`tests/run_tests.sh` 总开关缺省探测四路径（env 已设则尊·外部 clone
 > 显式指认不受扰）：`ROCWASH_ROCQ`→t_cure_pack 编译 check 段＋t_probe_engine
 > 真 rocq 节；`GATE7_PROBE_SCRIPT`/`GATE6_SCRIPT`→Set repository gate7/gate6 正本在卷
 > 指认解锁 t_gate7_wrapper/t_verify_gate6；`BORN_WORLD_ROCQ`→CW Live rocq 缺卷
-> 9.3 代役解锁 t_gate6_born_wrapper——诸闸位判据语义零改动（在即跑·缺才 SKIP·
+> 9.3 代役解锁 t_gate6_born_wrapper--诸闸位判据语义零改动（在即跑·缺才 SKIP·
 > env 缺且缺卷仍 SKIP）只翻缺省面；t_quad8_check 系四仓副本群缺卷族（另族）
 > 不在本案；翻绿是「现役世界代际」passing·非 9.1 复绿（诚实记界承 v43 9.3 门控弧
 > 27/27 同口径）。＋`tools/registry_fix.py` 注册册处方执行器（registry_audit
@@ -286,16 +286,16 @@ rocqwash/
 > 集成席直挂）。
 > v48 增补（20261112·DS4 三账conclude / close＋哨长驻运维手册＋Main 仓勘形轮·三席铸＋集成席conclude / close）：
 > 路线图① DS4 K=3 账 `examples/baselines/audit-k3-20261112.json` 真树堵账基线落仓
-> （27 件 RC0 red=0·timing jobs=3·probe_chain_s=165.202/total_s=169.684）——与 K=1/K=2
+> （27 件 RC0 red=0·timing jobs=3·probe_chain_s=165.202/total_s=169.684）--与 K=1/K=2
 > 同候选面经 baseline_diff 双向 verdict=stable 三账齐（190.728/101.916/165.202·
 > 加速比 1.87× 于 K=2 档位现拐点·K=3 负边际加速如实录·perf-profile §五三行占位
 > 主会话已回填实数）；
 > 路线图② `docs/ops-sentinel-长驻手册-v1.0-20261112.md` 哨长驻运维手册成档
 > （部署落位规范／事件流消费与 render_events/red_dispatch 接驳／轮转与恢复纪律／
-> v44-v48 实证账引用——零码改零新器零新旗标）；
+> v44-v48 实证账引用--零码改零新器零新旗标）；
 > 路线图⑦ `docs/勘形-multi-repo-Main仓适配-20261112.md` Main repository CI 形制勘察档
 > （只读零动码·api.github.com 实取现役 coq93.yml 形·适配分级 verdict＝
-> 即用 4／小改 3／中改 2——pushci PR 路线 mirror-blind 咬合失配为最大缺口·
+> 即用 4／小改 3／中改 2--pushci PR 路线 mirror-blind 咬合失配为最大缺口·
 > 跨仓越权写盘non-negotiable constraint保持）。
 > 组件级细节见 [docs/zh/architecture.md](docs/zh/architecture.md) /
 > [docs/en/architecture.md](docs/en/architecture.md)；贡献流程见
@@ -306,18 +306,18 @@ rocqwash/
 2026-11-19 起工具链闭合自身环路：审计自己的树、修复自己的红例、验证自己的验证器。
 
 - **递归代工具族**（`tools/`）：`tree_audit.py`（只读树健康普查·`.v`/`.lean` 源树）、`axiom_guard.py`（全仓公理守卫·逐定理一枚 `Print Assumptions` 判决）、`auto_round.py`（轮次准入/提交/账本/回滚）、`scheduler_lite.py`（TODO-SEAT 阈值触发器）、`repair_scope.py`（修复面共享排除名册）、`repair_weekly.py`（修复结果周分布）、`selfevolve_round.py`（单发确定性机械轮：survey→apply→验证→提交→push→CI 判读）。
-- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙——83 器非 `_` 前缀 `tools/*.py`（86 件减 3 件 `_` 助手）——逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
-- **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)——七律、七支柱、§7 2026-11-19/21 链实录。
-- **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5——19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
-- **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)——一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
-- **MCP stdio 服务器**：`tools/mcp_server.py`——stdio 上换行分隔 JSON-RPC 2.0、三方法、74 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 74` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
+- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙--83 器非 `_` 前缀 `tools/*.py`（86 件减 3 件 `_` 助手）--逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
+- **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)--七律、七支柱、§7 2026-11-19/21 链实录。
+- **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5--19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
+- **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)--一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
+- **MCP stdio 服务器**：`tools/mcp_server.py`--stdio 上换行分隔 JSON-RPC 2.0、三方法、74 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 74` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)。
 
 ## Quick Start
 
 Prerequisites (three lines):
 
-- `python3` ≥ 3.9 — no third-party packages required
-- a Rocq/Coq 9.x toolchain on `PATH` — needed only for the compile-verification pieces; everything else runs without it
+- `python3` ≥ 3.9 - no third-party packages required
+- a Rocq/Coq 9.x toolchain on `PATH` - needed only for the compile-verification pieces; everything else runs without it
 - Windows: use Git Bash as your shell (the toolchain is bash + python3)
 
 ```bash
@@ -335,14 +335,14 @@ python3 tools/repo_sync_apply.py --mode verify   # 重启后自检 + 计数看�
 python3 tools/change_card_gen.py                 # 双语 CHANGE 卡 + docs/VERSIONS.json 刷新
 ```
 
-First run — scan a demo source for statement-face Prop leakage:
+First run - scan a demo source for statement-face Prop leakage:
 
 ```bash
 python3 scan/mac_stmt_scan.py --file examples/demo_prop_leak.v
 # RED stations: ['demo_eq_self', 'demo_eq_sym', 'demo_le_eq', 'demo_le_self', 'demo_mixed']
 ```
 
-First verification — comment-hygiene gate on a clean sample:
+First verification - comment-hygiene gate on a clean sample:
 
 ```bash
 python3 verify/gate4_comment_guard.py --file tests/fixtures/gate4_clean_sample.v
@@ -358,7 +358,7 @@ python3 scan/scan_v4_token.py --file path/to/file.v --json census.json
 
 
 ```bash
-# Scan a .v file for Prop leakage — via the unified CLI entry
+# Scan a .v file for Prop leakage - via the unified CLI entry
 cli/rocqwash scan --file my_proof.v
 
 # Wash with an explicit exact-string ledger (idempotent, fail-loud, no guessing); writes my_proof_washed.v
@@ -389,7 +389,7 @@ cli/rocqwash certify push_gate union-check --manifest union.json
 # CI in-flight monitoring (offline evidence mode; online read-only query also available)
 python3 watch/watch.py ci --runs-json runs.json
 
-# Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address — --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header — so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
+# Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address - --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header - so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
 python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com
 
 # Post-push ls-remote double-read confirmation
@@ -404,7 +404,7 @@ make -C examples demo
 
 # Compile with thermal guard
 bash tools/cpu_guard.sh -Reg /tmp/my_reg -Front 0 -Mid 1 -- rocq c -native-compiler no -Q . "" my_proof.v
-# -Reg <dir> = a dedicated queue-registration lane; -Front/-Mid = ladder-queue tier cut-offs (FRONT tier runs nice 0, MID tier nice 10) — parameter reference: docs/en/architecture.md §6
+# -Reg <dir> = a dedicated queue-registration lane; -Front/-Mid = ladder-queue tier cut-offs (FRONT tier runs nice 0, MID tier nice 10) - parameter reference: docs/en/architecture.md §6
 ```
 
 ### Agent sessions（代理会话快速启动）
@@ -423,7 +423,7 @@ python3 bootstrap.py --report       # 一页能力摘要
 ```
 
 `--install` 在第二次运行时以 `git merge --ff-only` 对齐已存在的
-`~/.rocqwash`，所以同一命令就是升级面。缺省通道是 `stable`——机器验证的
+`~/.rocqwash`，所以同一命令就是升级面。缺省通道是 `stable`--机器验证的
 滚动 tag；请求的通道尚无 ref 时 install 面响亮拒绝，`--track main` 是
 显式后备。bootstrap 文件只用标准库，凭上面这一次 raw 取阅即可独立运行。
 
@@ -496,7 +496,7 @@ git clone --depth 1 --branch rw-v0.1.1-20261117 https://github.com/hy7pc8gfmf-do
 |---|---|---|
 | macOS | full | `tools/cpu_guard.sh` thermal gate uses `pmset` (macOS-only); queue/nice lanes are POSIX |
 | Windows | Git Bash + python3 | light-load direct runs; bring your own thermal policy if needed (`cpu_guard.sh` thermal reading degrades gracefully without `pmset`) |
-| Linux | same path as Windows | unverified by this project's CI — reported as-is, no claims |
+| Linux | same path as Windows | unverified by this project's CI - reported as-is, no claims |
 
 ## Seven Canonical Steps (不可跳)
 
@@ -547,7 +547,7 @@ verifies and certifies.
 | N=N name-table | LLM may miscount | `mac_stmt_names.py` ordinal full-equality assertion = mechanical |
 | UNION world integrity | LLM may skip dependency copies | Per-piece md5 manifest = mechanical leak-proof |
 
-**Core barrier**: These capabilities are not "better prompts" — they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
+**Core barrier**: These capabilities are not "better prompts" - they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
 
 ## License
 
