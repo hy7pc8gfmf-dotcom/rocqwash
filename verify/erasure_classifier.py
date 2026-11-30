@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""erasure_classifier.py — classification advisor for extraction erasure stations.
+"""erasure_classifier.py - classification advisor for extraction erasure stations.
 
     Purpose.  Inventories erasure stations in a separately-extracted OCaml
-      interface (.mli) — statements whose type the extractor rendered as `__`
-      — and assigns each a classification cluster with a disposition
+      interface (.mli) - statements whose type the extractor rendered as `__`
+      - and assigns each a classification cluster with a disposition
       suggestion: 1 permutation-conclusion → stdlib-Prop registration-class
       candidate; 2 sorted-conclusion → already dissolved (the statement now
       carries a real Set-carrier type); 3 neq-conclusion → real debt (rewrite
@@ -15,8 +15,8 @@
 
     Interface.  --mli path/to/Module.mli (primary input); --json
       path/to/scan.json (optional cross-check: scanner CAPTURE stations keyed
-      by channel — annotates agreement for cluster 4); --resolve name1,name2
-      (names expected dissolved — the report shows their current val type
+      by channel - annotates agreement for cluster 4); --resolve name1,name2
+      (names expected dissolved - the report shows their current val type
       status); --json-out out.json; --md-out out.md (human-readable ledger).
       Per-station records carry {name, line, kind, cluster, suggestion,
       evidence} plus per-cluster totals and the cross-check annotations.
@@ -38,13 +38,13 @@ HEADER_ERASE_RE = re.compile(r"^[ \t]*type\s+__\s*=\s*Obj\.t\s*$")
 CLUSTERS = {
     "permutation-conclusion":
         "stdlib-Prop registration-class candidate (stdlib Permutation "
-        "conclusion erased; suggest class registration — adjudicator decides)",
+        "conclusion erased; suggest class registration - adjudicator decides)",
     "sorted-conclusion":
         "already dissolved: statement carries a real Set-carrier type "
         "(set-carried reshape resolution)",
     "neq-conclusion":
         "real debt: rewrite the statement face to the carrier-equality "
-        "negation form (QeqT negation) — adjudicator schedules",
+        "negation form (QeqT negation) - adjudicator schedules",
     "membership-conclusion":
         "capture-adjudication (CAPTURE): await human adjudication",
     "premise-position":
@@ -322,7 +322,7 @@ def main():
             print("  resolve: %-28s %s %s" % (r["name"], r["status"], r.get("evidence", "")))
     if res["capture_agree"] is not None:
         print("capture agree: %s" % res["capture_agree"]["agree"])
-    print("advisor report only — final adjudication is human.")
+    print("advisor report only - final adjudication is human.")
     if args.json_out:
         with io.open(args.json_out, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False, indent=1)

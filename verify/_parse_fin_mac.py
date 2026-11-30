@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_parse_fin_mac.py — censusFIN_mac extraction parser (macOS form, Prop-erasure verification).
+"""_parse_fin_mac.py - censusFIN_mac extraction parser (macOS form, Prop-erasure verification).
 
 Purpose.  Classify each statement of a censusFIN_mac `.ml` extraction by
 erasure semantics alone, vocabulary-independent: `red` iff "__" appears in

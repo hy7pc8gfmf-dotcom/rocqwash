@@ -476,7 +476,7 @@ def selftest():
                 fh.write("#!/bin/bash\n"
                          "for last; do :; done\n"
                          "# 真 rocq 形仿：.ml 以被提取模块命名（driver 稿取 Require Import 名；\n"
-                         "# inline 稿即本件名）——承 gate7 提取产物 <Mod>.ml 口径\n"
+                         "# inline 稿即本件名）--承 gate7 提取产物 <Mod>.ml 口径\n"
                          "if [ -f \"$last\" ]; then\n"
                          "  mod=\"$(grep -m1 '^Require Import' \"$last\" | sed 's/^Require Import //; s/\\.$//')\"\n"
                          "fi\n"

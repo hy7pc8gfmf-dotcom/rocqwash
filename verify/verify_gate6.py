@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify_gate6.py — gate6 census thin wrapper + EntropyUnsatMark verdict mechanization.
+"""verify_gate6.py - gate6 census thin wrapper + EntropyUnsatMark verdict mechanization.
 
     Purpose.  verify/ per-tool green-verdict entry face, two forms: (1)
       thin wrapper of the canonical census script
       `ConstructiveWorld-Set/scripts/gates/gate6_statement_census.py`
       (out-of-repository canonical, read-only; the launch layer is
-      `wrapper/gate6_census.sh`; zero criteria duplication) — subprocess
-      `python3 -B`, return code passthrough 1:1; (2) judge form — the
+      `wrapper/gate6_census.sh`; zero criteria duplication) - subprocess
+      `python3 -B`, return code passthrough 1:1; (2) judge form - the
       seat_eum EntropyUnsatMark adjudication (statement-face bare Prop
       quantifier ch1 governance) mechanized into four rules over two census
       reports: ch1-must-drop (ch1 after < before, or zero on both sides);
@@ -85,7 +85,7 @@ def judge(before, after):
     rows.append({"judge": "ch1-must-drop", "ok": ok1,
                  "detail": "ch1 before=%d after=%d (must drop, or zero on both sides)" % (b1, a1)})
     # rule 2 names-must-hold (per-file ordered-equal statement names, judged
-    #   on surviving files only — a whole-file retirement carries its names
+    #   on surviving files only - a whole-file retirement carries its names
     #   with it under retirement-unpunished and is not drift; names in newly
     #   appeared files are normal growth)
     drift = []
@@ -280,7 +280,7 @@ def selftest():
 
         print("VERIFY-GATE6-SELFTEST PASS: eum verdict green/ch1-not-dropped red/name-drift red/"
               "side-channel-growth red/new-file red-green/retirement INFO/malformed 2/missing 9/"
-              "script-missing 9/passthrough rc both — all ten checks pass")
+              "script-missing 9/passthrough rc both - all ten checks pass")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -327,7 +327,7 @@ def main():
         print("EUM-VERDICT before=%s after=%s" % (args.judge_before, args.judge_after))
         ok, rows = judge(before, after)
         for r in rows:
-            print("  %s %s — %s" % ("PASS" if r["ok"] else "RED ", r["judge"], r["detail"]))
+            print("  %s %s - %s" % ("PASS" if r["ok"] else "RED ", r["judge"], r["detail"]))
         if args.judge_json:
             with io.open(args.judge_json, "w", encoding="utf-8", newline="\n") as fh:
                 json.dump({"before": args.judge_before, "after": args.judge_after,
