@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify_vo.py — 通用逐件绿判四件套机检入口（rocqwash verify/·20261031 席 rqwash）
+"""verify_vo.py - 通用逐件绿判四件套机检入口（rocqwash verify/·20261031 席 rqwash）
 
 把战役验证工装 verify/_parse_fin_mac.py 的绿判四件套并查（check_four_piece·
 _parse_fin_mac.py:82-108）泛化为 argv 驱动的逐件机检：给一对 (.v, .vo) 与可选的
@@ -15,7 +15,7 @@ _parse_fin_mac.py:82-108）泛化为 argv 驱动的逐件机检：给一对 (.v,
   ④vo 新鲜度 ：.vo mtime 严格新于 .v mtime（陈 vo＝假绿通道）。
 
 诚实律落地：
-  - 缺旁证的一件＝NOT-RUN（显式出账，绝不计绿）——但 ③④ 为必检核心对
+  - 缺旁证的一件＝NOT-RUN（显式出账，绝不计绿）--但 ③④ 为必检核心对
     （--v/--vo 缺一即 exit 9），判词永不全免检；
   - 判词只认机检证据（魔数/退出码/mtime/行扫描），出 PASS/FAIL＋逐件状态表；
   - 源/产物 md5 双双出账（落盘对照口径）。
@@ -32,11 +32,11 @@ exit 4 列清单人工指认（其改名涉本轮冻结件，统一待办）；�
   python3 verify/verify_vo.py --require-fresh <file.v> <file.vo>  # fresh-compile 防线
 
 fresh-compile 防线（--require-fresh·本轮实战判例工具化②·20261101 入账）：
-  divmod_gen 陈旧 vo 假绿判例的工具化——编译「成功过」≠「盘上 vo 就是这次编的」：
+  divmod_gen 陈旧 vo 假绿判例的工具化--编译「成功过」≠「盘上 vo 就是这次编的」：
   世界里躺着一件带真魔数的旧 vo（或同名假绿残骸）时，只查魔数即假绿。防线双判
   （全过 rc=0 FRESH-OK；任一不过 rc=9 fail-loud 不模拟）：
     ① 新鲜度 ：.vo mtime 严格新于 .v mtime（承 ④ 口径·严格大于）；
-    ② 魔数   ：.vo 头 8 字节 hex == 436f7121000160bc（Rocq 9.3.0 冻结口径——
+    ② 魔数   ：.vo 头 8 字节 hex == 436f7121000160bc（Rocq 9.3.0 冻结口径--
       本机工具链 Rocq 9.3.0 产物头 8 字节实证，0x160BC=90300 恰等版本号）。
       ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc),
       0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
@@ -46,7 +46,7 @@ fresh-compile 防线（--require-fresh·本轮实战判例工具化②·20261101
 退出码：0=PASS（已检各件全绿；--require-fresh 形=FRESH-OK）；1=FAIL（任一已检件
 红）；2=用法错（--rc/--exit-file 互斥、--require-fresh 与 --v/--vo 互斥等）；
 9=--v/--vo/--log/--exit-file 路径缺失；--require-fresh 形任一判不过亦 9
-（fail-loud——陈 vo 假绿通道必须按缺件级硬错处理，不与普通 FAIL 混流）。
+（fail-loud--陈 vo 假绿通道必须按缺件级硬错处理，不与普通 FAIL 混流）。
 """
 import argparse
 import hashlib
@@ -69,7 +69,7 @@ def md5_of(path):
 
 
 def check_four_piece(v_path, vo_path, rc=None, exit_file=None, log=None, magic=VO_MAGIC_HEX):
-    """四件套并查——判据 1:1 承 _parse_fin_mac.py:82-108（＋log 零 Error 一件）。
+    """四件套并查--判据 1:1 承 _parse_fin_mac.py:82-108（＋log 零 Error 一件）。
 
     返回 (verdict_ok, pieces)；每件 status ∈ pass/fail/NOT-RUN。
     """
@@ -118,7 +118,7 @@ def check_four_piece(v_path, vo_path, rc=None, exit_file=None, log=None, magic=V
                           "value": head_hex, "expect": magic}
     ok = ok and magic_ok
 
-    # ④ vo 新鲜度（必检）——判据承 _parse_fin_mac.py:95（严格大于）
+    # ④ vo 新鲜度（必检）--判据承 _parse_fin_mac.py:95（严格大于）
     fresh = os.path.getmtime(vo_path) > os.path.getmtime(v_path)
     pieces["vo_fresher_than_v"] = {"status": "pass" if fresh else "fail",
                                    "value": [os.path.getmtime(v_path), os.path.getmtime(vo_path)]}
@@ -135,19 +135,19 @@ def require_fresh(v_path, vo_path):
     0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165
     local self-hosted 20261129; old anchor retained in history.
     全过 → 出账 FRESH-OK rc=0；任一不过 → FAIL-LOUD 逐件出账 rc=9（fail-loud
-    不模拟——陈 vo 假绿通道按缺件级硬错处理）。
+    不模拟--陈 vo 假绿通道按缺件级硬错处理）。
     """
     ok = True
     with open(vo_path, "rb") as f:
         head_hex = f.read(8).hex()
     magic_ok = (head_hex == VO_MAGIC_HEX)
     if not magic_ok:
-        print("FAIL-LOUD: vo 魔数非 %s（实得 %s）——非本链编译产物（陈 vo/残骸·"
+        print("FAIL-LOUD: vo 魔数非 %s（实得 %s）--非本链编译产物（陈 vo/残骸·"
               "divmod_gen 假绿判例通道）" % (VO_MAGIC_HEX, head_hex), file=sys.stderr)
         ok = False
     fresh = os.path.getmtime(vo_path) > os.path.getmtime(v_path)
     if not fresh:
-        print("FAIL-LOUD: vo mtime (%.3f) 不新于 v mtime (%.3f)——陈 vo 假绿通道"
+        print("FAIL-LOUD: vo mtime (%.3f) 不新于 v mtime (%.3f)--陈 vo 假绿通道"
               % (os.path.getmtime(vo_path), os.path.getmtime(v_path)), file=sys.stderr)
         ok = False
     print("REQUIRE-FRESH v=%s vo=%s magic=%s fresh=%s md5 v=%s vo=%s"
@@ -156,7 +156,7 @@ def require_fresh(v_path, vo_path):
     if not ok:
         print("FRESH-REJECT: 防线拦下（rc=9 fail-loud）", file=sys.stderr)
         sys.exit(9)
-    print("FRESH-OK: vo 新鲜（mtime 严格新于 .v）且 9.3.0 魔数在头——fresh-compile 坐实")
+    print("FRESH-OK: vo 新鲜（mtime 严格新于 .v）且 9.3.0 魔数在头--fresh-compile 坐实")
     sys.exit(0)
 
 
