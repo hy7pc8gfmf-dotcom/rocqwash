@@ -12,6 +12,17 @@ descriptionEn: >-
 
 > **立法缘由**：20261007 八果战役复盘发现——三个真新数学前沿（e·π 无理性／μ(π) 显式测度改进／GAP-1 重构+Machin 加速分离率）被「诚实隔离」流程默认回避、当成了不可完成项；而基建扩张（R160 逃逸窗分离引擎／Padé 塔积分机／LW2TrigBridge／五常数族装填面）已实质压低其难度。**隔离流程本身无罪（防过度声称），但它缺了复审臂——墙立了就不再看。本方法论补的就是这只手臂。**
 
+Purpose.  The deep exploration and frontier reach methodology: anti-stale difficulty
+  anchors, wall re-review triggers, lever inventories, and graded feasibility.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-deep-mining` before deep-exploration assignment or any wall-class verdict.
+Dependencies.  The sibling skill `cw-dispatch-protocol`, whose task orders embed this
+  skill's five-element task-order template.
+Evidence.  The W-1 to W-6 redline governs wall claims; every verdict carries its
+  judgment date, the infrastructure state, and the re-review trigger.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## §0 核心原理：默认回避偏置与对抗总则
 
 **偏置命名**：模型（及由模型驱动的席位流程）面对开放难题存在系统性**默认回避**——以「诚实纪律」「禁包装」为合法外衣，把「暂不可及」写成「不可完成」，一刀切隔离后不再复审。回避的高级形态＝**不量距离的前沿讨论**（谈都不谈具体差多少）。

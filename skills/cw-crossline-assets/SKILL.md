@@ -10,6 +10,17 @@ descriptionEn: >-
 
 # 跨线资产区与三向并集纪律（v1.0 · 20261115 炼油厂一期 B2 交付后用户令立律）
 
+Purpose.  The cross-line asset area and the three-way union discipline: the shared
+  document zone, the search-first card rules, the return-package replication duty.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-crossline-assets` at step zero for packaging, auditing, routing, and card work.
+Dependencies.  The sibling skills it binds by policy (`cw-dispatch-protocol`,
+  `cw-wf-dispatch`) and the area charter at the area root.
+Evidence.  The five language gates name their instruments (ai_flavor, norm_lint,
+  doc_lint) and the UNION register plus the recomputed MANIFEST carry replication.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## §一 区法（正本=区根 README-区宪章.md·本节为执行浓缩）
 
 - 区路径字面：`D:\ComplexAnalysis\attn\跨线资产\分析与工单`。

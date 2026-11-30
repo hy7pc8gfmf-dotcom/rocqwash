@@ -11,6 +11,17 @@ descriptionEn: >-
 # Skill: cw-tail-supply
 # 尾百假设消解批量供给方法论（20261001 两批实战沉淀；供给模块 63-70 八件 48 定理全链零 FAIL；**v1.1 20261023 收编入包＋S 系 Prop 清除战役主战场五律增补——§12 新立（消费位洗波五律：§12.1 消费位量级六式 grep 专扫律／§12.2 两向门选律六条＋q_neq match 正典／§12.3 交割账条三病防呆＋静态判读探针仲裁律／§12.4 批量裹桥工装化四要件／§12.5 供家实签第一手律）·本战役正是本技能的消费位主战场·增量仅 §12 与本版本注记·§0-§11 一字未动**；**v1.2 20261024 收官——S 线 15/15 全绿收官增补：§12.6 预勘-炮证闭环新立（守席三产出＝全域预钉清单〔§12.5 字段照用〕/漏网新现形登记/糖账·攻席义务＝炮证逐站回填·预钉不构成免验·判例源 S14 接任席全域预钉三站全命中）·增量仅 §12.6 与本版本注记·§0-§12.5 一字未动**）
 
+Purpose.  The tail-module batch supply methodology: dissolving interface assumptions
+  into substantive supplied theorems through the pipeline SOP.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-tail-supply` for assumption conversion, supply orders, and consumer clearing.
+Dependencies.  The compile certification skill `cw-ci-sop` and the sibling toy
+  replacement skill `coq-toy-replacement` for the replacement lanes.
+Evidence.  The three-color coverage map carries the anti-duplicate check and the G3
+  controlled-experiment protocol carries the acceptance comparison.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## §0 红线四条（违反即拒收——用户广播纲领全文）
 
 1. **纯构造性**：禁 Axiom/Admitted/Parameter/Conjecture/Abort/经典逻辑（Classical/classic/excluded_middle），经典实数公理也不引入。

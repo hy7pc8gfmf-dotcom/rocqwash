@@ -12,6 +12,17 @@ descriptionEn: >-
 
 递归式演进的执行级 SOP——把递归链的建网、转环、自纠、安全推进固化为可复用的操作规程。任何项目/仓库的递归式演进改造与运行均适用。
 
+Purpose.  The execution SOP for recursive evolution: the three necessary conditions,
+  the seven iron laws, the seven pillars, and the parallel-safety layer law.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-recursive-sop` for recursive-evolution and self-adjudicated progression work.
+Dependencies.  The technical whitepaper under `docs/` and the standing charter it
+  operates under.
+Evidence.  The workflow phase template and the layer law encode the operating checks;
+  the repair-round autopsy law carries the self-correction duty.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## 触发条件
 
 凡用户令「递归式演进」「自裁决推进」「递归链」「递归式思路」或涉及「跑完一票不停」「元验证层」「验证器的验证器」等概念时加载本技能。

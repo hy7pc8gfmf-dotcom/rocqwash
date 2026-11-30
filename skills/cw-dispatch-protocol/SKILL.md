@@ -13,6 +13,17 @@ descriptionEn: >-
 
 派发任何席位前，把以下条款 A-Q **默认内嵌**进任务书与派发广播（用户已令默认化，无需重复请示），连同**红线律 v2.0 六条**与**经验卡双目录纪律**两组纪律（与本协议条款并列的默认项，用户令 20260924）。完整版与实证案例见 `D:\ComplexAnalysis\新算法实践\attn\包装协议v2-派发广播模板-20260915.md`。
 
+Purpose.  The multi-agent tasking protocol (the v2.10 line): the concurrent-wall
+  countermeasure clauses A through V with the two embedded discipline groups.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-dispatch-protocol` before assigning any agent or writing any task order.
+Dependencies.  The six-item redline law and the experience-card dual-catalog rule are
+  embedded by default; the sibling skills `cw-ci-sop` and `cw-crossline-assets` pair.
+Evidence.  The clause total-list and the per-clause sections carry the rules and the
+  recorded precedents, so each clause is checkable against its section text.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## 条款 A · 编译节流与温控包裹（v2.5 增补铁律）
 - **全席包裹铁律（20261006 用户令·最高优先）**：一切编译（含 Python 驱动脚本内 subprocess 调用、含任何 coqc/coqchk/rocq）**必须经 cpu_guard v3 包裹**——`powershell -File "D:\ComplexAnalysis\规范术语\温控协议\cpu_guard_v3.ps1" -Command "<编译命令>" [-CoreN N] [-TempLimit 98]`，**禁任何裸调**（热过载宕机两起直接成因=在飞席未包裹；违者=组织级违规非风格偏好）。
 - 全机同时编译 ≤3 硬顶（1-2 舒适）。

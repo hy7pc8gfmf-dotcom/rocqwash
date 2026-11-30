@@ -12,6 +12,17 @@ descriptionEn: >-
 
 > 上位规范：《从零论文构建方法论白皮书 v1.1》`D:\ComplexAnalysis\ConstructiveWorld\演变\经验\docs\从零论文构建方法论白皮书-v1.0-20260927.md`（原理与判例全文）。本技能=执行级浓缩；案例细节以白皮书+attn 报告链原文为准。实战认证：论文8（正本 806 行）/论文9（779 行）/论文10（正本 490 行）三篇，约 40 席十段流水线。
 
+Purpose.  The paper-building SOP over an already-certified codebase: the ten-stage
+  pipeline from mining topology to the canon promotion gate.
+Interface.  Skill-package documentation face; the Skill tool loads it by name
+  `cw-paper-sop` when building, rebuilding, or newly constructing a paper from a tree.
+Dependencies.  The code-side certification skill `cw-ci-sop` loads in parallel; the
+  literature re-check recipes name their own channels.
+Evidence.  The six master-template iron laws and the mechanical final gate's five
+  checks carry the acceptance; each stage names its own verdict rules.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## §0 十段流水线总图（顺序不可跳跃）
 
 | 段 | 席位 | 入口 | 出口判据 |

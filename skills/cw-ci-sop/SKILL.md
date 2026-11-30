@@ -14,6 +14,17 @@ descriptionEn: >-
 >
 > **子代理缺载兜底（v1.9.1·20261007 席 1355 判例）**：Agent 工具派发的席位会话，其 Skill 可列面可能**不含本技能**——**派发方义务（cw-dispatch-protocol 条款 N 同步成文）**：凡派编译席/涉 .v 施工席，任务书必须**内嵌本技能关键律四件**（§1 绿判四件套＋REPL 假绿律〔绿判唯一=编译五证·REPL 仅取证〕＋SW2 全字面双 export＋§6·C gate4 `--file` 规程〔沙箱 `_` 前缀件必须 --file〕），不依赖席侧 Skill 装载；席位侧可加载照常加载并回执登记，不可加载按任务书内嵌块执行并响亮登记缺载（禁静默）。
 
+Purpose.  The CI certification SOP: the six-item redline acceptance, the thermal-guard
+  wrapper, the three work modes, the green-verdict battery, and the verdict fault trees.
+Interface.  Skill-package documentation face; the Skill tool loads it by name `cw-ci-sop`
+  before any compile, probe, extraction, build, coqchk run, or registration operation.
+Dependencies.  The sibling skill `cw-dispatch-protocol` and the annotation standard
+  under `docs/`.
+Evidence.  Every rule names the gate or the check that carries it; the four-piece green
+  verdict and the gate commands are reproducible from the section text.
+Exit-codes.  None of its own; this file is an instruction face and defines no process
+  exit code, and every command it cites keeps the codes declared by its owning tool.
+
 ## §R 前置·自托管 runner 注册与拉起（runner 生命周期 SOP）
 
 > 判活总纲：**进程存在为第一证据 + runners API 复核为第二证据，缺一即处置**（前科：PID 在而 session 死=「API online 残影」假活）。本地服务化（NT 服务）需管理员授权，挂账未办——现行标准=用户会话后台拉起。
