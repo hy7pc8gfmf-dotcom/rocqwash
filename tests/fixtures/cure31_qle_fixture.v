@@ -1,4 +1,4 @@
-(* cure31 fixture — Qle/Qlt statement-face downshift forms (cure_pack v1.1
+(* cure31 fixture - Qle/Qlt statement-face downshift forms (cure_pack v1.1
    cure6/cure7/cure8/cure9/cure10), mirroring the red-station shapes of the
    20261103 wash-campaign field report.  Statement-face forms only; the
    guarded negatives (binder declarations, Definition bodies, trailing

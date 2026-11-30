@@ -1,4 +1,4 @@
-(* gate4_clean_sample.v — 闸④守卫净样例（rocqwash tests/）。
+(* gate4_clean_sample.v - 闸④守卫净样例（rocqwash tests/）。
    五字段齐备、规范序、无禁词、无承认式词面、无日期戳、无内部上下文语汇，
    预期 verdict=PASS 且退出码 0。字段用英文标签形（FIELD_SPECS 双语登记）。 *)
 

@@ -1,4 +1,4 @@
-(* cure31 fixture — nat-le premise lift and drop-wrap forms (cure_pack v1.1
+(* cure31 fixture - nat-le premise lift and drop-wrap forms (cure_pack v1.1
    cure13/cure14), mirroring the red-station shapes of the 20261103 wash
    campaign (premise lift + bridge wrap at the consumption point; the
    constant-tail exact station must stay untouched by the intros-tail guard). *)

@@ -1,4 +1,4 @@
-(* cure31 fixture — Import-shadow direct-face forms (cure_pack v1.1
+(* cure31 fixture - Import-shadow direct-face forms (cure_pack v1.1
    cure11/cure12), mirroring the red-station shape of the 20261103 wash
    campaign: bare req/log/exp_neg/exp_neg_pos/opp resolve to module-field
    projections under the shadowing Import and leak extraction casts. *)

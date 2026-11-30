@@ -3,9 +3,9 @@
   "branch": "main",
   "event": "push",
   "job_id": 126871747925,
-  "log_confirm": "logs-GET 404 真实注记（20261113 两跳通路实取·job 126871747925）：BlobNotFound XML body 头 120 字符原样誊入 job_log_notes 扩展位（离线取证注记通路·非 API 真形）——复核台账 §三-6 失联双件 log blob 双 404 同形；classification 字段＝20261112 存档实跑记录（415 时代注记·历史快照不追溯）",
+  "log_confirm": "logs-GET 404 真实注记（20261113 两跳通路实取·job 126871747925）：BlobNotFound XML body 头 120 字符原样誊入 job_log_notes 扩展位（离线取证注记通路·非 API 真形）--复核台账 §三-6 失联双件 log blob 双 404 同形；classification 字段＝20261112 存档实跑记录（415 时代注记·历史快照不追溯）",
   "run_id": 41914865932,
-  "shape": "runner 失联形（failure＋零红步＋Build 步悬 status=in_progress conclusion=null＋墙钟 57007s＜2880min 帽且非 timed_out＋logs-GET 404 BlobNotFound 日志 blob 未落地）——器判 UNRECOGNIZED 维持不充谱（复核台账 §二 S3/R1·§三-6·§四-3 ③）；器面证据注记 runner-lost-candidate（family 不变·证据包形）",
+  "shape": "runner 失联形（failure＋零红步＋Build 步悬 status=in_progress conclusion=null＋墙钟 57007s＜2880min 帽且非 timed_out＋logs-GET 404 BlobNotFound 日志 blob 未落地）--器判 UNRECOGNIZED 维持不充谱（复核台账 §二 S3/R1·§三-6·§四-3 ③）；器面证据注记 runner-lost-candidate（family 不变·证据包形）",
   "source": "复核台账 docs/复核-UNREC-14事件-20261112.md §二 S3/R1（步级 GET jobs 实取证·failure 零红步·Build 步悬 in_progress·其余步 pending）＋存档实跑出账 /tmp/retro_main/tri/coq93_03_41914865932.json（20261112 rocqwash-ci-triage/1·步级真表逐字段誊录源）＋20261113 live GET 复取（job 级字段逐字段誊录·现势 steps=[]·步表已剪·check-runs 端点 output.steps 亦 null·如实登记）"
  },
  "job_log_notes": {

@@ -1,4 +1,4 @@
-(* Cure32S07World — miniature argument-less interface world for the
+(* Cure32S07World - miniature argument-less interface world for the
    cure32 S07-lineage adaptation fixtures (self-contained: the stdlib
    prelude only).
 
@@ -9,7 +9,7 @@
    real_eq live at module level.  A source file written against the older
    parameterized face of the interface raises
    "Illegal application (Non-functional construction)" when compiled
-   against this world — the red face the cure32 pack patterns cure.
+   against this world - the red face the cure32 pack patterns cure.
 
    Exercised by: tests/test_cure_pack.py (compile-gated section; the
    consumer fixture is cure32_s07_fixture.v).  The world is compiled
@@ -28,7 +28,7 @@ Definition real_eq (a b : Real) : Prop := Nat.eqb a b = true.
 Definition real_lt (a b : Real) : Prop := Nat.ltb a b = true.
 Definition zero : Real := 0.
 
-(* Supply lemma of record: the conclusion face carries real_eq — the
+(* Supply lemma of record: the conclusion face carries real_eq - the
    constant name the predicate-face convergence (cure32_C(b)) must target,
    not any delta-equivalent synonym. *)
 Lemma supply_refl (x : Real) : real_eq x x.

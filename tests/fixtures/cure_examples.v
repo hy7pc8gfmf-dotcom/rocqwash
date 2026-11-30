@@ -1,14 +1,14 @@
-(* cure_examples.v — minimal compilable examples for the five canonical
+(* cure_examples.v - minimal compilable examples for the five canonical
    consumer-cure patterns of wash/cure_pack.json.
    Self-contained: dependencies are the standard library only, so external
    users can replay every pattern without any private-world dependencies.
 
    Patterns exercised (see wash/cure_pack.json for triggers and templates):
-     cure1  rewrite (qeqT_imp_qeq _ _ (lemma args))  — bridge-wrapped rewrite
-     cure2  apply qeq_imp_qeqT                       — goal-opening downshift
-     cure3  apply Qeq_refl                           — opaque-reflexivity cure
-     cure4  Datatypes.S                              — qualified successor form
-     cure5  exact (NatLe_drop _ _ H)                 — NatLe supply bridge
+     cure1  rewrite (qeqT_imp_qeq _ _ (lemma args))  - bridge-wrapped rewrite
+     cure2  apply qeq_imp_qeqT                       - goal-opening downshift
+     cure3  apply Qeq_refl                           - opaque-reflexivity cure
+     cure4  Datatypes.S                              - qualified successor form
+     cure5  exact (NatLe_drop _ _ H)                 - NatLe supply bridge
 
    Build: rocq c -native-compiler no -q -Q . "" cure_examples.v
    (wrap the compiler invocation in your platform thermal guard for long runs) *)

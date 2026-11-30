@@ -1,11 +1,11 @@
 {
  "_provenance": {
-  "checkout": "actions/checkout@v5 fetch-depth:1（coq93.yml:89-91·非 API tarball——API tarball 形系 Set 仓 coq.yml:39-88）",
+  "checkout": "actions/checkout@v5 fetch-depth:1（coq93.yml:89-91·非 API tarball--API tarball 形系 Set 仓 coq.yml:39-88）",
   "concurrency": "cw-main-ci-93（单组固定名＋cancel-in-progress: true·coq93.yml:51-54）",
-  "fixture_kind": "canned jobs 同 API 真形 {\"total_count\":N,\"jobs\":[...]}·绿样张（全步 success）——红族判读矢由 tools/ci_triage.py --selftest 〔九〕Main 形矢按勘形 §3.1 兼容表逐行机检（classify 单元零网络）",
+  "fixture_kind": "canned jobs 同 API 真形 {\"total_count\":N,\"jobs\":[...]}·绿样张（全步 success）--红族判读矢由 tools/ci_triage.py --selftest 〔九〕Main 形矢按勘形 §3.1 兼容表逐行机检（classify 单元零网络）",
   "job_id": "coq-build",
   "job_name_source": "coq93.yml:61（display rename per user order 20261106·job name 仍书 9.1 为显示残留不判红·甄别键=workflow 名 Main CI 9.3）",
-  "mac_job": "无（mac observation job omit·coq93.yml:32-33 明文）——单 Windows job",
+  "mac_job": "无（mac observation job omit·coq93.yml:32-33 明文）--单 Windows job",
   "step_names_source": "/tmp/mainwf_coq93.yml（远端 ref=main HEAD 时点 20261112 实取·勘形档 docs/勘形-multi-repo-Main仓适配-20261112.md §1.2）步名行 :102 gate1/:127 gate4/:151 gate3/:171 Seed/:234 RAM guard/:247 Build/:375 tree-stats 生成/:382 Upload tree-stats/:411 gate5/:455 attest reconcile/:479 coqchk/:538 Upload vo trust cache/:560 gate2/:591 Upload coqchk logs",
   "timeout_minutes": 2880,
   "workflow": "Main CI 9.3",
