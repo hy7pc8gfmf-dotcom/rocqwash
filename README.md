@@ -507,8 +507,8 @@ completion of the main-branch CI run, the self-heal workflow advances the
 is never moved by hand). Once the channel exists, `git clone --branch
 stable` tracks the newest machine-verified commit instead of a fixed
 release, and the MCP initialize version block names `stable` as the tag
-on such a checkout. The planned single-file bootstrap defaults to this
-channel; its `--track main` face will opt into the moving tip.
+on such a checkout. The single-file bootstrap defaults to this
+channel; its `--track main` face opts into the moving tip.
 
 
 ## Platform Support
