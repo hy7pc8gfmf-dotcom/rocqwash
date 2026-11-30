@@ -74,7 +74,7 @@ Exit-codes.  None of its own; exit-code semantics are pinned in field 3 as the r
 ## 自检
 
 - 本卡不写名册计数；面名以 `tools/list`／`capability_index` 活读数为准。
-- 注册态（20261130 verify）：server spec 已注册、spawn `tools/list` 已暴露（74 面含此名）；`docs/mcp.md`／`docs/CAPABILITY-INDEX.md` 注册行未落（`capability_index` 活读仅 `repo_sync_status`）；会话平台连接未暴露。平台刷新前按契约 §三·2 不适用登记，刷新后 check／apply 实弹走 ALLOW_NET 闸＋§5b 挑战应答，verify 离线复核。
+- 注册态（20261130 verify）：server spec 已注册、spawn `tools/list` 已暴露（74 面含此名）；`docs/mcp.md`／`docs/CAPABILITY-INDEX.md` 注册行未落（`capability_index` 活读仅 `repo_sync_status`）；会话平台连接未暴露。平台刷新前按契约 §三·2 不适用登记，刷新后 check／apply 实弹走 ALLOW_NET check＋§5b 挑战应答，verify 离线复核。
 - 勘形更新（20261201）：注册行已落岸——`docs/mcp.md` 注册注与计数链行、`docs/CAPABILITY-INDEX.md` §1 两行（树面 88／名册 74）均现役在岸；本席会话平台连接已实载本面（会话 `tools/list` 含此名），字段六的第二层在本席会话已闭；重启前旧连接无变更通知（`tools/listChanged` false），各自刷新后方见。
 
 ## EN mirror

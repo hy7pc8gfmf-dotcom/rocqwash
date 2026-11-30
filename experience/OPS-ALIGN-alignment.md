@@ -32,7 +32,7 @@ Exit-codes.  None of its own; the tool's exit-code semantics are the contract's 
 
 - 触发只认两个，禁凭感觉拉：①`repo_sync_apply` check 报 behind>0；②用户显式要求对齐。
 - 对齐动作本身只发生在会话边界（契约 §三·5）：开工时一次、收工集成前一次；席内禁热升级。
-- 对齐差随时可测：零网络只读量法走 `repo_sync_status`（量本地 HEAD 对最后取回的 `refs/remotes/origin/main`）；`repo_sync_apply` check 模式带 fetch，是网络腿、走 ALLOW_NET 闸（勘形 20261130：随落岸实现修正：check 的 origin 侧是 fetch 后的远端 tip，非纯本地读数）。每次消费面留 HEAD sha 版本迹（契约 §1）。
+- 对齐差随时可测：零网络只读量法走 `repo_sync_status`（量本地 HEAD 对最后取回的 `refs/remotes/origin/main`）；`repo_sync_apply` check 模式带 fetch，是网络腿、走 ALLOW_NET check（勘形 20261130：随落岸实现修正：check 的 origin 侧是 fetch 后的远端 tip，非纯本地读数）。每次消费面留 HEAD sha 版本迹（契约 §1）。
 
 ## 二、三模式怎么用（含 elicitation 纪律）
 
