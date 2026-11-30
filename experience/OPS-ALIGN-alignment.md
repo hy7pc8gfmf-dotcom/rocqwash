@@ -14,6 +14,20 @@ status: canon
 
 登记状态先说清（20261130 实勘，面席同日并进落岸）：server spec 表已注册 `repo_sync_apply`（`tools/mcp_server.py`，kind cli，net_gated，elicitation identifierParam=target_sha）。工作树实勘 spawn `tools/list` 74 面含此名；CLI 载体 `tools/repo_sync_apply.py` 已落岸；但 `docs/mcp.md`／`docs/CAPABILITY-INDEX.md` 注册行未落（`capability_index` 活读仅 `repo_sync_status`），本会话平台连接亦未暴露该面（既有连接无变更通知），这正是 restartRequired 第二层的活体。会话内消费规则：平台刷新前按契约 §三·2 不适用登记（工作记录写明理由与替代形），刷新后实弹；禁默不作声，禁猜造面名硬调。契约正本 `docs/spec/SPEC-repo-sync-apply.md`（七字段）。
 
+Purpose.  The alignment ops card for the `repo_sync_apply` face: when to align, how the
+  three modes (check, apply, verify) are consumed, the failure tree with typed refusal
+  states, and the two effect layers of restartRequired.
+Interface.  Documentation face; five numbered sections plus the EN mirror; the Chinese
+  surface stays the machine-check carrier (bilingual canon).
+Dependencies.  The contract of record `docs/spec/SPEC-repo-sync-apply.md` (seven
+  fields); the face implementation `tools/repo_sync_apply.py` and its
+  `tools/mcp_server.py` spec row; the platform skill `rocqwash-mcp-calling`.
+Evidence.  The registration-status block cites the first-hand survey readings (a
+  spawned `tools/list`, the `capability_index` live read) with their date stamps; every
+  consumption rule names the gate or the ledger that carries it.
+Exit-codes.  None of its own; the tool's exit-code semantics are the contract's field 3,
+  measured at run time, never by this card.
+
 ## 一、何时对齐
 
 - 触发只认两个，禁凭感觉拉：①`repo_sync_apply` check 报 behind>0；②用户显式要求对齐。

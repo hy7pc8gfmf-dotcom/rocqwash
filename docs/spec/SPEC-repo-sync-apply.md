@@ -15,6 +15,17 @@ status: canon
 正本声明：本卡是 `repo_sync_apply` 面的**契约正本**（contract of record）。面的实现与注册由面席文件承载（`tools/`、`docs/mcp.md`、`docs/CAPABILITY-INDEX.md`、`docs/census-tools.json`），本卡不重复名册计数、不写注册行，只钉契约。实现落岸时按本卡逐字段验收；实现与本卡冲突时，按本卡＋契约 D5 律裁决。操作面伴卡：`experience/OPS-ALIGN-alignment.md`。
 勘形对齐（20261130）：面席实现（`tools/repo_sync_apply.py`＋`tools/mcp_server.py` spec）与本卡同日并进落岸；本卡字段一／二／三／五已随实现逐字对齐并标勘形日期：出口码取「量到即数据」形（无独立红码，红态走定型 reason 字段），check 是网络腿，凭证＝仓信任凭证（套件绿）。原稿与实现的分歧按本节日期戳留痕，禁静默改写。
 
+Purpose.  The contract of record for the `repo_sync_apply` MCP face: the seven pinned
+  fields the landed implementation is accepted against, field by field.
+Interface.  Documentation face; frontmatter, seven field sections, self-check, EN mirror;
+  the Chinese surface stays the machine-check carrier (bilingual canon).
+Dependencies.  The pinned face files (`tools/repo_sync_apply.py`, the `tools/mcp_server.py`
+  spec row) and the companion card (`experience/OPS-ALIGN-alignment.md`).
+Evidence.  Dated reconciliation lines carry divergences in the body; the live readings
+  (`tools/list`, `capability_index`) are the registration authorities, never a count here.
+Exit-codes.  None of its own; exit-code semantics are pinned in field 3 as the runtime
+  contract, and this card measures nothing of its own.
+
 ## 字段一：身份与门
 
 - MCP 面名 `repo_sync_apply`；CLI 载体 `tools/repo_sync_apply.py`（kind cli）；报文 schema `rocqwash-repo-sync-apply/1`。
