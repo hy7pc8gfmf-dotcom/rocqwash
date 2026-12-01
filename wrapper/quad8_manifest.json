@@ -14,7 +14,7 @@
   ],
   [
    "rq/certify/freeze_manifest.py",
-   "f5eeea458616e24f9867c074c954d267"
+   "b510af10ed1d964d5390d187ad1a1f4e"
   ],
   [
    "rq/names/mac_stmt_names.py",
@@ -53,5 +53,5 @@
    "56ff0fb371f9684cc865023f6f5d0f4a"
   ]
  ],
- "tier2_md5_of_tier1_text": "2db66dd2a5af85dd8b38987de4d06d92"
+ "tier2_md5_of_tier1_text": "2d4e5888766638e11508f4b5583a9622"
 }

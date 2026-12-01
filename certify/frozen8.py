@@ -50,7 +50,8 @@ LEDGER_DOC = "更新账.md"
 # value change requires a ledger-document generation change, which judgment 1
 # surfaces mechanically.
 LEDGER8 = (
-    ("certify/freeze_manifest.py", "f5eeea458616e24f9867c074c954d267"),
+    # ERRATUM 20261202: em-dash display-face cure of certify/freeze_manifest.py (5 docstring lines, 9 occurrences, word-seq identity 9/9) and certify/push_gate.py (docstring plus six window display lines, 13 occurrences; checker re-frozen in the same tier1 regen, manifest-anchored).  Same commit repairs the registered-copy tier2 pair: wrapper/quad8_manifest.json embedded tier2 + wrapper/quad8_tier2.md5 recomputed over the post-migration rows (PR #209 migrated the tier1 rows without the tier2 recompute; af93-era trio was consistent, blind spot = t_quad8_check skips on non-canonical hosts).  rt9-1 re-pin workorder (issue #158 proposal 7323301121, claim 7323302084); prior value f5eeea458616e24f9867c074c954d267 = the generation-2..5 freeze.
+    ("certify/freeze_manifest.py", "b510af10ed1d964d5390d187ad1a1f4e"),
     ("names/mac_stmt_names.py", "9e26c0db2c60ced3629a13a821bdf615"),
     ("scan/mac_stmt_scan.py", "56ff0fb371f9684cc865023f6f5d0f4a"),
     ("seam/seam_probe.py", "7a01359a22b8960b352191f1a4490b37"),
