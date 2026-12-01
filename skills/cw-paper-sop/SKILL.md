@@ -8,7 +8,7 @@ descriptionEn: >-
   Paper-building SOP that treats an already-certified codebase as the sole material source, run as a ten-stage pipeline: mining agent topology, topic outline, W1 verbatim archive and W2 verdict verification with L1 literature benchmarking, the six master-template iron laws, V proof-body verification, R three-tier review, X revision, R*b re-review, M citation confluence, and the G mechanical final gate with five checks, followed by F fixes, the main-session judgment-layer final gate, and PRM+HD promotion to canon. Encodes sentence-level verbatim law with three-tier union, T1/T2/T3 claim classification, honesty-face enforcement with open-item routing, literature confidence tiers A/B/C with no-evidence registration, three-channel web re-check recipes, the version ladder from v0.1 draft to canon, and the rework-revision cross-rolling convergence engine. Use when building, rebuilding, or newly constructing a paper from a codebase.
 ---
 
-# ConstructiveWorld 从零论文构建 SOP（v1.0 · 20260927 论文8/9/10 全战役实战沉淀；同日增补 §7 版本阶梯/§8 交叉滚动引擎/§5.1 三通道联网复核配方；v1.1 20261003 sess_a1752f28 38 席判例回流小修——§11 术语表 §4.5 两级规则〔不存在豁免〕同步〔24 词面纳入清洗清单〕＋§12·A 新立论文锚面三代并存与回填纪律〔预置条款·判例源 E-STAGING-ANCHORWAVE-增补-三代并存各按其制-20261002 席 636〕＋原双 §12 重编号勘正〔方法论沉淀工序→§13〕；素材薄如实标注：785 席归属无在册卡证未引；v1.2 20261110 随稿面语域纪律增补——§14 新立（随稿面语域与称谓纪律·判例源 修订账 §七十八）；§11 清单增语域清扫行）
+# ConstructiveWorld 从零论文构建 SOP（v1.0 · 20260927 论文8/9/10 全战役实战沉淀；同日增补 §7 版本阶梯/§8 交叉滚动引擎/§5.1 三通道联网复核配方；v1.1 20261003 sess_a1752f28 38 席判例回流小修——§11 术语表 §4.5 两级规则〔不存在豁免〕同步〔24 词面纳入清洗清单〕＋§12·A 新立论文锚面三代并存与回填纪律〔预置条款·判例源 E-STAGING-ANCHORWAVE-增补-三代并存各按其制-20261002 agent 636〕＋原双 §12 重编号勘正〔方法论沉淀工序→§13〕；素材薄如实标注：785 席归属无在册卡证未引；v1.2 20261110 随稿面语域纪律增补——§14 新立（随稿面语域与称谓纪律·判例源 修订账 §七十八）；§11 清单增语域清扫行）
 
 > 上位规范：《从零论文构建方法论白皮书 v1.1》`D:\ComplexAnalysis\ConstructiveWorld\演变\经验\docs\从零论文构建方法论白皮书-v1.0-20260927.md`（原理与判例全文）。本技能=执行级浓缩；案例细节以白皮书+attn 报告链原文为准。实战认证：论文8（正本 806 行）/论文9（779 行）/论文10（正本 490 行）三篇，约 40 席十段流水线。
 
@@ -32,11 +32,11 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 | 2 选题 | 主会话合流 | 总纲 | 双主业裁决+施工票/核验票分账 |
 | 3 前置件 | W1 逐字总档/W1R 补录/W2 核验票/L1 对标 | 总纲 | 引用宪法（三档并集+限定语+红黄绿） |
 | 4 母版 | W 母版席（每篇一席） | 前置件 | 全章成文+自认弱点如实 |
-| 5 核验 | V 席（判读 vs 证体） | 母版 | 可粘贴勘误单 |
+| 5 核验 | V agent（判读 vs 证体） | 母版 | 可粘贴勘误单 |
 | 6 修订 | W*R/X/F 落刀席 | 勘误单/审稿意见 | 备份+diff 验证+coq 块零改动 |
-| 7 审稿 | R 席（模拟苛刻审稿人） | v0.x 稿 | 意见三分级+verdict |
-| 8 复审 | R*b 席 | 修订稿 | 终局 verdict |
-| 9 合流 | M 席＋L 系登记册 | 登记册终稿 | 引用落位+参考文献成型 |
+| 7 审稿 | R agent（模拟苛刻审稿人） | v0.x 稿 | 意见三分级+verdict |
+| 8 复审 | R*b agent | 修订稿 | 终局 verdict |
+| 9 合流 | M agent＋L 系登记册 | 登记册终稿 | 引用落位+参考文献成型 |
 | 10 终门+晋升 | G 机械五查→主会话判断层→PRM+HD 晋升 | v0.5+ 稿 | 正本落 分析论文\ |
 
 **循环规则**：段 7-8 循环至审稿 verdict=「除已声明开放项外无非代码阻断项」；段 5-6 按需插位；段 9-10 由 §7 版本阶梯与 §8 交叉滚动引擎驱动至终版。
@@ -111,8 +111,8 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## §8 复审×修正交叉滚动（草稿→终版的收敛引擎）
 
 **双视角**：
-- **复审视角（对抗性）**：R*b/G/L 席——找残差、验修复未引入新伤、清点遗留三态；产出=查证单/复审报告（PASS/FAIL＋**可粘贴修正文字**）。
-- **修正视角（建设性）**：X/F/M 席——照单落刀：备份先行→可粘贴文字替换→diff 验证改动全落修订区→coq 块 md5 不变→回执（逐项确认＋豁免与原因）。
+- **复审视角（对抗性）**：R*b/G/L agent——找残差、验修复未引入新伤、清点遗留三态；产出=查证单/复审报告（PASS/FAIL＋**可粘贴修正文字**）。
+- **修正视角（建设性）**：X/F/M agent——照单落刀：备份先行→可粘贴文字替换→diff 验证改动全落修订区→coq 块 md5 不变→回执（逐项确认＋豁免与原因）。
 
 **交叉滚动协议（每轮四步，问题集单调收敛）**：
 1. **审**：复审席对当前稿出查证单（三分级）。
@@ -153,7 +153,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 **§4.5 两级规则同步（20261003 增补——术语表反向修订·用户裁「不存在豁免」）**：术语表 §4.5 撤销「补充材料不受此清单约束」豁免——**随稿提交的补充材料受检**：证据型条目（检索日志/认证记录/提取审计）保留，过程型记账按 §4.5 清洗或压缩为「修订批次总表」（每批一行：日期/对象/要点——读者化改造方案 a，登记表 §三）；若以「工程过程记录」原样提交须稿首显式声明性质，且内部文书路径/编号与席位系仍禁用。§4.5 新增 24 词面全数纳入 §11 清洗清单：落刀/落盘→修改/写入、台账→记录清单、回执→执行记录、工单→任务指令、席位/席→修改者/核验方（角色名不进正文）、记账→记录、豁免位/合法居所→例外/删除、史注/照录→历史注记/按原件转录、候令系→待执行/待定、换钉→重新定位、微波→小型清理批次、翻转→转为、闭案/解挂/收官→结案/解除挂起/收尾、战役/词稿→专项/措辞稿、终装/母版→径述事实/基准版本、现势→当前版本、登记册→文献核查清单、主注册树/双树→主注册线、对账→交叉核对（升档违规）、批 N→第 N 批。锚禁令精细化：具名基建专名（UpReqPaperAnchor/引用锚机制）保留＋首现定义，泛指改「核验引用」。裁决尺＝「mathlib/CPP 评审读到这句话是否观感不适或暴露内部工作流」（`规范术语\违规表述登记-正式版与补充材料-20261003.md`）。
 
-**20261006 术语裁定指针（1294 席·用户令「检索即裁据」·四层源联网裁据回灌）**：写作席遇本库自造词面/规范链词面找国际对应词时——**唯一权威源＝白皮书 v1.7 §4（注释轨）＋术语表 §4.0（论文轨·含「国际对应词检索增补表」）**，检索台账与逐词判据溯源＝卡 E-STAGING-1294-TERMCORPUS。本日新增裁定速查：引用锚→**裁案乙**（叙述面「具名语句引用」：fully qualified name／stable identifier·语句全名为主标识符行号辅助·库件专名 UpReqPaperAnchor 照录）；支付→完成全部证明义务（discharge (all) proof obligations）；唯一落点→唯一所在（the sole locus of）；sigT 打包→依赖对（dependent pair／packaged as）；无前提闭式定理→assumption-free／unconditional（premise-free 废）；节导出条件形式→discharged form（Coq 官方 Section mechanism）；生成元等式→generators and relations（代数标准词）；显式模量→explicit modulus (of convergence)（Coq stdlib ConstructiveCauchyReals 官方）；柯西见证→witness＋Cauchy approximation（nLab/HoTT 函数形）；率即算法→computational content／proof mining（rates-as-algorithms 检索未见废）；闭包边→closure edge／derived edge（检索未见统一标准·首现英文对照保留）；逃逸窗口→escape window（检索未见·保留）；上翼/下翼/两翼→上界侧/下界侧/两端（upper-/lower-bound side·both ends）；共享=shared、更细的度量=finer-grained metrics（领域标准词保留）。裁据三判：领域标准词直接采／通行惯用形采＋注源／检索未见记「检索未见」项目行话保留或候选废。
+**20261006 术语裁定指针（1294 agent·用户令「检索即裁据」·四层源联网裁据回灌）**：写作席遇本库自造词面/规范链词面找国际对应词时——**唯一权威源＝白皮书 v1.7 §4（注释轨）＋术语表 §4.0（论文轨·含「国际对应词检索增补表」）**，检索台账与逐词判据溯源＝卡 E-STAGING-1294-TERMCORPUS。本日新增裁定速查：引用锚→**裁案乙**（叙述面「具名语句引用」：fully qualified name／stable identifier·语句全名为主标识符行号辅助·库件专名 UpReqPaperAnchor 照录）；支付→完成全部证明义务（discharge (all) proof obligations）；唯一落点→唯一所在（the sole locus of）；sigT 打包→依赖对（dependent pair／packaged as）；无前提闭式定理→assumption-free／unconditional（premise-free 废）；节导出条件形式→discharged form（Coq 官方 Section mechanism）；生成元等式→generators and relations（代数标准词）；显式模量→explicit modulus (of convergence)（Coq stdlib ConstructiveCauchyReals 官方）；柯西见证→witness＋Cauchy approximation（nLab/HoTT 函数形）；率即算法→computational content／proof mining（rates-as-algorithms 检索未见废）；闭包边→closure edge／derived edge（检索未见统一标准·首现英文对照保留）；逃逸窗口→escape window（检索未见·保留）；上翼/下翼/两翼→上界侧/下界侧/两端（upper-/lower-bound side·both ends）；共享=shared、更细的度量=finer-grained metrics（领域标准词保留）。裁据三判：领域标准词直接采／通行惯用形采＋注源／检索未见记「检索未见」项目行话保留或候选废。
 
 **20261109 标准含义直用原则（用户裁·最高·覆盖既有术语表派生模型）**：**「社区与工具链固有术语按标准含义直接使用，本文不再定义」**——各篇术语速查表（glossary）只收**自设记号与缩写**的索引（一句话索引说明＋章节指针），**不定义领域标准词**；标准词出处（nLab/官方称谓）以文献指针形态出现、不展开定义释义。**范式模板**＝论文A 三稿 glossary 新形态（首句声明：「本文仅列自设记号与缩写的索引；社区与工具链固有术语按标准含义直接使用，本文不再定义」——声明句随模板继承＝读者遇未定义标准词由声明承接·**防复发机制内建·无需随稿维护术语附件**）。术语表唯一维护点已同步（§1 规则 0 最高·公共项派生模型对新文废止·§2 定义列降档为内部工程约定存档）；存量各篇 glossary 转换候专项批。
 
@@ -163,7 +163,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 **代码侧补强联动工艺（X-PI π 直通边判例 20260928 定谳）**：论文登记「未施工」类开放项获用户令代码施工时——①施工单先行：主会话源树只读侦察定稿（落位/原料精确类型/节导出形前提闭包/Notation 可见性/命名查重/退役件消解面内联/下游闭包/依赖方向墙八项，模板见 `演变\经验\docs\在册件类手术编译施工工艺-v1.0-20260928.md` §3），施工席照单执行（四关+温控+fail-loud，禁 push 候令）；②施工成功后论文侧联动是施工的组成部分：按该工艺 §6 十处清单模式逐处改写（摘要承载句＋诚实边界列表移除改历史注记／英文摘要／主定理段／判定表／边界点评／形式化决策／引用纪律／Limitations 整段改写含工作量评估句〔参照实际证明体长度〕＋施工前登记历史存档／时点性核验段限定＋施工后更新／补充材料记账），双版同步，grep 五模式终验过时表述归零——不改则论文与库态失配；③编译过程失败/成功经验沉淀三件套：技术文档（docs\ 在册件类手术工艺 §7 实录回填）＋经验卡（E-STAGING 系新卡）＋技能修订（本节与 cw-ci-sop）。
 
-### §12·A 论文锚面三代并存与回填纪律（v1.1 20261003 新立——预置条款体例·判例源 E-STAGING-ANCHORWAVE-增补-三代并存各按其制-20261002〔席 636〕；素材薄如实标注：候注册波兑现后回填实证账）
+### §12·A 论文锚面三代并存与回填纪律（v1.1 20261003 新立——预置条款体例·判例源 E-STAGING-ANCHORWAVE-增补-三代并存各按其制-20261002〔agent 636〕；素材薄如实标注：候注册波兑现后回填实证账）
 - **锚面三代并存模型**：论文锚面（CI 认证锚 run 号/commit/order 行数与 md5/Live 件数/coqchk 模块数）允许**三代并存、各按其制**——正文锚（当前版）、修订批锚（候落库代）、历史锚（已退役代）；代际矩阵普查法＝代×四元组×制式×文件集逐代列轨道；三代言必分账禁混写、禁跨代拼装，退役代不删除只按代标注。
 - **占位符制**：库态未定谳的锚位以显式占位符入稿，禁空缺禁臆填；占位符清单入执行记录待回填。
 - **回填触发点＝注册波 CI 绿**：占位符回填唯一触发＝对应注册波 CI 认证绿（`COQCHK_ALL_PASS` 实证）——禁按「应该会绿」预填（与 cw-ci-sop §4 禁忌 13 未编译域外推判词禁同律）；回填后双版同步＋grep 终验过时表述归零。
