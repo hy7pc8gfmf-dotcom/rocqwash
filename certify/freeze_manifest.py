@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""freeze_manifest.py — 两层冻结清单机检（rocqwash certify/·20261031 席 rqwash）
+"""freeze_manifest.py - 两层冻结清单机检（rocqwash certify/·20261031 席 rqwash）
 
-certify 模块第一件：两层冻结（two-tier freeze）的机械落地——
+certify 模块第一件：两层冻结（two-tier freeze）的机械落地--
 
   第一层 tier1：逐文件 md5（相对路径排序·确定性遍历）；
-  第二层 tier2：对 tier1 账文的 md5（`relpath  md5\n` 逐行·sha 同 md5 算法）——
+  第二层 tier2：对 tier1 账文的 md5（`relpath  md5\n` 逐行·sha 同 md5 算法）--
                 清单自身被冻结，动清单即被发现。
 
 幂等可重放：freeze 不含时间戳/环境噪声，同一盘面重复 freeze 产出逐字节恒同
@@ -21,7 +21,7 @@ certify 模块第一件：两层冻结（two-tier freeze）的机械落地——
 
 退出码：freeze=0 成功／2 清单路径可写性失败；check=0 零漂移／1 有漂移（changed/
 added/removed 任一）／2 清单畸形；9=dir/manifest 路径缺失。
-（UNION v2 多世界清单与推窗四判据为 certify 后续件——本轮待办，未实现不出桩。）
+（UNION v2 多世界清单与推窗四判据为 certify 后续件--本轮待办，未实现不出桩。）
 """
 import argparse
 import hashlib
@@ -198,7 +198,7 @@ def run_args(argv):
 
 
 def run_args_out(argv):
-    """subprocess 驱动（拿 rc＋stdout——check 的 drift/tier2 账面断言用）。"""
+    """subprocess 驱动（拿 rc＋stdout--check 的 drift/tier2 账面断言用）。"""
     import subprocess
     p = subprocess.run([sys.executable, "-B", os.path.abspath(__file__)] + argv,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)

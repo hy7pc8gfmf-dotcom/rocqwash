@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""push_gate.py — certify deep piece: push-window four-criteria machine check + UNION v2 multi-world manifests.
+"""push_gate.py - certify deep piece: push-window four-criteria machine check + UNION v2 multi-world manifests.
 Purpose.  Two responsibilities in one file, coexisting with the frozen v1 freeze_manifest.py (frozen peer
   untouched; tier1_lines/tier2_of reused read-only).  [1] window: the ConstructiveWorld `wf_land.dwf.ts:40`
   push-window four criteria as a machine check.  c1 ci-idle: evidence from --runs-json (a pre-fetched GitHub
@@ -92,7 +92,7 @@ def c1_ci_idle(args, repo, branch_full):
     if args.ci_capped_min is not None:
         rc, so, _ = git(repo, "log", "-g", "--format=%ct|%gs", branch_full)
         if rc != 0:
-            return "NOT-RUN", ("reflog 不可读（rc=%d）——时间线证据缺席" % rc)
+            return "NOT-RUN", ("reflog 不可读（rc=%d）--时间线证据缺席" % rc)
         push_ts = None
         for line in so.splitlines():
             if "|" not in line:
@@ -102,14 +102,14 @@ def c1_ci_idle(args, repo, branch_full):
                 push_ts = ts.strip()
                 break  # log -g walks newest first, so the first hit is the most recent local push
         if push_ts is None:
-            return "NOT-RUN", "reflog 无 `update by push` 条目——本机推送时间线缺席"
+            return "NOT-RUN", "reflog 无 `update by push` 条目--本机推送时间线缺席"
         import time
         age_min = (time.time() - float(push_ts)) / 60.0
         if age_min >= args.ci_capped_min:
-            return "PASS", ("最近本机推送距今 %.1f 分钟 ≥ 封顶窗 %d 分钟——在飞 run "
+            return "PASS", ("最近本机推送距今 %.1f 分钟 ≥ 封顶窗 %d 分钟--在飞 run "
                             "不可能存在（时间线证据·ci.yml timeout 封顶）"
                             % (age_min, args.ci_capped_min))
-        return "NOT-RUN", ("最近本机推送距今 %.1f 分钟 < 封顶窗 %d 分钟——可能仍在飞"
+        return "NOT-RUN", ("最近本机推送距今 %.1f 分钟 < 封顶窗 %d 分钟--可能仍在飞"
                            % (age_min, args.ci_capped_min))
     return "NOT-RUN", "无证据源（--runs-json / --ci-capped-min 均未给）"
 
@@ -123,7 +123,7 @@ def c2_local_ge_remote(repo, remote_branch):
     rc2, so2, _ = git(repo, "rev-list", "--count", "%s..HEAD" % remote_branch)
     ahead = int(so2.strip() or "0") if rc2 == 0 else -1
     if behind != 0:
-        return "FAIL", "behind=%d（云端有本地缺的 commit——本地<云端）·ahead=%s" % (
+        return "FAIL", "behind=%d（云端有本地缺的 commit--本地<云端）·ahead=%s" % (
             behind, ahead)
     return "PASS", "behind=0 ahead=%s（本地≥云端）" % ahead
 
@@ -142,7 +142,7 @@ def c3_fetch_clean(repo, remote, branch, remote_branch):
         return "FAIL", "ls-remote 后读失败: %s" % se.strip()[:120]
     sha_after = so.split()[0]
     if sha_before != sha_after:
-        return "FAIL", ("窗内云端移动 %s..%s——有人推过，窗脏"
+        return "FAIL", ("窗内云端移动 %s..%s--有人推过，窗脏"
                         % (sha_before[:8], sha_after[:8]))
     grc, _, _ = git(repo, "merge-base", "--is-ancestor", sha_after, "HEAD")
     if grc != 0:

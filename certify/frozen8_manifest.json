@@ -6,20 +6,20 @@
  "freeze_commit": "af93e9f7c3ccc7b2df5ba33f0a15a0ead4f5fa7f",
  "ledger_source": "更新账.md §三（在役八组件冻结自证·账载口径）",
  "n_files": 10,
- "root": "D:\\ComplexAnalysis\\rqw-wt-washre-20261201",
+ "root": "D:\\ComplexAnalysis\\rqw-wt-ckre-20261202",
  "schema": "rocqwash-frozen8-manifest/2",
  "tier1": [
   [
    "certify/freeze_manifest.py",
-   "f5eeea458616e24f9867c074c954d267"
+   "b510af10ed1d964d5390d187ad1a1f4e"
   ],
   [
    "certify/frozen8.py",
-   "4eda57a30e9713e0dc9319fcd7da59ce"
+   "502255ddb6af3b9d23e12c81c22bbd0d"
   ],
   [
    "certify/push_gate.py",
-   "cc6482793071e26c0aebc23c960be40f"
+   "bd917b56c06192abb69ad471df565997"
   ],
   [
    "names/mac_stmt_names.py",
@@ -50,5 +50,5 @@
    "7a24b59eed17c54acea38238d16017dd"
   ]
  ],
- "tier2_md5_of_tier1_text": "a29022fd96d1191994fefb61ed399e66"
+ "tier2_md5_of_tier1_text": "125187f9cb4d1621749609e6cc9c2f83"
 }
