@@ -91,7 +91,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 - **会话席制定额三档制（v2.5 20261006 用户令）**：默认 **≤5 agent**；**00:00-07:00 凌晨窗 ≤6 agent**（大概率零并发墙实测口径）；当窗存在 **≥2 个「频繁编译+等待」型席位**时可 ≤7 agent。编译帽 ≤3 恒硬不变（双轨制照旧）。〔沿革：20260928 立法 5 agent→20260929 上调 6 agent→v2.4 弹性浮动→v2.5 三档制明码〕
 - **席位任务切片 ≤1 小时**：每个席位派发的任务切片不要超过 1 小时；超 1 小时的大活在派发时拆为多片多席接力，禁单片硬扛。
 - **满载轮补**：完成任务的席位复核后，主会话须**及时补派新席位，始终让会话满载 6 agent**——复核绿即补派，禁让槽位空转等批。
-- **全席后台运行**：所有派发席位一律 `run_in_background` 后台运行，**主会话零阻塞**——主会话保持响应面（盯守/复核/补派/答令），禁前台等待任何席位。
+- **全席后台运行**：所有派发席位一律 `run_in_background` 后台运行，**主会话零阻塞**——主会话保持响应面（monitor/复核/补派/答令），禁前台等待任何席位。
 - **与条款 F 兼容**：F 按窗试探浮动原则保留；但当窗已有用户定额（本条 6 席满载）时以用户定额覆盖试探实测值。
 - **定额按会话用户令浮动（20261001 增补）**：6 席系协议默认；会话用户令可另定（判例：某会话「满载 2 agent」→后续令「持续保持满载 4 agent」）——当窗以最新用户令为准，主会话按令满载轮补，复核绿即补位禁空转。
 - **席位帽弹性双轨制（v2.4 20261003 增补——sess_a1752f28 判例）**：总帽与编译帽双轨分立——①总帽按会话用户令弹性浮动（判例：同会话 4→5→6 三次上调皆合法，当窗以最新用户令为准）；②**编译帽恒硬 ≤3**（条款 A 全机同时编译 ≤3 硬顶＋cpu_guard 绑核兜底，任何总帽上调不抬编译帽——判例：编译红波 6 路撞墙史）；③编译/零编译席配比随任务性质弹性配型（纯文书/分析/核验波可全零编译满编提速；编译重波压低总帽保编译帽安全裕度）——取代单一固定定额口径，双轨并记禁混填。
@@ -137,7 +137,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 - **审稿人裁决尺**：一切新立约束以「**mathlib/CPP 评审读到这句话是否观感不适或暴露内部工作流**」为判据（判据原文见 `D:\ComplexAnalysis\规范术语\违规表述登记-正式版与补充材料-20261003.md`；术语表 §1.5 三分判据〔领域标准词/已定义隐喻/项目行话〕辅助定位）。
 
 ## 条款 R · 温控联动铁律（v2.5 20261006 新立——用户令「全席全脚本包裹·防热过载宕机·凡智能体启动即遵循」）
-- **三件套 canonical**（`D:\ComplexAnalysis\规范术语\温控协议\`）：①哨兵 v2 `thermal93_watch_v2.ps1`（10s 轮询·G0-G3 滞回边界 92.5/88.5/85.0＋斜率前馈＋心跳写·写 `_THERMAL_LEVEL`）；②`cpu_guard_v3.ps1`（档位占空 G1 放7挂3/G2 放3挂7/G3 喘息＋G≥2 子树降优·双线制 StartTempLimit 默认 99/TempLimit 93）；③`thermal_client.ps1`（`-Query` 读档/`-Polite` 档位×优先级自愿让渡——编译席=high·分析席=normal·盯守=background）。
+- **三件套 canonical**（`D:\ComplexAnalysis\规范术语\温控协议\`）：①哨兵 v2 `thermal93_watch_v2.ps1`（10s 轮询·G0-G3 滞回边界 92.5/88.5/85.0＋斜率前馈＋心跳写·写 `_THERMAL_LEVEL`）；②`cpu_guard_v3.ps1`（档位占空 G1 放7挂3/G2 放3挂7/G3 喘息＋G≥2 子树降优·双线制 StartTempLimit 默认 99/TempLimit 93）；③`thermal_client.ps1`（`-Query` 读档/`-Polite` 档位×优先级自愿让渡——编译席=high·分析席=normal·monitor=background）。
 - **全席联动**：一切编译走 cpu_guard v3（条款 A 铁律）；**长循环席每轮循环调一次 `thermal_client.ps1 -Polite`**（bash 轻量式：`g=$(head -1 "$LF" 2>/dev/null | grep -oE '[0-3]' | head -1); g=${g:-0}; case $g in 1) sleep 1;; 2) sleep 3;; 3) sleep 8;; esac`）。
 - **TL98 律**：`-TempLimit` 用 98 勿用 94/95（idle 钳位 96-97°C·95 启动线永不满足=锁死一切编译判例）；`-StartTempLimit` 默认 99（温度位实质旁路·防热主防线=运行中挂起线 93C＋占空限流）。
 - **G3 tmokill 律**：G3 档禁 taskkill 杀编译进程（HANG 定谳唯一合法路径=G≤1 复测＋慢件律 delta-CPU 判活；G3 热期定谳无效·tmokill 占空膨胀 ~4-5× 反致杀链污染环境红）。
@@ -253,7 +253,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ```
 【包装协议 v2 条款（默认内嵌）】
 A. 编译节流与温控包裹：一切编译（含脚本内调用）经 cpu_guard_v3.ps1 包裹（-TempLimit 98）禁裸调；发起前 tasklist 精确口径查 coqc 道数，≥3 则 sleep 60 重试；一轮一件。
-R. 温控联动铁律：长循环每轮 thermal_client.ps1 -Polite（优先级申报：编译=high/分析=normal/盯守=background）；读 _THERMAL_LEVEL 必看时戳（>2min=写手死禁盲等）；G3 禁 taskkill；炮间温升>2°C 停。
+R. 温控联动铁律：长循环每轮 thermal_client.ps1 -Polite（优先级申报：编译=high/分析=normal/monitor=background）；读 _THERMAL_LEVEL 必看时戳（>2min=写手死禁盲等）；G3 禁 taskkill；炮间温升>2°C 停。
 B. 网络节流：单飞+相邻调用 ≥30s+失败退避 120s 禁连发。
 C. 请求合并：机械步骤合成复合命令；独立伤一轮批量修；脚本化代替交互化。
 D. 节流旗标：遇 1302/429 写 attn/_RATE_THROTTLE 并 sleep 120s；每批调用前查旗标。
