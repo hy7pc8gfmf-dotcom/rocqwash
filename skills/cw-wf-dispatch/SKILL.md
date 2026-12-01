@@ -162,8 +162,8 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 | 形态 | Prop 泄露机械闸 | 四关 | 注释律机械面 |
 |---|---|---|---|
-| **Rocq 形** | gate6 `--tree --gate`（rc=1 红）＋gate7 修复版 magic=0 逐字报数 | coqc rc/语句面 grep/PA Closed/coqchk CHKRC=0 | gate4 留痕（英文件盲区→人工十点单双轨） |
-| **Lean 形** | sorry/admit 零＋native_decide 禁＋**新增 axiom=红**＋`#print axioms` 逐定理（三标准公理 propext/Classical.choice/Quot.sound 容忍·sorryAx 零·逐字报数） | lake build rc/grep 面/print axioms/**无外部 checker——映射面如实登记** | gate4 不适用→人工十点单自检 |
+| **Rocq 形** | gate6 `--tree --gate`（rc=1 failing）＋gate7 修复版 magic=0 逐字报数 | coqc rc/语句面 grep/PA Closed/coqchk CHKRC=0 | gate4 留痕（英文件盲区→人工十点单双轨） |
+| **Lean 形** | sorry/admit 零＋native_decide 禁＋**新增 axiom=failing**＋`#print axioms` 逐定理（三标准公理 propext/Classical.choice/Quot.sound 容忍·sorryAx 零·逐字报数） | lake build rc/grep 面/print axioms/**无外部 checker——映射面如实登记** | gate4 不适用→人工十点单自检 |
 | **零编译形** | 登记不适用（回执载限定语） | NETRED 台账/md5 对表/窗口重扫 | markdown 标题双语＋表头英文 |
 | **papers 形** | 核验器活跑（CI 锚不变式+污染样本拒） | 最小 diff+双语 delta+页数双锚 | LaTeX 注释行全英文 |
 
