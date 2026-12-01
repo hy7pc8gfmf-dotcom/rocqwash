@@ -110,7 +110,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 | 段 | 入口 | 出口判据 |
 |---|---|---|
-| 一·本地绕时长墙直编 | 工单在盘 md5 全钉+开工四查全绿 | 逐件 born-in-place 绿（绿判四件套）；红件处置毕 |
+| 一·本地绕时长墙直编 | 工单在盘 md5 全钉+开工四查全绿 | 逐件 born-in-place passing（绿判四件套）；红件处置毕 |
 | 二·本地信任缓存验证 | 段一绿+闭包预算定界（E949） | digest 前置失效→闭包重编绿→build.sh 不动点（全 SKIP+EXIT=0）→coqchk_all `COQCHK_ALL_PASS` |
 | 三·云端 CI 认证 | 段二绿+推前闸门三件套✓ | push 确证（ls-remote 回读 HEAD）→run success+日志 `COQCHK_ALL_PASS` 字样 |
 
@@ -417,7 +417,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 **假绿**：E890 四连逐项→零产物 EXIT=0=空参吞没 .cmd 通路→批全绿 total=0=空册绝对路径→全 SKIP 内容旧=陈旧证假绿重勘播种面→批 coqtop 无 Error 词面静默死=REPL 假绿律（§1）改 PA-Closed 铁律判读。
 **撕裂**：单件 Inconsistent→TORN 定界单道重编｜双件连投下游=必然非缺陷｜断代 Anomaly→补登先行｜双 -Q 歧义→隔离闭包重验。
 **停滞**：三点定位排伪→判亡四征兆→入队竞态 cancel+rerun→443 网络窗探针制导→席位停滞 git log 排伪→验尸→接力（执行权在主会话）。
-**网络红**（20260928 增补，X-DEMO-CI/R2 双席三判例——详卡 E-STAGING-NETRED）：探针纪律＝判 git 通道生死唯一探针 `git ls-remote` 实测（20s timeout，**单次通过不定谳**——钉 IP 抖动窗可侥幸过一次，稳定复测 ≥2 试再下判）；**api.github.com 活≠git 通道活**（runner 状态/日志/API rerun 全走 api 通道，跨域推及必误判）。分流：①**hosts 死钉**（钉 IP curl 000×复探；gate 全 skipped 非审校红＝环境红判性）→**外科修复**：hosts 备份→钉位改指实测活 IP（curl --resolve 逐个择优，api/assets 他行零动，GitHub520 表双行残留必清桩防解析器择行翻车）→直连 ls-remote 绿→API rerun（同 SHA 零内容零闸改，不违禁降级）——**优于绕行的关键＝runner 侧 checkout 读同一 hosts，改钉后 runner 也脱困**（备份+一行可逆）；②仅本地「只推不拉」场景→`git -c http.curloptResolve=github.com:443:<活IP> <ls-remote|push>` 单次绕行（命令级零系统改动零落盘；救不了 runner 拉取——涉及 runner 拉取必走①）；③非死钉的间歇窗→探针制导重派（E-STAGING-MAIN-CI）。文中 IP 示例系判例当时实测值，IP 随 GitHub 态势变化——处置法恒定、IP 值现场实测。
+**网络红**（20260928 增补，X-DEMO-CI/R2 双席三判例——详卡 E-STAGING-NETRED）：探针纪律＝判 git 通道生死唯一探针 `git ls-remote` 实测（20s timeout，**单次通过不定谳**——钉 IP 抖动窗可侥幸过一次，稳定复测 ≥2 试再下判）；**api.github.com 活≠git 通道活**（runner 状态/日志/API rerun 全走 api 通道，跨域推及必误判）。分流：①**hosts 死钉**（钉 IP curl 000×复探；gate 全 skipped 非审校红＝环境红判性）→**外科修复**：hosts 备份→钉位改指实测活 IP（curl --resolve 逐个择优，api/assets 他行零动，GitHub520 表双行残留必清桩防解析器择行翻车）→直连 ls-remote passing→API rerun（同 SHA 零内容零闸改，不违禁降级）——**优于绕行的关键＝runner 侧 checkout 读同一 hosts，改钉后 runner 也脱困**（备份+一行可逆）；②仅本地「只推不拉」场景→`git -c http.curloptResolve=github.com:443:<活IP> <ls-remote|push>` 单次绕行（命令级零系统改动零落盘；救不了 runner 拉取——涉及 runner 拉取必走①）；③非死钉的间歇窗→探针制导重派（E-STAGING-MAIN-CI）。文中 IP 示例系判例当时实测值，IP 随 GitHub 态势变化——处置法恒定、IP 值现场实测。
 
 **★NETRED 配方 v2·分面双钉定谳（20261114 深夜判别矩阵实证·memory 卡 hosts-dns-poison-workaround=正本）**：同账号同晚把历史钉 IP 全量分两面实测——**同一 IP 对 github.com 面与 api.github.com 面健康度完全不同**（140.82.113.6 仅 api 面 200/1.2-2.5s 稳·140.82.114.3 两面皆 000·140.82.116.3 github 面窗口性 200↔000 半小时两变）。「云端畅通」第一功臣＝**api.github.com 钉（20261113 23:03 首次新增）**——钉后 24h 几十次 API 调用零失败（CI 判读/盯收/探针全走 API·API 稳＝体感畅通的大头）；git/web 面仍是窗口制（窗密度上升＋ghproxy 前置兜底·⚠ghproxy 偶发 HTTP 500 非银弹）；schannel TLS 后端＋DNS 污染暂歇＝辅助因子（中置信判读）。**照改五步配方**（触发条件→分面探测→双钉→双验→重钉循环识别）正本在 hosts 卡（含候选池·禁钉 20.x 段·NETRED 重试环互异参数须 `-c 段.键=值` 形）。铁律四条：①**双钉缺一不可**（api 面=判读/盯收主通道·漏钉 api=旧常态闪断手感回归）②分面分开测③20.x 段勿钉④大写 GitHub.com bypass=git 面真值验·API=唯一真值判官。figshare 族同配方适用（20261115 实证：52.30.202.213/52.208.69.252 全灭→DoH 新池逐 IP 探活重钉·**/account/* 浏览器流历史坑=候选须专测该路径**；ndownloader 有独立 DoH 池勿错钉到 api IP）。
 
@@ -468,7 +468,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 - **全仓对齐纪律（用户令「所有仓库都用这个 CI 模板」）**：对齐≠覆盖——各仓独有步骤保留·认证提速骨架引入。Set（512 行演化版）＝适配 patch 路线·report-only 形先行·候上游 quiet 窗＋打招呼；π（58 行极简）＝template-lite 低优先；此后一切新仓直接以模板起家。**落岸红线**：候 CI quiet／打招呼收搭车申报／单 commit 单 push／首轮盯收到绿。
 - **工具包坐标**：attn/ci_toolkit_20261101/（workflows/coq.yml＋scripts 全套＋gates 九件＋infra cpu_guard＋docs 三卷：README-Mac 应用指南/METHODS 方法论/ALIGNMENT 对齐评估）＋同目录 zip（156,867B·21 件）——Mac 侧同事直接取包应用（五步接入·差异清单在卷）。
 - **调用形收割四步法（K12_lo 判例·「本地死而 CI 活」通用）**：①真静窗对照（排除负载/并发·四连击同点＝确定性壁实锤）②调用形勘读（逐字转录已验证可行侧：可执行体/全旗标/-Q/env/cwd/清单源）③逐字复刻（对象换目标闭包·脱离式＋轮候·禁杀禁重发）④三分支判读（GREEN＝调用形勘误结案／同点亦死＝工具链真墙升级申报／异位＝新况带证）。K12_lo 案：r1-r4 四连击→复刻 GREEN·「分档豁免专项」降级「调用形勘误」结案。
-- **配套律**：词面计数大小写律（count_match v2·-CaseSensitive·36 假阳性冤案）·守卫输出双取证律（GUARD_EXIT＋Error 词面双证）·journal 同参回放律（换参形破回放）·档案换代律（绿 run 后同款脚本重铸·候效件机制）。
+- **配套律**：词面计数大小写律（count_match v2·-CaseSensitive·36 假阳性冤案）·守卫输出双取证律（GUARD_EXIT＋Error 词面双证）·journal 同参回放律（换参形破回放）·档案换代律（passing run 后同款脚本重铸·候效件机制）。
 
 **镜像同步欠账（v2.4 20261104 登记）**：本技能存在第二镜像面 `/Users/apple/Desktop/skills/cw-ci-sop/SKILL.md`（修订前经 cmp 实测与正本字节同一·同为 v2.3 20261026 态）——本轮 v2.4 增补仅落正本（`.agents/skills/cw-ci-sop/SKILL.md`），镜像未动＝欠账在账、同步候令；同步前一切消费以正本为准（禁双写漂移）。
 
@@ -484,7 +484,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 **路由触发（席位/工作流遇下列任务自动改用 rocqwash 面·禁手搓等价劳动）**：CI 红判读→`ci_triage`｜仓 CI 事件流/红事件常驻→`sentinel_status`（once 形）或 cw_sentinel `--loop`（常驻形·已活）｜Lean vacuity 骨架→`vacgen_generate`｜基线增减对账→`baselinediff`｜registry 对账→`registry_audit`（CLI 直跑）｜编译堵点→`unclog`（候 targets）｜外部贡献闸→`contrib_intake`。
 
-**契约面锚**：capability_index＝27 件工具契约面（rocqwash clone `D:/ComplexAnalysis/rocqwash`@`5829f6d`·CI #55 绿·MCP 八件已接 user 级 config）。`ROCQWASH_MCP_ALLOW_NET=1` 已设（网络件解锁·net_probe 4/4 up 实证）。
+**契约面锚**：capability_index＝27 件工具契约面（rocqwash clone `D:/ComplexAnalysis/rocqwash`@`5829f6d`·CI #55 passing·MCP 八件已接 user 级 config）。`ROCQWASH_MCP_ALLOW_NET=1` 已设（网络件解锁·net_probe 4/4 up 实证）。
 
 **三坑（实测钉死）**：①sentinel/网络件 `--watch-repo`＝**ORG/REPO 形**（本地路径 rc=2）；②netrc＝`C:/Users/Live/.netrc` **单行 6 列形**（`machine github.com login x password TOKEN`·已落位；两行形不被解析）；③vacgen MCP 参数名＝`input`（非 `--in`）·cw_sentinel `--json`＝取值形（空传即 argparse failing）。
 
