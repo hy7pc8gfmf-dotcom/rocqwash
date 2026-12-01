@@ -46,8 +46,8 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## 七支柱（方法论）
 
 1. **契约先行并行法**：接口冻结在契约面→席位互不等零交叠
-2. **多飞谱系**：首飞→升级→裁决→修正→续飞→绿（红=闸抓真问题的信号）
-3. **元验证层**：test_tool_selftests 枚举全工具 --selftest·红/缺/未豁免 fail-loud
+2. **多飞谱系**：首飞→升级→裁决→修正→续飞→绿（failing=闸抓真问题的信号）
+3. **元验证层**：test_tool_selftests 枚举全工具 --selftest·failing/缺/未豁免 fail-loud
 4. **红必吐**：失败印首 40＋尾 20 行＋fail-first 摘要（禁裁剪吞红）
 5. **双盲互证**：两独立诊断收敛＝根因实锤
 6. **帽对表**：declared cap vs git diff 实际文件集（超帽=blocker）

@@ -1,7 +1,7 @@
 ---
 name: rocqwash-net-ops
 descriptionZh: >-
-  rocqwash 网络运维入口技能（双钉 hosts 蒸馏·黏性②入口）。凡会话撞网络红——ls-remote 红／API 000／HTTP 500／checkout not-our-ref——先加载本技能再动手：①症状→动作路由（面名 net_diag·先 diagnose 后 prescribe＝网络域「先诊后炮」正形·net-gated 照 ROCQWASH_MCP_ALLOW_NET 惯例）；②五族判别表（dead-pin／bridge-hijacked／probe-masked／deep-window／WAF-异网 各一行·治法与不可行项如实）；③三路判别式蒸馏五律（桥劫检查先行／ghproxy 掩盖律／MinGW curl 不读 hosts／PowerShell 真读／DNS 勿作判据）；④repin elicitation 纪律（identifier=目标 IP 逐字·平台自动提权·ROCWASH_NET_LOG 审计账·ROCWASH_HOSTS_PATH 重定向 temp·real hosts 零触碰）；⑤喂镜联动（镜面滞后族→attn/_feed_mirror_rocqwash.py 指路·rc 0/9 幂等）；⑥自检句三点（面在册／五族五行齐／md5 三点一致）。触发词：ls-remote 红／API 000／HTTP 500／hosts 死钉／双钉／桥劫／ghproxy／深窗／repin／喂镜／not-our-ref。
+  rocqwash 网络运维入口技能（双钉 hosts 蒸馏·黏性②入口）。凡会话撞网络红——ls-remote failing／API 000／HTTP 500／checkout not-our-ref——先加载本技能再动手：①症状→动作路由（面名 net_diag·先 diagnose 后 prescribe＝网络域「先诊后炮」正形·net-gated 照 ROCQWASH_MCP_ALLOW_NET 惯例）；②五族判别表（dead-pin／bridge-hijacked／probe-masked／deep-window／WAF-异网 各一行·治法与不可行项如实）；③三路判别式蒸馏五律（桥劫检查先行／ghproxy 掩盖律／MinGW curl 不读 hosts／PowerShell 真读／DNS 勿作判据）；④repin elicitation 纪律（identifier=目标 IP 逐字·平台自动提权·ROCWASH_NET_LOG 审计账·ROCWASH_HOSTS_PATH 重定向 temp·real hosts 零触碰）；⑤喂镜联动（镜面滞后族→attn/_feed_mirror_rocqwash.py 指路·rc 0/9 幂等）；⑥自检句三点（面在册／五族五行齐／md5 三点一致）。触发词：ls-remote failing／API 000／HTTP 500／hosts 死钉／双钉／桥劫／ghproxy／深窗／repin／喂镜／not-our-ref。
 descriptionEn: >-
   Entry skill for rocqwash network operations (dual-pin hosts distillation, sticky entry). Any session hitting a network red - ls-remote red, API 000, HTTP 500, checkout not-our-ref - loads this skill before acting: (1) symptom-to-action routing on the net_diag face, diagnose first then prescribe (the network-domain shape of "diagnose before firing"; net-gated faces follow the ROCWASH_MCP_ALLOW_NET convention); (2) a five-family discriminating table (dead-pin / bridge-hijacked / probe-masked / deep-window / WAF-offnet) with cures and honestly registered infeasibles; (3) three-path discriminant distilled into five laws (bridge-hijack check first, ghproxy masking law, MinGW curl ignores hosts, PowerShell really reads hosts, DNS is never a verdict); (4) repin elicitation discipline (identifier equals the target IP verbatim, platform-side auto-elevation, ROCWASH_NET_LOG audit lines, ROCWASH_HOSTS_PATH temp redirect, real hosts never touched); (5) feed-mirror linkage (mirror-lag family routed to attn/_feed_mirror_rocqwash.py, rc 0/9, idempotent); (6) a three-point self-check (face registered, five families five rows, md5 three-way identical). Triggers: ls-remote red, API 000, HTTP 500, hosts dead pin, dual pin, bridge hijack, ghproxy, deep window, repin, feed mirror, not-our-ref.
 tags: ["face:net_diag", "face:net_probe", "net:red", "hosts:pin", "elicitation", "mirror:feed"]
@@ -26,7 +26,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 | 症状 | 首动作 | 次动作 |
 |---|---|---|
-| `git ls-remote` 红（443 超时／reset） | net_diag diagnose（git 面·桥劫检查先行） | 按 verdict 入 §二表取治法 |
+| `git ls-remote` failing（443 超时／reset） | net_diag diagnose（git 面·桥劫检查先行） | 按 verdict 入 §二表取治法 |
 | API 000（api.github.com 面 000） | net_diag diagnose（api 面·curl --resolve 逐候选） | dead-pin→repin；其余族照表 |
 | HTTP 500（ghproxy 兜底面偶发） | 先读 §三律②ghproxy 掩盖律——探活以 direct 为准 | deep-window→窗处置；禁硬撞重发 |
 | checkout not-our-ref／file:// 镜桥落后 | §五喂镜联动（先勘 insteadOf 表） | `_feed_mirror_rocqwash.py` rc 0/9 |
@@ -39,7 +39,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 | 族 | 症状签名 | 治法 | 不可行项（如实） |
 |---|---|---|---|
 | dead-pin（hosts 死钉） | 钉 IP curl 000×复探；api 面活而 git 面挂＝分裂现象；CI gate 全 skipped（环境红非审校红） | repin：curl --resolve 候选池逐个实测（200 连发≥3 才取）→双行同钉→flushdns→direct ls-remote 连 2 过→rerun-failed-jobs（HTTP 201=受理） | ①新钉 IP 禁信（140.82.113.3 换钉当夜又死判例）②单行改钉（GitHub520 双行残留解析器择行翻车）③curloptResolve 救不了 runner 拉取（分界线=只推不拉选绕行·涉 runner 拉取必外科）④钉寿命小时级·自动换钉长治=未竟项 |
-| bridge-hijacked（桥劫） | 各面网络皆活而 git 红；全局 insteadOf 把 github.com 改写 file:// 镜像；镜落后一档→checkout not-our-ref | 命中 feed 镜桥→喂镜件指路（§五）；异常劫持→外科撤行后复探 | ①网络侧处置（repin/换钉）对桥劫无效——流量仍走 file:// ②「object missing」假报禁信 cat-file 语法错面（cmd.exe 吃 `^` 判例·以纯 sha 存在性检查复核） |
+| bridge-hijacked（桥劫） | 各面网络皆活而 git failing；全局 insteadOf 把 github.com 改写 file:// 镜像；镜落后一档→checkout not-our-ref | 命中 feed 镜桥→喂镜件指路（§五）；异常劫持→外科撤行后复探 | ①网络侧处置（repin/换钉）对桥劫无效——流量仍走 file:// ②「object missing」假报禁信 cat-file 语法错面（cmd.exe 吃 `^` 判例·以纯 sha 存在性检查复核） |
 | probe-masked（探针掩盖） | 探针说活实际红／说死实际活：ghproxy CDN 旧快照挂起迟滞而 direct 正常；api 200 推及 git；单次侥幸通过 | 判活唯一探针＝direct ls-remote（20s timeout·裸取真码·连 2 过）；ghproxy 只作 fetch 侧兜底·完整性锚＝字节+unzip -t+sha256 对钉定清单·永不信代理 | ①管道取码（`ls-remote \| head` 的 $? 是 head 的 0）②DNS 应答作判据 ③跨域推及（api 活≠git 活·分域各证） |
 | deep-window（深窗） | 半小时级 200↔000 两变（140.82.116.3 判例）；密窗期 rc=16/28/52 确定性失败；死窗内 rerun 全灭于 checkout | 窗探针制导（net_probe --stable-window 连轮全通才动手）+两发式（direct 失败→实测退避→ghproxy 一次·partial 先改名保全）；死窗禁一切 rerun/push；镜面窗间滞后→喂镜件补 | ①repin 不治窗（窗非钉）②死窗内触发 rerun/push＝attempt 连坐污染（#291 attempt2 判例）③窗间实时喂镜=候令（schtasks）未自主加 |
 | WAF-异网（异网域/路径级池） | 非 GitHub 域（figshare 族）全灭或路径级红：/account/* 浏览器流挂而下载流活 | 同配方但候选池逐路径专测（DoH 新池逐 IP 探活重钉·专测该路径）；ndownloader 独立池 | ①跨域错钉（ndownloader 勿钉 api IP）②GitHub 候选池禁钉 20.x 段（配方 v2 现行律；历史卡曾钉 20.x 系判例时点差异，勿回采） |
