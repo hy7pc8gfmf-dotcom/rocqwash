@@ -1,4 +1,4 @@
-"""frozen8.py — frozen-anchor list check + four-piece trust-anchor hardening.
+"""frozen8.py - frozen-anchor list check + four-piece trust-anchor hardening.
 Purpose.  Machine check of the frozen-component roster in two anchored families: the eight in-service components
           (LEDGER8) are ledger-anchored (constants equal the ledger document `更新账.md` section 3 rows, judgment 1, and
           the disk bytes, judgment 2; roster closed); the checker family (CHECKERS, meta-freeze) is manifest-anchored: a
@@ -67,7 +67,7 @@ LEDGER_MAP = dict(LEDGER8)  # rel -> md5
 
 # Checker family (meta-freeze, audit P1-5 answer "the sentinel must not be
 # buyable"): the certify checkers freeze themselves into the roster they
-# enforce. Manifest-anchored, not constant-anchored — a fixed point (a file
+# enforce. Manifest-anchored, not constant-anchored - a fixed point (a file
 # embedding its own md5 as a constant) is computationally infeasible, so the
 # checker md5 values live in tier1 at freeze time and tier2 self-hashing plus
 # the trust anchors (rings 5–8) protect them. freeze_manifest.py already sits
@@ -165,7 +165,7 @@ def harvest_ledger_doc(repo):
     copies are history and never contradict it.  A contradiction still
     fails loud when two differing values for one rel sit inside the same
     code fence (a malformed generation), tracked by fence parity.
-    Returns (doc_map, problems) — a same-fence two-value conflict, a
+    Returns (doc_map, problems) - a same-fence two-value conflict, a
     missing rel, or a missing document all land in problems."""
     path = os.path.join(repo, LEDGER_DOC)
     doc_map, problems = {}, []
@@ -198,7 +198,7 @@ def harvest_ledger_doc(repo):
     return doc_map, problems
 
 
-# ---------------- Section 1: freeze — issue the manifest (fail closed) -------
+# ---------------- Section 1: freeze - issue the manifest (fail closed) -------
 
 def cmd_freeze(args):
     repo = os.path.abspath(args.repo) if args.repo else DEFAULT_REPO
@@ -226,14 +226,14 @@ def cmd_freeze(args):
         else:
             rows.append((rel, md5_now))
     if drifts:
-        print("frozen8 freeze FAIL: 名单面≠在册口径（%d 件漂移）——拒出名单"
+        print("frozen8 freeze FAIL: 名单面≠在册口径（%d 件漂移）--拒出名单"
               "（fail-closed·禁漂移洗账）" % len(drifts))
         for d in drifts:
             print("  " + d)
         sys.exit(1)
     head, detail = git_head(repo)
     if head is None:
-        print("FAIL-LOUD: git 历史锚不可用（%s）——拒发无锚名单（rc=9 诚实退·"
+        print("FAIL-LOUD: git 历史锚不可用（%s）--拒发无锚名单（rc=9 诚实退·"
               "无锚名单不得出册）" % detail, file=sys.stderr)
         sys.exit(9)
     rows = sorted(rows)
@@ -252,7 +252,7 @@ def cmd_freeze(args):
     with io.open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
-    print("frozen8 freeze: 现盘名单面≡在册口径（8 账载＋2 检查器）——名单入册")
+    print("frozen8 freeze: 现盘名单面≡在册口径（8 账载＋2 检查器）--名单入册")
     for r, m in rows:
         print("  %s  %s" % (m, r))
     print("tier2=%s（tier1 账文 md5·两层冻结承 v1 口径）" % t2)
@@ -271,7 +271,7 @@ def cmd_freeze(args):
     sys.exit(0)
 
 
-# ---------------- Section 2: check — rings 1–8 -------------------------------
+# ---------------- Section 2: check - rings 1–8 -------------------------------
 
 def cmd_check(args):
     repo = os.path.abspath(args.repo) if args.repo else DEFAULT_REPO
@@ -308,7 +308,7 @@ def cmd_check(args):
     downgrades = []    # registered downgrades → rc untouched, visible on stdout + json
     rings = {}
 
-    # Ring 1 manifest tier2 self-consistency (v1 rule: md5 of the tier1 text —
+    # Ring 1 manifest tier2 self-consistency (v1 rule: md5 of the tier1 text -
     # any manifest edit surfaces here)
     t2_now = _v1.tier2_of([tuple(r) for r in doc["tier1"]])
     t2_ok = (t2_now == doc.get("tier2_md5_of_tier1_text"))
@@ -357,7 +357,7 @@ def cmd_check(args):
 
     # Ring 4 disk recomputation against the manifest roster (closed universe
     # of ten: changed/removed). Audit P0-1: this loop used to print drift
-    # lines without folding them into the verdict — the assignment below is
+    # lines without folding them into the verdict - the assignment below is
     # the repair, and selftest judgment 5 re-proves it every suite pass.
     changed, removed = [], []
     for rel, md5_now in roster_rows(repo):
@@ -372,12 +372,12 @@ def cmd_check(args):
     rings["disk_ok"] = not (changed or removed)
 
     # Ring 5 git history anchor: current HEAD must descend from freeze_commit
-    # (merge-base assertion — rewritten history can no longer launder a
+    # (merge-base assertion - rewritten history can no longer launder a
     # washed roster; a rollback below the anchor is drift too).
     fc = doc["freeze_commit"]
     head, detail = git_head(repo)
     if head is None:
-        print("FAIL-LOUD: git 历史锚不可验（%s）——rc=9 诚实退（不假绿）" % detail,
+        print("FAIL-LOUD: git 历史锚不可验（%s）--rc=9 诚实退（不假绿）" % detail,
               file=sys.stderr)
         unavailable.append("git-anchor: %s" % detail)
         rings["git_anchor"] = "unavailable"
@@ -397,7 +397,7 @@ def cmd_check(args):
                           and rings.get("side_ok") and rings.get("disk_ok"))
             if content_ok:
                 print("  git-anchor: DOWNGRADED（HEAD %s 非 freeze_commit %s 后代"
-                      "——squash 落岸无父链·四内容面全绿=内容等价·降档登记"
+                      "--squash 落岸无父链·四内容面全绿=内容等价·降档登记"
                       "不硬败；追责在 S1 台账与回滚弧）" % (head[:12], fc[:12]))
                 downgrades.append("git-anchor: squash-shape (content-equivalent; freeze_commit=%s head=%s)"
                                   % (fc[:12], head[:12]))
@@ -408,17 +408,17 @@ def cmd_check(args):
                 drift = True
                 rings["git_anchor"] = "drift"
         else:
-            # Object missing etc. — shallow fetch or pruned history: cannot
+            # Object missing etc. - shallow fetch or pruned history: cannot
             # verify here (CI shallow clones), honest downgrade, re-verify in
             # a full clone (SOP step 6).
-            print("git 历史锚: DOWNGRADED（历史不完整·浅克隆?——本机不可验，"
+            print("git 历史锚: DOWNGRADED（历史不完整·浅克隆?--本机不可验，"
                   "全量克隆复核；降档登记不硬败）")
             downgrades.append("git-anchor: history incomplete (merge-base rc=%d)" % rc)
             rings["git_anchor"] = "downgraded"
 
     # Ring 6 detached GPG signature. Auto-detect <manifest>.asc: verification
     # failure caused by a missing Steward public key is a registered downgrade
-    # (CI never holds the key); an explicitly requested --gpg-sig is strict —
+    # (CI never holds the key); an explicitly requested --gpg-sig is strict -
     # unverifiable exits rc=9 honestly (GPG RC=9 precedent), a BAD signature
     # is drift.
     sig = args.gpg_sig
@@ -429,11 +429,11 @@ def cmd_check(args):
             sig = cand
     if sig is None:
         print("GPG-SIG: 未在册（<名单>.asc 缺席·合并前状态属预期；post-merge "
-              "SOP 签 manifest＋freeze tag）——降档登记不硬败")
+              "SOP 签 manifest＋freeze tag）--降档登记不硬败")
         downgrades.append("gpg-sig: no detached signature in tree")
         rings["gpg_sig"] = "downgraded-absent"
     elif shutil.which("gpg") is None:
-        print("FAIL-LOUD: 签名在册而 gpg 可执行缺失——rc=9 诚实退（不假绿）",
+        print("FAIL-LOUD: 签名在册而 gpg 可执行缺失--rc=9 诚实退（不假绿）",
               file=sys.stderr)
         unavailable.append("gpg-sig: gpg executable missing")
         rings["gpg_sig"] = "unavailable"
@@ -447,11 +447,11 @@ def cmd_check(args):
             note = ("gpg-sig: Steward public key not in this keyring "
                     "(strict=%s)" % strict)
             if strict:
-                print("FAIL-LOUD: 显式 --gpg-sig 而公钥不在钥匙环——rc=9 诚实退"
+                print("FAIL-LOUD: 显式 --gpg-sig 而公钥不在钥匙环--rc=9 诚实退"
                       "（SOP＋升格注记·非硬败不假绿）", file=sys.stderr)
                 unavailable.append(note)
             else:
-                print("GPG-SIG: DOWNGRADED（Steward 公钥不在本机钥匙环——"
+                print("GPG-SIG: DOWNGRADED（Steward 公钥不在本机钥匙环--"
                       "Steward 侧按 SOP 验签；降档登记不硬败）")
                 downgrades.append(note)
             rings["gpg_sig"] = "unavailable"
@@ -467,7 +467,7 @@ def cmd_check(args):
         slug = args.attest_repo
         gh = shutil.which("gh")
         if gh is None:
-            print("ATTEST: DOWNGRADED（gh CLI 不在本机——gh attestation 不可达；"
+            print("ATTEST: DOWNGRADED（gh CLI 不在本机--gh attestation 不可达；"
                   "降档登记不硬败）")
             downgrades.append("attest: gh CLI unavailable")
             rings["attest"] = "downgraded"
@@ -478,7 +478,7 @@ def cmd_check(args):
                 print("ATTEST: PASS（gh attestation %s）" % slug)
                 rings["attest"] = "pass"
             else:
-                print("ATTEST: DOWNGRADED（gh attestation rc=%d——未出证/不可达；"
+                print("ATTEST: DOWNGRADED（gh attestation rc=%d--未出证/不可达；"
                       "post-merge SOP 出证后复验；降档登记不硬败）" % rc)
                 downgrades.append("attest: gh attestation rc=%d" % rc)
                 rings["attest"] = "downgraded"
@@ -683,7 +683,7 @@ def cmd_timestamp(args):
                                          timeout=TSA_TIMEOUT_CONNECT)
         probe.close()
     except OSError as e:
-        print("FAIL-LOUD: TSA 可达性自勘失败（%s:%s: %s）——rc=9 诚实退；"
+        print("FAIL-LOUD: TSA 可达性自勘失败（%s:%s: %s）--rc=9 诚实退；"
               "降档登记不硬败（SOP 记录补打时间戳）" % (host, port, e),
               file=sys.stderr)
         sys.exit(9)
@@ -695,26 +695,26 @@ def cmd_timestamp(args):
         with urllib.request.urlopen(request, timeout=TSA_TIMEOUT_REQUEST) as resp:
             tsr = resp.read()
     except Exception as e:
-        print("FAIL-LOUD: TSA 请求失败（%s: %s）——rc=9 诚实退；降档登记不硬败"
+        print("FAIL-LOUD: TSA 请求失败（%s: %s）--rc=9 诚实退；降档登记不硬败"
               % (url, e), file=sys.stderr)
         sys.exit(9)
     try:
         status = tsr_status(tsr)
     except Exception as e:
-        print("FAIL-LOUD: TSA 回执解析失败（%s）——rc=9 诚实退" % e, file=sys.stderr)
+        print("FAIL-LOUD: TSA 回执解析失败（%s）--rc=9 诚实退" % e, file=sys.stderr)
         sys.exit(9)
     if status not in (0, 1):
-        print("FAIL-LOUD: TSA 状态未授予（status=%d）——rc=9 诚实退" % status,
+        print("FAIL-LOUD: TSA 状态未授予（status=%d）--rc=9 诚实退" % status,
               file=sys.stderr)
         sys.exit(9)
     try:
         bound = tsr_message_digest(tsr)
     except Exception as e:
-        print("FAIL-LOUD: TSA 回执缺 messageImprint（%s）——拒写回执 rc=1"
+        print("FAIL-LOUD: TSA 回执缺 messageImprint（%s）--拒写回执 rc=1"
               % e, file=sys.stderr)
         sys.exit(1)
     if bound != digest:
-        print("FAIL-LOUD: TSA 回执 digest 绑定≠名单 sha256——拒写回执 rc=1",
+        print("FAIL-LOUD: TSA 回执 digest 绑定≠名单 sha256--拒写回执 rc=1",
               file=sys.stderr)
         sys.exit(1)
     with io.open(args.out, "wb") as fh:
