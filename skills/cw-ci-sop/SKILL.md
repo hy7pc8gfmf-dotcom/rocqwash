@@ -62,7 +62,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 **L11 · 在用运行体锁死律（v2.4.3 20261107 新立——20261105-06 桌面整理判例沉淀）**：凡在用 runner 目录、工具链区与会话运行体（现役会话赖以运行的可执行体及其备份体）**在用期一律锁死——禁移动、禁改名、禁删除**；桌面整理等清整作业开工前先核在用运行体清单，命中件一律跳过并登记禁迁（判例：在用备份体 ZCode-3.16.3-backup.app 两度被清整批量误迁候审区、两度回搬原位收场——清整批量不识别运行体在用性；工具链区 mac93_install_work 同在锁死清单）。运行体迁移仅限退役态（判活双证 R3 全灭＋退役登记后），在用期任何「先移走再说」＝现役会话/CI 作业源断裂源。
 
-**L12 · runner 服务重启 env 复刻律（v2.4.3 20261107 新立——苹果侧 CI 爆红 run#220 判例·20261107 晨）**：runner 服务/服务壳**重启后必须先复刻工具链 env 导出再接单**——原实例 env 由启动壳携带，重启换壳即丢；点名核账六变量：`COQCHK/COQC/COQDEP/COQLIB/ROCQLIB/MAC_ROCQ93_ROOT`。判例链：mac 道 coqchk 步 `$COQCHK` 走 runner 进程继承 env→重启壳未带 9.3 工具链导出→coqchk 二进制空缺（cpu_guard.sh:73 `command not found`）未真跑→日志无 Axioms 段（NO_AXIOMS_SECTION）→gate banner＋gate2 fail-loud 连坐红（run#220·build 步 461 模块全过＝非数学问题）。处方＝重启时以全量 9.3 env 重拉（六变量逐一在卷·`MAC_ROCQ93_ROOT` 指 mac93_install_work/opam93/rocq93）→探针 run 验证 `Listening`＋六变量齐备→再放行真实作业。
+**L12 · runner 服务重启 env 复刻律（v2.4.3 20261107 新立——苹果侧 CI 爆红 run#220 判例·20261107 晨）**：runner 服务/服务壳**重启后必须先复刻工具链 env 导出再接单**——原实例 env 由启动壳携带，重启换壳即丢；点名核账六变量：`COQCHK/COQC/COQDEP/COQLIB/ROCQLIB/MAC_ROCQ93_ROOT`。判例链：mac 道 coqchk 步 `$COQCHK` 走 runner 进程继承 env→重启壳未带 9.3 工具链导出→coqchk 二进制空缺（cpu_guard.sh:73 `command not found`）未真跑→日志无 Axioms 段（NO_AXIOMS_SECTION）→gate banner＋gate2 fail-loud 连坐红（run#220·build 步 461 模块全过＝非数学问题）。处方＝重启时以全量 9.3 env 重拉（六变量逐一在卷·`MAC_ROCQ93_ROOT` 指 mac93_install_work/opam93/rocq93）→检验 run 验证 `Listening`＋六变量齐备→再放行真实作业。
 
 ## §R2 温控协议 v3 全席包裹铁律（20261006 用户令立律——凡智能体启动即遵循，最高优先；**v4 三机械闸增补 20261010 用户令·见节末**）
 
@@ -90,7 +90,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
   - **crashpad 孤儿清理律**：ppid=1 的 chrome_crashpad_handler 孤儿（Electron 父死未收·AppTranslocation·SIGTERM 常态免疫）≠活会话进程，可安全清——**直接 SIGKILL（-9）**；**活会话的 handler 有活父勿碰**。判例：4 孤儿 ~1.9 核×2.3 天（~102 核时）占满双核机＝用户「电脑很卡」直因＋tau worker 饿死直因；清零后 load 272→22。
   - **loadavg 假高甄别**：读 loadavg 前先排 crashpad 孤儿——ZCode crashpad 僵尸可致 55-272 慢性假高（**负载闸勿用 loadavg 绝对阈值**——「load>4 即等」在 chronic 55+ 下=永久阻塞；用单飞闸＋delta-CPU 判活替代；必须用时按「尖峰相对增量」解释并逐笔记账）。
   - **guard -Reg 目录时序**：分道登记表（reg_m/reg_s，条款 R 双车道制见 cw-dispatch-protocol v2.6）目录未建先写槽=侥幸直发——驱动启动时**先建目录再引用**（时序病判例）。
-  - **双 -Q 多匹配坑**：仓内副本目录与播种世界并存时 cwd 隐式 load path 与 `-Q` 显式根撞名（"matches several files in path"）——探针/炮一律**单一 -Q 零歧义**（处方=独立无 vo 工作面或播种世界单根；R4 清洗席三发红笔判例）。
+  - **双 -Q 多匹配坑**：仓内副本目录与播种世界并存时 cwd 隐式 load path 与 `-Q` 显式根撞名（"matches several files in path"）——检验/炮一律**单一 -Q 零歧义**（处方=独立无 vo 工作面或播种世界单根；R4 清洗席三发红笔判例）。
 
 ## §P 包级 CI 与自托管 runner 二实例（20261024·rocq-pi-leibniz 线判例沉淀）
 
@@ -135,7 +135,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 **born-in-place 绿判四件套（缺一即非绿）**：①EXIT=0（无管道真取）②日志 Closed+无 Error 行 ③.vo 存在且头字节=`43 6f 71 21 00 01 5f f4` ④.vo 新于 .v/marker。只看 EXIT=0 必被假绿穿透。
 
-**假绿防线四装**：①层屏障（拓扑分层+层间硬 wait，压平=嵌陈旧 digest 哑弹全量重跑）②无管道真退出码（`coqc|tail; $?` 取 tail 的 0=假绿；判据=产物>EXIT>文本）③魔数咬合（批后全树对账）④E890 四连（EXITCODE+空 log+vo mtime+加载探针）。驱动在飞禁改；批间 total 对账；批册绝对路径。
+**假绿防线四装**：①层屏障（拓扑分层+层间硬 wait，压平=嵌陈旧 digest 哑弹全量重跑）②无管道真退出码（`coqc|tail; $?` 取 tail 的 0=假绿；判据=产物>EXIT>文本）③魔数咬合（批后全树对账）④E890 四连（EXITCODE+空 log+vo mtime+加载探针）。驱动在飞禁改；批间 total reconcile；批册绝对路径。
 
 **REPL 假绿律（20261003 成文——741 首曝·780 兑现；卡族 E494-增补/TLW1090）**：Rocq 9.1 批 coqtop **死于证明错可全程无任何 Error 词面**（证明中断即静默停流）——`grep Error` 判红法静默漏判（779 R2 判例：插件缺载红被判绿·REPL 超发）。**绿判唯一铁律＝日志尾 PA（Print Assumptions）Closed 且其后无目标回显流**；辅证＝期望产物存在性＋期望输出行（val 形/magic 计数段）在卷，不依赖 Error 词面。REPL 固定探针头＝`From Stdlib Require Import Extraction.`＋`From Stdlib Require Import List.`（Import ListNotations 记法依赖，涉 list/In 语句面缺 List 前置＝记法解析期死——E494 两件套）＋目标 Require。**REPL/coqtop 仅作零发数域取证，不作绿判**——绿判唯一＝编译五证合取（EXIT 真取＋日志零 Error＋vo 魔数咬合＋vo mtime 新于 v＋PA-Closed）；账面「镜像全绿（取证）」与「编译五证绿（判定）」两级措辞分立禁混写（TLW1090 镜像试刀律）。
 
@@ -335,14 +335,14 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 **环境级第五证（G1-G4 之外的公理专属关）**：全树 `coqchk -o` 后 gate2 判 `* Axioms: <none>`＋三公理全名锚 0 命中＝环境归零双证；**CI 已集成**（workflow gate2 步 if:always()，exit 非零红屏；artifact `_chk_*.log` 收编 CONTEXT SUMMARY——控台 tail 尾窗不含 Axioms 行，判读以 artifact 为准）。**第五证配方定版（20261003 增补——794 双卡判例）**：coqchk 配方＝`coqchk -o` **禁带 `-silent`**——`-silent` 语义压制「Modules were successfully checked」尾行（该尾行＝非 silent 路径专属），EXIT=0＋CONTEXT SUMMARY 五段全 `Axioms:<none>` 俱在，gate2 解析器仍判 **LOG_INCOMPLETE(exit 3) 拒判**；已吃 silent 日志的五段 none 只作人工旁证**不得替代 gate2 机械判定**，补发非 silent 重跑须 fail-loud 登记超支（E-STAGING-794-COQCHK-SILENT-TAILSUPPRESS）。
 
-**SW2 全字面铁律（公理战役三次实证升级）**：`env -u COQLIB ROCQLIB` **不充分**（9.1 coqc 静默空转 exit 0 零产物——R121X 幻绿判例）；必须每 shell **全字面双 export** `export COQLIB="C:/Rocq-Platform~9.1~2026.01/lib/coq" ROCQLIB=<同值>`＋**产物存在性/魔数 `436f712100015ff4` 双证**；探针/新件**禁下划线前缀**（同症静默空转）；本机进程树可能继承 9.0 旧 COQLIB（注册表已净、宿主重启即消——全字面 export 永久免疫）。
+**SW2 全字面铁律（公理战役三次实证升级）**：`env -u COQLIB ROCQLIB` **不充分**（9.1 coqc 静默空转 exit 0 零产物——R121X 幻绿判例）；必须每 shell **全字面双 export** `export COQLIB="C:/Rocq-Platform~9.1~2026.01/lib/coq" ROCQLIB=<同值>`＋**产物存在性/魔数 `436f712100015ff4` 双证**；检验/新件**禁下划线前缀**（同症静默空转）；本机进程树可能继承 9.0 旧 COQLIB（注册表已净、宿主重启即消——全字面 export 永久免疫）。
 > ERRATUM 20261130 (annotation only, historical text retained): magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history.  The magic value above is 9.1-era toolchain evidence, not the current frozen contract.
 
 **休眠水库警示（完备态三态，AX-SWEEP 清册）**：编译面归零 ≠ 全树完备。休眠带毒源（不编译即无害，复制/再生成即复红）：`CW219_split\` 5×Psatz .v＋tools 双生成器（**留生成器=留种子**，退役须 git rm -r 整目录）＋releases/临时数据/attn 工位等域共 439 件（清册=`attn\_taxsweep_全树毒源清册-20260925.md`）；备份域 `D:\备份目录不要轻易检索\` 禁入未测显式列界。**消融波（R130 候 GO）断根 CW219_split 后 gate1 回补第三 --tree**。
 
 **公理回归应急指针**：发现→诊断→断根→验证四段流程＋W1-W3 16 直岛判据＋四类替换配方——全流程手册=`attn\_taxinst_公理回归应急手册-20260925.md`＋新件规程=`attn\_taxinst_公理防线新件规程-20260925.md`（七步入库 checklist C0-C6）。全树毒源清册与差集守卫（order 注册面正推，命名守卫可逃逸）提案=`attn\_taxsweep_全树毒源清册-20260925.md`。
 
-**回潮第四型（20260926 增补，E-STAGING-AXFORENSIC-1 判例）——休眠毒 .vo 代际播种激活**：R130 清源有效后三公理仍复潮——载体是 R109/R111 期落件编译的**毒代 .vo**（休眠于沙箱世界 vos_stage/_tm4r_g2/_p1world），跨批播种按文件名不按 digest，毒代随世界复活。三条防线：①聚合 coqchk 一律以 `* Axioms: <none>` 判绿，**EXIT=0 仅结构核过非绿证**（Axioms 段不参与退出码）；②gate1 源面扫描外增 **.vo 二进制依赖层普查**（黑名单 token 家族串扫描，工具 `attn\_taxforensic_ws\vo_dep_scan.py`，platform 对照组校准——裸 grep 有 glob 假象）；③世界播种来源白名单（认证净主 vo 树或上批 Axioms=none 凭证）＋毒 digest 黑名单（六枚见应急手册第四型节）。处置顺序：vo_dep_scan 锁毒 digest→全域 find 按 md5 白名单外科删（禁整目录硬删）→净源重编消费者闭包→聚合复证。铁律：**同名 vo 即净假设不成立**，一切按 digest 对账。
+**回潮第四型（20260926 增补，E-STAGING-AXFORENSIC-1 判例）——休眠毒 .vo 代际播种激活**：R130 清源有效后三公理仍复潮——载体是 R109/R111 期落件编译的**毒代 .vo**（休眠于沙箱世界 vos_stage/_tm4r_g2/_p1world），跨批播种按文件名不按 digest，毒代随世界复活。三条防线：①聚合 coqchk 一律以 `* Axioms: <none>` 判绿，**EXIT=0 仅结构核过非绿证**（Axioms 段不参与退出码）；②gate1 源面扫描外增 **.vo 二进制依赖层普查**（黑名单 token 家族串扫描，工具 `attn\_taxforensic_ws\vo_dep_scan.py`，platform 对照组校准——裸 grep 有 glob 假象）；③世界播种来源白名单（认证净主 vo 树或上批 Axioms=none 凭证）＋毒 digest 黑名单（六枚见应急手册第四型节）。处置顺序：vo_dep_scan 锁毒 digest→全域 find 按 md5 白名单外科删（禁整目录硬删）→净源重编消费者闭包→聚合复证。铁律：**同名 vo 即净假设不成立**，一切按 digest reconcile。
 
 ## §6·C 注释卫生（20260925 增补——国际标准库目标·主支注释纪律；v1.1 清洗规则扩展）
 
@@ -451,7 +451,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 - **判词域限定**（禁忌 13 照适用）：预扫判词＝**字节层 grep 机械事实**（扫描域含未编译域全行·非「无伤」判词）；「无伤」终审仍＝EOF 编译＋censusFIN＋R4 双面闸。S10 教训：72 magic 全集中尾段 Section（生而带债·非施工引入）——开工预扫即把「EOF 后意外」前移为「开工时已知危簇」；S11/S12 前置预扫实测危簇 0＝前置化零意外实证。
 - **预扫第五模式＝裸排序值定义族（v2.2 20261023/24 增补——S12/S15 双例）**：四模式 grep 预扫全零≠R4 无债——**型层递归 Fixpoint／「数据→类型」函数族**在提取期整体擦除为 `type X = __`，词面四模式结构性不可见（S12 判例：第三源 14 位债根因＝第五模式·四模式全零由此解释；S15 簇 N2：`nodup_g` 同型）。判读特征＝提取件 `.ml`/`.mli` 出现 `type <名> = __` 擦除位，而该名在 .v 词面系 Fixpoint/Definition 且返回类型居 Type 层。处方（签名稳定路）＝**Inductive 归纳族换装＋同名透明同义位**（`Inductive <名>_fam …`＋`Definition <名> := <fam 载体投影> …`·census 语句计数零动·S12 处方 6 hunk 成例：A/B 归纳族载体换装＋C=id→(fun r=>r) 定义性等价；S15 预解剖席 micro-repo 预验复用）；**无签名稳定路簇禁硬清**（S12 D 簇零 magic 在册候裁成例）。预扫 grep 补式：`^Fixpoint .*: *[Tt]ype`／返回类型位型构造器族＋对提取件 `= __` 擦除位反查源面。
 
-**R4 三源判读律（v2.2 20261024 增补——probe 0/0 不构成 R4 PASS·三模块实证）**：R4 提取闸判读**必三源合取**——①probe 形（Referenced Extraction 探针）②bare 形（Recursive/Separate Extraction Library 全量直提·.ml/.mli 双面分账）③词面/census 对账——**任一单独源绿不构成 PASS**。机理：probe 形 referenced-only 别名与提取器别名置换构成**结构性盲区**（判例定谳：「probe 形 referenced-only 别名＝不可判擦除盲区→第三源为 R4 必要关」）；**「magic 账≠无债」**——probe/bare 双面 0/0 而词面层 stdlib nat Prop 前提被擦成 `coq_QleT'` 型危簇仍可潜伏（S14 复核席判例：五模式＋magic 词面全零但第三源预跑在 84.8% 截断快照上逮 7 站真危簇·两器共识＝同盲共识·§1·E 律 4 同域）。三次实证链：S10（EOF 后 72 magic 意外＝三源缺失反面教材）→S12（probe 形双面 0·第三源出账 14 位债：10 magic＋4 擦除＋SFMetaRepr）→S14（第三源预跑逮 7 站·EOF 前消解）→S15（probe 0/0 但 bare ml=7 Obj.magic＋1 擦除站·EOF 前预注册兑判）。处方＝五证预配时**第三源预跑必做**（在候选工作副本上直跑 bare 提取·与条款 R4 预扫前置律、五证预配前置制三件合流）。
+**R4 三源判读律（v2.2 20261024 增补——probe 0/0 不构成 R4 PASS·三模块实证）**：R4 提取闸判读**必三源合取**——①probe 形（Referenced Extraction 探针）②bare 形（Recursive/Separate Extraction Library 全量直提·.ml/.mli 双面分账）③词面/census reconcile——**任一单独源绿不构成 PASS**。机理：probe 形 referenced-only 别名与提取器别名置换构成**结构性盲区**（判例定谳：「probe 形 referenced-only 别名＝不可判擦除盲区→第三源为 R4 必要关」）；**「magic 账≠无债」**——probe/bare 双面 0/0 而词面层 stdlib nat Prop 前提被擦成 `coq_QleT'` 型危簇仍可潜伏（S14 复核席判例：五模式＋magic 词面全零但第三源预跑在 84.8% 截断快照上逮 7 站真危簇·两器共识＝同盲共识·§1·E 律 4 同域）。三次实证链：S10（EOF 后 72 magic 意外＝三源缺失反面教材）→S12（probe 形双面 0·第三源出账 14 位债：10 magic＋4 擦除＋SFMetaRepr）→S14（第三源预跑逮 7 站·EOF 前消解）→S15（probe 0/0 但 bare ml=7 Obj.magic＋1 擦除站·EOF 前预注册兑判）。处方＝五证预配时**第三源预跑必做**（在候选工作副本上直跑 bare 提取·与条款 R4 预扫前置律、五证预配前置制三件合流）。
 
 **R4 基线预注册模式（v2.2 20261024 增补——S15 预解剖席判例）**：候选件存在**存量生而带债**（非施工引入）时，R4 闸的正确姿势＝**EOF 前预跑第三源锁定基线＋预注册三分判读律＋清洗处方前置预铸**，而非 EOF 后惊账：①EOF 前对候选副本跑 bare 提取，magic/擦除位逐位记账为**存量基线**（成例：S15 probe 0/0 但 bare ml=7 Obj.magic＋`type 'group nodup_g = __` 擦除 1 站·全簇归 GRPONoDup InT 族·S15 自有面·17 站批收不动其面）；②基线入链声明「EOF R4 闸预测红·failing＝存量基线非施工引入」——**条款 R4 零豁免禁推铁律不变**，但清洗作业前移（S15 成例：8 位债→4 站→2 簇全签名稳定零候裁——簇 N1 三处 `match Hin with end` 空匹配→`inversion Hin`；簇 N2 型层递归 Fixpoint 整体擦除→Inductive 归纳族＋同名透明同义位〔S12 模式〕·micro-repo 沙箱预验「脏基线 7+1 逐字复现→处方版双面 0 magic＋.mli 签名逐字零动铁证」）；③EOF 后四闸验收对照预注册基线（清洗前 7+1→清洗后 0+0·提取件 cmp 字节同一）——**预注册把「EOF 后意外」压缩为「开工时已知危簇」**。与 R4 预扫前置律分工：预扫管词面危簇（grep 层），预注册管提取实证危簇（提取层）·两者并行为 R4 前置双闸。
 
@@ -482,7 +482,7 @@ cd /d/actions-runner && cmd //c run.cmd     ← 后台拉起标准式
 
 ## §6·F rocqwash MCP 面自动调用律（**v2.8 20261114 新立**·四果落实实测·用户令「修订到对应技能·让工作流&席位自动自主智能调用」）
 
-**路由触发（席位/工作流遇下列任务自动改用 rocqwash 面·禁手搓等价劳动）**：CI 红判读→`ci_triage`｜仓 CI 事件流/红事件常驻→`sentinel_status`（once 形）或 cw_sentinel `--loop`（常驻形·已活）｜Lean vacuity 骨架→`vacgen_generate`｜基线增减对账→`baselinediff`｜registry 对账→`registry_audit`（CLI 直跑）｜编译堵点→`unclog`（候 targets）｜外部贡献闸→`contrib_intake`。
+**路由触发（席位/工作流遇下列任务自动改用 rocqwash 面·禁手搓等价劳动）**：CI 红判读→`ci_triage`｜仓 CI 事件流/红事件常驻→`sentinel_status`（once 形）或 cw_sentinel `--loop`（常驻形·已活）｜Lean vacuity 骨架→`vacgen_generate`｜基线增减对账→`baselinediff`｜registry reconcile→`registry_audit`（CLI 直跑）｜编译堵点→`unclog`（候 targets）｜外部贡献闸→`contrib_intake`。
 
 **契约面锚**：capability_index＝27 件工具契约面（rocqwash clone `D:/ComplexAnalysis/rocqwash`@`5829f6d`·CI #55 passing·MCP 八件已接 user 级 config）。`ROCQWASH_MCP_ALLOW_NET=1` 已设（网络件解锁·net_probe 4/4 up 实证）。
 
