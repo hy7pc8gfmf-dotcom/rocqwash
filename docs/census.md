@@ -81,7 +81,7 @@ the marker does not read as a delta fact and is voided here by declaration.
 | jargon_apply.py | 51,479 | 1,160 | Y | Y | 0/10 | zero | none | flag | arg | yes |
 | jargon_map_sync.py | 81,054 | 1,749 | Y | Y | 0/6 | zero | none | flag | arg | yes |
 | lean_sweep.py | 57,056 | 1,089 | Y | Y | 0/16 | zero | lean(32), thermal(1) | token | arg | yes |
-| learning_feedback.py | 35,331 | 740 | Y | Y | 0/1 | zero | lean(5) | flag | arg | no |
+| learning_feedback.py | 87,841 | 1,814 | Y | Y | 0/6 | zero | lean(5), win(1) | flag | arg | no |
 | ledger_sync.py | 26,938 | 549 | Y | Y | 0/5 | zero | none | token | arg | yes |
 | mcp_server.py | 103,772 | 2,009 | Y | Y | 0/1 | zero | env(3), ocaml(2), coq(11), lean(16), thermal(1) | flag | arg | yes |
 | net_probe.py | 28,501 | 612 | Y | Y | 0/7 | socket, ssl, urllib.request +bridge | none | token | arg | yes |
@@ -368,12 +368,12 @@ not verified by execution. Per-flag value/boolean classification lives in `flag-
 - SKIP face: lean(32), thermal(1) marker word faces
 
 ### tools/learning_feedback.py
-- Purpose: Read the round ledger, the round state, and the experience ledger (schemas rocqwash-round/1, rocqwash.round-state/1, rocqwash-exp/1) strictly read-only, and cast the scheduling feedback face (schema rocqwash.scheduling-feedback/1) into docs/scheduling-feedback.json: the round admission face, the rep.
-- Invocation: `python tools/learning_feedback.py [--selftest]` (reconstructed from argparse)
-- Imports: argparse, json, os, re, shutil, sys, tempfile (standard library only)
-- Flag face: 0 positional, 1 optional (1 boolean per flag-shape.json)
+- Purpose: Read the round ledger, the round state, and the experience ledger (schemas rocqwash-round/1, rocqwash.round-state/1, rocqwash-exp/1) strictly read-only, and cast the scheduling feedback face (schema rocqwash.scheduling-feedback/1) into docs/scheduling-feedback.json: the round admission face, the repair outcome face, the optional calibration reading, and the computed feedback edge (closed / partial / open, never hard-coded).
+- Invocation: `python tools/learning_feedback.py [--selftest] [--promote] [--ledger] [--ts] [--actor] [--dry-run]` (reconstructed from argparse)
+- Imports: argparse, ast, b_gate_audit, contextlib, datetime, exp_port, hashlib, io, json, os, re, shutil, sys, tempfile; local: b_gate_audit, exp_port
+- Flag face: 0 positional, 6 optional (3 boolean per flag-shape.json)
 - Network face: zero
-- SKIP face: lean(5) marker word faces
+- SKIP face: lean(5), win(1) marker word faces
 
 ### tools/ledger_sync.py
 - Purpose: Merges a probe ledger (the `rocqwash-probe-ledger/1` "records" shell from `probe_engine`, a freeze-ledger `items` shell, or a bare {name: record} dict) into a status-ledger TSV (the `件名`/`行数`/`md5`/ `RED`/`状态`/`备注` column family) row by row and writes the new status-ledger TSV.

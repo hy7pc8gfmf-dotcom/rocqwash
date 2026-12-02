@@ -113,7 +113,7 @@ When invoking from an entry, record the HEAD sha used as the version anchor; aft
 | lean_axiom_sweep.py | 127,022 | 2514 | Y | Y | 0/8 | zero | lean(243), win(1) | arg | yes |
 | lean_parity_crosswalk.py | 62,468 | 1307 | Y | Y | 0/11 | zero | env (ROCWASH_ROCQ), coq(40), lean(62) | arg | yes |
 | lean_sweep.py | 57,056 | 1,089 | Y | Y | 0/16 | zero | lean(23), thermal(1) | arg | yes |
-| learning_feedback.py | 35,331 | 740 | Y | Y | 0/1 | zero | none | arg | no |
+| learning_feedback.py | 87,841 | 1,814 | Y | Y | 0/6 | zero | lean(5), win(1) | arg | no |
 | ledger_sync.py | 26,938 | 549 | Y | Y | 0/5 | zero | none | arg | yes |
 | mcp_server.py | 167,481 | 3213 | Y | Y | 0/4 | http.client | env (ROCWASH_COQCHK), ocaml(2), coq(11), lean(37), thermal(1) | arg | yes |
 | mutant_manifest.py | 11,473 | 261 | Y | Y | 0/5 | zero | coq(8) | arg | yes |
