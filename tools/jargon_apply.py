@@ -1012,6 +1012,28 @@ def run_selftest(args):
             fh.write(json.dumps(FIX_MAP, ensure_ascii=False, indent=1) + "\n")
         fm = load_map(fxmap_path)
 
+        # vector: the shared loader rejects uncarriable exempt anchors
+        bad_path = os.path.join(fxdir, "bad-anchor-map.json")
+        bad_map = {"schema": "rocqwash-jargon-map/1", "engine": "jargon",
+                   "count": 1, "entries": [
+                       {"id": "X001", "face": "red", "standard": "failing",
+                        "standard_language": "en", "disposition": "replace",
+                        "exempts": ["a|b"], "cross_track_note": None,
+                        "note": None}]}
+        with io.open(bad_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(bad_map, ensure_ascii=False, indent=1) + "\n")
+        bad_rc = None
+        try:
+            nlm.load_jargon_map(bad_path)
+        except SystemExit as exc:
+            bad_rc = exc.code
+        _vec(results, "loader-anchor-reject", bad_rc == 1,
+             "separator anchor rejected rc=%s by the shared loader "
+             "(load-time shape rules: separator, boundary whitespace, "
+             "non-compiling)" % bad_rc
+             if bad_rc == 1 else
+             "loader accepted or mis-signaled the bad anchor: rc=%s" % bad_rc)
+
         # vector 7: plan, apply, replan idempotence on the fixture text
         plan1 = plan_rewrites(FIX_TEXT, fm)
         machine1 = [e for e in plan1 if e["disposition"] == "replace"]
