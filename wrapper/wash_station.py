@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-r"""wash_station.py — wash-station three-step composer, steps 5/6/7 (rocqwash wrapper/).
+r"""wash_station.py - wash-station three-step composer, steps 5/6/7 (rocqwash wrapper/).
 
 Purpose.  Composes the three ad-hoc manual loops of the nine-step shape
   normalization form into one station command with zero frozen-file edits:
@@ -11,7 +11,7 @@ Purpose.  Composes the three ad-hoc manual loops of the nine-step shape
   work/X.v`, the W13 four-mechanism fingerprint candidates).  Every step
   runs the frozen canonical file directly (subprocess `python3 -B
   <canonical absolute path>`); the station only composes, emits the
-  station account and aggregates exit codes — the sole verdict source for
+  station account and aggregates exit codes - the sole verdict source for
   each step stays that canonical file's own exit code (zero criterion
   copying; the scan_station.py "recognize only + pass through" and
   gate7_probe.sh "zero criterion copying" adaptation discipline).  The
@@ -30,7 +30,7 @@ Interface.  python3 wrapper/wash_station.py --washed WORK.v --baseline
   Step subset may shrink but never reorders (composer contract).  The
   step 7 probe is a fingerprint-candidate check only (the E364 blind-spot
   rule: a hit is a candidate, not a verdict; zero hits means no
-  candidates were emitted, not "no seam" — the report lists, it does not
+  candidates were emitted, not "no seam" - the report lists, it does not
   clear); it does not replace the gate7 extraction gate (the
   ConstructiveWorld-Set scripts/gates/gate7_extract_run.py out-of-repo
   read-only canonical), whose verdicts still run through the
@@ -39,22 +39,22 @@ Interface.  python3 wrapper/wash_station.py --washed WORK.v --baseline
 Dependencies.  Python 3 standard library only; every path parameterized,
   zero network.  Subprocesses always run `python3 -B` (no __pycache__ on
   read-only faces).  The station never wraps itself in cpu_guard (the
-  `seat_nw8` nested-deadlock precedent — the wrapping duty belongs to the
+  `seat_nw8` nested-deadlock precedent - the wrapping duty belongs to the
   caller, per the nw8 zero-bare-call convention).
 
 Evidence.  --station-selftest: nine frozen vectors, zero writes, no
-  frozen file executed — canonical presence, pin hex shape, --steps
+  frozen file executed - canonical presence, pin hex shape, --steps
   subset ordering plus unknown-step rejection, hard-worst aggregation,
   the three rc->verdict tables, the three command assemblies, input
   precheck (baseline dependency + same-file rejection), station-account
   extraction (positive and negative), and the md5 assertion shape check.
 
 Exit-codes.  Aggregation law, hard-worst wins: 0 = all steps green
-  (step5 rc=0 and step6 rc=0 and step7 rc=0 — a probe hit is a candidate,
+  (step5 rc=0 and step6 rc=0 and step7 rc=0 - a probe hit is a candidate,
   not a failure, per the E364 rule); 1 = hard failing (step5 rc!=0 name
   face N!=N / step6 rc=1 hard violation / step7 rc!=0 account-write
   failure); 2 = review-grade or station-level (step6 rc=2 REVIEW items /
-  station usage error / md5 assertion failure — a failed assertion never
+  station usage error / md5 assertion failure - a failed assertion never
   opens the run); 9 = file or canonical missing (washed/baseline/any
   canonical; the precheck gates the run at zero steps).
 """
@@ -96,7 +96,7 @@ PROBE_GATE = {0: "PASS"}                            # hits are candidates, not f
 VERDICT_RANK = {"PASS": 0, "REVIEW": 1, "FAIL": 2, "MISSING": 3}
 VERDICT_EXIT = {"PASS": 0, "REVIEW": 2, "FAIL": 1, "MISSING": 9}
 
-# station-account info extraction (reporting only, never re-judges — the
+# station-account info extraction (reporting only, never re-judges - the
 # verdict derives solely from rc; a failed extraction emits null honestly).
 # KEEP (data faces): the regexes parse the frozen canonicals' own output
 # formats verbatim and must not be rewritten.
@@ -106,7 +106,7 @@ RE_GATE4_SUM = re.compile(
     r"件数=(\d+)\s+PASS=(\d+)\s+FAIL=(\d+)\s+REVIEW\(人工复核\)=(\d+)\s+UNREADABLE=(\d+)")
 RE_PROBE_TOTAL = re.compile(r"^TOTAL: (\d+) 候选", re.M)
 
-STATION_USAGE = """wash_station — wash-station three-step composer, steps 5/6/7 (wrapper/)
+STATION_USAGE = """wash_station - wash-station three-step composer, steps 5/6/7 (wrapper/)
 
 Usage:
   python3 wrapper/wash_station.py --washed WORK.v --baseline SRC.v [station flags]
@@ -159,7 +159,7 @@ def norm_hex(s):
 
 def parse_steps(spec_list):
     """--steps parsing: comma split plus repeated-flag merge; an unknown step
-    name raises ValueError; reorderings are discarded — always normalized to
+    name raises ValueError; reorderings are discarded - always normalized to
     the steps-5/6/7 fixed order (composer contract: may shrink, never
     reorder)."""
     got = set()

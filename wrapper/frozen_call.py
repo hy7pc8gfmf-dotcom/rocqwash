@@ -143,12 +143,12 @@ def run_call(args):
         reject(9, "被调副本缺失（fail-loud）")
     hit = reg.get(copy)
     if hit is None:
-        reject(8, "被调副本不在册（名单 roots/rel 无此路径——工单路径≠实账路径即此现形）")
+        reject(8, "被调副本不在册（名单 roots/rel 无此路径--工单路径≠实账路径即此现形）")
     reg_rel, reg_md5 = hit
     with open(copy, "rb") as f:
         live = _v1.md5_bytes(f.read())
     if live != reg_md5:
-        reject(8, "副本漂移（在册 %s ≠ 现盘 %s）——拒执禁假绿" % (reg_md5, live))
+        reject(8, "副本漂移（在册 %s ≠ 现盘 %s）--拒执禁假绿" % (reg_md5, live))
     rec.update({"verdict": "PASS", "registered": reg_rel, "md5": live,
                 "exec": dispatch_argv(copy)})
     append_log(args.log, rec)

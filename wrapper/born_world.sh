@@ -1,11 +1,11 @@
 #!/bin/bash
-# wrapper/born_world.sh — canonical born-world builder: fresh-copy certified sources into a world directory and compile each module through the guard wrapper.
+# wrapper/born_world.sh - canonical born-world builder: fresh-copy certified sources into a world directory and compile each module through the guard wrapper.
 #
 # Purpose.  Build a born world in the canonical three-step form: (1) every .v source is copied fresh
 #   from the certified runtree source tree into the world directory (in-world stale sources are never
 #   reused; the copy is byte-asserted with cmp); (2) the working directory is bound to the world
-#   directory (cd); (3) the compile carries the single binding `-Q . ""` after the cd — the
-#   cwd-isolation form — so dependencies resolve only from the world cwd and out-of-tree .vo files
+#   directory (cd); (3) the compile carries the single binding `-Q . ""` after the cd - the
+#   cwd-isolation form - so dependencies resolve only from the world cwd and out-of-tree .vo files
 #   cannot shadow the build. Reusing a previous generation's .v/.vo products inside a world directory
 #   produces spurious passes and stale loads; the three mechanical defenses are listed in Contract 2.
 #   Every compile launch goes through the thermal-guard wrapper (`tools/cpu_guard.sh` wired through `wrapper/guard.sh`).
@@ -26,14 +26,14 @@
 #   BORN_WORLD_ROCQ     absolute rocq path (default Live toolchain path; the same knob value as
 #                       `wrapper/coqc_shim.sh`); missing = fail-loud exit 9.
 #   BORN_WORLD_ENV      toolchain environment source (default Live/toolchain/env.sh; missing = loud
-#                       warning, then continue — rocq runs by absolute path, never silently).
+#                       warning, then continue - rocq runs by absolute path, never silently).
 #   BORN_WORLD_REG      guard registry directory (default /tmp/cw_reg_born_world; a caller may point
 #                       it at its own directory, so parallel lanes never queue on each other).
 #   BORN_WORLD_FRONT/-MID/-MAXWAIT  guard knob levels (default 0/1/600 = the canonical form).
 #
 # Dependencies.  bash 3.2-compatible; md5, cmp, cp, sed, grep from the base system; the rocq binary
 #   from the Live toolchain (absolute path); `wrapper/guard.sh` present in the repository (fail-loud
-#   exit 9 when the guard layer is missing); zero network — cp/cmp/md5/rocq c are all local.
+#   exit 9 when the guard layer is missing); zero network - cp/cmp/md5/rocq c are all local.
 #
 # Evidence.  tests/test_gate6_born_wrapper.py judges 10-21 exercise this script by subprocess:
 #   bash -n, -h, --bogus, missing inputs, order/module mutual exclusion, md5-manifest mismatch
@@ -44,11 +44,11 @@
 # Contract:
 #   1. Guard wiring is built in (one launch per module): `wrapper/guard.sh -Reg … -Front 0 -Mid 1
 #      -MaxWaitSec 600 -- rocq c -native-compiler no -q -Q . "" <name>.v` (rocq runs via the
-#      BORN_WORLD_ROCQ absolute path). Callers must not add another outer guard layer — two layers sharing one registry deadlock.
-#   2. Three stale-generation defenses: (1) always copy fresh — in-world stale .v is never reused,
+#      BORN_WORLD_ROCQ absolute path). Callers must not add another outer guard layer - two layers sharing one registry deadlock.
+#   2. Three stale-generation defenses: (1) always copy fresh - in-world stale .v is never reused,
 #      copy then byte-compare (cmp); (2) --assert-md5 asserts every source .v against the manifest
 #      (accepted line forms: "<md5>  <name>.v..." and "MD5 (<name>.v) = <md5>"; located by name,
-#      the line's 32-hex token is taken; only .v source lines count — a missing .v assertion line
+#      the line's 32-hex token is taken; only .v source lines count - a missing .v assertion line
 #      or any mismatch = exit 9); (3) the module's stale products inside the world
 #      (.vo/.vos/.vok/.glob/.aux) are removed before compiling.
 #   3. Chain-stop rule: modules are born in the given order; the first failing module stops the
@@ -64,7 +64,7 @@
 #   2   = usage error at this layer (unknown flag; missing --runtree/--world/order; neither one of
 #         --module/--order given, or both given; module name with a path separator)
 #   9   = missing file or failed source assertion (runtree/world unavailable; a module source missing;
-#         md5 assertion mismatch; rocq missing — fail-loud, no behavior simulated)
+#         md5 assertion mismatch; rocq missing - fail-loud, no behavior simulated)
 #   any other code = the first failing module's rocq exit code (chain-stop pass-through)
 set -u
 
@@ -141,8 +141,8 @@ assert_md5() { # $1 = module name; asserts the source file md5 against the manif
   local m="$1" src="$RUNTREE/$m.v" want got line
   want="$(md5 -q "$src")" || fail9 "md5 计算失败: $src"
   # accepted line forms: "<md5>  <name>.v..." (the source manifest's on-disk form) and
-  # "MD5 (<name>.v) = <md5>" (md5's default form) — the line is located by module name and its
-  # 32-hex token taken; only .v source lines count — a .vo line never matches, so fail loud (defense 2).
+  # "MD5 (<name>.v) = <md5>" (md5's default form) - the line is located by module name and its
+  # 32-hex token taken; only .v source lines count - a .vo line never matches, so fail loud (defense 2).
   line="$(grep -nE "(^|[^A-Za-z0-9_])${m}\.v([^A-Za-z0-9_]|$)" "$MD5MAN" 2>/dev/null | head -1 || true)"
   [ -n "$line" ] || fail9 "代际断言败：manifest 无 ${m}.v 源断言行: $MD5MAN"
   got="$(printf '%s' "$line" | grep -oE '[0-9a-fA-F]{32}' | head -1)"

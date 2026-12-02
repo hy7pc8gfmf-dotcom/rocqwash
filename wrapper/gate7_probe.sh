@@ -1,5 +1,5 @@
 #!/bin/bash
-# wrapper/gate7_probe.sh — canonical gate7 extraction-run probe launcher
+# wrapper/gate7_probe.sh - canonical gate7 extraction-run probe launcher
 # Purpose.  Canonicalizes the hand-built per-effort launch steps for the
 #   gate7 extraction-run gate into one in-repo entry face: toolchain
 #   environment, guard wiring, coqc-shim wiring and order assembly.

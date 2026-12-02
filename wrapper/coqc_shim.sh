@@ -1,5 +1,5 @@
 #!/bin/bash
-# wrapper/coqc_shim.sh — argv adapter from the gate7 probe's --coqc parameter to the local rocq compiler.
+# wrapper/coqc_shim.sh - argv adapter from the gate7 probe's --coqc parameter to the local rocq compiler.
 # Purpose.  Canonical adapter face for the compiler invocation of the gate7
 #   extraction-run gate (upstream script
 #   `ConstructiveWorld-Set/scripts/gates/gate7_extract_run.py`, read-only in
@@ -33,7 +33,7 @@ ROCQ_BIN="${GATE7_PROBE_ROCQ:-/Users/apple/Desktop/ConstructiveWorld/Live/toolch
 
 if [ ! -x "$ROCQ_BIN" ]; then
   echo "wrapper/coqc_shim.sh: rocq 缺失 missing: $ROCQ_BIN" >&2
-  echo "  (fail-loud：不模拟编译任何行为 — shim simulates nothing; 可用 GATE7_PROBE_ROCQ=<bin> 覆写)" >&2
+  echo "  (fail-loud：不模拟编译任何行为 - shim simulates nothing; 可用 GATE7_PROBE_ROCQ=<bin> 覆写)" >&2
   exit 9
 fi
 

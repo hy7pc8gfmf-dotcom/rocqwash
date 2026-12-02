@@ -1,5 +1,5 @@
 #!/bin/bash
-# wrapper/watch_rq.sh — repository-anchored adapter layer for watch/watch.py.
+# wrapper/watch_rq.sh - repository-anchored adapter layer for watch/watch.py.
 #
 # Purpose.  watch/watch.py (in-service component, never edited by this layer) defaults its
 #   push/confirm `--repo` to "." (`default="."` at watch/watch.py:453 and watch/watch.py:464),
