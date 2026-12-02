@@ -24,7 +24,7 @@ Interface.  --tree DIR | --file PATH [--jargon-map P] [--cjk-threshold F]
 Dependencies.  Python 3 standard library only; the mapping table and the
   optional CJK whitelist are path-parameterized data faces.
 
-Evidence.  --selftest covers eleven vectors on temporary fixtures (jargon hit,
+Evidence.  --selftest covers twelve vectors on temporary fixtures (jargon hit,
   fields missing, substring and technical-usage exemption, link-destination exemption, whitelist
   exemption, compliant English triple, Coq comment face; byte-identical reruns;
   three loader anchor-shape rejections: separator, boundary whitespace, non-compiling).
@@ -62,7 +62,7 @@ Exit-codes.  0 accounted (findings are data); 1 instrument failure; 2 usage; 9 m
 #                    file is exempt from the wording battery only (it carries
 #                    the faces by design); the em-dash count is exempt nowhere.
 # --json P / --md P  report targets, schema rocqwash-norm-lint/1.
-# --selftest         eleven vectors on temporary fixtures; runs standalone.
+# --selftest         twelve vectors on temporary fixtures; runs standalone.
 # --gate / --strict  reserved for the future gated form; passing either
 #                    today is a usage error (exit 2).  Grading follows the
 #                    annotation standard card: header and jargon findings are
@@ -1158,7 +1158,7 @@ def main(argv=None):
                          " em_dash findings (data, error level)")
     ap.add_argument("--md", metavar="P", help="write the human-readable report there")
     ap.add_argument("--selftest", action="store_true",
-                    help="run the eleven selftest vectors on temporary fixtures")
+                    help="run the twelve selftest vectors on temporary fixtures")
     args = ap.parse_args(argv)
     if args.selftest:
         if args.tree or args.file or args.json or args.md or args.cjk_whitelist:
