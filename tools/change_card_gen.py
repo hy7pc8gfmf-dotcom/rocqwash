@@ -210,7 +210,7 @@ def _render_card(card_id, date, anchor, head, commits, added, removed,
         lines.append("- 名册与工具清单零增删（增量生成维持现值）。")
     if breaking:
         for b in breaking:
-            lines.append("- {0} 能力面 `{1}` 已从名册移除——调用方须迁移。".format(
+            lines.append("- {0} 能力面 `{1}` 已从名册移除--调用方须迁移。".format(
                 BREAKING_TOKEN, b))
         lines.append("- 迁移指引：移除面的调用点改走其底层 CLI（docs/CAPABILITY-INDEX.md）"
                      "或等待重接线增量；重启 MCP 服务器前旧名册仍由现进程持有。")
