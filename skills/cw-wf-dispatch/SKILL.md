@@ -140,7 +140,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## 三、裁决补充约束（六包判例·铸包时按适用全数烧入）
 
 1. **撞单闸（跨会话）**：journal 按 mint-cwd 分项目键=跨会话 run 互不可见→闸走**盘面 marker**。**正形＝`files.glob` 精确名探在**（回执/认领位）——**`world.run("test",...)` 本机必炸（spawn ENOENT：test 系 shell 内建非可执行·node 不在 PATH——20261112 判例·B2 中招后修正）**。跨 cwd 场景用 files.glob 精确名＋定装行约束解包根。命中即零动作退出。
-2. **基线复验 fail-loud 门**：包基线可能陈旧（判例：路线2 11-06 包·Set 桥 11-11 摘+树换代）→**第 0 相复验席**（源路由/异签映射抽验/工具链版本/manifest 对表）——漂移即零施工退出·**禁跳过复验直开工**。
+2. **基线复验 fail-loud 门**：包基线可能陈旧（判例：路线2 11-06 包·Set 桥 11-11 摘+树换代）→**第 0 相复验席**（源路由/异签映射抽验/工具链版本/manifest cross-check against the reference）——漂移即零施工退出·**禁跳过复验直开工**。
 3. **工具链版本硬闸**：9.3.0（Rocq）／v4.35.0-rc3（Lean）——他版禁发炮（版本漂移毁定谳·.vo 魔数 od 复验）。
 4. **条37 热读数登记不闸**（用户令 20261111）：温度永不回落定谳·全席禁候窗——热读数登记随回执·发射照常（先例 coqchk 40m24s@96-97C）；外席按其环境规则替代·HARDFAULT 级「建议关机保养」同律禁发炮。
 5. **NETRED 五款**：先查 /rate_limit（限流池多席共享）·批量+间隔+退避勿打满·「取件失败≠漂移」分支必写·撞号类引注红线（hexagonmath.org:2610.00200v1 禁 arXiv 同号）·**NETRED 登记表逐次取件含失败项随回执**。
@@ -164,7 +164,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 |---|---|---|---|
 | **Rocq 形** | gate6 `--tree --gate`（rc=1 failing）＋gate7 修复版 magic=0 逐字报数 | coqc rc/语句面 grep/PA Closed/coqchk CHKRC=0 | gate4 留痕（英文件盲区→人工十点单双轨） |
 | **Lean 形** | sorry/admit 零＋native_decide 禁＋**新增 axiom=failing**＋`#print axioms` 逐定理（三标准公理 propext/Classical.choice/Quot.sound 容忍·sorryAx 零·逐字报数） | lake build rc/grep 面/print axioms/**无外部 checker——映射面如实登记** | gate4 不适用→人工十点单自检 |
-| **零编译形** | 登记不适用（回执载限定语） | NETRED 台账/md5 对表/窗口重扫 | markdown 标题双语＋表头英文 |
+| **零编译形** | 登记不适用（回执载限定语） | NETRED 台账/md5 cross-check against the reference/窗口重扫 | markdown 标题双语＋表头英文 |
 | **papers 形** | 核验器活跑（CI 锚不变式+污染样本拒） | 最小 diff+双语 delta+页数双锚 | LaTeX 注释行全英文 |
 
 ## 五、铸包自检四查（铸毕必跑·全绿才交付）

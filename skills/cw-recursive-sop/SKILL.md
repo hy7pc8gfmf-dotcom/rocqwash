@@ -83,7 +83,7 @@ Phase 0: 撞单闸（files.glob 回执探在）＋基线复验（head==BASE·dir
 Phase 1: N 席并行（契约先行·帽对表）
 Phase 1.5: 元层/补丁收口席（如有裁决产物）
 Phase 2: 五闸全稿＋集成测试（忠实壳·沙箱窄PATH判例内置）
-Phase 3: 复核（帽对表＋layer-law＋survey 对表＋五闸双面抽验）
+Phase 3: 复核（帽对表＋layer-law＋survey cross-check against the reference＋五闸双面抽验）
 Phase 4: 推岸（API git-data·-uall/尾斜杠/--no-filters 判例内置）＋CI 判读 FULL
 Phase 5: 回执＋递归输出（下一轮队列·自续环驱动）
 ```
