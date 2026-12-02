@@ -890,18 +890,20 @@ def run_selftest(args):
         alternation = sorted(r["face_id"] for r in recs
                              if r["reason"] == "alternation-guard")
         rod = sorted(r["face_id"] for r in recs if r["reason"] == "rewrite_or_delete")
-        want_note = ["J012", "J013", "J046", "J047"]
+        want_note = ["J012", "J013", "J046", "J047", "J150"]
         want_alt = ["J001", "J003", "J004", "J023", "J024", "J048", "J049",
                     "J050", "J056", "J057", "J061", "J098"]
         want_rod = ["J032", "J033", "J034", "J149", "J152", "J153", "J154",
                     "J155", "J156", "J157", "J158", "J159"]
-        ok = (len(machine) == 131 and note_guard == want_note
+        ok = (len(machine) == 130 and note_guard == want_note
               and alternation == want_alt and rod == want_rod)
         _vec(results, "classification", ok,
-             "machine=131 note-guard=4 alternation-guard=12"
+             "machine=130 note-guard=5 alternation-guard=12"
              " rewrite_or_delete=12 (in-repo-md-v1 contract: the four"
              " authority rows J012/J046/J061/J098 reverted to their"
-             " whitepaper-verbatim standards and are guarded again)"
+             " whitepaper-verbatim standards and are guarded again;"
+             " J150 guarded 2026-12-02 by the sense-split ruling of the"
+             " coupling-class map amendment, issue 102)"
              if ok else
              "machine=%d note=%s alt=%s rod=%s" % (len(machine), note_guard,
                                                    alternation, rod))

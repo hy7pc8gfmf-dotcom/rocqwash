@@ -169,10 +169,15 @@
       "exempts": [
         "\\*\\*公理审计",
         "嵌入认证载体",
-        "表新增「探针"
+        "表新增「探针",
+        "coqtop\\ 探针",
+        "pocket\\ 探针",
+        "censusFIN\\ 探针",
+        "Extraction\\ 探针",
+        "探针→检验"
       ],
       "cross_track_note": "Glossary section 4 (paper track) row, line 156: | 探针／验证探针 | **公理审计语句**（指嵌入认证载体的 `Print Assumptions` 验证语句时；定义见 §2.1 公共项） | axiom-audit statements | 20260928 用户裁；非学术术语＋与库内 `*_g3/probe` 禁引件语义撞车；内部工程文书可用；判例＝论文9 终验措辞＋经验卡 E1050 |",
-      "note": "Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
+      "note": "Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique). Coupling-class carve-out 2026-12-02 (issue 102 screens): named probe tool families and the mapping-table line exempt; generic prose uses stay curable."
     },
     {
       "id": "J011",
@@ -836,7 +841,10 @@
       "exempts": [
         "1003\\ 增",
         "4\\.1\\ 席位",
-        "\\*\\*——席位"
+        "\\*\\*——席位",
+        "派发/席位",
+        "席位→修改者",
+        "出口判据"
       ],
       "cross_track_note": null,
       "note": "Role noun; agent is the general term, the one-worker-per-seat topology wording (seat-worker) stays on ledger and identifier surfaces. Seat numbers/names never enter prose. 106 files (席). Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
@@ -854,7 +862,10 @@
         "4\\.1\\ 席位",
         "\\*\\*——席位",
         "据」·席\\ 1",
-        "检索·席\\ 1"
+        "检索·席\\ 1",
+        "席名/席次",
+        "总装/席名",
+        "<席名>"
       ],
       "cross_track_note": null,
       "note": "Role noun; agent is the general term, the one-worker-per-seat topology wording (seat-worker) stays on ledger and identifier surfaces. Seat numbers/names never enter prose. 106 files (席). Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
@@ -914,7 +925,9 @@
         "保留确认\\ 1",
         "留；\\*\\*对账",
         "笔\\*\\*（对账",
-        "锚面刷新工单"
+        "锚面刷新工单",
+        "对账→交叉核对",
+        "现势/对账"
       ],
       "cross_track_note": null,
       "note": "Cross-checking two surfaces against each other (doc-vs-implementation counts, ledger-vs-state). 33 files. Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
@@ -1013,9 +1026,12 @@
       "standard_source": "rocqwash docs/jargon-to-standard-mapping-v1.md (in-repo-md-v1)",
       "source_line": 42,
       "disposition": "replace",
-      "exempts": [],
+      "exempts": [
+        "入\\ Set\\ 仓\\ docs",
+        "正典=仓"
+      ],
       "cross_track_note": null,
-      "note": "仓根/仓内 → repository root / in the repository. 102 files."
+      "note": "仓根/仓内 → repository root / in the repository. 102 files. Coupling-class carve-out 2026-12-02 (issue 102 screens): path-adjacent repo references exempt."
     },
     {
       "id": "J078",
@@ -1061,9 +1077,14 @@
       "standard_source": "rocqwash docs/jargon-to-standard-mapping-v1.md (in-repo-md-v1)",
       "source_line": 51,
       "disposition": "replace",
-      "exempts": [],
+      "exempts": [
+        "红线②",
+        "红线\\ v2\\.4",
+        "脊柱/红线",
+        "\\*\\*红线\\*\\*"
+      ],
       "cross_track_note": null,
-      "note": "JARGON base row; discipline metaphor — prose states the constraint itself. 16 files."
+      "note": "JARGON base row; discipline metaphor — prose states the constraint itself. 16 files. Governance ruling 2026-12-02 (issue 102): citation forms exempt wholesale — the term is the governing law's own name, and renaming prose citations desyncs them from the governing documents; the constraint statements carry the meaning in the surrounding prose and the row stays armed for future generic prose."
     },
     {
       "id": "J082",
@@ -1250,7 +1271,23 @@
         "层源；回执＝",
         "嵌入认证载体",
         "据」·席\\ 1",
-        "笔\\*\\*（对账"
+        "笔\\*\\*（对账",
+        "W-1\\ 回执",
+        "台账/回执/工单",
+        "回执→执行记录",
+        "回执【不适用登记】",
+        "回执\\*\\*【不适用",
+        "回执\\ verified",
+        "落刀/回执/台账",
+        "收官→回执→台账",
+        "Phase\\ 5:\\ 回执",
+        "修复面/回执",
+        "工单/回执/脚本",
+        "波/回执/工单",
+        "波/回执/KB",
+        "回执/认领位",
+        "C1\\ 回执",
+        "署名律＝回执"
       ],
       "cross_track_note": null,
       "note": "In the 65-face consolidated base. 2 files. Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
@@ -1266,7 +1303,14 @@
       "exempts": [
         "1003\\ 增",
         "4\\.1\\ 席位",
-        "锚面刷新工单"
+        "锚面刷新工单",
+        "R120\\ 工单",
+        "用户法＞工单",
+        "工单→任务指令",
+        "工单-<单号>",
+        "工单/回执/脚本",
+        "台账/回执/工单",
+        "波/回执/工单"
       ],
       "cross_track_note": null,
       "note": "In the 65-face consolidated base and gate4 extended family (gate4_comment_guard.py:173). 16 files. Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
@@ -1395,10 +1439,16 @@
       "disposition": "replace",
       "exempts": [
         "1003\\ 增",
-        "4\\.1\\ 席位"
+        "4\\.1\\ 席位",
+        "20261024\\ 收官",
+        "收口/收官/收割",
+        "收官→收尾",
+        "台账/收官/现势",
+        "收官→回执→台账",
+        "候令/收官/战役"
       ],
       "cross_track_note": null,
-      "note": "1 file. Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique)."
+      "note": "1 file. Authority-snapshot carve-out: exempt anchors quote verbatim rows of seeds/jargon/_snapshots/terminology-general-project-20260921.md (md5-pinned authority text; regex scope verified tree-unique). Coupling-class carve-out 2026-12-02 (issue 102 screens): dated banners, vocabulary lists and stage pipelines exempt."
     },
     {
       "id": "J108",
@@ -1733,9 +1783,13 @@
       "standard_source": "rocqwash docs/jargon-to-standard-mapping-v1.md (in-repo-md-v1)",
       "source_line": 148,
       "disposition": "replace",
-      "exempts": [],
+      "exempts": [
+        "假绿/红件",
+        "0=假绿",
+        "咬合/假绿/假红"
+      ],
       "cross_track_note": null,
-      "note": "gate4 extended metaphor family. 1 file."
+      "note": "gate4 extended metaphor family. 1 file. Coupling-class carve-out 2026-12-02 (issue 102 screens): the named-law form (0=假绿) and vocabulary enumerations exempt."
     },
     {
       "id": "J135",
@@ -1781,9 +1835,11 @@
       "standard_source": "rocqwash docs/jargon-to-standard-mapping-v1.md (in-repo-md-v1)",
       "source_line": 157,
       "disposition": "replace",
-      "exempts": [],
+      "exempts": [
+        "绿判四件套\\+假绿"
+      ],
       "cross_track_note": null,
-      "note": "15 files."
+      "note": "15 files. Coupling-class carve-out 2026-12-02 (issue 102 screens): cross-skill name-line citation exempt."
     },
     {
       "id": "J139",
@@ -1879,9 +1935,13 @@
       "standard_source": "rocqwash docs/jargon-to-standard-mapping-v1.md (in-repo-md-v1)",
       "source_line": 170,
       "disposition": "replace",
-      "exempts": [],
+      "exempts": [
+        "source-seat",
+        "seat==self",
+        "seat-first-action-zero"
+      ],
       "cross_track_note": null,
-      "note": "M-wave campaign-organization family; seat numbers never enter prose; the one-worker-per-seat topology wording (seat-worker) stays on ledger and identifier surfaces."
+      "note": "M-wave campaign-organization family; seat numbers never enter prose; the one-worker-per-seat topology wording (seat-worker) stays on ledger and identifier surfaces. Coupling-class carve-out 2026-12-02 (issue 102 screens): the CLI flag, the read-back assertion expression and the exp-card path token exempt."
     },
     {
       "id": "J147",
@@ -1906,10 +1966,17 @@
       "exempts": [
         "^#?\\s*dispatch\\s+red-event router",
         "dispatch arms",
-        "tools dispatch"
+        "tools dispatch",
+        "cw-dispatch-protocol",
+        "cw-wf-dispatch",
+        "ENG-pre-dispatch",
+        "workflow-dispatch-preference",
+        "dispatch protocol",
+        "dispatch-law",
+        "dispatch discipline"
       ],
       "cross_track_note": null,
-      "note": "the red_dispatch.py identifier stays; the route-table citation and the verb citation beside a backticked flag face stay."
+      "note": "the red_dispatch.py identifier stays; the route-table citation and the verb citation beside a backticked flag face stay. Coupling-class carve-out 2026-12-02 (issue 102 screens): skill-directory tokens, frontmatter name/id/related-skill values, the memory slug and the artifact-name prose forms exempt; the name/identity question stays its own human-tier item."
     },
     {
       "id": "J149",
@@ -1941,10 +2008,26 @@
         "landing line",
         "registration landing",
         "the landing is confirmed",
-        "the [A-Za-z0-9._-]+ landing\\b"
+        "the [A-Za-z0-9._-]+ landing\\b",
+        "ff-only\\ landing",
+        "asserts\\ the\\ landing",
+        "landing\\ buffer",
+        "green\\ with\\ landing",
+        "The\\ controlled\\ landing",
+        "#\\ The\\ landing:",
+        "the\\ landing\\ pull",
+        "landing\\ evidence",
+        "pre-landing",
+        "landing\\ failed\\ with",
+        "queued\\ landing\\ the\\ honest",
+        "landing\\ exactly\\ one",
+        "landing\\ done\\ rc\\ 0",
+        "repin\\ landing\\ the\\ hosts",
+        "logs\\ landing\\ under",
+        "landing\\ GBK-safe"
       ],
       "cross_track_note": null,
-      "note": "M-wave campaign-organization family: the campaign and operation narration sense only; the landing-of-a-reviewed-change sense is the charter standard and stays."
+      "note": "M-wave campaign-organization family: the campaign and operation narration sense only; the landing-of-a-reviewed-change sense is the charter standard and stays. Ruling 2026-12-02 (issue 102, on screen 7323818466): the sense split is not machine-expressible, so the row keeps disposition replace - the ten charter-sense spans exempt (the landing-of-a-reviewed-change faces) and the fifteen verbal/participle spans exempt by verbatim anchors, becoming human-rewording material the machine never splices."
     },
     {
       "id": "J151",
