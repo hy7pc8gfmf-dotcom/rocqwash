@@ -1,6 +1,6 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 92 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 93 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（92 例）` and
->   `预期 92 过`: both read 92 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（93 例）` and
+>   `预期 93 过`: both read 93 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +35,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 92 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 93 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (92 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (93 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -313,4 +313,5 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 92 passing / 1
 | 90 | `t_count_guard` | `tools/count_guard.py` (the six-face roster count reconciler: R1 tools count / R2 tree face / R3 MCP roster pair / R4 cw.sh route face / R5 routed-target face / R6 census declared-lag, rc-neutral by design) | `tests/t_count_guard.py` two checks, zero network, writes nothing: C1 the tool's own `--selftest` rc 0 with the frozen `COUNT-GUARD-SELFTEST PASS` word face and six `[PASS]` vector lines, no `[FAIL]` (V1 clean fixture / V2 drift injection rc 1 / V3 missing-face rc 2 / V4 declared-lag rc 0 / V5 roster break rc 1 / V6 wall-clock budget); C2 the `--help` usage face rc 0 naming the six groups R1-R6; the live four-count face is deliberately not asserted here (R6 is rc-neutral and the tree may legitimately drift between landings; the CI doc-count gate and `tools/repair_scope.py` carry that face); exit contract 0 all green / 1 any red |
 | 91 | `t_anchor_guard_shape` | `tools/anchor_guard.py` (the anchor and certificate guard: manifest validation, compile tri-classification, coqchk kernel recheck, per-anchor probe face, mutation kill matrix over the manifest's copied defect rows) | `tests/t_anchor_guard_shape.py` six checks, zero network, nothing in the repository written: the CLI faces, the exit-code matrix, the manifest validation rules driven through the module's own loader, and the companion mutation library volume shape (`tools/mutants-v1.json`); where the toolchain binaries are absent the guard honestly skips and the shell asserts the skip face itself; rostered at the count-face cures increment (November 26, 2026), retiring the earlier deliberate-not-rostered note whose deferred README count-line rewrite this increment owns; exit contract per the shell's own assertion faces |
 | 92 | `t_tool_probes` | the planted-fault probe proof face of the tools/ selftest meta enumerator (`tests/test_tool_selftests.py --prove`, the `PROBE_ROSTER` constant): every rostered carrier's `--selftest` must come back green AND carry its declared probe literal - a planted known-bad input the guard actually reported: `count_guard` V2 drift injection, `norm_lint` planted jargon/forbidden vectors, `axiom_guard` strict red plants, `statement_identity` uncast row, `anchor_guard` vacuous-certificate pipeline | the `--prove` face over the declared roster: a green carrier whose probe literal is absent answers CANNOT-FAIL rc 2 (the proof face proves nothing); a carrier selftest that runs red answers the ordinary rc 1; the toolchain-gated carrier (`anchor_guard`) is listed `SKIPPED-TOOLCHAIN` on its honest rc 111 - visible, never counted green, never a FAIL; exit 0 every rostered literal proven; zero network, zero repository writes; rostered at the probe-proof-face increment (November 28, 2026) |
+| 93 | `t_detached_safe_derive` | the derived Detached-safe column's standing regression gate: `.github/scripts/detached_safe_derive.py --repo . --check` re-derives the column of the two census summary faces (`docs/CAPABILITY-INDEX.md` section 1, `docs/census.md` section 2) from `docs/census-tools.json` and compares cell by cell - the gate whose absence let the column loss survive six landed waves unobserved before desk PR #183 restored it (desk recursive-output item 1, closing report 7257606392) | rc 0 with the closed report (schema `rocqwash-detached-safe-report/1`, faces 2, mismatches empty); any drifted cell answers rc 1 and the report names it; zero network, zero repository writes; rostered at the detached-safe gate increment (December 2, 2026) |
 - ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L136]

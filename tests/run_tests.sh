@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 91-case suite one case at a time with a
+# Purpose.  Run the statically rostered 93-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (91
+# Evidence.  One case per t_* function below; the per-case contract tables (93
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -216,7 +216,8 @@ t_dual_scan \
  t_axiom_audit \
  t_count_guard \
  t_anchor_guard_shape \
- t_lean_parity"
+ t_lean_parity \
+ t_detached_safe_derive"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1289,6 +1290,21 @@ t_lean_parity() {
   # renders the Lean-absent face as SKIP; zero network; writes only
   # inside temporary directories.
   "$PY" -B "$REPO/tests/t_lean_parity.py"
+}
+
+t_detached_safe_derive() {
+  # 20261202 roster hookup (desk recursive-output item 1, closing report
+  # 7257606392): the standing regression gate for the derived Detached-safe
+  # column of the two census summary faces (docs/CAPABILITY-INDEX.md
+  # section 1, docs/census.md section 2).  The PR #183 precedent: the
+  # column loss survived six landed waves because no gate ran the derive
+  # check - this case runs it on every suite pass, so the same regression
+  # is caught at the next suite run instead of the next inspection wave.
+  # The check face re-derives the column from docs/census-tools.json and
+  # compares cell by cell; rc 0 = every derived cell matches, rc 1 = the
+  # report names the drifted cell.  Zero network, zero repository writes
+  # (the --check face only; the --apply face stays out of the suite).
+  "$PY" -B "$REPO/.github/scripts/detached_safe_derive.py" --repo "$REPO" --check
 }
 
 # ---------- summary execution ----------
