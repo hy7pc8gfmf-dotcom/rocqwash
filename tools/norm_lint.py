@@ -24,9 +24,10 @@ Interface.  --tree DIR | --file PATH [--jargon-map P] [--cjk-threshold F]
 Dependencies.  Python 3 standard library only; the mapping table and the
   optional CJK whitelist are path-parameterized data faces.
 
-Evidence.  --selftest covers eight vectors on temporary fixtures (jargon hit,
+Evidence.  --selftest covers eleven vectors on temporary fixtures (jargon hit,
   fields missing, substring and technical-usage exemption, link-destination exemption, whitelist
-  exemption, compliant English triple, Coq comment face; byte-identical reruns).
+  exemption, compliant English triple, Coq comment face; byte-identical reruns;
+  three loader anchor-shape rejections: separator, boundary whitespace, non-compiling).
 
 Exit-codes.  0 accounted (findings are data); 1 instrument failure; 2 usage; 9 missing input.
 """
@@ -61,7 +62,7 @@ Exit-codes.  0 accounted (findings are data); 1 instrument failure; 2 usage; 9 m
 #                    file is exempt from the wording battery only (it carries
 #                    the faces by design); the em-dash count is exempt nowhere.
 # --json P / --md P  report targets, schema rocqwash-norm-lint/1.
-# --selftest         eight vectors on temporary fixtures; runs standalone.
+# --selftest         eleven vectors on temporary fixtures; runs standalone.
 # --gate / --strict  reserved for the future gated form; passing either
 #                    today is a usage error (exit 2).  Grading follows the
 #                    annotation standard card: header and jargon findings are
@@ -164,6 +165,30 @@ class JargonTerm(object):
         self.exempts = [re.compile(x) for x in exempts]
 
 
+def _check_anchor(label, x, path):
+    """Fail loud when an exempt anchor cannot survive the projection
+    round-trip or the strip behavior.  Three shape rules, all with the
+    entry named: separators ('|' shreds the projected row, ';' splits the
+    exempt cell), boundary whitespace (the loader strips it; a trailing
+    escaped space becomes a lone backslash), and a pattern that does not
+    compile (reported here instead of as a bare PatternError from inside
+    JargonTerm).  Anchors already in the seed pass by construction."""
+    if not isinstance(x, str):
+        fail("%s: exempt anchor not a string in %s: %r" % (label, path, x), 1)
+    if "|" in x or ";" in x:
+        fail("%s: exempt anchor carries a row or cell separator ('|' or "
+             "';') in %s: %r" % (label, path, x), 1)
+    if x != x.strip():
+        fail("%s: exempt anchor begins or ends with whitespace in %s "
+             "(the loader strips it; boundary spaces are lost): %r"
+             % (label, path, x), 1)
+    try:
+        re.compile(x)
+    except re.error as exc:
+        fail("%s: exempt anchor does not compile in %s (%s): %r"
+             % (label, path, exc, x), 1)
+
+
 def load_jargon_map(path):
     try:
         with io.open(path, "r", encoding="utf-8") as fh:
@@ -189,6 +214,8 @@ def load_jargon_map(path):
             if face in seen:
                 fail("duplicate jargon face %r in %s" % (face, path), 1)
             seen.add(face)
+            for x in (e.get("exempts") or []):
+                _check_anchor("face %r" % face, x, path)
             exempts = [x.strip() for x in (e.get("exempts") or [])
                        if x.strip()]
             terms.append(JargonTerm(face, std, exempts))
@@ -220,6 +247,9 @@ def load_jargon_map(path):
             if term in seen:
                 fail("duplicate jargon face %r at %s:%d" % (term, path, lineno), 1)
             seen.add(term)
+            for x in exempt_cell.split(";"):
+                _check_anchor("face %r at %s:%d" % (term, path, lineno),
+                              x, path)
             exempts = [x.strip() for x in exempt_cell.split(";") if x.strip()]
             terms.append(JargonTerm(term, suggest, exempts))
     if not terms:
@@ -963,6 +993,32 @@ def run_selftest():
         check("map-load", len(terms) == 3 and names == ["red", "wave", "落盘"],
               "active faces: " + ", ".join(names))
 
+        # loader vectors: the exempt-anchor shape rejections, fail loud at load
+        def _bad_load(map_obj, name):
+            p = os.path.join(tmp, name)
+            write_text(p, json.dumps(map_obj, ensure_ascii=False))
+            try:
+                load_jargon_map(p)
+            except SystemExit as exc:
+                return exc.code
+            return None
+
+        sep_rc = _bad_load({"schema": "rocqwash-jargon-map/1", "entries": [
+            {"face": "red", "standard": "failing", "exempts": ["a|b"]}]},
+            "bad_anchor_sep.json")
+        check("loader-anchor-separator", sep_rc == 1,
+              "separator anchor rejected rc=%s" % sep_rc)
+        ws_rc = _bad_load({"schema": "rocqwash-jargon-map/1", "entries": [
+            {"face": "red", "standard": "failing", "exempts": ["x\\ "]}]},
+            "bad_anchor_ws.json")
+        check("loader-anchor-boundary-space", ws_rc == 1,
+              "boundary-whitespace anchor rejected rc=%s" % ws_rc)
+        cc_rc = _bad_load({"schema": "rocqwash-jargon-map/1", "entries": [
+            {"face": "red", "standard": "failing", "exempts": ["ab\\"]}]},
+            "bad_anchor_compile.json")
+        check("loader-anchor-compile", cc_rc == 1,
+              "non-compiling anchor rejected rc=%s" % cc_rc)
+
         # vector 1: jargon hit with the replacement suggestion
         p1 = os.path.join(tmp, "v1_jargon.py")
         write_text(p1, V1)
@@ -1102,7 +1158,7 @@ def main(argv=None):
                          " em_dash findings (data, error level)")
     ap.add_argument("--md", metavar="P", help="write the human-readable report there")
     ap.add_argument("--selftest", action="store_true",
-                    help="run the seven selftest vectors on temporary fixtures")
+                    help="run the eleven selftest vectors on temporary fixtures")
     args = ap.parse_args(argv)
     if args.selftest:
         if args.tree or args.file or args.json or args.md or args.cjk_whitelist:
