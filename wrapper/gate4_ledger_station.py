@@ -39,7 +39,7 @@ WRAP_NAME = "wrapper/gate4_ledger_station.py"
 CANONICAL_REL = "verify/gate4_comment_guard.py"
 LEDGER_REL = os.path.join("verify", "carrier_exemption_ledger_final.tsv")
 
-STATION_USAGE = """gate4_ledger_station — gate4_comment_guard.py --emit-ledger 台账指认包装（wrapper/）
+STATION_USAGE = """gate4_ledger_station - gate4_comment_guard.py --emit-ledger 台账指认包装（wrapper/）
 
 用法 Usage:
   python3 wrapper/gate4_ledger_station.py [站级旗标] [透传给正本的参数...]
@@ -115,7 +115,7 @@ def identify_card(root, tsv_path):
                   f"bytes={os.path.getsize(tsv_path)}  "
                   f"在册行={n_force}  历史文件={n_hist}")
         return 0
-    print(f"[g4ledger]   台账缺席——补件后重试（默认路径即上列，勿循"
+    print(f"[g4ledger]   台账缺席--补件后重试（默认路径即上列，勿循"
           f"scripts/gates/ 陈旧指针）")
     return 2
 
@@ -186,7 +186,7 @@ def main(argv):
         return 9
     if not any(x == "--ledger-tsv" or x.startswith("--ledger-tsv=") for x in forward):
         if not os.path.isfile(tsv):
-            print(f"[g4ledger] FATAL: 豁免台账 TSV 不存在: {tsv} —— 补件或用 "
+            print(f"[g4ledger] FATAL: 豁免台账 TSV 不存在: {tsv} -- 补件或用 "
                   f"--tsv PATH 指认他件后再透传；勿循正本文案里的 "
                   f"scripts/gates/ 陈旧指针（那是 Set 仓出身痕迹）",
                   file=sys.stderr)

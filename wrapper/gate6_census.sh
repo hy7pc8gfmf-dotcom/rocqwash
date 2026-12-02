@@ -1,5 +1,5 @@
 #!/bin/bash
-# wrapper/gate6_census.sh — canonical gate6 statement-face Prop survey launcher
+# wrapper/gate6_census.sh - canonical gate6 statement-face Prop survey launcher
 # Purpose.  Canonical in-repo launcher for the gate6 statement-face Prop survey gate (whitepaper
 #   redline II, v2.4+; ch1 statement face, ch2 field-section face, ch3 global hypothesis face;
 #   semantic final judgment stays with the gate7 extraction run).  Pure static lexical scan:
@@ -16,7 +16,7 @@
 #   upstream repository) under built-in guard wiring; callers must not add an outer guard
 #   (same-registry deadlock).  Args map 1:1 to the upstream argparse (--tree/--json/--text/
 #   --gate/--baseline/--baseline-out; gate6_statement_census.py:158-163); no business
-#   defaults here — report-only vs --gate is the caller's explicit choice.  Writes go only
+#   defaults here - report-only vs --gate is the caller's explicit choice.  Writes go only
 #   to user-given --json/--baseline-out paths (CONTRIBUTING §3.5); otherwise stdout only.
 # Dependencies.  bash; python3 on PATH; wrapper/guard.sh (pass-through layer of the frozen
 #   tools/cpu_guard.sh; md5-equal 9c5392d6… to the local ConstructiveWorld/cpu_guard.sh);
@@ -25,7 +25,7 @@
 #   syntax; -h usage face; rc 2 usage errors; rc 9 missing inputs; zero-write --dry-run form.
 # Exit-codes.  0 = census report / gate passing (or after --dry-run output); 2 = this layer's
 #   usage error (unknown argument, missing --tree); 9 = missing file (upstream gate6 script,
-#   --tree dir, python3 — fail-loud, nothing simulated); otherwise the guard pass-through =
+#   --tree dir, python3 - fail-loud, nothing simulated); otherwise the guard pass-through =
 #   the gate6 exit code (1 = gate failing: growth/new-file regression, per R15 the stock is
 #   frozen and only growth is penalized; 2 = upstream usage-IO error incl. missing tree).
 set -u

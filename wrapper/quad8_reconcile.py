@@ -220,7 +220,7 @@ def cmd_freeze(args):
         else:
             rows.append((key, m))
     if missing:
-        print("quad8 freeze FAIL: 在册副本缺失 %d 件——拒出名单（fail-loud）"
+        print("quad8 freeze FAIL: 在册副本缺失 %d 件--拒出名单（fail-loud）"
               % len(missing))
         for k in missing:
             print("  MISSING %s" % k)
@@ -233,7 +233,7 @@ def cmd_freeze(args):
         if len(set(fam.values())) > 1:
             diverged.append((comp, fam))
     if diverged:
-        print("quad8 freeze FAIL: 副本群今日非全等（%d 组）——拒出名单"
+        print("quad8 freeze FAIL: 副本群今日非全等（%d 组）--拒出名单"
               "（fail-closed·禁漂移洗账）" % len(diverged))
         for comp, fam in diverged:
             rel_by_slug = {s: r for _c, cps in REGISTRY
@@ -257,7 +257,7 @@ def cmd_freeze(args):
     with io.open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
-    print("quad8 freeze: 在册 %d 副本·八组件跨仓全等——对账名单入册" % len(rows))
+    print("quad8 freeze: 在册 %d 副本·八组件跨仓全等--对账名单入册" % len(rows))
     for r, m in rows:
         print("  %s  %s" % (m, r))
     print("tier2=%s（tier1 账文 md5·两层冻结承 v1 口径）" % t2)
@@ -381,7 +381,7 @@ def cmd_check(args):
     registered = {os.path.abspath(fp) for _k, fp in entry_rows(roots)}
     unreg = sweep_unregistered(roots, registered)
     for fp, slug in unreg:
-        emit("UNREGISTERED %s repo=%s（在册位之外的同名正本副本——静默分叉入口）"
+        emit("UNREGISTERED %s repo=%s（在册位之外的同名正本副本--静默分叉入口）"
              % (fp, slug))
     if unreg:
         drift = True

@@ -1,7 +1,7 @@
 #!/bin/bash
-# wrapper/push_gate_rq.sh — repository-anchored adapter layer for certify/push_gate.py.
+# wrapper/push_gate_rq.sh - repository-anchored adapter layer for certify/push_gate.py.
 # Purpose.  certify/push_gate.py (in-service component, never edited by this layer) defaults
-#   its window subcommand's `--repo` to "." (`default="."` at certify/push_gate.py:585), so a
+#   its window subcommand's `--repo` to "." (`default="."` at certify/push_gate.py:548), so a
 #   run from outside the repository fails the git determination. This layer resolves the
 #   repository root from its own script location (one directory up) and injects
 #   `--repo <REPO>` and `--suite <REPO>/tests/run_tests.sh` for window; no window or manifest

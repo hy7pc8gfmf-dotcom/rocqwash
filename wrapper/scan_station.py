@@ -54,7 +54,7 @@ def _clean_mode():
     # (env unset) keeps historical behavior byte-identical.
     return os.environ.get("ROCWASH_CLEAN", "").strip() == "1"
 
-STATION_USAGE = """scan_station — scan/mac_stmt_scan.py 正本指认包装（wrapper/）
+STATION_USAGE = """scan_station - scan/mac_stmt_scan.py 正本指认包装（wrapper/）
 
 用法 Usage:
   python3 wrapper/scan_station.py [站级旗标] [透传给正本的参数...]
@@ -193,7 +193,7 @@ def station_card(canonical, actual, expects, check_pin, forward_argv=None):
             lines.append("expect-md5: %s → match=%s" % (w, m))
     else:
         lines.append("expect-md5: （无附断言）")
-    lines.append("frozen:    正本冻结禁改——本站只指认＋透传，禁写正本")
+    lines.append("frozen:    正本冻结禁改--本站只指认＋透传，禁写正本")
     if forward_argv is None:
         lines.append("dispatch:  未透传（--identify）")
     else:

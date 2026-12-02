@@ -90,7 +90,7 @@ RE_GATE7_LINE = re.compile(
 RE_GATE7_CENSUS = re.compile(r"GATE7-CENSUS: modules=(\d+) magic_total=(\d+)")
 RE_GATE7_GATE = re.compile(r"GATE7-(GREEN|RED): (.*)")
 
-STATION_USAGE = """precedent_station — 三判例验收链组合器（①对表→②gate4→③gate7·wrapper/）
+STATION_USAGE = """precedent_station - 三判例验收链组合器（①对表→②gate4→③gate7·wrapper/）
 
 用法 Usage:
   python3 wrapper/precedent_station.py --cured CURED.v --baseline BASE.v [站级旗标]
@@ -543,7 +543,7 @@ def main(argv=None):
     # combiner aggregates all steps, never short-circuits) -
     print("== precedent_station 三判例验收链（%s）==" % WRAP_NAME)
     print("cured:    %s" % args.cured)
-    print("baseline: %s" % (args.baseline or "—（names 不在步）"))
+    print("baseline: %s" % (args.baseline or "-（names 不在步）"))
     print("knife:    %s%s" % (args.knife,
                               ("（%s）" % KNIVES[args.knife]) if args.knife in KNIVES else ""))
     for s in STEP_ORDER:
