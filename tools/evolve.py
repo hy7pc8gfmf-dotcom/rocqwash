@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""evolve.py — autonomous evolution engine v1 for rocqwash (tools/).
+"""evolve.py - autonomous evolution engine v1 for rocqwash (tools/).
 
 Purpose.  The law-three harvest→derive→draft pipeline: turn live repository
   signals into a reviewed, human-gated task-brief draft for the next round.
@@ -72,13 +72,13 @@ Exit-codes.  0 = harvest/derive/draft completed (adverse signals are data);
 # --suite-now           run tests/run_tests.sh live instead (mutually
 #                       exclusive with --suite-ledger, 2 if both given).
 # --gate                enable signal g (gate-health): three readings in
-#                       one harvest — (1) the doc_lint rc via a subprocess
+#                       one harvest - (1) the doc_lint rc via a subprocess
 #                       of tools/doc_lint.py --repo (rc 0 consistent, rc 1
 #                       drift data; any other code is an unreachable
 #                       instrument and fails loud 9); (2) the suite red
 #                       count parsed from the latest recorded run_tests.sh
 #                       ledger (--gate-ledger-dir; the suite is never run
-#                       in the harvest path) — no directory given, a
+#                       in the harvest path) - no directory given, a
 #                       missing directory, or no parsable summary line is
 #                       reported unreadable (data, never a failure); (3)
 #                       the whitelist-variant norm error count via a
@@ -325,7 +325,7 @@ CAND_SPECS = {
                     "of `red_dispatch.py`: B/E families to the push "
                     "re-route suggestion, C family to the toolchain doctor "
                     "suggestion, D family and UNRECOGNIZED to watch-only, "
-                    "and A family to a manual fix note — a content repair "
+                    "and A family to a manual fix note - a content repair "
                     "is proposed, never automatically applied.",
         "acceptance": "Every new failing event carries a route row in the "
                       "round account; A-family fixes stay proposal-only; the "
@@ -453,7 +453,7 @@ def run_child(cmd, what, timeout, cwd=None):
     """Run a subprocess with a hard cap; kill on timeout; fail loud 9.
 
     Returns (returncode, stdout_text, stderr_text). A nonzero return code is
-    NOT failed here — signal engines report adverse outcomes as data; the
+    NOT failed here - signal engines report adverse outcomes as data; the
     caller decides which codes mean unreachable (9) and which are data.
     """
     try:
@@ -840,7 +840,7 @@ def harvest_gate(repo_root, whitelist, ledger_dir, tmpdir,
     of the sibling engine at --repo (rc 0 consistent, rc 1 drift data; any
     other code is an unreachable instrument and fails loud 9 with the
     stderr tail); (2) the suite red count parsed from the latest recorded
-    run_tests.sh ledger under ledger_dir — the lexicographically greatest
+    run_tests.sh ledger under ledger_dir - the lexicographically greatest
     filename whose content carries a parsable summary line (timestamped
     capture names sort chronologically, so no wall-clock enters the
     engine); a missing flag, a missing directory, or no parsable ledger is
@@ -1042,7 +1042,7 @@ def derive_candidates(signals, top):
 # ---- stage 3: draft ---------------------------------------------------------
 
 PREAMBLE = """\
-## Preamble — constitution three laws (auto-carried)
+## Preamble - constitution three laws (auto-carried)
 
 1. Law one (annotation / normalization / English-ization): every newly
    written face is English-only, passes the normalization lint with zero
@@ -1059,7 +1059,7 @@ PREAMBLE = """\
    lineage.
 
 Safety track: every candidate below is a proposal only. The
-autonomous-execution gate stays with human review — the reviewer decides
+autonomous-execution gate stays with human review - the reviewer decides
 which candidates become round tasks; nothing in this draft has been
 executed, and the engine wrote nothing outside its explicit output paths.
 """
@@ -1073,7 +1073,7 @@ def fmt_int(v):
 def candidate_section(c, idx):
     """Render one candidate as the four-section draft block."""
     lines = []
-    lines.append("## Candidate %d — %s (rank %d, score %.4f)"
+    lines.append("## Candidate %d - %s (rank %d, score %.4f)"
                  % (idx, c["kind"], c["rank"], c["score"]))
     lines.append("")
     spec = c["_spec"]
@@ -1108,15 +1108,15 @@ def candidate_section(c, idx):
                            dl_rc=basis["doc_lint"]["rc"],
                            suite_txt=suite_txt,
                            norm_err=basis["norm"]["error"])
-    lines.append("- **Goal** — " + goal)
-    lines.append("- **Approach** — " + approach)
-    lines.append("- **Acceptance** — " + acceptance)
-    lines.append("- **Grading** — impact %d x evidence %d (raw %d, clamped "
+    lines.append("- **Goal** - " + goal)
+    lines.append("- **Approach** - " + approach)
+    lines.append("- **Acceptance** - " + acceptance)
+    lines.append("- **Grading** - impact %d x evidence %d (raw %d, clamped "
                  "to %d) / effort %d = score %.4f; %s."
                  % (c["impact"], c["evidence"], c["evidence_raw"],
                     EVIDENCE_CAP, c["effort"], c["score"],
                     _grading_reason(c)))
-    lines.append("- **Evidence** — " + _evidence_line(c))
+    lines.append("- **Evidence** - " + _evidence_line(c))
     lines.append("")
     return "\n".join(lines)
 
@@ -1211,7 +1211,7 @@ def render_draft(draft_path, repo_root, candidates, notes, signals, top):
     in_draft = [c for c in candidates if c["in_draft"]]
     dropped = [c for c in candidates if not c["in_draft"]]
     L = []
-    L.append("# %s — next-round task-brief draft produced by tools/evolve.py "
+    L.append("# %s - next-round task-brief draft produced by tools/evolve.py "
              "(human-review gate deliverable)." % name)
     L.append("")
     L.append("> **EvolveDraft**: the next-round task brief generated from "
@@ -1325,7 +1325,7 @@ def render_draft(draft_path, repo_root, candidates, notes, signals, top):
         L.append("## Not drafted this round (beyond the top-%d cut)" % top)
         L.append("")
         for c in dropped:
-            L.append("- rank %d — %s (score %.4f)."
+            L.append("- rank %d - %s (score %.4f)."
                      % (c["rank"], c["title"], c["score"]))
         L.append("")
     L.append("## Boundary")
@@ -1416,7 +1416,7 @@ def parse_args(argv):
     """CLI parsing with the cross-flag guards (usage errors exit 2)."""
     ap = argparse.ArgumentParser(
         prog=PROG,
-        description="autonomous evolution engine v1 — harvest signals from "
+        description="autonomous evolution engine v1 - harvest signals from "
                     "the existing engines, derive scored candidates, draft "
                     "the human-gated next-round task brief")
     ap.add_argument("--draft-out", dest="draft_out", default=None,
@@ -1558,7 +1558,7 @@ def _wf(path, text):
 
 
 # Fixture constants (data, not prose faces: string literals passed as
-# arguments are invisible to the prose scanner — the norm engine only scans
+# arguments are invisible to the prose scanner - the norm engine only scans
 # comments and bare-string statements). The map fixture mirrors the mapping
 # table shape the norm engine parses; the book fixtures mirror the audit
 # engine's frozen vector set (expected accounts: duplicates 2, anchors 7,
@@ -1885,15 +1885,15 @@ def selftest():
         draft_a = os.path.join(tmp, "d1", "draft_run.md")
         os.makedirs(os.path.join(tmp, "d1"))
         text = render_draft(draft_a, tmp, cands3, [], sig3, 5)
-        _expect("## Preamble \u2014 constitution three laws" in text,
+        _expect("## Preamble - constitution three laws" in text,
                 "vector7 preamble auto-carried", fails)
-        _expect("- **Goal** \u2014" in text and "- **Approach** \u2014" in text
-                and "- **Acceptance** \u2014" in text
-                and "- **Grading** \u2014" in text,
+        _expect("- **Goal** -" in text and "- **Approach** -" in text
+                and "- **Acceptance** -" in text
+                and "- **Grading** -" in text,
                 "vector7 four sections per candidate", fails)
         _expect("registry-hygiene" in text,
                 "vector7 live candidate rendered", fails)
-        _expect(text.startswith("# draft_run.md \u2014 "),
+        _expect(text.startswith("# draft_run.md - "),
                 "vector7 banner derives from the output basename", fails)
         _expect(text == render_draft(draft_a, tmp, cands3, [], sig3, 5),
                 "vector7 draft deterministic bytes", fails)
@@ -2083,7 +2083,7 @@ def selftest():
                 fails)
         txt11 = render_draft(os.path.join(tmp, "d1", "draft_run.md"), tmp,
                              gr, [], {"gate": g2}, 5)
-        _expect("## Candidate 1 — gate-repair" in txt11
+        _expect("## Candidate 1 - gate-repair" in txt11
                 and "- Gate health: doc_lint rc 1 (drift)" in txt11,
                 "vector11 gate draft line and candidate render", fails)
         try:
