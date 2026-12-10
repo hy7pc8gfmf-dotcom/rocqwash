@@ -176,6 +176,17 @@ DEFAULT_TIMEOUT_S = 300
 ALLOW_NET_ENV = "ROCQWASH_MCP_ALLOW_NET"
 TIMEOUT_ENV = "ROCQWASH_MCP_TIMEOUT"
 HOME_ENV = "ROCQWASH_HOME"
+
+# 20261210 anti-attractor guard state (exp_list client-loop incident,
+# see BUG-吸引子循环-成因与升级方案-20261210.md): consecutive zero-hit
+# exp_list lookups escalate from structured guidance to a session-local
+# lock; any other tool invocation resets the run (the incident's only
+# proven breaker was a successful different-tool call).  Session-local
+# and recoverable, never destructive.
+EXP_LOOP_WARN_AT = 3
+EXP_LOOP_LOCK_AT = 6
+_EXP_LOOP_LOCK = threading.Lock()
+_EXP_LOOP_STREAK = 0
 # R-1 HTTP transport: the HTTP face shares the stdio dispatcher; the
 # listener binds the loopback default unless --http-host widens it
 # (trusted-network-only), and the socket smoke stays env-gated out of
@@ -565,6 +576,18 @@ def _face_exp_list(msg_id, arguments):
     """exp_list: index-level experience card rows with the optional tag
     and type filters (both optional, AND-composed); a zero-count result
     is a legal outcome, never an error."""
+    global _EXP_LOOP_STREAK
+    with _EXP_LOOP_LOCK:
+        if _EXP_LOOP_STREAK >= EXP_LOOP_LOCK_AT:
+            return _tool_result(
+                msg_id,
+                "exp_list is locked for this session after {0} consecutive "
+                "zero-hit lookups (anti-attractor guard, incident 20261210): "
+                "invoke any other tool once to reset, then proceed with "
+                "exp_append (idempotent) -- do not keep listing tag "
+                "variants.".format(_EXP_LOOP_STREAK),
+                True,
+            )
     entries, err = _load_index(msg_id, "exp_list", ("experience", "_index.json"))
     if err is not None:
         return err
@@ -603,6 +626,20 @@ def _face_exp_list(msg_id, arguments):
         "now -- it is idempotent (a repeat append returns the existing id "
         "and writes nothing), so pre-append dedup lookups are unnecessary."
     )
+    with _EXP_LOOP_LOCK:
+        if len(rows) == 0:
+            _EXP_LOOP_STREAK += 1
+            streak = _EXP_LOOP_STREAK
+        else:
+            _EXP_LOOP_STREAK = 0
+            streak = 0
+    if streak >= EXP_LOOP_WARN_AT:
+        payload["loop_detected"] = True
+        payload["escalation"] = "hard"
+    if len(rows) == 0:
+        payload["NEXT_ACTION"] = "exp_append"
+        if streak >= 2:
+            payload["absence_confirmed"] = True
     return _tool_result(
         msg_id,
         _credential_scan_or_refuse(
@@ -1730,6 +1767,7 @@ TOOL_SPECS = [
                 "evidence": {"type": "string", "description": "evidence pointer of the entry"},
                 "batch": {"type": "string", "description": "batch label of the entry"},
                 "actor": {"type": "string", "description": "optional actor (seat or operator name) carried verbatim on the appended ledger row; empty default (the field is first-class since the micro-ticket that promoted the points-line prefix workaround; it stays outside the idempotent fingerprint seen set); CLI flag --actor"},
+                "dedup_tag": {"type": "string", "description": "optional dedup tag: before appending, the experience index is checked for an entry carrying this tag; a hit returns the existing entries with exists=true and appends nothing (decide from them whether to re-call without dedup_tag), a miss proceeds with the normal idempotent append; consumed server-side, never forwarded to exp_port argv (20261210 anti-attractor Plan A)"},
             },
             required=("tool", "points"),
         ),
@@ -1738,8 +1776,11 @@ TOOL_SPECS = [
             "(tools/exp_port.py append, schema rocqwash-exp/1, idempotent seen set: "
             "re-appending an already-seen entry returns the existing id and writes "
             "nothing). The optional actor field rides the appended row verbatim when "
-            "provided and stays outside the fingerprint seen set. The returned text "
-            "carries the entry id of the ledger line."
+            "provided and stays outside the fingerprint seen set. The optional "
+            "dedup_tag field folds the pre-append dedup lookup into this same "
+            "atomic call (20261210 anti-attractor Plan A): a hit returns the "
+            "existing entries with exists=true and appends nothing, a miss appends "
+            "normally. The returned text carries the entry id of the ledger line."
         ),
     },
     {
@@ -5134,6 +5175,17 @@ def _tools_listing():
     ]
 
 
+def _note_tool_invocation(name):
+    """Record one tool invocation for the exp_list anti-attractor guard:
+    any tool other than exp_list resets the consecutive zero-hit run (the
+    20261210 incident's only proven breaker was a successful call of a
+    different tool)."""
+    global _EXP_LOOP_STREAK
+    with _EXP_LOOP_LOCK:
+        if name != "exp_list":
+            _EXP_LOOP_STREAK = 0
+
+
 def _handle_tools_call(msg_id, params):
     name = params.get("name")
     if not isinstance(name, str) or not name:
@@ -5141,6 +5193,7 @@ def _handle_tools_call(msg_id, params):
     spec = TOOLS_BY_NAME.get(name)
     if spec is None:
         raise InvalidParams("Unknown tool: {0}".format(name))
+    _note_tool_invocation(name)
     arguments = params.get("arguments")
     if arguments is None:
         arguments = {}
@@ -5165,6 +5218,45 @@ def _handle_tools_call(msg_id, params):
             "the rocqwash repository root and restart the server (docs/mcp.md section 4).".format(name, HOME_ENV),
             True,
         )
+    # 20261210 Plan A (exp_append dedup_tag): fold the check-before-write
+    # two-step into one atomic call so a caller has no query face to spin
+    # on.  A hit returns the existing entries and appends nothing (the
+    # caller decides from them); a miss falls through to the normal
+    # idempotent append.  dedup_tag is consumed here, never forwarded to
+    # exp_port argv (it is absent from this face's arg_map by design).
+    dedup_tag = arguments.get("dedup_tag") if name == "exp_append" else None
+    if isinstance(dedup_tag, str) and dedup_tag.strip():
+        entries, err = _load_index(msg_id, "exp_append", ("experience", "_index.json"))
+        if err is not None:
+            return err
+        rows = [
+            e for e in entries
+            if isinstance(e, dict) and dedup_tag in (e.get("tags") or [])
+        ]
+        if rows:
+            return _tool_result(
+                msg_id,
+                json.dumps(
+                    {
+                        "schema": "rocqwash-exp-append-dedup/1",
+                        "exists": True,
+                        "appended": False,
+                        "dedup_tag": dedup_tag,
+                        "count": len(rows),
+                        "entries": rows,
+                        "hint": (
+                            "An entry carrying this tag already exists (above). "
+                            "Decide from these entries: to append anyway, re-call "
+                            "exp_append without dedup_tag (the append is idempotent "
+                            "by content fingerprint)."
+                        ),
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ),
+                False,
+            )
+
     if spec["kind"] == "builtin":
         # In-server read face (the skills/experience/memory increment): no
         # subprocess, no argv build; the shared argument guard above
