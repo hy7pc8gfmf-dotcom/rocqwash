@@ -570,6 +570,10 @@ EXPECTED_TOOLS = [
     # deny is asserted at probe 5f and the alignment vectors run at
     # probe 18)
     "repo_sync_apply", "change_card_gen",
+    # RQW-PRM batch (20261210 PRM capability layer faces)
+    "prm_pack", "prm_route",
+    # RQW-PRM batch 2 (20261210 PRM calibration faces: scorer + ledger)
+    "prm_score", "prm_ledger",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of

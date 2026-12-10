@@ -285,7 +285,7 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # change_card_gen, the zero-network CHANGE card generator and
 # VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 74
+SELFTEST_ROSTER_COUNT = 78
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -4628,6 +4628,185 @@ TOOL_SPECS = [
             "generator."
         ),
     },
+    {
+        "name": "prm_pack",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_pack.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("spec", "--spec"),
+            ("out", "--out"),
+            ("rubric_ver", "--rubric-ver"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "spec": {"type": "string", "description": "pack spec json: chain, post_deltas, action, evidence (file/line/text), optional evidence_md5 pins, resolve logical-to-path map, optional emit_paths renames (tool-required unless selftest); CLI flag --spec"},
+                "out": {"type": "string", "description": "emit the verified pack json to this caller-named path; CLI flag --out"},
+                "rubric_ver": {"type": "string", "description": "rubric version stamped into the pack (default R-PRM-1.2); CLI flag --rubric-ver"},
+                "selftest": {"type": "boolean", "description": "run the frozen fixture group in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM evidence-pack packer (tools/prm_pack.py, schema "
+            "rocqwash-prm-pack/1, rubric R-PRM-1.2 schema v2.1): reads the "
+            "caller-named --spec json and mechanically assembles one blind "
+            "judge evidence pack - resolves logical source names, verifies "
+            "every declared md5 pin, verifies every quote verbatim-at-line "
+            "against its source volume (a +-3-line drift window is recorded "
+            "as drift, a miss is red), derives claimed_outcome and "
+            "claimed_facets from post_deltas (any positive facet or true "
+            "wound_closed = advance-claimed; all-null = no-advance-claimed, "
+            "which routes to the mechanical L0 face downstream per the "
+            "graduation law).  LLM-zero-touch by construction: the emitted "
+            "pack is the judge's sole permitted input and carries no ground "
+            "truth and no local paths.  The pack md5 is the calibration "
+            "ledger's content key and is deterministic across reruns of the "
+            "same spec bytes.  rc 0 emits the pack and one summary JSON "
+            "line; rc 1 names every red quote or pin on stderr and writes "
+            "no out (fail loud, never a partial pack); rc 2 usage.  "
+            "--selftest runs the frozen fixture group offline in-process."
+        ),
+    },
+    {
+        "name": "prm_route",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_route.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("verdict", "--verdict"),
+            ("grade", "--grade"),
+            ("confidence", "--confidence"),
+            ("out", "--out"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "verdict": {"type": "string", "enum": ["MATCH", "MISMATCH", "INSUFFICIENT"], "description": "judge verdict (tool-required); CLI flag --verdict"},
+                "grade": {"type": "string", "enum": ["G1", "G2", "G3"], "description": "judge grade (tool-required); CLI flag --grade"},
+                "confidence": {"type": "string", "enum": ["HIGH", "MED", "LOW"], "description": "judge confidence, defaults to MED (documented default); CLI flag --confidence"},
+                "out": {"type": "string", "description": "additionally write the route json to this caller-named path; CLI flag --out"},
+                "selftest": {"type": "boolean", "description": "walk the frozen decision table in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM routing face (tools/prm_route.py, schema "
+            "rocqwash-prm-route/1): deterministically maps one judge "
+            "outcome triple (verdict x grade x confidence) to the next "
+            "attention route per the rubric decision tree.  Frozen table: "
+            "MISMATCH escalates (claimed advance contradicted: red face); "
+            "INSUFFICIENT goes to full-audit (refusal: human reads); "
+            "MATCH+G3 full-audit; MATCH+G2 spot-check (partial achievement "
+            "or in-scope carried); MATCH+G1 releases only at HIGH "
+            "confidence, MED/LOW spot-check (grade boundary is the measured "
+            "high-variance face, so the table errs toward scrutiny).  "
+            "Pure function: same triple in, same route out; no network, no "
+            "model, no state.  rc 0 with one JSON line {verdict, grade, "
+            "confidence, route, basis} (a route is data, never an error); "
+            "rc 2 usage.  --selftest walks the frozen decision table end to "
+            "end including route-coverage completeness."
+        ),
+    },
+    {
+        "name": "prm_score",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_score.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("rows", "--rows"),
+            ("out", "--out"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "rows": {"type": "string", "description": "calibration rows json array file: every item must carry verdict (MATCH|MISMATCH|INSUFFICIENT|SEAT-FAILED, case-insensitive, SEAT_FAILED alias), grade (G1|G2|G3, required on every judged row; null legal only on SEAT-FAILED rows), label (boolean or case-insensitive true/false string); route is an optional non-empty string tag and a per_route provenance split appears when any row carries one (tool-required unless selftest); CLI flag --rows"},
+                "out": {"type": "string", "description": "additionally write the score json line to this caller-named path, byte-identical to stdout; CLI flag --out"},
+                "selftest": {"type": "boolean", "description": "run the frozen vector group in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM calibration scorer face (tools/prm_score.py, schema "
+            "rocqwash-prm-score/1, rubric R-PRM-1.0 metric set): reads the "
+            "caller-named --rows json array and scores one blind-judge "
+            "calibration batch against ground-truth labels.  agreement over "
+            "decided rows (decided = not INSUFFICIENT and not SEAT-FAILED); "
+            "false_green = MATCH on a false label (zero tolerance); "
+            "false_cut = MISMATCH on a true label; refusal_rate over all "
+            "rows; per_label breakdown per the class-imbalance clause "
+            "(per-class accounting, overall accuracy is never the "
+            "yardstick); optional per_route provenance split when any row "
+            "carries a route tag (seat-path and mcp-path judgements are "
+            "accounted separately, so a channel-level false green can "
+            "never average away).  A bad calibration result is data, not "
+            "an error: false_green > 0 stays rc 0 and trips "
+            "summary.zero_tolerance_ok false; only malformed input goes "
+            "red.  Pure function of the rows bytes: no timestamps, no "
+            "network, no subprocess; identical rows in, identical score "
+            "bytes out.  Output: one JSON line {schema, metric_rubric, "
+            "counts, per_label, summary[, per_route]}.  rc 0 emits the "
+            "score line; rc 9 names every offending row on stderr and "
+            "writes no out (fail loud, never a partial score); rc 2 "
+            "usage.  --selftest runs the frozen vector group offline "
+            "in-process (determinism, zero tolerance, class imbalance, "
+            "null denominators, per-route split, red faces, usage)."
+        ),
+    },
+    {
+        "name": "prm_ledger",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_ledger.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("append", "--append"),
+            ("read", "--read"),
+            ("state", "--state"),
+            ("domain", "--domain"),
+            ("ledger", "--ledger"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "append": {"type": "string", "description": "caller-written round record json to append: exactly the eight fields round, rubric_ver, domain, pilot_n (non-negative integer), metrics (json object, finite numbers only), verdict (admitted|not-admitted|pending), actor, batch - any deviation exits 9 before any write; CLI flag --append"},
+                "read": {"type": "boolean", "description": "read ledger rows back, one compact json per line (combine with --domain to filter; zero matches are data, never an error); bare CLI flag --read"},
+                "state": {"type": "boolean", "description": "report {domain, admission_state, last_round} for one domain, where admission_state is the verdict of the last matching row in file order (requires --domain); bare CLI flag --state"},
+                "domain": {"type": "string", "description": "exact domain filter for --read, required with --state; CLI flag --domain"},
+                "ledger": {"type": "string", "description": "ledger path override (default: the in-repo docs/prm-calibration-ledger.jsonl under the repository root); a read or state on an absent ledger exits 9 loud, an append creates missing parent directories; CLI flag --ledger"},
+                "selftest": {"type": "boolean", "description": "run the temporary-fixture vector group in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM calibration ledger face (tools/prm_ledger.py, schema "
+            "rocqwash-prm-ledger/1): the single append/read port of "
+            "docs/prm-calibration-ledger.jsonl, one JSON object per line, "
+            "append-only.  --append validates one caller-written "
+            "calibration-round record (the actor rides every row verbatim "
+            "per the blind-eval law, and the content fingerprint over the "
+            "carrier fields - byte-identical to the tools/exp_port.py "
+            "seen-set contract - keeps a rerun at zero new rows while a "
+            "second provenance channel lands as its own distinct row, so "
+            "cross-channel variance stays visible as a calibration "
+            "metric).  --read lists matching rows (an optional --domain "
+            "narrows; zero matches are data).  --state --domain D reports "
+            "{domain, admission_state, last_round}; recording order is "
+            "the time axis, so a same-round re-verdict resolves to the "
+            "later recording and an unrecorded domain exits 9 (an "
+            "unrecorded state is never invented).  The whole ledger is "
+            "parsed before any write, so a damaged line exits 9 with "
+            "nothing appended (fail loud, never a partial append; "
+            "existing lines are never rewritten).  rc 0 appended / "
+            "duplicate-skip / read or state answered; rc 1 selftest red; "
+            "rc 2 usage; rc 9 missing or corrupt input.  --selftest runs "
+            "the temporary-fixture vector group offline in-process "
+            "(append, rerun idempotence, fingerprint-axis skip, read "
+            "filter, state face, corrupt and invalid inputs, append-only "
+            "prefix, absent ledger, usage)."
+        ),
+    },
+
 ]
 
 TOOLS_BY_NAME = {spec["name"]: spec for spec in TOOL_SPECS}

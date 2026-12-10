@@ -1,0 +1,722 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""prm_ledger.py - PRM calibration ledger for docs/prm-calibration-ledger.jsonl.
+
+Purpose.  Single append/read port of the PRM calibration-round ledger (one
+  JSON object per line, schema rocqwash-prm-ledger/1, append-only).  --append
+  validates a caller-written round record (round/rubric_ver/domain/pilot_n/
+  metrics/verdict(admitted|not-admitted|pending)/actor/batch) and appends
+  exactly one row through the experience-bus port's idempotent seen set, so
+  a rerun writes zero new rows.  --read reads rows back with an optional
+  --domain filter (zero matches are data, never an error); --state --domain D
+  reports {domain, admission_state, last_round} where admission_state is the
+  most recently recorded verdict for the domain.
+
+Interface.  `prm_ledger.py --append P | --read [--domain D] | --state
+  --domain D [--ledger P] | --selftest`.  Exactly one action flag per run.
+
+Dependencies.  Python 3 standard library only; zero network; zero subprocess;
+  plain JSONL with one-process-at-a-time discipline; the fingerprint helper
+  stays byte-identical to tools/exp_port.py (the seen-set key contract).
+
+Evidence.  --selftest on temporary fixtures: happy-path append carrying the
+  actor verbatim, rerun idempotence (zero new rows, bytes hold), the
+  fingerprint-axis skip, the domain read filter with zero-match-as-data, the
+  state face across a newer round and a same-round re-verdict, corrupt
+  record and corrupt ledger fail loud without writing, invalid record fields
+  fail loud (verdict vocabulary, missing/blank actor, unknown keys, bad
+  pilot_n, non-finite metric, null round), append-only prefix hold,
+  absent-ledger read/state loud, nested ledger-directory creation, and the
+  usage face.
+
+Exit-codes.  0 appended / duplicate-skip / read or state answered (matches
+  are data); 1 selftest red; 2 usage error; 9 missing or corrupt input.
+"""
+# Design notes (kept outside the five-field block: annotation-standard
+# budget discipline):
+#
+# Blind-eval law (one) and provenance separation (law two)
+#   The actor is a mandatory record field and rides every row verbatim, so
+#   the ledger always shows which seat claimed a verdict.  The actor also
+#   sits inside the fingerprint carriers: the same measured round judged
+#   through two provenance channels (seat path vs mcp path) appends as two
+#   distinct rows, keeping cross-channel variance visible as a calibration
+#   metric instead of being swallowed by the seen set.  A rerun of the same
+#   record bytes still dedupes on both axes, so idempotence is unchanged.
+#
+# Recording order is the time axis
+#   The ledger is append-only; admission_state for a domain is the verdict
+#   of the last matching row in file order, which also resolves a same-round
+#   re-verdict (the later recording wins).  No timestamps are compared.
+#
+# Strict record shape
+#   Exactly the eight declared fields: all present, no unknown keys, verdict
+#   from the three-word vocabulary, pilot_n a non-negative integer (bools
+#   refused), metrics a JSON object with finite numbers only.  Every other
+#   shape exits 9 before any write (fail loud, never a silent coercion).
+#
+# Ledger resolution
+#   --ledger wins; otherwise the in-repo default
+#   <repo>/docs/prm-calibration-ledger.jsonl (this file lives in tools/).
+#   An append creates the parent directories; a read or state on an absent
+#   ledger exits 9 (loud, no silent empty).
+
+import argparse
+import datetime
+import hashlib
+import json
+import math
+import os
+import shutil
+import sys
+import tempfile
+
+TOOL = "prm_ledger"
+SCHEMA = "rocqwash-prm-ledger/1"
+LEDGER_NAME = "prm-calibration-ledger.jsonl"
+SELFTEST_MARK = "PRM-LEDGER-SELFTEST PASS"
+SEP = "\x1f"
+
+VERDICTS = ("admitted", "not-admitted", "pending")
+RECORD_FIELDS = ("round", "rubric_ver", "domain", "pilot_n", "metrics",
+                 "verdict", "actor", "batch")
+CARRIER_FIELDS = ("round", "rubric_ver", "domain", "pilot_n", "metrics",
+                  "verdict", "actor")
+
+EXIT_OK = 0
+EXIT_SELFTEST = 1
+EXIT_USAGE = 2
+EXIT_INPUT = 9
+
+
+class InputError(Exception):
+    """Raised on an input face this tool cannot judge; callers exit 9."""
+
+
+class CorruptLedger(Exception):
+    """Raised on a ledger line this tool cannot parse; callers exit 9."""
+
+
+def repo_root():
+    """Repository root: the parent of tools/ (this file lives in tools/)."""
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def resolve_ledger(explicit):
+    """--ledger wins, then the in-repo default under docs/."""
+    if explicit:
+        return explicit
+    return os.path.join(repo_root(), "docs", LEDGER_NAME)
+
+
+def canon(obj):
+    """Canonical compact json (sorted keys) - the deterministic line text."""
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+
+
+def fingerprint(tool, points, evidence, batch):
+    """Stable content key over the four carrier fields.
+
+    Byte-identical to the experience-bus port's fingerprint (the seen-set
+    key contract); a divergence here would split the idempotence axis.
+    """
+    payload = SEP.join([tool, points, evidence, batch])
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _check_finite(node, path):
+    """Every number in the metrics object must be finite (NaN is not data)."""
+    if isinstance(node, bool):
+        return
+    if isinstance(node, float) and not math.isfinite(node):
+        raise InputError("metrics carries a non-finite number at %s" % path)
+    if isinstance(node, dict):
+        for key, value in node.items():
+            _check_finite(value, "%s.%s" % (path, key))
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            _check_finite(value, "%s[%d]" % (path, index))
+
+
+def validate_record(rec, source):
+    """Exactly the eight declared fields; every deviation is rc 9."""
+    unknown = sorted(str(key) for key in rec if key not in RECORD_FIELDS)
+    if unknown:
+        raise InputError("round record carries unknown field(s) %s: %s"
+                         % (", ".join(unknown), source))
+    missing = [field for field in RECORD_FIELDS if field not in rec]
+    if missing:
+        raise InputError("round record lacks required field(s) %s: %s"
+                         % (", ".join(missing), source))
+    round_value = rec["round"]
+    if (isinstance(round_value, bool)
+            or not isinstance(round_value, (str, int))
+            or (isinstance(round_value, str) and not round_value.strip())):
+        raise InputError("round needs a non-empty string or integer, got %r"
+                         % (round_value,))
+    for field in ("rubric_ver", "domain", "verdict", "actor", "batch"):
+        value = rec[field]
+        if not isinstance(value, str) or not value.strip():
+            raise InputError("round record field %s needs a non-empty "
+                             "string, got %r" % (field, value))
+    if rec["verdict"] not in VERDICTS:
+        raise InputError("verdict must be one of %s, got %r"
+                         % ("|".join(VERDICTS), rec["verdict"]))
+    pilot_n = rec["pilot_n"]
+    if isinstance(pilot_n, bool) or not isinstance(pilot_n, int) \
+            or pilot_n < 0:
+        raise InputError("pilot_n needs a non-negative integer, got %r"
+                         % (pilot_n,))
+    if not isinstance(rec["metrics"], dict):
+        raise InputError("metrics needs a JSON object, got %r"
+                         % (rec["metrics"],))
+    _check_finite(rec["metrics"], "metrics")
+    return rec
+
+
+def load_record(path):
+    """Read and validate one round record; every failure is loud."""
+    if not os.path.isfile(path):
+        raise InputError("round record not found: %s" % os.path.abspath(path))
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as exc:
+        raise InputError("round record unreadable or not JSON (%s): %s"
+                         % (exc, os.path.abspath(path)))
+    if not isinstance(data, dict):
+        raise InputError("round record must hold a JSON object: %s"
+                         % os.path.abspath(path))
+    return validate_record(data, os.path.abspath(path))
+
+
+def record_points(rec):
+    """One-line English takeaway, deterministic from record content."""
+    return ("round %s on domain %s under %s: pilot_n=%d verdict=%s "
+            "actor=%s metrics=%s"
+            % (rec["round"], rec["domain"], rec["rubric_ver"], rec["pilot_n"],
+               rec["verdict"], rec["actor"], canon(rec["metrics"])))
+
+
+def record_evidence(rec):
+    """Evidence face: the canonical carrier record (fingerprint base)."""
+    return "round-record " + canon({field: rec[field]
+                                    for field in CARRIER_FIELDS})
+
+
+def sanitize_token(value, cap):
+    """Id-safe token: alphanumerics and -._ kept, the rest mapped to '_',
+    capped, never empty."""
+    text = "".join(ch if (ch.isalnum() or ch in "-._") else "_"
+                   for ch in str(value))
+    return text[:cap] or "x"
+
+
+def round_id(rec, fp):
+    """Deterministic entry id: PRM-<domain>-<round>-<fp8>.
+
+    Content-derived, so a rerun of the same record mints the same id and
+    hits the id axis, while a changed carrier (a re-verdict, a second
+    provenance channel) mints a new id and lands as its own append-only row.
+    """
+    return "PRM-%s-%s-%s" % (sanitize_token(rec["domain"], 24),
+                             sanitize_token(rec["round"], 16), fp[:8])
+
+
+def read_ledger(path):
+    """Parse the ledger into entry dicts; loud on damaged lines."""
+    if not os.path.isfile(path):
+        return None
+    entries = []
+    with open(path, "r", encoding="utf-8") as handle:
+        for lineno, raw in enumerate(handle, 1):
+            line = raw.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except ValueError as exc:
+                raise CorruptLedger(
+                    "ledger line %d is not valid JSON (%s): %s"
+                    % (lineno, exc, os.path.abspath(path)))
+            if not isinstance(obj, dict):
+                raise CorruptLedger(
+                    "ledger line %d is not a JSON object: %s"
+                    % (lineno, os.path.abspath(path)))
+            entries.append(obj)
+    return entries
+
+
+def utcnow():
+    """Timezone-aware UTC now (datetime.utcnow is deprecated in 3.12+)."""
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def append_record(ledger_path, rec, out):
+    """Append one row for the round record, seen-set idempotent.
+
+    The whole ledger is parsed before any write, so a damaged line exits 9
+    with nothing appended (fail loud, never a partial append).  Writes go
+    through open(..., "a") only: existing lines are never rewritten.
+    """
+    existing = read_ledger(ledger_path) or []
+    seen_ids = {}
+    seen_fps = {}
+    for entry in existing:
+        eid = entry.get("id")
+        if isinstance(eid, str) and eid:
+            seen_ids.setdefault(eid, entry)
+        mark = entry.get("fingerprint")
+        if isinstance(mark, str) and mark:
+            seen_fps.setdefault(mark, entry)
+
+    fp = fingerprint(TOOL, record_points(rec), record_evidence(rec),
+                     rec["batch"])
+    eid = round_id(rec, fp)
+    appended = 0
+    if eid in seen_ids:
+        out.write("duplicate-skip id=%s axis=id ledger=%s\n"
+                  % (eid, ledger_path))
+    elif fp in seen_fps:
+        out.write("duplicate-skip id=%s axis=fingerprint ledger=%s\n"
+                  % (seen_fps[fp].get("id", "?"), ledger_path))
+    else:
+        entry = {
+            "schema": SCHEMA,
+            "id": eid,
+            "ts": utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "tool": TOOL,
+            "round": rec["round"],
+            "rubric_ver": rec["rubric_ver"],
+            "domain": rec["domain"],
+            "pilot_n": rec["pilot_n"],
+            "metrics": rec["metrics"],
+            "verdict": rec["verdict"],
+            "actor": rec["actor"],
+            "batch": rec["batch"],
+            "fingerprint": fp,
+        }
+        parent = os.path.dirname(os.path.abspath(ledger_path))
+        if parent and not os.path.isdir(parent):
+            os.makedirs(parent, exist_ok=True)
+        with open(ledger_path, "a", encoding="utf-8", newline="\n") as handle:
+            handle.write(canon(entry) + "\n")
+        out.write("appended id=%s ledger=%s\n" % (eid, ledger_path))
+        appended = 1
+    out.write("[PRM-LEDGER] domain=%s round=%s verdict=%s actor=%s "
+              "appended=%d ledger=%s\n"
+              % (rec["domain"], rec["round"], rec["verdict"], rec["actor"],
+                 appended, ledger_path))
+    return EXIT_OK
+
+
+def read_face(ledger_path, domain, out):
+    """Print matching rows, one compact json per line; zero match is data."""
+    entries = read_ledger(ledger_path)
+    if entries is None:
+        raise InputError("ledger not found: %s" % os.path.abspath(ledger_path))
+    picked = [entry for entry in entries
+              if not domain or entry.get("domain") == domain]
+    for entry in picked:
+        out.write(canon(entry) + "\n")
+    out.stderr.write("read: %d/%d entries matched%s (ledger=%s)\n"
+                     % (len(picked), len(entries),
+                        " domain=%s" % domain if domain else "",
+                        ledger_path))
+    return EXIT_OK
+
+
+def state_face(ledger_path, domain, out):
+    """Report {domain, admission_state, last_round} for one domain.
+
+    admission_state is the verdict of the last matching row in file order
+    (recording order is the ledger's time axis; a same-round re-verdict
+    resolves to the later recording).  A domain with no recorded rounds
+    exits 9: an unrecorded state is never invented.
+    """
+    entries = read_ledger(ledger_path)
+    if entries is None:
+        raise InputError("ledger not found: %s" % os.path.abspath(ledger_path))
+    matches = [(ordinal, entry) for ordinal, entry in enumerate(entries, 1)
+               if entry.get("domain") == domain]
+    if not matches:
+        raise InputError("no rounds recorded for domain %r in %s"
+                         % (domain, os.path.abspath(ledger_path)))
+    ordinal, last = matches[-1]
+    verdict = last.get("verdict")
+    if verdict not in VERDICTS:
+        raise CorruptLedger(
+            "ledger entry %d carries verdict %r outside %s"
+            % (ordinal, verdict, "|".join(VERDICTS)))
+    face = {
+        "domain": domain,
+        "admission_state": verdict,
+        "last_round": last.get("round"),
+    }
+    out.write(canon(face) + "\n")
+    return EXIT_OK
+
+
+def run(args, out):
+    """Command body split out for the selftest's in-process vectors."""
+    ledger_path = resolve_ledger(args.ledger)
+    if args.append:
+        rec = load_record(args.append)
+        return append_record(ledger_path, rec, out)
+    if args.read:
+        return read_face(ledger_path, args.domain, out)
+    return state_face(ledger_path, args.domain, out)
+
+
+class Streams:
+    """stdout/stderr indirection so the selftest can capture in-process."""
+
+    def __init__(self, stdout=None, stderr=None):
+        self.stdout = stdout if stdout is not None else sys.stdout
+        self.stderr = stderr if stderr is not None else sys.stderr
+
+    def write(self, text):
+        self.stdout.write(text)
+
+
+def _selftest_vector(argv):
+    """Run one CLI vector in-process; returns (rc, stdout text, stderr text).
+
+    Vectors go through main() (the exp_port _run discipline), so the usage
+    gate is exercised exactly like a real command line.
+    """
+    import io as io_module
+    buf_out = io_module.StringIO()
+    buf_err = io_module.StringIO()
+    saved = (sys.stdout, sys.stderr)
+    sys.stdout, sys.stderr = buf_out, buf_err
+    try:
+        rc = main(argv)
+    except SystemExit as exc:  # usage errors raised by parser.error
+        rc = exc.code if isinstance(exc.code, int) else EXIT_USAGE
+    finally:
+        sys.stdout, sys.stderr = saved
+    return rc, buf_out.getvalue(), buf_err.getvalue()
+
+
+def _write_json(path, payload):
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle)
+
+
+def selftest():
+    """Temporary-fixture vectors; prints SELFTEST PASS, exits 0 on green."""
+    fails = []
+    tmp = tempfile.mkdtemp(prefix="prm_ledger_selftest_")
+    try:
+        work = os.path.join(tmp, "work")
+        os.makedirs(work, exist_ok=True)
+        ledger = os.path.join(work, "prm-calibration-ledger.jsonl")
+        rec = {
+            "round": "R1", "rubric_ver": "R-PRM-1.2", "domain": "repair",
+            "pilot_n": 12,
+            "metrics": {"agreement": 0.83, "false_green": 0.0,
+                        "false_cut": 0.08, "refusal_rate": 0.09},
+            "verdict": "admitted", "actor": "seat-alpha",
+            "batch": "prm-wave-a",
+        }
+        rec_path = os.path.join(work, "round_r1_repair.json")
+        _write_json(rec_path, rec)
+        argv1 = ["--append", rec_path, "--ledger", ledger]
+
+        # V1 happy path: one row appended, actor carried verbatim (law one).
+        rc, out, _ = _selftest_vector(argv1)
+        if rc != 0 or out.count("appended id=") != 1:
+            fails.append("V1 should append 1 row rc=0 (rc=%d out=%r)"
+                         % (rc, out))
+        with open(ledger, "r", encoding="utf-8") as handle:
+            rows = [json.loads(line) for line in handle if line.strip()]
+        if len(rows) != 1:
+            fails.append("V1 ledger should hold 1 row, has %d" % len(rows))
+        else:
+            row = rows[0]
+            if row.get("schema") != SCHEMA:
+                fails.append("V1 schema field wrong: %r" % row.get("schema"))
+            if row.get("actor") != "seat-alpha":
+                fails.append("V1 actor not carried verbatim: %r" % row)
+            if (row.get("verdict"), row.get("domain"),
+                    row.get("pilot_n")) != ("admitted", "repair", 12):
+                fails.append("V1 round fields not persisted: %r" % row)
+            if not str(row.get("id", "")).startswith("PRM-repair-R1-"):
+                fails.append("V1 id shape wrong: %r" % row.get("id"))
+            if not row.get("fingerprint"):
+                fails.append("V1 fingerprint missing: %r" % row)
+
+        # V2 rerun idempotence: zero new rows, bytes hold.
+        before = open(ledger, "rb").read()
+        rc, out, _ = _selftest_vector(argv1)
+        if rc != 0 or out.count("duplicate-skip id=") != 1 \
+                or "axis=id" not in out:
+            fails.append("V2 rerun should duplicate-skip axis=id rc=0 "
+                         "(rc=%d out=%r)" % (rc, out))
+        if open(ledger, "rb").read() != before:
+            fails.append("V2 ledger bytes changed on rerun")
+
+        # V3 fingerprint axis: a pre-seeded foreign id carrying the same
+        # content fingerprint skips on the fingerprint axis, bytes hold.
+        fp = fingerprint(TOOL, record_points(rec), record_evidence(rec),
+                         rec["batch"])
+        fp_ledger = os.path.join(work, "fp-ledger.jsonl")
+        with open(fp_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"schema": SCHEMA, "id": "FOREIGN-1",
+                                "fingerprint": fp}) + "\n")
+        rc, out, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", fp_ledger])
+        if rc != 0 or "axis=fingerprint" not in out or "FOREIGN-1" not in out:
+            fails.append("V3 should skip axis=fingerprint naming FOREIGN-1 "
+                         "(rc=%d out=%r)" % (rc, out))
+        with open(fp_ledger, "r", encoding="utf-8") as handle:
+            if sum(1 for line in handle if line.strip()) != 1:
+                fails.append("V3 fingerprint-axis skip must not append")
+
+        # V4 read filter: --domain narrows; zero match is data, rc 0.
+        rec2 = dict(rec)
+        rec2.update({"domain": "probe", "verdict": "pending",
+                     "actor": "seat-beta", "pilot_n": 7,
+                     "metrics": {"agreement": 0.5}})
+        rec2_path = os.path.join(work, "round_r1_probe.json")
+        _write_json(rec2_path, rec2)
+        rc, _, _ = _selftest_vector(
+            ["--append", rec2_path, "--ledger", ledger])
+        if rc != 0:
+            fails.append("V4 second append should rc=0 (rc=%d)" % rc)
+        rc, out, err = _selftest_vector(["--read", "--ledger", ledger])
+        if rc != 0 or out.count("\n") != 2 or "2/2" not in err:
+            fails.append("V4 read-all should list 2 rows (rc=%d out=%r "
+                         "err=%r)" % (rc, out, err))
+        rc, out, err = _selftest_vector(
+            ["--read", "--domain", "repair", "--ledger", ledger])
+        if rc != 0 or out.count("\n") != 1 or "seat-alpha" not in out \
+                or "1/2" not in err:
+            fails.append("V4 --domain repair should list 1 row (rc=%d "
+                         "out=%r err=%r)" % (rc, out, err))
+        rc, out, err = _selftest_vector(
+            ["--read", "--domain", "no-such", "--ledger", ledger])
+        if rc != 0 or out.strip() != "" or "0/2" not in err:
+            fails.append("V4 zero match should stay rc=0 with no rows "
+                         "(rc=%d out=%r err=%r)" % (rc, out, err))
+
+        # V5 state face: the latest recorded verdict wins, per domain.
+        rc, out, _ = _selftest_vector(
+            ["--state", "--domain", "repair", "--ledger", ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face != {"domain": "repair",
+                               "admission_state": "admitted",
+                               "last_round": "R1"}:
+            fails.append("V5 state face wrong (rc=%d out=%r)" % (rc, out))
+        rec3 = dict(rec)
+        rec3.update({"round": "R2", "verdict": "not-admitted",
+                     "actor": "seat-gamma",
+                     "metrics": {"agreement": 0.61, "false_green": 0.0}})
+        rec3_path = os.path.join(work, "round_r2_repair.json")
+        _write_json(rec3_path, rec3)
+        rc, _, _ = _selftest_vector(
+            ["--append", rec3_path, "--ledger", ledger])
+        if rc != 0:
+            fails.append("V5 R2 append should rc=0 (rc=%d)" % rc)
+        rec4 = dict(rec3)
+        rec4.update({"verdict": "admitted", "actor": "seat-delta",
+                     "metrics": {"agreement": 0.74, "false_green": 0.0}})
+        rec4_path = os.path.join(work, "round_r2_repair_rev2.json")
+        _write_json(rec4_path, rec4)
+        rc, _, _ = _selftest_vector(
+            ["--append", rec4_path, "--ledger", ledger])
+        if rc != 0:
+            fails.append("V5 R2 re-verdict append should rc=0 (rc=%d)" % rc)
+        rc, out, _ = _selftest_vector(
+            ["--state", "--domain", "repair", "--ledger", ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face != {"domain": "repair",
+                               "admission_state": "admitted",
+                               "last_round": "R2"}:
+            fails.append("V5 state after R2/re-verdict wrong (rc=%d "
+                         "out=%r)" % (rc, out))
+
+        # V6 corrupt record: rc 9, and no ledger is created.
+        bad_rec = os.path.join(work, "bad_record.json")
+        with open(bad_rec, "w", encoding="utf-8") as handle:
+            handle.write("not-json{")
+        fresh = os.path.join(work, "fresh", "prm.jsonl")
+        rc, _, _ = _selftest_vector(
+            ["--append", bad_rec, "--ledger", fresh])
+        if rc != EXIT_INPUT or os.path.exists(fresh):
+            fails.append("V6 corrupt record should rc=9 and create nothing "
+                         "(rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--append", os.path.join(work, "absent.json"), "--ledger",
+             fresh])
+        if rc != EXIT_INPUT or os.path.exists(fresh):
+            fails.append("V6 missing record should rc=9 and create nothing "
+                         "(rc=%d)" % rc)
+
+        # V7 invalid record fields: each shape rc 9, nothing appended.
+        rows_before = sum(1 for line in open(ledger, encoding="utf-8")
+                          if line.strip())
+        bad_shapes = [
+            ("bad_verdict", dict(rec, verdict="maybe")),
+            ("missing_actor", {key: value for key, value in rec.items()
+                               if key != "actor"}),
+            ("blank_actor", dict(rec, actor="  ")),
+            ("unknown_key", dict(rec, extra=1)),
+            ("string_pilot_n", dict(rec, pilot_n="12")),
+            ("bool_pilot_n", dict(rec, pilot_n=True)),
+            ("list_metrics", dict(rec, metrics=[1, 2])),
+            ("null_round", dict(rec, round=None)),
+        ]
+        for name, shape in bad_shapes:
+            path_i = os.path.join(work, "bad_%s.json" % name)
+            _write_json(path_i, shape)
+            rc, _, _ = _selftest_vector(
+                ["--append", path_i, "--ledger", ledger])
+            if rc != EXIT_INPUT:
+                fails.append("V7 %s should rc=9 (rc=%d)" % (name, rc))
+        nan_path = os.path.join(work, "bad_nan_metric.json")
+        with open(nan_path, "w", encoding="utf-8") as handle:
+            handle.write('{"round":"R1","rubric_ver":"R-PRM-1.2",'
+                         '"domain":"repair","pilot_n":1,'
+                         '"metrics":{"agreement":NaN},'
+                         '"verdict":"admitted","actor":"a","batch":"b"}')
+        rc, _, _ = _selftest_vector(["--append", nan_path, "--ledger",
+                                     ledger])
+        if rc != EXIT_INPUT:
+            fails.append("V7 nan_metric should rc=9 (rc=%d)" % rc)
+        rows_after = sum(1 for line in open(ledger, encoding="utf-8")
+                         if line.strip())
+        if rows_after != rows_before:
+            fails.append("V7 rejected records must not append rows")
+
+        # V8 corrupt ledger: append/read/state all rc 9, bytes hold.
+        bad_ledger = os.path.join(work, "bad", "prm.jsonl")
+        os.makedirs(os.path.dirname(bad_ledger), exist_ok=True)
+        with open(bad_ledger, "w", encoding="utf-8") as handle:
+            handle.write('{"id": "ok-1", "domain": "repair"}\nnot-json{\n')
+        size_before = open(bad_ledger, "rb").read()
+        rc, _, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", bad_ledger])
+        if rc != EXIT_INPUT:
+            fails.append("V8 corrupt-ledger append should rc=9 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(["--read", "--ledger", bad_ledger])
+        if rc != EXIT_INPUT:
+            fails.append("V8 corrupt-ledger read should rc=9 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--state", "--domain", "repair", "--ledger", bad_ledger])
+        if rc != EXIT_INPUT:
+            fails.append("V8 corrupt-ledger state should rc=9 (rc=%d)" % rc)
+        if open(bad_ledger, "rb").read() != size_before:
+            fails.append("V8 corrupt-ledger append wrote bytes")
+
+        # V9 append-only: a pre-existing row survives byte-identically.
+        pre_ledger = os.path.join(work, "pre-ledger.jsonl")
+        with open(pre_ledger, "w", encoding="utf-8") as handle:
+            handle.write('{"schema": "rocqwash-prm-ledger/1", '
+                         '"id": "PRE-1"}\n')
+        pre_head = open(pre_ledger, "rb").read()
+        rc, _, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", pre_ledger])
+        grown = open(pre_ledger, "rb").read()
+        if rc != 0 or not grown.startswith(pre_head):
+            fails.append("V9 append-only prefix broken (rc=%d)" % rc)
+
+        # V10 absent ledger: read/state exit 9 loud; append creates the tree.
+        absent = os.path.join(work, "absent-dir", "prm.jsonl")
+        rc, _, _ = _selftest_vector(["--read", "--ledger", absent])
+        if rc != EXIT_INPUT:
+            fails.append("V10 absent-ledger read should rc=9 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--state", "--domain", "repair", "--ledger", absent])
+        if rc != EXIT_INPUT:
+            fails.append("V10 absent-ledger state should rc=9 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", absent])
+        if rc != 0 or not os.path.isfile(absent):
+            fails.append("V10 append should create nested dirs (rc=%d)" % rc)
+
+        # V11 usage face: conflicting or missing actions are rc 2.
+        rc, _, _ = _selftest_vector(["--state", "--ledger", ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V11 --state without --domain should rc=2 (rc=%d)"
+                         % rc)
+        rc, _, _ = _selftest_vector(
+            ["--read", "--state", "--ledger", ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V11 conflicting actions should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(["--ledger", ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V11 no action should rc=2 (rc=%d)" % rc)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    if fails:
+        for line in fails:
+            sys.stderr.write("SELFTEST FAIL %s\n" % line)
+        return EXIT_SELFTEST
+    sys.stdout.write("%s (11 vectors)\n" % SELFTEST_MARK)
+    return EXIT_OK
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="prm_ledger.py",
+        description="PRM calibration ledger: append/read/state "
+                    "docs/prm-calibration-ledger.jsonl (schema "
+                    "rocqwash-prm-ledger/1, idempotent seen set, "
+                    "append-only).")
+    parser.add_argument("--append", default="",
+                        help="round record json to append (round, rubric_ver, "
+                             "domain, pilot_n, metrics, verdict "
+                             "admitted|not-admitted|pending, actor, batch)")
+    parser.add_argument("--read", action="store_true",
+                        help="read rows back (optional --domain filter)")
+    parser.add_argument("--state", action="store_true",
+                        help="report {domain, admission_state, last_round} "
+                             "(requires --domain)")
+    parser.add_argument("--domain", default="",
+                        help="read/state: exact domain filter "
+                             "(--state requires it)")
+    parser.add_argument("--ledger", default="", help="ledger path override")
+    parser.add_argument("--selftest", action="store_true",
+                        help="run the temporary-fixture vector group")
+    return parser
+
+
+def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError):
+            pass
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.selftest:
+        if args.append or args.read or args.state or args.domain:
+            parser.error("--selftest takes no run flags")
+        return selftest()
+    actions = [bool(args.append), args.read, args.state]
+    if sum(actions) != 1:
+        parser.error("exactly one of --append P | --read [--domain D] | "
+                     "--state --domain D is required")
+    if args.state and not args.domain:
+        parser.error("--state needs --domain D")
+    try:
+        return run(args, Streams())
+    except (InputError, CorruptLedger) as exc:
+        sys.stderr.write("%s: %s\n" % (TOOL, exc))
+        return EXIT_INPUT
+
+
+if __name__ == "__main__":
+    sys.exit(main())
