@@ -589,6 +589,20 @@ def _face_exp_list(msg_id, arguments):
         "unparsable_entries": unparsable,
         "entries": rows,
     }
+    # 20261210 anti-attractor guidance (client-loop incident): a lookup face
+    # must tell the client when the lookup is FINAL, or a caller can spin on
+    # tag-string variants forever reading "count: 0" as "not found yet".
+    # Zero-count is CONFIRMED ABSENCE for that filter -- the next step is a
+    # write via exp_append (idempotent; re-append returns the existing id),
+    # never another lookup variant.
+    payload["dedup_final"] = True
+    payload["hint"] = (
+        "This lookup result is final data, not a progress signal: "
+        "count=0 confirms absence under the given filter. Do NOT re-list "
+        "with tag variants. If you intend to add an entry, call exp_append "
+        "now -- it is idempotent (a repeat append returns the existing id "
+        "and writes nothing), so pre-append dedup lookups are unnecessary."
+    )
     return _tool_result(
         msg_id,
         _credential_scan_or_refuse(
