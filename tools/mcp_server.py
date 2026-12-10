@@ -1760,6 +1760,11 @@ TOOL_SPECS = [
             ("batch", "--batch"),
             ("actor", "--actor"),
         ),
+        # Schema properties consumed by the dispatcher itself, before the
+        # argv build (declared per spec so the V4 one-to-one law stays
+        # intact: any schema flag without an arg_map row must either be
+        # declared here or the selftest reds it).
+        "server_consumed": ("dedup_tag",),
         "schema": _object_schema(
             {
                 "tool": {"type": "string", "description": "tool name of the entry"},
@@ -5541,6 +5546,14 @@ def _selftest():
     # wire).  A builtin spec carries no argv mapping; its params tuple is
     # the wire face and is pinned the same way (the same sync discipline,
     # expressed per kind; no spec escapes the one-to-one law).
+    # Carve-out (declared per spec, never implicit): a cli/file spec may
+    # name schema properties under "server_consumed" -- dispatcher-level
+    # fields handled before the argv build and intentionally absent from
+    # the child argv (e.g. exp_append's dedup_tag, 20261210 anti-attractor
+    # Plan A).  Such fields are declared, so the drop is not silent: the
+    # sync check still requires arg_map keys + server_consumed keys to
+    # equal the schema key set exactly (and the two sets to be disjoint),
+    # so a genuinely dropped flag stays loud.
     # (Micro-ticket face: this vector pins the expanded vacgen_generate
     # flag table against its schema.)
     for spec in TOOL_SPECS:
@@ -5558,11 +5571,13 @@ def _selftest():
             )
             continue
         arg_keys = sorted(key for key, _flag in spec["arg_map"])
+        consumed = sorted(spec.get("server_consumed", ()))
         schema_keys = sorted(spec["schema"]["properties"])
+        wire_keys = sorted(set(arg_keys) | set(consumed))
         check(
             "V4 arg_map/schema sync {0}".format(name),
-            arg_keys == schema_keys,
-            "arg_map keys {0} != schema properties {1}".format(arg_keys, schema_keys),
+            wire_keys == schema_keys and not set(arg_keys) & set(consumed),
+            "arg_map+server_consumed keys {0} != schema properties {1}".format(wire_keys, schema_keys),
         )
 
     # V5 HTTP-transport dispatcher round trips: the shared body-parse and
