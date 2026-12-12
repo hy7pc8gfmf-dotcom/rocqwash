@@ -39,7 +39,7 @@ Ring lines R2-85..R2-95 (11 tickets) cross-checked against census facts sections
 | feedback silence sixth consecutive empty reading (md5 a00049ba) | S3 desk-reply para + S9.10 + S11 | PASS |
 | halt-condition-3 mature candidate (zero-growth rounds 1+2) | S9.10 + S11 | PASS |
 | QUEUE 112 -> 152 lines md5 607eb99c, R2-65..95 all DONE | S9.9 | PASS (md5/lines/bytes verified); S2 tree line was stale (112) -> gap-fix 5 |
-| 2026/11/22 MCP iron order (call face via MCP, deny never force-opened, write face gated) | S1 user-order appendix + S6.14 + S7.16 | PASS with grounding verified: the order word face exists verbatim on the board at QUEUE.md L134 (ring-9 recast note) and workorder-R2-86-mcp-surface-20261122.md L4/L14; receipts alone do not carry it (zero hits for the term in 18 receipts) - noted, not a gap |
+| 2026/11/22 MCP iron order (call face via MCP, deny never force-opened, write face gated) | S1 user-order appendix + S6.14 + S7.16 | PASS with grounding verified: the order word face exists verbatim on the board at QUEUE.md L134 (ring-9 recast note) and `workorder-R2-86-mcp-surface-20261122.md` L4/L14; receipts alone do not carry it (zero hits for the term in 18 receipts) - noted, not a gap |
 | MCP adjudication four-pack (R-1 three options / vacgen_batch_out relocated / steps 3-6 roster-absent / standing-form switch) | S9.11 (new item) | PASS |
 | work clone detached @69dd18e5 + 4 supply branches; loop clone @76cdbbf 2 behind, dirty 2 | S2 tree + freshness para | PASS (git re-measured, sec.3) |
 
@@ -62,16 +62,16 @@ Files and counts:
 - git (local reads, zero fetch): loop clone HEAD 76cdbbf67b3e == B's claim, origin/main 69dd18e561ceece8, porcelain = 2 M docs faces; work clone detached HEAD 69dd18e561ceece8 == origin/main, porcelain = M docs/b-gate-audit.json + M docs/scheduling-feedback.json + 3 untracked zgx-out files (== R2-95 receipt final-state face); supply branches axiom-audit / r2 / r3 / mcp-expansion-proposals all present.
 - CW-Main clone HEAD == origin/main == 42335f0a; CW-Set clone HEAD e3a90f52 (corroborates B's carried-unchanged faces).
 - Ledger row 29: ts 2026-11-22T11:26:59Z, kind proposal, target docs/mcp.md (matches B's S5 cell); row 28 ts 11:20:00Z; both actor zgx, schema zgx-proposal/1.
-- MANIFEST-return-package-20261120.md mtime 17:53:43 (== B's tail-read face; content backfill state taken from B's receipt, not re-read in full - sec.7).
+- `MANIFEST-return-package-20261120.md` mtime 17:53:43 (== B's tail-read face; content backfill state taken from B's receipt, not re-read in full - sec.7).
 
 GitHub API recheck (ask-named; curl -4, sequential single-flight, /rate_limit probe first; 6 GETs, all HTTP 200, zero failures -> zero NETRED ledger rows per the census/R2-83 all-200 precedent; full GET list in the verify receipt):
-- [2] pulls/31: number 31, state closed, merged True, title "[zgx] mcp expansion proposals: roster rows 28-29 (...)", user live-lumen, created 2026-11-22T12:14:34Z, merged_at 2026-11-22T12:18:38Z, merged_by github-actions[bot], merge_commit_sha f38b0bcc1bf5fef8bee5d9c4270860b1b4d8da88, head 3ccc947bae00 ref supply/zgx/mcp-expansion-proposals-20261122, base a3fcf0c08c21 ref main - every field verbatim == census facts[2] == R2-90 receipt.
+- [2] pulls/31: number 31, state closed, merged True, title "[zgx] mcp expansion proposals: roster rows 28-29 (...)", user live-lumen, created 2026-11-22T12:14:34Z, merged_at 2026-11-22T12:18:38Z, merged_by github-actions[bot], merge_commit_sha f38b0bcc1bf5fef8bee5d9c4270860b1b4d8da88, head 3ccc947bae00 ref `supply/zgx/mcp-expansion-proposals-20261122`, base a3fcf0c08c21 ref main - every field verbatim == census facts[2] == R2-90 receipt.
 - [3] branches/main: tip 69dd18e561ceece8c7b50248e5a8891ac67092e3 == EXPECTED; msg "ci: restore pipeline to the golden #260 form (c147190) ...". Payload quirk note: this agent's branches payload carried a POPULATED parents field (single parent 10da5cba) - the census agent's empty-parents quirk did not reproduce; both observations recorded as-is.
 - [4] pulls?state=all&per_page=100: 26 rows, numbers 2-15,17,18,20,24-32; issue-shape 1/16/19/21/22/23 all absent (6 issues unchanged) - == facts[4] == doc.
-- [5] pulls/32: state OPEN, merged False, user hy7pc8gfmf-dotcom (desk), title "i18n(normfast-loop): mechanical norm cures 20261122 (...)", created 2026-11-22T13:10:01Z, merged_at None, merge_commit_sha FIELD e25b7d28d78150051dd56c63776420a6c60a0744 (anomaly family of #18; doc footnote-worthy face already carried in S3 prose), head 6a64cdd80b74 ref i18n/normfast-loop-20261122, base 76cdbbf67b3e ref main - == facts[5].
+- [5] pulls/32: state OPEN, merged False, user hy7pc8gfmf-dotcom (desk), title `"i18n(normfast-loop): mechanical norm cures 20261122 (...)"`, created 2026-11-22T13:10:01Z, merged_at None, merge_commit_sha FIELD e25b7d28d78150051dd56c63776420a6c60a0744 (anomaly family of #18; doc footnote-worthy face already carried in S3 prose), head 6a64cdd80b74 ref `i18n/normfast-loop-20261122`, base 76cdbbf67b3e ref main - == facts[5].
 - [6] commits/69dd18e5: sha 69dd18e561ceece8, parents [10da5cba42d5] (single parent, console-side CI commit).
 
-New-card md5 spot-check (ask: ls + md5 spot-check): mcp-pilot2-20261122.md a6c16de3edfa5bd88dbefa58386964ae (15818B) and window-readings-20261122.md 5e28450946b6d50551c9b943eef433e7 (19956B) - both == B's five-check values (cross-agent agreement on 2 of 5); mcp-roster51-verify-20261122.md 56ea67150a9bf8d4cbc0890567301772 (this agent's own third check).
+New-card md5 spot-check (ask: ls + md5 spot-check): `mcp-pilot2-20261122.md` a6c16de3edfa5bd88dbefa58386964ae (15818B) and `window-readings-20261122.md` 5e28450946b6d50551c9b943eef433e7 (19956B) - both == B's five-check values (cross-agent agreement on 2 of 5); `mcp-roster51-verify-20261122.md` 56ea67150a9bf8d4cbc0890567301772 (this agent's own third check).
 
 ## 4. Path probes (ask item 3: section-8 new links, test -e each)
 
@@ -87,7 +87,7 @@ New-card md5 spot-check (ask: ls + md5 spot-check): mcp-pilot2-20261122.md a6c16
 2. S2 tree QUEUE line: 112 lines / R2-79..82 -> 152 lines / md5 607eb99c / R2-65..95 all DONE (S9.9 was already new; the topology line was missed by B).
 3. S2 + S8 driver scripts: 34 -> 47 (ls|wc first-hand; ring r86..r95 drivers present on board).
 4. S8 ledger line: 27 -> 29 rows (+ rows 28-29 RECEIVED note).
-5. S5 table header: "current (2026-11-22 v8.2)" -> v8.3 wording.
+5. S5 table header: `"current (2026-11-22 v8.2)"` -> v8.3 wording.
 6. S5 receipts row: 115 -> 117 with full composition (R2-84 x2 + rings 17 + census/revise/verify x3) and revise-receipt byte face (15561B 23:37).
 7. S5 return-package row: 219 -> 220 (this card lands) + root 80->81 + cross-agent md5 note.
 8. S5 MCP card-family row: appended the three missing terminal faces from census facts sec.4 - partition X19+Y16+Z5+deny7+W4=51 closure (both partitions agree; vacgen_coq_generate into X via measured rc2 usage-error), W4 four faces terminal SKIP (schemas byte-equal 50->51, no selftest prop, W cannot collapse to Y, DEV-3 no synthetic inputs), render face @69dd18e5 = tools 70 (+2 via caaf920, render==census-tools.json 70==70 guard) + wire tools/list recount at 69dd18e5 NOT run (registered not-run).
