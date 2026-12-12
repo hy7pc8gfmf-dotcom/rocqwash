@@ -589,7 +589,24 @@ run_tool() {  # $1=tool  $2=target-script (relative to ROOT)  rest=args passthro
   if [ "$#" -eq 0 ]; then
     hint_for "$tool" >&2
   fi
-  exec python3 "$script" "$@"
+  # Interpreter fallback chain (20261212; same form as tests/run_tests.sh): when
+  # ROCWASH_PY is unset, probe the candidates in order and keep the first that
+  # actually runs.  The Windows Store python3 alias silently exits rc=49 on some
+  # hosts; "python" and "py" are the working fallbacks there.
+  PY=${ROCWASH_PY:-}
+  if [ -z "$PY" ]; then
+    for cand in python3 python py; do
+      if "$cand" -c "import sys" >/dev/null 2>&1; then
+        PY="$cand"
+        break
+      fi
+    done
+  fi
+  if [ -z "$PY" ] || ! "$PY" -c "import sys" >/dev/null 2>&1; then
+    echo "FAIL-LOUD: PY=$PY does not run on this host (store alias or broken shim?) - set ROCQWASH_PY=<a working python> and retry" >&2
+    exit 49
+  fi
+  exec "$PY" "$script" "$@"
 }
 
 case "${1:-}" in

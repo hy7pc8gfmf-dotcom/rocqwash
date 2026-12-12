@@ -1,4 +1,4 @@
-# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 92 routes over 90 tools)
+# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 92 routes over 95 tools)
 
 > **Language versions:** this file is the English-first version of the quick
 > reference. The original Chinese full text is preserved verbatim in
