@@ -2,33 +2,33 @@
 # -*- coding: utf-8 -*-
 """chain_graph.py - merge probe ledgers into a chain-root graph and a top list (rocqwash tools/).
 
-Purpose.  Merges N probe ledgers (argv order = merge order; the
-  `rocqwash-probe-ledger/1` "records" shell from `probe_engine` and the bare
-  {name: record} dict form are both accepted) and emits: (1) the union merge
-  - later batches override earlier records on duplicate keys, every record
-  accumulating its full `batches` label history (label = file name minus
-  .json, duplicates suffixed numerically); (2) missing-library extraction -
-  the record's `missing` field when present, else the regex
-  unable-to-locate/cannot-find over the `red` text; (3) the chain-root graph
-  - rc=1 records grouped by missing library, each root carrying a `self`
-  block with its own merged-ledger rc/verdict (the three-way contract sits
-  on build_graph); (4) the top list - dependents descending, ties by
-  library name, markdown plus json.
+Purpose.  Merges N probe ledgers (argv order = merge order) and emits:
+  (1) the union merge - later batches override earlier records, each record
+  accumulating its `batches` label history (label = file name minus .json);
+  (2) missing-library extraction - `missing` when present, else the
+  unable-to-locate/cannot-find regex over `red`; (3) the chain-root graph -
+  rc=1 records grouped by missing library, each root carrying its `self`
+  washability block; (4) the top list - dependents descending, md + json.
 
-Interface.  python3 tools/chain_graph.py LEDGER1.json [...] [--json P]
-  [--md P] [--top N] | --selftest.  Graph schema rocqwash-chain-graph/1;
-  routed as `chain` in the cw.sh table; zero hardcoded paths, zero network;
-  output deterministic (sorted iteration plus sort_keys), reruns
-  byte-identical.
+Ledger forms.  Two input forms, keyed on shape: (1) the
+  rocqwash-probe-ledger/1 records shell {"schema": ..., "records":
+  {name: record}} from probe_engine (loader keys on the "records"
+  object; schema value unchecked); (2) the bare {name: record} dict.
+  Every record is a JSON object carrying rc (int probe exit code: 0
+  pass, 1 red), verdict (carried through), missing (library name when
+  known; wins over the red scan) and red (raw red text, regex-scanned
+  when `missing` is absent); the merge adds `batches`.  Any other
+  shape or field type fails loud with a typed contract error naming
+  the failed check (exit 1), never a bare "dictionary update sequence
+  element" ValueError from dict().
 
-Dependencies.  Python 3 standard library only; every ledger path parameterized.
-
-Evidence.  --selftest frozen vectors on temporary synthetic ledgers (zero
-  real-repo touches, zero network); suite tests/test_chain_graph.py
-  (seven sections).
-
-Exit-codes.  0 = graph emitted (the rc1 count is data, not a tool failure,
-  reported on stdout); 2 = usage error; 9 = any input ledger missing.
+Interface.  python3 tools/chain_graph.py LEDGER1.json [...] [--json P] [--md P]
+  [--top N] | --selftest.  Schema rocqwash-chain-graph/1; routed as `chain`
+  in cw.sh; zero hardcoded paths, zero network; reruns byte-identical.
+Dependencies.  Python 3 stdlib only; every ledger path parameterized.
+Evidence.  --selftest frozen vectors on synthetic temp ledgers; suite tests/test_chain_graph.py.
+Exit-codes.  0 = graph emitted (rc1 count is data, not a tool failure); 1 =
+  typed contract violation (check named, fail-loud); 2 = usage; 9 = ledger missing.
 """
 import argparse
 import io
@@ -44,17 +44,73 @@ MISSING_LIB_RE = re.compile(r"(?:unable to locate library|cannot find library)"
                             r"\s+\|?\s*([A-Za-z0-9_']+)", re.IGNORECASE)
 
 
+class LedgerContractError(ValueError):
+    """Typed probe-ledger contract violation (fail-loud): the message names
+    the failed check, both accepted ledger forms and the record fields, so
+    a malformed ledger never surfaces as a bare "dictionary update sequence
+    element" ValueError from dict()."""
+
+
+def ledger_error(check, path, detail):
+    """Build the typed contract error (every message carries the failed
+    check, both ledger forms and the record fields)."""
+    return LedgerContractError(
+        "ledger contract violation (check=%s) in %s: %s; accepted ledger "
+        "forms: (1) rocqwash-probe-ledger/1 records shell "
+        "{\"schema\": ..., \"records\": {name: record}} or (2) bare "
+        "{name: record} dict; record fields: rc/verdict/missing/red"
+        % (check, path, detail))
+
+
 def load_ledger(path):
-    """Probe ledger -> {name: record} (accepts both the `probe_engine`
-    records shell and the bare dict form)."""
-    with io.open(path, "r", encoding="utf-8") as fh:
-        d = json.load(fh)
-    if isinstance(d, dict) and isinstance(d.get("records"), dict):
-        return d["records"]
-    if isinstance(d, dict):
-        return d
-    raise ValueError("unrecognized ledger shape (neither a records shell "
-                     "nor a bare dict): %s" % path)
+    """Probe ledger -> {name: record}.  Accepts both ledger forms, keyed on
+    shape: the rocqwash-probe-ledger/1 records shell {"records": {name:
+    record}} (the schema value is not checked) and the bare {name: record}
+    dict.  Anything else raises a typed contract error naming the failed
+    check."""
+    try:
+        with io.open(path, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+    except json.JSONDecodeError as e:
+        raise ledger_error("json-parse", path, "not parsable JSON (%s)" % e)
+    except UnicodeDecodeError as e:
+        raise ledger_error("file-decode", path, "not valid UTF-8 (%s)" % e)
+    if not isinstance(d, dict):
+        raise ledger_error("top-level-shape", path,
+                           "top level is %s, not a JSON object"
+                           % type(d).__name__)
+    if "records" in d:
+        if not isinstance(d["records"], dict):
+            raise ledger_error("records-shell-shape", path,
+                               "records is %s, not a JSON object"
+                               % type(d["records"]).__name__)
+        recs = d["records"]
+    else:
+        recs = d
+    _check_records(path, recs)
+    return recs
+
+
+def _check_records(path, recs):
+    """Record-level contract checks (fail-loud, typed): every record must be
+    a JSON object and the fields the graph build relies on must carry the
+    expected types (rc int; missing/red string when present and not null) -
+    this kills the bare dict() failure family and the silent string-rc
+    misgrouping."""
+    for k, v in recs.items():
+        if not isinstance(v, dict):
+            raise ledger_error("record-object", path,
+                               "record %r is %s, not a JSON object"
+                               % (k, type(v).__name__))
+        if "rc" in v and not isinstance(v["rc"], int):
+            raise ledger_error("record-fields", path,
+                               "record %r field rc is %r, expected int"
+                               % (k, v["rc"]))
+        for f in ("missing", "red"):
+            if f in v and v[f] is not None and not isinstance(v[f], str):
+                raise ledger_error("record-fields", path,
+                                   "record %r field %s is %s, expected "
+                                   "string" % (k, f, type(v[f]).__name__))
 
 
 def merge_ledgers(paths):
@@ -178,7 +234,7 @@ def selftest():
     """Frozen vector set (temporary synthetic ledgers; zero real-repo
     touches, zero network): union override, batches accumulation,
     missing-library grouping, three-way self washability, top-list
-    determinism, CLI four codes."""
+    determinism, CLI four codes, typed bad-input contract."""
     import shutil
     import tempfile
 
@@ -248,9 +304,49 @@ def selftest():
         assert p.returncode == 2, "missing ledgers should exit 2, got %d" % p.returncode
         p = run([os.path.join(tmp, "nope.json")])
         assert p.returncode == 9, "missing ledger file should exit 9, got %d" % p.returncode
+        # typed bad-input contract: every malformed ledger shape fails loud
+        # (exit 1) naming the failed check, both accepted ledger forms and
+        # the record fields - the bare dict() "dictionary update sequence
+        # element" failure family is dead
+        needles = ("rocqwash-probe-ledger/1 records shell",
+                   "{name: record} dict", "rc/verdict/missing/red")
+
+        def check_bad(name, payload, want_check):
+            bad = os.path.join(tmp, name)
+            with io.open(bad, "w", encoding="utf-8") as fh:
+                if isinstance(payload, str):
+                    fh.write(payload)
+                else:
+                    json.dump(payload, fh)
+            p = run([bad])
+            assert p.returncode == 1, \
+                "%s should exit 1, got %d" % (name, p.returncode)
+            assert "check=%s" % want_check in p.stdout, \
+                "%s message missing check=%s: %s" % (name, want_check, p.stdout)
+            for needle in needles:
+                assert needle in p.stdout, \
+                    "%s message missing %r: %s" % (name, needle, p.stdout)
+
+        check_bad("bad_top.json", ["not", "a", "dict"], "top-level-shape")
+        check_bad("bad_shell.json", {"records": ["not", "a", "dict"]},
+                  "records-shell-shape")
+        check_bad("bad_rec.json", {"LibZ": ["Unable to locate library | LibQ"]},
+                  "record-object")
+        check_bad("bad_field.json",
+                  {"LibZ": {"file": "LibZ", "rc": "1", "red": 5}},
+                  "record-fields")
+        check_bad("bad_json.json", "{not json", "json-parse")
+        # non-UTF-8 ledger bytes decode-fail loud under the same contract
+        bad_enc = os.path.join(tmp, "bad_enc.json")
+        with io.open(bad_enc, "wb") as fh:
+            fh.write(u'{"LibZ": {"file": "LibZ", "rc": 0, "red": "\u4e2d\u6587"}}'
+                     .encode("gbk"))
+        p = run([bad_enc])
+        assert p.returncode == 1 and "check=file-decode" in p.stdout, p.stdout
         print("CHAIN-GRAPH-SELFTEST PASS: union-override/batches-accumulation/"
               "chain-root-grouping/self-washability-three-way/deterministic-"
-              "byte-stability/cli-four-codes six checks pass")
+              "byte-stability/cli-four-codes/typed-bad-input-contract seven "
+              "checks pass")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -289,7 +385,11 @@ def main():
             print("FAIL-LOUD: ledger missing: %s" % pth, file=sys.stderr)
             sys.exit(9)
 
-    merged, labels = merge_ledgers(args.ledgers)
+    try:
+        merged, labels = merge_ledgers(args.ledgers)
+    except LedgerContractError as e:
+        print("FAIL-LOUD: %s" % e, file=sys.stderr)
+        sys.exit(1)
     libs, stats, rc1_missing = build_graph(merged)
 
     print("=== CHAIN-GRAPH MERGE ===")

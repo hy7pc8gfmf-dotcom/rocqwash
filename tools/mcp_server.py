@@ -573,9 +573,9 @@ def _face_skills_get(msg_id, arguments):
 
 
 def _face_exp_list(msg_id, arguments):
-    """exp_list: index-level experience card rows with the optional tag
-    and type filters (both optional, AND-composed); a zero-count result
-    is a legal outcome, never an error."""
+    """exp_list: index-level experience card rows with the optional tag,
+    type and batch filters (all optional, AND-composed); a zero-count
+    result is a legal outcome, never an error."""
     global _EXP_LOOP_STREAK
     with _EXP_LOOP_LOCK:
         if _EXP_LOOP_STREAK >= EXP_LOOP_LOCK_AT:
@@ -593,6 +593,7 @@ def _face_exp_list(msg_id, arguments):
         return err
     tag = arguments.get("tag")
     ctype = arguments.get("type")
+    batch = arguments.get("batch")
     rows = []
     unparsable = 0
     for entry in entries:
@@ -603,12 +604,20 @@ def _face_exp_list(msg_id, arguments):
             continue
         if ctype is not None and entry.get("type") != ctype:
             continue
+        if batch is not None and entry.get("batch") != batch:
+            continue
         rows.append(entry)
+    filters = {"tag": tag, "type": ctype}
+    if batch is not None:
+        # The batch key joins the filters report only when the filter is
+        # supplied: the without-parameter payload stays byte-identical to
+        # the standing contract (the probe4i vector pins the exact dict).
+        filters["batch"] = batch
     payload = {
         "schema": "rocqwash-exp-list/1",
         "count": len(rows),
         "total": len(entries),
-        "filters": {"tag": tag, "type": ctype},
+        "filters": filters,
         "unparsable_entries": unparsable,
         "entries": rows,
     }
@@ -3961,12 +3970,13 @@ TOOL_SPECS = [
         "net_gated": False,
         "fixed_args": [],
         "arg_map": (),
-        "params": ("tag", "type"),
+        "params": ("tag", "type", "batch"),
         "handler": _face_exp_list,
         "schema": _object_schema(
             {
                 "tag": {"type": "string", "description": "optional filter: a card matches when this tag is in its tags list"},
                 "type": {"type": "string", "description": "optional filter: exact match on the card type field"},
+                "batch": {"type": "string", "description": "optional filter: exact match on the card batch field"},
             }
         ),
         "description": (
@@ -3975,8 +3985,9 @@ TOOL_SPECS = [
             "entry shape verbatim: id, titles, tags, type, status, updated, "
             "path), never a card body; the full card text rides exp_get.  "
             "Optional filters: tag (a card matches when the tag is in its "
-            "tags list) and type (exact match on the card type); both "
-            "optional, AND-composed, a zero-count result is a legal "
+            "tags list), type (exact match on the card type), and batch "
+            "(exact match on the card batch field); all three optional, "
+            "AND-composed, a zero-count result is a legal "
             "outcome.  Zero network, zero writes, ungated; the payload "
             "passes the serve-time credential scan (a hit is the typed "
             "CREDENTIAL-SCAN-REFUSAL error result)."

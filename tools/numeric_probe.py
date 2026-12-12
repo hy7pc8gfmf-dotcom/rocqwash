@@ -4,33 +4,49 @@
 numerical verifications (the CP1989-style stdlib exact gate face).
 
 Purpose.  Reads a claim file (JSON array; rows carry id, kind, statement,
-  the discriminating field left|interval|target, source_anchor) and
-  mechanically re-verifies each claim with Fraction exact arithmetic:
-  rational-bound executes A < B / A <= B / A = B; interval-containment
-  executes x in [lo, hi]; transcendental-plan (zeta/theta/psi/ln) emits a
-  bound-discipline verification plan and returns PLANNED (the honest
-  plan-only face, never a fabricated numeric verdict).  Entries parse to
-  closed rational intervals: "p/q" an exact point; a decimal with d
-  written fraction digits carries value +/- 10^-d/2 (explicit precision
-  k overrides d; a bare integer is exact).  Numbers that fail to parse
-  land honest UNPARSED rows.  Verdicts PASS / FAIL / PLANNED / UNPARSED;
-  one JSON report line, every top-level key but schema and scan_face
-  wrapped {"value", "basis"}, scan_face stating coverage and blind spots
-  (the tree_audit shape).
+  source_anchor plus the kind's discriminating fields: rational-bound
+  carries left/right/op; interval-containment carries interval, an
+  object with exactly the keys x/lo/hi; transcendental-plan carries
+  target) and mechanically re-verifies each claim with Fraction exact
+  arithmetic: rational-bound executes A < B / A <= B / A = B / A > B /
+  A >= B under the declared operator table (<, <=, =, >, >=; word
+  aliases lt, le, eq, gt, ge, ==; > and >= are the direct spellings of
+  the reversed comparison, which keeps parsing as <= with the sides
+  swapped); interval-containment executes x in [lo, hi];
+  transcendental-plan (zeta/theta/psi/ln) emits a bound-discipline
+  verification plan and returns PLANNED (the honest plan-only face,
+  never a fabricated numeric verdict).  Entries parse to closed rational
+  intervals: "p/q" an exact point; a decimal with d written fraction
+  digits carries value +/- 10^-d/2 (explicit precision k overrides d; a
+  bare integer is exact).  Numbers that fail to parse land honest
+  UNPARSED rows.  Verdicts PASS / FAIL / PLANNED / UNPARSED; one JSON
+  report line, every top-level key but schema and scan_face wrapped
+  {"value", "basis"}, scan_face stating coverage and blind spots (the
+  tree_audit shape).  --ledger-out PATH additionally writes the report
+  rows as a rocqwash-probe-ledger/1 records shell, the shape the
+  chain_graph face consumes: one record per claim keyed by row id
+  (duplicate ids take a numeric suffix in file order), each record
+  carrying rc (0 for a PASS/PLANNED row, 1 for a FAIL/UNPARSED row),
+  verdict (verbatim), missing (the missing-field name captured from an
+  UNPARSED basis, else null) and red (the row basis for a red row, else
+  the empty string).
 Interface.  python -I tools/numeric_probe.py --claim CLAIMS.json [--out
-  OUT.json] | --selftest.  rc 0 iff no FAIL and no UNPARSED row; rc 1
-  names every red row id on stderr (fail loud); rc 2 usage (missing
-  --claim, flag conflicts, unreadable path).
-Dependencies.  Python 3 stdlib only (argparse, fractions, json, os, re,
-  shutil, sys, tempfile); zero floats, zero subprocess, zero network; zero
-  writes beyond the caller-named --out.
-Evidence.  --selftest runs the frozen 42-vector group in-process on synthetic
-  claim files (parse, executed comparison, interval, plan, UNPARSED, shape
-  and rc faces) and prints "[SELFTEST] numeric_probe green: 42 vector(s), 0 fail".
-Exit-codes.  0 green; 1 red (selftest red, FAIL/UNPARSED rows, --out write failure); 2 usage.
+  OUT.json] [--ledger-out LEDGER.json] | --selftest.  rc 0 iff no FAIL
+  and no UNPARSED row; rc 1 names every red row id on stderr (fail
+  loud) and also covers an --out/--ledger-out write failure; rc 2 usage
+  (missing --claim, flag conflicts, unreadable path).
+Dependencies.  Python 3 stdlib only (argparse, fractions, io, json, os,
+  re, shutil, sys, tempfile); zero floats, zero subprocess, zero
+  network; zero writes beyond the caller-named --out/--ledger-out.
+Evidence.  --selftest runs the frozen 53-vector group in-process on
+  synthetic claim files (parse, executed comparison, interval, plan,
+  UNPARSED, ledger-shell, shape and rc faces) and prints "[SELFTEST]
+  numeric_probe green: 53 vector(s), 0 fail".
+Exit-codes.  0 green; 1 red (selftest red, FAIL/UNPARSED rows, --out or --ledger-out write failure); 2 usage.
 """
 
 import argparse
+import io
 import json
 import os
 import re
@@ -41,6 +57,7 @@ from fractions import Fraction
 
 TOOL = "numeric_probe"
 REPORT_SCHEMA = "rocqwash-numeric-probe/1"
+LEDGER_SCHEMA = "rocqwash-probe-ledger/1"
 V_PASS = "PASS"
 V_FAIL = "FAIL"
 V_PLAN = "PLANNED"
@@ -48,13 +65,18 @@ V_UNPARSED = "UNPARSED"
 K_RB = "rational-bound"
 K_IC = "interval-containment"
 K_TP = "transcendental-plan"
-# The frozen selftest vector (the CP1989 exact-gate precedent: the vector
-# count itself is frozen; a 43rd vector turns the selftest red).
-SELFTEST_VECTOR_COUNT = 42
+# The frozen selftest vector count (the CP1989 exact-gate precedent: the
+# count itself is a frozen vector; drift in either direction turns the
+# selftest red).
+SELFTEST_VECTOR_COUNT = 53
 
-# Accepted operator spellings, mapped onto the three executed comparison
-# faces.  Anything outside this table is an UNPARSED row, never a guess.
+# Accepted operator spellings, mapped onto the executed comparison keys.
+# ">" and ">=" are the direct spellings of the reversed comparison (the
+# z1 precedent wrote that comparison as <= with the sides swapped; that
+# flipped-argument form keeps parsing unchanged).  Anything outside this
+# table is an UNPARSED row, never a guess.
 OPS = {"<": "lt", "lt": "lt", "<=": "le", "le": "le",
+       ">": "gt", "gt": "gt", ">=": "ge", "ge": "ge",
        "=": "eq", "==": "eq", "eq": "eq"}
 
 # Entry grammar (declared face): a fraction "p/q" (denominator nonzero) is
@@ -215,7 +237,13 @@ def parse_entry(entry):
 
 
 def execute_cmp(lo_a, hi_a, lo_b, hi_b, op_key):
-    """Execute one exact comparison of the two entry bands; no floats."""
+    """Execute one exact comparison of the two entry bands; no floats.
+
+    gt/ge mirror lt/le with the band roles kept in place: a strict > is
+    certified only when lo(A) clears hi(B) with a positive gap (touching
+    bands stay red, exactly as strict < refuses them), and >= accepts
+    the touching case exactly as <= does.
+    """
     if op_key == "lt":
         ok = hi_a < lo_b
         cmp_basis = "executed hi(A)=%s < lo(B)=%s -> %s" % (hi_a, lo_b,
@@ -223,6 +251,14 @@ def execute_cmp(lo_a, hi_a, lo_b, hi_b, op_key):
     elif op_key == "le":
         ok = hi_a <= lo_b
         cmp_basis = "executed hi(A)=%s <= lo(B)=%s -> %s" % (hi_a, lo_b,
+                                                             str(ok).lower())
+    elif op_key == "gt":
+        ok = lo_a > hi_b
+        cmp_basis = "executed lo(A)=%s > hi(B)=%s -> %s" % (lo_a, hi_b,
+                                                            str(ok).lower())
+    elif op_key == "ge":
+        ok = lo_a >= hi_b
+        cmp_basis = "executed lo(A)=%s >= hi(B)=%s -> %s" % (lo_a, hi_b,
                                                              str(ok).lower())
     else:  # eq: exact-point equality only; banded entries cannot certify it
         ok = (lo_a == hi_a == lo_b == hi_b)
@@ -314,7 +350,8 @@ def probe_row(index, item):
         if not isinstance(op_raw, str) or op_raw not in OPS:
             return _unparsed(rid, kind, statement, anchor,
                              "operator not in the declared table "
-                             "(<, <=, =, lt, le, eq, ==): %r" % (op_raw,))
+                             "(<, <=, =, >, >=, lt, le, eq, gt, ge, ==): %r"
+                             % (op_raw,))
         lo_a, hi_a, basis_a, err = parse_entry(item["left"])
         if err:
             return _unparsed(rid, kind, statement, anchor, "left: %s" % err)
@@ -414,7 +451,8 @@ SCAN_FACE = {
         "a re-run over the same claim file is field-for-field equal "
         "(deterministic exact arithmetic); a same-claims cross-check by "
         "any independent exact-rational comparator must agree row for row; "
-        "the --selftest 42-vector group is the offline behavioral witness"),
+        "the --selftest frozen vector group (53 vectors) is the offline "
+        "behavioral witness"),
 }
 
 
@@ -467,6 +505,63 @@ def run_probe(claim_path):
     return report, rc, red_ids
 
 
+MISSING_FIELD_RE = re.compile(r"missing field '([^']+)'")
+
+
+def build_ledger(rows):
+    """Render the report rows as a rocqwash-probe-ledger/1 records shell.
+
+    This is the shell the chain_graph face consumes (a records dict keyed
+    by name; chain_graph reads the rc, verdict, missing and red fields of
+    each record and accumulates its own batches history).  The claim-to-
+    record mapping, declared here because the probe is not a compile
+    probe:
+
+      rc       0 for a PASS or PLANNED row (nothing red), 1 for a FAIL or
+               UNPARSED row (the chain_graph washable = rc==0 shape),
+      verdict  the row verdict verbatim (PASS/FAIL/PLANNED/UNPARSED),
+      missing  the missing-field name captured from an UNPARSED basis
+               (the missing-library slot of a compile-probe record),
+               null when the row names no missing field,
+      red      the row basis (the executed comparison or the parse
+               reason) for a red row, the empty string otherwise (the
+               text slot chain_graph runs its missing-library regex over).
+
+    Duplicate row ids cannot share one records key (the shell is a
+    dict): the later row takes a numeric suffix in file order (id2,
+    id3, ...), the same label-collision rule the chain_graph merge
+    applies to batch labels.
+    """
+    records = {}
+    seen = {}
+    for row in rows:
+        rid = row["id"]
+        if rid in records:
+            seen[rid] = seen.get(rid, 1) + 1
+            rid = "%s%d" % (rid, seen[rid])
+        verdict = row["verdict"]
+        red_row = verdict in (V_FAIL, V_UNPARSED)
+        red_text = row["basis"] if red_row else ""
+        m = MISSING_FIELD_RE.search(red_text) if red_row else None
+        records[rid] = {
+            "rc": 1 if red_row else 0,
+            "verdict": verdict,
+            "missing": m.group(1) if m else None,
+            "red": red_text,
+        }
+    return {
+        "schema": LEDGER_SCHEMA,
+        "n_records": len(records),
+        "n_pass": sum(1 for r in records.values() if r["verdict"] == V_PASS),
+        "n_fail": sum(1 for r in records.values() if r["verdict"] == V_FAIL),
+        "n_planned": sum(1 for r in records.values()
+                         if r["verdict"] == V_PLAN),
+        "n_unparsed": sum(1 for r in records.values()
+                          if r["verdict"] == V_UNPARSED),
+        "records": records,
+    }
+
+
 def _emit_json(payload):
     """One UTF-8 JSON line on stdout, console-encoder independent."""
     sys.stdout.buffer.write(
@@ -477,12 +572,12 @@ def _emit_json(payload):
 # --------------------------------------------------------------- selftest
 
 def _selftest():
-    """Run the frozen 42-vector group in-process; return 0 green or 1 red.
+    """Run the frozen 53-vector group in-process; return 0 green or 1 red.
 
     Zero network, zero subprocess, zero repository writes: the vectors run
     against synthetic claim files in a system temporary directory and
     against the parse/plan/execute functions directly.  The vector count
-    is itself a frozen vector: a count other than 42 is a red.
+    is itself a frozen vector: any other count is a red.
     """
     failures = []
     passed = []
@@ -589,13 +684,63 @@ def _selftest():
               and "executed exact-point equality A=[627/200, 629/200] "
                   "B=[627/200, 629/200] -> false" in rows[1]["basis"])
         path = write_claims("rb8.json", [
-            {"id": "rb8", "kind": K_RB, "left": "1", "op": ">",
+            {"id": "rb8", "kind": K_RB, "left": "1", "op": "<>",
              "right": "0"}])
         report, rc, red = run_probe(path)
         row = report["claims"]["value"][0]
         check("R8 unknown-op-unparsed",
               row["verdict"] == V_UNPARSED
               and "operator not in the declared table" in row["basis"])
+        path = write_claims("rb9.json", [
+            {"id": "rb9", "kind": K_RB, "left": "1/2", "op": ">",
+             "right": "1/3"}])
+        report, rc, red = run_probe(path)
+        row = report["claims"]["value"][0]
+        check("R9 gt-pass", rc == 0 and red == []
+              and row["verdict"] == V_PASS
+              and "executed lo(A)=1/2 > hi(B)=1/3 -> true" in row["basis"])
+        path = write_claims("rb1011.json", [
+            {"id": "rb10", "kind": K_RB, "left": "1/2", "op": ">",
+             "right": "1/2"},
+            {"id": "rb11", "kind": K_RB, "left": "0.7", "op": ">",
+             "right": "2/3"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("R10 gt-fail-touch-and-band",
+              rc == 1 and red == ["rb10", "rb11"]
+              and rows[0]["verdict"] == V_FAIL
+              and "executed lo(A)=1/2 > hi(B)=1/2 -> false"
+                  in rows[0]["basis"]
+              and rows[1]["verdict"] == V_FAIL
+              and "executed lo(A)=13/20 > hi(B)=2/3 -> false"
+                  in rows[1]["basis"])
+        path = write_claims("rb1213.json", [
+            {"id": "rb12", "kind": K_RB, "left": "1/2", "op": ">=",
+             "right": "1/2"},
+            {"id": "rb13", "kind": K_RB, "left": "1/3", "op": ">=",
+             "right": "1/2"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("R11 ge-pass-and-fail",
+              rc == 1 and red == ["rb13"]
+              and rows[0]["verdict"] == V_PASS
+              and "executed lo(A)=1/2 >= hi(B)=1/2 -> true"
+                  in rows[0]["basis"]
+              and rows[1]["verdict"] == V_FAIL
+              and "executed lo(A)=1/3 >= hi(B)=1/2 -> false"
+                  in rows[1]["basis"])
+        path = write_claims("rb1415.json", [
+            {"id": "rb14", "kind": K_RB, "left": "2", "op": "gt",
+             "right": "1"},
+            {"id": "rb15", "kind": K_RB, "left": "1", "op": "ge",
+             "right": "1"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("R12 gt-ge-word-aliases",
+              rc == 0 and rows[0]["verdict"] == V_PASS
+              and rows[1]["verdict"] == V_PASS
+              and "executed lo(A)=2 > hi(B)=1 -> true" in rows[0]["basis"]
+              and "executed lo(A)=1 >= hi(B)=1 -> true" in rows[1]["basis"])
 
         # ---- group I: interval-containment faces (6 vectors) ------------
         path = write_claims("iv.json", [
@@ -744,10 +889,79 @@ def _selftest():
         check("E3 usage-faces",
               main(["--claim", os.path.join(tmp, "missing.json")]) == 2
               and main(["--selftest", "--claim", path]) == 2)
+
+        # ---- group L: --ledger-out faces (7 vectors) --------------------
+        path = write_claims("lmix.json", [
+            {"id": "l1", "kind": K_RB, "left": "1/2", "op": ">",
+             "right": "1/3"},
+            {"id": "l2", "kind": K_RB, "left": "1/3", "op": ">",
+             "right": "1/2"},
+            {"id": "l3", "kind": K_TP, "target": "psi(182) wall"},
+            {"id": "l4", "kind": K_RB, "left": "1/2", "op": "<"}])
+        report, rc, red = run_probe(path)
+        ledger = build_ledger(report["claims"]["value"])
+        check("L1 ledger-shell-shape",
+              ledger["schema"] == LEDGER_SCHEMA
+              and set(ledger) == {"schema", "n_records", "n_pass", "n_fail",
+                                  "n_planned", "n_unparsed", "records"}
+              and set(ledger["records"]) == {"l1", "l2", "l3", "l4"}
+              and ledger["n_records"] == 4
+              and (ledger["n_pass"], ledger["n_fail"], ledger["n_planned"],
+                   ledger["n_unparsed"]) == (1, 1, 1, 1))
+        fail_basis = report["claims"]["value"][1]["basis"]
+        check("L2 ledger-record-fields",
+              set(ledger["records"]["l1"]) == {"rc", "verdict", "missing",
+                                               "red"}
+              and ledger["records"]["l1"] == {"rc": 0, "verdict": V_PASS,
+                                              "missing": None, "red": ""}
+              and ledger["records"]["l2"]["rc"] == 1
+              and ledger["records"]["l2"]["verdict"] == V_FAIL
+              and ledger["records"]["l2"]["red"] == fail_basis
+              and ledger["records"]["l2"]["missing"] is None
+              and ledger["records"]["l3"] == {"rc": 0, "verdict": V_PLAN,
+                                              "missing": None, "red": ""})
+        check("L3 ledger-missing-field-capture",
+              ledger["records"]["l4"]["rc"] == 1
+              and ledger["records"]["l4"]["verdict"] == V_UNPARSED
+              and ledger["records"]["l4"]["missing"] == "right"
+              and "missing field 'right'" in ledger["records"]["l4"]["red"])
+        ledger_path = os.path.join(tmp, "ledger.json")
+        rc_main = main(["--claim", path, "--ledger-out", ledger_path])
+        with open(ledger_path, "rb") as handle:
+            written = json.loads(handle.read().decode("utf-8"))
+        check("L4 ledger-file-written-alongside-report",
+              rc_main == 1 and written == ledger
+              and written["schema"] == LEDGER_SCHEMA
+              and written["records"]["l2"]["rc"] == 1)
+        path = write_claims("ldup.json", [
+            {"id": "dup", "kind": K_RB, "left": "1/2", "op": ">",
+             "right": "1/3"},
+            {"id": "dup", "kind": K_RB, "left": "1", "op": ">",
+             "right": "0"}])
+        report, rc, red = run_probe(path)
+        ledger = build_ledger(report["claims"]["value"])
+        check("L5 ledger-duplicate-id-suffix",
+              set(ledger["records"]) == {"dup", "dup2"}
+              and ledger["n_records"] == 2
+              and ledger["records"]["dup"]["verdict"] == V_PASS
+              and ledger["records"]["dup2"]["verdict"] == V_PASS)
+        check("L6 ledger-usage-conflict",
+              main(["--selftest", "--ledger-out",
+                    os.path.join(tmp, "x.json")]) == 2)
+        captured = io.StringIO()
+        old_err = sys.stderr
+        sys.stderr = captured
+        try:
+            rc7 = main(["--claim", path, "--ledger-out",
+                        os.path.join(tmp, "no_dir", "l.json")])
+        finally:
+            sys.stderr = old_err
+        check("L7 ledger-write-fail-loud",
+              rc7 == 1 and "--ledger-out write failed" in captured.getvalue())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # Frozen vector-count envelope: the group above must hold exactly 42.
+    # Frozen vector-count envelope: the group above must hold exactly 53.
     if len(passed) + len(failures) != SELFTEST_VECTOR_COUNT:
         failures.append("vector-count-freeze: %d vectors ran, the frozen "
                         "vector is %d"
@@ -768,21 +982,33 @@ def main(argv=None):
         prog="numeric_probe.py",
         description="exact-arithmetic re-verification gate for claimed "
                     "numerical verifications (Fraction only, zero floats, "
-                    "zero subprocess, zero network).")
+                    "zero subprocess, zero network). Claim kinds and their "
+                    "fields: rational-bound (left/right/op, operator table "
+                    "<, <=, =, >, >= with word aliases lt, le, eq, gt, ge, "
+                    "==); interval-containment (interval, an object with "
+                    "exactly the keys x/lo/hi); transcendental-plan "
+                    "(target) emits a plan and returns PLANNED.")
     parser.add_argument("--claim", default=None,
                         help="claim file: a JSON array of claim objects "
-                             "(id, kind, statement, left|interval|target, "
-                             "source_anchor)")
+                             "(id, kind, statement, source_anchor, plus "
+                             "the kind's field: left/right/op for "
+                             "rational-bound, interval for interval-"
+                             "containment, target for transcendental-plan)")
     parser.add_argument("--out", default=None,
                         help="additionally write the JSON report to this "
                              "caller-named path")
+    parser.add_argument("--ledger-out", default=None,
+                        help="additionally write the report rows as a "
+                             "rocqwash-probe-ledger/1 records shell (the "
+                             "chain_graph records shape) to this "
+                             "caller-named path")
     parser.add_argument("--selftest", action="store_true",
-                        help="run the frozen 42-vector group in-process and "
+                        help="run the frozen 53-vector group in-process and "
                              "exit; takes no other flag")
     args = parser.parse_args(argv)
 
     if args.selftest:
-        if args.claim or args.out:
+        if args.claim or args.out or args.ledger_out:
             sys.stderr.write(
                 "%s: usage error: --selftest takes no other flag\n" % TOOL)
             return 2
@@ -807,6 +1033,17 @@ def main(argv=None):
                 handle.write("\n")
         except OSError as exc:
             sys.stderr.write("%s: --out write failed: %s\n" % (TOOL, exc))
+            return 1
+    if args.ledger_out:
+        try:
+            with open(args.ledger_out, "w", encoding="utf-8",
+                      newline="\n") as handle:
+                json.dump(build_ledger(report["claims"]["value"]), handle,
+                          ensure_ascii=False, indent=1)
+                handle.write("\n")
+        except OSError as exc:
+            sys.stderr.write("%s: --ledger-out write failed: %s\n"
+                             % (TOOL, exc))
             return 1
     if rc == 1:
         for rid in red_ids:

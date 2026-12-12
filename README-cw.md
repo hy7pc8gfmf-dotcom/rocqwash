@@ -1,4 +1,4 @@
-# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 92 routes over 94 tools)
+# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 92 routes over 90 tools)
 
 > **Language versions:** this file is the English-first version of the quick
 > reference. The original Chinese full text is preserved verbatim in
@@ -24,7 +24,7 @@ Exit-codes.  0 pass; 2 unknown tool or passthrough usage error; 9 target script
 
 `cw.sh` is the **one-command entry** for the rocqwash suite: it dispatches
 **92 routes onto 90 target scripts** — the same roster-derived count the
-title carries (92 = 90 routed target scripts + 2 alias routes; 94 `.py`/`.sh` faces live in `tools/`, 4 not yet routed; derivation in
+title carries (92 = 90 target scripts + 2 alias routes; derivation in
 Design contract below). Two alias pairs share one
 target script each (`triage`/`ci-triage` → `tools/ci_triage.py`;
 `baseline-diff`/`baseline-diff-facade` → `tools/baseline_diff.py`), and

@@ -700,7 +700,7 @@ EXPECTED_NET_DIAG_ARGS = ["action", "symptom", "host", "target_ip",
 # list faces carry the empty parameter face).
 EXPECTED_SKILLS_LIST_ARGS = []
 EXPECTED_SKILLS_GET_ARGS = ["name"]
-EXPECTED_EXP_LIST_ARGS = ["tag", "type"]
+EXPECTED_EXP_LIST_ARGS = ["tag", "type", "batch"]
 EXPECTED_EXP_GET_ARGS = ["id"]
 EXPECTED_MEMORY_LIST_ARGS = []
 EXPECTED_MEMORY_GET_ARGS = ["id"]
