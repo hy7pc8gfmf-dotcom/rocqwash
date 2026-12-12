@@ -29,6 +29,20 @@
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### v40: PRM faces v1.4 work stream (2026-12-12 · T10-R)
+
+**Changed**
+- `tools/prm_pack.py`: T10-R merged onto the v1.2 strict-key base - resolve-map wording for a path separator in an unresolved logical name (pathology case three), post_deltas non-scalar values now red by field name (no silent null degradation), `--spec-dir` batch form (one summary line per pack, a red pack fails alone); selftest V11-V13 added; regression pins V1 (64020ba2e1ae33a93a9b02feec07cb2e) / V2 (5a2733841655284c2614533c34014c9b) byte-identical.
+- `tools/numeric_probe.py`: `>` and `>=` operators added (exact integer/Fraction semantics, z1 flip-precedent subsumed); description now lists both claim kinds with full fields (rational-bound: left/right/op; interval-containment: interval/target); `--ledger-out` emits a rocqwash-probe-ledger/1 records file.
+- `tools/chain_graph.py`: bare ValueError replaced by a typed fail-loud error naming both accepted ledger forms (rocqwash-probe-ledger/1 records shell or bare {name: record} dict) and record fields (rc/verdict/missing/red).
+- `tools/mcp_server.py`: exp_list gains a `batch` filter parameter (exact-match on the row batch field; roster count unchanged).
+
+**Added**
+- `tests/test_exp_list_batch_filter.py`: batch-filter fixture suite.
+
+
 ### v35: CI diagnostics toolchain work stream (2026-11-11 · acf9fe6)
 
 **Added**
