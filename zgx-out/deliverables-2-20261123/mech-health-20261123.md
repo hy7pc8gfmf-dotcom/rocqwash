@@ -21,9 +21,9 @@ STATEMENTS: all values below are first-hand readings this session
 SOURCE ROUTING: ask (R2-101) names the four log paths, the fetch/rev-parse/
   rev-list commands, PR#33 GET, the MCP helper path + b_gate_audit + the
   jsonl output path, this card path and the receipt path; baseline cards
-  rsi-reshoot-20261123.md (R2-99: three-ledger sha256 7877d61d/d279a8cd/
+  `rsi-reshoot-20261123.md` (R2-99: three-ledger sha256 7877d61d/d279a8cd/
   022caa2e, triple 7/68/0.0909, pins c3b88ece/28c85e04, loop 174 lines at
-  close) and ai-flavor-trend-w12-20261122.md (em 7936 baseline, w13 anchor
+  close) and `ai-flavor-trend-w12-20261122.md` (em 7936 baseline, w13 anchor
   = 1e4018a, count-leg rule) read first-hand this session
 COMPILE: none (zero-compile markdown card; no code produced or modified;
   all tool runs were existing tools invoked read-only or via the named
@@ -44,7 +44,7 @@ REGISTRY: netred_p6.md (read-only, tail events observed, NOT appended by
 | duty_p6.md | 239 | v5 section L194-225 CLOSED: 29 "- R" rows total (merged double-drive R1-R8 at 00:41:58-02:41:41Z after the 02:5xZ dedup merge, then R4-R24 at 03:11:04-13:12:07Z); hit face: ALL rows zero-hit EXCEPT R10 2026-11-22T06:11:24Z = ERR with evidence file p6v5_new_replies_R10.json; latest-reply face constant 2026-11-20T21:14:56Z across every row; v5 closed 24/24 at 13:12:08Z | HEALTHY (v5 = the generation-change section, closed honestly) |
 | duty_p6.md v6 (current, same file) | (within 239) | L227-239: v6 running, R1-R12 rows, latest R12 2026-11-22T18:43:37Z, all zero-hit, latest-reply face unchanged 2026-11-20T21:14:56Z; no close-out line yet; file mtime 2026/11/23 02:43:38 local == R12 write time | HEALTHY (cadence 30 min held) |
 | rsi-loop.log | 179 | +5 lines vs the R2-99 close face (174); FETCH-FAIL count = 8 (grep -c; last at L161 2026/11/23 01:18:57 anchor-stays); tail block = L175-179 batch 20261122T174340Z anchor=1e4018a (the w12 sampler R2-99 block, 5 lines: batch header + fetch/rev-list line + double-scan line + verdict line + checkout/close line) | HEALTHY (growth accounted: L175-179 IS the w12 block itself) |
-| netred_p6.md | 381 | tail events: POST /pulls (PR#33 creation, same-repo head=supply/zgx/deliverables-20261123 base=main, curl -4) -> GET pulls/32 (body-convention survey) -> GET pulls/17 (ICLA survey) -> GET pulls/33 + check-runs beat=1 curl -4 -> GET pulls/33 + check-runs beat=2 curl -4 (LAST LINE of file, no result rows after it); mtime 2026/11/23 02:30:27 local | CONSISTENT with PR#33 landed (beat=2 check-runs face present) |
+| netred_p6.md | 381 | tail events: POST /pulls (PR#33 creation, same-repo head=`supply/zgx/deliverables-20261123` base=main, curl -4) -> GET pulls/32 (body-convention survey) -> GET pulls/17 (ICLA survey) -> GET pulls/33 + check-runs beat=1 curl -4 -> GET pulls/33 + check-runs beat=2 curl -4 (LAST LINE of file, no result rows after it); mtime 2026/11/23 02:30:27 local | CONSISTENT with PR#33 landed (beat=2 check-runs face present) |
 | inbox-watch.log | 2 | L1 watcher start baseline=2 items (2026/11/20 04:47:37); L2 the single NEW item (2026/11/20 05:31:38); file mtime 2026/11/20 05:31:38 - UNTOUCHED for 3 days | FLAT: YES (no new inbox items since 2026/11/20) |
 
 ## 2. Upstream tip snapshot (NETRED single flight)
@@ -115,7 +115,7 @@ REGISTRY: netred_p6.md (read-only, tail events observed, NOT appended by
 - PR#33: merged=true, merge_commit fb799bfe == tip (integration CONFIRMED).
 - MCP pin: c3b88ece pre/post EQUAL, assertion PASS.
 - learning_feedback triple 7/68/0.0909: NOT re-read this beat (not named
-  by this ask) - baseline stands as recorded in rsi-reshoot-20261123.md.
+  by this ask) - baseline stands as recorded in `rsi-reshoot-20261123.md`.
 
 ## 6. Not run (not named by this ask)
 
