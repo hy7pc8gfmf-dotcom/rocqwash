@@ -22,9 +22,9 @@ STATEMENTS: watch = 3-beat cap x 3 min (sleep 180, explicit timeout
   python3 -I U+2014 count on diff +/- lines (+++ / --- excluded); MCP =
   pin md5 pre/post around exactly one helper b_gate_audit call; every
   number first-hand, none inferred
-SOURCE ROUTING: ask R2-98; prior cards pr32-desk-i18n-20261122.md (R2-97
+SOURCE ROUTING: ask R2-98; prior cards `pr32-desk-i18n-20261122.md` (R2-97
   UNMERGED-DESK cap + em -104 prediction face 9332c2b5..6a64cdd) and
-  trend-w12-feedback-20261122.md (eighth-read baseline
+  `trend-w12-feedback-20261122.md` (eighth-read baseline
   a00049ba79152d03380c34652f2cb612; w12 registered-not-ordered R2-95;
   pin c3b88ece); w9 card pay/skip rule; b_gate_audit prior face = R2-91
   section 5 + R2-94 table A (both re-read this session); repo slug from
@@ -143,10 +143,11 @@ ordered; the em stock 8033 stands CARRIED until that scan runs.
 ## 4. Feedback line: NINTH read, 8/8 ALL-EMPTY, zero increment
 
 Ordinal face (counted per board continuation as instructed, not by ask
-wording): the last on-disk count is the EIGHTH read (trend-w12-feedback-
-20261122.md section 3, first-hand this session); board continuation makes
-this the NINTH read - and the ask's word is also ninth, so both faces
-agree this beat (the R2-97 ordinal deviation stays historical, closed).
+wording): the last on-disk count is the EIGHTH read
+(`trend-w12-feedback-20261122.md` section 3, first-hand this session);
+board continuation makes this the NINTH read - and the ask's word is also
+ninth, so both faces agree this beat (the R2-97 ordinal deviation stays
+historical, closed).
 
 Form per R2-97: sequential single-flight curl -4 -H "Authorization: Bearer
 $(cat ~/.figshare_gh_token)" --connect-timeout 30 --max-time 60, one
@@ -242,12 +243,13 @@ not apply.
   (2-9) the eight feedback GETs - all 200; (10) git fetch origin - rc 0.
   Ten network events, zero failures, zero retries. MCP helper: one local
   stdio call (not a network event), logged in the ledger row form.
-- Comparators (read first-hand this session): pr32-desk-i18n-20261122.md
-  (the -104 prediction face and UNMERGED-DESK cap face); trend-w12-
-  feedback-20261122.md (eighth-read baseline md5, pin c3b88ece, w12
-  registered-not-ordered); new-anchor-readings-20261122.md section 5 and
-  mcp-pilot2-20261122.md table A (the b_gate_audit prior face);
-  ai-flavor-trend-w9-20261122.md (the window pay/skip rule); netred_p6.md
+- Comparators (read first-hand this session):
+  `pr32-desk-i18n-20261122.md` (the -104 prediction face and UNMERGED-DESK
+  cap face); `trend-w12-feedback-20261122.md` (eighth-read baseline md5,
+  pin c3b88ece, w12 registered-not-ordered);
+  `new-anchor-readings-20261122.md` section 5 and
+  `mcp-pilot2-20261122.md` table A (the b_gate_audit prior face);
+  `ai-flavor-trend-w9-20261122.md` (the window pay/skip rule); netred_p6.md
   R2-97 block; /tmp/r2-97/pulls32.json (repo slug disk face).
 - Limitations: the landed-shape judgment rests on the fetched refs in
   the main clone (first-hand, this session's fetch); the PR's GitHub-side
