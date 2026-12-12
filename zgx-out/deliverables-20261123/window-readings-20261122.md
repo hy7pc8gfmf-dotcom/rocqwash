@@ -33,14 +33,14 @@ allow-net=False; dirty pair + 3 untracked byte-identical and HEAD == origin/main
 69dd18e5 locked before, around, and after every action
 SOURCE ROUTING: main clone /Users/zuguangzhao/rocqwash (origin = github.com/
 hy7pc8gfmf-dotcom/rocqwash; scan target per the ask) - w10 comparator card
-new-anchor-readings-20261122.md (R2-91: em 8033 / wd 263 / rows 343, norm 763/1068)
+`new-anchor-readings-20261122.md` (R2-91: em 8033 / wd 263 / rows 343, norm 763/1068)
 + w10 staging /tmp/rqw-mcp/r2-91/ (ai_flavor.out row map 343 rows, ai_flavor.json
 hits 410, norm_lint.json per-kind) read first-hand this session; w9 card
-ai-flavor-trend-w9-20261122.md (scan-form system: plain checkout no -f, dirty-face
+`ai-flavor-trend-w9-20261122.md` (scan-form system: plain checkout no -f, dirty-face
 pin carry, instrument comparability, skip/scan count rule) and its successors;
-fifteen-ring baseline card trend-w11-feedback-20261122.md (R2-92: fetch-failed
+fifteen-ring baseline card `trend-w11-feedback-20261122.md` (R2-92: fetch-failed
 UNPAID window, 8/8 EMPTY bodies md5 a00049ba..., absorption-line qualifiers);
-seventeen-ring pilot card mcp-pilot2-20261122.md (R2-94: b_gate_audit 17-row MCP
+seventeen-ring pilot card `mcp-pilot2-20261122.md` (R2-94: b_gate_audit 17-row MCP
 face, pin c3b88ece, R-1 canonical write-face law, D-4 cwd-rooted resolution);
 R2-87 receipt-audit (render 68 == census-tools.json 68 precedent); R2-86 staging
 call-capability_index.jsonl.text (the 68-entry roster comparator, read first-hand);
