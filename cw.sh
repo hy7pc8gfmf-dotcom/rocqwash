@@ -153,6 +153,16 @@
 #               cw.sh axiom-sweep --root FILE|DIR [--json OUT] [--snapshot OUT] [--baseline SNAP] [--allow-axiom NAME]... | --selftest
 #   numeric-probe numerical claim verifier (stdlib exact arithmetic executes rational-bound and interval-containment claims; transcendental plans stay honestly PLANNED) -> tools/numeric_probe.py
 #               cw.sh numeric-probe --claim FILE [--out FILE] | --selftest
+#   prm-ledger  PRM calibration ledger face (append/read/state over docs/prm-calibration-ledger.jsonl; schema rocqwash-prm-ledger/1, idempotent seen set, append-only) -> tools/prm_ledger.py
+#               cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
+#   prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
+#               cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
+#   prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
+#               cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
+#   prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
+#               cw.sh prm-score --rows FILE [--out FILE] | --selftest
+#   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
+#               cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
 #   statement-identity two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py
 #               cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest
 #   capability-index capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py
@@ -395,6 +405,16 @@ Tools:
   cw.sh axiom-sweep --root FILE|DIR [--json OUT] [--snapshot OUT] [--baseline SNAP] [--allow-axiom NAME]... | --selftest
   numeric-probe numerical claim verifier (stdlib exact arithmetic executes rational-bound and interval-containment claims; transcendental plans stay honestly PLANNED) -> tools/numeric_probe.py
   cw.sh numeric-probe --claim FILE [--out FILE] | --selftest
+  prm-ledger  PRM calibration ledger face (append/read/state over docs/prm-calibration-ledger.jsonl; schema rocqwash-prm-ledger/1, idempotent seen set, append-only) -> tools/prm_ledger.py
+  cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
+  prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
+  cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
+  prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
+  cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
+  prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
+  cw.sh prm-score --rows FILE [--out FILE] | --selftest
+  verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
+  cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
   statement-identity two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py
   cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest
   capability-index capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py
@@ -539,6 +559,11 @@ hint_for() {  # $1=tool
     claim-watch) echo "cw.sh claim-watch --config FILE [--round-label L] [--ledger FILE] [--actor A] | --offline-selftest   # conclusion-level claim watch (the eight RH signals + three NS/Euler triggers from the seed config; machine-readable status endpoints; heartbeat silent-death and unverifiable registration; append-only actor-namespaced round ledger; live face) -> tools/claim_watch.py" ;;
     axiom-sweep) echo "cw.sh axiom-sweep --root FILE|DIR [--json OUT] [--snapshot OUT] [--baseline SNAP] [--allow-axiom NAME]... | --selftest   # per-theorem Lean axiom-closure classifier (#print axioms via the target's own lake env; CLEAN / BENIGN-STANDARD trio / SORRY-ALARM / CUSTOM-AXIOM-ALARM / PRIVATE-COVERED / UNPARSED; closure snapshot plus baseline diff_alarm) -> tools/lean_axiom_sweep.py" ;;
     numeric-probe) echo "cw.sh numeric-probe --claim FILE [--out FILE] | --selftest   # numerical claim verifier (stdlib exact arithmetic executes rational-bound and interval-containment claims; transcendental plans stay honestly PLANNED) -> tools/numeric_probe.py" ;;
+    prm-ledger) echo "cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest   # PRM calibration ledger face (append/read/state over docs/prm-calibration-ledger.jsonl; schema rocqwash-prm-ledger/1, idempotent seen set, append-only) -> tools/prm_ledger.py" ;;
+    prm-pack) echo "cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest   # PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py" ;;
+    prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py" ;;
+    prm-score) echo "cw.sh prm-score --rows FILE [--out FILE] | --selftest   # PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py" ;;
+    verify-prm-install) echo "cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest   # one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py" ;;
     statement-identity) echo "cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest   # two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py" ;;
     capability-index) echo "cw.sh capability-index [--mode full|summary] [--tool NAME] | --selftest   # capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py" ;;
     axiom-audit) echo "cw.sh axiom-audit census --repo DIR [--json OUT] | --selftest   # Coq-side axiom audit (fixture-corpus census per coqc engine; declared axioms with file/line/form, reverse map, platform grades; live engine required) -> tools/axiom_audit.py" ;;
@@ -668,6 +693,11 @@ case "${1:-}" in
   claim-watch) shift; run_tool claim-watch "tools/claim_watch.py" "$@" ;;
   axiom-sweep) shift; run_tool axiom-sweep "tools/lean_axiom_sweep.py" "$@" ;;
   numeric-probe) shift; run_tool numeric-probe "tools/numeric_probe.py" "$@" ;;
+  prm-ledger) shift; run_tool prm-ledger "tools/prm_ledger.py" "$@" ;;
+  prm-pack) shift; run_tool prm-pack "tools/prm_pack.py" "$@" ;;
+  prm-route) shift; run_tool prm-route "tools/prm_route.py" "$@" ;;
+  prm-score) shift; run_tool prm-score "tools/prm_score.py" "$@" ;;
+  verify-prm-install) shift; run_tool verify-prm-install "tools/verify_prm_install.py" "$@" ;;
   statement-identity) shift; run_tool statement-identity "tools/statement_identity.py" "$@" ;;
   capability-index) shift; run_tool capability-index "tools/capability_index.py" "$@" ;;
   axiom-audit) shift; run_tool axiom-audit "tools/axiom_audit.py" "$@" ;;
