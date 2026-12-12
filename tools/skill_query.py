@@ -698,6 +698,8 @@ def main(argv=None):
                                  description="query skill manifests "
                                              "(paths-not-contents, verbatim "
                                              "slices, read-time md5)")
+    ap.add_argument("--selftest", action="store_true",
+                     help="run the frozen selftest battery and exit")
     sub = ap.add_subparsers(dest="cmd")
 
     def _add_common(p):
@@ -728,6 +730,8 @@ def main(argv=None):
     if not args.cmd:
         ap.print_help()
         return EXIT_USAGE
+    if getattr(args, "selftest", False):
+        return 0 if run_selftest(args.manifest_dir) else EXIT_SELFTEST_FAIL
 
     try:
         if args.cmd == "selftest":
