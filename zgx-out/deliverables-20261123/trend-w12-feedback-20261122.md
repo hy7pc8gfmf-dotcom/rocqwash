@@ -18,7 +18,7 @@ Exit-codes. Not applicable (data face).
   carries 2026/11/22 = the UTC date and is written exactly as named)
 - Card artifact: this file (English ASCII; CJK names appear as
   \uXXXX escapes). Ask-named generic path
-  (trend-w12-feedback-20261122.md); the anchor is carried in this
+  (`trend-w12-feedback-20261122.md`); the anchor is carried in this
   header: 69dd18e5 - unchanged all session, zero drift.
 - Target repo: /Users/zuguangzhao/rocqwash (MAIN clone; dirty pair
   + 3 untracked preserved byte-identical all session).
@@ -39,7 +39,7 @@ from the receipt chain):
   content-explained: the w11 window touched exactly one file,
   .github/workflows/ci.yml, outside every scanned extension).
 - The "three flat then skip" counter (run-17 card item 6,
-  ai-flavor-trend-de0f85c-run17-20261121.md L229-231, re-read this
+  `ai-flavor-trend-de0f85c-run17-20261121.md` L229-231, re-read this
   session: "origin/main after fetch; skip the full scan if it is
   0" count-leg + the runs 15-17 three-flat premise) = 1 DEGREE:
   the w10 move (-3, 8036 -> 8033) reset the old flat run to 0;
@@ -112,8 +112,8 @@ fire; no feedback-PR<n>.json excerpt files written (correct).
 
 Count-line deviation registered: the ask names this the EIGHTH
 read; the last first-hand count on disk is R2-95's receipt line
-"sixth consecutive empty reading" (R2-95-receipt.md segment 3 and
-window-readings-20261122.md L159); no seventh-read record was
+"sixth consecutive empty reading" (`R2-95-receipt.md` segment 3 and
+`window-readings-20261122.md` L159); no seventh-read record was
 found in the R2-96 census/revise receipts (grep: zero hits for
 seventh / eighth). The ordinal delta 2 has no on-disk provenance
 this agent could locate; the increment judgment does not depend on
@@ -184,9 +184,9 @@ failures to retry). ROCQWASH_MCP_ALLOW_NET never set.
   pulls/32 (disclosed extra) - 200. Ten network events, zero
   failures, zero retries, zero git network ops. Single-flight
   honored (sequential, one process per call).
-- Comparators: R2-95 receipt + window-readings-20261122.md (w11
+- Comparators: R2-95 receipt + `window-readings-20261122.md` (w11
   PAID FLAT face and the w12 library rule, read first-hand this
-  session); R2-92 receipt-trend + trend-w11-feedback-20261122.md
+  session); R2-92 receipt-trend + `trend-w11-feedback-20261122.md`
   (the feedback form and ALL-EMPTY baseline, read first-hand);
   run-17 card item 6 (skip-suggestion original text, re-read);
   `handover v8.3` section 5 trend row and section 3 feedback row
