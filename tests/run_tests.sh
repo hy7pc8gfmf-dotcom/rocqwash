@@ -32,11 +32,23 @@ set -u
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 FIX="$REPO/tests/fixtures"
-PY=${ROCWASH_PY:-python3}
-# Fail loud when the selected interpreter is a non-working stub (the Windows
+PY=${ROCWASH_PY:-}
+# Interpreter fallback chain (20261211): when ROCWASH_PY is unset, probe the
+# candidates in order and keep the first that actually runs.  The Windows
 # Store python3 alias silently exits rc=49 on some hosts and produced the
-# unexplained rc=49 family); one probe, zero output, actionable hint.
-if ! "$PY" -c "import sys" >/dev/null 2>&1; then
+# unexplained rc=49 family - "python" and "py" are the working fallbacks on
+# those hosts (GitHub Windows images and zh-CN desks alike).
+if [ -z "$PY" ]; then
+  for cand in python3 python py; do
+    if "$cand" -c "import sys" >/dev/null 2>&1; then
+      PY="$cand"
+      break
+    fi
+  done
+fi
+# Fail loud when no candidate runs (store alias or broken shim?) - one probe,
+# zero output, actionable hint.
+if [ -z "$PY" ] || ! "$PY" -c "import sys" >/dev/null 2>&1; then
   echo "FAIL-LOUD: PY=$PY does not run on this host (store alias or broken shim?) - set ROCWASH_PY=<a working python> and retry" >&2
   exit 49
 fi
