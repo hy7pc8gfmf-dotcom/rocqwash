@@ -1,0 +1,28 @@
+{
+ "wave": {"id": "selftest-red-notargv", "version": "1.0.0", "budget": 30, "carrier": "builtin.std"},
+ "shared": null,
+ "phases": [
+  {
+   "name": "Check",
+   "join": "all",
+   "seats": [],
+   "gates": [
+    {
+     "name": "shell-string-gate",
+     "cmd": "python -I -c \"print('gate-ok')\"",
+     "expect_rc": 0,
+     "capture_stderr": true
+    }
+   ]
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": [],
+  "ask_transform": [],
+  "receipt_adjudicator": [],
+  "feedback_sink": []
+ },
+ "prm": {"enabled": false, "rubric_ver": "R-PRM-1.3", "domain": "selftest-battery"},
+ "holes": []
+}

@@ -1,0 +1,12 @@
+{
+ "wave_id": "demo-spec-negvec",
+ "wave_version": "1.0.0",
+ "shared": null,
+ "seats": [
+  {
+   "name": "demo-spec-negvec-seat",
+   "ask": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec\\asks\\0-demo-spec-negvec-seat.md"
+  }
+ ],
+ "spool_dir": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec"
+}

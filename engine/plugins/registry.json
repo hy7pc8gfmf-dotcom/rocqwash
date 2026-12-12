@@ -1,0 +1,10 @@
+{
+  "kind": "rwf-plugins/1",
+  "slots": {
+    "before_intake": ["task_intake.py"],
+    "after_route": [],
+    "ask_transform": [],
+    "receipt_adjudicator": ["prm_close.py"],
+    "feedback_sink": []
+  }
+}

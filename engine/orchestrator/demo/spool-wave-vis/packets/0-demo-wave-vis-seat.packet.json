@@ -1,0 +1,175 @@
+{
+ "seat.name": "demo-wave-vis-seat",
+ "phase.name": "route-and-execute",
+ "phase.join": "seq",
+ "wave.id": "demo-wave-vis",
+ "wave.version": "1.0.0",
+ "wave.budget": 60,
+ "wave.carrier": "dry_run",
+ "ask_path": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-wave-vis\\asks\\0-demo-wave-vis-seat.md",
+ "ask_sha256": "2720f1c63319efc325c7094c7d82a71225cc76be8ea935602964f5376ff252f8",
+ "spool_dir": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-wave-vis",
+ "zeroth_step_block": {
+  "block_version": "task-intake-zeroth-step/1",
+  "slot": "before_intake",
+  "status": "GREEN",
+  "index_ref": {
+   "path": "D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/index.json",
+   "schema_verbatim": "cw.techdoc-vault-index/2.1",
+   "built_at_verbatim": "2026-12-12 16:46:40",
+   "records_loaded": 272,
+   "records_declared": 272
+  },
+  "gate_1_skills": {
+   "note": "Each skill loads through the Skill tool first; when the Skill tool cannot load it (sub-agent skill-listing gap), fetch the skill face through the rocqwash skills_get MCP tool as the fallback; when both fail, register the missing load loudly in the reply (never silent).",
+   "skills": [],
+   "routing_scenarios_hit": 0
+  },
+  "gate_2_cards": [],
+  "gate_3_docs": {
+   "named_paths": [],
+   "corpus_docs": []
+  },
+  "gate_4_constraints": {
+   "families": {
+    "A": {
+     "label": "code faces (.v / .Lean / .py)",
+     "atoms": [
+      {
+       "id": "BI-R3-01",
+       "title": "约束1·零公理：Print Assumptions 逐字 Closed under the global context",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:16",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-02",
+       "title": "约束2·载体面 nat/Q：墙语句目标形为纯 nat 不等式",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:17",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-03",
+       "title": "约束3·实数/对数层走主树自建构造性 Cauchy 实数（stdlib Reals 处处禁）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:18",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-04",
+       "title": "约束4·禁 Prop 泄露：语句面 Set/Type 承载·结论位 Prop 一律违规（20261211 ucreal 定谳执行细则）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:19",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-05",
+       "title": "约束5·五字段英文头注＋单叶 ≤约 200KB＋Reals 旧沙箱件从零重写禁补丁",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:24",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-06",
+       "title": "约束6·零假设零临时公理：face 出生即闭合",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:25",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-07",
+       "title": "约束7·零跳过零承认：名册每 face 完整 kernel 检证明·闸禁绕行",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:26",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-08",
+       "title": "约束8·语言闸：产出文本只英文·无 CJK·无黑话/工程话/AI 味·头注标准化",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:27",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      }
+     ]
+    }
+   },
+   "unassigned_ids": [],
+   "provenance_note": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law.",
+   "provenance_gap": "GAP-[ROUND3]-INTAKE-ABC-FAMILY"
+  },
+  "declaration_template": "Zeroth step declaration (gate 4 of 4): the first reply must declare 'zeroth step: skills loaded + cards read' with the typed fields skillsLoaded (actual load result per skill, misses loud), cardsRead (card paths + read dates, misses loud), standards (skill criteria adopted + card paths + dates). A missing or fabricated declaration rejects the task order mechanically.",
+  "gaps": [
+   {
+    "gap_id": "GAP-[ROUND3]-INTAKE-ABC-FAMILY",
+    "kind": "family-mapping-provenance",
+    "reason": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law."
+   }
+  ]
+ },
+ "channel": {
+  "version": "task-intake-channel/1",
+  "mode": "workflow",
+  "basis": "workflow-mode.jsonl WFM-R3-01: the default channel is the workflow form (CreateWorkflow mandated; dispatch preference canonical :27-29).",
+  "exceptions": [
+   {
+    "id": "EXC-1",
+    "criterion": "single-point Q&A / single-leaf one-shot hit -> direct dispatch without a workflow",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :143/:39)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-2",
+    "criterion": "pure-verdict free-seat work -> free-pool direct dispatch",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 title (dispatch preference :45/:68)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-3",
+    "criterion": "receiver-environment form -> no local launch; ship the env-shaped install lines instead",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (the mu-gap verdict memory card, line 32; exact path rides the corpus atom's source field)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-4",
+    "criterion": "resumable in-flight work -> resume, not rebuild",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :70/:86)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-5",
+    "criterion": "probe-grade mechanical work -> direct zero-model execution (world.run / slow channel)",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference canonical :99)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-6",
+    "criterion": "SIXTH CHECK UNREGISTERED: the ruling header counts six while the corpus ask names five; the sixth criterion has no on-disk canonical text. Registered as GAP-[ROUND3] (workflow-mode.jsonl WFM-R3-02). This check can never match until a canonical text lands.",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (GAP-[ROUND3] row)",
+    "matched": false,
+    "matched_on": []
+   }
+  ],
+  "note": "The dispatcher owns the final route call; this proposal is assembled data (zero LLM). Route recorded on the task_ledger row per the exp_port idempotent seen-set contract."
+ },
+ "ledger_row_id": "demo-wave-vis",
+ "candidate_block": [],
+ "result_schema_ref": "typed-receipt/1",
+ "receipt_expectation": {
+  "keys": [
+   "seat",
+   "state",
+   "evidence"
+  ],
+  "states": [
+   "PASS",
+   "FAIL",
+   "SKIPPED-honest"
+  ]
+ }
+}

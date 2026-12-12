@@ -1,0 +1,325 @@
+{
+ "seat.name": "demo-spec-negvec-seat",
+ "phase.name": "route-and-execute",
+ "phase.join": "seq",
+ "wave.id": "demo-spec-negvec",
+ "wave.version": "1.0.0",
+ "wave.budget": 60,
+ "wave.carrier": "dry_run",
+ "ask_path": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec\\asks\\0-demo-spec-negvec-seat.md",
+ "ask_sha256": "38442aae2b15f6d11190437bf1e299c697f59286f0cf72130f4b68779b9da99e",
+ "spool_dir": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec",
+ "zeroth_step_block": {
+  "block_version": "task-intake-zeroth-step/1",
+  "slot": "before_intake",
+  "status": "GREEN",
+  "index_ref": {
+   "path": "D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/index.json",
+   "schema_verbatim": "cw.techdoc-vault-index/2.1",
+   "built_at_verbatim": "2026-12-12 16:46:40",
+   "records_loaded": 272,
+   "records_declared": 272
+  },
+  "gate_1_skills": {
+   "note": "Each skill loads through the Skill tool first; when the Skill tool cannot load it (sub-agent skill-listing gap), fetch the skill face through the rocqwash skills_get MCP tool as the fallback; when both fail, register the missing load loudly in the reply (never silent).",
+   "skills": [
+    {
+     "skill": "cw-wf-dispatch",
+     "via": [
+      "x3-r05",
+      "prm-r3-patho-case3-resolve",
+      "prm-r3-patho-y1-lint",
+      "prm-r3-rubric14-packwrite",
+      "mcp_routing:路由·工单修复波（红队问题归零可派发）"
+     ]
+    },
+    {
+     "skill": "cw-dispatch-protocol",
+     "via": [
+      "x3-r05",
+      "ENG-pre-dispatch-ask-self-check",
+      "mcp_routing:路由·工单修复波（红队问题归零可派发）"
+     ]
+    },
+    {
+     "skill": "cw-ci-sop",
+     "via": [
+      "ENG-windows-runner-selftest-skip-normal"
+     ]
+    }
+   ],
+   "routing_scenarios_hit": 1
+  },
+  "gate_2_cards": [
+   {
+    "id": "ENG-pre-dispatch-ask-self-check",
+    "title": "分派前逐单元自问：它的任务说明是否带着所需全部坐标",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-pre-dispatch-ask-self-check.md",
+    "source_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-pre-dispatch-ask-self-check.md#L1-L38",
+    "md5": "fa3dc2eeb7dc5c21831ffee86d3e61ca",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "ENG-windows-runner-selftest-skip-normal",
+    "title": "Windows 自托管运行器跳过自检任务是常态，不是故障",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-windows-runner-selftest-skip-normal.md",
+    "source_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-windows-runner-selftest-skip-normal.md#L1-L38",
+    "md5": "48de8e2664b21bf98260545e9b10f13f",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   }
+  ],
+  "gate_3_docs": {
+   "named_paths": [
+    "D:/ComplexAnalysis/rocqwash/engine/rwf_spec.py"
+   ],
+   "corpus_docs": [
+    {
+     "id": "prm-r3-zt21-c9",
+     "title": "C9 派生摘要场与原件发散（判定席两度实弹）",
+     "category": "process",
+     "abs_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md",
+     "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md:67-69",
+     "md5": "48cbab127e1a119bdf7d913d77ee67a5",
+     "score": 3,
+     "matched_on": [
+      "record-side"
+     ]
+    },
+    {
+     "id": "prm-r3-patho-case3-resolve",
+     "title": "病理库案三 e5b114f4 resolve 映射缺席（绿面在而 spec 红·fail-loud 判行逐字在卷）",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md:28-45",
+     "md5": "842f628379713cecbe943fba6d1297e1",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-patho-spec1",
+     "title": "病理库案一 SPEC-1 行首词面假象（重构标记·原始判行不可达如实登记）",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md:5-14",
+     "md5": "842f628379713cecbe943fba6d1297e1",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-patho-spec2",
+     "title": "病理库案二 SPEC-2 post_deltas 标量语义错配",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md:16-26",
+     "md5": "842f628379713cecbe943fba6d1297e1",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-patho-y1-lint",
+     "title": "Y1 组包自检三条 lint（病理库入库规约·同族病 grep 修净）",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md:47-52",
+     "md5": "842f628379713cecbe943fba6d1297e1",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-rubric14-packwrite",
+     "title": "R-PRM-1.4 组包写手段三律升格＋病理库引用义务",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md:23-26",
+     "md5": "cf785cae8ba5e43a74b5448f0b3c9672",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    }
+   ]
+  },
+  "gate_4_constraints": {
+   "families": {
+    "A": {
+     "label": "code faces (.v / .Lean / .py)",
+     "atoms": [
+      {
+       "id": "BI-R3-01",
+       "title": "约束1·零公理：Print Assumptions 逐字 Closed under the global context",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:16",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-02",
+       "title": "约束2·载体面 nat/Q：墙语句目标形为纯 nat 不等式",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:17",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-03",
+       "title": "约束3·实数/对数层走主树自建构造性 Cauchy 实数（stdlib Reals 处处禁）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:18",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-04",
+       "title": "约束4·禁 Prop 泄露：语句面 Set/Type 承载·结论位 Prop 一律违规（20261211 ucreal 定谳执行细则）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:19",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-05",
+       "title": "约束5·五字段英文头注＋单叶 ≤约 200KB＋Reals 旧沙箱件从零重写禁补丁",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:24",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-06",
+       "title": "约束6·零假设零临时公理：face 出生即闭合",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:25",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-07",
+       "title": "约束7·零跳过零承认：名册每 face 完整 kernel 检证明·闸禁绕行",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:26",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-08",
+       "title": "约束8·语言闸：产出文本只英文·无 CJK·无黑话/工程话/AI 味·头注标准化",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:27",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      }
+     ]
+    }
+   },
+   "unassigned_ids": [],
+   "provenance_note": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law.",
+   "provenance_gap": "GAP-[ROUND3]-INTAKE-ABC-FAMILY"
+  },
+  "declaration_template": "Zeroth step declaration (gate 4 of 4): the first reply must declare 'zeroth step: skills loaded + cards read' with the typed fields skillsLoaded (actual load result per skill, misses loud), cardsRead (card paths + read dates, misses loud), standards (skill criteria adopted + card paths + dates). A missing or fabricated declaration rejects the task order mechanically.",
+  "gaps": [
+   {
+    "gap_id": "GAP-[ROUND3]-INTAKE-ABC-FAMILY",
+    "kind": "family-mapping-provenance",
+    "reason": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law."
+   }
+  ]
+ },
+ "channel": {
+  "version": "task-intake-channel/1",
+  "mode": "workflow",
+  "basis": "workflow-mode.jsonl WFM-R3-01: the default channel is the workflow form (CreateWorkflow mandated; dispatch preference canonical :27-29).",
+  "exceptions": [
+   {
+    "id": "EXC-1",
+    "criterion": "single-point Q&A / single-leaf one-shot hit -> direct dispatch without a workflow",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :143/:39)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-2",
+    "criterion": "pure-verdict free-seat work -> free-pool direct dispatch",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 title (dispatch preference :45/:68)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-3",
+    "criterion": "receiver-environment form -> no local launch; ship the env-shaped install lines instead",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (the mu-gap verdict memory card, line 32; exact path rides the corpus atom's source field)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-4",
+    "criterion": "resumable in-flight work -> resume, not rebuild",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :70/:86)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-5",
+    "criterion": "probe-grade mechanical work -> direct zero-model execution (world.run / slow channel)",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference canonical :99)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-6",
+    "criterion": "SIXTH CHECK UNREGISTERED: the ruling header counts six while the corpus ask names five; the sixth criterion has no on-disk canonical text. Registered as GAP-[ROUND3] (workflow-mode.jsonl WFM-R3-02). This check can never match until a canonical text lands.",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (GAP-[ROUND3] row)",
+    "matched": false,
+    "matched_on": []
+   }
+  ],
+  "note": "The dispatcher owns the final route call; this proposal is assembled data (zero LLM). Route recorded on the task_ledger row per the exp_port idempotent seen-set contract."
+ },
+ "ledger_row_id": "demo-spec-negvec",
+ "candidate_block": [
+  {
+   "id": "ENG-pre-dispatch-ask-self-check",
+   "title": "分派前逐单元自问：它的任务说明是否带着所需全部坐标",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-pre-dispatch-ask-self-check.md",
+   "source_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-pre-dispatch-ask-self-check.md#L1-L38",
+   "md5": "fa3dc2eeb7dc5c21831ffee86d3e61ca",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "ENG-windows-runner-selftest-skip-normal",
+   "title": "Windows 自托管运行器跳过自检任务是常态，不是故障",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-windows-runner-selftest-skip-normal.md",
+   "source_path": "D:/ComplexAnalysis/attn/跨线资产/分析与工单/experience/ENG-windows-runner-selftest-skip-normal.md#L1-L38",
+   "md5": "48de8e2664b21bf98260545e9b10f13f",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  }
+ ],
+ "result_schema_ref": "typed-receipt/1",
+ "receipt_expectation": {
+  "keys": [
+   "seat",
+   "state",
+   "evidence"
+  ],
+  "states": [
+   "PASS",
+   "FAIL",
+   "SKIPPED-honest"
+  ]
+ }
+}

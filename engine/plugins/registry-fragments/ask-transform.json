@@ -1,0 +1,5 @@
+{
+  "slot": "ask_transform",
+  "plugin": "ask_transform.py",
+  "note": "merge into registry.json at rwf v0.1 integration"
+}

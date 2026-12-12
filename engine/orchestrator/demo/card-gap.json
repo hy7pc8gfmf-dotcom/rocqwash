@@ -1,0 +1,5 @@
+{
+ "task_id": "demo-gap-orch",
+ "goal": "a demo class that no routing atom covers",
+ "symptoms": ["totally-uncovered-symptom-xyz"]
+}

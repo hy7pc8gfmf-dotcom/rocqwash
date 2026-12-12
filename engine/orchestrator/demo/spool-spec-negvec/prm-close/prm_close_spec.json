@@ -1,0 +1,36 @@
+{
+ "chain": {
+  "chain_id": "demo-spec-negvec",
+  "chain_type": "wave",
+  "step_no": 1,
+  "round": 0
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "prm_close builtin receipt adjudication (engine/plugins/prm_close.py five-point chain)",
+  "auth_span": {
+   "span": "the receipt files declared in this context only",
+   "ok": true
+  }
+ },
+ "evidence": [
+  {
+   "file": "demo-spec-negvec-seat",
+   "line": 1,
+   "text": "{\"evidence\": \"python -I rwf_spec.py selftest -> SELFTEST 15/15 vectors pass rc=0 (battery re-run in full per atom x3-r05 guidance). Mechanical edit: negative-form vector v15 added at rwf_spec.py:745-768 (_spec_red_vector_malformed), wired at rwf_spec.py:855; asserts malformed spec bytes reject rc1 with PH-C7-JSONPARSE field=<root> and zero journal rows. Baseline before edit: 14/14 rc0; backup rwf_spec.py.bak-pre-negvec-20261212 (md5 d8e9f37aa42609420e5210f0c24e448f).\", \"seat\": \"demo-spec-negvec-seat\", \"state\": \"PASS\"}",
+   "note": "spool packet demo-spec-negvec-seat.json (seat)"
+  }
+ ],
+ "evidence_md5": [
+  {
+   "file": "demo-spec-negvec-seat",
+   "md5": "2ab72e4000db6d2c12943c99b78e1daf"
+  }
+ ],
+ "resolve": {
+  "demo-spec-negvec-seat": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec\\demo-spec-negvec-seat.json"
+ },
+ "emit_paths": {
+  "demo-spec-negvec-seat": "demo-spec-negvec-seat"
+ }
+}

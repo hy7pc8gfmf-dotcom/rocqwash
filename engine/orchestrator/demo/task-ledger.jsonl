@@ -1,0 +1,2 @@
+{"budget":"unspecified","fingerprint":"d265f122d363d8b8d9a79d166301c052a109111ae4f3398329dae4ee4ae66482","goal_ref":"给 engine/rwf_spec.py 增补一个 spec 负形自检向量","route":"workflow","schema":"rocqwash-task-ledger/1","task_id":"demo-spec-negvec","ts_kind":"first-local-timestamped-event"}
+{"budget":"unspecified","fingerprint":"c6646ada11c31dc6b8c4c66b6ea28c4cc873d0b13f02157472657b17f1e3507c","goal_ref":"给 rwf 引擎补一个 wave 可视化面（波图渲染）","route":"workflow","schema":"rocqwash-task-ledger/1","task_id":"demo-wave-vis","ts_kind":"first-local-timestamped-event"}

@@ -247,3 +247,19 @@ docs/claim-watch-ledger.jsonl
 zgx-out/b-gate-audit.*.json
 zgx-out/scheduling-feedback.*.json
 zgx-out/pr-description-draft-*.md
+
+# Seat bak-pre rollback insurance (P4 bak-disposition: *.bak-pre-* files stay
+# on disk as rollback insurance, out of the commit set; suffix-form glob,
+# matches <original>.bak-pre-<tag> at any depth).
+*.bak-pre-*
+
+# engine/ runtime state (rwf runner journal/spool/receipts; runtime
+# accounting data, never tree state).
+engine/spool/
+engine/journal/
+engine/receipts/
+# engine/orchestrator/cutover/ is NOT runtime: its governance faces (three
+# derivations + hooks-patch.json + ADJUDICATION-poweron.md + decision.json)
+# are tree state, committed per the decision.json C1 whitelist. A blanket
+# cutover ignore line here was removed by the commit-and-push seat
+# 2026-12-12 (conflict with the C1 whitelist resolved in favor of C1).

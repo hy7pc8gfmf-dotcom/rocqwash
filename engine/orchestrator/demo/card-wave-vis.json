@@ -1,0 +1,8 @@
+{
+ "task_id": "demo-wave-vis",
+ "goal": "给 rwf 引擎补一个 wave 可视化面（波图渲染）",
+ "symptoms": ["波图渲染怎么挂进引擎面"],
+ "keywords": ["波图渲染", "可视化面"],
+ "artifact_types": ["A"],
+ "ts_kind": "first-local-timestamped-event"
+}

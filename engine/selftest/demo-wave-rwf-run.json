@@ -1,0 +1,46 @@
+{
+ "wave": {"id": "rwf-run-demo", "version": "1.0.0", "budget": 60, "carrier": "builtin.std"},
+ "shared": null,
+ "phases": [
+  {
+   "name": "Check",
+   "join": "all",
+   "seats": [
+    {
+     "name": "intake-watcher",
+     "ask_template": "Read the wave spec at {{spec.path}} and the journal at {{journal.path}}; stage your notes under {{spool.path}}.",
+     "result_schema_ref": "faces-intake-result",
+     "owner_file": "work/intake.md"
+    }
+   ],
+   "gates": [
+    {
+     "name": "python-stdlib-probe",
+     "cmd": ["python", "-I", "-c", "import json, hashlib; print('stdlib-ok')"],
+     "expect_rc": 0,
+     "capture_stderr": true
+    }
+   ]
+  },
+  {
+   "name": "Report",
+   "join": "seq",
+   "seats": [
+    {
+     "name": "receipt-scribe",
+     "ask_template": "Draft the wave {{wave.id}} summary for domain {{prm.domain}}; receipts live in {{receipts.dir}}."
+    }
+   ],
+   "gates": []
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": ["route-logger"],
+  "ask_transform": [],
+  "receipt_adjudicator": ["receipt-face"],
+  "feedback_sink": []
+ },
+ "prm": {"enabled": true, "rubric_ver": "R-PRM-1.3", "domain": "rwf-engine-demo"},
+ "holes": []
+}

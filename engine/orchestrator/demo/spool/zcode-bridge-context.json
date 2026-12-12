@@ -1,0 +1,12 @@
+{
+ "wave_id": "demo-rt05-orch",
+ "wave_version": "1.0.0",
+ "shared": null,
+ "seats": [
+  {
+   "name": "demo-rt05-orch-seat",
+   "ask": "orchestrator/demo/spool\\asks\\0-demo-rt05-orch-seat.md"
+  }
+ ],
+ "spool_dir": "orchestrator/demo/spool"
+}

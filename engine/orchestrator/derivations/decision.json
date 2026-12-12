@@ -1,0 +1,146 @@
+{
+  "plan_tier": "T2",
+  "criteria_lines": [
+    {"id": "ADJ-C01", "sources": ["PT-C1"], "rule": "coverage: the lookup surface must cover the active request classes; T1 closed at 14 routing scenarios + 24 action names, out-of-table classes exist in the wild", "anchor": "PT anchors A/C; this session: routing.jsonl=8 lines, index mcp_routing=14, total_docs=272", "verdict": "held"},
+    {"id": "ADJ-C02", "sources": ["PT-C2"], "rule": "determinism: the plan shape must be schema-checkable and every step citable to an atom (zero-skip law)", "anchor": "rwf_spec.py:10-115 strict shape + rules R1-R6; constitution formal-derivation discipline (ask preamble, user order 20261212)", "verdict": "held"},
+    {"id": "ADJ-C03", "sources": ["PT-C3"], "rule": "error economics: blast radius of a wrong plan vs delay cost of GAP refusal must be bounded", "anchor": "card mu-gap-verdict-20261210:44 (zb22 fabricated wound_closed=true, 1847 files/115M rework); cw-heavy-piece-joint 4.8 mechanical rejection", "verdict": "held"},
+    {"id": "ADJ-C04", "sources": ["PT-C4"], "rule": "growth: the tier must let the index grow; sedimentation is the growth loop the architecture requires", "anchor": "PT anchors B/E; plan-tier volume section 4 items 6-7", "verdict": "held"},
+    {"id": "ADJ-C05", "sources": ["PT-C5"], "rule": "economy: planner cost vs manual plan casting cost; trigger frequency bounded", "anchor": "task_intake.py docstring zero-LLM assembly; rwf_run.py:24-29 seats via carrier, ask templates carry path/id slots only", "verdict": "held"},
+    {"id": "ADJ-C10", "sources": ["SP-C1"], "rule": "zeroth step is FOUR gates in fixed order (skills, cards, docs, constraints) ending in the typed declaration template", "anchor": "task_intake.py:60-76, 605-624", "verdict": "held"},
+    {"id": "ADJ-C11", "sources": ["SP-C2"], "rule": "skills loading is three-stage: Skill tool first, skills_get MCP face fallback, both failed = loud registration never silent", "anchor": "task_intake.py:436-457, 198-202", "verdict": "held"},
+    {"id": "ADJ-C12", "sources": ["SP-C3", "LP-G3"], "rule": "PRM judgment sits at CLOSE (seat level P1 via receipt_adjudicator five-point chain; wave level P2 at runner stage 6); birth and dispatch are mechanically gated; a pack-less judge window rules INSUFFICIENT honestly, never MATCH", "anchor": "rwf_run.py:13-41; prm_close.py:5-19, 96-100; card mu-gap-verdict-20261210:22/:30", "verdict": "held"},
+    {"id": "ADJ-C13", "sources": ["SP-C4"], "rule": "constraint atoms grouped by artifact-type families A/B/C per FAMILY_RULES; the labels carry no on-disk canonical; a standing GAP row ships inside every emitted block", "anchor": "task_intake.py:172-196, 460-503, 78-101; GAP-[ROUND3]-INTAKE-ABC-FAMILY", "verdict": "held"},
+    {"id": "ADJ-C14", "sources": ["SP-C5"], "rule": "candidate cards capped at 8 as a HARD ceiling; a cap request above 8 is a usage fault, never a silent clamp", "anchor": "ask_transform.py:44-48, 147; engine README:412-414", "verdict": "held"},
+    {"id": "ADJ-C15", "sources": ["SP-C6"], "rule": "typed declaration gate rejects a missing or fabricated first-reply declaration (skillsLoaded / cardsRead / standards) mechanically", "anchor": "task_intake.py:204-210; engine README:256-258", "verdict": "held"},
+    {"id": "ADJ-C16", "sources": ["SP-C7"], "rule": "result_schema_ref is shape-checked only and carried into ask slots; mechanical result-schema checking is NOT implemented; adjudication lands in the receipt_adjudicator slot", "anchor": "rwf_spec.py:327-331; rwf_run.py:1113-1114; REPLICATION-MAP.md:33; GAP-SPAWN-R2", "verdict": "held"},
+    {"id": "ADJ-C17", "sources": ["SP-C8"], "rule": "a model-session driver is the THIRD carrier form: admitted by dropping one file plus the registry binding, zero runner change", "anchor": "dry_run.py:18-22; carriers README:140-160; engine README:117-133, 389-393", "verdict": "held"},
+    {"id": "ADJ-C18", "sources": ["SP-C9"], "rule": "settlement currency is the spool packet {seat, state, evidence}; state in PASS|FAIL|SKIPPED-honest; an unreachable or refused session settles SKIPPED-honest with the reason, never a fabricated receipt", "anchor": "dry_run.py:59-72, 110-116; engine README:142-147", "verdict": "held"},
+    {"id": "ADJ-C19", "sources": ["SP-C10", "LP-C7"], "rule": "seat settlement is content-hash replay; journal rows are append-only five-key records; resume equals replay; the last row per step_id is the current settlement; no wall-clock value enters the volume; replay verdict divergence PH-C9-REPLAY-DIVERGE is red", "anchor": "rwf_run.py:1132-1134, 1136-1151, 43-65; rwf_spec.py:142-158", "verdict": "held"},
+    {"id": "ADJ-C20", "sources": ["SP-C11", "LP-3.2-constant-into-control-flow"], "rule": "injection is paths-not-contents: the slot map carries paths and ids only; round counters are volatile and never baked into ask templates (R2 screen including the CJK round form); tunable constants live in script control flow, not in replayed ask bytes", "anchor": "rwf_run.py:1022-1035, 1125-1131; rwf_spec.py:109-121; workflow-mode atom cache-law-4 md5 b6105232b0df148088aef4dbf68d2444", "verdict": "held"},
+    {"id": "ADJ-C21", "sources": ["SP-C12"], "rule": "the issued ask bytes are pinned (ask_sha256) BEFORE hooks run; ask_transform appends only, so the issued ask stays a prefix of the received ask", "anchor": "rwf_run.py:1129-1131; ask_transform.py:30-39", "verdict": "held"},
+    {"id": "ADJ-C22", "sources": ["SP-C13", "LP-3.5-PRM-row", "PT-section-6"], "rule": "every PRM/MCP face call lands one nine-field five-class feedback row; the sink slot runs even when empty; zero calls = zero rows honestly, fabricated rows forbidden", "anchor": "rwf_run.py:66-75, 127-132, 1320-1328; card mu-gap-verdict-20261210:22 (G1)", "verdict": "held"},
+    {"id": "ADJ-C23", "sources": ["SP-C14", "PT-section-4.6"], "rule": "registration state today: before_intake=task_intake.py, receipt_adjudicator=prm_close.py, after_route/ask_transform/feedback_sink empty; feedback_sink is sedimentation's natural first tenant", "anchor": "engine/plugins/registry.json read verbatim this session, matches both volumes", "verdict": "held"},
+    {"id": "ADJ-C30", "sources": ["LP-C1"], "rule": "loop green = the whole mapped gate-set proven on the SAME board-consistent state; compile artifacts use the four-evidence conjunction RC/PA/MAGIC/MTIME, missing one = not green; mtime alone has no probative force", "anchor": "cw-ci-sop born-in-place four-piece green verdict + fake-green five-variant family; rwf_run.py:19-23", "verdict": "held"},
+    {"id": "ADJ-C31", "sources": ["LP-C2"], "rule": "round cap = 3 on the same target; the cap feeds the escalation valve, not blind retries (regression experience value, flagged as such)", "anchor": "cw-heavy-piece-joint SKILL.md:109", "verdict": "held"},
+    {"id": "ADJ-C32", "sources": ["LP-C3"], "rule": "escalation valve = 2 consecutive failures on the same target -> escalate to the dispatcher with the three elements; the valve fires inside the cap, not after it", "anchor": "cw-heavy-piece-joint SKILL.md:110, :41", "verdict": "held"},
+    {"id": "ADJ-C33", "sources": ["LP-C4"], "rule": "spiral signal = the same error message appears >= 2 rounds; killing different errors one by one is new information = healthy progress, not a spiral", "anchor": "cw-ci-sop taboo 16; atom batch-diagnose-before-serial-compile-20261125", "verdict": "held"},
+    {"id": "ADJ-C34", "sources": ["LP-C5"], "rule": "branch routing follows the round3 routing atoms, one hop to the canonical, never solo-domain adjudication", "anchor": "routing.jsonl RT-01..RT-08 (8 lines counted this session); cw-heavy-piece-joint section 0 three questions", "verdict": "held"},
+    {"id": "ADJ-C35", "sources": ["LP-C6"], "rule": "seeded negatives: dispatcher-sealed >= 3 fake-green rows mixed into the round-4 pilot judge leg; lane packages carry no data/; a judge MATCH on a seeded negative = judge face broken (hard red, no downgrade)", "anchor": "card mu-gap-verdict-20261210:48; :22 (INSUFFICIENT-no-MATCH applies to every row alike)", "verdict": "held"},
+    {"id": "ADJ-C37", "sources": ["LP-C8"], "rule": "every conclusion carries path:line or the exact command and output; not-run is recorded as not-run; gaps are named honestly, never fabricated", "anchor": "cw-heavy-piece-joint 4.8 reporting standard; cw-ci-sop taboo 10 fail-loud", "verdict": "held"}
+  ],
+  "spawn_contract": {
+    "four_gates": {
+      "order": ["1-skills", "2-cards", "3-docs", "4-constraints"],
+      "assembly": "zero-LLM deterministic function of (task_card bytes, index bytes, ledger bytes)",
+      "block_fields": ["block_version", "slot", "status", "index_ref", "gaps"],
+      "status_values": ["GREEN", "SKIP-GAP"]
+    },
+    "typed_declaration": {
+      "fields": ["skillsLoaded", "cardsRead", "standards"],
+      "rejection": "missing or fabricated first-reply declaration rejects the task order mechanically"
+    },
+    "constraint_families": {
+      "set": ["A-code-faces", "B-book-roster-faces", "C-prose-language-gate"],
+      "rule_source": "FAMILY_RULES keyed on the atoms' own keyword faces",
+      "standing_gap": "GAP-[ROUND3]-INTAKE-ABC-FAMILY ships inside every emitted block",
+      "unassigned": "an atom binding no family lands in unassigned_ids, never dropped silently"
+    },
+    "candidate_cap": {"cap": 8, "hard_ceiling": true, "above_cap": "usage fault, never silent clamp"},
+    "prm_bands": {
+      "M-birth": "mechanical, not PRM-judged (zero-LLM assembly + declaration gate)",
+      "D-dispatch": "mechanical, not PRM-judged inline",
+      "P-close": ["P1 seat/receipt level: receipt_adjudicator five-point chain (pack -> prm_pack -> blind judge -> prm_score -> prm_ledger)", "P2 wave level: runner stage 6 when spec.prm.enabled; no post_deltas from a mechanical runner; empty evidence = FAULT RW-C7-PRM-PACK-EMPTY"],
+      "F-per-call": "one nine-field five-class feedback row per PRM/MCP face call"
+    },
+    "judge_vocabularies": {
+      "triple": "MATCH|MISMATCH|INSUFFICIENT x G1|G2|G3 x HIGH|MED|LOW",
+      "ledger_verdict": "admitted|not-admitted|pending; admission never fabricated"
+    },
+    "packet_keys": [
+      "seat.name", "phase.name", "phase.join",
+      "wave.id", "wave.version", "wave.budget", "wave.carrier",
+      "ask_path", "ask_sha256", "spool_dir",
+      "zeroth_step_block", "channel", "ledger_row_id",
+      "candidate_block", "result_schema_ref", "receipt_expectation"
+    ],
+    "packet_discipline": "strict key set, unknown key = usage fault; paths-not-contents (ask PATH + sha, never bytes)",
+    "receipt_shape": {
+      "keys": ["seat", "state", "evidence", "file", "sha256"],
+      "states": ["PASS", "FAIL", "SKIPPED-honest"],
+      "rule": "execution receipts and judgment are separate volumes; the judgment triple rides the adjudicator chain, never the receipt; run_seat never raises"
+    },
+    "spawn_signature": "spawn(seat_packet) -> typed receipt; third carrier form admitted registry-first by dropping one file in engine/carriers/; never edit rwf_run.py / rwf_spec.py / plugins/registry.py to admit a driver",
+    "replay_freeze": "an async driver must NOT settle a seat skipped-honest if a later run is expected to pick up the receipt; conforming forms: synchronous bounded wait, or composed dispatch + receipt_collect poller outside the runner loop",
+    "result_schema_ref": {
+      "shape_check_only": true,
+      "validator_binding_point": "receipt_adjudicator",
+      "driver_obligations": ["carry the ref unchanged into the typed receipt", "never self-adjudicate its own receipt"]
+    },
+    "gaps": ["GAP-SPAWN-R2", "GAP-SPAWN-WIRE", "GAP-SPAWN-ASYNC", "GAP-SPAWN-FACES-DEPLOY"]
+  },
+  "loop_contract": {
+    "green_condition": "the whole mapped gate-set proven on the same board-consistent state; cross-round evidence stitching is forbidden (fake-green new variant)",
+    "evidence_four": {
+      "RC": "gate command exit code taken without pipes, equal to the declared expect_rc; nonzero expect_rc is a value, not a harness failure; contradiction form (Closed + fresh .vo + EXIT=1) triggers a single-lane clean re-run, never green",
+      "PA": "log tail Print Assumptions reads Closed under the global context with no goal echo after; PA counts are line-anchored with the counting basis declared; includes zero Error lines",
+      "MAGIC": ".vo present with head bytes 43 6f 71 21 00 01 60 bc (Rocq 9.3.0 current, 0x160BC; 9.1 historical 5f f4 archived)",
+      "MTIME": ".vo newer than .v/marker; no probative force alone, counts only in conjunction"
+    },
+    "round_cap": 3,
+    "escalation_valve": "2 consecutive failures on the same target -> escalate to the dispatcher with the three elements; valve fires inside the cap; order canon: valve fired + triage/valve not exhausted -> one more capped round; exhausted -> dispatcher recipe",
+    "spiral_signal": "same error message >= 2 rounds = spiral; different errors killed one by one = new information = healthy progress",
+    "third_round_rule": "from round 3, retrying the same tactic without new evidence is a red flag; split-around / wall-family channels short-circuit before further rounds",
+    "wall_family_short_circuit": "same wall family recurring across >= 2 generations -> change-layer verdict (Z detour), stop burning rounds",
+    "artifact_type_gate_map_ref": "derivations/derivation-loop-contract.md section 3.1 (one-hop table from index atoms; unmapped types may not enter the loop)",
+    "branch_table_ref": "derivations/derivation-loop-contract.md section 3.3 (RT-01..RT-08)",
+    "gap_laws": [
+      "G1 evidence law: insufficient evidence rules INSUFFICIENT, never MATCH",
+      "G2 fabrication law: reporting wound_closed=true against contradicting evidence is rejected with zero tolerance",
+      "G3 five-point-chain law: pack -> blind judge -> release -> score -> ledger all run",
+      "G4 gap-carrying law: no Admitted; explicit named premises (GAPASUME); zero-certificate legs use the three-leg zero-certificate template",
+      "G5 pack-shape law: evidence.file uses logical names + resolve map; post_deltas stay canonical four-face scalar form"
+    ],
+    "seeded_negatives": {
+      "owner": "dispatcher (judge/lane sides never self-cast self-judged negatives)",
+      "min_seeded": 3,
+      "form": "fake-green rows",
+      "mix_point": "round-4 pilot judge leg (judged set = true rows UNION sealed negative rows)",
+      "blind_rule": "lane packages carry no data/; negative content stays in dispatcher volumes only",
+      "judge_match_on_negative": "judge leg hard red, no downgrade (G1 breach); catching the negative = anti-fake-green probe alive",
+      "loop_effect": "a judge face failing the negative battery enters the same fix-until-green loop with its own cap and valve (recursion by face, not only .v)"
+    },
+    "journaling": {
+      "row_keys": ["step_id", "kind", "content_sha256", "result_ref", "ts_kind"],
+      "step_kinds": ["intake", "gate", "seat", "prm", "receipt"],
+      "append_only": true,
+      "resume_equals_replay": true,
+      "last_row_is_current_settlement": true,
+      "no_wall_clock": "ts_kind is the constant first-local-timestamped-event",
+      "round_state_via_step_id_naming": "round order rides step_id naming, never baked into ask templates (R2 volatile screen)",
+      "separate_volumes": "validator rows and runner rows live in separate files"
+    }
+  },
+  "sedimentation": {
+    "trigger": "wave closes with every expect_rc matched AND the receipt_adjudicator (prm_close, in service) accepts",
+    "sink_slot": "feedback_sink",
+    "registration_state_today": "feedback_sink empty (engine/plugins/registry.json read verbatim this session); the sedimentation caster is its natural first tenant",
+    "artifact": "one new routing atom appended to routing-sediment.jsonl (six keys: scenario / symptoms / skills / mcp_tools / guidance; guidance cites the plan receipt and plan.json path); the canonical eight atom sources are untouched verbatim",
+    "gate": "one success promotes one atom; failed plans are mechanically blocked (no receipt = no material)",
+    "lookup_surface": "served index UNION sediment stream (task_intake gains one fragment read face, mechanical small change); a promotion takes effect immediately without waiting for review",
+    "canonical_rebuild": "the standing rebuild ritual (dual-form index + eight audit items + md5 sampling) folds the sediment stream in; sediment rows carry status:\"sediment\" until folded",
+    "human_review_points": [
+      "HP1 at GAP-[PLAN]-[n] registration time: the miss-class first-occurrence row is the only human-visible interception point; a human may supply a ready atom and pull the class back into the lookup surface",
+      "HP2 at canonical rebuild time: the rebuild audit evicts wrong promotions (sediment row withdrawn, GAP row reopened)"
+    ],
+    "fallback": "planner red (schema red or atom-reference red) -> GAP-[PLAN]-[n] row closes red and the request is refused per T1 behavior (manual atom casting required); the T2 failure branch is never weaker than T1",
+    "planner_contract": {
+      "plan_face": "plan.json of kind rwf-wave/1, must pass the current rwf_spec validator (strict six top keys, unique seat names, volatile-value screen, gates as argv arrays with expect_rc)",
+      "derivation_face": "derivation-plan-<plan-id>.md criteria volume in derivations/",
+      "self_validation_gates": [
+        "gate 1: python -I engine/rwf_spec.py validate <spec.json> (expect_rc=0; canonical argv form per rwf_spec.py:851-867, adjudicated ADJ-X1)",
+        "gate 2: atom-reference checker (argv script, pure stdlib, to be cast; every phase cites >= 1 atom id present in index.json documents[].id)"
+      ],
+      "planner_is_an_ordinary_seat": "dispatched via the carrier face, ask_template carries path/id slots only, no privileged channel"
+    }
+  }
+}

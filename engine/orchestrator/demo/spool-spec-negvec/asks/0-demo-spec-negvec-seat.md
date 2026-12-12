@@ -1,0 +1,1 @@
+Orchestrated seat for plan demo-spec-negvec (planner-coverage/1). Class provenance: x3-r05. Write the typed receipt {"seat", "state", "evidence"} as one JSON packet into the spool top level D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\spool-spec-negvec; states PASS|FAIL|SKIPPED-honest; never fabricate a receipt.

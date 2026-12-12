@@ -1,0 +1,12 @@
+{
+ "wave_id": "demo-gap-orch",
+ "wave_version": "1.0.0",
+ "shared": null,
+ "seats": [
+  {
+   "name": "demo-gap-orch-seat",
+   "ask": "orchestrator/demo/spool-gap\\asks\\0-demo-gap-orch-seat.md"
+  }
+ ],
+ "spool_dir": "orchestrator/demo/spool-gap"
+}

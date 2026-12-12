@@ -1,0 +1,37 @@
+{
+ "wave": {"id": "selftest-red-seat-dup", "version": "1.0.0", "budget": 30, "carrier": "builtin.std"},
+ "shared": null,
+ "phases": [
+  {
+   "name": "Check",
+   "join": "all",
+   "seats": [
+    {
+     "name": "intake-watcher",
+     "ask_template": "Read the wave spec at {{spec.path}} and stage notes under {{spool.path}}."
+    }
+   ],
+   "gates": []
+  },
+  {
+   "name": "Report",
+   "join": "seq",
+   "seats": [
+    {
+     "name": "intake-watcher",
+     "ask_template": "Draft the wave {{wave.id}} summary for domain {{prm.domain}}."
+    }
+   ],
+   "gates": []
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": [],
+  "ask_transform": [],
+  "receipt_adjudicator": [],
+  "feedback_sink": []
+ },
+ "prm": {"enabled": false, "rubric_ver": "R-PRM-1.3", "domain": "selftest-battery"},
+ "holes": []
+}
