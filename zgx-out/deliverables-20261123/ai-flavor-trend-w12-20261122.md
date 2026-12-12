@@ -71,7 +71,7 @@ Exit-codes. Not applicable (data face).
   discovered only by the live fetch. The transcription is therefore
   4-of-5 right with the 10da5cb slot wrong and two commits short -
   consistent with a transcription frozen at the 0ba62da ref face.
-- Paid-window rule (window-readings-20261122.md segment 5 item 2):
+- Paid-window rule (`window-readings-20261122.md` segment 5 item 2):
   `git diff --name-only 69dd18e5..1e4018a` = 28 paths, ZERO of them
   under .github/ - the window is 100% non-yml (the INVERSE of w11's
   ci.yml-only window), with heavy scanned-lane content (docs/*.md,
@@ -144,27 +144,27 @@ rqw-mcp/r2-99-w12/batch_calc_w12.py (python3 -I).
 - em closure: -104 (removed rows) + 33 (added row) - 26 (changed
   net) = -97 EXACT == the summary delta 8033 -> 7936. wd closure: 0
   EXACT (263 flat both). rows: -13 EXACT.
-- 14 rows REMOVED = files cured to em 0 AND wd 0 (detector omits
-  0/0 rows - PROVEN: grep count of `wording_lines=0 em_dash=0` = 0
-  in BOTH stdouts): docs/audit-vacgen-20261116.md 6, docs/
-  clean-mode-manual-20261114.md 3, docs/docking/README.md 7, docs/
-  docking/alignment-and-pr-protocol.md 5, docs/docking/
-  component-map.md 6, docs/exp-bus-backlog.md 3, docs/
-  license-protocol-v1.0-20261114.md 10, docs/
-  recursive-evolution-whitepaper-v1.0-20261121.md 7, docs/
-  vacgen_sop.md 7, docs/\u6f14\u7ec3-\u54e8\u4e8b\u4ef6\u6d88\u8d39-20261113.md 21,
-  examples/baselines/README.md 9, examples/baselines/
-  audit-ConstructiveWorld_Live-20261111.note.md 3, examples/
-  baselines/perf-README.md 11, seeds/i18n/SPEC-\u7ffb\u8bd1\u5f15\u64ce
-  -20261114.md 6 -> subtotal -104.
-- 1 row ADDED: docs/evolve-draft-cycle11-20261122.md (0, 33) - the
+- 14 rows REMOVED = files cured to em 0 AND wd 0 (detector omits 0/0 rows
+  - PROVEN: grep count of `wording_lines=0 em_dash=0` = 0 in BOTH stdouts):
+  `docs/audit-vacgen-20261116.md` 6, `docs/clean-mode-manual-20261114.md` 3,
+  `docs/docking/README.md` 7, `docs/docking/alignment-and-pr-protocol.md` 5,
+  `docs/docking/component-map.md` 6, `docs/exp-bus-backlog.md` 3,
+  `docs/license-protocol-v1.0-20261114.md` 10,
+  `docs/recursive-evolution-whitepaper-v1.0-20261121.md` 7,
+  `docs/vacgen_sop.md` 7,
+  `docs/\u6f14\u7ec3-\u54e8\u4e8b\u4ef6\u6d88\u8d39-20261113.md` 21,
+  `examples/baselines/README.md` 9,
+  `examples/baselines/audit-ConstructiveWorld_Live-20261111.note.md` 3,
+  `examples/baselines/perf-README.md` 11,
+  `seeds/i18n/SPEC-\u7ffb\u8bd1\u5f15\u64ce-20261114.md` 6 -> subtotal -104.
+- 1 row ADDED: `docs/evolve-draft-cycle11-20261122.md` (0, 33) - the
   0ba62da re-harvest landed a NEW live draft carrying +33 em inflow
   on a scanned face (the window's only new em row).
-- 5 rows CHANGED: README_EN.md 4 -> 3 (-1); docs/
-  ci-whitepaper-recursive-era-v1-20261116.zh.md 67 -> 69 (+2, the
-  1e4018a zh sync-status header inflow); docs/
-  service-layer-overview-v1.0-20261111.md 10 -> 1 (-9); examples/
-  README.md 10 -> 1 (-9); recipes/S07_projection_reanchor_E5.md
+- 5 rows CHANGED: `README_EN.md` 4 -> 3 (-1);
+  `docs/ci-whitepaper-recursive-era-v1-20261116.zh.md` 67 -> 69 (+2, the
+  1e4018a zh sync-status header inflow);
+  `docs/service-layer-overview-v1.0-20261111.md` 10 -> 1 (-9);
+  `examples/README.md` 10 -> 1 (-9); `recipes/S07_projection_reanchor_E5.md`
   10 -> 1 (-9) -> changed net -26.
 - Two-face decomposition of the -97: gross cure -132 (the -104 fully
   cured rows + -28 downward changed legs) vs gross scanned inflow
@@ -296,7 +296,7 @@ this agent's staging is /tmp/rqw-mcp/r2-99-w12/); no retry lanes
   (fetch.err, ai_flavor.out/.err, ai_flavor2.out/.err,
   ai_flavor_tree.json, norm_lint.out/.err, norm_lint2.out/.err,
   norm_lint.json, window.diff, batch_calc_w12.py).
-- Comparators: R2-95 receipt + window-readings-20261122.md (w11
+- Comparators: R2-95 receipt + `window-readings-20261122.md` (w11
   measured face + the w12 paid-window rule, read first-hand);
   /tmp/rqw-mcp/r2-95/ai_flavor.out + norm_lint.json (w11 row map +
   per-kind json, read first-hand this session); R2-97
