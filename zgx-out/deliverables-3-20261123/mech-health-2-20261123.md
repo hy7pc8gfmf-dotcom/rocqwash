@@ -30,10 +30,10 @@ SOURCE ROUTING: ask (R2-111) names the four log paths, the fetch/
   linkage, cross-verification with the skip-scan agent), the three GETs
   pulls/{34,35,36}, the MCP helper path + b_gate_audit + the jsonl
   output path, this card path and the receipt path; baseline cards
-  mech-health-20261123.md (R2-101: four-surface form + PR#33 face +
-  pin c3b88ece/28c85e04), ai-flavor-trend-w16-20261123.md (w17 anchor
+  `mech-health-20261123.md` (R2-101: four-surface form + PR#33 face +
+  pin c3b88ece/28c85e04), `ai-flavor-trend-w16-20261123.md` (w17 anchor
   = 6af8067, em 4-degree flat, counter 4, skip branch OPEN, skip form
-  for a count-0 window), rsi-reshoot-20261123.md (R2-99 baselines) all
+  for a count-0 window), `rsi-reshoot-20261123.md` (R2-99 baselines) all
   read first-hand this session
 COMPILE: none (zero-compile markdown card; no code produced or
   modified; all tool runs were existing tools invoked read-only or via
@@ -55,7 +55,7 @@ REGISTRY: netred_p6.md (read-only, tail events observed, NOT appended
 |---|---|---|---|
 | duty_p6.md | 258 (+19 vs the R2-101 close face 239) | v6 section L227-252: header L227, R rows L228-251 = 24 rows R1-R24 (2026-11-22T13:13:24Z -> 2026-11-23T00:43:46Z, cadence 30 min held), close line L252 (verbatim CJK, ASCII-transliterated here) "sentinel v5 expired (24/24), honestly closed out 2026-11-23T00:43:47Z" - the close LABEL literally reads v5 inside the v6 section (as-found transcription face in the log itself, registered NOT fixed - read-only agent); hit face: ALL 24 rows zero-hit (the log's own CJK field reads desk-side-new-replies=0), latest-reply face constant 2026-11-20T21:14:56Z on every row, NO ERR rows; v7 section L254-258: header L254 + R1-R4, latest R4 2026-11-23T02:15:48Z, all zero-hit, same latest-reply constant; file mtime 2026/11/23 10:15:49 local == the R4 write beat | HEALTHY (v6 closed 24/24 zero-hit; v7 running on cadence) |
 | rsi-loop.log | 205 (+26 vs the R2-101 close face 179) | FETCH-FAIL grep -c = 8 UNCHANGED (last L161 2026/11/23 01:18:57 anchor-stays); growth L180-205 fully accounted: batch 20261122T211911Z anchor=c0b2811 (L180-185, five elements + GREEN line) + batch 20261122T220845Z anchor=c0b2811 (L186-191) + note reshoot R2-106 21:11Z slot (L192) + batch 20261123T011926Z anchor=7b183ed (L193-198) + batch 20261123T020756Z anchor=6af8067 (L199-204) + note reshoot x2 R2-110 21:11Z+01:11Z slots at 020756Z (L205, LAST line); re-shoot three-connection shape now in the log: R2-99 reshoot (L174, 17:11Z slot) -> R2-106 reshoot (L192, 21:11Z slot) -> R2-110 reshoot x2 (L205, 21:11Z+01:11Z slots, one beat covering two); every batch block carries the six-element face verdict not-ready / VERDICT IN-SYNC (plan is zero-write) / "action": "none" / seeds-skips: 3 / TOTAL-ENGINES-BODY GREEN (60 passed, 0 skipped); latest batch anchor 6af8067 == the live tip; learning_feedback triple 7/73/0.0854 held delta 0/0/0.0000 per the L205 note (read face, NOT re-measured this agent) | HEALTHY (growth fully accounted; zero new FETCH-FAIL; MCP seventh-consecutive EQUAL face recorded at L205) |
-| netred_p6.md | 3080 (+2699 vs the R2-101 close face 381) | tail = the R2-107 batch2 delivery chain, last 25 lines read: check-runs census PR#35 (22:53:18Z) -> GIT-FETCH FAIL rc=128 empty reply x2 (07:02:30Z + 07:03:40Z hand-written CST labels; the log itself notes "netred labels 07:02-07:14 hand-written CST values mislabeled Z, machine stamps from here on" - no third consecutive shot) -> fetch OK rc=0 origin/main=f8cc0e53 (07:06:20Z) -> pre-push third verification f8cc0e53 unchanged -> actions in_progress lane check -> GIT-PUSH supply/zgx/deliverables-2-20261123 OK new branch -> GET pulls/35 + pulls/17 ICLA -> POST /pulls -> HTTP 201 PR#36 open -> watch beats 1-2 (/pulls/36 + /commits/89acc8a/check-runs) -> post-merge verify fetch FAIL curl 28 timeout 75001ms (23:18:13Z) -> FAIL rc=128 empty reply (23:20:19Z) -> API contents landed-face verify -> fetch attempt 3 rc=0 origin/main=7b183ed869efba0a07b027a7bffd643b8ec569fc (23:21:52Z machine stamp = LAST LINE); file mtime 2026/11/23 07:21:52 local == the machine stamp | CONSISTENT (tail carries the full PR#36 delivery chain; final fetch face 7b183ed == PR#36 merge_commit_sha EXACT, independently re-verified by this agent's API shot 3) |
+| netred_p6.md | 3080 (+2699 vs the R2-101 close face 381) | tail = the R2-107 batch2 delivery chain, last 25 lines read: check-runs census PR#35 (22:53:18Z) -> GIT-FETCH FAIL rc=128 empty reply x2 (07:02:30Z + 07:03:40Z hand-written CST labels; the log itself notes "netred labels 07:02-07:14 hand-written CST values mislabeled Z, machine stamps from here on" - no third consecutive shot) -> fetch OK rc=0 origin/main=f8cc0e53 (07:06:20Z) -> pre-push third verification f8cc0e53 unchanged -> actions in_progress lane check -> GIT-PUSH `supply/zgx/deliverables-2-20261123` OK new branch -> GET pulls/35 + pulls/17 ICLA -> POST /pulls -> HTTP 201 PR#36 open -> watch beats 1-2 (/pulls/36 + /commits/89acc8a/check-runs) -> post-merge verify fetch FAIL curl 28 timeout 75001ms (23:18:13Z) -> FAIL rc=128 empty reply (23:20:19Z) -> API contents landed-face verify -> fetch attempt 3 rc=0 origin/main=7b183ed869efba0a07b027a7bffd643b8ec569fc (23:21:52Z machine stamp = LAST LINE); file mtime 2026/11/23 07:21:52 local == the machine stamp | CONSISTENT (tail carries the full PR#36 delivery chain; final fetch face 7b183ed == PR#36 merge_commit_sha EXACT, independently re-verified by this agent's API shot 3) |
 | inbox-watch.log | 2 | L1 watcher start baseline=2 items (2026/11/20 04:47:37); L2 the single NEW item (2026/11/20 05:31:38); file mtime 2026/11/20 05:31:38 - UNTOUCHED for 3 days, byte-same face as the R2-101 reading | FLAT: YES (no new inbox items since 2026/11/20) |
 
 ## 2. Upstream tip snapshot (NETRED single flight) + w17/w15 linkage
@@ -104,9 +104,8 @@ REGISTRY: netred_p6.md (read-only, tail events observed, NOT appended
   merged=true; merge_commit_sha =
   7b183ed869efba0a07b027a7bffd643b8ec569fc; merged_at=
   2026-11-22T23:13:54Z; head=89acc8a; base=f8cc0e53 (== #35's
-  merge_commit EXACT); title "[zgx] deliverables 2: readings batch
-  20261123 (trend w13-w14, h1 watch, patrol, gap conversion,
-  longitudinal metrics)".
+   merge_commit EXACT);
+   title `"[zgx] deliverables 2: readings batch 20261123 (trend w13-w14, h1 watch, patrol, gap conversion, longitudinal metrics)"`.
 - Chain linkage INDEPENDENTLY CORROBORATED beyond the API faces:
   c0b28115 == the rsi-loop batch anchors 20261122T211911Z/220845Z;
   f8cc0e53 == the netred R2-107 pre-push fetch faces; 7b183ed == the
