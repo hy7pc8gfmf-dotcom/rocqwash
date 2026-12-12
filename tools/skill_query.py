@@ -727,6 +727,9 @@ def main(argv=None):
     _add_common(p_selftest)
 
     args = ap.parse_args(argv)
+    if getattr(args, "selftest", False):
+        md = getattr(args, "manifest_dir", MANIFEST_DIR_DEFAULT)
+        return 0 if run_selftest(md) else EXIT_SELFTEST_FAIL
     if not args.cmd:
         ap.print_help()
         return EXIT_USAGE
