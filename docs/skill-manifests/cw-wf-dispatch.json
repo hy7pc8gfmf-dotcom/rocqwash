@@ -1,0 +1,154 @@
+{
+  "skill_id": "cw-wf-dispatch",
+  "file": "C:/Users/Live/.zcode/skills/cw-wf-dispatch/SKILL.md",
+  "bytes": 28916,
+  "md5": "e3a3acdc8d9a7df38c64b7a165475687",
+  "header_lines": [1, 25],
+  "casting": "curated-complete",
+  "behavioral_lines": [
+    {"line": 13, "text": "把工单/战役铸成自足外发工作流包。本 SOP 沉淀六包判例（20261111-12），四族约束令为强制底座；其余约束按 §三裁决补充。"},
+    {"line": 15, "text": "Purpose.  The work-order package minting SOP: turning any work order into an outgoing"},
+    {"line": 17, "text": "Interface.  Skill-package documentation face; the Skill tool loads it by name"},
+    {"line": 19, "text": "Dependencies.  The four-family constraint base as the forced floor, the sibling skill"},
+    {"line": 21, "text": "Evidence.  The four mint self-checks and the six-package precedent constraints carry"},
+    {"line": 23, "text": "Exit-codes.  None of its own; this file is an instruction face and defines no process"},
+    {"line": 44, "text": "凡审计/铸造/盯防/记账/勘形类工作流（无论目标仓）——**席内实弹必须优先加载并调用 rocqwash MCP 工具链/审计链**"},
+    {"line": 74, "text": "1. **首动作＝确定性命令**：ask 首行给精确命令（逐字），席位第一个动作只能跑它——覆盖规划冲动。"},
+    {"line": 83, "text": "能提取代码≠代码可用，可用≠好用，可用≠达预期。四级阶梯逐级验收，交付声明写明停在几级："},
+    {"line": 112, "text": "**任务书首段强制**（用户令 20261125 重申）：每个席位的 ask 以第零步块开头——加载技能 → 检索经验卡 → 读技术文档，逐项给出随包路径；脚本对 `standards` 为空的结果打回。"},
+    {"line": 128, "text": "### 2.5 席位级构造性红线（白皮书 v2.5 六律浓缩·每一编译席 ask 必嵌·逐字块见 references §十二）"},
+    {"line": 148, "text": "7. **fail-loud 总条＋不臆补**：盘面冲突以盘面为准停工上报；【未送达】槽位按已证事实自铸登记面·修复席补铸件到以外来件为准；禁凑值禁降档。"},
+    {"line": 189, "text": "**grep 自检不够（20261125 判例）**：一次整文件重写产出了残缺行，grep 自检全绿而语法已坏。脚本改写后必跑解析器校验"}
+  ],
+  "query_examples": [
+    {"q": "要生成工作流工单外派给其他会话，包里该有哪几件", "expect": ["cw-wf-dispatch::s01"], "note": "trigger words + outgoing package shape (four-piece)"},
+    {"q": "审计工作流要不要走 mcp__rocqwash__ 工具链", "expect": ["cw-wf-dispatch::s02"], "note": "MCP audit-chain priority law + non-applicable registration"},
+    {"q": "席位第一步不动光规划怎么防", "expect": ["cw-wf-dispatch::s05"], "note": "first-action law against zero-compile over-planning"},
+    {"q": "铸包七步每一步做什么", "expect": ["cw-wf-dispatch::s07"], "note": "seven-step mint, judged Q and cast stepwise"},
+    {"q": "四族约束逐字块从哪里拷", "expect": ["cw-wf-dispatch::s08"], "note": "constraint reference: verbatim blocks live in references/constraint-blocks.md"},
+    {"q": "脚本改完 grep 自检全绿还要查什么", "expect": ["cw-wf-dispatch::s11"], "note": "parser validation beyond grep self-checks"}
+  ],
+  "sections": [
+    {
+      "section_id": "cw-wf-dispatch::s01",
+      "title": "零、适用判定与包形",
+      "lines": [26, 41],
+      "symptoms": ["生成工作流工单", "派发/外派给其他会话", "工作流化", "外发包有哪几件", "缓存命中率模式", "王小雪适配", "曾栢源侧适配", "新会话执行工单"],
+      "keywords": ["适用判定", "包形四件套", "外发工作流包", "README-外派须知", "工单md", "dwf.ts", "数据面", "constraint-blocks.md"],
+      "summary": "触发词与外发包四件套（README/工单md/.dwf.ts/数据面）定形；先读 references/constraint-blocks.md 取四族逐字块。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s02",
+      "title": "〇·五、rocqwash MCP 审计链优先铁律（用户令 20261122·任何工作流强制·触发词：审计/铸造/盯防/记账/勘形）",
+      "lines": [42, 49],
+      "symptoms": ["审计/铸造/盯防/记账/勘形工作流", "席内实弹走 CLI 行不行", "MCP down 或 30 秒帽超时", "法定工具映射是什么", "【不适用登记】怎么写", "验收相标题怎么标"],
+      "keywords": ["rocqwash MCP", "审计链优先", "net_probe", "vacgen_generate", "exp_append", "不适用登记", "world.run", "MCP面"],
+      "summary": "审计/铸造/盯防/记账/勘形类工作流席内实弹必走 mcp__rocqwash__ 面；不适用三种形须落【不适用登记】节禁默不作声。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s03",
+      "title": "〇·六、云端对齐与递归演进拓扑（用户令 20261125·凡派发工作流工单必内嵌）",
+      "lines": [50, 60],
+      "symptoms": ["派发包要不要对齐云端", "409/422/non-fast-forward", "PR 后 CI 等待空盯", "多票同账追加冲突", "PR 判定器永远 pending", "随包确定性脚本有哪些"],
+      "keywords": ["云端对齐", "三时点对齐", "rebase --autostash", "背压串行落岸", "PR判定器", "后台盯守", "确定性脚本"],
+      "summary": "每票三时点对齐云端 tip（rebase 同件集复验禁盲重试）＋盯守不空盯＋背压串行落岸＋PR 判定器对准触发面；确定性脚本随包。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s04",
+      "title": "〇·七、真正的 RSI 判据与演进方向律（用户令 20261125·派发递归演进类工单时内嵌）",
+      "lines": [61, 69],
+      "symptoms": ["这算不算真正的 RSI", "五环是哪五环", "卫生动作冒充演进", "演进方向怎么评分", "准入闸四道", "审计说不具备 RSI 怎么复核"],
+      "keywords": ["RSI五环", "度量环", "反馈环", "行动环", "消费环", "准入环", "file:line实锚", "演进方向律"],
+      "summary": "递归自改进五环（度量/反馈/行动/消费/准入）缺一即退化为普通自动化；卫生动作禁冒充；复核先读代码定位断环（file:line 实锚）。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s05",
+      "title": "〇·八、首动作铁律——反席位过度规划零编译（用户令 20261128·凡含「编译/验证/修复循环」的席必嵌）",
+      "lines": [70, 80],
+      "symptoms": ["席位长考零编译零写入", "ask 首行写什么", "报错上下文读多少", "静默超10分钟", "首编译放哪", "老任务书怎么改"],
+      "keywords": ["首动作铁律", "确定性命令", "有界读±30行", "静默违规线", "world.run席前机械步", "反过度规划"],
+      "summary": "凡编译/验证/修复席首动作＝ask 首行逐字确定性命令；有界读 ±30 行；静默超 10 分钟违规可杀席；根治＝首编译排为 world.run 席前机械步。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s06",
+      "title": "〇·九、效果阶梯律——提取≠可用≠好用≠达预期（用户令 20261128·凡交付型席必嵌验收阶梯）",
+      "lines": [81, 91],
+      "symptoms": ["能提取就是能用吗", "验收阶梯分几级", "交付声明停在几级", "负控/幂等/性能帽", "Acceptance 前置", "移除即复红"],
+      "keywords": ["效果阶梯", "L1提取级", "L2可用级", "L3好用级", "L4预期级", "判据写进ask"],
+      "summary": "四级阶梯 L1 提取/L2 可用/L3 好用/L4 预期逐级验收；交付声明禁只报 L1；每级判据铸造时写进 ask。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s07",
+      "title": "一、铸包七步序（先实勘后铸包·禁零实勘铸包）",
+      "lines": [92, 103],
+      "symptoms": ["铸包第一步实勘什么", "形态判定四形怎么选", "dwf.ts 脚本怎么铸", "工单md要哪些节", "README写什么", "数据面怎么打包", "自检四查在哪一步", "零实勘铸包"],
+      "keywords": ["七步序", "实勘定谳链", "形态判定", "脚本铸造", "工单md", "README", "数据面", "自检四查"],
+      "summary": "七步分步判 Q：①实勘定谳链②形态判定③脚本铸造④工单md⑤README⑥数据面⑦自检四查＋memory 同步；禁零实勘铸包，零树写零 push。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s08",
+      "title": "二、四族约束令＋席位级构造性红线（强制底座·逐字块见 references/constraint-blocks.md）",
+      "lines": [104, 139],
+      "symptoms": ["四族约束是哪四族", "第零步三道怎么嵌", "注释规范化/国际化/英文化", "Prop 泄露防波堤", "缓存命中率七律", "构造性红线六律", "术语语域纪律", "逐字块从哪拷"],
+      "keywords": ["四族约束", "constraint-blocks.md", "第零步三道", "缓存七律", "构造性红线", "术语语域", "强制底座", "constraint引用"],
+      "summary": "四族约束＋构造性红线＝强制底座；本节判 constraint 引用——逐字块一律按形态从 references/constraint-blocks.md 拷入脚本，禁在此转抄。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s09",
+      "title": "三、裁决补充约束（六包判例·铸包时按适用全数烧入）",
+      "lines": [140, 160],
+      "symptoms": ["撞单闸怎么写", "基线陈旧要不要复验", "工具链版本硬闸", "NETRED 取件纪律", "token 凭据入不入包", "机械闸工具随包", "回执体例与认领marker", "席时标注"],
+      "keywords": ["撞单闸files.glob", "基线复验fail-loud", "工具链硬闸", "NETRED五款", "机械闸工具随包", "fail-loud总条", "typed standards", "双机分相"],
+      "summary": "六包判例 18 条补充约束按适用烧入；总判例＝陈旧基线必内建复验 fail-loud 门＋census 纪律必随包带机械闸工具；撞单闸正形 files.glob。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s10",
+      "title": "四、形态适配矩阵（机械闸×注释律×四关）",
+      "lines": [161, 169],
+      "symptoms": ["Rocq/Lean/零编译/papers 机械闸各是什么", "Lean 形 axiom 红线", "papers 形最小diff", "零编译形登记什么", "四关怎么映射"],
+      "keywords": ["形态适配矩阵", "Rocq形", "Lean形", "零编译形", "papers形", "机械闸", "四关", "注释律"],
+      "summary": "四形（Rocq/Lean/零编译/papers）×机械闸×四关×注释律映射表；不适用面回执登记限定语禁默不作声。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s11",
+      "title": "五、铸包自检四查（铸毕必跑·全绿才交付）",
+      "lines": [170, 190],
+      "symptoms": ["铸包自检查什么", "禁词普查正则", "phase覆盖/席名唯一", "引号平衡怎么查", "MCP词面或不适用登记在吗", "standards字段在吗", "bash展开混入TS", "grep全绿语法坏"],
+      "keywords": ["自检四查", "禁词普查", "结构计数", "引号平衡", "解析器校验", "mcp__rocqwash__", "standards", "桩应答双路径"],
+      "summary": "铸毕 grep 自检（禁词/结构/引号/MCP 审计腿或【不适用登记】/standards/bash 展开）全绿才交付；grep 不够——必跑解析器校验＋桩应答双路径。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s12",
+      "title": "六、判例集（六包·铸新包前按形对表）",
+      "lines": [191, 203],
+      "symptoms": ["六包判例有哪些", "首铸包形什么样", "双机分相怎么分", "Lean 工具链零到一", "papers 形判例", "陈旧基线总判例"],
+      "keywords": ["六包判例", "F123V/F4", "曾栢源三单", "路线2", "C1论文A", "B2 K=Q桥", "三把总判例"],
+      "summary": "六个判例包按形对表＋三把总判例（陈旧基线复验门/机械闸随包/world.run test 必炸）；铸新包前先对表再铸。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s13",
+      "title": "七、memory 同步（铸毕义务）",
+      "lines": [204, 208],
+      "symptoms": ["铸完包要写memory吗", "包家族卡追加什么", "MEMORY.md 索引行限制"],
+      "keywords": ["memory同步", "包家族卡", "MEMORY.md索引行", "200字符帽"],
+      "summary": "铸毕义务＝包家族卡追加段＋MEMORY.md 索引行（≤200 字符，卡超限只动族卡）。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s14",
+      "title": "跨线并集与回传复刻义务（20261115 增补·源自 cw-crossline-assets v1.0·曾栢源 B2 包三向并集建制）",
+      "lines": [209, 214],
+      "symptoms": ["回传包要复刻什么", "三向并集怎么对表", "纯超集怎么判", "五闸语言纪律映射", "新包铸前查哪里去重"],
+      "keywords": ["三向并集", "回传复刻", "strip-trailing-cr", "五闸语言纪律", "exp/INDEX", "四重去重"],
+      "summary": "包→本地→回传包三向并集（bak→cp→md5 对表，纯超集用 diff --strip-trailing-cr）＋五闸语言纪律映射＋铸前查 exp/INDEX 四重去重。"
+    },
+    {
+      "section_id": "cw-wf-dispatch::s15",
+      "title": "EN summary",
+      "lines": [215, 217],
+      "symptoms": [],
+      "keywords": ["EN summary", "mirror", "overview"],
+      "summary": "English one-paragraph mirror of the SOP overview; mirror row cast with empty symptoms, demoted from hits by the empty-symptom demotion rule."
+    }
+  ],
+  "casting_note": "Curated pass cast 20261212 by the cw-wf-dispatch manifest-caster seat (work order, max 4 rounds), upgrading this skill from the decision.json draft state 'mechanical_only' to 'curated-complete'. Two ask-designated verdicts: (1) seven-step mint (::s07, source lines 92-103) judged Q and cast stepwise, so the decision.json behavioral_disposition row-13 R-anchor ':92-102 seven-step mint' is deliberately NOT in behavioral_lines (frozen head); the remaining row-13 anchors are kept as single-line law excerpts: 44 (:42-48 MCP priority), 74 (:70-79 first-action), 83 (:81-90 effect ladder), 112 (:108-112 step-zero block), 128 (:128-130 redline floor), 148 (:148 fail-loud), 189 (:189 parser validation). (2) four-family constraint block (::s08) judged as a constraint reference: the row is a pointer to references/constraint-blocks.md; no verbatim block is transcribed into the manifest. behavioral_lines text fields are contiguous verbatim excerpts of the anchored line (frozen-head budget); full lines live in the source. Mirror rule applied: ::s15 (EN summary) carries symptoms [] and is demoted from hits. md5 and bytes pinned via python -I hashlib; every lines[] range must stay within the 217-line source at serve time."
+}

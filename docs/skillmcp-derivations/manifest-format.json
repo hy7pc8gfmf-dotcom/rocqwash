@@ -1,0 +1,2302 @@
+{
+ "format": "rocqwash-skill-manifest",
+ "version": "draft-1 (20261212, granularity-tax derivation seat)",
+ "derived_from": "docs/skillmcp-derivations/derivation-granularity-tax.md",
+ "status": "draft: schema frozen by this file; row casting 1/13 exemplar complete (curated), 12/13 mechanical-fields-only; curated pass for remaining 175-9 sections is follow-on work, not fabricated here",
+ "schema": {
+  "skill": {
+   "skill_id": "string, the directory name under ~/.zcode/skills/",
+   "file": "path of SKILL.md",
+   "bytes": "int, wc -c of SKILL.md",
+   "md5": "md5 hex of SKILL.md bytes (python -I hashlib); mismatch at serve time = stale manifest = fail-loud, never served",
+   "header_lines": "[start,end] 1-based inclusive of the block before the first '## ' heading",
+   "casting": "'curated-complete' | 'mechanical-only'",
+   "behavioral_lines": "always-on law lines as {line:int, text:string}; sourced from the header block and designated in-body law lines; slicing never hides these",
+   "query_examples": "{q:string, expect:[section_id...], note:string}; expect is curated intent, the engine must verify >=1 hit at build time, zero hits = red",
+   "sections": "array of section rows, one per '## ' heading, uniform across all 13 skills"
+  },
+  "section": {
+   "section_id": "'<skill_id>::sNN', NN mechanical 01-based in file order",
+   "title": "verbatim '## ' heading text",
+   "lines": "[start_line, end_line] 1-based inclusive, recomputed mechanically at every regen (title is the stable key)",
+   "symptoms": "<=8 phrases in user symptom vocabulary (CJK allowed); mirror/admin rows carry [] and are ranked out of hits by the empty-symptom demotion rule",
+   "keywords": "<=8 tokens",
+   "summary": "one-sentence gist <=60 tokens; pointer+symptom+gist discipline, never a content dump"
+  },
+  "caps": {
+   "route_table": {
+    "max_rows": 8,
+    "max_tokens_per_row": 80,
+    "hard_ceiling_tokens": 640,
+    "over_cap": "typed CAP-EXCEEDED usage fault, never a silent clamp (anchor: engine/orchestrator/derivations/decision.json ADJ-C14 + candidate_cap=8; routing.jsonl=8 lines)"
+   },
+   "query_result": {
+    "max_hits_per_query": 8,
+    "max_lines_per_hit": 8,
+    "max_lines_per_response": 64,
+    "composition": "8 queries x 8 hits = 64 lines = global cap exactly; caps compose by multiplication, never clamp"
+   },
+   "batch": {
+    "max_queries_per_call": 8,
+    "item_shape": {
+     "skill_id": "optional string|null; omitted = family-wide lookup across all 13",
+     "q": "required string"
+    },
+    "anchor": "cw-dispatch-protocol clause C request merging"
+   }
+  },
+  "fail_loud": [
+   "unknown skill_id -> typed SKILL-ID-UNKNOWN, never a silent fallback to family-wide",
+   "over-cap request -> typed CAP-EXCEEDED, never a silent clamp",
+   "manifest regen on md5 mismatch -> red, stale manifest never served",
+   "query with zero hits -> zero-hit result returned honestly, never a fabricated nearest row",
+   "mirror/admin rows (EN summary / EN mirror / changelog) -> symptoms[]=[] and demoted from hits, rows still cast"
+  ],
+  "regen_law": "the manifest is a derived artifact (version-lineage method): lines[] recomputed mechanically per skill revision; curated fields (symptoms/keywords/summary/behavioral_lines/query_examples) survive line shifts and are re-cast only for touched sections; regen precedent = the registry_regen face; cw-ci-sop version chain externalized to references/version-lineage.md is the out-of-band-lineage anchor"
+ },
+ "skills": [
+  {
+   "skill_id": "cw-ci-sop",
+   "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md",
+   "bytes": 145506,
+   "md5": "4af240ec660e502b516f755f75770150",
+   "header_lines": [
+    1,
+    13
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-ci-sop::s01",
+     "title": "§N-NET 网络阻塞秒级自愈（v2.15 20261208 新立·席位自主修·禁等禁问主会话）",
+     "lines": [
+      14,
+      34
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s02",
+     "title": "§R 前置·自托管 runner 注册与拉起（runner 生命周期 SOP）",
+     "lines": [
+      35,
+      65
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s03",
+     "title": "§R2 温控协议 v3 全席包裹铁律（20261006 用户令立律——凡智能体启动即遵循，最高优先；**v4 三机械闸增补 20261010 用户令·见节末**）",
+     "lines": [
+      66,
+      92
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s04",
+     "title": "§P 包级 CI 与自托管 runner 二实例（20261024·rocq-pi-leibniz 线判例沉淀）",
+     "lines": [
+      93,
+      103
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s05",
+     "title": "§0 三段式总图（顺序不可跳跃）",
+     "lines": [
+      104,
+      116
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s06",
+     "title": "§1 段一·本地直编 SOP",
+     "lines": [
+      117,
+      144
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s07",
+     "title": "§1·B 缺口承载（GAPASUME）与假件拦截（20261001 增补——LW M0 终装面工艺沉淀）",
+     "lines": [
+      145,
+      156
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s08",
+     "title": "§1·C 机械多墙链「插行即解」五件套（20261002 增补——C4 清偿 645/650/653/656 四席流水线沉淀；总卡 TLW1045·部件卡 TLW1038-1044）",
+     "lines": [
+      157,
+      166
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s09",
+     "title": "§1·D 丙族毒形与直提活性定谳（20261003 增补——sess_a1752f28 五卡群；TLW1076/1077/1079/1080/1081·MechWall playbook 增补）",
+     "lines": [
+      167,
+      175
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s10",
+     "title": "§1·E gate6 census 判读四律（v2.0 20261016 增补——S 系 Prop 清洗战役 gate6 全域 census 器线沉淀·红线②第六关 SortAlive `__`-census 的判读与器级补充·祖艺 E-STAGING-1546-GATE6-FULLCENSUS-DEPGENDIFF）",
+     "lines": [
+      176,
+      182
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s11",
+     "title": "§1·F 语句面洗波工艺四律（v2.0 20261016 新立——S 系 Prop 清洗战役施工面四代器线沉淀·每律一行＋卡指针·细节以卡原文为准）",
+     "lines": [
+      183,
+      189
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s12",
+     "title": "§1·G EOF 五步发射序列与五证预配（v2.1 20261023 新立——S10 EOF 后 72 magic 意外→S11/S12 前置化零危簇的流程化沉淀·判例源 `_S12R4预扫-20261023`〔edf2bad2〕＋S11/S12 收口回执）",
+     "lines": [
+      190,
+      199
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s13",
+     "title": "§1·H 两向门选律六条（v2.1 20261023 新立——红线② Set 承载律配套·QeqT/QleT'/QltT/NatLe 双面桥方向判定可执行判据·S10 六十炮「反转族」全账沉淀·判例源 `_S10终段问题详析-20261023` §二〔38e1d8dc〕）",
+     "lines": [
+      200,
+      211
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s14",
+     "title": "§1·I Set 仓双闸现役判读（v2.3 20261026 新立——红线律 v2.5 裁决八落地·ConstructiveWorld-Set 仓 gate6/gate7 转现役·法有文亦有牙）",
+     "lines": [
+      212,
+      221
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s15",
+     "title": "§1·J gate7 假绿判例与 E3/E2 处方（v2.4 20261104 新立——云端 CI #178 gate7 全树普查五件 27 处 magic〔工单标题误计 28·逐件枚举与 CI 实测均 27·justification-20261104 已登记〕 泄露判例·UpAblMetaWindow 落位假绿事故·工单定谳 E3/E2 两处方·gate7 工具两故障处置·拒 rebaseline 冻结）",
+     "lines": [
+      222,
+      235
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s16",
+     "title": "§2 段二·信任缓存验证 SOP",
+     "lines": [
+      236,
+      251
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s17",
+     "title": "§3 段三·云端认证 SOP",
+     "lines": [
+      252,
+      264
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s18",
+     "title": "§4 跨段禁忌总表（二十二条，违者即停）",
+     "lines": [
+      265,
+      289
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s19",
+     "title": "§6·B 公理防线（20260925 增补——R130 零公理微波＋R131 CI 硬闸实战沉淀）",
+     "lines": [
+      290,
+      303
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s20",
+     "title": "§6·C 注释卫生（20260925 增补——国际标准库目标·主支注释纪律；v1.1 清洗规则扩展）",
+     "lines": [
+      304,
+      330
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s21",
+     "title": "§6·D 在册件类手术编译（20260928 增补——X-PI π 直通边实战沉淀）",
+     "lines": [
+      331,
+      344
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s22",
+     "title": "§6·E 随稿核验器与计数一致性（v2.5 20261110 新立——论文A §七十六–七十八 沉淀）",
+     "lines": [
+      345,
+      356
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s23",
+     "title": "§5 故障判定树",
+     "lines": [
+      357,
+      367
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s24",
+     "title": "§6·E 219 薄壳禁令（20261002 用户令——全树根除）",
+     "lines": [
+      368,
+      377
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s25",
+     "title": "§6 文档关系",
+     "lines": [
+      378,
+      381
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s26",
+     "title": "条款 R4｜提取产物零 Obj.magic 铁律（20261017 用户令立律·C-S06 先例作废）",
+     "lines": [
+      382,
+      394
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s27",
+     "title": "运维坑指向块（20261024 HARDEN 席增补·TL96 判例）",
+     "lines": [
+      395,
+      400
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s28",
+     "title": "§快 · #320 快速 CI 模板与调用形收割律（20261101 用户令·全仓 CI 对齐基线）",
+     "lines": [
+      401,
+      409
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s29",
+     "title": "S 系非正典裁定（20261104 用户裁定·S 系裁定登记员登记条目）",
+     "lines": [
+      410,
+      416
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s30",
+     "title": "§6·F rocqwash MCP 面自动调用律（**v2.8 20261114 新立**·四果落实实测·用户令「修订到对应技能·让工作流&席位自动自主智能调用」）",
+     "lines": [
+      417,
+      424
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s31",
+     "title": "§6·G CI 全绿修复波新律（**v2.9 20261117 新立**·run 43922602217 连环案沉淀·用户令「生成经验卡·修订技能·修订白皮书」）",
+     "lines": [
+      425,
+      433
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s32",
+     "title": "§6·H 全认证收官役三判例（**v2.17 20261212 新立**·run 48909423361 success·七舞 dd2261a→88c7837·用户令「持续推进直至全绿后推送主树」役满沉淀）",
+     "lines": [
+      434,
+      440
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-ci-sop::s33",
+     "title": "EN summary",
+     "lines": [
+      441,
+      444
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    },
+    {
+     "section_id": "cw-ci-sop::s34",
+     "title": "文末增补块·Set CI 爆红修复全役（**v2.14 20261207**·唯一事实源=判例总账 `D:/ComplexAnalysis/attn/跨线资产/分析与工单/外发工作流包-CI逆向修订回灌波-20261207/data/lessons-ledger-20261207.md`）",
+     "lines": [
+      445,
+      449
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-crossline-assets",
+   "file": "C:/Users/Live/.zcode/skills/cw-crossline-assets/SKILL.md",
+   "bytes": 7331,
+   "md5": "6bdd6c92a65933a25b7d6da7c8df9458",
+   "header_lines": [
+    1,
+    23
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-crossline-assets::s01",
+     "title": "§一 区法（正本=区根 README-区宪章.md·本节为执行浓缩）",
+     "lines": [
+      24,
+      29
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-crossline-assets::s02",
+     "title": "§二 三向并集",
+     "lines": [
+      30,
+      35
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-crossline-assets::s03",
+     "title": "§三 经验卡纪律（继承 experience-card-discipline·本区执行形）",
+     "lines": [
+      36,
+      42
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-crossline-assets::s04",
+     "title": "§四 五闸语言纪律（六项口令→五闸映射·详卡 five-gate-language-discipline-20261115）",
+     "lines": [
+      43,
+      46
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-crossline-assets::s05",
+     "title": "§五 同步工序铁律",
+     "lines": [
+      47,
+      50
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-crossline-assets::s06",
+     "title": "修订日志",
+     "lines": [
+      51,
+      54
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    },
+    {
+     "section_id": "cw-crossline-assets::s07",
+     "title": "EN summary",
+     "lines": [
+      55,
+      57
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-deep-mining",
+   "file": "C:/Users/Live/.zcode/skills/cw-deep-mining/SKILL.md",
+   "bytes": 11231,
+   "md5": "35a3573e6bc45e493efc159f0be66787",
+   "header_lines": [
+    1,
+    27
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-deep-mining::s01",
+     "title": "§0 核心原理：默认回避偏置与对抗总则",
+     "lines": [
+      28,
+      35
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-deep-mining::s02",
+     "title": "§1 五条规则（强制）",
+     "lines": [
+      36,
+      44
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-deep-mining::s03",
+     "title": "§2 深挖席任务书五要素（派发模板·缺一不派）",
+     "lines": [
+      45,
+      48
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-deep-mining::s04",
+     "title": "§3 派发与组织纪律",
+     "lines": [
+      49,
+      54
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-deep-mining::s05",
+     "title": "§4 与既有纪律的关系",
+     "lines": [
+      55,
+      63
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-deep-mining::s06",
+     "title": "EN summary",
+     "lines": [
+      64,
+      66
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-dispatch-protocol",
+   "file": "C:/Users/Live/.zcode/skills/cw-dispatch-protocol/SKILL.md",
+   "bytes": 78903,
+   "md5": "760ba46dcbe23ad0eefa21fa3c4e0545",
+   "header_lines": [
+    1,
+    14
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-dispatch-protocol::s01",
+     "title": "锚引索引（检索导航·非新增法条——只索引既有条款现行文）",
+     "lines": [
+      15,
+      32
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s02",
+     "title": "条款 A · 编译节流与温控包裹（v2.5 增补铁律）",
+     "lines": [
+      33,
+      38
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s03",
+     "title": "条款 B · 网络节流（单飞+间隔+退避）",
+     "lines": [
+      39,
+      43
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s04",
+     "title": "条款 C · 请求合并（一次请求多步）",
+     "lines": [
+      44,
+      49
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s05",
+     "title": "条款 D · 全局节流旗标",
+     "lines": [
+      50,
+      54
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s06",
+     "title": "条款 E · 相位错峰（v2.4 20261003 用户令修订——间隔 20 秒）",
+     "lines": [
+      55,
+      58
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s07",
+     "title": "条款 F · 窗限试探",
+     "lines": [
+      59,
+      63
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s08",
+     "title": "条款 G · fail-loud（响亮执行，20260924 增补）",
+     "lines": [
+      64,
+      70
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s09",
+     "title": "条款 H · 公理卫生（20260925 增补——R130 零公理微波＋R131 CI 硬闸判例沉淀）",
+     "lines": [
+      71,
+      80
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s10",
+     "title": "条款 I · 注释卫生（20260925 增补——国际标准库目标·主支注释纪律；v1.1 清洗规则扩展）",
+     "lines": [
+      81,
+      89
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s11",
+     "title": "条款 J · 硬闸红保持（20260925 用户令立律——R135/R134 gate4 存量红判例沉淀）",
+     "lines": [
+      90,
+      95
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s12",
+     "title": "条款 K · 席位定额与满载轮补（20260928 用户令增补；20260929 用户令上调 6 席，v2.2）",
+     "lines": [
+      96,
+      106
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s13",
+     "title": "条款 L · 单写者锁协议（20261001 增补——LW M0 终装面判例沉淀；v2.4 20261003 五弧/三证/R 版恢复制成文）",
+     "lines": [
+      107,
+      115
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s14",
+     "title": "条款 M · 切片预算与冻结交棒（20261001 增补——LW M0 终装面判例沉淀）",
+     "lines": [
+      116,
+      122
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s15",
+     "title": "条款 N · 第 0 步加载与读单预算（v2.4 20261003 新立——用户令；sess_a1752f28 38 席全量执行验证）",
+     "lines": [
+      123,
+      127
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s16",
+     "title": "条款 O · 派令纪律与对撞防再犯（v2.4 20261003 新立——ARB724/724R/739/763R/765 判例族成文）",
+     "lines": [
+      128,
+      136
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s17",
+     "title": "条款 P · 文书落位路径差申报（v2.4 20261003 新立——753/758/763 三案文书落工作区根非 attn/ 约定位·主会话勘验扑空误判）",
+     "lines": [
+      137,
+      141
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s18",
+     "title": "条款 Q · 提交面用语映射义务（v2.4 20261003 新立——用户令「审稿人视角＋主流库规范」最高裁决尺；术语表 §4.5 两级规则〔不存在豁免〕同步）",
+     "lines": [
+      142,
+      146
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s19",
+     "title": "条款 R · 温控联动铁律（v2.5 20261006 新立——用户令「全席全脚本包裹·防热过载宕机·凡智能体启动即遵循」）",
+     "lines": [
+      147,
+      164
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s20",
+     "title": "条款 R' · 三面掘进阵型（v2.6 20261023 新立——S11/S12 用户令三面同掘实证·大模块消解/洗波战役标准阵型；S10 单席→S11 三面→S12 五席阵演进定谳）",
+     "lines": [
+      165,
+      185
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s21",
+     "title": "条款 S · runner 生命周期与跨机 CI 协作律（v2.8 20261026 新立——set-runner DPAPI 断线 9 天根因定谳＋tau CI 沉没/Rerun 全链判例）",
+     "lines": [
+      186,
+      199
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s22",
+     "title": "条款 T · 工作流脚本铸模律（v2.9 20261029 新立——CreateWorkflow 编译诊断三例同坑·卡 E-STAGING-KB55-DWF-CHAIN-AWAIT-USE-SITE-REJECT-20261029）",
+     "lines": [
+      200,
+      207
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s23",
+     "title": "条款 U · 并发额度模型（v2.10 20261107 新立——20261105-06 夜间值守额度账沉淀·免费套餐 start-plan·判例源 duty-ledger-夜间值守.md）",
+     "lines": [
+      208,
+      216
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s24",
+     "title": "条款 V · rocqwash MCP 审计链优先铁律（v2.11 20261122 用户令——「必须调用：工具链、审计链·rocqwash MCP·vacgen 等」成律）",
+     "lines": [
+      217,
+      232
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s25",
+     "title": "条款 W · 首动作铁律（v2.12 20261128 新立——席位过度规划零编译第 4 类损耗形态沉淀；dsum 案 1h08m 零编译·手术 run 5cbe13c7）",
+     "lines": [
+      233,
+      236
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s26",
+     "title": "红线律 v2.0 六条（20261008 用户令修订——判据优先·例外登记·闸绑定；v1.0 四条存史于白皮书附录）",
+     "lines": [
+      237,
+      247
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s27",
+     "title": "经验卡双目录纪律（先检索后动手/后沉淀回填——默认内嵌，20260924 用户令全文）",
+     "lines": [
+      248,
+      252
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s28",
+     "title": "1302 击坠处置",
+     "lines": [
+      253,
+      257
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s29",
+     "title": "审稿人视角候正登记（v2.4 增设·持续滚动——条款 Q 裁决尺对现行条款的逐条扫描残留项）",
+     "lines": [
+      258,
+      263
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s30",
+     "title": "任务书内嵌模板（复制即用）",
+     "lines": [
+      264,
+      303
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s31",
+     "title": "条款 P2｜双翼对进律（20261016 用户令立律·S03 甲乙对进 founding pattern 正典化）",
+     "lines": [
+      304,
+      308
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s32",
+     "title": "条款 W · Main CI AUTO_BASE 三坑与基线栈纪律（v2.16 20261208 新立——Main 上岸波 run#153/#154 fail=12 定谳·5721a34 修复·run#155 success 收官实证）",
+     "lines": [
+      309,
+      313
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s33",
+     "title": "条款总目（20261115 自描述压缩迁入·逐字保留·不损失内容）",
+     "lines": [
+      314,
+      319
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-dispatch-protocol::s34",
+     "title": "EN summary",
+     "lines": [
+      320,
+      322
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-heavy-piece-joint",
+   "file": "C:/Users/Live/.zcode/skills/cw-heavy-piece-joint/SKILL.md",
+   "bytes": 20694,
+   "md5": "2b83ccba7d9e1a05f55d5f6a445b6ee3",
+   "header_lines": [
+    1,
+    11
+   ],
+   "casting": "curated-complete",
+   "behavioral_lines": [
+    {
+     "line": 9,
+     "text": "权威链（裁决序·高→低）：构造性约束＞双轨白皮书＞规程v2.2＞判例卡/判例卷＞活工单；构造性约束升格即时覆盖更宽松表述。"
+    },
+    {
+     "line": 10,
+     "text": "零豁免力：花名册义务不得跳过、不得以更弱判据充数、闸门永不绕过。"
+    },
+    {
+     "line": 123,
+     "text": "rocqwash MCP 审计记账腿强制（verify_vo/numeric_probe/gate4_comment_guard/norm_lint/ai_flavor_detect/exp_append/tasks_create）；不适用须回执【不适用登记】。"
+    },
+    {
+     "line": 124,
+     "text": "第零步四道（每席动手前）：①载技能②检索经验卡③读文档工单全文④首回复申报 typed standards——缺报＝废单机械拒收。"
+    }
+   ],
+   "query_examples": [
+    {
+     "q": "编译太慢",
+     "expect": [
+      "cw-heavy-piece-joint::s04",
+      "cw-heavy-piece-joint::s06"
+     ],
+     "note": "symptom vocabulary of s04 row + threshold row"
+    },
+    {
+     "q": "轮帽是几",
+     "expect": [
+      "cw-heavy-piece-joint::s06"
+     ],
+     "note": "cap-value lookup lands on quick table"
+    },
+    {
+     "q": "第零步缺申报",
+     "expect": [
+      "cw-heavy-piece-joint::s04",
+      "cw-heavy-piece-joint::s07"
+     ],
+     "note": "rejection-law symptom to coupling row and loading row"
+    }
+   ],
+   "sections": [
+    {
+     "section_id": "cw-heavy-piece-joint::s01",
+     "title": "§〇 联合判定三问（先于一切路由·反孤域裁决）",
+     "lines": [
+      12,
+      19
+     ],
+     "symptoms": [
+      "不知该按哪个域裁决",
+      "孤域裁决嫌疑",
+      "两域条款冲突听谁的"
+     ],
+     "keywords": [
+      "联合判定",
+      "三问",
+      "裁决序",
+      "孤域"
+     ],
+     "summary": "先过三问（哪个域/谁更优/谁说了算）再路由·反孤域裁决。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s02",
+     "title": "§一 七正本登记（绝对路径·深改前 Read 对应正本）",
+     "lines": [
+      20,
+      32
+     ],
+     "symptoms": [
+      "要找正本绝对路径",
+      "深改前该读哪部正本",
+      "正本管辖范围"
+     ],
+     "keywords": [
+      "七正本",
+      "登记表",
+      "管辖"
+     ],
+     "summary": "七正本绝对路径与管辖表·深改前先 Read 对应正本。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s03",
+     "title": "§二 全量重件处置总决策树（N0→N8·顺序短路下行）",
+     "lines": [
+      33,
+      44
+     ],
+     "symptoms": [
+      "重件处置从哪步开始",
+      "宪法层先查什么",
+      "N0到N8顺序"
+     ],
+     "keywords": [
+      "决策树",
+      "N0-N8",
+      "顺序短路"
+     ],
+     "summary": "全量重件处置 N0→N8 顺序短路决策树：宪法→重件判定→设计前置→性能岔路→拆分→门闸→叶红→收官→CI。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s04",
+     "title": "§三 症候×域耦合表（纵横打通核心·孤域裁决的疫苗）",
+     "lines": [
+      45,
+      57
+     ],
+     "symptoms": [
+      "编译慢该先查什么",
+      "叶仍红找谁",
+      "停很久是不是死件",
+      "CI空磨怎么办",
+      "看着重该不该拆",
+      "门闸报红FACE_NOT_SET",
+      "第零步缺申报",
+      "公理Prop疑云"
+     ],
+     "keywords": [
+      "症候",
+      "耦合表",
+      "跨域",
+      "联合判定序"
+     ],
+     "summary": "八症候×第一直觉域×强制跨域扫描对照表·每症候给联合判定序。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s05",
+     "title": "§四 八场景路由卡",
+     "lines": [
+      58,
+      101
+     ],
+     "symptoms": [
+      "八场景入口（规划设计架构编译修复疏导CI自动化）",
+      "场景流水线与红旗清单"
+     ],
+     "keywords": [
+      "路由卡",
+      "触发",
+      "流水线",
+      "红旗"
+     ],
+     "summary": "八场景路由卡：触发→八步流水线→红旗→转场·红旗=禁止形态清单。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s06",
+     "title": "§五 关键阈值速查（全部为回归经验值·用前按现行盘面核对）",
+     "lines": [
+      102,
+      119
+     ],
+     "symptoms": [
+      "轮帽是几",
+      "尺度四档阈值",
+      "单叶编译上限",
+      "首编警戒线",
+      "价值闸字节数"
+     ],
+     "keywords": [
+      "阈值",
+      "经验值",
+      "速查"
+     ],
+     "summary": "关键阈值速查表（轮帽3/尺度四档/首编2min/10800s帽/vo魔数等·全为回归经验值用前核对）。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s07",
+     "title": "§六 技能与外围正典联动＋第零步装载",
+     "lines": [
+      120,
+      125
+     ],
+     "symptoms": [
+      "本席该载哪些上游技能",
+      "rocqwash审计腿用哪些面",
+      "第零步四道内容"
+     ],
+     "keywords": [
+      "上游技能",
+      "MCP面",
+      "第零步"
+     ],
+     "summary": "上游技能配载表＋rocqwash MCP 审计记账腿强制面单＋第零步四道（缺报=废单机械拒收）。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s08",
+     "title": "§七 联合流水线三样例（详全文＝联合总纲 §6）",
+     "lines": [
+      126,
+      131
+     ],
+     "symptoms": [
+      "巨件到闸全流程样例",
+      "红叶急救流程",
+      "清洗入库流程"
+     ],
+     "keywords": [
+      "样例",
+      "全流程",
+      "急救",
+      "入库"
+     ],
+     "summary": "三样例：巨件到闸全流程／红叶急救五档／清洗入库 Main→Set·数证锚在列。"
+    },
+    {
+     "section_id": "cw-heavy-piece-joint::s09",
+     "title": "§八 修订协议与诚实边界",
+     "lines": [
+      132,
+      139
+     ],
+     "symptoms": [
+      "本技能修订权在谁",
+      "路由层能否新增实体规则",
+      "阈值可否跨仓套用"
+     ],
+     "keywords": [
+      "修订协议",
+      "路由层",
+      "诚实边界"
+     ],
+     "summary": "路由层不立法·修订走各正本修订链；阈值为经验值非机制推导；在飞不预记。"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-leafification",
+   "file": "C:/Users/Live/.zcode/skills/cw-leafification/SKILL.md",
+   "bytes": 10895,
+   "md5": "712c0cbb937ee9ada24fec2ac5d67ce2",
+   "header_lines": [
+    1,
+    12
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-leafification::s01",
+     "title": "1. 重件识别（八判据速查·任两条成立或单条确诊即处置）",
+     "lines": [
+      13,
+      25
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s02",
+     "title": "2. 拆绕决策树（一叶仍红的判定序·每步只判一是非）",
+     "lines": [
+      26,
+      32
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s03",
+     "title": "3. 叶面化三律与切分执行",
+     "lines": [
+      33,
+      44
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s04",
+     "title": "4. 并行编译与发射",
+     "lines": [
+      45,
+      50
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s05",
+     "title": "5. 验证分层（防干磨的核心）",
+     "lines": [
+      51,
+      64
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s06",
+     "title": "6. 分派面纪律（工作流脚本）",
+     "lines": [
+      65,
+      72
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s07",
+     "title": "7. 陷阱速查（动对应面前先对照）",
+     "lines": [
+      73,
+      85
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s08",
+     "title": "8. 模板与正典指针",
+     "lines": [
+      86,
+      92
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-leafification::s09",
+     "title": "9. 诚实边界",
+     "lines": [
+      93,
+      95
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-paper-sop",
+   "file": "C:/Users/Live/.zcode/skills/cw-paper-sop/SKILL.md",
+   "bytes": 36638,
+   "md5": "8b0c804c8c3088adbb42acaf8dd0d052",
+   "header_lines": [
+    1,
+    25
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-paper-sop::s01",
+     "title": "§0 十段流水线总图（顺序不可跳跃）",
+     "lines": [
+      26,
+      43
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s02",
+     "title": "§1 六条宪法（全席生效，违反即返工）",
+     "lines": [
+      44,
+      53
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s03",
+     "title": "§2 席位任务书模板（复制即用骨架）",
+     "lines": [
+      54,
+      62
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s04",
+     "title": "§3 母版六铁律（写作席）",
+     "lines": [
+      63,
+      68
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s05",
+     "title": "§4 审稿三分级与循环收口",
+     "lines": [
+      69,
+      72
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s06",
+     "title": "§5 文献四波、三层置信度与三通道联网复核配方",
+     "lines": [
+      73,
+      88
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s07",
+     "title": "§6 终门与晋升",
+     "lines": [
+      89,
+      96
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s08",
+     "title": "§7 版本阶梯：草稿→终版（每级有门禁、每级有独立回执；禁跳级禁倒退）",
+     "lines": [
+      97,
+      110
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s09",
+     "title": "§8 复审×修正交叉滚动（草稿→终版的收敛引擎）",
+     "lines": [
+      111,
+      132
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s10",
+     "title": "§9 坠席复活与席位工程",
+     "lines": [
+      133,
+      139
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s11",
+     "title": "§10 禁忌速查（全表见白皮书 §9/§9.1，每条有判例）",
+     "lines": [
+      140,
+      146
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s12",
+     "title": "§11 终版清洗工序（晋升前强制段）",
+     "lines": [
+      147,
+      159
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s13",
+     "title": "§12 与代码侧接口",
+     "lines": [
+      160,
+      172
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s14",
+     "title": "§13 方法论沉淀工序（战役→资产的元循环；v1.1 重编号勘正——原与「§12 与代码侧接口」重号）",
+     "lines": [
+      173,
+      176
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s15",
+     "title": "§14 随稿面语域与称谓纪律（20261110 新立）",
+     "lines": [
+      177,
+      192
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-paper-sop::s16",
+     "title": "EN summary",
+     "lines": [
+      193,
+      195
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-recursive-sop",
+   "file": "C:/Users/Live/.zcode/skills/cw-recursive-sop/SKILL.md",
+   "bytes": 8302,
+   "md5": "68adb80a93526c18d07d1aaeb6ba99ee",
+   "header_lines": [
+    1,
+    27
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-recursive-sop::s01",
+     "title": "触发条件",
+     "lines": [
+      28,
+      31
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s02",
+     "title": "核心理念",
+     "lines": [
+      32,
+      37
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s03",
+     "title": "七律（递归链铁律）",
+     "lines": [
+      38,
+      47
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s04",
+     "title": "七支柱（方法论）",
+     "lines": [
+      48,
+      57
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s05",
+     "title": "层律三档（并行安全不变量）",
+     "lines": [
+      58,
+      67
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s06",
+     "title": "修复轮自愈尸检律（每次修 CI 两件事）",
+     "lines": [
+      68,
+      80
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s07",
+     "title": "执行流程（CreateWorkflow 模板）",
+     "lines": [
+      81,
+      92
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s08",
+     "title": "判据族速查（六飞实战沉淀）",
+     "lines": [
+      93,
+      104
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s09",
+     "title": "基座白皮书",
+     "lines": [
+      105,
+      108
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-recursive-sop::s10",
+     "title": "EN summary",
+     "lines": [
+      109,
+      111
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-tail-supply",
+   "file": "C:/Users/Live/.zcode/skills/cw-tail-supply/SKILL.md",
+   "bytes": 27079,
+   "md5": "9a566f337758e53740d4ba8765f12510",
+   "header_lines": [
+    1,
+    24
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-tail-supply::s01",
+     "title": "§0 红线四条（违反即拒收——用户广播纲领全文）",
+     "lines": [
+      25,
+      33
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s02",
+     "title": "§1 流水线席序（八环节，两批实战验证全链零 FAIL）",
+     "lines": [
+      34,
+      48
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s03",
+     "title": "§2 命名律与合并律（20261001 用户令）",
+     "lines": [
+      49,
+      55
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s04",
+     "title": "§3 沙箱快测工法（统一缓存红利）",
+     "lines": [
+      56,
+      68
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s05",
+     "title": "§4 G3 对照实验口径（Obj.magic 库层转写假阳性）",
+     "lines": [
+      69,
+      72
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s06",
+     "title": "§5 坑位库十条（详 `沙箱/现役/abl_tail_supply_pool/_log/供给件配方笔记` §2.3/§十；第 9 条 20261201 v1.3 增补·第 10 条 20261207 v1.4 增补）",
+     "lines": [
+      73,
+      85
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s07",
+     "title": "§6 供给定理书写句式（A/B 两型）",
+     "lines": [
+      86,
+      93
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s08",
+     "title": "§7 W 账与治理移交",
+     "lines": [
+      94,
+      99
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s09",
+     "title": "§8 合并波方法论（20261001 用户令：禁序号记账式命名+小模块合并；合并波方案席+母件预构件双席实证）",
+     "lines": [
+      100,
+      106
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s10",
+     "title": "§9 台账回填法（改判/新登记的单一真源维护）",
+     "lines": [
+      107,
+      110
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s11",
+     "title": "§10 覆盖图增补法",
+     "lines": [
+      111,
+      114
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s12",
+     "title": "§11 关联技能与资产",
+     "lines": [
+      115,
+      120
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s13",
+     "title": "§12 消费位洗波五律（v1.1 20261023 新立——S 系 Prop 清除战役主战场沉淀·S10/S11/S12 三模块 200+ 炮实证）",
+     "lines": [
+      121,
+      162
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-tail-supply::s14",
+     "title": "EN summary",
+     "lines": [
+      163,
+      165
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "cw-wf-dispatch",
+   "file": "C:/Users/Live/.zcode/skills/cw-wf-dispatch/SKILL.md",
+   "bytes": 28916,
+   "md5": "e3a3acdc8d9a7df38c64b7a165475687",
+   "header_lines": [
+    1,
+    25
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "cw-wf-dispatch::s01",
+     "title": "零、适用判定与包形",
+     "lines": [
+      26,
+      41
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s02",
+     "title": "〇·五、rocqwash MCP 审计链优先铁律（用户令 20261122·任何工作流强制·触发词：审计/铸造/盯防/记账/勘形）",
+     "lines": [
+      42,
+      49
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s03",
+     "title": "〇·六、云端对齐与递归演进拓扑（用户令 20261125·凡派发工作流工单必内嵌）",
+     "lines": [
+      50,
+      60
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s04",
+     "title": "〇·七、真正的 RSI 判据与演进方向律（用户令 20261125·派发递归演进类工单时内嵌）",
+     "lines": [
+      61,
+      69
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s05",
+     "title": "〇·八、首动作铁律——反席位过度规划零编译（用户令 20261128·凡含「编译/验证/修复循环」的席必嵌）",
+     "lines": [
+      70,
+      80
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s06",
+     "title": "〇·九、效果阶梯律——提取≠可用≠好用≠达预期（用户令 20261128·凡交付型席必嵌验收阶梯）",
+     "lines": [
+      81,
+      91
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s07",
+     "title": "一、铸包七步序（先实勘后铸包·禁零实勘铸包）",
+     "lines": [
+      92,
+      103
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s08",
+     "title": "二、四族约束令＋席位级构造性红线（强制底座·逐字块见 references/constraint-blocks.md）",
+     "lines": [
+      104,
+      139
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s09",
+     "title": "三、裁决补充约束（六包判例·铸包时按适用全数烧入）",
+     "lines": [
+      140,
+      160
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s10",
+     "title": "四、形态适配矩阵（机械闸×注释律×四关）",
+     "lines": [
+      161,
+      169
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s11",
+     "title": "五、铸包自检四查（铸毕必跑·全绿才交付）",
+     "lines": [
+      170,
+      190
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s12",
+     "title": "六、判例集（六包·铸新包前按形对表）",
+     "lines": [
+      191,
+      203
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s13",
+     "title": "七、memory 同步（铸毕义务）",
+     "lines": [
+      204,
+      208
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s14",
+     "title": "跨线并集与回传复刻义务（20261115 增补·源自 cw-crossline-assets v1.0·曾栢源 B2 包三向并集建制）",
+     "lines": [
+      209,
+      214
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "cw-wf-dispatch::s15",
+     "title": "EN summary",
+     "lines": [
+      215,
+      217
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "coq-toy-replacement",
+   "file": "C:/Users/Live/.zcode/skills/coq-toy-replacement/SKILL.md",
+   "bytes": 7176,
+   "md5": "62921b32899289306e38fbd559d4ca7d",
+   "header_lines": [
+    1,
+    7
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "coq-toy-replacement::s01",
+     "title": "核心理念",
+     "lines": [
+      8,
+      13
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s02",
+     "title": "第一步：扫描与判级",
+     "lines": [
+      14,
+      30
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s03",
+     "title": "第二步：筛分与定性",
+     "lines": [
+      31,
+      44
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s04",
+     "title": "第三步：落刀",
+     "lines": [
+      45,
+      95
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s05",
+     "title": "第四步：编译验证",
+     "lines": [
+      96,
+      117
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s06",
+     "title": "第五步：质量验收",
+     "lines": [
+      118,
+      128
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s07",
+     "title": "环境坑卡速查",
+     "lines": [
+      129,
+      151
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "coq-toy-replacement::s08",
+     "title": "参考文件",
+     "lines": [
+      152,
+      157
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    }
+   ]
+  },
+  {
+   "skill_id": "rocqwash-mcp-calling",
+   "file": "C:/Users/Live/.zcode/skills/rocqwash-mcp-calling/SKILL.md",
+   "bytes": 20862,
+   "md5": "9ddcb6d28baef20edc2f84721cb730c0",
+   "header_lines": [
+    1,
+    23
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "rocqwash-mcp-calling::s01",
+     "title": "一、一键知全貌（两调）",
+     "lines": [
+      24,
+      30
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-mcp-calling::s02",
+     "title": "二、五场景路由表（正典面名·活名册治理）",
+     "lines": [
+      31,
+      43
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-mcp-calling::s03",
+     "title": "三、三执行律（契约 §3 节选·强制）",
+     "lines": [
+      44,
+      49
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-mcp-calling::s04",
+     "title": "四、黏性环（用→记账→产票→验消费）",
+     "lines": [
+      50,
+      56
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-mcp-calling::s05",
+     "title": "五、自检句",
+     "lines": [
+      57,
+      60
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-mcp-calling::s06",
+     "title": "EN mirror",
+     "lines": [
+      61,
+      93
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  },
+  {
+   "skill_id": "rocqwash-net-ops",
+   "file": "C:/Users/Live/.zcode/skills/rocqwash-net-ops/SKILL.md",
+   "bytes": 22049,
+   "md5": "9c67b018879cf7e52168c808acd78c45",
+   "header_lines": [
+    1,
+    24
+   ],
+   "casting": "mechanical-only",
+   "behavioral_lines": [],
+   "query_examples": [],
+   "sections": [
+    {
+     "section_id": "rocqwash-net-ops::s01",
+     "title": "一、症状→动作路由（先 diagnose 后 prescribe）",
+     "lines": [
+      25,
+      36
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s02",
+     "title": "二、五族判别表（治法与不可行项如实）",
+     "lines": [
+      37,
+      46
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s03",
+     "title": "三、三路判别式蒸馏（五律）",
+     "lines": [
+      47,
+      56
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s04",
+     "title": "四、repin elicitation 纪律",
+     "lines": [
+      57,
+      63
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s05",
+     "title": "五、喂镜联动（镜面滞后族指路）",
+     "lines": [
+      64,
+      69
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s06",
+     "title": "六、自检句",
+     "lines": [
+      70,
+      73
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": ""
+    },
+    {
+     "section_id": "rocqwash-net-ops::s07",
+     "title": "EN mirror",
+     "lines": [
+      74,
+      90
+     ],
+     "symptoms": [],
+     "keywords": [],
+     "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+   ]
+  }
+ ]
+}
