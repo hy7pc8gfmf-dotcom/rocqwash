@@ -43,7 +43,7 @@ At v2 casting the case was: committed scheduling-feedback face a952af0 (3/46/0.0
 
 ### 2.2 The integrated rows include the ghost ten
 
-- [R62] found and verified: rows 42-51 of the committed 60-row ledger are EXP-20261119-0001..0010, ts 2026-11-19T07:19:17Z..16:43:14Z -- every timestamp inside the R2-44 ghost window (2026-11-18T17:05:56Z, 2026-11-19T17:40:19Z] -- classifying under the tool's REPAIR_TOKENS first-match vocabulary as exactly +2 action=fix-content (rows 45, 49) + 8 token-less. That is precisely the v2 ghost signature (+2 fix-content / +8 no-token, [V2] section 4.5).
+- [R62] found and verified: rows 42-51 of the committed 60-row ledger are `EXP-20261119-0001..0010`, ts 2026-11-19T07:19:17Z..16:43:14Z -- every timestamp inside the R2-44 ghost window (2026-11-18T17:05:56Z, 2026-11-19T17:40:19Z] -- classifying under the tool's REPAIR_TOKENS first-match vocabulary as exactly +2 action=fix-content (rows 45, 49) + 8 token-less. That is precisely the v2 ghost signature (+2 fix-content / +8 no-token, [V2] section 4.5).
 - The H1 inverse test, recorded NOT RUN (impossible) at recon time because the 51-row state was unmaterializable ([V2] section 4.3), has now been RUN ([R62], /tmp sandbox, R2-44 precedent): ghost-state ledger = cf81fa36 prefix + rows 42-51 (51 rows) -> tools/learning_feedback.py gives repaired=3 escalated=0 wogc=2 unrecorded=46 rate=0.0588, rc=0, errors 0; git hash-object = a952af079aa8e6baf68b38f60a5d68248963d86e; shasum = 1ed190e168041c74488086f3aa5f55711a2a140fc436e043b0c183f58db19b14 -- the canonical committed face, BYTE-EXACT. [R62]'s words: "The landed rows ARE the face's input state."
 - Consequences carried by this fact (registered, not adjudicated):
   1. The ghost ten are ghosts no longer: their exact content is now on-ref and recovered, resolving [V2] residual unknown 1 (which had recorded the content as unrecoverable on this host). [R62] scopes the old statement honestly: "unrecoverable on this host / never landed at recon time" -- the integration has since happened.
@@ -132,7 +132,7 @@ One reading batch now contains two live staleness instances of two different cla
 
 ### 5.5 Decision-surface posture
 
-PR#24 (shore planface delivery; head bd5e10530f28606d6756f54df35f7bfee5586c94, base 02ccffd51f360e0c9876afd71b6ed2d0830ac063, branch zgx/planface-20261122) was OPEN and UNMERGED at the latest poll on record to this agent's sources (2026-11-21T07:32:08Z, ~3.6h after creation; no integration claimed; [R60c] section 1). The case remains OPEN pending one desk ruling. Note for the ruling's frame: the input growth of Chapter I and the b-gate drift of Chapter II both happened while the decision surface sat open -- the cost of waiting that [V2] section 3 anticipated ("every future reading agent will re-discover the divergence") has continued to accrue, now on two faces.
+PR#24 (shore planface delivery; head bd5e10530f28606d6756f54df35f7bfee5586c94, base 02ccffd51f360e0c9876afd71b6ed2d0830ac063, branch `zgx/planface-20261122`) was OPEN and UNMERGED at the latest poll on record to this agent's sources (2026-11-21T07:32:08Z, ~3.6h after creation; no integration claimed; [R60c] section 1). The case remains OPEN pending one desk ruling. Note for the ruling's frame: the input growth of Chapter I and the b-gate drift of Chapter II both happened while the decision surface sat open -- the cost of waiting that [V2] section 3 anticipated ("every future reading agent will re-discover the divergence") has continued to accrue, now on two faces.
 
 ## 6. What this addendum does NOT claim
 
