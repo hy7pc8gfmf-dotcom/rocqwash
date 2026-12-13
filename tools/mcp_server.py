@@ -4691,6 +4691,11 @@ TOOL_SPECS = [
             ("grade", "--grade"),
             ("confidence", "--confidence"),
             ("out", "--out"),
+            ("chain_id", "--chain-id"),
+            ("step_no", "--step-no"),
+            ("pack_md5", "--pack-md5"),
+            ("pack_ref", "--pack-ref"),
+            ("rows", "--rows"),
             ("selftest", "--selftest"),
         ),
         "schema": _object_schema(
@@ -4699,6 +4704,11 @@ TOOL_SPECS = [
                 "grade": {"type": "string", "enum": ["G1", "G2", "G3"], "description": "judge grade (tool-required); CLI flag --grade"},
                 "confidence": {"type": "string", "enum": ["HIGH", "MED", "LOW"], "description": "judge confidence, defaults to MED (documented default); CLI flag --confidence"},
                 "out": {"type": "string", "description": "additionally write the route json to this caller-named path; CLI flag --out"},
+                "chain_id": {"type": "string", "description": "envelope: chain id stamped into the route row ref block (caller data, never read by the route decision); CLI flag --chain-id"},
+                "step_no": {"type": "string", "description": "envelope: chain step number stamped into the route row ref block; CLI flag --step-no"},
+                "pack_md5": {"type": "string", "description": "envelope: the pack md5 content key (prm_pack summary line) stamped into the route row ref block; CLI flag --pack-md5"},
+                "pack_ref": {"type": "string", "description": "envelope: emitted pack path stamped into the route row ref block (what a full-audit or spot-check hop reads); CLI flag --pack-ref"},
+                "rows": {"type": "string", "description": "batch form: route every row of this json array file ({verdict, grade, confidence?, id?, ref?}) and append one route-count summary line; mutually exclusive with verdict/grade/confidence; CLI flag --rows"},
                 "selftest": {"type": "boolean", "description": "walk the frozen decision table in-process and exit (takes no other flag); bare CLI flag --selftest"},
             }
         ),
@@ -4716,8 +4726,22 @@ TOOL_SPECS = [
             "Pure function: same triple in, same route out; no network, no "
             "model, no state.  rc 0 with one JSON line {verdict, grade, "
             "confidence, route, basis} (a route is data, never an error); "
-            "rc 2 usage.  --selftest walks the frozen decision table end to "
-            "end including route-coverage completeness."
+            "rc 2 usage.  --rows is the batch form: route every row of a "
+            "json array file in one call (case-insensitive tokens, "
+            "seat_failed alias, optional id echo) and close with one "
+            "route_counts/highest_scrutiny summary line so a seat can "
+            "route N judged candidates without N invocations; rc 9 rows "
+            "red named and nothing written.  The four envelope flags "
+            "(--chain-id/--step-no/--pack-md5/--pack-ref) stamp an "
+            "optional ref block {chain_id, step_no, pack_md5, pack_ref} "
+            "into the routed row (batch rows carry an optional per-row "
+            "ref object echoed verbatim), so every non-release route "
+            "names what to read and which bytes were routed - caller "
+            "data only: the route decision never reads it, and with no "
+            "envelope flag the row stays byte-identical to the "
+            "pre-envelope contract.  --selftest walks the frozen "
+            "decision table end to end including route-coverage "
+            "completeness."
         ),
     },
     {

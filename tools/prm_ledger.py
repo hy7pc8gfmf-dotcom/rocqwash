@@ -10,10 +10,15 @@ Purpose.  Single append/read port of the PRM calibration-round ledger (one
   a rerun writes zero new rows.  --read reads rows back with an optional
   --domain filter (zero matches are data, never an error); --state --domain D
   reports {domain, admission_state, last_round} where admission_state is the
-  most recently recorded verdict for the domain.
+  most recently recorded verdict for the domain.  --stats folds the whole
+  ledger into one canonical aggregate line {domains, rows, total_domains}
+  where each domain carries its admission_state/last_round (the state
+  face's law, per domain), its verdict tallies, and its first/last row
+  ordinals: the one-call answer to where every domain stands.
 
 Interface.  `prm_ledger.py --append P | --read [--domain D] | --state
-  --domain D [--ledger P] | --selftest`.  Exactly one action flag per run.
+  --domain D [--ledger P] | --stats [--domain D] | --selftest`.  Exactly
+  one action flag per run.
 
 Dependencies.  Python 3 standard library only; zero network; zero subprocess;
   plain JSONL with one-process-at-a-time discipline; the fingerprint helper
@@ -27,10 +32,17 @@ Evidence.  --selftest on temporary fixtures: happy-path append carrying the
   fail loud (verdict vocabulary, missing/blank actor, unknown keys, bad
   pilot_n, non-finite metric, null round), append-only prefix hold,
   absent-ledger read/state loud, nested ledger-directory creation, and the
-  usage face.
+  usage face.  Stats face: the aggregate exact over interleaved fixtures
+  (tallies, first/last ordinals, admission_state/last_round), the cross-face
+  pin (every stats domain equals its --state answer), --domain narrowing
+  with zero-match rc 9, one canonical sorted-key line with ledger byte-hold,
+  rerun determinism, a corrupt verdict anywhere in the counted rows rc 9,
+  usage conflicts, empty-ledger empty map and absent-ledger rc 9.
 
-Exit-codes.  0 appended / duplicate-skip / read or state answered (matches
-  are data); 1 selftest red; 2 usage error; 9 missing or corrupt input.
+Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
+  (matches are data; an existing-but-empty ledger stats to the empty map);
+  1 selftest red; 2 usage error; 9 missing or corrupt input (including a
+  counted row whose verdict sits outside the vocabulary).
 """
 # Design notes (kept outside the five-field block: annotation-standard
 # budget discipline):
@@ -48,6 +60,19 @@ Exit-codes.  0 appended / duplicate-skip / read or state answered (matches
 #   The ledger is append-only; admission_state for a domain is the verdict
 #   of the last matching row in file order, which also resolves a same-round
 #   re-verdict (the later recording wins).  No timestamps are compared.
+#
+# The stats face is one fold, not N calls
+#   --stats answers "where does every domain stand" in one canon() sorted-
+#   key line, applying the state face's law to every domain at once (the
+#   last matching row in file order wins; a same-round re-verdict resolves
+#   to the later recording), so the per-domain --state loop and its
+#   out-of-face folding become one deterministic read.  An existing-but-
+#   empty ledger is data (rc 0 with the empty map, the route --rows
+#   empty-batch law); an absent ledger exits 9 like read/state; --domain
+#   narrows the fold and zero-matches exit 9 (an unrecorded state is never
+#   invented); a counted row whose verdict is outside the vocabulary is
+#   CorruptLedger rc 9 no matter its position (fail loud, never a silent
+#   bucket).  The fold is read-only: it never rewrites the ledger.
 #
 # Strict record shape
 #   Exactly the eight declared fields: all present, no unknown keys, verdict
@@ -358,6 +383,70 @@ def state_face(ledger_path, domain, out):
     return EXIT_OK
 
 
+def stats_face(ledger_path, domain, out):
+    """Fold the domain-routing state into one canonical aggregate line.
+
+    Applies the state face's law to every domain at once: each entry's
+    admission_state is the verdict of its last matching row in file order
+    (a same-round re-verdict resolves to the later recording), and the
+    whole aggregate ships as one canon() sorted-key line {domains: {D:
+    {admission_state, first_row, last_round, last_row, rounds, tallies}},
+    rows, total_domains}.  An existing-but-empty ledger is data (rc 0 with
+    the empty map, the route --rows empty-batch law); an absent ledger
+    exits 9 like read/state.  --domain narrows the fold to one domain and
+    zero matches exit 9 (an unrecorded state is never invented).  A
+    counted row whose verdict is outside the vocabulary is CorruptLedger
+    rc 9 no matter its position (fail loud, never a silent bucket), as is
+    a counted row without a usable domain.  The fold never writes.
+    """
+    entries = read_ledger(ledger_path)
+    if entries is None:
+        raise InputError("ledger not found: %s" % os.path.abspath(ledger_path))
+    domains = {}
+    rows = 0
+    for ordinal, entry in enumerate(entries, 1):
+        if domain and entry.get("domain") != domain:
+            continue
+        verdict = entry.get("verdict")
+        if verdict not in VERDICTS:
+            raise CorruptLedger(
+                "ledger entry %d carries verdict %r outside %s"
+                % (ordinal, verdict, "|".join(VERDICTS)))
+        name = entry.get("domain")
+        if not isinstance(name, str) or not name.strip():
+            raise CorruptLedger(
+                "ledger entry %d carries domain %r outside the record shape"
+                % (ordinal, name))
+        rows += 1
+        face = domains.get(name)
+        if face is None:
+            domains[name] = {
+                "admission_state": verdict,
+                "first_row": ordinal,
+                "last_round": entry.get("round"),
+                "last_row": ordinal,
+                "rounds": 1,
+                "tallies": dict.fromkeys(VERDICTS, 0),
+            }
+        else:
+            face["admission_state"] = verdict
+            face["last_round"] = entry.get("round")
+            face["last_row"] = ordinal
+            face["rounds"] += 1
+        domains[name]["tallies"][verdict] += 1
+    if domain and not rows:
+        raise InputError("no rounds recorded for domain %r in %s"
+                         % (domain, os.path.abspath(ledger_path)))
+    out.write(canon({"domains": domains, "rows": rows,
+                     "total_domains": len(domains)}) + "\n")
+    out.stderr.write("stats: %d/%d rows counted over %d domain(s)%s "
+                     "(ledger=%s)\n"
+                     % (rows, len(entries), len(domains),
+                        " domain=%s" % domain if domain else "",
+                        ledger_path))
+    return EXIT_OK
+
+
 def run(args, out):
     """Command body split out for the selftest's in-process vectors."""
     ledger_path = resolve_ledger(args.ledger)
@@ -366,6 +455,8 @@ def run(args, out):
         return append_record(ledger_path, rec, out)
     if args.read:
         return read_face(ledger_path, args.domain, out)
+    if args.stats:
+        return stats_face(ledger_path, args.domain, out)
     return state_face(ledger_path, args.domain, out)
 
 
@@ -657,6 +748,223 @@ def selftest():
         rc, _, _ = _selftest_vector(["--ledger", ledger])
         if rc != EXIT_USAGE:
             fails.append("V11 no action should rc=2 (rc=%d)" % rc)
+
+        # W1 (V12) stats aggregate: tallies/first/last/state exact over the
+        # shared fixture ledger and over a wide interleaved fixture (the
+        # interleaving is what makes the first/last row ordinals bite).
+        rc, out, _ = _selftest_vector(["--stats", "--ledger", ledger])
+        got = None
+        try:
+            got = json.loads(out)
+        except ValueError:
+            pass
+        expected_shared = {
+            "domains": {
+                "probe": {"admission_state": "pending", "first_row": 2,
+                          "last_round": "R1", "last_row": 2, "rounds": 1,
+                          "tallies": {"admitted": 0, "not-admitted": 0,
+                                      "pending": 1}},
+                "repair": {"admission_state": "admitted", "first_row": 1,
+                           "last_round": "R2", "last_row": 4, "rounds": 3,
+                           "tallies": {"admitted": 2, "not-admitted": 1,
+                                       "pending": 0}},
+            },
+            "rows": 4,
+            "total_domains": 2,
+        }
+        if rc != 0 or got != expected_shared:
+            fails.append("W1 shared-ledger aggregate inexact (rc=%d out=%r)"
+                         % (rc, out))
+        stats_ledger = os.path.join(work, "stats-ledger.jsonl")
+        wide = [
+            ("beta", "R1", "admitted"),       # 1
+            ("alpha", "R1", "pending"),       # 2
+            ("gamma", "R1", "not-admitted"),  # 3
+            ("alpha", "R2", "admitted"),      # 4 re-verdict over row 2
+            ("beta", "R2", "not-admitted"),   # 5 re-verdict over row 1
+            ("delta", "R3", "admitted"),      # 6
+            ("gamma", "R2", "pending"),       # 7 re-verdict over row 3
+            ("alpha", "R3", "not-admitted"),  # 8 re-verdict over row 4
+        ]
+        with open(stats_ledger, "w", encoding="utf-8") as handle:
+            for ordinal, (name, rnd, verdict) in enumerate(wide, 1):
+                handle.write(canon({"schema": SCHEMA, "id": "W-%d" % ordinal,
+                                    "domain": name, "round": rnd,
+                                    "verdict": verdict}) + "\n")
+        rc, out, _ = _selftest_vector(["--stats", "--ledger", stats_ledger])
+        got = None
+        try:
+            got = json.loads(out)
+        except ValueError:
+            pass
+        expected_wide = {
+            "domains": {
+                "alpha": {"admission_state": "not-admitted", "first_row": 2,
+                          "last_round": "R3", "last_row": 8, "rounds": 3,
+                          "tallies": {"admitted": 1, "not-admitted": 1,
+                                      "pending": 1}},
+                "beta": {"admission_state": "not-admitted", "first_row": 1,
+                         "last_round": "R2", "last_row": 5, "rounds": 2,
+                         "tallies": {"admitted": 1, "not-admitted": 1,
+                                     "pending": 0}},
+                "delta": {"admission_state": "admitted", "first_row": 6,
+                          "last_round": "R3", "last_row": 6, "rounds": 1,
+                          "tallies": {"admitted": 1, "not-admitted": 0,
+                                      "pending": 0}},
+                "gamma": {"admission_state": "pending", "first_row": 3,
+                          "last_round": "R2", "last_row": 7, "rounds": 2,
+                          "tallies": {"admitted": 0, "not-admitted": 1,
+                                      "pending": 1}},
+            },
+            "rows": 8,
+            "total_domains": 4,
+        }
+        if rc != 0 or got != expected_wide:
+            fails.append("W1 wide-fixture aggregate inexact (rc=%d out=%r)"
+                         % (rc, out))
+
+        # W2 (V13) cross-face pin: every stats domain's admission_state and
+        # last_round must equal its --state answer (the two faces cannot
+        # drift apart structurally).
+        rc, out, _ = _selftest_vector(["--stats", "--ledger", stats_ledger])
+        agg = {}
+        try:
+            agg = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or agg.get("total_domains") != 4:
+            fails.append("W2 wide stats should rc=0 over 4 domains (rc=%d "
+                         "out=%r)" % (rc, out))
+        for name in sorted(agg.get("domains", {})):
+            rc_s, out_s, _ = _selftest_vector(
+                ["--state", "--domain", name, "--ledger", stats_ledger])
+            face_s = None
+            try:
+                face_s = json.loads(out_s)
+            except ValueError:
+                pass
+            face_w = agg["domains"][name]
+            if (rc_s != 0 or face_s is None
+                    or face_s.get("domain") != name
+                    or face_s.get("admission_state")
+                    != face_w.get("admission_state")
+                    or face_s.get("last_round")
+                    != face_w.get("last_round")):
+                fails.append("W2 cross-face pin red for domain %s "
+                             "(stats=%r state=%r rc=%d)"
+                             % (name, face_w, face_s, rc_s))
+
+        # W3 (V14) --domain narrows the fold; a zero match keeps state's law.
+        rc, out, _ = _selftest_vector(
+            ["--stats", "--domain", "alpha", "--ledger", stats_ledger])
+        got = None
+        try:
+            got = json.loads(out)
+        except ValueError:
+            pass
+        expected_alpha = {
+            "domains": {"alpha": expected_wide["domains"]["alpha"]},
+            "rows": 3,
+            "total_domains": 1,
+        }
+        if rc != 0 or got != expected_alpha:
+            fails.append("W3 narrowed aggregate inexact (rc=%d out=%r)"
+                         % (rc, out))
+        rc, _, err = _selftest_vector(
+            ["--stats", "--domain", "no-such", "--ledger", stats_ledger])
+        if rc != EXIT_INPUT or "no rounds recorded for domain" not in err:
+            fails.append("W3 zero-match --domain should rc=9 loud (rc=%d "
+                         "err=%r)" % (rc, err))
+
+        # W4 (V15) canon face: exactly one sorted-key line; bytes hold.
+        before = open(stats_ledger, "rb").read()
+        rc, out, _ = _selftest_vector(["--stats", "--ledger", stats_ledger])
+        one_line = out.count("\n") == 1 and out.endswith("\n")
+        canonical = False
+        if one_line:
+            try:
+                canonical = canon(json.loads(out)) == out[:-1]
+            except ValueError:
+                canonical = False
+        if rc != 0 or not one_line or not canonical:
+            fails.append("W4 stats output should be one canon line (rc=%d "
+                         "out=%r)" % (rc, out))
+        if open(stats_ledger, "rb").read() != before:
+            fails.append("W4 stats must not rewrite the ledger")
+
+        # W5 (V16) rerun determinism: same ledger bytes, identical output.
+        runs = []
+        for _ in range(3):
+            rc_r, out_r, _ = _selftest_vector(
+                ["--stats", "--ledger", stats_ledger])
+            runs.append((rc_r, out_r))
+        if any(rc_r != 0 for rc_r, _ in runs) or len(set(runs)) != 1:
+            fails.append("W5 stats reruns should be byte-identical rc=0 "
+                         "(runs=%r)" % (runs,))
+
+        # W6 (V17) a corrupt verdict anywhere in the counted rows is rc 9
+        # loud (not just the last row); ledger bytes hold.
+        mid_ledger = os.path.join(work, "stats-mid-corrupt.jsonl")
+        with open(mid_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"id": "W6-1", "domain": "alpha",
+                                "round": "R1",
+                                "verdict": "admitted"}) + "\n")
+            handle.write(canon({"id": "W6-2", "domain": "alpha",
+                                "round": "R2",
+                                "verdict": "maybe"}) + "\n")
+            handle.write(canon({"id": "W6-3", "domain": "alpha",
+                                "round": "R3",
+                                "verdict": "pending"}) + "\n")
+        mid_before = open(mid_ledger, "rb").read()
+        rc, _, err = _selftest_vector(["--stats", "--ledger", mid_ledger])
+        if rc != EXIT_INPUT or "entry 2" not in err or "maybe" not in err:
+            fails.append("W6 middle-row corrupt verdict should rc=9 naming "
+                         "entry 2 (rc=%d err=%r)" % (rc, err))
+        if open(mid_ledger, "rb").read() != mid_before:
+            fails.append("W6 corrupt-verdict stats must not write")
+        noverdict_ledger = os.path.join(work, "stats-no-verdict.jsonl")
+        with open(noverdict_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"id": "W6-4", "domain": "alpha",
+                                "round": "R1"}) + "\n")
+        rc, _, _ = _selftest_vector(["--stats", "--ledger",
+                                     noverdict_ledger])
+        if rc != EXIT_INPUT:
+            fails.append("W6 verdict-less row should rc=9 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(["--stats", "--ledger", bad_ledger])
+        if rc != EXIT_INPUT:
+            fails.append("W6 non-JSON ledger line should rc=9 (rc=%d)" % rc)
+
+        # W7 (V18) usage face: --stats conflicts and --selftest --stats rc 2.
+        rc, _, _ = _selftest_vector(
+            ["--stats", "--read", "--ledger", stats_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("W7 --stats --read should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--stats", "--state", "--domain", "alpha", "--ledger",
+             stats_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("W7 --stats --state should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--stats", "--append", rec_path, "--ledger", stats_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("W7 --stats --append should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(["--selftest", "--stats"])
+        if rc != EXIT_USAGE:
+            fails.append("W7 --selftest --stats should rc=2 (rc=%d)" % rc)
+
+        # W8 (V19) an existing-but-empty ledger is data (rc 0, empty map);
+        # an absent ledger exits 9 like read/state.
+        empty_ledger = os.path.join(work, "stats-empty.jsonl")
+        open(empty_ledger, "w", encoding="utf-8").close()
+        rc, out, _ = _selftest_vector(["--stats", "--ledger", empty_ledger])
+        if rc != 0 or out != canon({"domains": {}, "rows": 0,
+                                    "total_domains": 0}) + "\n":
+            fails.append("W8 empty-ledger stats should rc=0 with the empty "
+                         "canon map (rc=%d out=%r)" % (rc, out))
+        rc, _, _ = _selftest_vector(
+            ["--stats", "--ledger", os.path.join(work, "stats-absent.jsonl")])
+        if rc != EXIT_INPUT:
+            fails.append("W8 absent-ledger stats should rc=9 (rc=%d)" % rc)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -664,14 +972,14 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return EXIT_SELFTEST
-    sys.stdout.write("%s (11 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (19 vectors)\n" % SELFTEST_MARK)
     return EXIT_OK
 
 
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="prm_ledger.py",
-        description="PRM calibration ledger: append/read/state "
+        description="PRM calibration ledger: append/read/state/stats "
                     "docs/prm-calibration-ledger.jsonl (schema "
                     "rocqwash-prm-ledger/1, idempotent seen set, "
                     "append-only).")
@@ -684,8 +992,12 @@ def build_parser():
     parser.add_argument("--state", action="store_true",
                         help="report {domain, admission_state, last_round} "
                              "(requires --domain)")
+    parser.add_argument("--stats", action="store_true",
+                        help="fold the ledger into one aggregate line "
+                             "{domains, rows, total_domains} (optional "
+                             "--domain narrows; zero match exits 9)")
     parser.add_argument("--domain", default="",
-                        help="read/state: exact domain filter "
+                        help="read/state/stats: exact domain filter "
                              "(--state requires it)")
     parser.add_argument("--ledger", default="", help="ledger path override")
     parser.add_argument("--selftest", action="store_true",
@@ -702,13 +1014,14 @@ def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.selftest:
-        if args.append or args.read or args.state or args.domain:
+        if (args.append or args.read or args.state or args.stats
+                or args.domain):
             parser.error("--selftest takes no run flags")
         return selftest()
-    actions = [bool(args.append), args.read, args.state]
+    actions = [bool(args.append), args.read, args.state, args.stats]
     if sum(actions) != 1:
         parser.error("exactly one of --append P | --read [--domain D] | "
-                     "--state --domain D is required")
+                     "--state --domain D | --stats [--domain D] is required")
     if args.state and not args.domain:
         parser.error("--state needs --domain D")
     try:
