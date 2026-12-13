@@ -2,28 +2,37 @@
 # -*- coding: ascii -*-
 """Frozen selftest battery for the rwf-wave/1 engine faces (engine/selftest).
 
-This face is the frozen fixture-and-matrix battery for the engine: fixtures
-live under ``engine/selftest/fixtures/`` (a valid mini wave spec, one invalid
-spec per red form, a spool directory carrying two mechanical receipt
-packets), and the run matrices below drive the runner face (``rwf_run``) and
-the validator face (``rwf_spec``) against them.  Pure stdlib, no network.
+Purpose.  The frozen fixture-and-matrix battery of the rwf-wave/1 engine:
+    fixtures live under ``engine/selftest/fixtures/`` (a valid mini wave
+    spec, one invalid spec per red form, a spool directory carrying two
+    mechanical receipt packets), and the run matrices below drive the
+    runner face (``rwf_run``) and the validator face (``rwf_spec``)
+    against them.  Pure stdlib, no network.
 
-Runs are side-effect free for the engine tree: every vector builds a temp
-engine tree (only the built-in carrier module is copied into it), points
-``run_wave`` at it, and inspects the temp journal/receipt/spool.  Nothing is
-written into the real engine tree.
+Interface.  Standalone form ``python -I engine/selftest/battery.py``
+    (``python3 -I ...`` where the ``python`` name does not resolve); the
+    runner flag ``python -I engine/rwf_run.py --selftest`` executes the
+    built-in vectors plus this battery; mounted as suite lane
+    ``t_rwf_battery`` (tests/run_tests.sh).  No other CLI: argv is not
+    parsed, the battery always runs all matrices.
 
-Run it standalone::
+Dependencies.  Python 3 stdlib only; the engine faces loaded by explicit
+    file path (``engine/rwf_run.py`` / ``engine/rwf_spec.py``, no
+    ``sys.path`` use, so an isolated interpreter is safe on any host);
+    the frozen fixtures must be complete on disk (fail-loud guard).
 
-    python -I engine/selftest/battery.py
+Evidence.  The run matrices below (one battery vector each), the frozen
+    fixture table in ``engine/selftest/README.md``, and the version
+    ledger ``engine/VERSIONING.md`` (append-only; a battery change
+    appends a row).  Runs are side-effect free for the engine tree:
+    every vector builds a temp engine tree (only the built-in carrier
+    module is copied into it), points ``run_wave`` at it, and inspects
+    the temp journal/receipt/spool.  Nothing is written into the real
+    engine tree, and the frozen fixture bytes are never rewritten.
 
-or through the runner flag (which executes the built-in vectors plus this
-battery)::
-
-    python -I engine/rwf_run.py --selftest
-
-Exit codes: 0 every vector passes; 1 at least one vector fails (every
-failing vector prints its got-lines; nothing is suppressed).
+Exit-codes.  0 = every vector passes; 1 = at least one vector failed or
+    the fixture guard fired (every failing vector prints its got-lines;
+    nothing is suppressed).
 
 Matrices (one battery vector each)
 ----------------------------------
@@ -52,6 +61,29 @@ Matrices (one battery vector each)
          settled gate row carries the MISMATCH tag
     b08  spec rejected at intake through the runner face: SpecRejected
          carries the validator red lines (fail-loud, the wave cannot start)
+    b09  interpreter seam: every run-wave gate argv head actually runs
+         (passthrough heads untouched; the literal "python" head
+         substituted by sys.executable exactly when a "python -I" probe
+         does not actually run - a PATH-resolvable name can still be a
+         broken stub); the adapted temp spec validates green and the
+         frozen fixture bytes still carry the pinned head
+
+Interpreter seam (battery 1.1.0)
+--------------------------------
+    The frozen fixtures pin the gate argv head "python" (the wave specs'
+    "cmd" arrays).  A name that merely exists on PATH is not enough: the
+    macOS CLT stub and the Windows Store alias both resolve yet exit
+    non-zero (rc 72 / rc 49; the suite entry point probes its interpreter
+    candidates by actually running them for the same reason).  The
+    battery therefore probes the head by execution once (cached) and
+    substitutes sys.executable - the engine's own convention
+    (rwf_run.py spawns its PRM faces and its built-in selftest gate
+    through sys.executable) - exactly when the probe does not run green.
+    The substitution applies only to the temp spec copy each vector
+    feeds run_wave; on a host where the head actually runs, the vectors
+    use the frozen fixture paths exactly as before.  The seam is pinned
+    loud by b09; the frozen fixture bytes are never rewritten (a battery
+    change appends a row to engine/VERSIONING.md).
 
 Frozen fixtures (fixtures/)
 ---------------------------
@@ -84,13 +116,20 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
 FACE = "rwf_selftest_battery"
-BATTERY_VERSION = "1.0.0"
+BATTERY_VERSION = "1.1.0"
 RC_GREEN = 0
 RC_RED = 1
+
+# The frozen fixtures' literal gate argv head, and the seam probe cache:
+# None = unprobed; False = the head is absent or does not actually run;
+# True = the head ran a "python -I -c" probe green (frozen paths used).
+_PY_HEAD = "python"
+_PY_HEAD_STATE = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE_DIR = os.path.dirname(HERE)
@@ -152,6 +191,78 @@ def _temp_engine(tmp, runner):
     shutil.copy(os.path.join(ENGINE_DIR, "carriers", "dry_run.py"),
                 os.path.join(carriers, "dry_run.py"))
     return engine_dir
+
+
+def _python_head_runs():
+    """True iff the frozen fixtures' literal "python" head actually runs.
+
+    Probes by execution (one subprocess, cached once per battery run):
+    the head must exit rc 0 printing its result - the same standard the
+    suite entry point applies to its interpreter fallback chain, because
+    a PATH-resolvable name can still be a broken stub (the macOS CLT
+    stub answers rc 72, the Windows Store alias rc 49).  Any spawn
+    failure or timeout counts as not running.  Deterministic per host.
+    """
+    global _PY_HEAD_STATE
+    if _PY_HEAD_STATE is None:
+        state = False
+        try:
+            proc = subprocess.run([_PY_HEAD, "-I", "-c", "print(1)"],
+                                  stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, timeout=30)
+            state = proc.returncode == 0 and proc.stdout.strip() == b"1"
+        except (OSError, subprocess.TimeoutExpired):
+            state = False
+        _PY_HEAD_STATE = state
+    return _PY_HEAD_STATE
+
+
+def _gate_head_adapt(cmd):
+    """Resolve the frozen fixtures' literal "python" gate argv head.
+
+    The frozen fixtures pin gate cmd argv heads ("python", "-I", ...);
+    the engine's own convention is sys.executable (rwf_run.py spawns its
+    PRM faces and its built-in selftest gate through sys.executable).
+    A name that merely exists on PATH is not enough - the macOS CLT stub
+    and the Windows Store alias both resolve yet exit non-zero (rc 72 /
+    rc 49; the suite entry point probes its interpreter candidates by
+    actually running them for the same reason) - so the head is
+    substituted by sys.executable exactly when a "python -I" probe does
+    not actually run.  Deterministic per host (one cached probe; no
+    network, no wall clock).  Returns (cmd, adapted).
+    """
+    if (isinstance(cmd, list) and cmd and cmd[0] == _PY_HEAD
+            and not _python_head_runs()):
+        return [sys.executable] + list(cmd[1:]), True
+    return cmd, False
+
+
+def _materialize_spec(src, tmp):
+    """The temp run-spec copy for one wave (frozen fixture bytes untouched).
+
+    Loads the frozen fixture read-only, resolves every gate argv head
+    through _gate_head_adapt, and dumps the spec object into tmp when any
+    head was adapted; otherwise the frozen path is returned unchanged so
+    a python-present host behaves exactly like battery 1.0.0.  Returns
+    (spec_path, adapted_names).
+    """
+    with open(src, "r", encoding="utf-8") as handle:
+        spec = json.load(handle)
+    adapted = []
+    for phase in spec.get("phases", []):
+        for gate in phase.get("gates", []):
+            cmd, hit = _gate_head_adapt(gate.get("cmd"))
+            if hit:
+                gate["cmd"] = cmd
+                adapted.append("%s.%s" % (phase.get("name", "?"),
+                                          gate.get("name", "?")))
+    if not adapted:
+        return src, []
+    path = os.path.join(tmp, "spec-" + os.path.basename(src))
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(spec, handle, indent=1, sort_keys=True)
+        handle.write("\n")
+    return path, adapted
 
 
 def _seed_spool(engine_dir, wave_id):
@@ -248,7 +359,8 @@ def _vector_dry_run(runner):
     try:
         engine = _temp_engine(tmp, runner)
         _seed_spool(engine, "selftest-mini-wave")
-        summary = runner.run_wave(MINI_WAVE, engine_dir=engine, dry_run=True)
+        spec_path, _adapted = _materialize_spec(MINI_WAVE, tmp)
+        summary = runner.run_wave(spec_path, engine_dir=engine, dry_run=True)
         journal = os.path.join(engine, "journal", "selftest-mini-wave.jsonl")
         text = _receipt_text(summary)
         headings = _receipt_headings(runner, text)
@@ -278,7 +390,8 @@ def _vector_fresh_run(runner):
     try:
         engine = _temp_engine(tmp, runner)
         _seed_spool(engine, "selftest-mini-wave")
-        summary = runner.run_wave(MINI_WAVE, engine_dir=engine)
+        spec_path, _adapted = _materialize_spec(MINI_WAVE, tmp)
+        summary = runner.run_wave(spec_path, engine_dir=engine)
         journal = os.path.join(engine, "journal", "selftest-mini-wave.jsonl")
         rows = runner.journal_read(journal)  # raises Fault on any bad row
         kinds = sorted(r["kind"] for r in rows)
@@ -323,7 +436,8 @@ def _vector_resume(runner):
     try:
         engine = _temp_engine(tmp, runner)
         _seed_spool(engine, "selftest-mini-wave")
-        first = runner.run_wave(MINI_WAVE, engine_dir=engine)
+        spec_path, _adapted = _materialize_spec(MINI_WAVE, tmp)
+        first = runner.run_wave(spec_path, engine_dir=engine)
         journal = os.path.join(engine, "journal", "selftest-mini-wave.jsonl")
         first_gate_ref = [r for r in runner.journal_read(journal)
                           if r["kind"] == "gate"][-1]["result_ref"]
@@ -332,7 +446,7 @@ def _vector_resume(runner):
         gate_capture = first["gates"][0]["stdout_path"]
         with open(gate_capture, "rb") as handle:
             before_bytes = handle.read()
-        second = runner.run_wave(MINI_WAVE, engine_dir=engine,
+        second = runner.run_wave(spec_path, engine_dir=engine,
                                  journal_path=journal)
         rows = runner.journal_read(journal)
         gate = second["gates"][0]
@@ -372,16 +486,17 @@ def _vector_resume_stable(runner):
     try:
         engine = _temp_engine(tmp, runner)
         _seed_spool(engine, "selftest-mini-wave")
-        summary = runner.run_wave(MINI_WAVE, engine_dir=engine)
+        spec_path, _adapted = _materialize_spec(MINI_WAVE, tmp)
+        summary = runner.run_wave(spec_path, engine_dir=engine)
         journal = os.path.join(engine, "journal", "selftest-mini-wave.jsonl")
         capture = summary["gates"][0]["stdout_path"]
         with open(capture, "rb") as handle:
             capture_bytes_run1 = handle.read()
         step_ids_run1 = set(r["step_id"] for r in runner.journal_read(journal))
-        runner.run_wave(MINI_WAVE, engine_dir=engine, journal_path=journal)
+        runner.run_wave(spec_path, engine_dir=engine, journal_path=journal)
         with open(capture, "rb") as handle:
             capture_bytes_run2 = handle.read()
-        third = runner.run_wave(MINI_WAVE, engine_dir=engine,
+        third = runner.run_wave(spec_path, engine_dir=engine,
                                 journal_path=journal)
         rows = runner.journal_read(journal)
         step_ids_run3 = set(r["step_id"] for r in rows)
@@ -423,7 +538,8 @@ def _vector_gate_mismatch(runner):
     tmp = tempfile.mkdtemp(prefix="rwf_battery_b07_")
     try:
         engine = _temp_engine(tmp, runner)
-        summary = runner.run_wave(GATE_MISMATCH, engine_dir=engine)
+        spec_path, _adapted = _materialize_spec(GATE_MISMATCH, tmp)
+        summary = runner.run_wave(spec_path, engine_dir=engine)
         gate = summary["gates"][0]
         with open(gate["stdout_path"], "rb") as handle:
             out_bytes = handle.read()
@@ -471,6 +587,54 @@ def _vector_intake_loud(runner):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _vector_interpreter_seam(runner, spec_face):
+    """b09: the interpreter seam resolves every gate head; frozen bytes stay."""
+    tmp = tempfile.mkdtemp(prefix="rwf_battery_b09_")
+    try:
+        with open(MINI_WAVE, "r", encoding="utf-8") as handle:
+            frozen_text = handle.read()
+        py_runs = _python_head_runs()
+        pass_cmd, pass_hit = _gate_head_adapt(["python3", "-I", "-c", "1"])
+        head_cmd, head_hit = _gate_head_adapt(["python", "-I", "-c", "1"])
+        spec_path, adapted = _materialize_spec(MINI_WAVE, tmp)
+        with open(spec_path, "r", encoding="utf-8") as handle:
+            spec = json.load(handle)
+        gate_head = spec["phases"][0]["gates"][0]["cmd"][0]
+        rc, reds = spec_face.validate_file(spec_path)
+        ok = (pass_hit is False
+              and pass_cmd == ["python3", "-I", "-c", "1"]
+              and head_hit == (not py_runs)
+              and (head_cmd[0] == sys.executable if head_hit
+                   else head_cmd[0] == _PY_HEAD and py_runs)
+              and (spec_path == MINI_WAVE and adapted == []
+                   and gate_head == _PY_HEAD
+                   if py_runs else
+                   adapted == ["Check.stdlib-probe"]
+                   and os.path.dirname(os.path.abspath(spec_path))
+                   == os.path.abspath(tmp)
+                   and gate_head == sys.executable)
+              and rc == 0 and not reds
+              and '"python"' in frozen_text)
+        return _report("b09", "interpreter seam (%s)" % (
+                           "python head runs; frozen paths used"
+                           if py_runs else
+                           "python head absent or not actually running "
+                           "-> sys.executable substituted on the temp spec "
+                           "only"),
+                       ok,
+                       "passthrough untouched, the literal head actually "
+                       "runs or is substituted by sys.executable, the "
+                       "adapted spec validates green, frozen bytes pin "
+                       "the python head",
+                       ["py_runs=%s head_hit=%s adapted=%s"
+                        % (py_runs, head_hit, adapted),
+                        "spec_path=%s validate=rc%d reds=%d"
+                        % (spec_path, rc, len(reds))]
+                       + [r.line() for r in reds])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def run_battery():
     """Run the frozen battery; rc0 iff every vector passes."""
     missing = _fixtures_present()
@@ -489,6 +653,7 @@ def run_battery():
         _vector_resume_stable(runner),
         _vector_gate_mismatch(runner),
         _vector_intake_loud(runner),
+        _vector_interpreter_seam(runner, spec_face),
     ]
     total = len(results)
     passed = sum(1 for ok in results if ok)
