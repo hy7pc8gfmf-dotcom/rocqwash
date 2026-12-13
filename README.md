@@ -11,7 +11,7 @@
 > Evidence.  Every command block is runnable from a fresh clone; the self-test suite (`bash tests/run_tests.sh`, exit 0 = all passing) is the pass/fail authority for the stated case counts; component claims link to the owning tool faces.
 > Exit-codes.  Not applicable to a document face; the documented tools keep their implemented exit-code semantics unchanged.
 
-**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: every diagnostic is a type-theoretic structural property, every fix is idempotent and replayable, every verification is independently reproducible.
+**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: diagnostics are mechanical applications of type-theoretic structural criteria (verdict scope bounded by the honest-boundaries register in README_EN.md), every fix is idempotent and replayable, every verification is independently reproducible.
 
 > **Core Principle**: what can be mechanically verified via type-theoretic structural criteria shall never be delegated to probabilistic models.
 
@@ -528,7 +528,7 @@ Set-carried predicate forms rather than edited in place (see Terms).
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
 3. **Canonical face-mapping wash** (Qlt→QltT / Qle→QleT' / ==→QeqT / bare=→Id+id_cong / nat≤→NatLe)
-4. **Compile verification** (RC=0 / magic `436f7121000160bc` = the `.vo` file-header magic bytes / vo newer than v / PA Closed = the Print Assumptions audit finds no axioms / coqchk Axioms:none)
+4. **Compile verification** (RC=0 / magic `436f7121000160bc` = the `.vo` file-header magic bytes (version-specific: the Rocq 9.3.0 anchor, 0x160BC=90300; the 9.1-era value `436f712100015ff4` is retained in history - see `verify/verify_vo.py`) / vo newer than v / PA Closed = the Print Assumptions audit finds no axioms / coqchk Axioms:none)
 5. **R4 three-source conjunction** (bare full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0)
 6. **gate7 English adaptation** (CJK→0 + five-field header 30-line cap)
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
