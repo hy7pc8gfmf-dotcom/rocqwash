@@ -29,7 +29,17 @@ Interface.  `prm_route.py --verdict MATCH|MISMATCH|INSUFFICIENT
   its candidate list without positional bookkeeping; an optional per-row
   ref object (keys inside chain_id/step_no/pack_md5/pack_ref, values
   non-empty strings) is echoed verbatim so a batch line names its own
-  pack.  Batch output: one
+  pack.  Rows are score-compatible by contract (20261213 shared-rows
+  round): the prm_score row keys pass through this reader untouched -
+  the boolean ground-truth label and the non-empty channel-tag route
+  are never read by the routing decision - so the same calibration
+  rows json array a seat hands prm_score.py --rows routes here
+  unchanged: one shared file feeds both faces, score reads it for the
+  calibration metrics, this face reads it for the attention route.
+  The one requirement the shared form inherits is score's own: a
+  SEAT-FAILED row carries an explicit "grade": null (this face also
+  tolerates the key absent, but the score face reds a missing grade
+  key, so the shared file writes the null).  Batch output: one
   route line per row {schema, row[, id,][ref,] verdict, grade, confidence,
   route, basis} in rows order, then one summary line {schema
   rocqwash-prm-route-batch/1, rows, route_counts (all four routes, fixed
@@ -38,7 +48,25 @@ Interface.  `prm_route.py --verdict MATCH|MISMATCH|INSUFFICIENT
   batch doc {schema, routes, summary} as one JSON line.  An empty batch is
   data (rc0, every count zero, highest_scrutiny null), never an error.
   --rows is mutually exclusive with --verdict/--grade/--confidence (rc2);
-  a provided-but-blank envelope flag is rc2 too.
+  a provided-but-blank envelope flag is rc2 too.  Additive attention-queue
+  face (20261213 u2 recheck round): `--attention-queue` is batch form only
+  (without --rows it is a usage error, rc2); with --rows the summary line
+  and the --out doc summary additionally carry `attention_queue`, the row
+  indices in deterministic attention order - severity descending per the
+  frozen attention ladder (escalate, full-audit, spot-check, release),
+  ties in input row order.  The non-release rows are a prefix of the
+  queue and the release rows the suffix, so a seat works the round
+  most-severe-first without re-deriving the ladder; without the flag
+  every batch byte is unchanged.  Additive arbitration face (20261213
+  u4 recheck round): `--arbitrate` is batch form only (without --rows
+  it is a usage error, rc2); with --rows the summary line and the --out
+  doc summary additionally carry `governing_row` / `governing_id`, the
+  deterministic multi-candidate arbitration (scrutiny-first): the
+  governing candidate is the row carrying the most severe route present
+  (the frozen attention ladder), ties in input row order;
+  `governing_row` is its 0-based row index and `governing_id` its
+  echoed id (null when that row carries no id; both null when the batch
+  is empty).  Without the flag every batch byte is unchanged.
 
 Route table (frozen; a rubric amendment re-freezes it in the same round):
   MISMATCH                        -> escalate     (claimed advance contradicted: red face)
@@ -66,7 +94,36 @@ Evidence.  --selftest walks the frozen decision table end to end: the full
   envelope group (20261213 p6): single-form ref stamp with route
   invariance, omission byte-compat, byte-determinism, the partial
   envelope, the blank-flag rc2, and the batch per-row ref echo with its
-  four red shapes (scalar, unknown key, blank value, numeric value).
+  four red shapes (scalar, unknown key, blank value, numeric value); the
+  attention-queue group (20261213 u2 recheck): the exact queue on a
+  mixed-severity six-row batch (escalate first, the SEAT-FAILED row
+  riding at full-audit severity, input-order ties, release last),
+  flag-off omission compatibility (the summary keeps exactly the wave-1
+  key set), the empty-batch empty queue, rerun byte-determinism with the
+  flag, the rc2 when --attention-queue rides without --rows, and the
+  severity non-increasing (release-suffix) invariant over the queue;
+  the shared-rows group (20261213): one labeled calibration rows file
+  routed and scored in the same process - the batch summary and the
+  score summary built from identical bytes, ids echoed, the channel-tag
+  keys read by score (per_route split) and ignored by route - score
+  proven blind to the route extras (confidence/id/ref: a stripped copy
+  scores byte-identical), route proven blind to the score keys (label/
+  channel tag: a stripped copy routes byte-identical), the cross-face
+  join pinned (batch rows == score rows), and the seam named: with the
+  SEAT-FAILED grade key absent this face still routes rc0 while score
+  reds the row, so the shared file must carry "grade": null; the
+  arbitration group (20261213 u4 recheck): the pure arbitrate_routes
+  contract (the unique escalate winner returned by payload identity,
+  the empty batch arbitrating None), the governing pair on a
+  mixed-severity batch named by index and id, append-only summary key
+  order, flag-off omission compatibility (the summary keeps exactly the
+  flag-off key set), the two-escalate tie resolved to the earliest
+  input row with rerun byte-determinism, the no-id winner governing_id
+  null, the empty-batch null pair, the SEAT-FAILED row governing a
+  batch of releases at full-audit severity, the rc2 when --arbitrate
+  rides without --rows, the CLI end-to-end (stdout summary line equals
+  the --out doc summary, rerun byte-identical), and the queue seam (the
+  arbiter is the attention_queue head when both flags ride).
 
 Exit-codes.  0 routed (a route is data, never an error); 9 batch rows red -
   every offending row is named on stderr and no route or --out is written
@@ -115,8 +172,75 @@ Exit-codes.  0 routed (a route is data, never an error); 9 batch rows red -
 #   tally line a dispatch seat schedules audits from is itself pinned to
 #   the frozen distribution.  A rubric amendment that re-freezes the route
 #   table re-freezes GRID27 in the same round.
+#
+# Attention-queue face (20261213 u2 recheck round, additive).  Wave 1's
+#   --rows summary answers "does this round hold a human-gate row, and
+#   how many rows of each route" (the highest_scrutiny ceiling plus
+#   route_counts), but not the order a seat should work the round in:
+#   the per-row lines are input-ordered, so re-deriving severity order
+#   means every consumer re-implements the frozen attention ladder plus
+#   a tie-break - exactly the face knowledge this module owns
+#   (ROUTE_ORDER/SCRUTINY_RANK).  --attention-queue closes that gap in
+#   the face that freezes the ladder: the summary gains attention_queue,
+#   the row indices sorted by (severity descending, input row index
+#   ascending) - a total order, stable sort, no clock, no state, no
+#   randomness - so any two consumers schedule the identical round
+#   order.  Release rows ride at the tail (lowest severity), so the
+#   work list is the queue prefix; a SEAT-FAILED row rides at
+#   full-audit severity.  The flag-off batch bytes stay exactly the
+#   wave-1 contract, and the flag without --rows is a usage error.
+#
+# Shared-rows face (20261213 recheck round, additive documentation and
+#   selftest only - zero code-path change).  The score face and this face
+#   both read a --rows json array, and their row vocabularies interlock:
+#   score requires {verdict, grade, label} plus an optional channel-tag
+#   route; this face requires {verdict, grade} plus optional confidence/
+#   id/ref.  Each validator simply ignores the other face's keys, so a
+#   single calibration rows file already feeds both faces - score reads
+#   it for agreement/false-green/refusal metrics, this face reads it for
+#   the attention route - with zero conversion.  That contract was
+#   previously implicit and untested: nothing stopped a future strict-
+#   unknown-keys validator on either side from silently severing the
+#   seam, and the one real requirement at the joint was undocumented -
+#   score demands the grade KEY to be present even on SEAT-FAILED rows
+#   (an explicit "grade": null), while this face tolerates the key being
+#   absent; a shared file written in the looser route dialect rc0s here
+#   and reds in score.  The selftest group pins the seam from this side:
+#   the same in-process rows bytes built into both the batch doc and the
+#   score payload, each face proven blind to the other's keys via
+#   stripped-copy byte-identity, the row-count join asserted, and the
+#   grade-null divergence pinned (route rc0 / score red on the same
+#   bytes).  The score face stays untouched (this unit's surface is
+#   prm_route.py); if a later round wants the mirrored vector, it lives
+#   on the score side in that face's own vocabulary.
+#
+# Arbitration face (20261213 u4 recheck round, additive).  Wave 1's
+#   highest_scrutiny answers "how severe does this batch get" (a route
+#   name), but not WHICH candidate governs: a seat holding N competing
+#   judged candidates for one decision still had to rescan the per-row
+#   lines to find the row carrying the ceiling route and to break ties
+#   - every consumer re-implementing the arbitration the face already
+#   owns the law for.  --arbitrate closes that gap in the same face:
+#   the summary gains governing_row (the 0-based row index of the row
+#   carrying the most severe route present) and governing_id (its
+#   echoed id, the orchestrator's join key back to its candidate list),
+#   ties in input row order - strict greater-than comparison over
+#   SCRUTINY_RANK keeps the earliest row on equal severity, the same
+#   loop shape the highest_scrutiny fold uses, so the two faces cannot
+#   disagree about severity.  The rule is total and deterministic:
+#   identical routes in, identical winner out, no hashing, no clock, no
+#   state; a SEAT-FAILED row governs at full-audit severity (the B2c
+#   lift, now named by row), and an empty batch arbitrates to the null
+#   pair.  The flag-off batch bytes stay exactly the flag-off contract,
+#   and the flag without --rows is a usage error, mirroring the
+#   attention-queue face; the arbitrate_routes pure function is the
+#   reusable form (returns the winning payload verbatim, None on
+#   empty), and when both flags ride the arbiter is the queue head -
+#   severity-first laws pinned to agree at the seam.
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -250,13 +374,21 @@ def _norm_verdict(raw):
     return verdict if verdict in ROUTE_VERDICTS else None
 
 
-def build_batch(records):
+def build_batch(records, queue=False, arbitrate=False):
     """Validate batch rows and return the batch doc or raise RouteRed.
 
     Judged rows delegate to the frozen route_of; SEAT-FAILED rows route
     full-audit here (a seat that never reached a judge is a human-reads
     face).  Key order is insertion-stable; identical rows in, identical
-    batch bytes out - no timestamps, no wall clock, no state.
+    batch bytes out - no timestamps, no wall clock, no state.  With
+    queue=True the summary additionally carries attention_queue, the row
+    indices in deterministic attention order (severity descending per
+    the frozen attention ladder, ties in input row order); with
+    arbitrate=True the summary additionally carries governing_row and
+    governing_id, the deterministic multi-candidate arbitration
+    (scrutiny-first): the row carrying the most severe route present
+    governs, ties in input row order.  With neither flag the doc is
+    exactly the wave-1 shape.
     """
     reds = []
     routes = []
@@ -368,11 +500,54 @@ def build_batch(records):
         "route_counts": counts,
         "highest_scrutiny": highest,
     }
+    if queue:
+        # u2 attention queue: severity descending per the frozen attention
+        # ladder, ties in input row order.  Stable sort over caller data
+        # already validated above - pure, deterministic, no clock.
+        order = sorted(
+            routes,
+            key=lambda p: (-SCRUTINY_RANK[p["route"]], p["row"]),
+        )
+        summary["attention_queue"] = [p["row"] for p in order]
+    if arbitrate:
+        # u4 arbitration: the governing candidate is the row carrying the
+        # most severe route present, ties in input row order - the
+        # arbitrate_routes contract, flag-gated so the flag-off bytes
+        # stay exactly the flag-off contract.
+        winner = arbitrate_routes(routes)
+        summary["governing_row"] = winner["row"] if winner else None
+        summary["governing_id"] = winner.get("id") if winner else None
     return {"schema": BATCH_SCHEMA, "routes": routes, "summary": summary}
 
 
-def run_rows(rows_path, out_path):
-    """Batch form: route every row of a json array file; rc 9 fail loud."""
+def arbitrate_routes(routes):
+    """Deterministic multi-candidate arbitration (scrutiny-first).
+
+    The governing candidate is the routed row carrying the most severe
+    route present (SCRUTINY_RANK, the frozen attention ladder); rows
+    tied on route resolve to the earliest input row index - strict
+    greater-than comparison keeps the first-seen row on equal severity,
+    the same loop shape the highest_scrutiny fold uses, so severity
+    law cannot disagree between the two faces.  Input order is the only
+    tie-break: no hashing, no wall clock, no state.  Returns the
+    winning payload verbatim (the same dict the batch emitted, so
+    payload identity holds) or None when the batch is empty.  Pure:
+    identical routes in, identical winner out.
+    """
+    winner = None
+    for payload in routes:
+        if winner is None or SCRUTINY_RANK[payload["route"]] > SCRUTINY_RANK[winner["route"]]:
+            winner = payload
+    return winner
+
+
+def run_rows(rows_path, out_path, queue=False, arbitrate=False):
+    """Batch form: route every row of a json array file; rc 9 fail loud.
+
+    queue=True adds the deterministic attention queue to the summary and
+    arbitrate=True adds the governing pair (see build_batch); the
+    flag-off contract is unchanged.
+    """
     try:
         with open(rows_path, "r", encoding="utf-8") as f:
             records = json.load(f)
@@ -383,7 +558,7 @@ def run_rows(rows_path, out_path):
         sys.stderr.write("rows unreadable: top level must be a json array\n")
         return 9
     try:
-        doc = build_batch(records)
+        doc = build_batch(records, queue=queue, arbitrate=arbitrate)
     except RouteRed as red:
         for m in red.messages:
             sys.stderr.write("ROUTE-RED: " + m + "\n")
@@ -754,6 +929,405 @@ def _selftest():
     run_rows(rows_file("rows_s6b.json", rows_s6), out_s6b)
     check("S6 deterministic", open(out_s6, "rb").read() == open(out_s6b, "rb").read())
 
+    # Q group (20261213 u2 recheck): the attention queue, additive on the
+    # batch summary.  Attention order = severity descending per the frozen
+    # attention ladder, ties in input row order; flag-off bytes stay the
+    # wave-1 contract.  Mixed six-row batch: row0 release, row1
+    # spot-check (med default), row2 escalate, row3 spot-check (med
+    # default), row4 full-audit, row5 SEAT-FAILED -> full-audit; expected
+    # queue [2, 4, 5, 1, 3, 0].
+    rows_q = [
+        {"id": "q1", "verdict": "MATCH", "grade": "G1", "confidence": "HIGH"},
+        {"id": "q2", "verdict": "MATCH", "grade": "G2"},
+        {"id": "q3", "verdict": "MISMATCH", "grade": "G1", "confidence": "LOW"},
+        {"id": "q4", "verdict": "MATCH", "grade": "G1"},
+        {"id": "q5", "verdict": "INSUFFICIENT", "grade": "G2"},
+        {"id": "q6", "verdict": "seat_failed"},
+    ]
+    out_q_on = os.path.join(work, "q_on.json")
+    out_q_off = os.path.join(work, "q_off.json")
+    check("Q1 rc on", run_rows(rows_file("rows_q.json", rows_q), out_q_on, queue=True) == 0)
+    check("Q2 rc off", run_rows(rows_file("rows_q_off.json", rows_q), out_q_off) == 0)
+    doc_on = json.load(open(out_q_on, encoding="utf-8"))
+    doc_off = json.load(open(out_q_off, encoding="utf-8"))
+    check(
+        "Q1 exact queue",
+        doc_on["summary"]["attention_queue"] == [2, 4, 5, 1, 3, 0],
+        str(doc_on["summary"].get("attention_queue")),
+    )
+    check(
+        "Q6 seat-failed rides at full-audit severity",
+        doc_on["summary"]["attention_queue"][1:3] == [4, 5]
+        and doc_on["routes"][5]["route"] == "full-audit"
+        and doc_on["routes"][4]["route"] == "full-audit",
+        str(doc_on["summary"]["attention_queue"]),
+    )
+    check(
+        "Q2 flag-off omission compat",
+        "attention_queue" not in doc_off["summary"]
+        and set(doc_off["summary"])
+        == {"schema", "rows", "route_counts", "highest_scrutiny"},
+        json.dumps(sorted(doc_off["summary"])),
+    )
+    check(
+        "Q2 with-flag key set is additive superset",
+        set(doc_on["summary"])
+        == {"schema", "rows", "route_counts", "highest_scrutiny", "attention_queue"},
+        json.dumps(sorted(doc_on["summary"])),
+    )
+    check(
+        "Q2 routes untouched by the flag",
+        doc_on["routes"] == doc_off["routes"]
+        and doc_on["summary"]["rows"] == doc_off["summary"]["rows"]
+        and doc_on["summary"]["route_counts"] == doc_off["summary"]["route_counts"]
+        and doc_on["summary"]["highest_scrutiny"]
+        == doc_off["summary"]["highest_scrutiny"],
+        json.dumps(doc_on["routes"]),
+    )
+    out_q_again = os.path.join(work, "q_on_again.json")
+    run_rows(rows_file("rows_q_again.json", rows_q), out_q_again, queue=True)
+    check(
+        "Q3 deterministic",
+        open(out_q_on, "rb").read() == open(out_q_again, "rb").read(),
+    )
+    out_q_empty = os.path.join(work, "q_empty.json")
+    rc_q_empty = run_rows(rows_file("rows_q_empty.json", []), out_q_empty, queue=True)
+    doc_q_empty = json.load(open(out_q_empty, encoding="utf-8"))
+    check(
+        "Q4 empty batch empty queue",
+        rc_q_empty == 0
+        and doc_q_empty["summary"]["attention_queue"] == []
+        and doc_q_empty["summary"]["highest_scrutiny"] is None,
+        json.dumps(doc_q_empty["summary"]),
+    )
+    try:
+        main(["--attention-queue"])
+        check("Q5 rc2 without rows", False, "no SystemExit")
+    except SystemExit as exc:
+        check("Q5 rc2 without rows", exc.code == 2, "code=%s" % exc.code)
+    ranks_q = [
+        SCRUTINY_RANK[doc_on["routes"][i]["route"]]
+        for i in doc_on["summary"]["attention_queue"]
+    ]
+    check(
+        "Q7 severity non-increasing along the queue",
+        ranks_q == sorted(ranks_q, reverse=True),
+        str(ranks_q),
+    )
+
+    # C group (20261213 shared-rows round): the shared calibration rows
+    # contract - one labeled rows json array feeds BOTH faces from the
+    # same bytes.  Route side exercised through run_rows (the real CLI
+    # path), score side through an in-process import of the sibling
+    # prm_score.py (spec_by_filename, no sys.path mutation, no
+    # subprocess - the face's dependency law stays intact).  Shared
+    # five-row batch: judged rows carry confidence/id (route extras),
+    # channel-tag route keys on two rows (a score key), a ref envelope
+    # on the SEAT-FAILED row, which carries the explicit "grade": null
+    # the shared dialect requires.
+    import importlib.util
+
+    score_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "prm_score.py"
+    )
+    score_mod = None
+    try:
+        spec_c = importlib.util.spec_from_file_location(
+            "prm_score", score_path
+        )
+        score_mod = importlib.util.module_from_spec(spec_c)
+        spec_c.loader.exec_module(score_mod)
+    except OSError:
+        pass
+    check("C0 score face importable", score_mod is not None, score_path)
+    if score_mod is not None:
+        rows_c = [
+            {"id": "c1", "verdict": "MATCH", "grade": "G1",
+             "confidence": "HIGH", "label": True, "route": "seat"},
+            {"id": "c2", "verdict": "MATCH", "grade": "G1",
+             "label": False, "route": "mcp"},
+            {"id": "c3", "verdict": "MISMATCH", "grade": "G2",
+             "confidence": "LOW", "label": True},
+            {"id": "c4", "verdict": "INSUFFICIENT", "grade": "G3",
+             "label": False},
+            {"id": "c5", "verdict": "seat_failed", "grade": None,
+             "label": True, "ref": {"pack_ref": "packs/s7.pack.json"}},
+        ]
+        out_c_route = os.path.join(work, "c_route.json")
+        rc_c = run_rows(rows_file("rows_c.json", rows_c), out_c_route)
+        check("C1 rc", rc_c == 0, "rc=%s" % rc_c)
+        doc_c = json.load(open(out_c_route, encoding="utf-8"))
+        check(
+            "C1 routes exact",
+            [p["route"] for p in doc_c["routes"]]
+            == ["release", "spot-check", "escalate", "full-audit",
+                "full-audit"],
+            str([p["route"] for p in doc_c["routes"]]),
+        )
+        check(
+            "C1 summary exact",
+            doc_c["summary"]["rows"] == 5
+            and doc_c["summary"]["route_counts"]
+            == {"release": 1, "spot-check": 1, "full-audit": 2,
+                "escalate": 1},
+            json.dumps(doc_c["summary"]),
+        )
+        # C2 the same bytes scored: calibration metrics and the per-route
+        # channel split come off the identical file - one file, two
+        # lenses.  The label-true c1 MATCH is a false green at rc0: bad
+        # calibration is data, the route lines still route every row.
+        payload_c = score_mod.build_score(rows_c)
+        cs_c = payload_c["counts"]
+        check(
+            "C2 score metrics exact",
+            cs_c["rows"] == 5
+            and cs_c["decided"] == 3
+            and cs_c["false_green"] == 1
+            and cs_c["false_cut"] == 1
+            and payload_c["summary"]["zero_tolerance_ok"] is False,
+            json.dumps(payload_c["counts"]),
+        )
+        check(
+            "C2 score reads channel tags",
+            list(payload_c.get("per_route", {})) == ["mcp", "seat"],
+            str(list(payload_c.get("per_route", {}))),
+        )
+        check(
+            "C3 cross-face row join",
+            doc_c["summary"]["rows"] == cs_c["rows"]
+            and len(doc_c["routes"]) == cs_c["rows"],
+            "%d vs %d" % (len(doc_c["routes"]), cs_c["rows"]),
+        )
+        # C4 score is blind to the route extras: stripping confidence/
+        # id/ref off the shared rows scores byte-identical.
+        stripped_c = [
+            {k: v for k, v in row.items()
+             if k not in ("confidence", "id", "ref")}
+            for row in rows_c
+        ]
+        check(
+            "C4 score ignores route extras",
+            json.dumps(score_mod.build_score(stripped_c), sort_keys=True)
+            == json.dumps(payload_c, sort_keys=True),
+            json.dumps(cs_c),
+        )
+        # C5 route is blind to the score keys: stripping label/channel
+        # route off the shared rows routes byte-identical (the route
+        # extras confidence/id/ref stay - route reads confidence, unlike
+        # the C4 score copy where they are the stripped side).
+        stripped_c_route = [
+            {k: v for k, v in row.items() if k not in ("label", "route")}
+            for row in rows_c
+        ]
+        out_c_strip = os.path.join(work, "c_route_stripped.json")
+        rc_c5 = run_rows(
+            rows_file("rows_c_stripped.json", stripped_c_route), out_c_strip
+        )
+        check(
+            "C5 route ignores score keys",
+            rc_c5 == 0
+            and open(out_c_route, "rb").read()
+            == open(out_c_strip, "rb").read(),
+            "rc=%s" % rc_c5,
+        )
+        # C6 the seam pinned: the route dialect omits the grade key on a
+        # SEAT-FAILED row; route stays rc0 while score reds the very same
+        # bytes - so the shared file must write "grade": null.
+        rows_c6 = [
+            {"verdict": "MATCH", "grade": "G1", "label": True},
+            {"verdict": "seat_failed", "label": False},
+        ]
+        out_c6 = os.path.join(work, "c6_loose.json")
+        check(
+            "C6 route rc0 on grade-absent seat row",
+            run_rows(rows_file("rows_c6.json", rows_c6), out_c6) == 0,
+        )
+        try:
+            score_mod.build_score(rows_c6)
+            check("C6 score reds grade-absent seat row", False,
+                  "no ScoreRed")
+        except score_mod.ScoreRed as red_c:
+            check(
+                "C6 score reds grade-absent seat row",
+                any("row 1: grade missing" in m for m in red_c.messages),
+                "; ".join(red_c.messages),
+            )
+
+    # AR group (20261213 u4 recheck): deterministic multi-candidate
+    # arbitration (scrutiny-first) - the governing candidate is the row
+    # carrying the most severe route present, ties in input row order;
+    # flag-gated so the flag-off summary stays exactly the flag-off set.
+    rows_ar = [
+        {"id": "a1", "verdict": "MATCH", "grade": "G1", "confidence": "HIGH"},
+        {"id": "a2", "verdict": "INSUFFICIENT", "grade": "G3"},
+        {"id": "a3", "verdict": "MISMATCH", "grade": "G2"},
+    ]
+    # AR1 pure contract: the unique escalate winner returned by payload
+    # identity (the same dict the batch emitted), and the empty batch
+    # arbitrates to None.
+    doc_ar1 = build_batch(rows_ar)
+    win_ar = arbitrate_routes(doc_ar1["routes"])
+    check(
+        "AR1 pure unique winner",
+        win_ar is doc_ar1["routes"][2]
+        and win_ar["row"] == 2
+        and win_ar["id"] == "a3"
+        and win_ar["route"] == "escalate",
+        json.dumps(win_ar),
+    )
+    check("AR1b pure empty is None", arbitrate_routes([]) is None)
+    # AR2 summary keys (flag on): governing_row/governing_id land after
+    # highest_scrutiny in append-only order; counts and scrutiny
+    # untouched.
+    doc_ar2 = build_batch(rows_ar, arbitrate=True)
+    s_ar2 = doc_ar2["summary"]
+    check(
+        "AR2 governing named",
+        s_ar2["governing_row"] == 2
+        and s_ar2["governing_id"] == "a3"
+        and s_ar2["highest_scrutiny"] == "escalate"
+        and s_ar2["rows"] == 3
+        and list(s_ar2["route_counts"].values()) == [1, 0, 1, 1],
+        json.dumps(s_ar2),
+    )
+    check(
+        "AR2 key order append-only",
+        list(s_ar2) == ["schema", "rows", "route_counts",
+                        "highest_scrutiny", "governing_row",
+                        "governing_id"],
+        str(list(s_ar2)),
+    )
+    # AR3 flag-off omission: without the flag the summary keeps exactly
+    # the flag-off key set (no governing keys, no queue key).
+    doc_ar3 = build_batch(rows_ar)
+    check(
+        "AR3 flag-off omission",
+        set(doc_ar3["summary"]) == {"schema", "rows", "route_counts",
+                                    "highest_scrutiny"},
+        str(sorted(doc_ar3["summary"])),
+    )
+    # AR4 tie: two escalate rows resolve to the earliest input row, and
+    # the flagged doc is byte-deterministic across rebuilds.
+    rows_ar4 = [
+        {"id": "e1", "verdict": "MISMATCH", "grade": "G1"},
+        {"verdict": "MATCH", "grade": "G1", "confidence": "HIGH"},
+        {"id": "e2", "verdict": "MISMATCH", "grade": "G3"},
+    ]
+    doc_ar4 = build_batch(rows_ar4, arbitrate=True)
+    s_ar4 = doc_ar4["summary"]
+    check(
+        "AR4 tie earliest row",
+        s_ar4["governing_row"] == 0
+        and s_ar4["governing_id"] == "e1"
+        and s_ar4["highest_scrutiny"] == "escalate",
+        json.dumps(s_ar4),
+    )
+    doc_ar4b = build_batch(rows_ar4, arbitrate=True)
+    check(
+        "AR4b rebuild deterministic",
+        json.dumps(doc_ar4, ensure_ascii=False)
+        == json.dumps(doc_ar4b, ensure_ascii=False),
+    )
+    # AR5 no-id winner: governing_row set, governing_id null.
+    doc_ar5 = build_batch(
+        [{"verdict": "MISMATCH", "grade": "G2"}], arbitrate=True
+    )
+    check(
+        "AR5 no-id winner",
+        doc_ar5["summary"]["governing_row"] == 0
+        and doc_ar5["summary"]["governing_id"] is None,
+        json.dumps(doc_ar5["summary"]),
+    )
+    # AR6 empty batch with the flag: the null pair rides with the null
+    # scrutiny ceiling (the empty-batch law, arbitrated form).
+    doc_ar6 = build_batch([], arbitrate=True)
+    s_ar6 = doc_ar6["summary"]
+    check(
+        "AR6 empty arbitration",
+        s_ar6["governing_row"] is None
+        and s_ar6["governing_id"] is None
+        and s_ar6["highest_scrutiny"] is None
+        and s_ar6["rows"] == 0,
+        json.dumps(s_ar6),
+    )
+    # AR7 seat-failed governs: a batch of releases plus one seat failure
+    # is arbitrated by the seat row at full-audit severity (the B2c
+    # lift, now named by row; the seat row carries no id).
+    doc_ar7 = build_batch(
+        [
+            {"id": "r1", "verdict": "MATCH", "grade": "G1",
+             "confidence": "HIGH"},
+            {"id": "r2", "verdict": "MATCH", "grade": "G1",
+             "confidence": "HIGH"},
+            {"verdict": "seat_failed"},
+        ],
+        arbitrate=True,
+    )
+    s_ar7 = doc_ar7["summary"]
+    check(
+        "AR7 seat-failed governs",
+        s_ar7["governing_row"] == 2
+        and s_ar7["governing_id"] is None
+        and s_ar7["highest_scrutiny"] == "full-audit",
+        json.dumps(s_ar7),
+    )
+    # AR8 CLI: --arbitrate without --rows is argparse rc2.
+    try:
+        main(["--arbitrate"])
+        check("AR8 rc2 without rows", False, "no SystemExit")
+    except SystemExit as exc:
+        check("AR8 rc2 without rows", exc.code == 2, "code=%s" % exc.code)
+    # AR9 CLI end-to-end: flag-on rc0, the --out doc summary carries the
+    # governing pair, and the stdout summary line equals the doc
+    # summary; the rerun is byte-identical.  main() reconfigures the
+    # real stdout encoding at entry, so the capture buffer tolerates
+    # reconfigure (a plain StringIO does not).
+    class _CapOut(io.StringIO):
+        def reconfigure(self, *args, **kwargs):
+            pass
+
+    path_ar9 = rows_file("rows_ar9.json", rows_ar)
+    out_ar9 = os.path.join(work, "ar9.json")
+    buf_ar9 = _CapOut()
+    with contextlib.redirect_stdout(buf_ar9):
+        rc_ar9 = main(["--rows", path_ar9, "--arbitrate", "--out", out_ar9])
+    doc_ar9 = json.load(open(out_ar9, encoding="utf-8"))
+    printed_ar9 = [
+        line for line in buf_ar9.getvalue().splitlines() if line.strip()
+    ]
+    check(
+        "AR9 rc and governing doc",
+        rc_ar9 == 0
+        and doc_ar9["summary"]["governing_row"] == 2
+        and doc_ar9["summary"]["governing_id"] == "a3",
+        "rc=%s" % rc_ar9,
+    )
+    check(
+        "AR9 stdout summary equals doc summary",
+        json.loads(printed_ar9[-1]) == doc_ar9["summary"],
+        printed_ar9[-1][:160],
+    )
+    out_ar9b = os.path.join(work, "ar9b.json")
+    buf_ar9b = _CapOut()
+    with contextlib.redirect_stdout(buf_ar9b):
+        main(["--rows", path_ar9, "--arbitrate", "--out", out_ar9b])
+    check(
+        "AR9b rerun deterministic",
+        open(out_ar9, "rb").read() == open(out_ar9b, "rb").read(),
+    )
+    # AR10 queue seam: when both flags ride, the arbiter is the
+    # attention_queue head - the severity-first laws pinned to agree.
+    doc_ar10 = build_batch(rows_ar, queue=True, arbitrate=True)
+    s_ar10 = doc_ar10["summary"]
+    check(
+        "AR10 arbiter is queue head",
+        s_ar10["attention_queue"][0] == s_ar10["governing_row"] == 2
+        and list(s_ar10) == ["schema", "rows", "route_counts",
+                             "highest_scrutiny", "attention_queue",
+                             "governing_row", "governing_id"],
+        json.dumps(s_ar10),
+    )
+
     print("prm_route selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
 
@@ -771,6 +1345,8 @@ def main(argv=None):
     parser.add_argument("--pack-md5", default="", help="envelope: the pack md5 content key (prm_pack summary line) stamped into the route row ref block")
     parser.add_argument("--pack-ref", default="", help="envelope: emitted pack path stamped into the route row ref block (what a full-audit or spot-check hop reads)")
     parser.add_argument("--rows", help="batch form: route every row of this json array file ({verdict, grade, confidence?, id?, ref?}) and append one route-count summary line")
+    parser.add_argument("--attention-queue", action="store_true", help="batch form: with --rows, the summary additionally carries attention_queue - row indices in deterministic attention order (severity descending per the frozen attention ladder, ties in input row order); requires --rows")
+    parser.add_argument("--arbitrate", action="store_true", help="batch form: with --rows, the summary additionally carries governing_row/governing_id - deterministic multi-candidate arbitration (scrutiny-first): the row carrying the most severe route governs, ties in input row order; requires --rows")
     parser.add_argument("--selftest", action="store_true", help="walk the frozen decision table and exit")
     args = parser.parse_args(argv)
     if args.selftest:
@@ -778,7 +1354,12 @@ def main(argv=None):
     if args.rows:
         if args.verdict or args.grade or args.confidence:
             parser.error("--rows is mutually exclusive with --verdict/--grade/--confidence")
-        return run_rows(args.rows, args.out)
+        return run_rows(args.rows, args.out, queue=args.attention_queue,
+                        arbitrate=args.arbitrate)
+    if args.attention_queue:
+        parser.error("--attention-queue requires --rows (batch form)")
+    if args.arbitrate:
+        parser.error("--arbitrate requires --rows (batch form)")
     if not args.verdict or not args.grade:
         parser.error("--verdict and --grade are required unless --selftest")
     ref = {}

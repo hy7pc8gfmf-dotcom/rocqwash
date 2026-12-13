@@ -331,6 +331,31 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      code: 0 with the rocqwash-change-card/1 result, the bilingual
      CHANGE card and the refreshed VERSIONS.json on disk carrying the
      closed eight-key face.
+  19 the skill_query registration increment's face vectors (one separate
+     child session whose ROCQWASH_HOME pins a temporary fixture home with
+     two skill manifests in both on-disk shapes - flat and envelope -
+     plus one pinned source file with known lines; two further one-shot
+     child sessions carry the typed fault faces; zero network, zero
+     repository bytes, the children write only their own removed
+     temporary directories): 19-a the list roster face -> the
+     rocqwash-skill-query/1 roster with expected_roster 13, found 2, the
+     honest shortfall GAP row, and the read-time md5 verdict green; 19-b
+     the exact section-id fetch -> the verbatim slice with the L2-L3
+     anchors, the read-time md5, and the related pointers; 19-c the
+     family-wide symptom search -> ranked hits, alpha first; 19-d the
+     honest NOT_FOUND zero-hit face; 19-e the typed CAP-EXCEEDED
+     over-cap fault (lines 9 > 8, never a clamp); 19-f the typed
+     SKILL-ID-UNKNOWN fault listing what exists; 19-g the batch face ->
+     two query results plus the deduplicated skill/section union; 19-h
+     the serve determinism (two identical queries answer identical
+     bytes); 19-i the op-enum refusal -32602 (the schema guard enforces
+     on the builtin kind too); 19-j the credential-scan refusal (a
+     credential-shaped body slice -> the typed CREDENTIAL-SCAN-REFUSAL
+     error result naming the hit token shapes, never the fake value);
+     19-k the wrong manifest md5 pin -> the typed MANIFEST-STALE fault
+     (the read-time recomputation, fail loud, never served); 19-l the
+     absent manifest directory -> the typed MANIFEST-DIR-MISSING fault
+     (never an empty-roster guess).
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -574,6 +599,16 @@ EXPECTED_TOOLS = [
     "prm_pack", "prm_route",
     # RQW-PRM batch 2 (20261210 PRM calibration faces: scorer + ledger)
     "prm_score", "prm_ledger",
+    # the skill_query registration increment (one read-only in-server
+    # builtin face over the skill-manifest library: op list/query/batch -
+    # the roster face with the read-time md5 verdicts and honest GAP
+    # rows, the section-id fetch or ranked symptom-search query face
+    # with verbatim slices, line anchors, and read-time md5, and the
+    # at-most-8-query batch face with the dedup union; served in process
+    # over <ROCQWASH_HOME>/docs/skill-manifests, paths-not-contents, zero
+    # network, zero writes, ungated; every payload passing the serve-time
+    # credential scan; registration order as listed)
+    "skill_query",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -4095,12 +4130,337 @@ def main():
     finally:
         shutil.rmtree(al_dir, ignore_errors=True)
 
+    # probe 19 the skill_query registration increment's face vectors (one
+    # separate child session whose ROCQWASH_HOME pins a temporary fixture
+    # home with two skill manifests in both on-disk shapes - flat and
+    # envelope - plus one pinned source file with known lines; two
+    # further one-shot child sessions carry the typed fault faces; zero
+    # network, zero repository bytes, the children write only their own
+    # removed temporary directories).
+    skq_dir = tempfile.mkdtemp(prefix="t_mcp_face_skq_")
+    try:
+        skq_mdir = os.path.join(skq_dir, "docs", "skill-manifests")
+        os.makedirs(skq_mdir)
+        skq_src = os.path.join(skq_dir, "skills", "alpha-src.md")
+        os.makedirs(os.path.dirname(skq_src))
+        skq_lines = [
+            "# alpha source",
+            "## setup section line A",
+            "setup section line B",
+            "",
+            "## usage section line C password=fakepw",
+            "usage section line D",
+        ]
+        with open(skq_src, "w", encoding="utf-8", newline="\n") as h:
+            h.write("\n".join(skq_lines) + "\n")
+        with open(skq_src, "rb") as h:
+            skq_md5 = hashlib.md5(h.read()).hexdigest()
+
+        def _skq_write_alpha(pinned_md5):
+            manifest = {
+                "skill_id": "alpha-skill",
+                "title": "Alpha Fixture",
+                "casting": "fixture",
+                "md5": pinned_md5,
+                "file": skq_src,
+                "sections": [
+                    {"section_id": "alpha::s01", "title": "Setup Notes",
+                     "summary": "the setup face",
+                     "symptoms": ["compile hangs at setup"],
+                     "keywords": ["setup", "compile"], "lines": [2, 3]},
+                    {"section_id": "alpha::s02", "title": "Usage Notes",
+                     "summary": "the usage face",
+                     "symptoms": ["usage question"],
+                     "keywords": ["usage", "setup"], "lines": [5, 6]},
+                ],
+            }
+            with open(os.path.join(skq_mdir, "alpha.json"), "w",
+                      encoding="utf-8", newline="\n") as h:
+                json.dump(manifest, h)
+
+        _skq_write_alpha(skq_md5)
+        skq_beta = {
+            "skill": {
+                "skill_id": "beta-skill",
+                "title": "Beta Fixture",
+                "casting": "fixture",
+                "md5": skq_md5,
+                "file": skq_src,
+                "sections": [
+                    {"section_id": "beta::s01", "title": "Setup Mirror",
+                     "summary": "the beta setup face",
+                     "symptoms": ["setup hangs late"],
+                     "keywords": ["setup", "beta"], "lines": [2, 3]},
+                ],
+            },
+            "provenance": {"note": "envelope-shape fixture"},
+        }
+        with open(os.path.join(skq_mdir, "beta.json"), "w",
+                  encoding="utf-8", newline="\n") as h:
+            json.dump(skq_beta, h)
+
+        def _skq_session(env, calls):
+            requests = [
+                {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                 "params": {"protocolVersion": "2024-11-05",
+                            "capabilities": {},
+                            "clientInfo": {"name": "t_mcp_face"}}},
+                {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            ]
+            for i, arguments in enumerate(calls):
+                requests.append(
+                    {"jsonrpc": "2.0", "id": i + 2, "method": "tools/call",
+                     "params": {"name": "skill_query",
+                                "arguments": arguments}})
+            payload = "".join(
+                (r if isinstance(r, str) else json.dumps(r)) + "\n"
+                for r in requests
+            )
+            run = subprocess.run(
+                [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+                input=payload.encode("utf-8"),
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                cwd=REPO, env=env, timeout=120,
+            )
+            lines = []
+            for raw in run.stdout.decode("utf-8", errors="replace") \
+                    .splitlines():
+                raw = raw.strip()
+                if raw:
+                    lines.append(json.loads(raw))
+            return run, lines
+
+        skq_env = _child_env()
+        skq_env["ROCQWASH_HOME"] = skq_dir
+        skq_batch_spec = {"queries": [
+            {"skill_id": "alpha-skill", "q": "alpha::s01"},
+            {"q": "compile hangs"},
+        ]}
+        skq_run, skq_resp_lines = _skq_session(skq_env, [
+            {"op": "list"},                                        # id 2
+            {"op": "query", "skill_id": "alpha-skill",
+             "q": "alpha::s01"},                                   # id 3
+            {"op": "query", "q": "compile hangs"},                 # id 4
+            {"op": "query", "q": "zzzznomatch"},                   # id 5
+            {"op": "query", "q": "setup", "lines": 9},             # id 6
+            {"op": "query", "skill_id": "ghost-skill", "q": "x"},  # id 7
+            {"op": "batch", "spec": json.dumps(skq_batch_spec)},   # id 8
+            {"op": "query", "q": "compile hangs"},                 # id 9
+            {"op": "nonsense"},                                    # id 10
+            {"op": "query", "skill_id": "alpha-skill",
+             "q": "alpha::s02"},                                   # id 11
+        ])
+        if skq_run.returncode != 0:
+            fails.append("probe19 the server process should exit 0 on "
+                         "stdin EOF, got %d" % skq_run.returncode)
+        if "Traceback" in skq_run.stderr.decode("utf-8", errors="replace"):
+            fails.append("probe19 the server stderr carries a traceback\n%s"
+                         % skq_run.stderr.decode("utf-8",
+                                                 errors="replace")[-500:])
+        # 19-a the list roster face: two manifests found, the expected
+        # roster 13, the honest shortfall GAP row, the read-time md5
+        # verdict green on every row, zero bodies on the face.
+        skq2 = _by_id(skq_resp_lines, 2)
+        skq2_text = _result_text(skq2)
+        if not skq2 or skq2.get("result", {}).get("isError"):
+            fails.append("probe19-a skill_query list should not be an "
+                         "error\n%s" % skq2_text)
+        else:
+            skq_list = None
+            try:
+                skq_list = json.loads(skq2_text)
+            except ValueError as exc:
+                fails.append("probe19-a the list face should be one JSON "
+                             "object (%s)\n%s" % (exc, skq2_text[:200]))
+            if skq_list is not None and (
+                    skq_list.get("schema") != "rocqwash-skill-query/1"
+                    or skq_list.get("mode") != "list"
+                    or skq_list.get("found") != 2
+                    or skq_list.get("expected_roster") != 13
+                    or skq_list.get("sections_total") != 3
+                    or len(skq_list.get("gaps", [])) != 1
+                    or "expected 13 manifests, found 2"
+                    not in skq_list["gaps"][0]["gap"]
+                    or not all(row.get("md5_match") is True
+                               for row in skq_list.get("skills", []))):
+                fails.append("probe19-a the list roster face drifted\n%s"
+                             % json.dumps(skq_list)[:400])
+        # 19-b the exact section-id fetch: the verbatim slice, the line
+        # anchors, the read-time md5, the related pointers.
+        skq3 = _by_id(skq_resp_lines, 3)
+        skq3_text = _result_text(skq3)
+        if not skq3 or skq3.get("result", {}).get("isError"):
+            fails.append("probe19-b the section-fetch should not be an "
+                         "error\n%s" % skq3_text)
+        else:
+            skq_fetch = None
+            try:
+                skq_fetch = json.loads(skq3_text)
+            except ValueError as exc:
+                fails.append("probe19-b the fetch face should be one JSON "
+                             "object (%s)\n%s" % (exc, skq3_text[:200]))
+            if skq_fetch is not None and (
+                    skq_fetch.get("mode") != "section-fetch"
+                    or not skq_fetch.get("hits")
+                    or skq_fetch["hits"][0].get("anchors") != "L2-L3"
+                    or skq_fetch["hits"][0].get("body") != skq_lines[1:3]
+                    or skq_fetch["hits"][0].get("source_md5") != skq_md5
+                    or skq_fetch["hits"][0].get("returned_lines") != [2, 3]
+                    or skq_fetch["hits"][0].get("related", {})
+                    .get("related_sections")
+                    != [{"section_id": "alpha::s02",
+                         "title": "Usage Notes"}]
+                    or skq_fetch["hits"][0].get("related", {})
+                    .get("related_skills") != ["beta-skill"]):
+                fails.append("probe19-b the section-fetch face drifted\n%s"
+                             % json.dumps(skq_fetch)[:400])
+        # 19-c the family-wide symptom search: ranked hits, alpha first.
+        skq4 = _by_id(skq_resp_lines, 4)
+        skq4_text = _result_text(skq4)
+        if not skq4 or skq4.get("result", {}).get("isError"):
+            fails.append("probe19-c the symptom search should not be an "
+                         "error\n%s" % skq4_text)
+        else:
+            skq_search = None
+            try:
+                skq_search = json.loads(skq4_text)
+            except ValueError as exc:
+                skq_search = None
+                fails.append("probe19-c the search face should be one JSON "
+                             "object (%s)\n%s" % (exc, skq4_text[:200]))
+            if skq_search is not None and (
+                    skq_search.get("mode") != "symptom-search"
+                    or not skq_search.get("hits")
+                    or skq_search["hits"][0].get("skill_id") != "alpha-skill"
+                    or skq_search.get("not_found") is not None):
+                fails.append("probe19-c the symptom-search face drifted\n%s"
+                             % json.dumps(skq_search)[:400])
+        # 19-d the honest zero-hit face: NOT_FOUND is data, never a fault.
+        skq5 = _by_id(skq_resp_lines, 5)
+        skq5_text = _result_text(skq5)
+        skq_nf = None
+        if not skq5 or skq5.get("result", {}).get("isError"):
+            fails.append("probe19-d the zero-hit face should not be an "
+                         "error\n%s" % skq5_text)
+        else:
+            try:
+                skq_nf = json.loads(skq5_text)
+            except ValueError as exc:
+                fails.append("probe19-d the zero-hit face should be one "
+                             "JSON object (%s)\n%s" % (exc, skq5_text[:200]))
+            if skq_nf is not None and (
+                    skq_nf.get("not_found") != "NOT_FOUND"
+                    or skq_nf.get("hits") != []):
+                fails.append("probe19-d the NOT_FOUND face drifted\n%s"
+                             % json.dumps(skq_nf)[:300])
+        # 19-e the typed over-cap fault: 9 preview lines against the
+        # 8-line cap is the typed refusal, never a clamp.
+        skq6 = _by_id(skq_resp_lines, 6)
+        skq6_text = _result_text(skq6)
+        if not skq6 or not skq6.get("result", {}).get("isError") \
+                or not skq6_text.startswith("skill_query: CAP-EXCEEDED"):
+            fails.append("probe19-e the over-cap call should land the "
+                         "typed CAP-EXCEEDED fault\n%s" % skq6_text[:300])
+        # 19-f the typed unknown-skill fault: never a silent fallback.
+        skq7 = _by_id(skq_resp_lines, 7)
+        skq7_text = _result_text(skq7)
+        if not skq7 or not skq7.get("result", {}).get("isError") \
+                or "SKILL-ID-UNKNOWN" not in skq7_text \
+                or '"alpha-skill"' not in skq7_text \
+                or '"beta-skill"' not in skq7_text:
+            fails.append("probe19-f the unknown skill should land the "
+                         "typed SKILL-ID-UNKNOWN fault listing what "
+                         "exists\n%s" % skq7_text[:300])
+        # 19-g the batch face: per-query results plus the dedup union.
+        skq8 = _by_id(skq_resp_lines, 8)
+        skq8_text = _result_text(skq8)
+        if not skq8 or skq8.get("result", {}).get("isError"):
+            fails.append("probe19-g the batch face should not be an "
+                         "error\n%s" % skq8_text)
+        else:
+            skq_batch = None
+            try:
+                skq_batch = json.loads(skq8_text)
+            except ValueError as exc:
+                skq_batch = None
+                fails.append("probe19-g the batch face should be one JSON "
+                             "object (%s)\n%s" % (exc, skq8_text[:200]))
+            if skq_batch is not None and (
+                    skq_batch.get("mode") != "batch"
+                    or skq_batch.get("query_count") != 2
+                    or len(skq_batch.get("results", [])) != 2
+                    or skq_batch.get("dedup_union")
+                    != [{"skill_id": "alpha-skill",
+                         "section_id": "alpha::s01"},
+                        {"skill_id": "beta-skill",
+                         "section_id": "beta::s01"}]
+                    or skq_batch.get("dedup_union_size") != 2):
+                fails.append("probe19-g the batch dedup-union face "
+                             "drifted\n%s" % json.dumps(skq_batch)[:400])
+        # 19-h serve determinism: two identical queries answer identical
+        # bytes (read-time md5, no wall clock in the decision path).
+        skq9 = _by_id(skq_resp_lines, 9)
+        skq9_text = _result_text(skq9)
+        if not skq9 or skq9_text != skq4_text:
+            fails.append("probe19-h two identical queries should answer "
+                         "identical bytes\n%s\n%s"
+                         % (skq4_text[:200], skq9_text[:200]))
+        # 19-i the op-enum refusal: the schema guard enforces the closed
+        # enum on the builtin kind too (wire -32602, never forwarded).
+        skq10 = _by_id(skq_resp_lines, 10)
+        if not skq10 or skq10.get("error", {}).get("code") != -32602:
+            fails.append("probe19-i the op outside the declared enum "
+                         "should be refused -32602\n%s" % repr(skq10)[:300])
+        # 19-j the credential-scan refusal: a credential-shaped body
+        # slice is refused before the payload may reach the wire; the
+        # refusal names the hit token shapes and never the fake value.
+        skq11 = _by_id(skq_resp_lines, 11)
+        skq11_text = _result_text(skq11)
+        if not skq11 or not skq11.get("result", {}).get("isError") \
+                or "CREDENTIAL-SCAN-REFUSAL" not in skq11_text \
+                or "password=" not in skq11_text \
+                or "fakepw" in skq11_text:
+            fails.append("probe19-j the credential-shaped body slice "
+                         "should land the typed CREDENTIAL-SCAN-REFUSAL "
+                         "naming the token shapes, never the fake value\n%s"
+                         % skq11_text[:300])
+        # 19-k the wrong manifest md5 pin: the read-time recomputation
+        # fails loud with the typed MANIFEST-STALE fault, never served.
+        _skq_write_alpha("0" * 32)
+        skq_run_b, skq_lines_b = _skq_session(skq_env, [
+            {"op": "query", "skill_id": "alpha-skill", "q": "alpha::s01"},
+        ])
+        skqb = _by_id(skq_lines_b, 2)
+        skqb_text = _result_text(skqb)
+        if not skqb or not skqb.get("result", {}).get("isError") \
+                or not skqb_text.startswith("skill_query: MANIFEST-STALE"):
+            fails.append("probe19-k the wrong md5 pin should land the "
+                         "typed MANIFEST-STALE fault\n%s" % skqb_text[:300])
+        _skq_write_alpha(skq_md5)
+        # 19-l the absent manifest directory: the fail-loud face, never
+        # an empty-roster guess.
+        skq_empty = os.path.join(skq_dir, "empty-home")
+        os.makedirs(skq_empty)
+        skq_env_c = _child_env()
+        skq_env_c["ROCQWASH_HOME"] = skq_empty
+        skq_run_c, skq_lines_c = _skq_session(skq_env_c, [{"op": "list"}])
+        skqc = _by_id(skq_lines_c, 2)
+        skqc_text = _result_text(skqc)
+        if not skqc or not skqc.get("result", {}).get("isError") \
+                or not skqc_text.startswith(
+                    "skill_query: MANIFEST-DIR-MISSING"):
+            fails.append("probe19-l the absent manifest directory should "
+                         "land the typed MANIFEST-DIR-MISSING fault\n%s"
+                         % skqc_text[:300])
+    finally:
+        shutil.rmtree(skq_dir, ignore_errors=True)
+
     if fails:
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (18 probe groups, "
-                     "%d capabilities, 37 live-call spot checks)\n"
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (19 probe groups, "
+                     "%d capabilities, 49 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 

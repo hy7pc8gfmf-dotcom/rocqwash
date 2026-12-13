@@ -18,7 +18,8 @@ Interface.  `python -I mcp_server.py [--stdio] [--http PORT [--http-host HOST]]
 Dependencies.  Python 3 standard library only (argparse, atexit,
   base64 [upload intake], collections, hashlib [digest faces], hmac
   [selftest token gate], http.client [selftest smoke only], http.server,
-  json, os, signal [POSIX tree kill], shutil [selftest temp cleanup],
+  json, os, re [skill_query tokenizer], signal [POSIX tree kill],
+  shutil [selftest temp cleanup],
   subprocess, sys, tempfile [task artifacts], time, threading);
   registered CLIs resolve under ROCWASH_HOME.
 Evidence.  tests/t_mcp_face.py asserts the 68-name roster and the wire
@@ -161,6 +162,7 @@ import http.client
 import http.server
 import json
 import os
+import re
 import signal
 import shutil
 import subprocess
@@ -285,7 +287,7 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # change_card_gen, the zero-network CHANGE card generator and
 # VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 78
+SELFTEST_ROSTER_COUNT = 79
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -802,6 +804,542 @@ def _face_memory_get(msg_id, arguments):
             True,
         )
     return _tool_result(msg_id, _credential_scan_or_refuse(text), False)
+
+
+# ---- the skill_query registration increment (one read-only face over
+# the skill-manifest library, spec kind "builtin": in-server read face,
+# the skills_list/skills_get precedent - no subprocess, no argv build,
+# no gate, zero network, zero writes).  The face serves the skill_query
+# CLI query semantics in process, reading the same manifests the CLI
+# reads: <ROCQWASH_HOME>/docs/skill-manifests/*.json (the CLI's default
+# resolution; the CLI --manifest-dir override and the selftest route
+# stay CLI-side).  Manifest contract (paths-not-contents): a manifest
+# carries PATHS and anchors, never SKILL.md body content - the source
+# file is located via the manifest "file" field ("source_path" alias),
+# two on-disk shapes are normalized (flat, and the envelope shape with
+# the block under a "skill" key), and every served section body is a
+# verbatim slice of the pinned source read at call time with the md5
+# recomputed from disk at read time; a pinned md5 that no longer
+# matches the disk bytes is the typed MANIFEST-STALE fault and is never
+# served (fail loud, never a guess).  Caps mirror the CLI contract by
+# multiplication, never clamp: max 8 hits per query, max 8 preview
+# lines per hit, max 64 response body lines (= 8x8), max 8 batch
+# queries; an over-cap request is the typed CAP-EXCEEDED fault.  A
+# zero-hit search is an HONEST result (not_found "NOT_FOUND"), never a
+# fabricated nearest row.  Typed faults answer isError results naming
+# the CLI fault codes one-to-one (SKILL-ID-UNKNOWN, MANIFEST-STALE,
+# MANIFEST-MISSING, CAP-EXCEEDED, MANIFEST-DIR-MISSING, USAGE-FAULT;
+# the CLI's rc 2..8 exit-code face maps onto them).  Every payload
+# passes the serve-time credential scan, a hit being the typed
+# CREDENTIAL-SCAN-REFUSAL error result.  Registration order: appended
+# at the TOOL_SPECS tail, mirrored by EXPECTED_TOOLS in
+# tests/t_mcp_face.py.
+
+SKILL_MANIFEST_DIR_PARTS = ("docs", "skill-manifests")
+SKILL_QUERY_SCHEMA = "rocqwash-skill-query/1"
+SKILL_QUERY_EXPECTED_ROSTER = 13          # the 13-skill manifest library
+SKILL_QUERY_MAX_HITS_PER_QUERY = 8        # caps compose by multiplication
+SKILL_QUERY_MAX_LINES_PER_HIT = 8
+SKILL_QUERY_MAX_RESPONSE_BODY_LINES = 64  # = 8 x 8, exactly
+SKILL_QUERY_MAX_BATCH_QUERIES = 8
+SKILL_QUERY_MAX_RELATED_SECTIONS = 4
+SKILL_QUERY_MAX_RELATED_SKILLS = 3
+
+_SKQ_CJK_RUN = re.compile(u"[\u4e00-\u9fff]+")
+_SKQ_ASCII_WORD = re.compile(u"[a-z0-9_][a-z0-9_\\-.]*")
+
+
+class _SkqFault(Exception):
+    """A fail-loud fault with the typed CLI code; the handler converts
+    it into one isError result, never a silent downgrade or a guess."""
+
+    def __init__(self, code, detail):
+        Exception.__init__(self, code)
+        self.code = code
+        self.detail = detail
+
+
+def _skq_fault_result(msg_id, fault):
+    """One isError result naming the typed CLI fault code and the
+    machine-readable detail object."""
+    return _tool_result(
+        msg_id,
+        "skill_query: {0} {1}".format(
+            fault.code,
+            json.dumps(fault.detail, ensure_ascii=False, sort_keys=True),
+        ),
+        True,
+    )
+
+
+def _skq_normalize_manifest(raw, path):
+    """Return the skill block from a flat or envelope-shaped manifest
+    (the envelope observed shape carries the block under a "skill" key
+    with provenance keys beside it); neither shape lands a gap."""
+    if not isinstance(raw, dict):
+        raise ValueError("manifest is not a JSON object: {0}".format(path))
+    if isinstance(raw.get("skill"), dict):
+        return raw["skill"]
+    if "skill_id" in raw:
+        return raw
+    raise ValueError(
+        "manifest has neither skill_id nor skill block: {0}".format(path))
+
+
+def _skq_load_manifests(home):
+    """Parse every *.json manifest under <home>/docs/skill-manifests in
+    sorted order.  Returns (by_id, order, gaps); an absent directory is
+    the typed MANIFEST-DIR-MISSING fault; a per-file failure is an honest
+    gaps row (unparsable / no skill_id / duplicate skill_id), never
+    silent."""
+    manifest_dir = os.path.join(home, *SKILL_MANIFEST_DIR_PARTS)
+    if not os.path.isdir(manifest_dir):
+        raise _SkqFault(
+            "MANIFEST-DIR-MISSING",
+            {"manifest_dir": manifest_dir, "exists": False},
+        )
+    by_id, order, gaps = {}, [], []
+    for name in sorted(os.listdir(manifest_dir)):
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(manifest_dir, name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "rb") as handle:
+                raw = json.loads(handle.read().decode("utf-8"))
+            block = _skq_normalize_manifest(raw, path)
+        except (ValueError, UnicodeDecodeError) as exc:
+            gaps.append({"manifest": path,
+                         "gap": "unparsable: {0}".format(exc)})
+            continue
+        sid = block.get("skill_id")
+        if not sid:
+            gaps.append({"manifest": path, "gap": "no skill_id in block"})
+            continue
+        if sid in by_id:
+            gaps.append({"manifest": path,
+                         "gap": "duplicate skill_id {0}".format(sid)})
+            continue
+        by_id[sid] = block
+        order.append(sid)
+    order.sort()
+    return by_id, order, gaps
+
+
+def _skq_source_path(block):
+    """The pinned source path: the manifest "file" field, the
+    "source_path" alias."""
+    return block.get("file") or block.get("source_path")
+
+
+def _skq_read_source(cache, block):
+    """The source lines + md5, read at call time: the md5 is recomputed
+    from disk on every read and a pinned mismatch is the typed
+    MANIFEST-STALE fault (never served); a missing or unreadable source
+    is the typed MANIFEST-MISSING fault."""
+    path = _skq_source_path(block)
+    if path in cache["lines"]:
+        return cache["lines"][path], cache["md5"][path]
+    fault_detail = {"source": path, "skill_id": block.get("skill_id")}
+    if not path or not os.path.isfile(path):
+        raise _SkqFault("MANIFEST-MISSING", fault_detail)
+    try:
+        with open(path, "rb") as handle:
+            raw = handle.read()
+    except OSError as exc:
+        fault_detail["detail"] = str(exc)
+        raise _SkqFault("MANIFEST-MISSING", fault_detail)
+    digest = hashlib.md5(raw).hexdigest()
+    pinned = block.get("md5")
+    if pinned and digest != pinned:
+        raise _SkqFault(
+            "MANIFEST-STALE",
+            {"source": path, "manifest_md5": pinned, "disk_md5": digest},
+        )
+    lines = raw.decode("utf-8").splitlines()
+    cache["lines"][path] = lines
+    cache["md5"][path] = digest
+    return lines, digest
+
+
+def _skq_source_md5_only(cache, block):
+    """md5 without the body decode (the list face): None when the source
+    is absent from disk - an honest gap row, never a guessed digest."""
+    path = _skq_source_path(block)
+    if not path or not os.path.isfile(path):
+        return None
+    if path not in cache["md5"]:
+        with open(path, "rb") as handle:
+            cache["md5"][path] = hashlib.md5(handle.read()).hexdigest()
+    return cache["md5"][path]
+
+
+def _skq_tokens(q):
+    return [tok for tok in q.casefold().split() if tok]
+
+
+def _skq_section_layers(sec):
+    """(weight, casefolded text) layers: 3 symptoms, 2 keywords, 1
+    title+summary.  The searchable surface is manifest curation only -
+    never the SKILL.md body (paths-not-contents)."""
+    return (
+        (3, " ".join(sec.get("symptoms") or []).casefold()),
+        (2, " ".join(sec.get("keywords") or []).casefold()),
+        (1, (sec.get("title", "") + " " + sec.get("summary", "")).casefold()),
+    )
+
+
+def _skq_token_score(tok, layers):
+    """Best layer score for one query token: ASCII words must appear
+    verbatim (substring) in the layer; CJK runs match by character
+    coverage fraction >= 0.5 (curated symptom phrases are shorter than
+    natural-language queries, so contiguous substring is too strict for
+    CJK).  Score = layer weight * fraction."""
+    words = _SKQ_ASCII_WORD.findall(tok)
+    cjk_chars = set("".join(_SKQ_CJK_RUN.findall(tok)))
+    best = 0.0
+    for weight, text in layers:
+        if any(word not in text for word in words):
+            continue
+        frac = 1.0
+        if cjk_chars:
+            frac = sum(1 for ch in cjk_chars if ch in text) / len(cjk_chars)
+            if frac < 0.5:
+                continue
+        if weight * frac > best:
+            best = weight * frac
+    return best
+
+
+def _skq_score_section(sec, tokens):
+    """Sum of per-token best-layer scores; 0 when no token lands.  An
+    empty-symptoms row (EN mirror, revision log) never scores - the
+    mirror/admin demotion rule."""
+    if not sec.get("symptoms"):
+        return 0
+    layers = _skq_section_layers(sec)
+    total, landed = 0.0, 0
+    for tok in tokens:
+        score = _skq_token_score(tok, layers)
+        if score > 0:
+            landed += 1
+            total += score
+    return total if landed else 0
+
+
+def _skq_match_section_id(block, q):
+    """Exact section-id fetch: full id or the sNN suffix, case-
+    insensitive."""
+    ql = q.strip().casefold()
+    for sec in block.get("sections", []):
+        sid = sec.get("section_id", "")
+        if ql == sid.casefold() or ql == sid.rsplit("::", 1)[-1].casefold():
+            return sec
+    return None
+
+
+def _skq_search_skill(block, q):
+    """Symptom search inside one skill; [(score, sec)] best-first (score
+    desc, then section order)."""
+    tokens = _skq_tokens(q)
+    if not tokens:
+        return []
+    scored = []
+    for idx, sec in enumerate(block.get("sections", [])):
+        score = _skq_score_section(sec, tokens)
+        if score > 0:
+            scored.append((score, idx, sec))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    return scored[:SKILL_QUERY_MAX_HITS_PER_QUERY]
+
+
+def _skq_search_family(by_id, order, q):
+    """Family-wide symptom search across all loaded skills, best-first
+    (score desc, then skill roster order, then section order)."""
+    tokens = _skq_tokens(q)
+    if not tokens:
+        return []
+    scored = []
+    for rank, sid in enumerate(order):
+        for idx, sec in enumerate(by_id[sid].get("sections", [])):
+            score = _skq_score_section(sec, tokens)
+            if score > 0:
+                scored.append((score, rank, idx, sid, sec))
+    scored.sort(key=lambda t: (-t[0], t[1], t[2]))
+    return scored[:SKILL_QUERY_MAX_HITS_PER_QUERY]
+
+
+def _skq_related_pointers(by_id, order, sid, sec):
+    """Related-section pointers (the result contract piece 4): same-skill
+    keyword overlap first, then same-keyword sibling skills, both
+    capped."""
+    kws = set(k.casefold() for k in (sec.get("keywords") or []))
+    rel_secs, rel_skills = [], []
+    for other in by_id[sid].get("sections", []):
+        if other is sec or not other.get("section_id"):
+            continue
+        if kws & set(k.casefold() for k in (other.get("keywords") or [])):
+            rel_secs.append({"section_id": other["section_id"],
+                             "title": other.get("title", "")})
+        if len(rel_secs) >= SKILL_QUERY_MAX_RELATED_SECTIONS:
+            break
+    for other_sid in order:
+        if other_sid == sid:
+            continue
+        hit = False
+        for other in by_id[other_sid].get("sections", []):
+            if kws & set(k.casefold() for k in (other.get("keywords") or [])):
+                hit = True
+                break
+        if hit:
+            rel_skills.append(other_sid)
+        if len(rel_skills) >= SKILL_QUERY_MAX_RELATED_SKILLS:
+            break
+    return {"related_sections": rel_secs, "related_skills": rel_skills}
+
+
+def _skq_fetch_hit(cache, by_id, order, sid, sec, lines_cap, fetch_all):
+    """The five-piece result dict for one section hit: (1) section bytes
+    verbatim from the source file, never transcribed; (2) the line
+    anchors; (3) the source md5 computed at read time; (4) the related-
+    section pointers; (5) the zero-hit face lives one level up (the
+    honest NOT_FOUND).  The line cap applies to the symptom-search
+    preview only; the whole-section fetch returns the section verbatim."""
+    block = by_id[sid]
+    src_lines, md5 = _skq_read_source(cache, block)
+    start, end = sec["lines"]
+    body = src_lines[start - 1:end]
+    if not fetch_all:
+        body = body[:lines_cap]
+    return {
+        "skill_id": sid,
+        "section_id": sec.get("section_id", ""),
+        "title": sec.get("title", ""),
+        "lines": [start, end],
+        "anchors": "L{0}-L{1}".format(start, end),
+        "returned_lines": [start, start - 1 + len(body)],
+        "body": body,
+        "source_md5": md5,
+        "manifest_md5": block.get("md5"),
+        "related": _skq_related_pointers(by_id, order, sid, sec),
+    }
+
+
+def _skq_run_query(cache, by_id, order, gaps, skill_id, q, lines):
+    """One query: the exact section-id fetch face, else the symptom
+    search; the caps fail typed, never clamp."""
+    if lines is not None and lines > SKILL_QUERY_MAX_LINES_PER_HIT:
+        raise _SkqFault(
+            "CAP-EXCEEDED",
+            {"lines_requested": lines,
+             "max_lines_per_hit": SKILL_QUERY_MAX_LINES_PER_HIT},
+        )
+    lines_cap = (SKILL_QUERY_MAX_LINES_PER_HIT if lines is None
+                 else lines)
+    if skill_id is not None and skill_id not in by_id:
+        # Fail loud: a typed SKILL-ID-UNKNOWN, never a silent
+        # family-wide fallback; the honest fallback lists what exists.
+        avail = sorted(by_id.keys())
+        raise _SkqFault(
+            "SKILL-ID-UNKNOWN",
+            {"skill_id": skill_id, "available": avail,
+             "manifest_dir_gaps": gaps,
+             "note": ("named manifest absent; honest fallback lists what "
+                      "exists + GAP" if avail else "no manifests found")},
+        )
+    if skill_id is not None:
+        sec = _skq_match_section_id(by_id[skill_id], q)
+        if sec is not None:
+            hit = _skq_fetch_hit(cache, by_id, order, skill_id, sec,
+                                 lines_cap, True)
+            return {"face": "skill_query", "mode": "section-fetch",
+                    "skill_id": skill_id, "q": q,
+                    "hits": [hit], "not_found": None,
+                    "body_lines_total": len(hit["body"])}
+        pairs = [(score, skill_id, sec)
+                 for score, _idx, sec in _skq_search_skill(by_id[skill_id], q)]
+    else:
+        pairs = [(score, sid, sec)
+                 for score, _rank, _idx, sid, sec
+                 in _skq_search_family(by_id, order, q)]
+    hits = [_skq_fetch_hit(cache, by_id, order, sid, sec, lines_cap, False)
+            for _score, sid, sec in pairs]
+    total = sum(len(h["body"]) for h in hits)
+    if total > SKILL_QUERY_MAX_RESPONSE_BODY_LINES:
+        raise _SkqFault(
+            "CAP-EXCEEDED",
+            {"body_lines_total": total,
+             "max_response_body_lines": SKILL_QUERY_MAX_RESPONSE_BODY_LINES},
+        )
+    # A zero-hit search is an honest result, never a fault and never a
+    # fabricated nearest row.
+    return {"face": "skill_query", "mode": "symptom-search",
+            "skill_id": skill_id, "q": q,
+            "hits": hits, "not_found": "NOT_FOUND" if not hits else None,
+            "body_lines_total": total}
+
+
+def _skq_run_list(cache, by_id, order, gaps):
+    """The roster face: per manifest the section count, casting, source
+    path, and the read-time md5 verdict; honest GAP rows for what is
+    missing (per-file gaps plus the expected-roster shortfall), never a
+    body, never a silent drop."""
+    rows = []
+    for sid in order:
+        block = by_id[sid]
+        row = {"skill_id": sid,
+               "manifest_sections": len(block.get("sections", [])),
+               "casting": block.get("casting"),
+               "source": _skq_source_path(block)}
+        disk_md5 = _skq_source_md5_only(cache, block)
+        if disk_md5 is None:
+            row["md5_match"] = None
+            row["gap"] = "source file not found on disk"
+        else:
+            row["source_md5"] = disk_md5
+            row["manifest_md5"] = block.get("md5")
+            row["md5_match"] = disk_md5 == block.get("md5")
+        rows.append(row)
+    gap_rows = [{"skill_id": None, "gap": g["gap"], "manifest": g["manifest"]}
+                for g in gaps]
+    if len(rows) < SKILL_QUERY_EXPECTED_ROSTER:
+        gap_rows.append({
+            "skill_id": None,
+            "gap": "expected {0} manifests, found {1}; missing ids unknown "
+                   "from disk alone".format(SKILL_QUERY_EXPECTED_ROSTER,
+                                            len(rows)),
+            "manifest": None,
+        })
+    return {"face": "skill_query", "mode": "list",
+            "expected_roster": SKILL_QUERY_EXPECTED_ROSTER,
+            "found": len(rows),
+            "sections_total": sum(r["manifest_sections"] for r in rows),
+            "skills": rows, "gaps": gap_rows}
+
+
+def _skq_run_batch(cache, by_id, order, gaps, queries):
+    """The batch face: at most 8 queries under the unchanged per-query
+    contract, plus the deduplicated (skill, section) union across
+    queries."""
+    if len(queries) > SKILL_QUERY_MAX_BATCH_QUERIES:
+        raise _SkqFault(
+            "CAP-EXCEEDED",
+            {"queries": len(queries),
+             "max_queries_per_call": SKILL_QUERY_MAX_BATCH_QUERIES},
+        )
+    results, union_keys = [], []
+    for item in queries:
+        q = item.get("q") if isinstance(item, dict) else None
+        if not q or not isinstance(q, str):
+            raise _SkqFault(
+                "USAGE-FAULT",
+                {"detail": "batch item needs non-empty q", "item": item},
+            )
+        res = _skq_run_query(cache, by_id, order, gaps,
+                             item.get("skill_id"), q, item.get("lines"))
+        results.append(res)
+        for hit in res["hits"]:
+            key = [hit["skill_id"], hit["section_id"]]
+            if key not in union_keys:
+                union_keys.append(key)
+    union = [{"skill_id": s, "section_id": c} for s, c in union_keys]
+    return {"face": "skill_query", "mode": "batch",
+            "query_count": len(queries), "results": results,
+            "dedup_union": union, "dedup_union_size": len(union)}
+
+
+def _face_skill_query(msg_id, arguments):
+    """skill_query: the skill-manifest query face (op list/query/batch)
+    served in process over <ROCQWASH_HOME>/docs/skill-manifests: the list
+    face (roster rows with the read-time md5 verdicts and honest GAP
+    rows - paths and counts, never a body), the query face (the exact
+    section-id fetch or the ranked symptom search over verbatim slices
+    with line anchors and read-time md5), and the batch face (up to 8
+    queries plus the dedup union); zero network, zero writes, ungated;
+    every payload passing the serve-time credential scan."""
+    op = arguments.get("op")
+    q = arguments.get("q")
+    skill_id = arguments.get("skill_id")
+    lines = arguments.get("lines")
+    spec_text = arguments.get("spec")
+    # The per-op argument law mirrors the CLI subcommand argv faces: a
+    # key a subcommand does not take is the typed USAGE-FAULT (the CLI
+    # argparse rc 2 face), never a silently ignored argument.
+    allowed = {
+        "list": (),
+        "query": ("q", "skill_id", "lines"),
+        "batch": ("spec",),
+    }[op]
+    supplied = [key for key in ("q", "skill_id", "lines", "spec")
+                if arguments.get(key) is not None]
+    refused = [key for key in supplied if key not in allowed]
+    if refused:
+        return _skq_fault_result(
+            msg_id,
+            _SkqFault("USAGE-FAULT", {
+                "detail": "op '{0}' takes only {1}; refused keys: {2}".format(
+                    op, list(allowed), refused),
+                "refused": refused,
+            }),
+        )
+    if op == "query" and q is None:
+        return _skq_fault_result(
+            msg_id,
+            _SkqFault("USAGE-FAULT", {"detail": "op 'query' needs q"}),
+        )
+    batch_spec = None
+    if op == "batch":
+        if not isinstance(spec_text, str) or not spec_text:
+            return _skq_fault_result(
+                msg_id,
+                _SkqFault(
+                    "USAGE-FAULT",
+                    {"detail": "op 'batch' needs the inline spec JSON string"},
+                ),
+            )
+        try:
+            batch_spec = json.loads(spec_text)
+        except ValueError as exc:
+            return _skq_fault_result(
+                msg_id,
+                _SkqFault(
+                    "USAGE-FAULT",
+                    {"detail": "batch spec is not valid JSON: {0}".format(exc)},
+                ),
+            )
+        if not isinstance(batch_spec, dict) \
+                or not isinstance(batch_spec.get("queries"), list):
+            return _skq_fault_result(
+                msg_id,
+                _SkqFault(
+                    "USAGE-FAULT",
+                    {"detail": 'batch spec needs {"queries": [...]}'},
+                ),
+            )
+    home = os.environ.get(HOME_ENV, "")
+    cache = {"lines": {}, "md5": {}}  # fresh per call: read-time md5
+    try:
+        by_id, order, gaps = _skq_load_manifests(home)
+        if op == "list":
+            payload = _skq_run_list(cache, by_id, order, gaps)
+        elif op == "query":
+            payload = _skq_run_query(cache, by_id, order, gaps,
+                                     skill_id, q, lines)
+        else:
+            payload = _skq_run_batch(cache, by_id, order, gaps,
+                                     batch_spec["queries"])
+    except _SkqFault as fault:
+        return _skq_fault_result(msg_id, fault)
+    payload = dict(payload)
+    payload["schema"] = SKILL_QUERY_SCHEMA
+    return _tool_result(
+        msg_id,
+        _credential_scan_or_refuse(
+            json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        ),
+        False,
+    )
 
 
 # ---- M-U async task layer (the tasks faces).  Four in-server faces of
@@ -4696,6 +5234,7 @@ TOOL_SPECS = [
             ("pack_md5", "--pack-md5"),
             ("pack_ref", "--pack-ref"),
             ("rows", "--rows"),
+            ("arbitrate", "--arbitrate"),
             ("selftest", "--selftest"),
         ),
         "schema": _object_schema(
@@ -4709,6 +5248,7 @@ TOOL_SPECS = [
                 "pack_md5": {"type": "string", "description": "envelope: the pack md5 content key (prm_pack summary line) stamped into the route row ref block; CLI flag --pack-md5"},
                 "pack_ref": {"type": "string", "description": "envelope: emitted pack path stamped into the route row ref block (what a full-audit or spot-check hop reads); CLI flag --pack-ref"},
                 "rows": {"type": "string", "description": "batch form: route every row of this json array file ({verdict, grade, confidence?, id?, ref?}) and append one route-count summary line; mutually exclusive with verdict/grade/confidence; CLI flag --rows"},
+                "arbitrate": {"type": "boolean", "description": "batch form: with rows, the summary additionally carries governing_row/governing_id - deterministic multi-candidate arbitration (scrutiny-first): the row carrying the most severe route governs, ties in input row order; requires rows; CLI flag --arbitrate"},
                 "selftest": {"type": "boolean", "description": "walk the frozen decision table in-process and exit (takes no other flag); bare CLI flag --selftest"},
             }
         ),
@@ -4739,8 +5279,13 @@ TOOL_SPECS = [
             "names what to read and which bytes were routed - caller "
             "data only: the route decision never reads it, and with no "
             "envelope flag the row stays byte-identical to the "
-            "pre-envelope contract.  --selftest walks the frozen "
-            "decision table end to end including route-coverage "
+            "pre-envelope contract.  --arbitrate (batch form, requires "
+            "rows) is the deterministic multi-candidate arbitration "
+            "(scrutiny-first): the summary additionally carries "
+            "governing_row/governing_id, the row carrying the most "
+            "severe route present, ties in input row order; without the "
+            "flag every batch byte is unchanged.  --selftest walks the "
+            "frozen decision table end to end including route-coverage "
             "completeness."
         ),
     },
@@ -4839,6 +5384,80 @@ TOOL_SPECS = [
             "(append, rerun idempotence, fingerprint-axis skip, read "
             "filter, state face, corrupt and invalid inputs, append-only "
             "prefix, absent ledger, usage)."
+        ),
+    },
+    # ---- the skill_query registration increment (one read-only face over
+    # the skill-manifest library, spec kind "builtin": the in-server read
+    # face serving the skill_query CLI query semantics in process - no
+    # subprocess, no argv build, no gate; zero network, zero writes.  The
+    # manifest library lives at docs/skill-manifests/*.json under
+    # ROCQWASH_HOME, the CLI default resolution; the CLI --manifest-dir
+    # override and the selftest route stay CLI-side.  Paths-not-contents:
+    # manifests carry paths and anchors, never SKILL.md bodies - served
+    # section bodies are verbatim source slices read at call time with
+    # the md5 recomputed from disk at read time, a stale pin the typed
+    # MANIFEST-STALE fault, never served.  Caps compose by multiplication,
+    # never clamp: 8 hits per query, 8 preview lines per hit, 64 response
+    # body lines (= 8x8), 8 batch queries; an over-cap request is the
+    # typed CAP-EXCEEDED fault.  A zero-hit search is the honest
+    # NOT_FOUND result, never a fabricated nearest row.  Typed faults
+    # (SKILL-ID-UNKNOWN, MANIFEST-STALE, MANIFEST-MISSING, CAP-EXCEEDED,
+    # MANIFEST-DIR-MISSING, USAGE-FAULT) answer isError results naming
+    # the CLI fault codes one-to-one.  Every payload passes the serve-time
+    # credential scan, a hit being the typed CREDENTIAL-SCAN-REFUSAL
+    # error result.  Registration order: appended at the TOOL_SPECS tail,
+    # mirrored by EXPECTED_TOOLS in tests/t_mcp_face.py)
+    {
+        "name": "skill_query",
+        "kind": "builtin",
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (),
+        "params": ("op", "q", "skill_id", "lines", "spec"),
+        "handler": _face_skill_query,
+        "schema": _object_schema(
+            {
+                "op": {"type": "string", "enum": ["list", "query", "batch"], "description": "the face to serve: list (the manifest roster: per skill the id, section count, casting, source path, and the read-time md5 verdict - paths and counts, never a body), query (one exact section-id fetch or one symptom search), or batch (up to 8 queries plus the deduplicated skill/section union)"},
+                "q": {"type": "string", "description": "query face: the symptom phrase or the exact section id (the full id or the sNN suffix, case-insensitive); CLI flag --q"},
+                "skill_id": {"type": "string", "description": "query face: scope the query to one skill id; omitted = the family-wide lookup across all manifests that exist (declared in the payload); CLI flag --skill"},
+                "lines": {"type": "integer", "description": "query face: the preview-line cap for symptom-search hits (default 8; over 8 is the typed CAP-EXCEEDED fault, never a clamp; the whole-section fetch face is not capped); CLI flag --lines"},
+                "spec": {"type": "string", "description": "batch face: the inline spec JSON string {\"queries\": [{\"skill_id\": id-or-null, \"q\": phrase, \"lines\": n}...]} (up to 8 queries), the CLI --spec inline-JSON form; CLI flag --spec"},
+            },
+            required=("op",),
+        ),
+        "description": (
+            "Skill-manifest query face (the one meta-face over the "
+            "13-skill manifest library, schema rocqwash-skill-query/1; "
+            "in-server builtin face, kind builtin: no subprocess, no CLI "
+            "at call time - the face serves the skill_query CLI query "
+            "semantics in process, reading the same manifests the CLI "
+            "reads, docs/skill-manifests/*.json under ROCQWASH_HOME).  "
+            "Three ops: list answers the roster (per skill the id, the "
+            "section count, the casting, the source path, and the md5 "
+            "verdict recomputed from disk at read time against the "
+            "manifest pin, honest GAP rows for unparsable manifests and "
+            "the expected-roster shortfall, expected_roster 13); query "
+            "answers one lookup - an exact section id (full id or the "
+            "sNN suffix, case-insensitive) fetches the whole section "
+            "verbatim with the L{start}-L{end} anchors and the per-hit "
+            "line numbers, otherwise the phrase is the symptom search "
+            "over the curated manifest layers (symptoms 3 / keywords 2 / "
+            "title+summary 1; ASCII words verbatim, CJK runs by coverage "
+            ">= 0.5; empty-symptom rows demoted), zero hits the honest "
+            "NOT_FOUND; batch answers up to 8 queries plus the "
+            "deduplicated (skill, section) union.  Paths-not-contents: "
+            "manifests carry paths and anchors, never SKILL.md bodies - "
+            "bodies are verbatim slices read from the pinned source at "
+            "call time, the md5 recomputed at read time, a stale pin the "
+            "typed MANIFEST-STALE fault never served.  Caps compose by "
+            "multiplication, never clamp (8 hits, 8 preview lines per "
+            "hit, 64 body lines, 8 batch queries; over-cap the typed "
+            "CAP-EXCEEDED fault).  Typed faults answer isError results "
+            "naming the CLI codes (SKILL-ID-UNKNOWN, MANIFEST-STALE, "
+            "MANIFEST-MISSING, CAP-EXCEEDED, MANIFEST-DIR-MISSING, "
+            "USAGE-FAULT).  Zero network, zero writes, ungated; the "
+            "payload passes the serve-time credential scan (a hit is the "
+            "typed CREDENTIAL-SCAN-REFUSAL error result)."
         ),
     },
 
@@ -5630,7 +6249,15 @@ def _selftest():
     endpoint serves (policy table, digest ambiguity/mismatch law, size
     cap, happy-path ingest with ledger and .gitignore faces), every
     filesystem touch under one system temp directory, the env pins
-    restored in-block.
+    restored in-block.  V12, the skill_query builtin-face vectors of the
+    skill-manifest registration increment, runs offline and in process
+    over a private fixture home (two manifest shapes - flat and envelope
+    - plus one pinned source file with known lines): the list roster
+    face, the section-id fetch, the symptom search, the honest
+    NOT_FOUND, the batch dedup union, serve determinism, the typed
+    CAP-EXCEEDED / SKILL-ID-UNKNOWN / MANIFEST-STALE /
+    MANIFEST-DIR-MISSING faults, and the serve-time credential-scan
+    refusal; every env pin restored in-block.
     Zero stdin read, zero repository writes, and zero sockets in the
     default face.
     The roster count is a
@@ -6762,6 +7389,256 @@ def _selftest():
         else:
             os.environ[HOME_ENV] = saved_home
         shutil.rmtree(v11_tmp, ignore_errors=True)
+
+    # V12 skill_query builtin face: the in-server skill-manifest query
+    # face served over a private fixture home (two fixture manifests in
+    # both on-disk shapes - flat and envelope - plus one pinned source
+    # file with known lines).  The vectors run the same handler the
+    # tools/call path dispatches: the list roster face (with the honest
+    # expected-roster gap row and the read-time md5 verdict), the exact
+    # section-id fetch (verbatim slice, line anchors, read-time md5,
+    # related pointers), the family-wide symptom search (ranked hits),
+    # the honest NOT_FOUND zero-hit face, the batch dedup union, serve
+    # determinism, the typed CAP-EXCEEDED / SKILL-ID-UNKNOWN /
+    # MANIFEST-STALE / MANIFEST-DIR-MISSING faults, and the serve-time
+    # credential-scan refusal; every env pin restored in-block, zero
+    # repository writes, zero network, no subprocess.
+    v12_tmp = tempfile.mkdtemp(prefix="mcp-skill-query-selftest-")
+    v12_empty = tempfile.mkdtemp(prefix="mcp-skill-query-empty-")
+    saved_home_v12 = os.environ.get(HOME_ENV)
+    try:
+        mdir = os.path.join(v12_tmp, "docs", "skill-manifests")
+        os.makedirs(mdir)
+        src_dir = os.path.join(v12_tmp, "skills")
+        os.makedirs(src_dir)
+        src_path = os.path.join(src_dir, "alpha-src.md")
+        v12_lines = [
+            "# alpha source",
+            "## setup section line A",
+            "setup section line B",
+            "",
+            "## usage section line C password=fakepw",
+            "usage section line D",
+        ]
+        with open(src_path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(v12_lines) + "\n")
+        with open(src_path, "rb") as handle:
+            v12_md5 = hashlib.md5(handle.read()).hexdigest()
+
+        def _v12_write_alpha(pinned_md5):
+            manifest = {
+                "skill_id": "alpha-skill",
+                "title": "Alpha Fixture",
+                "casting": "fixture",
+                "md5": pinned_md5,
+                "file": src_path,
+                "sections": [
+                    {"section_id": "alpha::s01", "title": "Setup Notes",
+                     "summary": "the setup face",
+                     "symptoms": ["compile hangs at setup"],
+                     "keywords": ["setup", "compile"], "lines": [2, 3]},
+                    {"section_id": "alpha::s02", "title": "Usage Notes",
+                     "summary": "the usage face",
+                     "symptoms": ["usage question"],
+                     "keywords": ["usage", "setup"], "lines": [5, 6]},
+                ],
+            }
+            with open(os.path.join(mdir, "alpha.json"), "w",
+                      encoding="utf-8", newline="\n") as handle:
+                json.dump(manifest, handle)
+
+        _v12_write_alpha(v12_md5)
+        beta_manifest = {
+            "skill": {
+                "skill_id": "beta-skill",
+                "title": "Beta Fixture",
+                "casting": "fixture",
+                "md5": v12_md5,
+                "file": src_path,
+                "sections": [
+                    {"section_id": "beta::s01", "title": "Setup Mirror",
+                     "summary": "the beta setup face",
+                     "symptoms": ["setup hangs late"],
+                     "keywords": ["setup", "beta"], "lines": [2, 3]},
+                ],
+            },
+            "provenance": {"note": "envelope-shape fixture"},
+        }
+        with open(os.path.join(mdir, "beta.json"), "w",
+                  encoding="utf-8", newline="\n") as handle:
+            json.dump(beta_manifest, handle)
+
+        os.environ[HOME_ENV] = v12_tmp
+
+        def _v12_text(resp):
+            return resp["result"]["content"][0]["text"]
+
+        def _v12_json(resp):
+            return json.loads(_v12_text(resp))
+
+        # v12-1 the list roster face: two manifests found, the expected
+        # roster 13, the honest shortfall gap row, the read-time md5
+        # verdict green on every row, zero bodies on the face.
+        r = _face_skill_query(4101, {"op": "list"})
+        check("V12 list not error",
+              not r["result"]["isError"], _v12_text(r)[:200])
+        body = _v12_json(r)
+        check(
+            "V12 list roster face",
+            body.get("schema") == SKILL_QUERY_SCHEMA
+            and body.get("mode") == "list"
+            and body.get("found") == 2
+            and body.get("expected_roster") == 13
+            and body.get("sections_total") == 3
+            and len(body.get("gaps", [])) == 1
+            and "expected 13 manifests, found 2" in body["gaps"][0]["gap"]
+            and all(row.get("md5_match") is True
+                    for row in body.get("skills", [])),
+            "list face drifted: %s" % json.dumps(body)[:300],
+        )
+        # v12-2 the exact section-id fetch: the verbatim slice, the line
+        # anchors, the read-time md5, and the related pointers (same-
+        # skill keyword overlap plus the same-keyword sibling skill).
+        r = _face_skill_query(4102, {"op": "query",
+                                     "skill_id": "alpha-skill",
+                                     "q": "alpha::s01"})
+        body = _v12_json(r)
+        hit = (body.get("hits") or [{}])[0]
+        check(
+            "V12 section-fetch face",
+            body.get("mode") == "section-fetch"
+            and hit.get("anchors") == "L2-L3"
+            and hit.get("body") == v12_lines[1:3]
+            and hit.get("source_md5") == v12_md5
+            and hit.get("manifest_md5") == v12_md5
+            and hit.get("returned_lines") == [2, 3]
+            and hit.get("related", {}).get("related_sections")
+            == [{"section_id": "alpha::s02", "title": "Usage Notes"}]
+            and hit.get("related", {}).get("related_skills")
+            == ["beta-skill"],
+            "section-fetch face drifted: %s" % json.dumps(body)[:400],
+        )
+        # v12-3 the family-wide symptom search: ranked hits, the alpha
+        # section first (score tie broken by the roster order).
+        r = _face_skill_query(4103, {"op": "query", "q": "compile hangs"})
+        body = _v12_json(r)
+        ids = [h.get("skill_id") for h in body.get("hits", [])]
+        check(
+            "V12 symptom-search face",
+            body.get("mode") == "symptom-search"
+            and body.get("hits")
+            and ids[0] == "alpha-skill"
+            and body.get("not_found") is None,
+            "symptom-search face drifted: %s" % json.dumps(body)[:400],
+        )
+        # v12-4 determinism: two identical queries answer identical
+        # bytes (read-time md5, no wall clock in the decision path).
+        r2 = _face_skill_query(4104, {"op": "query", "q": "compile hangs"})
+        check(
+            "V12 query deterministic",
+            _v12_text(r) == _v12_text(r2),
+            "two identical queries answered different bytes",
+        )
+        # v12-5 the honest zero-hit face: NOT_FOUND is data, never a
+        # fault and never a fabricated nearest row.
+        r = _face_skill_query(4105, {"op": "query", "q": "zzzznomatch"})
+        body = _v12_json(r)
+        check(
+            "V12 honest NOT_FOUND",
+            body.get("not_found") == "NOT_FOUND" and body.get("hits") == [],
+            "zero-hit face drifted: %s" % json.dumps(body)[:200],
+        )
+        # v12-6 the typed over-cap fault: 9 preview lines requested
+        # against the 8-line cap is the typed refusal, never a clamp.
+        r = _face_skill_query(4106, {"op": "query", "q": "setup",
+                                     "lines": 9})
+        check(
+            "V12 CAP-EXCEEDED",
+            r["result"]["isError"]
+            and _v12_text(r).startswith("skill_query: CAP-EXCEEDED"),
+            _v12_text(r)[:200],
+        )
+        # v12-7 the typed unknown-skill fault: never a silent family-wide
+        # fallback; the honest fallback lists what exists.
+        r = _face_skill_query(4107, {"op": "query",
+                                     "skill_id": "ghost-skill", "q": "x"})
+        check(
+            "V12 SKILL-ID-UNKNOWN",
+            r["result"]["isError"]
+            and "SKILL-ID-UNKNOWN" in _v12_text(r)
+            and '"alpha-skill"' in _v12_text(r)
+            and '"beta-skill"' in _v12_text(r),
+            _v12_text(r)[:200],
+        )
+        # v12-8 the batch face: per-query results under the unchanged
+        # per-query contract plus the deduplicated skill/section union.
+        batch_spec = {"queries": [
+            {"skill_id": "alpha-skill", "q": "alpha::s01"},
+            {"q": "compile hangs"},
+        ]}
+        r = _face_skill_query(4108, {"op": "batch",
+                                     "spec": json.dumps(batch_spec)})
+        body = _v12_json(r)
+        check(
+            "V12 batch face",
+            body.get("mode") == "batch"
+            and body.get("query_count") == 2
+            and len(body.get("results", [])) == 2
+            and body.get("dedup_union") == [
+                {"skill_id": "alpha-skill", "section_id": "alpha::s01"},
+                {"skill_id": "beta-skill", "section_id": "beta::s01"},
+            ]
+            and body.get("dedup_union_size") == 2,
+            "batch face drifted: %s" % json.dumps(body)[:400],
+        )
+        # v12-9 the typed stale-manifest fault: a wrong md5 pin is never
+        # served - the read-time recomputation fails loud.
+        _v12_write_alpha("0" * 32)
+        r = _face_skill_query(4109, {"op": "query",
+                                     "skill_id": "alpha-skill",
+                                     "q": "alpha::s01"})
+        check(
+            "V12 MANIFEST-STALE",
+            r["result"]["isError"]
+            and _v12_text(r).startswith("skill_query: MANIFEST-STALE"),
+            _v12_text(r)[:200],
+        )
+        _v12_write_alpha(v12_md5)  # restore the honest pin
+        # v12-10 the typed missing-directory fault: an absent manifest
+        # root is the fail-loud face, never an empty-roster guess.
+        os.environ[HOME_ENV] = v12_empty
+        r = _face_skill_query(4110, {"op": "list"})
+        check(
+            "V12 MANIFEST-DIR-MISSING",
+            r["result"]["isError"]
+            and _v12_text(r).startswith("skill_query: MANIFEST-DIR-MISSING"),
+            _v12_text(r)[:200],
+        )
+        # v12-11 the serve-time credential scan: a credential-shaped body
+        # slice trips the typed refusal before the payload may reach the
+        # wire (the refusal carries the hit token shapes, never the
+        # value).  The handler raises the typed error; the tools/call
+        # path converts it into the CREDENTIAL-SCAN-REFUSAL result.
+        os.environ[HOME_ENV] = v12_tmp
+        scan_hits = None
+        try:
+            _face_skill_query(4111, {"op": "query",
+                                     "skill_id": "alpha-skill",
+                                     "q": "alpha::s02"})
+        except SensitiveContentError as exc:
+            scan_hits = exc.hits
+        check(
+            "V12 credential-scan refusal",
+            scan_hits == ["password="],
+            "expected the typed password= hit, got %r" % (scan_hits,),
+        )
+    finally:
+        if saved_home_v12 is None:
+            os.environ.pop(HOME_ENV, None)
+        else:
+            os.environ[HOME_ENV] = saved_home_v12
+        shutil.rmtree(v12_tmp, ignore_errors=True)
+        shutil.rmtree(v12_empty, ignore_errors=True)
 
     if failures:
         for line in failures:
