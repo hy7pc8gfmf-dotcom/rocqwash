@@ -15,10 +15,13 @@ load 166,200 B per seat -> 12,587 B per seat-query, 13.2x, -92.4%).
 
 Manifest contract (paths-not-contents)
 --------------------------------------
-Manifests live at D:/ComplexAnalysis/rocqwash/docs/skill-manifests/<id>.json.
-A manifest carries PATHS and anchors, never SKILL.md body content: the
-source SKILL.md is located via the manifest ``file`` field (alias
-``source_path`` accepted) and read at serve time. Two on-disk shapes are
+Manifests live at <repo>/docs/skill-manifests/<id>.json; the default root
+is resolved from this file's own location, so any checkout (hosted CI
+included) finds the committed manifests. A manifest carries PATHS and
+anchors, never SKILL.md body content: the source SKILL.md is located via
+the manifest ``file`` field (alias ``source_path`` accepted), resolved
+repo-relative against the committed copies under docs/skill-sources/,
+and read at serve time. Two on-disk shapes are
 normalized: flat (skill fields at top level) and envelope
 (fields under a ``skill`` key; observed: coq-toy-replacement.json).
 The manifest pins ``md5`` of the source file; md5 is recomputed from disk
@@ -88,8 +91,9 @@ import tempfile
 # Repo-relative: resolved from this file's own location so any checkout (hosted
 # CI included) finds the committed manifests; the dev-machine absolute path was
 # a hosted-environment landmine (MANIFEST-DIR-MISSING -> selftest rc1).
-MANIFEST_DIR_DEFAULT = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), os.pardir, "docs", "skill-manifests"))
+_REPO_ROOT = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir))
+MANIFEST_DIR_DEFAULT = os.path.join(_REPO_ROOT, "docs", "skill-manifests")
 EXPECTED_ROSTER = 13          # decision.json manifest_format canonical draft:
                               # "13 skills / 175 sections" (count drift = honest FAIL)
 MAX_HITS_PER_QUERY = 8        # decision.json caps.query_result.max_hits_per_query
@@ -139,8 +143,19 @@ def normalize_manifest(raw, path):
 
 
 def source_path_of(block):
-    """Locate the SKILL.md path: manifest ``file`` field, ``source_path`` alias."""
-    return block.get("file") or block.get("source_path")
+    """Locate the SKILL.md path: manifest ``file`` field, ``source_path`` alias.
+
+    Manifests pin repo-relative paths (docs/skill-sources/<id>/SKILL.md) so
+    any checkout -- hosted CI included -- reads its committed copies: a
+    relative path that misses from the current working directory is retried
+    against the repo root derived from this file's own location
+    (cwd-independent, same technique as MANIFEST_DIR_DEFAULT). Absolute
+    paths pass through unchanged (legacy desktop pins keep working).
+    """
+    path = block.get("file") or block.get("source_path")
+    if not path or os.path.isabs(path) or os.path.isfile(path):
+        return path
+    return os.path.normpath(os.path.join(_REPO_ROOT, path))
 
 
 def load_manifests(manifest_dir):
@@ -733,7 +748,15 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if getattr(args, "selftest", False):
         md = getattr(args, "manifest_dir", MANIFEST_DIR_DEFAULT)
-        return 0 if run_selftest(md) else EXIT_SELFTEST_FAIL
+        try:
+            return 0 if run_selftest(md) else EXIT_SELFTEST_FAIL
+        except TypedFault as fault:
+            # Contract symmetry with the subcommand try-block below: every
+            # manifest/source fault surfaces as typed JSON + typed exit
+            # code (rc 7 manifest-dir / rc 5 source), never a bare
+            # traceback (rc=1).
+            _emit(fault.payload())
+            return fault.exit_code
     if not args.cmd:
         ap.print_help()
         return EXIT_USAGE
