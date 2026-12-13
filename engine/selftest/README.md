@@ -68,6 +68,7 @@ parses every top-level `*.json`).
 | b06 | full settlement on run 3: 5 skipped-settled, 0 fresh, 0 appended, rows stay 6; gate capture bytes constant across all runs; step-id set stable |
 | b07 | gate rc mismatch fails loud: rc 1, `RED RW-E-GATE-RCMISMATCH`, clean stream and fault stream in separate files, settled gate row carries the MISMATCH tag |
 | b08 | spec rejected at intake through the runner face: `SpecRejected` carries the validator red lines verbatim (the wave cannot start) |
+| b09 | interpreter seam (battery 1.1.0): passthrough argv heads untouched; the literal `python` head substituted by `sys.executable` exactly when a `python -I` probe does not actually run (a PATH-resolvable name can still be a broken stub: macOS CLT rc 72, Windows Store alias rc 49); the adapted temp spec validates green; the frozen fixture bytes still carry the pinned head.  On a host where the head actually runs, the vectors use the frozen fixture paths exactly as before |
 
 Resume semantics (observed engine behavior, pinned by b05/b06): the
 per-run receipt row differs between run 1 and run 2 (the honest counts
@@ -76,6 +77,18 @@ bytes equal the settled row (the settled count is a per-step-id map and a
 receipt never lists its own skip), so nothing at all is appended.  A
 settled step is never re-paid: gates do not re-run their subprocess,
 seats do not re-consult the carrier.
+
+Interpreter seam (battery 1.1.0, pinned by b09): the frozen fixtures pin
+the gate argv head `python`; a host where that name is absent or merely
+stubbed (macOS CLT rc 72, Windows Store alias rc 49 - both resolve on
+PATH yet exit non-zero) would fail every gate-spawning vector.  The
+battery therefore probes the head by execution once (cached) and
+materializes the temp run spec with the head substituted by
+`sys.executable` - the engine's own convention (`rwf_run.py` spawns its
+PRM faces and its built-in selftest gate through `sys.executable`) -
+exactly when the probe does not run green.  The frozen fixture bytes are
+never rewritten; on a host where the head actually runs, the vectors use
+the frozen fixture paths exactly as before.
 
 ## PRM feedback law note
 

@@ -1,13 +1,13 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 93-case suite one case at a time with a
+# Purpose.  Run the statically rostered 94-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
 #   append face, which writes only under that caller-designated directory.
 #
-# Interface.  bash tests/run_tests.sh; ROCWASH_TESTS_FAIL_PROBE=1 bash
+# Interface.  bash tests/run_tests.sh; ROCQWASH_TESTS_FAIL_PROBE=1 bash
 #   tests/run_tests.sh injects one always-red case (suite self-check; must exit 1);
 #   ROCWASH_TESTS_ONLY / ROCWASH_TESTS_EXCLUDE select cases; ROCWASH_ADVISORY_ROSTER
 #   points at the flaky-quarantine roster; ROCWASH_CLEAN=1 disables canonical
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (93
+# Evidence.  One case per t_* function below; the per-case contract tables (94
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -229,7 +229,8 @@ t_dual_scan \
  t_count_guard \
  t_anchor_guard_shape \
  t_lean_parity \
- t_detached_safe_derive"
+ t_detached_safe_derive \
+ t_rwf_battery"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1317,6 +1318,31 @@ t_detached_safe_derive() {
   # report names the drifted cell.  Zero network, zero repository writes
   # (the --check face only; the --apply face stays out of the suite).
   "$PY" -B "$REPO/.github/scripts/detached_safe_derive.py" --repo "$REPO" --check
+}
+
+t_rwf_battery() {
+  # 20261213 review-action hookup (normfast66 wave, review recommendation #1,
+  # unit u1): the frozen rwf-wave/1 engine battery mounted as one lane,
+  # standalone form.  The battery is an independent engine battery
+  # (engine/selftest/battery.py + the frozen fixtures under
+  # engine/selftest/fixtures/, battery 1.1.0, 9 vectors) driving the engine
+  # faces engine/rwf_run.py + engine/rwf_spec.py - NOT a tools/ face, so
+  # count_guard's R1 tools-universe and doc_lint's tool-table check are
+  # unchanged by this mount, and the battery's vector count is a
+  # battery-internal face that must not be conflated with the CASES roster
+  # count.  The whole battery run is the case's assertion face (rc 0 = every
+  # vector passes; rc 1 = at least one vector fails, got-lines printed,
+  # fail-loud, nothing suppressed); its frozen-fixture guard fires before
+  # anything else.  Side-effect free for the engine tree: every vector
+  # builds a temp engine tree (mkdtemp, removed per vector) and the frozen
+  # fixture bytes are never rewritten - the battery's interpreter seam
+  # (b09) substitutes sys.executable for the frozen fixtures' literal
+  # python gate head exactly when a python -I probe does not actually run
+  # (macOS CLT stub rc 72 / Windows Store alias rc 49 resolve yet exit
+  # non-zero), so the lane runs on every desk the suite's own interpreter
+  # fallback chain resolves.  Zero network, zero compile, zero repository
+  # writes; battery changes append a row to engine/VERSIONING.md.
+  "$PY" -B "$REPO/engine/selftest/battery.py"
 }
 
 # ---------- summary execution ----------

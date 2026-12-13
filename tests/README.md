@@ -1,12 +1,12 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 93 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 94 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
 >
 > Interface.  `bash tests/run_tests.sh` (exit 0 all green / exit 1 any red);
->   `ROCWASH_TESTS_FAIL_PROBE=1` injects one always-red case for the suite's
+>   `ROCQWASH_TESTS_FAIL_PROBE` injects one always-red case for the suite's
 >   own self-check; `ROCWASH_TESTS_ONLY` / `ROCWASH_TESTS_EXCLUDE` /
 >   `ROCWASH_ADVISORY_ROSTER` select or quarantine cases; `ROCWASH_CLEAN=1`
 >   skips canonical-environment auto-detection.
@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（93 例）` and
->   `预期 93 过`: both read 93 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（94 例）` and
+>   `预期 94 过`: both read 94 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +35,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 93 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 94 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (93 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (94 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -314,4 +314,14 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 93 passing / 1
 | 91 | `t_anchor_guard_shape` | `tools/anchor_guard.py` (the anchor and certificate guard: manifest validation, compile tri-classification, coqchk kernel recheck, per-anchor probe face, mutation kill matrix over the manifest's copied defect rows) | `tests/t_anchor_guard_shape.py` six checks, zero network, nothing in the repository written: the CLI faces, the exit-code matrix, the manifest validation rules driven through the module's own loader, and the companion mutation library volume shape (`tools/mutants-v1.json`); where the toolchain binaries are absent the guard honestly skips and the shell asserts the skip face itself; rostered at the count-face cures increment (November 26, 2026), retiring the earlier deliberate-not-rostered note whose deferred README count-line rewrite this increment owns; exit contract per the shell's own assertion faces |
 | 92 | `t_tool_probes` | the planted-fault probe proof face of the tools/ selftest meta enumerator (`tests/test_tool_selftests.py --prove`, the `PROBE_ROSTER` constant): every rostered carrier's `--selftest` must come back green AND carry its declared probe literal - a planted known-bad input the guard actually reported: `count_guard` V2 drift injection, `norm_lint` planted jargon/forbidden vectors, `axiom_guard` strict red plants, `statement_identity` uncast row, `anchor_guard` vacuous-certificate pipeline | the `--prove` face over the declared roster: a green carrier whose probe literal is absent answers CANNOT-FAIL rc 2 (the proof face proves nothing); a carrier selftest that runs red answers the ordinary rc 1; the toolchain-gated carrier (`anchor_guard`) is listed `SKIPPED-TOOLCHAIN` on its honest rc 111 - visible, never counted green, never a FAIL; exit 0 every rostered literal proven; zero network, zero repository writes; rostered at the probe-proof-face increment (November 28, 2026) |
 | 93 | `t_detached_safe_derive` | the derived Detached-safe column's standing regression gate: `.github/scripts/detached_safe_derive.py --repo . --check` re-derives the column of the two census summary faces (`docs/CAPABILITY-INDEX.md` section 1, `docs/census.md` section 2) from `docs/census-tools.json` and compares cell by cell - the gate whose absence let the column loss survive six landed waves unobserved before desk PR #183 restored it (desk recursive-output item 1, closing report 7257606392) | rc 0 with the closed report (schema `rocqwash-detached-safe-report/1`, faces 2, mismatches empty); any drifted cell answers rc 1 and the report names it; zero network, zero repository writes; rostered at the detached-safe gate increment (December 2, 2026) |
+| 94 | `t_rwf_battery` | `engine/selftest/battery.py` (the frozen rwf-wave/1 engine battery: the fixture-and-matrix battery over the engine faces `engine/rwf_run.py` + `engine/rwf_spec.py`; standalone form `python3 -I engine/selftest/battery.py`; battery 1.1.0, 9 vectors b01-b09; mounted as one lane by review recommendation #1, December 13, 2026) | the whole battery run is the case's assertion face: rc 0 = every vector passes (b01 the mini wave spec green under the validator / b02 the invalid-spec battery naming code and field for all 8 red forms / b03 dry-run plans / b04 fresh run settles green / b05 resume replays every prior settlement / b06 full settlement on run 3 / b07 gate rc mismatch fails loud / b08 spec rejected at intake / b09 the interpreter seam), rc 1 = at least one vector fails with its got-lines printed (fail-loud; the frozen-fixture guard fires before anything else); side-effect free for the engine tree (temp engine trees only, mkdtemp removed per vector; the frozen fixture bytes never rewritten - the interpreter seam substitutes `sys.executable` for the fixtures' literal `python` gate head exactly when a `python -I` probe does not actually run); zero network, zero compile, zero repository writes |
+
+> **Independent-battery mount note (December 13, 2026, review recommendation #1):** the engine battery
+> (`engine/selftest/battery.py` + the frozen fixtures under `engine/selftest/fixtures/`) is an
+> independent engine battery mounted as ONE lane (`t_rwf_battery`): its vectors ride the engine
+> faces (`engine/rwf_run.py` / `engine/rwf_spec.py`), not a `tools/` module, so count_guard's
+> R1 tools-universe and doc_lint's tool-table check are unchanged by this mount, and the battery's
+> vector count (9, battery 1.1.0, ledged in `engine/VERSIONING.md`) is a battery-internal face -
+> it must not be conflated with the 94-case CASES roster count above.  Battery changes append a
+> row to `engine/VERSIONING.md` per the battery's own contract.
 - ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L136]
