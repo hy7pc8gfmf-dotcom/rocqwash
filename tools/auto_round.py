@@ -1534,6 +1534,25 @@ def selftest():
               and verify_kind_of(_good_gate()) == "custom"
               and verify_kind_of([]) == "custom", "derivation drifted")
 
+        # V01c repo gate contract: the tracked autonomy.json gate must not
+        # name the "py" Windows Store alias (the rc=49 family cured in the
+        # suite entry points by the interpreter fallback chain; this face
+        # runs the argv flat through subprocess.run and supports no chain,
+        # so the config itself carries the safe interpreter "python3").
+        # Deterministic: reads the tracked repo file, never the network.
+        repo_cfg_path = os.path.join(repo_root(), AUTONOMY_NAME)
+        if os.path.isfile(repo_cfg_path):
+            repo_gate = load_autonomy(repo_cfg_path)["verify_cmd"]
+            check("V01c repo gate interpreter",
+                  bool(repo_gate) and repo_gate[0] != "py",
+                  str(repo_gate[:1]))
+            check("V01c repo gate kind",
+                  verify_kind_of(repo_gate) == "axiom_guard",
+                  verify_kind_of(repo_gate))
+        else:
+            skips.append("V01c: no repo-root autonomy.json; "
+                         "repo gate vector not run")
+
         # V02 admission truth table: one code path, gear picks adjudicator.
         d1, b1 = admission_decision("auto", "new", 0.85, 0.8, set())
         check("V02 auto above", (d1, "threshold" in b1) == ("admitted", True),
@@ -1627,7 +1646,7 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return 1
-    sys.stdout.write("%s (19 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (20 vectors)\n" % SELFTEST_MARK)
     return 0
 
 
