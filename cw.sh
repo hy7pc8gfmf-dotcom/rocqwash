@@ -157,8 +157,8 @@
 #               cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
 #   prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
 #               cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
-#   prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
-#               cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
+#   prm-route  PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py
+#               cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest
 #   prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
 #               cw.sh prm-score --rows FILE [--out FILE] | --selftest
 #   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
@@ -409,8 +409,8 @@ Tools:
   cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
   prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
   cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
-  prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
-  cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
+  prm-route  PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py
+  cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest
   prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
   cw.sh prm-score --rows FILE [--out FILE] | --selftest
   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
@@ -561,7 +561,7 @@ hint_for() {  # $1=tool
     numeric-probe) echo "cw.sh numeric-probe --claim FILE [--out FILE] | --selftest   # numerical claim verifier (stdlib exact arithmetic executes rational-bound and interval-containment claims; transcendental plans stay honestly PLANNED) -> tools/numeric_probe.py" ;;
     prm-ledger) echo "cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest   # PRM calibration ledger face (append/read/state over docs/prm-calibration-ledger.jsonl; schema rocqwash-prm-ledger/1, idempotent seen set, append-only) -> tools/prm_ledger.py" ;;
     prm-pack) echo "cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest   # PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py" ;;
-    prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py" ;;
+    prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py" ;;
     prm-score) echo "cw.sh prm-score --rows FILE [--out FILE] | --selftest   # PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py" ;;
     verify-prm-install) echo "cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest   # one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py" ;;
     statement-identity) echo "cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest   # two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py" ;;
