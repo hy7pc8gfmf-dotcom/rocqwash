@@ -1,0 +1,10 @@
+{
+ "round": 0,
+ "rubric_ver": "R-PRM-1.3",
+ "domain": "planner-demo-spec-negvec",
+ "pilot_n": 0,
+ "metrics": {},
+ "verdict": "pending",
+ "actor": "rwf_orchestrator.builtin",
+ "batch": "demo-spec-negvec"
+}

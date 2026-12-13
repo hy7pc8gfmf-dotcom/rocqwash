@@ -1,0 +1,466 @@
+{
+  "skill_id": "cw-tail-supply",
+  "file": "docs/skill-sources/cw-tail-supply/SKILL.md",
+  "bytes": 27079,
+  "md5": "9a566f337758e53740d4ba8765f12510",
+  "header_lines": [
+    1,
+    24
+  ],
+  "casting": "mechanical-only",
+  "behavioral_lines": [
+    {
+      "line": 2,
+      "text": "name: cw-tail-supply"
+    },
+    {
+      "line": 4,
+      "text": "  Batch supply methodology that dissolves interface assumptions of tail modules into substantive supplied theorems, as a complete pipeline SOP. Covers the four redlines, a three-color coverage map against duplicate supply, wall-family quick judgment, face sorting, the naming law and merging law, the sandbox quick-test method, the G3 controlled-experiment protocol, and an eight-slot pitfall library; v1.1 adds the five consumer-site wash laws (quantity-scale grep sweeps, statement-face earn is not consumer-site clearing, two-way gate selection with the q_neq match canon, handoff ledger three-defect guard, static-read probe arbitration and trimming law); v1.2 adds the pre-pin and proof-close loop with three-level export. Use for assumption-to-theorem conversion, supplied-piece work orders, partial supply upgrades, no-supply-first strikes, sandbox compile probes, consumer-site clearing after supply lands, and full-domain pre-pin inventory minting."
+    },
+    {
+      "line": 14,
+      "text": "Purpose.  The tail-module batch supply methodology: dissolving interface assumptions into substantive supplied theorems through the pipeline SOP."
+    },
+    {
+      "line": 16,
+      "text": "Interface.  Skill-package documentation face; the Skill tool loads it by name `cw-tail-supply` for assumption conversion, supply orders, and consumer clearing."
+    },
+    {
+      "line": 18,
+      "text": "Dependencies.  The compile certification skill `cw-ci-sop` and the sibling toy replacement skill `coq-toy-replacement` for the replacement lanes."
+    },
+    {
+      "line": 20,
+      "text": "Evidence.  The three-color coverage map carries the anti-duplicate check and the G3 controlled-experiment protocol carries the acceptance comparison."
+    },
+    {
+      "line": 22,
+      "text": "Exit-codes.  None of its own; this file is an instruction face and defines no process exit code, and every command it cites keeps the codes declared by its owning tool."
+    },
+    {
+      "line": 25,
+      "text": "## §0 红线四条（违反即拒收——用户广播纲领全文）"
+    },
+    {
+      "line": 27,
+      "text": "1. **纯构造性**：禁 Axiom/Admitted/Parameter/Conjecture/Abort/经典逻辑（Classical/classic/excluded_middle），经典实数公理也不引入。"
+    },
+    {
+      "line": 28,
+      "text": "2. **Set 层+禁 Prop 泄露**：语句类型不出现 Prop 命题；比较/存在一律用 Type 版（QleT'/QltT/real_lt/real_le、sigT、And := A*B）；**Hypothesis 位含 Prop 同样拒收（强化项）**；不新造 Prop 命题、不留 Prop 前提。"
+    },
+    {
+      "line": 29,
+      "text": "3. **非平凡实现**：能非平凡必须真实现（Defined/递归 Fixpoint/构造性证明），不降级占位；只能平凡交付须报告显式说明原因与升级方向。"
+    },
+    {
+      "line": 30,
+      "text": "4. **可提取**：全链信息性证明，Extraction 探针验证 Obj.magic=0。"
+    },
+    {
+      "line": 32,
+      "text": "**交付前自检四步**：①禁词 grep=0 → ②主定理陈述到 Proof. 之间无裸 exists/<>、无 Prop 层 and/or、无 -> False、无 Prop 前提 → ③非平凡或显式说明 → ④提取探针+Obj.magic=0。"
+    },
+    {
+      "line": 47,
+      "text": "**防重复供给三闸**（血泪实证：晚一回合即白造）：①覆盖图先行 ②施工前分工先勘（在役供给段全盘点——尾百域内在役 6 处）③交付复核查⑥对拍。在役供给段 = 库内 Supply/Bridge/inst/_inst/Feed 命名族+伴生件。"
+    },
+    {
+      "line": 127,
+      "text": "洗波完成（语句面全 Set 化）≠债清：洗面引理的**裸消费层**（下游以旧面战术消费新面结论）是独立的第二本账，语句面扫描/编目子集**结构性不可见**。判例（campaign 级证伪）：S12 预备席「60 站编目·债纯在消费位 58 站」被首炮第一手探针**证伪**——树代 real_*_proj 系＋sc_/b5n_/qeq_imp_qle 等全部洗面引理的裸消费层全文件 **478 行**未被编目覆盖，真债 ≈**530 站**（478＋58＝S11 量级）；1659 交叉表「余 33 名零改」同被证伪作废。**预算禁以编目子集外推**——消费位量级必须六式专扫定谳后再定席位数。六式 grep（对工作副本全文·洗面引理族名代入 `<族>`）："
+    },
+    {
+      "line": 139,
+      "text": "**q_neq_of_lt match 正典（exact 直闭两代废案）**：q_neq_of_lt 结论＝世界 Set 版 `Not` codomain 非 Empty_set 直闭形——S10 甲乙原方/S11 尾账原方两代 `exact` 直闭均废（探针定谳）；正典＝`intro Hz; apply qeq_imp_qeqT in Hz; apply (q_neq_of_lt <x> <Hprem>) in Hz; destruct Hz` 或 match 形（S11 援2 正典 L9998/L11110 实证·S12 F3 十站照抄）；Hyp 为 Qlt 面则 `Qlt_to_QltT` 单层提升禁双层。**供家实签第一手律**：一切引理结论面/参序以世界件 `grep -A8 'Lemma <name>'` 第一手实签为准——禁凭 Main 旧忆/行文想象签名（「==面想象签名」系统病·S10 乙席 26 括号雷同席判例）；正本直改前先勘 enclosing assert 目标面（Qle 目标→前桥 `QleT'_to_Qle`·QleT' 目标→零改）。"
+    },
+    {
+      "line": 141,
+      "text": "### §12.3 交割账条三病防呆＋静态判读探针仲裁律"
+    },
+    {
+      "line": 143,
+      "text": "**交割账三病**（S11 z11 探针席逮获三缺陷·逐病防呆）：①**漏结论桥**——账条只配前桥漏结论桥（判例 acct 3851）②**误删行**——配账 diff 误删邻行（判例 acct 6100 误删 Qabs_opp 行）③**裸名不合成**——账条给裸名未给全参合成形（判例 acct 6100/6335 同型）。**防呆三闸**：账条必带 old 串逐字＋count 断言＋new 串**全形**（合成形非裸名）；收割席对可疑账条**收割前探针/复验**——跳原方改援账修正形并通报账主（账本冻结不回改·修正记收口炮账互证）。"
+    },
+    {
+      "line": 144,
+      "text": "**静态判读探针仲裁律**：一切**静态判读**（范本/交叉表/编目账量/「零改」判词）可被廉价探针证伪，探针即仲裁——三判例：S12 编目「60 站」被首炮探针证伪（真债 530）／1659 交叉表「33 名零改」被证伪／尾席编目 L1081 范本（三拍形 ring 于 QeqT 面）被探针证伪（**ring 禁触 QeqT**——`qeq_imp_qeqT. ring.` 184 绿本实证→半桥 ring 尾=漏结论桥实债）。律：静态判读入账前先隔离探针一发（~2min）；探针红=静态误判定谳·该静态账降级「候选」禁直采；判读冲突以探针/编译第一手为最高仲裁。"
+    }
+  ],
+  "query_examples": [
+    {
+      "q": "供给件 vm_compute 编译爆炸撞 CI 超时",
+      "expect": [
+        "cw-tail-supply::s06"
+      ],
+      "note": "pitfall #9: let-L single binding, 100x-250x"
+    },
+    {
+      "q": "语句面洗完下游消费位还红怎么估量级",
+      "expect": [
+        "cw-tail-supply::s13"
+      ],
+      "note": "six-form consumer sweep; statement earn != consumer clear"
+    },
+    {
+      "q": "沙箱快测绿判四件套与魔数锚",
+      "expect": [
+        "cw-tail-supply::s04"
+      ],
+      "note": "green verdict four-piece; 9.1->9.3 magic erratum"
+    },
+    {
+      "q": "Obj.magic 计数非零是不是本件引入",
+      "expect": [
+        "cw-tail-supply::s05"
+      ],
+      "note": "G3 controlled-experiment attribution"
+    },
+    {
+      "q": "供给模块怎么命名怎么合并",
+      "expect": [
+        "cw-tail-supply::s03",
+        "cw-tail-supply::s09"
+      ],
+      "note": "naming law + merge-wave methodology"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "cw-tail-supply::s01",
+      "title": "## §0 红线四条（违反即拒收——用户广播纲领全文）",
+      "lines": [
+        25,
+        33
+      ],
+      "symptoms": [
+        "供给件被拒收",
+        "混入 Axiom/Admitted",
+        "语句面出现 Prop",
+        "Hypothesis 位含 Prop",
+        "只能平凡交付",
+        "提取 Obj.magic 非零",
+        "交付前自检怎么走"
+      ],
+      "keywords": [
+        "redlines",
+        "constructive",
+        "Set-carrier",
+        "Prop-leak",
+        "Hypothesis",
+        "Obj.magic",
+        "self-check"
+      ],
+      "summary": "四条红线（纯构造性/Set 承载零 Prop 泄露/非平凡实现/可提取 magic=0）违反即拒收，附交付前自检四步——一切供给件开工先过此闸。"
+    },
+    {
+      "section_id": "cw-tail-supply::s02",
+      "title": "## §1 流水线席序（八环节，两批实战验证全链零 FAIL）",
+      "lines": [
+        34,
+        48
+      ],
+      "symptoms": [
+        "供给流程八环节怎么排",
+        "重复供给白造",
+        "覆盖图什么时候画",
+        "三色图怎么标",
+        "墙族速判",
+        "真前提怎么定谳",
+        "入库执行单"
+      ],
+      "keywords": [
+        "pipeline",
+        "coverage-map",
+        "three-color",
+        "duplicate-supply",
+        "wall-family",
+        "W-ledger",
+        "GO-NOGO"
+      ],
+      "summary": "八环节席序（普查→墙族速判→覆盖图→三态定谳→二审→施工→复核→入库）＋防重复供给三闸——覆盖图必须在施工前，晚一回合即白造。"
+    },
+    {
+      "section_id": "cw-tail-supply::s03",
+      "title": "## §2 命名律与合并律（20261001 用户令）",
+      "lines": [
+        49,
+        55
+      ],
+      "symptoms": [
+        "供给模块怎么命名",
+        "禁序号命名",
+        "合并撞名",
+        "前缀分族",
+        "小模块并入母件",
+        "存量序号名归一"
+      ],
+      "keywords": [
+        "naming",
+        "abl_tail_",
+        "snake_case",
+        "prefix",
+        "merge",
+        "Qed-cap"
+      ],
+      "summary": "模块命名=abl_tail_<数学主题>.v 禁序号/批次/日期记账式；分件前缀分族防撞名；终稿 Qed<15 分件并入同主题母件。"
+    },
+    {
+      "section_id": "cw-tail-supply::s04",
+      "title": "## §3 沙箱快测工法（统一缓存红利）",
+      "lines": [
+        56,
+        68
+      ],
+      "symptoms": [
+        "沙箱编译探针怎么打",
+        "单件编译太慢冷编",
+        "绿判怎么判",
+        "魔数锚用哪个值",
+        "道闸怎么设",
+        "检查器更名",
+        "栈溢出墙"
+      ],
+      "keywords": [
+        "sandbox",
+        "unified-cache",
+        "green-verdict",
+        "magic",
+        "gate",
+        "rocqchk",
+        "ulimit"
+      ],
+      "summary": "统一缓存根只读依赖＋单道顺序的沙箱快测配方；绿判四件套（EXIT=0 真取/真错行锚计数/PA Closed/魔数＋.vo 新于 .v）；9.1 检查器实名 rocqchk。"
+    },
+    {
+      "section_id": "cw-tail-supply::s05",
+      "title": "## §4 G3 对照实验口径（Obj.magic 库层转写假阳性）",
+      "lines": [
+        69,
+        72
+      ],
+      "symptoms": [
+        "提取 Obj.magic 非零算谁的",
+        "库层转写假阳性",
+        "豁免登记",
+        "对照实验"
+      ],
+      "keywords": [
+        "Obj.magic",
+        "attribution",
+        "controlled-experiment",
+        "exemption",
+        "PA-Closed"
+      ],
+      "summary": "提取 Obj.magic 计数非零≠本件引入——对照实验分解归桶；豁免登记三要件（对照实证＋PA Closed 双证＋如实登记），虚报归零=绿判超配违规。"
+    },
+    {
+      "section_id": "cw-tail-supply::s06",
+      "title": "## §5 坑位库十条（详 `沙箱/现役/abl_tail_supply_pool/_log/供给件配方笔记` §2.3/§十；第 9 条 20261201 v1.3 增补·第 10 条 20261207 v1.4 增补）",
+      "lines": [
+        73,
+        85
+      ],
+      "symptoms": [
+        "供给件编译红",
+        "naive grep 假红",
+        "coqchk 找不到",
+        "影子世界遮蔽",
+        "vm_compute 编译爆炸",
+        "born-clean 提取红",
+        "跨层转写判伪",
+        "面分拣"
+      ],
+      "keywords": [
+        "pitfalls",
+        "grep-anchor",
+        "rocqchk",
+        "shadow-world",
+        "vm_compute",
+        "let-L",
+        "born-clean"
+      ],
+      "summary": "十条坑位逐条带处方——naive grep 假红锚、rocqchk 更名、栈墙、影子世界限定名、vm_compute let L 单次绑定（100x-250x）、born-clean 提取干净形等。"
+    },
+    {
+      "section_id": "cw-tail-supply::s07",
+      "title": "## §6 供给定理书写句式（A/B 两型）",
+      "lines": [
+        86,
+        93
+      ],
+      "symptoms": [
+        "供给定理怎么写",
+        "A 型 B 型句式",
+        "签名保持",
+        "槽语句怎么抽取",
+        "提取检验区"
+      ],
+      "keywords": [
+        "supply-theorem",
+        "A-form",
+        "B-form",
+        "signature-stable",
+        "verbatim",
+        "extraction-block"
+      ],
+      "summary": "供给定理 A 直供形/B 全参喂形两型＋签名保持式；槽语句面以现档源码逐字抽取禁转抄；件尾提取检验区判 Obj.magic=0。"
+    },
+    {
+      "section_id": "cw-tail-supply::s08",
+      "title": "## §7 W 账与治理移交",
+      "lines": [
+        94,
+        99
+      ],
+      "symptoms": [
+        "真前提消解不了怎么办",
+        "W 账怎么登记",
+        "治理清单分类",
+        "部分供升级",
+        "无供首攻",
+        "存量滚转"
+      ],
+      "keywords": [
+        "W-ledger",
+        "true-premise",
+        "governance",
+        "partial-supply",
+        "first-strike",
+        "rollforward"
+      ],
+      "summary": "真前提槽入 W 账（W-<族>-<序>＋语句形逐字＋不可消融理由锚，禁硬证禁占位）；治理三类移交；黄/白位按覆盖图配方滚转开批。"
+    },
+    {
+      "section_id": "cw-tail-supply::s09",
+      "title": "## §8 合并波方法论（20261001 用户令：禁序号记账式命名+小模块合并；合并波方案席+母件预构件双席实证）",
+      "lines": [
+        100,
+        106
+      ],
+      "symptoms": [
+        "供给模块合并",
+        "E949 级联预算",
+        "order 尾插",
+        "母件预装预演",
+        "改名不并",
+        "注册面收敛"
+      ],
+      "keywords": [
+        "merge-wave",
+        "E949",
+        "order.txt",
+        "_CoqProject",
+        "rehearsal",
+        "conservation"
+      ],
+      "summary": "合并波五步（主题分组/E949 预算/注册面四面收敛/缓存收敛/rocqchk 五证）＋母件沙箱预装预演与语句面守恒核；W 类件改名不并。"
+    },
+    {
+      "section_id": "cw-tail-supply::s10",
+      "title": "## §9 台账回填法（改判/新登记的单一真源维护）",
+      "lines": [
+        107,
+        110
+      ],
+      "symptoms": [
+        "判定改判怎么记账",
+        "台账单一真源",
+        "原判词删不删",
+        "新墙登记",
+        "回执对照"
+      ],
+      "keywords": [
+        "ledger-backfill",
+        "verdict",
+        "strikethrough",
+        "registry",
+        "receipt"
+      ],
+      "summary": "判定修正回填定谳台账三件：标注层留痕（禁物理删除）＋二审册补遗（W 账格式＋总计数更新）＋逐处新旧对照回执。"
+    },
+    {
+      "section_id": "cw-tail-supply::s11",
+      "title": "## §10 覆盖图增补法",
+      "lines": [
+        111,
+        114
+      ],
+      "symptoms": [
+        "新一批供给怎么写回覆盖图",
+        "三色计数更新",
+        "跨批避撞"
+      ],
+      "keywords": [
+        "coverage-map",
+        "append",
+        "three-color",
+        "batch-increment",
+        "canonical"
+      ],
+      "summary": "每批交付把增量写回 canonical 覆盖图（原三色图照录留痕＋文末增补节）；下批规划与跨批避撞以增补后最新态为准。"
+    },
+    {
+      "section_id": "cw-tail-supply::s12",
+      "title": "## §11 关联技能与资产",
+      "lines": [
+        115,
+        120
+      ],
+      "symptoms": [
+        "配套技能有哪些",
+        "模板资产在哪",
+        "配方笔记在哪",
+        "经验卡号"
+      ],
+      "keywords": [
+        "related-skills",
+        "cw-ci-sop",
+        "coq-toy-replacement",
+        "assets",
+        "templates",
+        "cards"
+      ],
+      "summary": "上游技能索引（cw-ci-sop/cw-dispatch-protocol/coq-toy-replacement）＋资产索引（attn _ttail100_*/_tr84_* 模板全套、沙箱池配方笔记、E-STAGING 卡族）。"
+    },
+    {
+      "section_id": "cw-tail-supply::s13",
+      "title": "## §12 消费位洗波五律（v1.1 20261023 新立——S 系 Prop 清除战役主战场沉淀·S10/S11/S12 三模块 200+ 炮实证）",
+      "lines": [
+        121,
+        162
+      ],
+      "symptoms": [
+        "语句面洗完下游还红",
+        "消费位量级怎么估",
+        "两向门选错方向",
+        "裹桥脚本怎么铸",
+        "交割账三病",
+        "静态判读被证伪",
+        "预钉清单",
+        "q_neq match 正典"
+      ],
+      "keywords": [
+        "consumer-sites",
+        "six-form-grep",
+        "gate-selection",
+        "wrap-bridge",
+        "handoff-ledger",
+        "probe-arbitration",
+        "pre-pin",
+        "q_neq"
+      ],
+      "summary": "供给落库后的消费位批量清偿五律：六式 grep 专扫定量（语句面 earn≠消费位清）、两向门选六条＋q_neq match 正典、交割账三病防呆＋探针仲裁、裹桥工装四要件、预勘-炮证收束（预钉不构成免验）。"
+    },
+    {
+      "section_id": "cw-tail-supply::s14",
+      "title": "## EN summary",
+      "lines": [
+        163,
+        165
+      ],
+      "symptoms": [],
+      "keywords": [],
+      "summary": "EN mirror of the full methodology (redlines, pipeline, pitfall library, consumer-site wash laws); admin/mirror row - empty symptoms demote it from hits."
+    }
+  ]
+}

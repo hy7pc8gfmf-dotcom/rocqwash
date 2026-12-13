@@ -1,0 +1,59 @@
+{
+ "wave": {
+  "id": "demo-wave-vis",
+  "version": "1.0.0",
+  "budget": 60,
+  "carrier": "dry_run"
+ },
+ "shared": null,
+ "phases": [
+  {
+   "name": "route-and-execute",
+   "join": "seq",
+   "seats": [
+    {
+     "name": "demo-wave-vis-seat",
+     "ask_template": "Orchestrated seat for plan demo-wave-vis (planner-coverage/1). Class provenance: GAP-PLAN-1. Write the typed receipt {\"seat\", \"state\", \"evidence\"} as one JSON packet into the spool top level {{spool.path}}; states PASS|FAIL|SKIPPED-honest; never fabricate a receipt.",
+     "result_schema_ref": "typed-receipt/1"
+    }
+   ],
+   "gates": [
+    {
+     "name": "atom-reference-check",
+     "cmd": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-I",
+      "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\planner.py",
+      "check-atoms",
+      "--plan",
+      "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\plans\\demo-wave-vis.plan.json",
+      "--gaps",
+      "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\gaps-demo.jsonl",
+      "--sediment",
+      "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\sediment-demo.jsonl"
+     ],
+     "expect_rc": 0,
+     "capture_stderr": true
+    }
+   ]
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": [],
+  "ask_transform": [],
+  "receipt_adjudicator": [],
+  "feedback_sink": []
+ },
+ "prm": {
+  "enabled": true,
+  "rubric_ver": "R-PRM-1.3",
+  "domain": "planner-demo-wave-vis"
+ },
+ "holes": [
+  {
+   "name": "gap-gap-plan-1",
+   "type": "gap-registration"
+  }
+ ]
+}

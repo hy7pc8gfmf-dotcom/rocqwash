@@ -1,0 +1,1 @@
+Orchestrated seat for plan demo-gap-orch (planner-coverage/1). Class provenance: GAP-PLAN-1. Write the typed receipt {"seat", "state", "evidence"} as one JSON packet into the spool top level orchestrator/demo/spool-gap; states PASS|FAIL|SKIPPED-honest; never fabricate a receipt.

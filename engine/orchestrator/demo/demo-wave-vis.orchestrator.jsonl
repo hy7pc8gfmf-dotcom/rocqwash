@@ -1,0 +1,8 @@
+{"content_sha256": "439eef789b58d1bf42ee44b8b5955643b226afe4998c06b9d3e32ce742e5a2a0", "kind": "intake", "result_ref": "intake#GREEN", "step_id": "0.intake", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "a90a30b2c03f2d4ed33fc19c77a6f03f0e79e87dc34212bc0b4e333c11a3e39c", "kind": "intake", "result_ref": "plan#gap", "step_id": "0.plan", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "cc253916b05376fcb2c6d85a430acaf2cb582eb119ead3fddbca76fb12fbfcd6", "kind": "gate", "result_ref": "validate#RC=0", "step_id": "0.validate", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "574bdda2aac7311c5189944c1d4b364a5c0b82cfa38cee883b25245230c12ec7", "kind": "seat", "result_ref": "packet#EMITTED", "step_id": "0.packet.demo-wave-vis-seat", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "07a4a6dd38cb775397597232451d9e250998e8b2710d30661b2a776ba2a463f6", "kind": "seat", "result_ref": "spawn#RENDERED", "step_id": "0.spawn", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "ae7f30fbfe0e7b9cfc4fccef5d5eaea8448020dbc4818d44b582b2b1301905df", "kind": "gate", "result_ref": "0.gate.atom-reference-check#GREEN", "step_id": "0.gate.atom-reference-check", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "e43a746d9127feed7bce459fae5c3512a9f2cab1037613ec0a71122f4334bba8", "kind": "prm", "result_ref": "prm#skipped-honest", "step_id": "prm.close", "ts_kind": "first-local-timestamped-event"}
+{"content_sha256": "8eac3d90405b86203fe256bb70c40eed21b26f7689a653ad8bdbfc438d02a333", "kind": "receipt", "result_ref": "receipt#GREEN", "step_id": "receipt", "ts_kind": "first-local-timestamped-event"}

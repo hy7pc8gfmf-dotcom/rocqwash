@@ -1,0 +1,6 @@
+CMD C:\Program Files\Python313\python.exe -I D:\ComplexAnalysis\rocqwash\engine\plugins\../../tools/prm_ledger.py --append D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\spool-spec-negvec\prm-close\prm_close_record.json --ledger D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\demo-spec-negvec.prm-ledger.jsonl
+RC=0
+--- stdout ---
+appended id=PRM-planner-demo-spec-negvec-0-9bb54ba5 ledger=D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\demo-spec-negvec.prm-ledger.jsonl
+[PRM-LEDGER] domain=planner-demo-spec-negvec round=0 verdict=pending actor=rwf_orchestrator.builtin appended=1 ledger=D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\demo-spec-negvec.prm-ledger.jsonl
+--- stderr ---

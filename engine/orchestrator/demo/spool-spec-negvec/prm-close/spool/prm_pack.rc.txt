@@ -1,0 +1,5 @@
+CMD C:\Program Files\Python313\python.exe -I D:\ComplexAnalysis\rocqwash\engine\plugins\../../tools/prm_pack.py --spec D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\spool-spec-negvec\prm-close\prm_close_spec.json --out D:\ComplexAnalysis\rocqwash\engine\orchestrator\demo\spool-spec-negvec\prm-close\prm_close_pack.json
+RC=0
+--- stdout ---
+{"pack_md5": "1f687c8dbdc0bf8b62ff578458b9d948", "pack": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-spec-negvec\\prm-close\\prm_close_pack.json", "claimed_outcome": "no-advance-claimed", "evidence_verified": 1, "evidence_drift": 0, "md5_pins": 1}
+--- stderr ---

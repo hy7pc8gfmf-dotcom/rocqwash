@@ -1,0 +1,9 @@
+{
+ "task_id": "demo-spec-negvec",
+ "goal": "给 engine/rwf_spec.py 增补一个 spec 负形自检向量",
+ "symptoms": ["修复稿要不要重跑机械电池"],
+ "keywords": ["机械电池", "负形向量"],
+ "artifact_types": ["A"],
+ "read_paths": ["D:/ComplexAnalysis/rocqwash/engine/rwf_spec.py"],
+ "ts_kind": "first-local-timestamped-event"
+}

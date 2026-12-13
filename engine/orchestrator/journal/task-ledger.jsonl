@@ -1,0 +1,2 @@
+{"budget":"unspecified","fingerprint":"38a552f1b04431523e0c41e9c34cc913f51076ab0cc8ef02a97b69437a5fcbb2","goal_ref":"assemble the delivery receipt through the PRM five-point chain","route":"workflow","schema":"rocqwash-task-ledger/1","task_id":"demo-rt05-orch","ts_kind":"runtime-utc"}
+{"budget":"unspecified","fingerprint":"2b7ab674bbff51962716ecfb400c81ef7fcbe2ecaefc5db0bc31494308f71a76","goal_ref":"a demo class that no routing atom covers","route":"workflow","schema":"rocqwash-task-ledger/1","task_id":"demo-gap-orch","ts_kind":"runtime-utc"}

@@ -1,0 +1,33 @@
+{
+ "wave": {"id": "selftest-gate-mismatch", "version": "1.0.0", "budget": 30, "carrier": "builtin.std"},
+ "shared": null,
+ "phases": [
+  {
+   "name": "Check",
+   "join": "all",
+   "seats": [
+    {
+     "name": "intake-watcher",
+     "ask_template": "Read the wave spec at {{spec.path}} and stage notes under {{spool.path}}."
+    }
+   ],
+   "gates": [
+    {
+     "name": "rc-three-gate",
+     "cmd": ["python", "-I", "-c", "import sys; sys.stdout.write('fine'); sys.stderr.write('the real fault'); sys.exit(3)"],
+     "expect_rc": 0,
+     "capture_stderr": true
+    }
+   ]
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": ["route-logger"],
+  "ask_transform": [],
+  "receipt_adjudicator": ["receipt-face"],
+  "feedback_sink": []
+ },
+ "prm": {"enabled": false, "rubric_ver": "R-PRM-1.3", "domain": "selftest-battery"},
+ "holes": []
+}

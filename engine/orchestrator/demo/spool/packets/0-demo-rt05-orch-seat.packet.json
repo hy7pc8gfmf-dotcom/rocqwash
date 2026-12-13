@@ -1,0 +1,420 @@
+{
+ "seat.name": "demo-rt05-orch-seat",
+ "phase.name": "route-and-execute",
+ "phase.join": "seq",
+ "wave.id": "demo-rt05-orch",
+ "wave.version": "1.0.0",
+ "wave.budget": 60,
+ "wave.carrier": "dry_run",
+ "ask_path": "orchestrator/demo/spool\\asks\\0-demo-rt05-orch-seat.md",
+ "ask_sha256": "b4b02a5074198e300b2872132a1b89d8e8ff951abc5feaab6d4f7b2ffeed26ee",
+ "spool_dir": "orchestrator/demo/spool",
+ "zeroth_step_block": {
+  "block_version": "task-intake-zeroth-step/1",
+  "slot": "before_intake",
+  "status": "GREEN",
+  "index_ref": {
+   "path": "D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/index.json",
+   "schema_verbatim": "cw.techdoc-vault-index/2.1",
+   "built_at_verbatim": "2026-12-12 16:46:40",
+   "records_loaded": 272,
+   "records_declared": 272
+  },
+  "gate_1_skills": {
+   "note": "Each skill loads through the Skill tool first; when the Skill tool cannot load it (sub-agent skill-listing gap), fetch the skill face through the rocqwash skills_get MCP tool as the fallback; when both fail, register the missing load loudly in the reply (never silent).",
+   "skills": [
+    {
+     "skill": "free-english",
+     "via": [
+      "RT-07"
+     ]
+    },
+    {
+     "skill": "free-tenpoint",
+     "via": [
+      "RT-07"
+     ]
+    },
+    {
+     "skill": "cw-wf-dispatch",
+     "via": [
+      "prm-r3-patho-y1-lint"
+     ]
+    }
+   ],
+   "routing_scenarios_hit": 1
+  },
+  "gate_2_cards": [
+   {
+    "id": "PRM-FC-JUDGE-1-5f62065c",
+    "title": "PRM 判读轮·FC-JUDGE·round1·R-PRM-1.0",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L1",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "PRM-FC-JUDGE-2-83d9eca5",
+    "title": "PRM 判读轮·FC-JUDGE·round2·R-PRM-1.1",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L2",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "PRM-FC-JUDGE-3-123cc34f",
+    "title": "PRM 判读轮·FC-JUDGE·round3·R-PRM-1.2",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L3",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "PRM-NORM21-20261212-norm21-20261212--3cdf54b2",
+    "title": "PRM 验收轮·NORM21·norm21-20261212·R-PRM-1.3（复检）",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L12",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "PRM-NORM21-20261212-norm21-20261212--e226d6b5",
+    "title": "PRM 验收轮·NORM21·norm21-20261212·R-PRM-1.3",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L6",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   },
+   {
+    "id": "PRM-WHEART-20261212-1-ae3aadcb",
+    "title": "PRM 验收轮·WHEART·round1·R-PRM-1.3",
+    "category": "card",
+    "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+    "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L11",
+    "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+    "score": 3,
+    "matched_on": [
+     "record-side"
+    ]
+   }
+  ],
+  "gate_3_docs": {
+   "named_paths": [],
+   "corpus_docs": [
+    {
+     "id": "prm-r3-patho-y1-lint",
+     "title": "Y1 组包自检三条 lint（病理库入库规约·同族病 grep 修净）",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/docs/spec-pathology-library-20261212.md:47-52",
+     "md5": "842f628379713cecbe943fba6d1297e1",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-rubric13-r34",
+     "title": "R-PRM-1.3 算子/schema 引用单源条（禁内联复制·C4/C5/C9 防线）",
+     "category": "process",
+     "abs_path": "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md",
+     "source_path": "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md:57-60",
+     "md5": "00de31e5f0d3ab35cbef8d1c70f78e4b",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-zt21-c3",
+     "title": "C3 任务书「按 §8 注册」悬空引用（5 席）",
+     "category": "process",
+     "abs_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md",
+     "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md:43-45",
+     "md5": "48cbab127e1a119bdf7d913d77ee67a5",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    },
+    {
+     "id": "prm-r3-zt21-c4",
+     "title": "C4 chain_graph 账本记录形未在描述面文档化（11 席＋3 席同族）",
+     "category": "process",
+     "abs_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md",
+     "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/prm-feedback/_synthesis-zt21-prm-feedback.md:47-49",
+     "md5": "48cbab127e1a119bdf7d913d77ee67a5",
+     "score": 2,
+     "matched_on": [
+      "task-token"
+     ]
+    }
+   ]
+  },
+  "gate_4_constraints": {
+   "families": {
+    "A": {
+     "label": "code faces (.v / .Lean / .py)",
+     "atoms": [
+      {
+       "id": "BI-R3-01",
+       "title": "约束1·零公理：Print Assumptions 逐字 Closed under the global context",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:16",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-02",
+       "title": "约束2·载体面 nat/Q：墙语句目标形为纯 nat 不等式",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:17",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-03",
+       "title": "约束3·实数/对数层走主树自建构造性 Cauchy 实数（stdlib Reals 处处禁）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:18",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-04",
+       "title": "约束4·禁 Prop 泄露：语句面 Set/Type 承载·结论位 Prop 一律违规（20261211 ucreal 定谳执行细则）",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:19",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-05",
+       "title": "约束5·五字段英文头注＋单叶 ≤约 200KB＋Reals 旧沙箱件从零重写禁补丁",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:24",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-06",
+       "title": "约束6·零假设零临时公理：face 出生即闭合",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:25",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-07",
+       "title": "约束7·零跳过零承认：名册每 face 完整 kernel 检证明·闸禁绕行",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:26",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-08",
+       "title": "约束8·语言闸：产出文本只英文·无 CJK·无黑话/工程话/AI 味·头注标准化",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:27",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      }
+     ]
+    },
+    "B": {
+     "label": "book and roster faces (order.txt / _CoqProject / manifests / rosters)",
+     "atoms": [
+      {
+       "id": "BI-R3-07",
+       "title": "约束7·零跳过零承认：名册每 face 完整 kernel 检证明·闸禁绕行",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:26",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      }
+     ]
+    },
+    "C": {
+     "label": "prose and output-text faces (language gate)",
+     "atoms": [
+      {
+       "id": "BI-R3-05",
+       "title": "约束5·五字段英文头注＋单叶 ≤约 200KB＋Reals 旧沙箱件从零重写禁补丁",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:24",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      },
+      {
+       "id": "BI-R3-08",
+       "title": "约束8·语言闸：产出文本只英文·无 CJK·无黑话/工程话/AI 味·头注标准化",
+       "abs_path": "D:/必读数据/构造性约束.txt",
+       "source_path": "D:/必读数据/构造性约束.txt:27",
+       "md5": "99aebed99e3becef16cbb856b6d84571"
+      }
+     ]
+    }
+   },
+   "unassigned_ids": [],
+   "provenance_note": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law.",
+   "provenance_gap": "GAP-[ROUND3]-INTAKE-ABC-FAMILY"
+  },
+  "declaration_template": "Zeroth step declaration (gate 4 of 4): the first reply must declare 'zeroth step: skills loaded + cards read' with the typed fields skillsLoaded (actual load result per skill, misses loud), cardsRead (card paths + read dates, misses loud), standards (skill criteria adopted + card paths + dates). A missing or fabricated declaration rejects the task order mechanically.",
+  "gaps": [
+   {
+    "gap_id": "GAP-[ROUND3]-INTAKE-ABC-FAMILY",
+    "kind": "family-mapping-provenance",
+    "reason": "The A/B/C family labels are named by the dispatching ask; no on-disk canonical defines them (corpus class-form scan: zero hits; corpus A/B/C tokens are confidence and AI-flavor grades, unrelated). The grouping is this face's documented binding rule keyed on the constraint atoms' own keyword faces; registered as GAP-[ROUND3]-INTAKE-ABC-FAMILY so no consumer mistakes it for corpus-grounded law."
+   }
+  ]
+ },
+ "channel": {
+  "version": "task-intake-channel/1",
+  "mode": "workflow",
+  "basis": "workflow-mode.jsonl WFM-R3-01: the default channel is the workflow form (CreateWorkflow mandated; dispatch preference canonical :27-29).",
+  "exceptions": [
+   {
+    "id": "EXC-1",
+    "criterion": "single-point Q&A / single-leaf one-shot hit -> direct dispatch without a workflow",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :143/:39)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-2",
+    "criterion": "pure-verdict free-seat work -> free-pool direct dispatch",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 title (dispatch preference :45/:68)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-3",
+    "criterion": "receiver-environment form -> no local launch; ship the env-shaped install lines instead",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (the mu-gap verdict memory card, line 32; exact path rides the corpus atom's source field)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-4",
+    "criterion": "resumable in-flight work -> resume, not rebuild",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference :70/:86)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-5",
+    "criterion": "probe-grade mechanical work -> direct zero-model execution (world.run / slow channel)",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (dispatch preference canonical :99)",
+    "matched": false,
+    "matched_on": []
+   },
+   {
+    "id": "EXC-6",
+    "criterion": "SIXTH CHECK UNREGISTERED: the ruling header counts six while the corpus ask names five; the sixth criterion has no on-disk canonical text. Registered as GAP-[ROUND3] (workflow-mode.jsonl WFM-R3-02). This check can never match until a canonical text lands.",
+    "source_ref": "workflow-mode.jsonl WFM-R3-02 (GAP-[ROUND3] row)",
+    "matched": false,
+    "matched_on": []
+   }
+  ],
+  "note": "The dispatcher owns the final route call; this proposal is assembled data (zero LLM). Route recorded on the task_ledger row per the exp_port idempotent seen-set contract."
+ },
+ "ledger_row_id": "demo-rt05-orch",
+ "candidate_block": [
+  {
+   "id": "PRM-FC-JUDGE-1-5f62065c",
+   "title": "PRM 判读轮·FC-JUDGE·round1·R-PRM-1.0",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L1",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "PRM-FC-JUDGE-2-83d9eca5",
+   "title": "PRM 判读轮·FC-JUDGE·round2·R-PRM-1.1",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L2",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "PRM-FC-JUDGE-3-123cc34f",
+   "title": "PRM 判读轮·FC-JUDGE·round3·R-PRM-1.2",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L3",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "PRM-NORM21-20261212-norm21-20261212--3cdf54b2",
+   "title": "PRM 验收轮·NORM21·norm21-20261212·R-PRM-1.3（复检）",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L12",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "PRM-NORM21-20261212-norm21-20261212--e226d6b5",
+   "title": "PRM 验收轮·NORM21·norm21-20261212·R-PRM-1.3",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L6",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  },
+  {
+   "id": "PRM-WHEART-20261212-1-ae3aadcb",
+   "title": "PRM 验收轮·WHEART·round1·R-PRM-1.3",
+   "category": "card",
+   "abs_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+   "source_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl#L11",
+   "md5": "a082b5ebdd3e17c52203ec4c6c1004b5",
+   "score": 3,
+   "matched_on": [
+    "record-side"
+   ]
+  }
+ ],
+ "result_schema_ref": "typed-receipt/1",
+ "receipt_expectation": {
+  "keys": [
+   "seat",
+   "state",
+   "evidence"
+  ],
+  "states": [
+   "PASS",
+   "FAIL",
+   "SKIPPED-honest"
+  ]
+ }
+}

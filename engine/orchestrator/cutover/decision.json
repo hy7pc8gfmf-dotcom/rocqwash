@@ -1,0 +1,152 @@
+{
+  "push_order": [
+    {
+      "commit": "C1",
+      "files": [
+        ".gitignore (append exactly one line: *.bak* -- P4 mechanical guard, covers 13 bak archival files: tools x4 + engine x9)",
+        "engine/ (path-form whitelist; staging-time contents govern, never hand-copied static counts; *.bak* mechanically excluded by the .gitignore rule; includes engine/orchestrator/cutover/ six files: three derivations + hooks-patch.json + ADJUDICATION-poweron.md + decision.json)",
+        "engine/VERSIONING.md (append-only: one derivation-face row per the push-order derivation C1 step 3)",
+        "install/ (12 files: hooks trigger layer rwf_live_hook.py + tokens.json + registry-fragments, in-flight registry.json untouched)",
+        "INSTALL.md (hooks chapter install face)"
+      ],
+      "message": "engine(rwf v0.1+v0.2): land engine faces, carriers, plugins, orchestrator demo+cutover derivations, hooks install face, bak hygiene"
+    },
+    {
+      "commit": "C2",
+      "files": [
+        "docs/prm-calibration-ledger.jsonl",
+        "docs/exp-ledger.jsonl (commit the working-tree superset; INVARIANT FORM assertion per ADJUDICATION-poweron F2: pre-commit re-verify every bridge-line row of b35a759 is present in the working-tree version -- zero rows dropped -- and post-commit wc -l == bridge rows + working-tree-only rows computed at staging time; the historical constant +6 is archived, never asserted)"
+      ],
+      "message": "docs(prm-ledger): sync PRM v1.4 registration ledgers (calibration +3; experience ledger wave tail, superset-union over bridge line)"
+    },
+    {
+      "commit": "C3",
+      "files": [
+        "docs/CAPABILITY-INDEX.md",
+        "docs/skill-manifests (13 files)",
+        "docs/skillmcp-derivations/manifest-format.json",
+        "README.md",
+        "README.zh.md",
+        "README-cw.md",
+        "docs/mcp.md",
+        "cw.sh"
+      ],
+      "message": "docs(corpus): land skill-manifests (13) + manifest-format + roster-78 index/doc faces (v14 landing debt re-sync)"
+    },
+    {
+      "commit": "C4",
+      "files": [
+        "tools/skill_query.py (764 lines, md5 0a15cf0b post-emdash-fix; no MCP registration rows in this commit -- six-site registration stays DEFERRED per ADJUDICATION-poweron D4)",
+        "docs/frozen-head-v2.md (FH2 block 6995 chars, ASCII-only)",
+        "docs/route-table-v2.md",
+        "docs/skillmcp-derivations (remaining 8 files after manifest-format.json lands in C3)"
+      ],
+      "message": "feat(skill_query): MCP face 764-line (md5 0a15cf0b post-emdash-fix) + frozen-head-v2 (FH2 6995C ascii) + route-table-v2 + skillmcp derivations"
+    }
+  ],
+  "branch": "main",
+  "push_target": "https://github.com/hy7pc8gfmf-dotcom/rocqwash.git",
+  "hooks_patch_ref": "D:/ComplexAnalysis/rocqwash/engine/orchestrator/cutover/hooks-patch.json",
+  "cutover": {
+    "demo_card": {
+      "task_id": "cutover-posvec-1",
+      "goal": "给 engine/rwf_spec.py 补一个 spec 正形自检向量",
+      "symptoms": ["修复稿要不要重跑机械电池"],
+      "keywords": ["机械电池", "正形向量"],
+      "artifact_types": ["A"],
+      "read_paths": ["D:/ComplexAnalysis/rocqwash/engine/rwf_spec.py"],
+      "ts_kind": "first-local-timestamped-event",
+      "_note": "CARD_KEYS strict shape. symptoms/keywords MUST be carried verbatim from the corpus-language atoms -- the coverage rule planner-coverage/1 is exact-token: an English-translated card face scores COVERED=False (ADJUDICATION-poweron F1, both readings run this round). Expected coverage: x3-r05 score=3, COVERED=True on the 14-atom lookup surface (re-verified 2026-12-12). Baseline: rwf_spec.py selftest 15/15 rc0 (re-verified); expected 16/16 rc0 after the positive-shape vector lands. budget: card carries none -> planner DEFAULT_BUDGET=60."
+    },
+    "flight_chain": [
+      {
+        "leg": "L1",
+        "name": "plan",
+        "action": "python -I rwf_orchestrator.py run --task-card <demo card> -- intake (zeroth-step four-gate block + channel + ledger row) -> planner.issue_plan (covered -> x3-r05 plan + derivation-plan volume) -> gate1 canonical argv 'python -I rwf_spec.py validate <plan.json>' (ADJ-X1: the --spec flag form is refuted, never used) -> gate2 check-atoms",
+        "host": "none"
+      },
+      {
+        "leg": "L2",
+        "name": "spawn",
+        "action": "stage 4b writes zcode-bridge-context.json (strict five keys) -> python -I carriers/zcode_bridge.py spawn <ctx> renders wrapper-<wave>.dwf.ts into spool root: four placeholders exactly once, volatile/structural/ASCII screens all pass, 16-key seat packets into packets/, rendered asks into asks/, ask_sha256 pinned before hooks",
+        "host": "none"
+      },
+      {
+        "leg": "L3",
+        "name": "HOST LAUNCH",
+        "action": "the UNIQUE host-side act: host runs CreateWorkflow on wrapper-cutover-posvec-1.dwf.ts; per seat: official subagent ask carries the zeroth-step header; each seat's deterministic writer (python -I world.run) drops three artifacts -- spool-root zcode-<seat>-<sha12>.json three-key packet (state=PASS iff ok AND standards non-empty; empty standards = void order FAIL), results/<seat>.receipt.json (zcode-seat-result/1), one prm-feedback.jsonl row (nine fields)",
+        "host": "YES (only host act; the engine cannot self-launch)"
+      },
+      {
+        "leg": "L4",
+        "name": "spool receipts",
+        "action": "per-seat three-key packets {seat, state, evidence} in spool root; state in PASS|FAIL|SKIPPED-honest",
+        "host": "none (wrapper already wrote them)"
+      },
+      {
+        "leg": "L5",
+        "name": "collect settle",
+        "action": "orchestrator ingest (strict three-key swallow; forged shapes are red, never swallowed) + bridge collect (content-sha256 idempotent settlement into _zcode_bridge_ledger.jsonl; settled_seats/missing_seats named per seat; re-collect adds zero rows)",
+        "host": "none"
+      },
+      {
+        "leg": "L6",
+        "name": "PRM close",
+        "action": "prm_close.adjudicate runs the five-point chain (pack -> blind judge -> route -> score -> ledger) on the flight receipt; any face rc!=0 fails loud with verbatim stderr; empty receipt = honest skipped-honest, never fabricated; eight-section flight receipt lands at receipts/<task_id>.receipt.md; journal settles prm.close",
+        "host": "none"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "A0",
+        "step": "preflight battery",
+        "verdict": "python -I rwf_spec.py selftest rc0; python -I carriers/zcode_bridge.py selftest rc0; python -I orchestrator/planner.py selftest rc0 -- adjudication seat re-ran 2026-12-12: 15/15 rc0 / 12/12 rc0 / PASS rc0; executing seat re-runs at its own staging time"
+      },
+      {
+        "id": "A1",
+        "step": "plan validated (L1)",
+        "verdict": "gate1 rc=0 with canonical argv; gate2 green with cites={\"route-and-execute\":[\"x3-r05\"]}; plan class=covered; journal settles 0.intake / 0.plan / 0.validate; derivation-plan volume matched-atoms lists x3-r05 score=3"
+      },
+      {
+        "id": "A2",
+        "step": "wrapper structurally clean (L2-L3)",
+        "verdict": "spawn rc0 + GREEN line; wrapper-cutover-posvec-1.dwf.ts exists; grep -c \"@@\" == 0; four placeholders exactly once each; volatile (20xxxxxx/dwfrun-/run#xxxx/round-N) and structural (import/export/Date.now/Math.random/require/process/fs./fetch/world.run(\"test\")/odd quotes) screens zero-hit; ASCII pure; packets 16-key strict; ask_sha256 present and pinned before hooks"
+      },
+      {
+        "id": "A3",
+        "step": "host launch evidenced (L3)",
+        "verdict": "engine-side sole credential = spawn-returned path; every seat's first reply carries the typed zeroth-step declaration (missing/empty standards = state FAIL, void order); receipt md tail carries the boundary line (\"the engine cannot self-launch it\")"
+      },
+      {
+        "id": "A4",
+        "step": "receipts settled (L4-L5)",
+        "verdict": "every seat packet strict three keys; state in registry; settled_seats == full planned roster, missing_seats == []; idempotent re-swallow (new_ingested=0, settled_skipped=N); PRM feedback row lands exactly once; known benign red OR-C7-RECEIPT-SHAPE (context file at spool root) is logged not silenced, engine code NOT edited to silence it (ADJUDICATION-poweron D8)"
+      },
+      {
+        "id": "A5",
+        "step": "loop green (gate leg)",
+        "verdict": "plan gate set (atom-reference-check) all green in same-round consistent state (green=True, rounds<=3 cap=3; compile=False class judged by rc); valve response recorded honestly either way"
+      },
+      {
+        "id": "A6",
+        "step": "PRM row appended (L6)",
+        "verdict": "prm status=adjudicated (non-empty settlement leg forbids skip); pack_md5 + ledger row id of form PRM-planner-cutover-posvec-1-<sha8> + route/score on record; journal prm.close settle row; feedback row in <journal>/<task>.feedback.jsonl; overall verdict GREEN = loop green AND no seeded-negative hard red AND prm in {adjudicated, skipped-honest}"
+      },
+      {
+        "id": "A7",
+        "step": "policy doc landed",
+        "verdict": "DEFAULT-CHANNEL.md landed verbatim from derivation-cutover.md section 5 content block at D:/ComplexAnalysis/rocqwash/engine/DEFAULT-CHANNEL.md (landing writer = executing seat, outside adjudication write-scope); six exceptions each carry id/criterion/source_ref/matched; EXC-6 honestly declared never-match until canonical text lands; escalation classes ESC-1..ESC-6 and human-stamp classes HP1..HP3 each trace to ADJUDICATION-orchestration criteria ids or code anchors -- zero minted classes"
+      }
+    ]
+  },
+  "_enforcement": {
+    "c0_precondition": "executing seat MUST re-run before anything: git ls-remote https://github.com/hy7pc8gfmf-dotcom/rocqwash.git refs/heads/main == git rev-parse HEAD (4a9def1 at adjudication time, re-verified rc=0 2026-12-12); unequal = stop-and-re-survey, never force-push",
+    "push": "single-flight, direct URL (origin ghproxy front-end does not speak git smart HTTP), credentials via GCM silently -- never on disk; failure ladder: fail-loud register (verbatim error + timestamp + target SHA) -> backoff <= 6 -> http.curloptResolve pin to a live IP measured on the spot -> window-lift watch; failure != drift: the four local commits are frozen (no amend/reset/rewrite)",
+    "push_confirmed": "only criterion = ls-remote readback refs/heads/main == local C4 commit sha",
+    "post_push": "git status --porcelain outside .gitignore'd bak expect empty; git log --oneline -5 shows C1..C4 stacked on 4a9def1",
+    "rollback_pre_push": "git reset --soft 4a9def1 && git reset (four commits softened, working tree untouched); .gitignore rollback = delete the *.bak* line; VERSIONING row rollback = delete that row",
+    "rollback_post_push": "force-push banned; corrections land as git revert commits pushed through the same ladder",
+    "hooks_apply": "apply-seat hard obligations (bak first): cp 'C:/Users/Live/.zcode/cli/config.json' 'C:/Users/Live/.zcode/cli/config.json.bak-pre-hook-20261212' -> merge top-level hooks key from hooks-patch.json into config.json, plugins/mcp keys byte-untouched -> json.load liveness assert -> takes effect NEXT session -> verify: fire one #token prompt, read the hook record in the ZCode log (outcome not timeout/failure = truly registered), then one no-token prompt = zero perturbation. Rollback: cp the bak back (one step) or delete the top-level hooks key. No exit-2 wrapper may be added (in-band block classes only).",
+    "loop_leg_gates": "gate1 canonical argv is 'validate <plan.json>'; gates red = ritual red, fail-loud, downgrade banned (cw-ci-sop taboo 12)"
+  }
+}

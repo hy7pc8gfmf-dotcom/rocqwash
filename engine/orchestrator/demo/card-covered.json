@@ -1,0 +1,5 @@
+{
+ "task_id": "demo-rt05-orch",
+ "goal": "assemble the delivery receipt through the PRM five-point chain",
+ "symptoms": ["回执怎么组包", "PRM 判级怎么打"]
+}

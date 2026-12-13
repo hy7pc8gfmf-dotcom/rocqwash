@@ -1,0 +1,6 @@
+{
+  "prm_pack": "../../tools/prm_pack.py",
+  "prm_route": "../../tools/prm_route.py",
+  "prm_score": "../../tools/prm_score.py",
+  "prm_ledger": "../../tools/prm_ledger.py"
+}

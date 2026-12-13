@@ -1,0 +1,1 @@
+rwf v0.2 trigger-layer receipt: derivations=token树=derivation-token-tree.md 接8/拒2·钩子强度=derivation-hook-strength.md 接2/拒3·成本模型=derivation-cost-model.md 接7/拒0·merge=ADJUDICATION-tokens-hooks.md·hooks=done·ask_transform=done·battery在卷·audit=pass

@@ -11,3 +11,10 @@
 # committed bytes. Every blob in this repository is already LF, so this adds
 # no renormalization churn.
 * text=auto eol=lf
+
+# In-tree skill sources (docs/skill-sources/) are md5-pinned byte-exact by
+# docs/skill-manifests/*.json, and at least one source carries CRLF bytes
+# (cw-dispatch-protocol/SKILL.md). The LF rule above would rewrite those
+# bytes on checkin and the pinned md5 could never bite on any checkout, so
+# this subtree is exempt from text conversion on both checkin and checkout.
+docs/skill-sources/** -text

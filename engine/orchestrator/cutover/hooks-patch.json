@@ -1,0 +1,24 @@
+{
+  "_comment": "rwf live coordination hook - registration patch. Merge the top-level 'hooks' key into C:/Users/Live/.zcode/cli/config.json (the ask-named C:/Users/Live/.zcode/settings.json does not exist on this host; per the zcode-configuration-guide the user-scope config file IS ~/.zcode/cli/config.json). Do NOT touch the existing 'plugins' or 'mcp' keys. bak first: cp config.json config.json.bak-pre-hook-20261212. Rollback: cp config.json.bak-pre-hook-20261212 config.json. Enabled is REQUIRED: configuration-file hooks are disabled by default. type=process (no shell, Windows-safe), -I isolated interpreter (same convention as the rocqwash MCP registration already in config.json), timeoutMs 10000 generous for a stdlib local script. No matcher key = matches every prompt. The hook never exits 2: no-token prompts pass through (rc0, zero stdout), block-class points are carried in-band by the registry and the emitted context block. Takes effect on the NEXT session; verify by firing one #token prompt and reading the hook record in the ZCode log.",
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "process",
+              "command": "C:\\Program Files\\Python313\\python.exe",
+              "args": [
+                "-I",
+                "D:/ComplexAnalysis/rocqwash/install/hooks/rwf_live_hook.py"
+              ],
+              "timeoutMs": 10000,
+              "statusMessage": "rwf live coordination hook"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

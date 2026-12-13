@@ -1,0 +1,1 @@
+Orchestrated seat for plan demo-rt05-orch (planner-coverage/1). Class provenance: RT-05. Write the typed receipt {"seat", "state", "evidence"} as one JSON packet into the spool top level orchestrator/demo/spool; states PASS|FAIL|SKIPPED-honest; never fabricate a receipt.

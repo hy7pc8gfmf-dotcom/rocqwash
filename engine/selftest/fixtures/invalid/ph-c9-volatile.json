@@ -1,0 +1,26 @@
+{
+ "wave": {"id": "selftest-red-volatile", "version": "1.0.0", "budget": 30, "carrier": "builtin.std"},
+ "shared": null,
+ "phases": [
+  {
+   "name": "Check",
+   "join": "all",
+   "seats": [
+    {
+     "name": "intake-watcher",
+     "ask_template": "Freeze the intake ledger as of 20991231 and stage notes under {{spool.path}}."
+    }
+   ],
+   "gates": []
+  }
+ ],
+ "plugins": {
+  "before_intake": [],
+  "after_route": [],
+  "ask_transform": [],
+  "receipt_adjudicator": [],
+  "feedback_sink": []
+ },
+ "prm": {"enabled": false, "rubric_ver": "R-PRM-1.3", "domain": "selftest-battery"},
+ "holes": []
+}

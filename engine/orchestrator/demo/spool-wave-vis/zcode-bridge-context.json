@@ -1,0 +1,12 @@
+{
+ "wave_id": "demo-wave-vis",
+ "wave_version": "1.0.0",
+ "shared": null,
+ "seats": [
+  {
+   "name": "demo-wave-vis-seat",
+   "ask": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-wave-vis\\asks\\0-demo-wave-vis-seat.md"
+  }
+ ],
+ "spool_dir": "D:\\ComplexAnalysis\\rocqwash\\engine\\orchestrator\\demo\\spool-wave-vis"
+}

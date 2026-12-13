@@ -1,0 +1,144 @@
+{
+  "format": "rocqwash-skillmcp-adjudication",
+  "version": "v1.0 (20261212, adjudication merge seat)",
+  "adjudicated_from": [
+    "docs/skillmcp-derivations/derivation-behavioral-core.md",
+    "docs/skillmcp-derivations/derivation-granularity-tax.md",
+    "docs/skillmcp-derivations/derivation-protocol-measurement.md",
+    "docs/skillmcp-derivations/manifest-format.json",
+    "docs/skillmcp-derivations/_meas_route_table.txt",
+    "docs/skillmcp-derivations/_meas_query_result.txt",
+    "engine/orchestrator/derivations/decision.json",
+    "C:/Users/Live/.zcode/cli/memories/projects/attn-02af0b93b49c9dc1/memory/mu-gap-verdict-20261210.md"
+  ],
+  "merge_rule": "criteria-precedence MC1>MC2>MC3>MC4>MC5>MC6 (ADJUDICATION-skillmcp.md section 2); divergences verbatim both sides in ADJUDICATION-skillmcp.md section 3 (DIV-1..DIV-6); mechanical merge, no human arbitration at seat level",
+  "manifest_format": {
+    "canonical_draft": "docs/skillmcp-derivations/manifest-format.json (schema block adopted verbatim below; its 13-row mechanical fields machine-validated this session: VALIDATION PASS, ERRORS=0, 13 skills / 175 sections)",
+    "casting_state": {
+      "curated_complete": ["cw-heavy-piece-joint"],
+      "mechanical_only": ["cw-ci-sop", "cw-crossline-assets", "cw-deep-mining", "cw-dispatch-protocol", "cw-leafification", "cw-paper-sop", "cw-recursive-sop", "cw-tail-supply", "cw-wf-dispatch", "coq-toy-replacement", "rocqwash-mcp-calling", "rocqwash-net-ops"],
+      "law": "the 'casting' field tracks mint progress honestly; curated pass for the remaining 12 skills is follow-on work by the 13 casting seats, never fabricated into the draft"
+    },
+    "schema": {
+      "skill": {
+        "skill_id": "string, the directory name under ~/.zcode/skills/",
+        "file": "path of SKILL.md",
+        "bytes": "int, wc -c of SKILL.md",
+        "md5": "md5 hex of SKILL.md bytes (python -I hashlib); mismatch at serve time = stale manifest = fail-loud, never served",
+        "header_lines": "[start,end] 1-based inclusive of the block before the first '## ' heading",
+        "casting": "'curated-complete' | 'mechanical-only'",
+        "behavioral_lines": "always-on law lines as {line:int, text:string}; sourced from the header block and designated in-body law lines; slicing never hides these",
+        "query_examples": "{q:string, expect:[section_id...], note:string}; expect is curated intent, the engine must verify >=1 hit at build time, zero hits = red",
+        "sections": "array of section rows, one per '## ' heading, uniform across all 13 skills"
+      },
+      "section": {
+        "section_id": "'<skill_id>::sNN', NN mechanical 01-based in file order",
+        "title": "verbatim '## ' heading text",
+        "lines": "[start_line, end_line] 1-based inclusive, recomputed mechanically at every regen (title is the stable key)",
+        "symptoms": "<=8 phrases in user symptom vocabulary (CJK allowed); mirror/admin rows carry [] and are ranked out of hits by the empty-symptom demotion rule",
+        "keywords": "<=8 tokens",
+        "summary": "one-sentence gist <=60 tokens; pointer+symptom+gist discipline, never a content dump"
+      },
+      "caps": {
+        "route_table": {
+          "max_rows": 8,
+          "max_tokens_per_row": 80,
+          "hard_ceiling_tokens": 640,
+          "over_cap": "typed CAP-EXCEEDED usage fault, never a silent clamp (anchor: engine/orchestrator/derivations/decision.json ADJ-C14 + candidate_cap=8; routing.jsonl=8 lines)"
+        },
+        "query_result": {
+          "max_hits_per_query": 8,
+          "max_lines_per_hit": 8,
+          "max_lines_per_response": 64,
+          "composition": "8 queries x 8 hits = 64 lines = global cap exactly; caps compose by multiplication, never clamp"
+        },
+        "batch": {
+          "max_queries_per_call": 8,
+          "item_shape": {
+            "skill_id": "optional string|null; omitted = family-wide lookup across all 13",
+            "q": "required string"
+          },
+          "anchor": "cw-dispatch-protocol clause C request merging"
+        }
+      },
+      "fail_loud": [
+        "unknown skill_id -> typed SKILL-ID-UNKNOWN, never a silent fallback to family-wide",
+        "over-cap request -> typed CAP-EXCEEDED, never a silent clamp",
+        "manifest regen on md5 mismatch -> red, stale manifest never served",
+        "query with zero hits -> zero-hit result returned honestly, never a fabricated nearest row",
+        "mirror/admin rows (EN summary / EN mirror / changelog) -> symptoms[]=[] and demoted from hits, rows still cast"
+      ],
+      "regen_law": "the manifest is a derived artifact (version-lineage method): lines[] recomputed mechanically per skill revision; curated fields (symptoms/keywords/summary/behavioral_lines/query_examples) survive line shifts and are re-cast only for touched sections; regen precedent = the registry_regen face; cw-ci-sop version chain externalized to references/version-lineage.md is the out-of-band-lineage anchor"
+    },
+    "mechanical_rules": [
+      "mirror/admin sections (11: EN summary x8, EN mirror x2, revision-log x1) are cast as rows with symptoms[]=[] and ranked out of hits by the empty-symptom demotion rule; rows never deleted, schema never changed",
+      "the header block before the first '## ' heading is cast as behavioral_lines[] (always-on law lines with line anchors); section slicing never hides an always-on law",
+      "the manifest is a derived artifact: md5 pinned per skill; md5 mismatch = stale manifest = fail-loud, never served"
+    ]
+  },
+  "meta_face_form": {
+    "face": "skill_query",
+    "count": "single meta-face, roster entry 79; never 13 per-skill faces (family form pays +12 faces ~ +14.1 KB ~ +3.5K tokens resident per session with zero lookup gain; granularity-tax section 5)",
+    "network": "zero-network face: reads local skill files only; no net gate; one no-gate probe + self-check face in tests/t_mcp_face.py",
+    "signature": "skill_query(skill_id?: str|null, mode?: 'symptom-search'|'section-fetch'|'list'|'batch', query?: str, queries?: [{skill_id?: str|null, q: str}]<=8) -> result",
+    "divergence_note": "DIV-1 in ADJUDICATION-skillmcp.md section 3: granularity-tax form (single face, skill_id optional, queries[]<=8, typed SKILL-ID-UNKNOWN) verbatim + protocol-measurement form (mode-dispatched four shapes) verbatim; merged = single face carrying both orthogonal axes",
+    "modes": {
+      "symptom-search": "hit line anchors + section ids, no body (measured case: 250 B, 6 hits)",
+      "section-fetch": "minimal enclosing section verbatim + line anchors L{start}-L{end} + source md5 computed at read time + related-section pointers (measured case: 4 sections 12,337 B; wide bound 20,156 B)",
+      "list": "full-library route table id|md5|section titles, 13 rows, 6,005 B measured; a query-result surface governed by the query_result cap (13 <= 64), not the 640-token always-on routing-face cap (DIV-4 surface separation)",
+      "batch": "queries[] <= 8 per call; multi-hit deduplicated section union (measured case: 12,587 B; anchor cw-dispatch-protocol clause C request merging)"
+    },
+    "default_mode": "mode omitted with query present = symptom-search",
+    "skill_id_semantics": "omitted|null = family-wide lookup across all 13; unknown skill_id = typed SKILL-ID-UNKNOWN, fail loud, never a silent fallback to family-wide",
+    "result_contract_five_piece": [
+      "section bytes verbatim from the source file, never transcribed or summarized",
+      "line anchors L{start}-L{end} section bounds + per-hit line numbers",
+      "source md5 computed at read time and returned with the result",
+      "related-section pointers (same-family sections / same-domain skills / card pointers)",
+      "zero hits => explicit NOT_FOUND, never a fabricated section (G1 isomorphic)"
+    ],
+    "fail_loud_union": ["SKILL-ID-UNKNOWN", "NOT_FOUND", "CAP-EXCEEDED", "manifest md5 mismatch = stale manifest = red, never served"],
+    "measured_gain": "first-load face per seat 166,200 B -> 12,587 B (13.2x, -92.4%); G-precision section-level shrink measured 7.9x-28.3x on three probe words"
+  },
+  "caps": {
+    "route_table_tokens": 640,
+    "query_result_lines": 64,
+    "batch_size": 8,
+    "note": "640 = always-on routing face 8 rows x 80 tokens/row (anchor ADJ-C14 + routing.jsonl=8 lines); 64 = query-result face 8 hits x 8 lines, caps compose by multiplication never clamp (8 queries x 8 hits = 64 exactly); 8 = queries[] per batch call; over-cap = typed CAP-EXCEEDED, never a silent clamp"
+  },
+  "behavioral_disposition": [
+    {"skill": "coq-toy-replacement", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S1; R-anchors derivation-behavioral-core.md section 2 row 1 (:12 redline triple, :81-85 green four-evidence, :120-127 acceptance duties)"},
+    {"skill": "cw-ci-sop", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S2; R-anchors derivation-behavioral-core.md section 2 row 2 (:119-127 six redlines, :23 loud load-failure, :68 thermal wrapping, :129-132 four checks / green four-evidence / REPL fake-green law, :233 receipt measurement at close, :276/:278 taboos 10/12)"},
+    {"skill": "cw-crossline-assets", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S3; R-anchors derivation-behavioral-core.md section 2 row 3 (:38-41 search-first cards, :33-34 dated errata / replication duty, :45 registered exemption, :47-49 sync iron law)"},
+    {"skill": "cw-deep-mining", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S4; R-anchors derivation-behavioral-core.md section 2 row 4 (:34 dated verdicts, :38-42 five rules, :43 W-1..W-6, :52 re-review ledger)"},
+    {"skill": "cw-dispatch-protocol", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S5; R-anchors derivation-behavioral-core.md section 2 row 5 (:64-69 G, :72-79 H, :90-94 J, :107-114 L, :116-122 M, :123-126 N, :128-135 O, :137-140 P, :156-160 R, :217-231 V, :233-235 W, :237-246 six redlines, :248-251 card dual-catalog)"},
+    {"skill": "cw-heavy-piece-joint", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S6; R-anchors derivation-behavioral-core.md section 2 row 6 (:10 zero exemption, :12-18 three questions, :35 N0, :37 no-recipe-no-casting, :99/:124 step-zero mechanical rejection, :132-138 honest boundary)"},
+    {"skill": "cw-leafification", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S7; R-anchors derivation-behavioral-core.md section 2 row 7 (:11 step zero or void, :33-43 leaf three laws, :59-62 green-board freeze, :80 death two signatures, :95 honest boundary)"},
+    {"skill": "cw-paper-sop", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S8; R-anchors derivation-behavioral-core.md section 2 row 8 (:46-52 six constitutions, :77 negative-finding self-boundary, :168-171 no-guess placeholders, :179-189 five-family bans)"},
+    {"skill": "cw-recursive-sop", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S9; R-anchors derivation-behavioral-core.md section 2 row 9 (:40-46 seven laws, :53 red must emit, :58-66 layer law, :68-79 autopsy two duties)"},
+    {"skill": "cw-tail-supply", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S10; R-anchors derivation-behavioral-core.md section 2 row 10 (:25-32 four redlines, :47 anti-duplicate three gates, :127 earn-not-clear, :139 first-hand world-grep, :141-144 probe arbitration)"},
+    {"skill": "rocqwash-mcp-calling", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S11; R-anchors derivation-behavioral-core.md section 2 row 11 (:46-48 three execution laws, :52-55 sticky loop, :59 self-check, :11 md5 identity)"},
+    {"skill": "rocqwash-net-ops", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S12; R-anchors derivation-behavioral-core.md section 2 row 12 (:12 zero-touch total law, :35 diagnose before prescribe, :49-55 five-family laws, :57-62 repin discipline, :72 self-check)"},
+    {"skill": "cw-wf-dispatch", "disposition": "M", "frozen_lines_ref": "ADJUDICATION-skillmcp.md section 7 string S13; R-anchors derivation-behavioral-core.md section 2 row 13 (:42-48 MCP priority, :70-79 first-action law, :81-90 effect ladder, :92-102 seven-step mint, :108-112 step-zero block, :128-130 redline floor, :148 fail-loud, :189 parser validation)"}
+  ],
+  "disposition_readout": "13/13 = M (mixed), R-only = 0, Q-only = 0; merge criteria C1>C4>C3>C2 inherited from derivation-behavioral-core.md section 1 C5; frozen-head strings S1-S13 total 6,999 chars (re-measured this session, matches source claim), <= 2000-token budget held on both declared bounds; accepted=13, rejected=0",
+  "measurement_protocol": {
+    "before": "BEFORE(S, P) = S x sum(bytes(P)), P = the seat's step-zero load set; measured (python -I, all 13 skills): canonical pair cw-ci-sop + cw-heavy-piece-joint = 166,200 B; full library = 425,582 B; 16-seat concurrent wave = 2,659,200 B; token figures are declared estimates (~3 B/token CJK-dense, tokenizer not run): 166,200 B ~ 55,400 tok, 2,659,200 B ~ 886,400 tok (DIV-2 dual-rate law: every token figure carries its corpus and declared rate; bytes are the only measurement)",
+    "after": "AFTER(S, q, rbar) = R_route + S x q x rbar; measured: R_route = 6,005 B (13-row list, library-level one-time, zero growth per seat); rbar = 12,587 B per seat-query case (symptom-search 250 B + dedup section union 12,337 B; DIV-3 composition note: per-seat table row quotes rbar alone, the formula is normative); per-seat 166,200 B -> 12,587 B (-92.4%, 13.2x); 16-seat wave 2,659,200 B -> 207,397 B (-92.2%, 12.8x); upper bound AFTER <= BEFORE holds unconditionally (worst query = full fetch, no degradation case)",
+    "pilot": "round-4 pilot = one real wave's judge leg (P-close, prm_close five-point chain pack -> prm_pack -> blind judge -> prm_score -> prm_ledger) runs query-mode; seat step-zero skill loading switches to skill_query batch; lane packages carry no data/; battery (all four pass or not green): (1) PRM agreement >= 95% on true rows in the judge triple MATCH|MISMATCH|INSUFFICIENT x G1|G2|G3 x HIGH|MED|LOW; (2) >= 3 dispatcher-sealed fake-green negative rows mixed into the judged set (true rows UNION sealed negatives), zero tolerance: judge MATCH on any negative = judge face hard red no downgrade, catching the negative = anti-fake-green probe alive; (3) query-shape machine check: every result five-piece complete and source md5 bites the disk; (4) count_guard 6/6 green at roster 79; precondition gate (mechanical): git concurrency gate cleared (registration target sites clean) -> registration 78->79 landed -> count_guard 79 green -> only then pilot opens, never run sick"
+  },
+  "registration": {
+    "conflict_gate_steps": [
+      "step 1 master conflict gate = count_guard R3: cd /d/ComplexAnalysis/rocqwash && python -I tools/count_guard.py --repo . must be 6/6 green; the R3 line is eight-way equality (SELFTEST_ROSTER_COUNT == AST TOOL_SPECS == AST EXPECTED_TOOLS == CAP row == README.md:324 == README.zh.md:313 == mcp.md:3 == mcp.md:234); any concurrent actor's count increment trips this mechanically (unequal sites = RED fail-loud, never a silent clamp)",
+      "step 2 concurrency gate = git status: git -C /d/ComplexAnalysis/rocqwash status --porcelain; any registration target site dirty in-flight => registration postponed, never executed in parallel with in-flight increments",
+      "step 3 +1 edit-site checklist (roster 78->79): tools/mcp_server.py:288 SELFTEST_ROSTER_COUNT=79 + TOOL_SPECS append skill_query entry + EXPECTED_TOOLS=79; docs/CAPABILITY-INDEX.md tool row append; README.md / README.zh.md / docs/mcp.md (:3 and :234) counts 78->79; tests/t_mcp_face.py EXPECTED_TOOLS=79 + new probe (zero-network face: no net gate, one no-gate probe + self-check face: list rows md5 bite + symptom-search NOT_FOUND semantics + section-fetch anchor re-read, selftest rc0); cw.sh route case + README-cw.md if a new target script ships",
+      "step 4 post-edit gate: count_guard 6/6 green at roster 79",
+      "step 5 pilot gate: the four-piece pilot battery in measurement_protocol.pilot all pass before any promotion"
+    ],
+    "gate_state_at_merge": {
+      "count_guard": "6/6 PASS at roster 78 (refreshed this session; lag census 88 vs disk 93, declared-lag, rc-neutral)",
+      "git_gate": "FIRED (refreshed this session): README.md, README.zh.md, docs/mcp.md, docs/CAPABILITY-INDEX.md, cw.sh, README-cw.md dirty in-flight + untracked engine/, install/, tools/*.bak-pre-v14-20261212 => registration deferred maintained; matches protocol seat's same-day reading",
+      "clearance": "concurrent increments committed -> target sites verified clean -> steps 3-4 executed -> count_guard 79 green -> pilot battery green"
+    }
+  }
+}

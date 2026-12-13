@@ -1,0 +1,37 @@
+{
+ "chain": {
+  "chain_id": "rwf-orch-core-20261212",
+  "chain_type": "audit",
+  "step_no": 1,
+  "round": 1
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "rwf orchestration-core build per formalized tier adjudication (user order: 群策群力·形式化·现在执行)",
+  "auth_span": {
+   "span": "engine/orchestrator/ only",
+   "ok": true
+  }
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": 3,
+  "ledger_delta": 1,
+  "artifact_delta": 4
+ },
+ "evidence": [
+  {
+   "file": "rcpt",
+   "line": 1,
+   "text": "# ADJUDICATION-orchestration —— 编排三卷裁决和解卷（机械合并·禁人裁）"
+  },
+  {
+   "file": "rcpt",
+   "line": 2,
+   "text": ""
+  }
+ ],
+ "resolve": {
+  "rcpt": "D:/ComplexAnalysis/rocqwash/engine/orchestrator/derivations/ADJUDICATION-orchestration.md"
+ }
+}
