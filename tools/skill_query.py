@@ -85,7 +85,11 @@ import re
 import sys
 import tempfile
 
-MANIFEST_DIR_DEFAULT = "D:/ComplexAnalysis/rocqwash/docs/skill-manifests"
+# Repo-relative: resolved from this file's own location so any checkout (hosted
+# CI included) finds the committed manifests; the dev-machine absolute path was
+# a hosted-environment landmine (MANIFEST-DIR-MISSING -> selftest rc1).
+MANIFEST_DIR_DEFAULT = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir, "docs", "skill-manifests"))
 EXPECTED_ROSTER = 13          # decision.json manifest_format canonical draft:
                               # "13 skills / 175 sections" (count drift = honest FAIL)
 MAX_HITS_PER_QUERY = 8        # decision.json caps.query_result.max_hits_per_query
