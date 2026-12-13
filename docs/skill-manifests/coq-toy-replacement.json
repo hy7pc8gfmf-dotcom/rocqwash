@@ -6,7 +6,7 @@
   "schema_ref": "docs/skillmcp-derivations/manifest-format.json#schema (frozen)",
   "skill": {
     "skill_id": "coq-toy-replacement",
-    "file": "C:/Users/Live/.zcode/skills/coq-toy-replacement/SKILL.md",
+    "file": "docs/skill-sources/coq-toy-replacement/SKILL.md",
     "bytes": 7176,
     "md5": "62921b32899289306e38fbd559d4ca7d",
     "header_lines": [1, 7],
