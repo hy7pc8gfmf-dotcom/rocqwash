@@ -139,9 +139,11 @@ GAPS_PATH = os.path.join(ORCHESTRATOR_DIR, "gaps", "GAP-PLAN-registry.jsonl")
 SEDIMENT_PATH = os.path.join(ORCHESTRATOR_DIR, "sediment",
                              "routing-sediment.jsonl")
 
-DEFAULT_INDEX = ("D:/ComplexAnalysis/attn/"
-                 "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf"
-                 "/round3-\u8bed\u6599\u5e93-20261212/index.json")
+# No built-in default index path (path-law v0.6(3): the machine-pinned
+# absolute default was a hosted-environment landmine, the skill_query
+# 90fac64 incident class, removed at fullrepair-20261213).  Resolution is
+# --index > env > none; an unconfigured index is a usage fault (rc 2)
+# naming the env var, never a machine pin.
 ENV_INDEX = "ROCWASH_PLANNER_INDEX"
 
 PLAN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -298,8 +300,17 @@ def load_index(path=None):
     """Load the corpus index; returns (records, index_ref).
 
     Absent or unreadable index is a fault, not a silent skip: the planner
-    cannot claim a lookup it did not run."""
-    path = path or os.environ.get(ENV_INDEX) or DEFAULT_INDEX
+    cannot claim a lookup it did not run.  An unconfigured index (no
+    --index and no env var) is likewise a usage fault naming
+    ROCWASH_PLANNER_INDEX: the machine-pinned absolute default was
+    removed at fullrepair-20261213 (path-law v0.6(3))."""
+    path = path or os.environ.get(ENV_INDEX)
+    if not path:
+        raise PlannerFault(
+            "PL-C7-INDEX-UNCONFIGURED", "index",
+            "no corpus index configured: pass --index or set %s (there is "
+            "no built-in default; the machine-pinned absolute default was "
+            "removed at fullrepair-20261213)" % ENV_INDEX)
     try:
         with open(path, "r", encoding="utf-8") as handle:
             index = json.load(handle)
@@ -1006,8 +1017,35 @@ def run_selftest():
                                      "routing-sediment.jsonl")
         deriv_dir = os.path.join(work, "derivations")
 
-        # t01 covered class: RT-05 symptom exact hit; plan validates rc0
-        # through the real subprocess gate 1 and passes gate 2.
+        # Fixture index (path-law v0.6(3): the selftest is environment-
+        # free -- it never reads a machine-pinned corpus; the fixture
+        # routing atom mirrors the real RT-05 symptom face).
+        fixture_index_path = os.path.join(work, "fixture_index.json")
+        with open(fixture_index_path, "w", encoding="utf-8",
+                  newline="\n") as handle:
+            handle.write(json.dumps({
+                "schema": "cw.techdoc-vault-index/2.1",
+                "vault": "planner-fixture",
+                "built_at": "2026-01-01 00:00:00",
+                "total_docs": 1,
+                "documents": [{
+                    "id": "FIX-RT-05",
+                    "category": "routing",
+                    "title": "fixture routing atom: PRM receipt chain",
+                    "symptoms": ["\u56de\u6267\u600e\u4e48\u7ec4\u5305",
+                                 "PRM \u5224\u7ea7\u600e\u4e48\u6253"],
+                    "keywords": ["PRM"],
+                    "skills": [],
+                    "mcp_tools": [],
+                    "summary": "receipt assembly routes through the PRM "
+                               "five-point chain",
+                }],
+                "mcp_routing": [],
+            }, ensure_ascii=True) + "\n")
+
+        # t01 covered class: fixture RT-05 symptom exact hit; plan
+        # validates rc0 through the real subprocess gate 1 and passes
+        # gate 2.
         card_cov = {
             "task_id": "cov-rt05-demo",
             "goal": "assemble the delivery receipt through the PRM chain",
@@ -1016,6 +1054,7 @@ def run_selftest():
         }
         try:
             result = issue_plan(card_cov, out_dir=plans_dir,
+                                index_path=fixture_index_path,
                                 gaps_path=gaps_path,
                                 sediment_path=sediment_path,
                                 derivations_dir=deriv_dir)
@@ -1046,6 +1085,7 @@ def run_selftest():
         }
         try:
             result2 = issue_plan(card_gap, out_dir=plans_dir,
+                                 index_path=fixture_index_path,
                                  gaps_path=gaps_path,
                                  sediment_path=sediment_path,
                                  derivations_dir=deriv_dir)
@@ -1088,7 +1128,8 @@ def run_selftest():
                         "domain": "d"},
                 "holes": [],
             }, ensure_ascii=True))
-        atoms = lookup_surface(index_path=None, sediment_path=sediment_path)
+        atoms = lookup_surface(index_path=fixture_index_path,
+                               sediment_path=sediment_path)
         reds_unknown = check_cited_ids_known(
             {"phases": [{"name": "p", "seats": [
                 {"name": "s", "ask_template": "cites RT-99 bogus"}],
@@ -1107,11 +1148,13 @@ def run_selftest():
         # t04 sedimentation promotion: a gap-born plan promotes exactly
         # one atom; a covered plan refuses promotion.
         result_cov = issue_plan(card_cov, out_dir=plans_dir,
+                                index_path=fixture_index_path,
                                 gaps_path=os.path.join(work, "unused",
                                                        "gaps.jsonl"),
                                 sediment_path=sediment_path,
                                 derivations_dir=deriv_dir)
         result_gap = issue_plan(card_gap, out_dir=plans_dir,
+                                index_path=fixture_index_path,
                                 gaps_path=os.path.join(
                                     work, "gaps2", "GAP-PLAN-registry.jsonl"),
                                 sediment_path=sediment_path,
@@ -1142,7 +1185,8 @@ def run_selftest():
 
         # t05 the promoted atom immediately joins the lookup surface and
         # the previously uncovered class becomes covered (growth loop).
-        atoms2 = lookup_surface(index_path=None, sediment_path=sediment_path)
+        atoms2 = lookup_surface(index_path=fixture_index_path,
+                                sediment_path=sediment_path)
         matches2, covered2 = match_atoms(card_gap, atoms2)
         ok &= _report(
             "t05", "promoted atom serves the lookup surface at once",
@@ -1154,6 +1198,7 @@ def run_selftest():
         # same directories) yields byte-identical plan bytes.
         det_dir = os.path.join(work, "d1")
         result_a = issue_plan(card_cov, out_dir=det_dir,
+                              index_path=fixture_index_path,
                               gaps_path=os.path.join(work, "dg",
                                                      "gaps.jsonl"),
                               sediment_path=sediment_path,
@@ -1161,6 +1206,7 @@ def run_selftest():
         with open(result_a["plan_path"], "rb") as handle:
             bytes_a = handle.read()
         result_b = issue_plan(card_cov, out_dir=det_dir,
+                              index_path=fixture_index_path,
                               gaps_path=os.path.join(work, "dg",
                                                      "gaps.jsonl"),
                               sediment_path=sediment_path,
@@ -1172,6 +1218,27 @@ def run_selftest():
             bytes_a == bytes_b,
             "identical bytes",
             ["%s vs %s bytes" % (len(bytes_a), len(bytes_b))])
+
+        # t07 path-law v0.6(3) (fullrepair-20261213): an unconfigured
+        # index (no --index, env unset) is a usage fault naming the env
+        # var (rc 2 family), never a machine-pinned fallback.
+        saved_env = os.environ.pop(ENV_INDEX, None)
+        try:
+            try:
+                load_index(None)
+                fault7, msg7 = False, "no fault raised"
+            except PlannerFault as fault:
+                fault7 = (fault.code == "PL-C7-INDEX-UNCONFIGURED"
+                          and ENV_INDEX in fault.human)
+                msg7 = fault.line()
+        finally:
+            if saved_env is not None:
+                os.environ[ENV_INDEX] = saved_env
+        ok &= _report(
+            "t07", "unconfigured index -> usage fault naming the env var",
+            fault7 and ENV_INDEX in msg7,
+            "PL-C7-INDEX-UNCONFIGURED naming ROCWASH_PLANNER_INDEX",
+            [msg7])
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

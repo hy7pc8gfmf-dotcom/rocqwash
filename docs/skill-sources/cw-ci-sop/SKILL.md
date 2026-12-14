@@ -20,7 +20,7 @@ descriptionEn: >-
 **自主修授权（20261208 用户令）**：席位遇网络阻塞自主判层自主修·禁等禁问主会话；升格主会话仅限——深窗 >6h 阻断关键业务／涉分支保护舞步／三栈差分后层属不明。**全量详文**：网络韧性白皮书 v1.3（`attn\跨线资产\分析与工单\白皮书-网络访问韧性-双钉hosts与IP池-20261206.md`·判别式 7＋族 7＋红线 8）＋速查卡 `D:\必读数据\双钉 hosts.txt`（20261208 增补块）。
 > 上位规范：《CI 认证全流程工艺白皮书 v1.0》`D:\ComplexAnalysis\ConstructiveWorld\演变\经验\docs\CI认证全流程工艺白皮书-v1.0-20260923.md`（227 行全文本+47 卡号引用）。本技能=执行级浓缩；案例细节与处方全文以白皮书+卡号原文为准。卡号速查：检索索引 `ConstructiveWorld\演变\经验\检索索引.md` + 双目录 cards（`ConstructiveWorld\演变\经验\cards\` 正式卡 + `新算法实践\attn\cards\` 现役 staging 卡 + `attn\历史沙箱归档\cards_archive_20260915\` 归档卡）。
 >
-> **子代理缺载兜底（v1.9.1·20261007 席 1355 判例）**：Agent 工具派发的席位会话，其 Skill 可列面可能**不含本技能**——**派发方义务（cw-dispatch-protocol 条款 N 同步成文）**：凡派编译席/涉 .v 施工席，任务书必须**内嵌本技能关键律四件**（§1 绿判四件套＋REPL 假绿律〔绿判唯一=编译五证·REPL 仅取证〕＋SW2 全字面双 export＋§6·C gate4 `--file` 规程〔沙箱 `_` 前缀件必须 --file〕），不依赖席侧 Skill 装载；席位侧可加载照常加载并回执登记，不可加载按任务书内嵌块执行并响亮登记缺载（禁静默）。
+> **子代理缺载兜底（v1.9.1·20261007 席 1355 判例）**：Agent 工具派发的席位会话，其 Skill 可列面可能**不含本技能**——**派发方义务**：凡派编译席/涉 .v 施工席，任务书必须**内嵌本技能关键律四件**（§1 绿判四件套＋REPL 假绿律〔绿判唯一=编译五证·REPL 仅取证〕＋SW2 全字面双 export＋§6·C gate4 `--file` 规程〔沙箱 `_` 前缀件必须 --file〕；四件与派发协议条款 N 同步成文＝cw-dispatch-protocol），不依赖席侧 Skill 装载；席位侧可加载照常加载并回执登记，不可加载按任务书内嵌块执行并响亮登记缺载（禁静默）。
 Purpose.  The CI certification SOP: the six-item redline acceptance, the thermal-guard
   wrapper, the three work modes, the green-verdict battery, and the verdict fault trees.
 Interface.  Skill-package documentation face; the Skill tool loads it by name `cw-ci-sop`

@@ -32,8 +32,14 @@ out-of-fingerprint fields).
 
 Idempotent seen set (exp_port contract)
 ---------------------------------------
-  - an explicit task_id already present in the ledger -> loud no-op
-    "duplicate-skip ... axis=id", existing id echoed, rc0, zero writes;
+  - an explicit task_id already present with the SAME fingerprint -> loud
+    no-op "duplicate-skip ... axis=id", existing id echoed, rc0, zero
+    writes (the idempotent replay);
+  - an explicit task_id already present with a DIFFERENT fingerprint ->
+    "id-conflict ... axis=id-conflict", rc4, zero writes: an id never
+    supersedes a settled row's content, and an id collision is never
+    silently laundered into an rc0 replay -- idempotent replay and id
+    supersede must stay distinguishable;
   - a fingerprint already present (same four carrier fields under a
     different task_id) -> loud no-op "duplicate-skip ... axis=fingerprint",
     the existing row's task_id echoed, rc0, zero writes;
@@ -45,9 +51,15 @@ Idempotent seen set (exp_port contract)
 
 When --task-id is omitted the face mints "TL-<YYYYMMDD>-<NNNN>",
 continuing the per-date sequence already on disk (exp_port mint_id
-precedent).  Minting is the ONLY clock use in this face, and the intake
-plugin always supplies an explicit task_id, so the intake path is
-clock-free (uplink precedent: no clock in the logic).
+precedent), through append_minted: two processes racing the same
+sequence can mint the same id, so a losing append is re-minted from the
+refreshed ledger and retried (bounded by MINT_RETRIES, then rc4
+fail-loud), and an append that lands under an id a concurrent appender
+just took (a mid-write twin) is reported axis=id-conflict-midwrite rc4
+instead of silently shadowing one of the two rows.  A raced task is
+never dropped silently.  Minting is the ONLY clock use in this face, and
+the intake plugin always supplies an explicit task_id, so the intake
+path is clock-free (uplink precedent: no clock in the logic).
 
 Ledger path resolution
 ----------------------
@@ -73,6 +85,10 @@ Exit codes
 ----------
     0  append landed or duplicate-skipped / read matched
     2  usage fault (bad argument, field named)
+    4  id conflict (explicit-id supersede over different content, a
+       mid-write mint-race twin, or exhausted mint retries; the message
+       names the axis: id-conflict / id-conflict-midwrite /
+       mint-retries-exhausted)
     9  ledger-side fault (unreadable, not JSON, contract-violating row,
        fingerprint mismatch)
 
@@ -92,6 +108,7 @@ FACE = "task_ledger"
 SCHEMA = "rocqwash-task-ledger/1"
 RC_OK = 0
 RC_USAGE = 2
+RC_CONFLICT = 4
 RC_LEDGER = 9
 
 CARRIER_FIELDS = ("goal_ref", "route", "budget", "ts_kind")
@@ -99,6 +116,7 @@ ROW_FIELDS = ("schema", "task_id") + CARRIER_FIELDS + ("fingerprint",)
 SEP = "\x1f"
 ID_PREFIX = "TL-"
 ID_TAIL_RE = re.compile(r"^[0-9]{4}$")
+MINT_RETRIES = 5
 TS_KIND_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 BUDGET_UNSPECIFIED = "unspecified"
 ENV_LEDGER = "ROCWASH_TASK_LEDGER"
@@ -230,11 +248,16 @@ def read_ledger(path):
 
 def append_row(task_id, goal_ref, route, budget, ts_kind, ledger_path=None,
                dry_run=False, now=None):
-    """Append one row (idempotent).  Returns (rc, message, task_id).
+    """Append one row (idempotent on replays, loud on an id supersede).
 
-    rc is RC_OK on append and on both duplicate-skip axes; callers that need
-    the row appended must treat the duplicate-skip message as the settled
-    replay confirmation, never as a failure.
+    Returns (rc, message, task_id).  rc is RC_OK on append and on both
+    duplicate-skip axes; callers that need the row appended must treat the
+    duplicate-skip message as the settled replay confirmation, never as a
+    failure.  An id collision over DIFFERENT content -- an explicit-id
+    supersede, or a mid-write twin from a raced mint -- is RC_CONFLICT
+    with the axis named in the message: idempotent replay (rc0 axis=id)
+    and an id collision (rc4) must stay distinguishable, so a raced task
+    is never silently dropped.
     """
     if not valid_task_id(task_id):
         raise UsageFault("field task_id must be a non-empty ASCII string, "
@@ -264,8 +287,15 @@ def append_row(task_id, goal_ref, route, budget, ts_kind, ledger_path=None,
         seen_ids.setdefault(entry["task_id"], entry)
         seen_fps.setdefault(entry["fingerprint"], entry)
     if task_id in seen_ids:
-        return RC_OK, "duplicate-skip task_id=%s axis=id ledger=%s" % (
-            task_id, path), task_id
+        if seen_ids[task_id]["fingerprint"] == fp:
+            return RC_OK, "duplicate-skip task_id=%s axis=id ledger=%s" % (
+                task_id, path), task_id
+        return RC_CONFLICT, (
+            "id-conflict task_id=%s axis=id-conflict ledger=%s (the settled "
+            "row with this id carries a different fingerprint; an explicit "
+            "id never supersedes settled content and a replay keeps rc0 "
+            "axis=id -- re-append with a fresh explicit task_id)"
+            % (task_id, path)), None
     if fp in seen_fps:
         existing = seen_fps[fp]["task_id"]
         return RC_OK, "duplicate-skip task_id=%s axis=fingerprint ledger=%s" % (
@@ -287,9 +317,68 @@ def append_row(task_id, goal_ref, route, budget, ts_kind, ledger_path=None,
     parent = os.path.dirname(path)
     if parent and not os.path.isdir(parent):
         os.makedirs(parent)
-    with open(path, "a", encoding="utf-8") as handle:
+    with open(path, "a", encoding="utf-8", newline="\n") as handle:
         handle.write(line + "\n")
+    # Mid-write twin check: a concurrent appender can land a different
+    # fingerprint under this id between our pre-check read and the append.
+    # The volume is append-only, so both rows stay -- but the race is
+    # reported loud (the seen set keeps the first row), never silent.
+    try:
+        entries_after = read_ledger(path)
+    except LedgerFault as exc:
+        sys.stderr.write("task_ledger: %s\n" % exc)
+        return RC_LEDGER, "ledger fault", None
+    twin_fps = set(e["fingerprint"] for e in entries_after
+                   if e["task_id"] == task_id)
+    if twin_fps - {fp}:
+        return RC_CONFLICT, (
+            "id-conflict task_id=%s axis=id-conflict-midwrite ledger=%s "
+            "(a concurrent append landed a different fingerprint under this "
+            "id while our pre-check read a stale ledger; both rows stay on "
+            "the append-only volume and the seen set keeps the first -- "
+            "re-append with a fresh explicit task_id)" % (task_id, path)), None
     return RC_OK, "appended task_id=%s ledger=%s" % (task_id, path), task_id
+
+
+def append_minted(goal_ref, route, budget, ts_kind, ledger_path=None,
+                  dry_run=False, now=None, retries=MINT_RETRIES):
+    """Mint-and-append with a bounded id-conflict retry (the mint race fix).
+
+    Two processes racing the per-date sequence can mint the same
+    TL-<YYYYMMDD>-<NNNN>.  The loser's append_row now returns RC_CONFLICT
+    (axis=id-conflict, rc4) instead of an rc0 duplicate-skip that would
+    silently drop its task; this helper re-mints from the refreshed ledger
+    and retries, so the raced task lands under the next id.  After
+    `retries` conflicts it fails loud with rc4 (axis=mint-retries-exhausted)
+    and row_id None -- never a silent drop, never an unbounded loop.
+
+    A mid-write twin (the twin row lands between our pre-check and the
+    append, so append_row only sees it on its post-append verify) is also
+    RC_CONFLICT, and it is NOT retried here: the volume already carries an
+    ambiguous id pair that needs operator attention, and auto-re-minting
+    over it would paper over the divergence.  Clock use stays confined to
+    the minted path (`now` injection keeps the selftest clock-free-running
+    and the intake path clock-free).
+    """
+    path = resolve_ledger(ledger_path)
+    for attempt in range(max(1, retries)):
+        try:
+            entries = read_ledger(path)
+        except LedgerFault as exc:
+            sys.stderr.write("task_ledger: %s\n" % exc)
+            return RC_LEDGER, "ledger fault", None
+        clock = now if now is not None else datetime.datetime.now(
+            datetime.timezone.utc)
+        task_id = mint_id(entries, clock)
+        rc, message, row_id = append_row(task_id, goal_ref, route, budget,
+                                         ts_kind, ledger_path=ledger_path,
+                                         dry_run=dry_run)
+        if rc != RC_CONFLICT:
+            return rc, message, row_id
+    return RC_CONFLICT, (
+        "id-conflict task_id=minted axis=mint-retries-exhausted ledger=%s "
+        "(the per-date sequence kept colliding under concurrent minting; "
+        "append with an explicit --task-id)" % path), None
 
 
 class UsageFault(Exception):
@@ -302,15 +391,6 @@ def _fault(message):
 
 
 def _cmd_append(args):
-    if args.task_id is not None:
-        task_id = args.task_id
-    else:
-        try:
-            entries = read_ledger(resolve_ledger(args.ledger))
-        except LedgerFault as exc:
-            sys.stderr.write("task_ledger: %s\n" % exc)
-            return RC_LEDGER
-        task_id = mint_id(entries, datetime.datetime.now(datetime.timezone.utc))
     if not valid_ts_kind(args.ts_kind):
         _fault("--ts-kind must match ^[a-z0-9][a-z0-9._-]*$ (field ts_kind), "
                "got %r" % (args.ts_kind,))
@@ -329,9 +409,14 @@ def _cmd_append(args):
         if not (isinstance(value, str) and value != ""):
             _fault("--%s must be a non-empty string (field %s)"
                    % (name.replace("-", "_"), name.replace("-", "_")))
-    rc, message, row_id = append_row(
-        task_id, args.goal_ref, args.route, budget, args.ts_kind,
-        ledger_path=args.ledger, dry_run=args.dry_run)
+    if args.task_id is not None:
+        rc, message, _row_id = append_row(
+            args.task_id, args.goal_ref, args.route, budget, args.ts_kind,
+            ledger_path=args.ledger, dry_run=args.dry_run)
+    else:
+        rc, message, _row_id = append_minted(
+            args.goal_ref, args.route, budget, args.ts_kind,
+            ledger_path=args.ledger, dry_run=args.dry_run)
     sys.stdout.write("%s\n" % message)
     return rc
 
@@ -391,15 +476,20 @@ def run_selftest():
             and entries[0]["goal_ref"] == "goal-1",
             "rc0, one row, carrier round-trip", [msg, str(len(entries))]))
 
-        # v02 explicit-id duplicate skip: same id, different content.
+        # v02 explicit-id collision over different content: rc4
+        # axis=id-conflict, zero writes (the idempotent replay of the SAME
+        # content stays rc0 axis=id -- see v13; a supersede attempt must
+        # stay distinguishable from a replay).
         rc, msg, tid = append_row("task-1", "goal-CHANGED", "workflow", 99,
                                   "runtime-utc", ledger_path=path)
         entries = read_ledger(path)
         results.append(_report(
-            "v02", "explicit-id duplicate is a loud no-op",
-            rc == RC_OK and "axis=id" in msg and tid == "task-1"
-            and len(entries) == 1,
-            "rc0, axis=id, zero new rows", [msg, str(len(entries))]))
+            "v02", "explicit-id supersede over different content is rc4",
+            rc == RC_CONFLICT and "axis=id-conflict" in msg and tid is None
+            and len(entries) == 1
+            and entries[0]["goal_ref"] == "goal-1",
+            "rc4 axis=id-conflict, zero new rows, settled row intact",
+            [msg, str(len(entries))]))
 
         # v03 fingerprint duplicate skip: different id, same carrier fields.
         rc, msg, tid = append_row("task-OTHER", "goal-1", "workflow", 30,
@@ -452,7 +542,7 @@ def run_selftest():
 
         # v07 corrupt ledger row (not JSON) -> rc9 on read.
         path7 = os.path.join(tmp, "v07.jsonl")
-        with open(path7, "w", encoding="utf-8") as handle:
+        with open(path7, "w", encoding="utf-8", newline="\n") as handle:
             handle.write("{not json}\n")
         try:
             read_ledger(path7)
@@ -472,7 +562,7 @@ def run_selftest():
             text = handle.read()
         tampered = text.replace(
             json.loads(text)["fingerprint"], "0" * 64)
-        with open(path8, "w", encoding="utf-8") as handle:
+        with open(path8, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(tampered)
         try:
             read_ledger(path8)
@@ -493,7 +583,7 @@ def run_selftest():
             text = handle.read()
         row = json.loads(text)
         row["extra"] = 1
-        with open(path9, "w", encoding="utf-8") as handle:
+        with open(path9, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(row, sort_keys=True,
                                     separators=(",", ":")) + "\n")
         try:
@@ -521,7 +611,7 @@ def run_selftest():
         rc1, rc2 = _mini_entries(path11)
         first = mint_id(read_ledger(path11) if os.path.exists(path11) else [],
                         datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc))
-        with open(path11, "a", encoding="utf-8") as handle:
+        with open(path11, "a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(
                 {"schema": SCHEMA, "task_id": first, "goal_ref": "g",
                  "route": "r", "budget": 1, "ts_kind": "runtime-utc",
@@ -571,6 +661,70 @@ def run_selftest():
         results.append(_report(
             "v14", "default ledger is <cwd>/docs/task-ledger.jsonl",
             ok14, os.path.join("<cwd>", "docs", "task-ledger.jsonl"), got14))
+
+        # v15 mint race: a concurrent appender already landed the id this
+        # process was about to mint.  append_minted re-mints from the
+        # refreshed ledger and the loser's task lands under the next id
+        # (rc0) -- the observable mint collision no longer silently drops
+        # the task as an rc0 duplicate-skip.
+        path15 = os.path.join(tmp, "v15.jsonl")
+        clock15 = datetime.datetime(2026, 12, 13,
+                                    tzinfo=datetime.timezone.utc)
+        raced_id = mint_id([], clock15)
+        rc_pre, _m_pre, _t_pre = append_row(raced_id, "goal-raced",
+                                            "workflow", 9, "runtime-utc",
+                                            ledger_path=path15)
+        rc, msg, tid = append_minted("goal-race-loser", "workflow", 7,
+                                     "runtime-utc", ledger_path=path15,
+                                     now=clock15)
+        entries15 = read_ledger(path15)
+        goals15 = [e["goal_ref"] for e in entries15]
+        ok15 = (rc_pre == RC_OK and rc == RC_OK
+                and tid is not None and tid != raced_id
+                and tid.endswith("-0002")
+                and len(entries15) == 2
+                and "goal-raced" in goals15 and "goal-race-loser" in goals15)
+        results.append(_report(
+            "v15", "mint collision retries and both tasks land",
+            ok15, "rc0, loser re-minted to -0002, both carrier rows on disk",
+            [msg, str(tid), str(goals15)]))
+
+        # v16 mid-write twin: a concurrent appender lands a different
+        # fingerprint under our id between our pre-check read (stale,
+        # empty) and the append.  The append reports the collision loud
+        # (rc4 axis=id-conflict-midwrite) instead of silently shadowing
+        # one of the two rows; both rows stay on the append-only volume.
+        path16 = os.path.join(tmp, "v16.jsonl")
+        twin16 = {"schema": SCHEMA, "task_id": "t16",
+                  "goal_ref": "g16-twin", "route": "workflow", "budget": 6,
+                  "ts_kind": "runtime-utc",
+                  "fingerprint": fingerprint("g16-twin", "workflow", 6,
+                                             "runtime-utc")}
+        with open(path16, "a", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(twin16, sort_keys=True,
+                                    separators=(",", ":")) + "\n")
+        saved_read16 = read_ledger
+        reads16 = []
+
+        def _stale_read16(p):
+            reads16.append(p)
+            if len(reads16) == 1:
+                return []  # what our pre-check saw mid-race: nothing
+            return saved_read16(p)
+
+        globals()["read_ledger"] = _stale_read16
+        try:
+            rc, msg, tid = append_row("t16", "g16", "workflow", 5,
+                                      "runtime-utc", ledger_path=path16)
+        finally:
+            globals()["read_ledger"] = saved_read16
+        entries16 = read_ledger(path16)
+        ok16 = (rc == RC_CONFLICT and "axis=id-conflict-midwrite" in msg
+                and tid is None and len(reads16) == 2
+                and len(entries16) == 2)
+        results.append(_report(
+            "v16", "mid-write id twin reports the conflict loud",
+            ok16, "rc4 axis=id-conflict-midwrite, both rows stay", [msg]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

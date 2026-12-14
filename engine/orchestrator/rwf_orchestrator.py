@@ -44,10 +44,25 @@ Stage order (one orchestrated run)
                     (strict {"seat","state","evidence"} packets; states
                     PASS|FAIL|SKIPPED-honest; idempotent by content
                     sha256; a fabricated-shape packet is a red, never
-                    ingested)
+                    ingested; `_`-prefixed json and the legacy literal
+                    `zcode-bridge-context.json` are face bookkeeping,
+                    exempt the same family as the bridge's read_spool).
+                    The spool is swept twice: once before the loop and
+                    once just before PRM close, so seat receipts that
+                    land while the loop ran join the adjudication
+                    (fullrepair-20261213: the first-pass-only sweep was
+                    a timing sever -- this round's seat receipts never
+                    reached the adjudicator).  Intake reds ride into the
+                    PRM context pre_state (the adjudication input), they
+                    are not silent bookkeeping.
     6. branches     the round-3 routing-atom branch table (RT-01..RT-08)
                     matched mechanically against the card symptoms; the
-                    artifact-type gate map classifies each loop target
+                    artifact-type gate map (GATE_MAP) is a receipt
+                    display surface -- loop dynamics consume only its
+                    mechanical slice, the compile classification that
+                    carries the RT-02 row (evidence-four conjunction);
+                    the other rows have no mechanical key on the plan
+                    gate shape and are never invented
     7. loop         fix-until-green over the plan's gate set:
                     round cap 3 (a budget bound feeding the valve, not a
                     blind-retry license), escalation valve at 2
@@ -110,9 +125,12 @@ Promotion (sedimentation trigger)
 Exit codes
 ----------
     0  run green (loop green; PRM close adjudicated-and-accepted or
-       honestly skipped)
+       honestly skipped) -- or a clean dry-run close (verdict PLAN:
+       planning only, nothing executed, nothing adjudicated, zero RED
+       lines; a dry run that produced red lines is exit 1, RED)
     1  run red (loop cap exhausted / judge-face red / PRM chain red /
-       planner refusal per T1; every RED line printed)
+       PRM verdict not-admitted / planner refusal per T1; every RED
+       line printed)
     2  tool-side fault ("FAULT ..." on stderr; never a run red)
 
 Commands
@@ -122,6 +140,14 @@ Commands
             [--negatives F] [--judge-hook P] [--spool-dir D]
             [--plans-dir D] [--journal J --step-id ID] [--dry-run]
     python -I rwf_orchestrator.py selftest
+
+    --journal J --step-id ID (the E1 seat convention, rwf_spec.py
+    journal contract lines 142-158): both flags are a pair --
+    --journal without --step-id is a usage fault.  The caller-namespaced
+    step-id prefixes every journal step_id this run settles
+    ("ID.0.intake", "ID.0.plan", ...), so several runs can share one
+    journal file without step_id collisions.  --step-id without
+    --journal applies the same prefix to the default per-task journal.
 """
 import argparse
 import hashlib
@@ -171,6 +197,17 @@ PACKET_KEYS = (
 )
 
 SPAWN_DRIVER_PATH = os.path.join(ENGINE_DIR, "carriers", "zcode_bridge.py")
+# the wrapper artifact name the bridge renders (zcode_bridge.py
+# WRAPPER_SUFFIX, its module constants block): literal here, never
+# imported -- the carrier face is a subprocess contract, not a module
+# dependency.
+SPAWN_WRAPPER_SUFFIX = ".dwf.ts"
+# the bridge context file this driver writes for the spawn call.  The
+# `_` prefix is the face-bookkeeping namespace (the read_spool exemption
+# family, zcode_bridge.py:445): a context file is never a receipt packet.
+# The pre-repair literal name (no prefix) is exempted in ingest_receipts
+# for legacy spools that still carry it.
+SPAWN_CONTEXT_NAME = "_zcode-bridge-context.json"
 
 ROUND_CAP = 3                 # budget bound feeding the valve (not a
                               # blind-retry license; regression value)
@@ -286,7 +323,17 @@ class Journal(object):
         divergence red."""
         for row in self.settled.get(step_id, []):
             if row["content_sha256"] == content_sha256:
-                settled_verdict = "red" if "#REDS" in row["result_ref"] \
+                ref = row["result_ref"]
+                # "#REDS=<n>" is the rwf_spec journal convention; this
+                # driver's own gate rows end "#RED".  Both mean red --
+                # a bare endswith("#RED") check alone would miss the
+                # spec form, a "#REDS" check alone misread this
+                # driver's red rows as pass and fired a false
+                # OR-C9-REPLAY-DIVERGE on every same-content red replay
+                # (found at fullrepair-20261213 by the o09 second-entry
+                # vector).
+                settled_verdict = "red" if ("#REDS" in ref
+                                            or ref.endswith("#RED")) \
                     else "pass"
                 if settled_verdict != verdict:
                     raise RunRed([Red(
@@ -491,7 +538,15 @@ def ingest_receipts(spool_dir):
     """Sweep the spool top level for receipt packets (strict
     {"seat","state","evidence"}; idempotent by content sha256; families
     *.receipt.json and skip-*.json keep their buckets).  Returns
-    (records, reds)."""
+    (records, reds).
+
+    Exemption (the read_spool family, zcode_bridge.py:445): `_`-prefixed
+    json files are face bookkeeping (the bridge ledger family), never
+    receipt packets -- the orchestrator's own bridge context file lives
+    there and must not red its own spool every run.  The bare legacy
+    literal `zcode-bridge-context.json` (the pre-repair name, see
+    SPAWN_CONTEXT_NAME) is exempt for legacy spools.  Anything else that
+    is not a well-formed packet stays a red -- never silently dropped."""
     records = []
     reds = []
     if not os.path.isdir(spool_dir):
@@ -499,6 +554,8 @@ def ingest_receipts(spool_dir):
     for name in sorted(os.listdir(spool_dir)):
         path = os.path.join(spool_dir, name)
         if not os.path.isfile(path) or not name.endswith(".json"):
+            continue
+        if name.startswith("_") or name == "zcode-bridge-context.json":
             continue
         try:
             with open(path, "rb") as handle:
@@ -533,6 +590,29 @@ def ingest_receipts(spool_dir):
             "evidence": str(packet["evidence"]), "file": name,
             "sha256": _sha256_hex(data), "family": family,
         })
+    return records, reds
+
+
+def merge_ingest(spool_dir, records, reds):
+    """Re-sweep the spool top level and merge late-landing receipt
+    packets into the already-ingested records (fullrepair-20261213: the
+    pre-loop-only sweep was a timing sever -- a seat receipt that landed
+    while the loop ran never reached the adjudicator).  Idempotent by
+    content sha256; ingest reds are de-duplicated by (code, field,
+    human) so an unchanged junk file is not double-counted across
+    sweeps."""
+    late_records, late_reds = ingest_receipts(spool_dir)
+    known = set(record["sha256"] for record in records)
+    for record in late_records:
+        if record["sha256"] not in known:
+            records.append(record)
+            known.add(record["sha256"])
+    seen = set((red.code, red.field, red.human) for red in reds)
+    for red in late_reds:
+        key = (red.code, red.field, red.human)
+        if key not in seen:
+            reds.append(red)
+            seen.add(key)
     return records, reds
 
 
@@ -617,6 +697,12 @@ BRANCH_TABLE = (
      "anchor": "routing.jsonl:8"},
 )
 
+# The artifact gate map is a RECEIPT DISPLAY SURFACE (module docstring
+# stage 6, fullrepair-20261213).  Only its compile row is wired into the
+# loop, through the mechanical compile classification (gate_map_row
+# below); the other rows have no mechanical key on the plan gate shape
+# {name, cmd, expect_rc, capture_stderr} and are displayed, never
+# invented.
 GATE_MAP = (
     {"artifact": "compile faces (.v heavy build)",
      "gate_set": "compile measured first; leaf gates carry the "
@@ -636,6 +722,19 @@ GATE_MAP = (
      "gate_set": "Fraction exact arithmetic, one verifiable line",
      "atom": "RT-08", "anchor": "loop-contract s3.1"},
 )
+
+
+def gate_map_row(compile_classified):
+    """The loop-facing mechanical slice of GATE_MAP: a compile-
+    classified target carries the RT-02 row (the evidence-four
+    conjunction); anything else maps to no row (None) -- the remaining
+    rows are display-only, never guessed from a gate name."""
+    if not compile_classified:
+        return None
+    for row in GATE_MAP:
+        if row["atom"] == "RT-02":
+            return row
+    return None
 
 
 def match_branches(card_symptoms):
@@ -739,17 +838,23 @@ def run_loop(plan, spool_dir, journal, dry_run=False, max_rounds=ROUND_CAP):
     """The fix-until-green loop over the plan's gate set.
 
     Returns a dict: {green, rounds, targets:[...], valve, spiral_flags,
-    wall_family, reds, escalation}.  Every green verdict is proven by
+    wall_family, reds, escalation}.  Each target carries its GATE_MAP
+    atom under "gate_atom" (the RT-02 row for compile faces, None
+    otherwise).  Every green verdict is proven by
     ONE round's gate set on the same board state (cross-round stitching
     is forbidden)."""
     reds = []
     targets = []
     for p_index, phase in enumerate(plan["phases"]):
         for gate in phase.get("gates", []):
+            compiled = classify_target(gate)
+            map_row = gate_map_row(compiled)
             targets.append({"phase": phase["name"], "gate": gate,
                             "step_id": "%d.gate.%s"
                             % (p_index, _safe_name(gate["name"])),
-                            "compile": classify_target(gate),
+                            "compile": compiled,
+                            "gate_atom": map_row["atom"] if map_row
+                            else None,
                             "green": False, "rounds_run": 0,
                             "history": [], "wall_suspect": False})
     gates_dir = os.path.join(spool_dir, "gates")
@@ -902,10 +1007,15 @@ def run_loop(plan, spool_dir, journal, dry_run=False, max_rounds=ROUND_CAP):
 # --------------------------------------------------------------------------
 
 def run_prm_close(task_id, wave_id, domain, receipt_records, spool_dir,
-                  journal_dir, judge_hook=None, timeout_s=None):
+                  journal_dir, judge_hook=None, timeout_s=None,
+                  intake_reds=None):
     """Adjudicate the ingested receipts through prm_close.  Returns the
     result dict (status adjudicated|skipped-honest) or raises RunRed /
-    RunFault."""
+    RunFault.  intake_reds (the OR-C7-RECEIPT-* rows the sweeps raised)
+    ride into the context pre_state, so the adjudication input carries
+    the spool-intake state instead of the reds being silent
+    bookkeeping (fullrepair-20261213; pre_state lands verbatim in the
+    pack spec the blind judge sees, prm_close.build_pack_spec)."""
     receipts = []
     for record in receipt_records:
         path = os.path.join(spool_dir, record["file"])
@@ -914,11 +1024,18 @@ def run_prm_close(task_id, wave_id, domain, receipt_records, spool_dir,
                          "path": path, "header_lines": [1],
                          "note": "spool packet %s (%s)" % (record["file"],
                                                            record["family"])})
+    pre_state = None
+    if intake_reds:
+        pre_state = {"intake_reds": [{"code": red.code,
+                                      "field": red.field,
+                                      "human": red.human}
+                                     for red in intake_reds]}
     context = {
         "step_id": "%s.prm-close" % task_id,
         "wave_id": wave_id,
         "domain": domain,
         "receipts": receipts,
+        "pre_state": pre_state,
         "ledger": os.path.join(journal_dir,
                                "%s.prm-ledger.jsonl" % task_id),
         "journal": os.path.join(journal_dir,
@@ -1000,6 +1117,37 @@ def run_negative_battery(negatives_path, judge_hook, work_dir):
 # the run pipeline
 # --------------------------------------------------------------------------
 
+def prm_accepted(prm_result):
+    """The adjudicator-acceptance predicate (promotion law): status
+    "adjudicated" AND verdict != "not-admitted".  "pending" admits (no
+    false green was proven); a false-green not-admitted never does --
+    and therefore never greens a run (fullrepair-20261213: the run
+    verdict used to check the status alone, so an adjudicated
+    not-admitted close could exit GREEN)."""
+    return (prm_result.get("status") == "adjudicated"
+            and prm_result.get("verdict") != "not-admitted")
+
+
+def derive_verdict(loop_green, negative_hard_reds, prm_result, reds=(),
+                   dry_run=False):
+    """Single source of the run verdict: the receipt first line and the
+    exit code both consume THIS value, so they cannot disagree
+    (fullrepair-20261213: a dry run used to exit RED on the synthetic
+    loop while its receipt printed VERDICT=PLAN).
+
+    Dry run: PLAN on a clean close (zero red lines), RED otherwise --
+    planning only, nothing executed, nothing adjudicated.
+    Live run: GREEN iff the loop went green AND no seeded-negative
+    MATCH red AND the PRM close is adjudicated-and-accepted or an
+    honest skipped-honest."""
+    if dry_run:
+        return "PLAN" if not reds else "RED"
+    prm_ok = prm_accepted(prm_result) \
+        or prm_result.get("status") == "skipped-honest"
+    return "GREEN" if (loop_green and not negative_hard_reds
+                       and prm_ok) else "RED"
+
+
 RECEIPT_SECTIONS = (
     "## 1. Intake",
     "## 2. Plan and validation",
@@ -1022,6 +1170,15 @@ def run(task_card_path, index_path=None, ledger_path=None,
     reds = []
     card = planner.load_card(task_card_path)
     task_id = card["task_id"]
+    # loop gates re-run planner faces as subprocesses (check-atoms);
+    # since the machine-pinned default index was removed from
+    # task_intake/planner per path-law v0.6(3), such a subprocess
+    # resolves its corpus index through its documented env var.  Hand
+    # it the index THIS run was given by its caller -- the value is the
+    # caller's own --index (or the selftest fixture), never a
+    # machine-pinned path baked here.
+    if index_path:
+        os.environ["ROCWASH_PLANNER_INDEX"] = index_path
     journal_dir = journal_dir or JOURNAL_DIR
     spool_dir = spool_dir or os.path.join(SPOOL_ROOT, task_id)
     receipts_dir = receipts_dir or RECEIPTS_DIR
@@ -1037,6 +1194,11 @@ def run(task_card_path, index_path=None, ledger_path=None,
     sink = FeedbackSink(feedback_path)
 
     def settle(step_id, kind, content_obj, result_ref, verdict="pass"):
+        # the E1 seat convention (rwf_spec.py journal contract): a
+        # caller-namespaced --step-id prefixes every journal step_id of
+        # this run, so several runs can share one journal file
+        if step_id_prefix:
+            step_id = "%s.%s" % (step_id_prefix, step_id)
         digest = _sha256_hex(_canon(content_obj).encode("utf-8"))
         disposition, ref = book.settle(step_id, kind, digest, result_ref,
                                        verdict=verdict)
@@ -1110,9 +1272,43 @@ def run(task_card_path, index_path=None, ledger_path=None,
     # HOST-LAUNCHED ONLY: it renders one wrapper into the spool and
     # returns the path; launching that wrapper is the host's act.  A
     # dry-run plans the packets but does not consult the driver face.
+    # A wrapper already sitting at the spool top level for THIS wave is
+    # a settled spawn stage: the bridge never overwrites (a byte-
+    # different re-render is its PH-C9-WRAPPER-CONFLICT red,
+    # zcode_bridge.py:712-727), and template drift between waves makes
+    # even a same-packet re-render byte-different, so re-invoking the
+    # render on an existing wrapper can only die -- it broke every
+    # second entry into a wave (fullrepair-20261213).  The bridge's own
+    # rule is adopted: changed packets need a changed wave or an
+    # emptied spool.  The settled wrapper is sha-accounted in the
+    # journal row; the render face is not consulted again this run.
+    wrapper_path = os.path.join(spool_dir, "wrapper-%s%s"
+                                % (wave_id, SPAWN_WRAPPER_SUFFIX))
     spawn_info = {"driver_present": driver_present, "wrapper": None,
                   "summary": None}
-    if driver_present and not dry_run:
+    if driver_present and not dry_run and os.path.isfile(wrapper_path):
+        with open(wrapper_path, "rb") as handle:
+            wrapper_sha = _sha256_hex(handle.read())
+        spawn_info["wrapper"] = wrapper_path
+        spawn_info["summary"] = {
+            "wrapper": wrapper_path, "wrapper_sha256": wrapper_sha,
+            "wrapper_settled": True,
+            "note": "wrapper already sits at the spool top level for "
+                    "this wave; the spawn stage is settled (sha "
+                    "accounted) and the render face is not re-invoked "
+                    "(changed packets need a changed wave or an "
+                    "emptied spool)"}
+        sink.land(feedback_row(
+            "L0-mechanical", "worked",
+            "spawn stage settled on the preexisting wrapper (sha "
+            "accounted; render face not re-invoked)",
+            "wrapper=%s sha256=%s" % (wrapper_path, wrapper_sha[:12]),
+            "none", FACE + ".builtin", wave_id))
+        settle("0.spawn", "seat",
+               {"wave_id": wave_id, "wrapper": wrapper_path,
+                "wrapper_sha256": wrapper_sha},
+               "spawn#SETTLED")
+    elif driver_present and not dry_run:
         bridge_context = {
             "wave_id": wave_id,
             "wave_version": plan["wave"]["version"],
@@ -1121,7 +1317,7 @@ def run(task_card_path, index_path=None, ledger_path=None,
                       for ask in asks],
             "spool_dir": spool_dir,
         }
-        ctx_path = os.path.join(spool_dir, "zcode-bridge-context.json")
+        ctx_path = os.path.join(spool_dir, SPAWN_CONTEXT_NAME)
         with open(ctx_path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(bridge_context, ensure_ascii=False,
                                     indent=1) + "\n")
@@ -1156,8 +1352,13 @@ def run(task_card_path, index_path=None, ledger_path=None,
             "wrapper=%s" % wrapper_path, "none",
             FACE + ".builtin", wave_id))
         spawn_info["wrapper"] = wrapper_path
+        rendered_sha = None
+        if wrapper_path and os.path.isfile(wrapper_path):
+            with open(wrapper_path, "rb") as handle:
+                rendered_sha = _sha256_hex(handle.read())
         settle("0.spawn", "seat",
-               {"wave_id": wave_id, "wrapper": wrapper_path},
+               {"wave_id": wave_id, "wrapper": wrapper_path,
+                "wrapper_sha256": rendered_sha},
                "spawn#%s" % ("RENDERED" if wrapper_path else "NO-WRAPPER"))
     elif dry_run:
         spawn_info["summary"] = {"note": "dry-run: the driver face is "
@@ -1220,9 +1421,21 @@ def run(task_card_path, index_path=None, ledger_path=None,
                 negatives_path, judge_hook,
                 os.path.join(spool_dir, "negatives"))
             reds.extend(negative_hard_reds)
+        # stage 5b: re-sweep the spool top level just before PRM close
+        # (fullrepair-20261213: the pre-loop-only sweep was a timing
+        # sever -- seat receipts that landed while the loop ran never
+        # joined the adjudication).  Idempotent by content sha256.
+        receipt_records, reds = merge_ingest(spool_dir, receipt_records,
+                                             reds)
+        # the sweep intake reds (OR-C7-RECEIPT-*) are adjudication
+        # input, not silent bookkeeping: they ride the context
+        # pre_state into the pack spec the blind judge sees
+        intake_reds = [red for red in reds
+                       if red.code.startswith("OR-C7-RECEIPT-")]
         prm_result = run_prm_close(
             task_id, wave_id, plan["prm"]["domain"], receipt_records,
-            spool_dir, journal_dir, judge_hook=judge_hook)
+            spool_dir, journal_dir, judge_hook=judge_hook,
+            intake_reds=intake_reds)
         settle("prm.close", "prm",
                {"receipts": len(receipt_records),
                 "status": prm_result["status"],
@@ -1233,8 +1446,7 @@ def run(task_card_path, index_path=None, ledger_path=None,
 
     # promotion (sedimentation trigger; gap-born plans only)
     promotion = None
-    accepted = (prm_result.get("status") == "adjudicated"
-                and prm_result.get("verdict") != "not-admitted")
+    accepted = prm_accepted(prm_result)
     if loop["green"] and accepted and plan_status == "gap":
         skills = []
         gate1_skills = block.get("gate_1_skills")
@@ -1252,9 +1464,8 @@ def run(task_card_path, index_path=None, ledger_path=None,
 
     # receipt (markdown, eight sections)
     receipt_path = os.path.join(receipts_dir, "%s.receipt.md" % task_id)
-    verdict = "GREEN" if (loop["green"] and not negative_hard_reds
-                          and prm_result.get("status") in
-                          ("adjudicated", "skipped-honest")) else "RED"
+    verdict = derive_verdict(loop["green"], negative_hard_reds,
+                             prm_result, reds=reds, dry_run=dry_run)
     text = _render_receipt(
         card, task_id, intake_result, intake_disposition, issued, gate1,
         packets, driver_present, loop, receipt_records, prm_result,
@@ -1264,7 +1475,7 @@ def run(task_card_path, index_path=None, ledger_path=None,
         handle.write(text)
     settle("receipt", "receipt", {"task_id": task_id, "verdict": verdict},
            "receipt#%s" % verdict)
-    exit_code = RC_GREEN if verdict == "GREEN" else RC_RED
+    exit_code = RC_GREEN if verdict in ("GREEN", "PLAN") else RC_RED
     summary = {
         "task_id": task_id, "wave_id": wave_id, "plan_status": plan_status,
         "verdict": verdict, "loop": loop, "prm": prm_result,
@@ -1286,7 +1497,7 @@ def _render_receipt(card, task_id, intake_result, intake_disposition,
     lines = []
     lines.append("# orchestrated run receipt -- %s" % task_id)
     lines.append("")
-    lines.append("VERDICT=%s" % ("PLAN" if dry_run else verdict))
+    lines.append("VERDICT=%s" % verdict)
     lines.append("")
     lines.append("## 1. Intake")
     lines.append("")
@@ -1322,7 +1533,18 @@ def _render_receipt(card, task_id, intake_result, intake_disposition,
                     "NOT deployed; packets parked in spool/packets/ per "
                     "the carrier openness contract (an honest absence, "
                     "never a fabricated dispatch)"))
-    if spawn_info.get("wrapper"):
+    if spawn_info.get("wrapper") \
+            and (spawn_info.get("summary") or {}).get("wrapper_settled"):
+        lines.append("- spawn: wrapper settled at %s (preexisting for "
+                     "this wave, sha256 %s; sha-accounted, NOT "
+                     "re-rendered -- the bridge never overwrites and "
+                     "template drift would red PH-C9-WRAPPER-CONFLICT; "
+                     "the bridge face is HOST-LAUNCHED ONLY: launching "
+                     "it is the host's act; nothing was self-launched)"
+                     % (spawn_info["wrapper"],
+                        (spawn_info.get("summary") or {})
+                        .get("wrapper_sha256", "?")[:12]))
+    elif spawn_info.get("wrapper"):
         lines.append("- spawn: wrapper rendered at %s (the bridge face "
                      "is HOST-LAUNCHED ONLY: launching it is the host's "
                      "act; nothing was self-launched)"
@@ -1339,15 +1561,19 @@ def _render_receipt(card, task_id, intake_result, intake_disposition,
     lines.append("## 4. Fix-until-green loop")
     lines.append("")
     if loop.get("dry"):
-        lines.append("- dry-run: no gate executed (VERDICT=PLAN)")
+        lines.append("- dry-run: no gate executed; no carrier or PRM "
+                     "face consulted (verdict %s, single-sourced with "
+                     "the receipt first line and the exit code)"
+                     % verdict)
     else:
         lines.append("- green=%s rounds=%d cap=%d"
                      % (loop["green"], loop["rounds"], max_rounds))
         for target in loop["targets"]:
-            lines.append("- target %s (compile=%s): green=%s "
-                         "rounds_run=%d wall_suspect=%s"
+            lines.append("- target %s (compile=%s gate_atom=%s): "
+                         "green=%s rounds_run=%d wall_suspect=%s"
                          % (target["step_id"], target["compile"],
-                            target["green"], target["rounds_run"],
+                            target.get("gate_atom"), target["green"],
+                            target["rounds_run"],
                             target["wall_suspect"]))
         lines.append("- escalation valve fired: %s"
                      % loop["valve_fired"])
@@ -1387,7 +1613,9 @@ def _render_receipt(card, task_id, intake_result, intake_disposition,
     else:
         lines.append("- no branch row fired on the card symptoms "
                      "(mechanical equality match; RT-01..RT-08 scanned)")
-    lines.append("- artifact gate map: %s"
+    lines.append("- artifact gate map (receipt display surface; loop "
+                 "dynamics consume only the RT-02 compile row via "
+                 "gate_map_row): %s"
                  % ("; ".join("%s->%s" % (g["artifact"], g["atom"])
                               for g in GATE_MAP)))
     lines.append("")
@@ -1401,6 +1629,15 @@ def _render_receipt(card, task_id, intake_result, intake_disposition,
                         prm_result.get("verdict")))
     else:
         lines.append("- reason: %s" % prm_result.get("reason"))
+    intake_reds = [red for red in reds
+                   if red.code.startswith("OR-C7-RECEIPT-")]
+    if intake_reds:
+        lines.append("- spool intake reds (%d) carried into the "
+                     "adjudication input (context pre_state.intake_reds"
+                     ", verbatim in the pack spec): %s"
+                     % (len(intake_reds),
+                        "; ".join(red.code + " " + red.field
+                                  for red in intake_reds)))
     if negatives_path:
         lines.append("- seeded-negative point: armed (%d dispatcher-sealed "
                      "row(s) judged)" % len(negative_rows))
@@ -1571,7 +1808,29 @@ def run_selftest():
             "sediment": os.path.join(work, "sediment",
                                      "routing-sediment.jsonl"),
             "gaps": os.path.join(work, "gaps", "GAP-PLAN-registry.jsonl"),
+            "index": os.path.join(work, "index", "fixture-index.json"),
         }
+        # fixture corpus index (fullrepair-20261213: the machine-pinned
+        # default index was removed from task_intake/planner per path-law
+        # v0.6(3), so the selftest supplies its own; one routing record
+        # keeps the covered class covered and the gap class a gap)
+        os.makedirs(os.path.dirname(dirs["index"]), exist_ok=True)
+        with open(dirs["index"], "w", encoding="ascii", newline="\n") as fh:
+            fh.write(json.dumps({
+                "schema": "corpus-index/1", "built_at": "selftest-fixture",
+                "total_docs": 1,
+                "documents": [{"id": "RT-05", "category": "routing",
+                               "title": "PRM pack chain",
+                               "symptoms": ["\u56de\u6267\u600e\u4e48"
+                                            "\u7ec4\u5305",
+                                            "PRM \u5224\u7ea7\u600e\u4e48"
+                                            "\u6253"],
+                               "keywords": ["prm", "receipt"],
+                               "skills": [], "mcp_tools": [],
+                               "summary": "PRM five-point chain "
+                                          "pack->judge->release->score->"
+                                          "ledger"}],
+            }, ensure_ascii=True, sort_keys=True) + "\n")
 
         # o01 covered class end to end: intake GREEN, plan covered, both
         # validation gates green (gate 1 via the real subprocess), 16-key
@@ -1588,7 +1847,8 @@ def run_selftest():
                 "symptoms": ["\u56de\u6267\u600e\u4e48\u7ec4\u5305"],
             }, ensure_ascii=True))
         code, receipt_path, reds, summary = run(
-            card_cov_path, plans_dir=dirs["plans"], spool_dir=dirs["spool"],
+            card_cov_path, index_path=dirs["index"],
+            plans_dir=dirs["plans"], spool_dir=dirs["spool"],
             journal_dir=dirs["journal"], receipts_dir=dirs["receipts"],
             derivations_dir=dirs["derivations"],
             sediment_path=dirs["sediment"], gaps_path=dirs["gaps"])
@@ -1656,7 +1916,8 @@ def run_selftest():
                            '{"verdict": "INSUFFICIENT", "grade": "G3", '
                            '"confidence": "LOW"}')
         code2, receipt_path2, reds2, summary2 = run(
-            card_gap_path, plans_dir=os.path.join(work, "plans2"),
+            card_gap_path, index_path=dirs["index"],
+            plans_dir=os.path.join(work, "plans2"),
             spool_dir=spool2, journal_dir=journal2,
             receipts_dir=receipts2,
             derivations_dir=dirs["derivations"],
@@ -1839,6 +2100,164 @@ def run_selftest():
              % (loop4["green"], loop4["rounds"], json.dumps(ev)),
              "loop5 green=%s rounds=%d" % (loop5["green"], loop5["rounds"]),
              "reds=%s" % [r.line() for r in loop5["reds"]][:2]])
+
+        # o06 dry-run close: a clean dry run is verdict PLAN with exit
+        # RC_GREEN and the receipt first line prints the SAME verdict
+        # value (fullrepair-20261213: the old code exited rc=1 RED on
+        # the synthetic loop while the receipt printed VERDICT=PLAN);
+        # --step-id prefixes every journal row (E1 convention).
+        spool6 = os.path.join(work, "spool6")
+        journal6 = os.path.join(work, "journal6")
+        receipts6 = os.path.join(work, "receipts6")
+        plans6 = os.path.join(work, "plans6")
+        for directory in (spool6, journal6, receipts6, plans6):
+            os.makedirs(directory, exist_ok=True)
+        code6, receipt_path6, reds6, summary6 = run(
+            card_cov_path, index_path=dirs["index"],
+            plans_dir=plans6, spool_dir=spool6,
+            journal_dir=journal6, receipts_dir=receipts6,
+            derivations_dir=dirs["derivations"],
+            sediment_path=dirs["sediment"], gaps_path=dirs["gaps"],
+            dry_run=True, step_id_prefix="dry-demo")
+        with open(receipt_path6, "r", encoding="utf-8") as handle:
+            head6 = handle.read().splitlines()[:4]
+        jpath6 = os.path.join(journal6, "orch-cov-demo.orchestrator.jsonl")
+        jprefix6 = True
+        with open(jpath6, "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip() and not json.loads(line)["step_id"] \
+                        .startswith("dry-demo."):
+                    jprefix6 = False
+        ok &= _report(
+            "o06", "dry-run clean close: PLAN verdict, exit 0, receipt "
+            "first line same source, step-id prefix on every journal row", (
+                code6 == RC_GREEN and summary6["verdict"] == "PLAN"
+                and any(line == "VERDICT=PLAN" for line in head6)
+                and not reds6 and jprefix6
+                and summary6["spawn"]["wrapper"] is None),
+            "rc=0 + PLAN + VERDICT=PLAN first line + prefixed rows",
+            ["code=%d verdict=%s" % (code6, summary6["verdict"]),
+             "receipt_head=%s" % head6,
+             "reds=%s" % [r.line() for r in reds6]])
+
+        # o07 verdict single source: an adjudicated not-admitted close
+        # blocks GREEN (fullrepair-20261213: the old criterion checked
+        # the PRM status alone); pending admits; the loop and the
+        # seeded-negative reds still block; a dry run is PLAN when
+        # clean and RED when it produced red lines.
+        ok &= _report(
+            "o07", "derive_verdict vectors: not-admitted blocks GREEN, "
+            "pending admits, dry clean PLAN / dry red RED", (
+                derive_verdict(True, [], {"status": "adjudicated",
+                                          "verdict": "not-admitted"})
+                == "RED"
+                and derive_verdict(True, [], {"status": "adjudicated",
+                                              "verdict": "admitted"})
+                == "GREEN"
+                and derive_verdict(True, [], {"status": "adjudicated",
+                                              "verdict": "pending"})
+                == "GREEN"
+                and derive_verdict(True, [], {"status": "skipped-honest"})
+                == "GREEN"
+                and derive_verdict(False, [], {"status": "adjudicated",
+                                               "verdict": "admitted"})
+                == "RED"
+                and derive_verdict(True, [Red("OR-E-NEGATIVE-MATCH", "n",
+                                              "x")],
+                                   {"status": "adjudicated",
+                                    "verdict": "admitted"}) == "RED"
+                and derive_verdict(False, [], {}, reds=[],
+                                   dry_run=True) == "PLAN"
+                and derive_verdict(False, [], {},
+                                   reds=[Red("OR-C7-X", "f", "h")],
+                                   dry_run=True) == "RED"),
+            "8 vectors green/blocked exactly as derived",
+            ["not-admitted->%s" % derive_verdict(
+                True, [], {"status": "adjudicated",
+                           "verdict": "not-admitted"}),
+             "dry-red->%s" % derive_verdict(False, [], {},
+                                            reds=[Red("X", "f", "h")],
+                                            dry_run=True)])
+
+        # o08 ingest: the `_` namespace and the legacy literal context
+        # name are exempt (the read_spool family, zcode_bridge.py:445);
+        # genuine junk stays a red and is counted once across sweeps; a
+        # late-landing packet joins through merge_ingest (idempotent by
+        # content sha256).
+        spool8 = os.path.join(work, "spool8")
+        os.makedirs(spool8, exist_ok=True)
+        with open(os.path.join(spool8, "a.receipt.json"), "w",
+                  encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps({"seat": "a", "state": "PASS",
+                                     "evidence": "first"}))
+        for junk in ("_zcode-bridge-context.json",
+                     "zcode-bridge-context.json"):
+            with open(os.path.join(spool8, junk), "w",
+                      encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps({"wave_id": "x", "seats": []}))
+        with open(os.path.join(spool8, "junk.json"), "w",
+                  encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps({"nope": True}))
+        recs8, reds8 = ingest_receipts(spool8)
+        with open(os.path.join(spool8, "b.receipt.json"), "w",
+                  encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps({"seat": "b", "state": "PASS",
+                                     "evidence": "late landing"}))
+        recs8, reds8 = merge_ingest(spool8, recs8, reds8)
+        recs8, reds8 = merge_ingest(spool8, recs8, reds8)
+        ok &= _report(
+            "o08", "ingest exemptions + late merge: _/legacy exempt, "
+            "junk red once, late packet joins, re-sweep idempotent", (
+                len(recs8) == 2
+                and [r["file"] for r in recs8] == ["a.receipt.json",
+                                                   "b.receipt.json"]
+                and len(reds8) == 1
+                and reds8[0].code == "OR-C7-RECEIPT-SHAPE"
+                and reds8[0].field == "spool.junk.json"),
+            "2 records + exactly one junk.json shape red",
+            ["records=%s" % [r["file"] for r in recs8],
+             "reds=%s" % [r.line() for r in reds8]])
+
+        # o09 second entry: the first live run renders the wrapper
+        # through the real bridge face; the second run on the same
+        # spool settles the spawn stage on the preexisting wrapper
+        # (sha-accounted) and stays green -- fullrepair-20261213: the
+        # old code re-invoked the render, which can only die on
+        # OR-E-SPAWN-RED (the bridge's PH-C9-WRAPPER-CONFLICT, it never
+        # overwrites), breaking every second entry into a wave.
+        spool9 = os.path.join(work, "spool9")
+        journal9 = os.path.join(work, "journal9")
+        receipts9 = os.path.join(work, "receipts9")
+        for directory in (spool9, journal9, receipts9):
+            os.makedirs(directory, exist_ok=True)
+        code9a, _rp9a, reds9a, sum9a = run(
+            card_cov_path, index_path=dirs["index"],
+            plans_dir=os.path.join(work, "plans9"),
+            spool_dir=spool9, journal_dir=journal9,
+            receipts_dir=receipts9, derivations_dir=dirs["derivations"],
+            sediment_path=dirs["sediment"], gaps_path=dirs["gaps"])
+        code9b, _rp9b, reds9b, sum9b = run(
+            card_cov_path, index_path=dirs["index"],
+            plans_dir=os.path.join(work, "plans9"),
+            spool_dir=spool9, journal_dir=journal9,
+            receipts_dir=receipts9, derivations_dir=dirs["derivations"],
+            sediment_path=dirs["sediment"], gaps_path=dirs["gaps"])
+        sum9a_spawn = sum9a["spawn"]["summary"] or {}
+        sum9b_spawn = sum9b["spawn"]["summary"] or {}
+        ok &= _report(
+            "o09", "second entry: preexisting wrapper settles by sha, "
+            "render face not re-invoked, run stays green", (
+                code9a == RC_GREEN and code9b == RC_GREEN
+                and sum9a_spawn.get("wrapper_settled") is not True
+                and sum9b_spawn.get("wrapper_settled") is True
+                and not any("OR-E-SPAWN-RED" in r.line()
+                            for r in reds9b)),
+            "run1 rendered + run2 settled, both green, no SPAWN-RED",
+            ["code_a=%d code_b=%d" % (code9a, code9b),
+             "spawn_b=%s" % json.dumps({k: sum9b_spawn.get(k)
+                                        for k in ("wrapper_settled",
+                                                  "wrapper_sha256")}),
+             "reds_b=%s" % [r.line() for r in reds9b][:3]])
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

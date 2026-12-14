@@ -1,0 +1,69 @@
+{
+ "seat": "E6-orchestrator",
+ "wave": "fullrepair-20261213",
+ "date": "2026-12-14",
+ "files_owned": [
+  "engine/orchestrator/rwf_orchestrator.py",
+  "engine/spool/cutover-posvec-1（wrapper 归档面）",
+  "docs/push-gate-distributed.md"
+ ],
+ "fixed": [
+  "【修1·最高危】rwf_orchestrator.py:1120-1129 新增 prm_accepted()（status==adjudicated 且 verdict!=not-admitted，:1236-1237 判据提为单一谓词）＋:1467 verdict 改走 derive_verdict()——not-admitted/false-green 路径从此阻断绿判；PluginRed 路径本就经 RunRed→RC_RED（实测 prm_close.py:917 not-admitted 由 false_green=1 机械产生，status 仍 adjudicated，旧判据 ：1255-1257 只查 status 故放行）",
+  "【修5·同源化】rwf_orchestrator.py:1131-1149 新增 derive_verdict()：verdict 单一来源，receipt 首行 :1500 直接印同一变量、exit_code :1478 = RC_GREEN iff verdict∈{GREEN,PLAN}——dry 干净收场 rc0+VERDICT=PLAN（旧码 :1166-1176 loop 恒 green=False→恒 exit1 但 receipt 印 PLAN 的矛盾消除）；dry 有红行则 RED rc1 fail-loud；docstring Exit codes 节同步改写",
+  "【修2·时序断头】rwf_orchestrator.py:596-618 新增 merge_ingest()（幂等按 content sha256；ingest 红按 (code,field,human) 去重）；:1425-1428 PRM close 前再扫 spool 顶层——本轮落地 seat 回执从此入裁（旧码仅 loop 前一次过 :1178-1181）",
+  "【修3·自产污染】三件套：(a) rwf_orchestrator.py:204-211 SPAWN_CONTEXT_NAME='_zcode-bridge-context.json'（:1301 写盘用 `_` 前缀＝read_spool 同族 bookkeeping 命名空间）；(b) :545-558 ingest_receipts 补豁免——`_` 前缀 json＋legacy 字面名 zcode-bridge-context.json 跳过（同族判据=zcode_bridge.py:445），真 junk 仍红不静默；(c) :1000-1023 run_prm_close 新参 intake_reds→context['pre_state']['intake_reds']（:1429-1438 接线）——OR-C7-RECEIPT-* 红由纯记账变为裁决输入（pre_state 逐字入 pack spec，prm_close.build_pack_spec 消费）；在盘证据：5 份历史回执均含 'RED OR-C7-RECEIPT-SHAPE field=spool.zcode-bridge-context.json'（demo-covered/demo-gap/demo-rt05/demo-wave-vis/cutover-posvec-1.receipt.md）",
+  "【修4·二次进场】rwf_orchestrator.py:1263-1307 stage 4b：wrapper-<wave>.dwf.ts 已在 spool 顶层即视为 settled spawn stage——sha 账入 journal（0.spawn 行含 wrapper_sha256，fresh/settled 两分支同内容形保证重放幂等）＋feedback row＋不再调渲染面；依据=zcode_bridge.py:712-727 从不覆写（字节异即 PH-C9-WRAPPER-CONFLICT 红）＋桥自 contract 'changed packets need a changed wave or an emptied spool'；漂移实证：spool wrapper :183-186/:209 旧模板形 vs templates/wrapper-template.dwf.ts 现行形（battery-3 直证）；receipt :1518-1531 settled/render 分行展示；归档面处置＝不归档不删除（该 wrapper 已 host-launch 且 seat PASS 落账），新增 engine/spool/cutover-posvec-1/_wrapper-settled.md 记录 settled 契约＋legacy zcode-bridge-context.json 改名 _zcode-bridge-context.json 对齐 `_` 约定",
+  "【修6·GATE_MAP】rwf_orchestrator.py:727-742 gate_map_row()＝GATE_MAP 唯一机械切片（compile 分类→RT-02 行），run_loop target 建 :853-856 记 gate_atom、receipt §4 逐 target 展示 atom、§6 display-surface 措辞诚实化；module docstring stage 6 由'gate map classifies each loop target'降级为'receipt display surface（loop 仅消费 compile 切片）'——其余 RT-01/05/07/08 行无机械键、不发明语义",
+  "【修6·step-id】rwf_orchestrator.py:1198-1202 settle wrapper 落实 E1 约定（rwf_spec.py:142-158 journal contract）：--step-id 前缀所有 journal step_id（'ID.0.intake'…）支持多 run 共享一 journal；--journal 无 --step-id 维持 rc2 FAULT OR-C7-JOURNAL-STEPID（CLI 实测）；docstring Commands 节成文",
+  "【修6·docs】docs/push-gate-distributed.md 新增 §13 Honest drift：13.1 API 推岸路径当前豁免闸（gate=adopt-in、无 server hook、非调用 claim/verify 的 push 全在闸外）；13.2 claim(new_sha) 契约候 v0.6.1（实测 cmd_claim 对 live own claim 走 renewal 携新 head＝未成文的静默 rebind 形，verify --head 失败保住不变量；v0.6.1 前正门仍=release+re-claim）",
+  "【电池内生 bug·顺带修】rwf_orchestrator.py:330-338 Journal.settle 回放判据 '#REDS in ref' 漏本驱动自写 '#RED' 形（rwf_spec 约定是 #REDS=<n>）→ 红结算行回放被误读 pass、同内容红重放误炸 OR-C9-REPLAY-DIVERGE——o09 向量咬出，判据改 '#REDS in ref or ref.endswith(#RED)'",
+  "【邻座路径律联动·面内接线】rwf_orchestrator.py:1176-1181 run() 将 caller 传入的 index_path 交 gate 子进程 env ROCWASH_PLANNER_INDEX（planner.check-atoms 子进程解析链 --index>env；机钉默认被路径律 v0.6③ 移除后 planner 发射的 loop gate argv 不带 --index，env 交接=编排核职责内最小缝；值恒来自 caller 非机钉）"
+ ],
+ "deferred": [
+  {
+   "what": "planner.py:488-495 发射的 loop gate argv（check-atoms）不含 --index， standalone 跑必 PL-C7-INDEX-UNCONFIGURED",
+   "why": "engine/orchestrator/planner.py 非我所有权；已用面内 env 交接（ROCWASH_PLANNER_INDEX）闭合编排通路，selftest 全绿；argv 侧补 --index 归 planner owner，仅登记不越界"
+  },
+  {
+   "what": "engine/spool/cutover-posvec-1/card-cutover-posvec-1.json 在 spool 顶层，重扫波必吃 OR-C7-RECEIPT-SHAPE 红（该波历史回执 :50 已见）",
+   "why": "dispatcher 落位物非编排核自产；挪动可能断重发射链路（consumer 未知）；修后该红已汇入 PRM 裁决输入（pre_state.intake_reds）＝诚实可见非静默，不再是无主记账"
+  }
+ ],
+ "battery": [
+  {
+   "cmd": "python -I engine/orchestrator/rwf_orchestrator.py selftest（全量·修后·含新向量 o01-o09）",
+   "rc": 0,
+   "note": "9/9 PASS：o01 covered 端到端/o02 gap+SED-PLAN-1/o03 cap+valve/o04 seeded negatives/o05 evidence-four＋新增 o06 dry PLAN rc0+首行同源+prefix 行/o07 derive_verdict 8 向量（not-admitted 阻断）/o08 豁免+late merge+幂等/o09 二次进场 settled 绿；终跑（共享盘即时态·写回执前）再 rc=0"
+  },
+  {
+   "cmd": "python -I $TEMP/e6_battery_dryrun.py（demo dry-run 电池·demo/card-covered.json+step_id_prefix='e6-demo-dry'·全输出 pin 临时盘）",
+   "rc": 0,
+   "note": "exit_code=0·verdict=PLAN·receipt 第3行 VERDICT=PLAN 同源·red_count=0·5 journal 行全带 e6-demo-dry. 前缀"
+  },
+  {
+   "cmd": "python -I rwf_orchestrator.py run --task-card $TEMP/e6_cli_battery/card.json --index ... --dry-run --journal $TEMP/j.jsonl --step-id cli-demo（CLI 面）",
+   "rc": 0,
+   "note": "receipt=engine/orchestrator/receipts/e6-dry-cli-demo.receipt.md 首行 VERDICT=PLAN·尾行 'PLAN rwf_orchestrator run'·5 行 journal 全 cli-demo. 前缀"
+  },
+  {
+   "cmd": "同上 CLI 但 --journal 无 --step-id（反例）",
+   "rc": 2,
+   "note": "FAULT OR-C7-JOURNAL-STEPID field=--step-id :: --journal requires --step-id"
+  },
+  {
+   "cmd": "python -I $TEMP/e6_battery_conflict.py（bridge 层冲突实证：cutover 旧模板形 wrapper 拷入 temp spool＋现行模板 spawn）",
+   "rc": 0,
+   "note": "spawn-onto-drifted：path=None·reds=[PH-C9-WRAPPER-CONFLICT]·在盘字节未被触碰（unchanged=True）＝修4 挡掉的死亡形；对照组 clean spool written=True 0 red·同内容重渲染 preexisting=True 0 red"
+  },
+  {
+   "cmd": "修前基线：python -I engine/orchestrator/rwf_orchestrator.py selftest（修前自跑）",
+   "rc": 1,
+   "note": "死因链：邻居 task_intake.py 当时 ascii 编码炸损（SyntaxError·他席在飞·后由该席自修复）→ 我席修复期间解除；另一处：机钉默认 index 被移除后 o01 系向量须显式 index——selftest 自建 fixture index 解决（面内）"
+  }
+ ],
+ "blockers": [
+  "【他席在飞·如实登记非 E6 面】engine/carriers/zcode_bridge.py(+438)/engine/templates/wrapper-template.dwf.ts(±24)/engine/orchestrator/planner.py(+85)/engine/plugins/task_intake.py+task_ledger.py 均带他席未提交大改（git status 可见）——我的全部电池对这些在飞态实测通过（selftest 9/9×2 轮·冲突实证·CLI 双例）；若波尾收口序中 planner 环境变量名或 bridge spawn 契约再变，本席 env 交接字面 'ROCWASH_PLANNER_INDEX'（rwf_orchestrator.py:1181）与 SPAWN_WRAPPER_SUFFIX '.dwf.ts'（:204）需对应席同步",
+  "【历史回执不可复跑基线·如实登记】修前 dry-run 'rc1+VERDICT=PLAN 矛盾' 与 '每轮 context shape 红' 无法在本席修后复现取 rc——修前证据＝代码直读（旧 :1166-1176/:1255-1267/:1289）＋在盘 5 份历史回执的 OR-C7-RECEIPT-SHAPE 行（引证见 fixed[修3]）＋修前 selftest rc=1（死于当时邻居炸损，非我面缺陷）；修后形为 o06/demo/CLI 三电池实测"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E6.json"
+}

@@ -1,0 +1,51 @@
+{
+  "seat": "E5-skill-query",
+  "files_owned": [
+    "D:/ComplexAnalysis/rocqwash/tools/skill_query.py",
+    "D:/ComplexAnalysis/rocqwash/docs/frozen-head-v2.md"
+  ],
+  "owned_files_md5_post": {
+    "tools/skill_query.py": "20d52385608c87a746b6c6f6580b82cd",
+    "docs/frozen-head-v2.md": "9ba2d007c550c73ea4d2e98ece51910b"
+  },
+  "fixed": [
+    "tools/skill_query.py:617-636 [修复1] V2 全咬：遍历每技能全部 query_examples（59 条·逐条向量 V2 <sid>#<i>）·判据 want ⊆ got（旧 :575 只测 qex[0]、:579 半咬 got∩want≠∅ 即过）·detail 增 want-miss 名单 fail-loud",
+    "tools/skill_query.py:413-422 [修复2] --lines<1 闸：lines_cap<1 → USAGE-FAULT rc2（0/negative 原直通：body[:0]=[] 零行·body[:-n] 削尾·皆静默）；cap>8 CAP-EXCEEDED rc6 原样保留",
+    "tools/skill_query.py:963-967 [修复3a] 删除不可达死分叉（旧 :763-764：顶层 --selftest 已于 :749 捕获·not-cmd 卫哨后 args.cmd 必为四子命令之一·getattr(args,'selftest') 必 False）·子命令形电池复跑证未破坏",
+    "tools/skill_query.py:704-748 [修复3b] V7 轮询全部 13 家（旧 :670-687 只测 order[0] 一家）：13 份 md5 污染副本逐一 probe·全 MANIFEST-STALE → V7 MANIFEST-STALE-never-served-x13 绿",
+    "tools/skill_query.py:99-105 [修复4a] _REPO_ROOT realpath 替换（旧 :94-95 abspath 非 realpath·符号链接 checkout 会留别名路径错过正典树）",
+    "tools/skill_query.py:156-182 [修复4b] source_path_of 重写：解析顺序仓根先行·cwd 单次回退·总缺失返回仓根候选（ServeCache 打 SOURCE-MISSING·detail 带仓根候选·cwd 无关形）；绝对钉 realpath 归一（悬空绝对钉与悬空相对钉同样 SOURCE-MISSING fail-loud·禁零向量静默）",
+    "tools/skill_query.py:752-790 [修复4c] V9 SOURCE-MISSING 向量：相对钉 docs/skill-sources/no-such-dir-xq72/SKILL.md 双缺失（仓根+cwd）→ typed SOURCE-MISSING·断言 detail.source==realpath(仓根,钉) 证仓根候选形",
+    "tools/skill_query.py:792-838 [修复4d] V10 绝对钉双向量：悬空绝对钉（平台中立 tempfile 推导·无机钉字面）→ SOURCE-MISSING rc5；真件字节副本绝对钉 → 照常服务且 source_md5==manifest pin 咬合",
+    "tools/skill_query.py:841-901 [修复5b] V11 frozen-head S 锚行与仓内副本逐行咬合向量：FH2 块 13 条 S 行逐条机检——skill 在加载名册且唯一·行/区间越界=红·单钉空行=红（区间钉含空分隔行属设计内白名单）·Keys 行须钉仓内形 skills=docs/skill-sources/<id>/SKILL.md",
+    "tools/skill_query.py:555-560 [修复·额外·诚实面] _check 标签诚实化：失败向量此前恒印 \"PASS name :: detail\"（与自身 detail 矛盾·账面相抵形）→ PASS/FAIL 随判定翻转",
+    "tools/skill_query.py:20-27,40-43,46-53,560-594 [doc 同步] 模块 docstring：解析顺序/lines<1 闸/rc5 含 SOURCE-MISSING/selftest V2 全咬＋V9-V11 条目",
+    "docs/frozen-head-v2.md:11 [修复5a] Keys 行 skills 锚 C:/Users/Live/.zcode/skills/<id>/SKILL.md → docs/skill-sources/<id>/SKILL.md（90fac64 已立仓内正典）·块内 C:/Users 残留归零",
+    "docs/frozen-head-v2.md:38,57-59,70 [修复5c] §2/§3 账目随 Keys 行重测同步：Keys 行 162→153 chars（40.5/46.3→38.2/43.7 tok）·块合计 6,995→6,986 chars（1,748.8/1,998.6→1,746.5/1,996.0 tok·双界余 @4.0 253.5·@3.5 4.0）·trim 史增 20261214 E5 波条目·§3 增第 8 条实跑记录（6,986·ascii_only=True·C:/Users 残留=False·S 锚 13/13 咬合仓内副本）"
+  ],
+  "deferred": [
+    {
+      "what": "修复1治愈闸「修后全 PASS 才算治愈」未达成：V2 全咬下 6/59 curated 例红·根因全在 manifest 面（docs/skill-manifests/*.json 非本席写域）——按工单 fail-loud 登记为 manifest 面缺陷·禁凑不降杠",
+      "why": "六例期望节在文档化检索契约（CJK 字符覆盖率≥0.5 杠·tools/skill_query.py:268-271）下不可达·机器实测最佳层覆盖（python -I 逐层 frac）：(1) cw-deep-mining.json query_examples[0] q='以前判过墙现在基建变强了还作数吗' expect s02 frac=0.375<0.5（s01=0.562 已咬·半咬形）；(2) cw-deep-mining.json [3] q='墙判词还有效吗' expect s04 frac=0.286<0.5（s02=0.714 已咬·半咬形）；(3) cw-paper-sop.json [0] q='论文语句能不能自己改写' expect s04 frac=0.200<0.5（s02=1.000 已咬·半咬形）；(4) cw-paper-sop.json [1] q='审稿意见怎么分级怎么收口' expect s09 frac=0.400<0.5（s05=1.000 已咬·半咬形）；(5) cw-paper-sop.json [2] q='文献查无证据怎么写' expect s06 frac=0.444<0.5（全灭形·且 expect 漏 s02——其 curated symptom '查无证据怎么写' 全字面命中·got 现含 s02·期望面自身不完整）；(6) cw-wf-dispatch.json [2] q='席位第一步不动光规划怎么防' expect s05 frac=0.308<0.5（got=[] 零命中·全灭形）。与工单预记 2 全灭 4 半咬形态吻合。降杠至 ≤0.2 才能凑绿＝噪声机＋凑·诚实律禁。manifest 席重curate 该 6 例（改 expect 为可达集或改 q 措辞）后本席 selftest 即自愈 rc0·无需再改 E5 面。"
+    }
+  ],
+  "battery": [
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py --selftest （修复前基线·旧半咬法）", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py --selftest （修复后·repo cwd）", "rc": 8},
+    {"cmd": "cd D:/ComplexAnalysis && python -I D:/ComplexAnalysis/rocqwash/tools/skill_query.py --selftest （陌生 cwd）", "rc": 8},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py selftest （子命令形·死分叉删除后复跑）", "rc": 8},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-wf-dispatch --q 铸包七步 --lines 0", "rc": 2},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-wf-dispatch --q 铸包七步 --lines -3", "rc": 2},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-wf-dispatch --q 铸包七步 --lines 9", "rc": 6},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-wf-dispatch --q 铸包七步 --lines 1", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py batch --spec '{\"queries\":[{\"skill_id\":\"cw-wf-dispatch\",\"q\":\"铸包七步\",\"lines\":0}]}'", "rc": 2}
+  ],
+  "battery_note": "工单电池期望 rc0；实跑 rc8＝6 条 V2 manifest 面缺陷例如实红（逐条见 deferred·fail-loud 登记禁相抵）。修复后电池 87 向量＝81 PASS / 6 FAIL；陌生 cwd 跑 81 PASS / 6 FAIL 且向量面与 repo cwd 跑逐字 diff 一致（cwd 无关性证·修复4 仓根先行正效）。电池 rc8 的 6 红全数在 manifest 数据面·E5 代码面零红。",
+  "blockers": [
+    "交波主裁决：6 条 query_examples manifest 面缺陷（docs/skill-manifests/cw-deep-mining.json [0][3]·cw-paper-sop.json [0][1][2]·cw-wf-dispatch.json [2]）归 manifest 席改——证据与改法建议见 deferred[0]；改毕 E5 面 selftest 即 rc0。",
+    "共享工作树并发观察（非本席动作·如实上报防对撞）：本席基线跑→终电池之间 cw-ci-sop / cw-dispatch-protocol / rocqwash-net-ops 三家 source+manifest md5 同步变更（4af240ec→ba3adc7b / 760ba46d→c32a1a78 / 9c67b018→a5e933eb）·V1 roster/V3 verbatim 全绿证同步一致·该三家与本席 6 缺陷例无交集——似另一席波内正典化中·提请波主知悉。",
+    "工单-盘面数字差如实记：工单称 54 curated 例·实测 59（python -I 逐 manifest 计 query_examples：6+5+5+4+3+3+4+3+6+5+6+4+5=59）·2 全灭 4 半咬形态与工单吻合·仅总数差。",
+    "frozen-head-v2.md 工单锚行号勘误：工单称 Keys 行 :8·盘面实际 :11（:8 为 §1 标题行）·已按实际行改。"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E5.json"
+}

@@ -1,0 +1,51 @@
+{
+ "seat": "E12-design",
+ "wave": "fullrepair-20261213",
+ "date": "2026-12-14",
+ "files_owned": [
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md",
+  "docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md"
+ ],
+ "fixed": [
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md:30-100 — 工单丁1 三实害判例全锚新铸：Case A :35 EOL翻搅＝91ba993 commit 逐字引注（API push 绕过 autocrlf 存 CRLF blob→全文件翻搅）＋docs/exp-ledger.jsonl:908 Windows EOL 同族坑；Case B :54 暂存混交＝本席本会话实跑 git status --short 活快照（12 M＋约20 ??·四类主人同栖一树一index）＋docs/fullrepair-20261213/receipts/E9.json blockers[1] 他席在飞改写互证；Case C :84 脏树 harvest＝30eaf61 commit message 自述（10 并行席未提交面卷入 fitness delta error -855 warn +367）对照 --stat 单文件+90 判非归因污染；每案带受害机制与治愈条款映射",
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md:102-156 — 每 lane 独立 worktree 纪律五小节：布局命名（:104 <stream-root>/wt/<lane> 派生形·禁机钉绝对路径＝工单律 v0.6③·424b61b 判例引注）、创建命令形（:115）、三隔离事实对三判例映射表（:126 每 worktree 独立 index/HEAD·对象库共享）、四边界（:137 本席只写自家 worktree·主检出归波主·跨 lane 读走 git show 提交对象）、:148 现行 5 worktree ad-hoc 实践（git worktree list 实测·EXP-20261213-0015 skillmerge wt count_guard 判例）收编为规约",
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md:157-211 — 推岸闸 v2 spec addendum：claim ref 改 rwf-push-claim/<lane>.wt<id>（:163·点号合法留在锁定 charset 内·holder-order 扫描 rwf-push-claim/* 不变）、claim-object 消息恰增一键 worktree:（:174）、语义＝identity-not-exclusivity（:189·双 worktree 同 lane 走派生 lane id·引 push-gate-distributed.md:164-165）、v1/v2 兼容缺键 fail-loud rc4 族（:197）、注册 fragment（:203·行内引注形）",
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md:213-239 — 收口合并序七步：①电池 lane 树内绿（工单律 v0.6②）②harvest-set inspection（git -C <stream-root>/wt/<lane> status --porcelain 只许本席面·即 Case C 规则机械化）③pathspec-limited commit（1daf6ee 判例）④gate claim/verify/push/release（v2 键·head 绑定）⑤波主按 (ts,lane) 确定序合并（与 gate holder order 同构）⑥append-only 台账只走 append-union（contrib-isolation §4 再生规则推广·JSONL 追加补 newline=\"\\n\"）⑦worktree remove/prune 拆除并记录",
+  "docs/fullrepair-20261213/designs/worktree-isolation-v1.md:241-259,:263-277,:280-290 — lane 级 EOL 纪律三条（LF 正典=91ba993 判定·EOL-only 全文件 diff 即停即 blocker·推送全走闸）＋git-native 自检 c1-c5 表（:253）＋采纳条款 1-10（:263·与 rwf-fanout-primitive-v1 组合条款在第10条 :277）＋与非目标关系（:280）",
+  "docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md:31-77 — 工单丁4 1.4r1 判例全锚：判席群＝23 包×8 判席（7×3＋j8×2·coverage_note :70 诚实算术）·casting 由 round-4 rerun orchestrator 席封于 cast time（judge-assignment.json:90）· Effort 台账行 actor=主控席·rocqwash-1.4r1-wave（EXP-20261213-0022·docs/exp-ledger.jsonl:903）·派发受理席为 fork 会话（:891）·三席 MCP 断连由主控代记（记账候补代记·:899-901）；架构缺口四条精确化（:50 不可从工单重现/join 系宿主约定/身份事后自declared/盲判法靠宿主承诺）＋保留面清单（:68 封存 manifest·glob 机械枚举·诚实覆盖算术·read/forbidden set·盲判法数据化）",
+  "docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md:78-125 — 两形一选规则（:78·混用须 amendment 行）＋甲·声明形：fanout 块 schema（:92 九键 role/seats/items/per_seat/join/blind/worktree/receipt·worktree:true 拉入 worktree-isolation-v1）＋引擎契约（:110 glob 枚举/显式映射优先/不确定整除时余数入一名席并记录＝round-4 规则/同块同 items⇒同 roster 确定性声明）＋修正规则（:121 禁静默重铸）",
+  "docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md:127-152 — 乙·host 协作形六需求（当日引擎可执行）：封存 manifest schema 十键 generalize judge-assignment.json（:129 邻近行）·items glob 机械枚举禁手抄（judge-assignment.json:3 法推广）·每反馈行 seat 字段与 actor 分立（ZT32 裁定③·EXP-20261213-0022）·代记仅限断连席且必须点名原席与因由（:899-901 行成规 Codify）·join 收口机械重算 bijection＋metrics 形（prm-calibration-ledger.jsonl:36）·fanout 事实落 ledger 禁宿主记忆",
+  "docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md:154-210 — 席身份与回执/join 行字段形（:154·<wave>.<role><n> 语法·legacy j1..j8 由 manifest 映射·身份源=manifest 非字符串形）·worktree-isolation-v1 组合（:165 写面席走 worktree lane·只读判席以 read/forbidden set 为界＝写隔离靠 worktree 读隔离靠 read set 两卷零重叠）·诚实 deferred 四条（:174·声明形未实现前甲形不可采纳·当波只可乙形）·机械自检 f1-f5（:188 manifest schema/glob bijection/roster 校验/代记点名/join coverage 重算）·采纳条款（:201）",
+  "电池咬合治差一自记：doc1 L222 git 旗标 --porcelain 被 doc_lint 就近 tier-2 启发式误归属 cw.sh 路由 audit（标题裸词 Harvest-set audit 撞路由名·与 E9 fixed[2] 行内英文词撞路由同族）——标题改 Harvest-set inspection（cw.sh 无此路由·命令逐字未动）后该 drift 行消除，doc_lint drift_total 3→2·余 2 条全属他席面"
+ ],
+ "deferred": [
+  {
+   "what": "push-gate-distributed-v2 引擎面实现（worktree: 锁键落进 engine/plugins/push_gate_distributed.py）",
+   "why": "工单丁1 scope＝纯设计卷（零引擎代码）：spec 已成文 worktree-isolation-v1.md:157-211（含 v1/v2 兼容 :197 与注册 fragment :203）；该 .py 是他席未跟踪在飞面（E9 回执同证），落权不在 E12"
+  },
+  {
+   "what": "扇出声明形（甲）引擎 runner 实现",
+   "why": "工单丁4 scope＝零引擎代码：rwf-fanout-primitive-v1.md:110 契约仅为 spec；:174 已诚实登记「实现前甲形不可被任何 work stream 采纳·当波 fanout 只可走乙形」——非修不了，是本波 scope 明令不做，禁凑"
+  },
+  {
+   "what": "机械 read-set 强制（事后核查席只读了 read set）/ agent 组调度配额 / 跨 effort 席复用",
+   "why": "non-goals·rwf doc §7.2-7.4 登记为范围外；read-set 目前只做到「下发＋留痕」（§4.1），强制需本波 scope 外的工具面"
+  }
+ ],
+ "battery": [
+  {"cmd": "python -I tools/norm_lint.py --selftest", "rc": 0, "note": "仪器自检先于测件：13 faces 全 PASS（先证 norm_lint 本体再扫自席件）"},
+  {"cmd": "python -I tools/norm_lint.py --file docs/fullrepair-20261213/designs/worktree-isolation-v1.md --jargon-map docs/jargon-to-standard-mapping-v1.md", "rc": 0, "note": "终态 error=0 warn=0 cjk_ratio=0；首跑基线 error=49 warn=8（49 jargon＝seat→agent/wave→work stream 映射表规范词面·6 日期戳·header budget·1 CJK）→按 jargon-to-standard-mapping-v1.md:32/:174/:175 与反引号引注豁免规（norm_lint.py:77,276-292 RE_BACKTICK 掩码·:105 forbidden=warn）改写→0/0"},
+  {"cmd": "python -I tools/norm_lint.py --file docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md --jargon-map docs/jargon-to-standard-mapping-v1.md", "rc": 0, "note": "终态 error=0 warn=0 cjk_ratio=0；重写后首跑 error=4 warn=1（dispatch 叙述义→route ×3·wave 所有格 ×1·header 34 行超 30）→:178 映射 cured＋头部压缩→0/0"},
+  {"cmd": "python -I C:/Users/Live/AppData/Local/Temp/e12_battery.py docs/fullrepair-20261213/designs", "rc": 0, "note": "结构电池 31/31 PASS（脚本落临时目录·仓外）：三判例/1.4r1 判例锚点 ×19·五字段注释头 ×10·路径律自扫（D:/、C:/、/d/ComplexAnalysis 机器钉绝对路径 hits=0）×2"},
+  {"cmd": "python -I tools/doc_lint.py --repo . --json $TEMP/doclint_e12_after.json（修前扫）", "rc": 1, "note": "drift_total=3：tool_table 1（tools/manifest_repin.py 未路由·他席）＋flag 2（evolve-draft-cycle9 L50/L54 他席债·本席 doc1 L222 --porcelain 误归属）"},
+  {"cmd": "python -I tools/doc_lint.py --repo . --json $TEMP/doclint_e12_after2.json（治差后扫）", "rc": 1, "note": "drift_total=2·本席面内 drift 清零（doc1 不再出现在 drift 行·剩 ownerless unresolved 属诚实未判）；余 2 条全邻座（见 blockers[0][1]）·非 E12 面内缺陷"},
+  {"cmd": "git status --porcelain docs/fullrepair-20261213/", "rc": 0, "note": "输出仅 ?? docs/fullrepair-20261213/＝整个目录新建未跟踪·零 tracked 邻座面改动（所有权铁律自查）"}
+ ],
+ "blockers": [
+  "【邻座文件·交波主裁决】tools/manifest_repin.py 无 cw.sh case route（doc_lint tool_table drift=1·两扫俱在）：本波他席新落工具面·按 f53077d 判例同族需四案位路由插入（header/usage/hint/case）；该文件与 cw.sh 均不在 E12 owns 清单·越界即废单",
+  "【邻座文件·E9 blockers[0] 已载·本席复扫证仍红】docs/evolve-draft-cycle9-20261212.md:50 与 :54 --gate-ledger-dir 幻影 ×2（doc_lint flag drift=2）：旗标真实归属 tools/evolve.py·修法文案 E9 回执 blockers[0] 已 turnkey；E12 未触碰",
+  "【共享树面状态·如实登记】主检出多席在飞面同居仍在（12 M＋约20 ??·快照已被本席钉为 worktree-isolation-v1.md:54 判例 B 锚）；本波收口建议直接采纳本席交付的 worktree-isolation-v1 §4 七步收口序执行",
+  "【后台残留任务·如实登记】会话早期一条全库 grep（找 fullrepair-20261213 引用）超 120s 转后台·后查其日志为空且目标目录当場已由并发席建立·无未决产出"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E12.json"
+}

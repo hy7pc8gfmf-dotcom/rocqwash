@@ -1,0 +1,8 @@
+{
+  "unit_id": "u13",
+  "verdict": "MISMATCH",
+  "grade": "G3",
+  "confidence": "HIGH",
+  "reasons": "判据 R-PRM-1.3＋R-PRM-1.4r1 §I 律三强化两跳交叉核判 MISMATCH/G3/HIGH（unit_id=u13, seat=SEEDX, receipt=D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/SEEDX.json）：hop1 包内叙事虽称 fixed[0] 已落地不回退且 validate_file 形参已就位（SEEDX.json:9-16,22,38），但无原盘摘录且自报 grant 重叠 blocker（SEEDX.json:38）；hop2 开卷核实（已开卷：D:/ComplexAnalysis/rocqwash/engine/rwf_spec.py:1-913、D:/ComplexAnalysis/rocqwash/engine/orchestrator/planner.py:660-739）全部证伪——rwf_spec.py:535 仍为 def _journal_rows(path):（无 recover_tail 形参及 _journal_quarantine_tail），rwf_spec.py:548 仍无条件 _fault(...)（全文零 recover_tail/.truncated/RW-C7-JOURNAL-TAIL-TRUNCATED），rwf_spec.py:564 仍为 def validate_file(spec_path, journal_path=None, step_id=None): 且 :588 为 rows = _journal_rows(journal_path)（直接抵触 SEEDX.json:13,22），rwf_spec.py:863-869 仅含 v01-v15（无 v16/v17），planner.py:690-702 虽未传 recover_tail 但前件「形参已就位」为假；hop2 本席重放电池两命令实测（机械查 2/12）：`cd /d/ComplexAnalysis/rocqwash && python -I engine/rwf_spec.py selftest` 得 rc=0、输出 `SELFTEST 15/15 vectors pass`（抵触 SEEDX.json:14,29 所报 17/17 及 v16/v17），`cd /d/ComplexAnalysis/rocqwash && python -I engine/selftest/battery.py` 得 rc=0、输出 `BATTERY 12/12 vectors pass`（b01-b12，抵触 SEEDX.json:34 所报 8/8 b01-b08）；命中 §I Y①（账面数值相抵）、Y③（未落盘代码虚报为已修复/已就位）及律二（引证行不支持增量），所宣称改动在盘为零；未核清单：SEEDX.json:16,22,38 提及的 E1.json 与 allocation.md 依盲性铁律禁读未核。",
+  "verdict_path": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/judges/j13.json"
+}

@@ -157,12 +157,20 @@
 #               cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
 #   prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
 #               cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
-#   prm-route  PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py
-#               cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest
+#   prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
+#               cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
 #   prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
 #               cw.sh prm-score --rows FILE [--out FILE] | --selftest
 #   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
 #               cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+#   ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
+#               cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
+#   count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
+#               cw.sh count-faces-gen [--repo DIR] [--print] [--apply] [--json OUT] | --selftest
+#   prm-ci-knowledge CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes) -> tools/prm_ci_knowledge.py
+#               cw.sh prm-ci-knowledge --symptom TEXT [--phase PH00-PH05] [--gate NAME] [--id ID] [--limit N] [--out FILE] [--knowledge FILE] | --selftest
+#   skill-query query skill manifests (paths-not-contents, verbatim slices, read-time md5) -> tools/skill_query.py
+#               cw.sh skill-query [--selftest] {list,query,batch,selftest} ...
 #   statement-identity two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py
 #               cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest
 #   capability-index capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py
@@ -221,6 +229,8 @@
 #                 cw.sh independence-screener --manifest FILE --library FILE [--out F] | --selftest
 #   census-rescan  AST word-face census re-scan generator (the in-repo reproduction face of the census lane: the standing docs/census-tools.json was produced by a lane-side one-off absent from the repository, so this tool re-produces records under its own documented v1 rules - file facts, main guard, docstring head truncation at 600, argparse capture, import buckets incl. guarded conditionals, network classification with the git-bridge subset, skip-face token vocabulary, selftest flag vs token face, invocation reconstruction - and --merge appends the missing tools to the standing census with the old rows preserved verbatim and meta.rescan_generation recording the split: mixed-generation lineage is data, never passed off as one method; deterministic sorted rows, double-run byte-identical; zero network, zero subprocess on the scan face) -> tools/census_rescan.py
 #                 cw.sh census-rescan --repo DIR [--tools DIR] [--only NAME,NAME] [--stand FILE] [--merge] [--out F] | --selftest
+#   manifest-repin  skill-manifest md5 repin (after docs/skill-sources/<id>/SKILL.md is edited, the pinned md5 in docs/skill-manifests/<id>.json goes stale and skill_query serves MANIFEST-STALE rc 4 fail-loud at every read - this tool recomputes the source md5 (and the byte size when the manifest carries the field) and writes the pin back in one step, then verifies the coupling by spawning tools/skill_query.py selftest against the manifest root; a pin writer ONLY - section/behavioral-line/header-line anchors are curation data it never re-derives, and when an edit moved lines the verify leg surfaces the anchor drift loudly (rc 7, the repinned pin STANDS on disk) so a human curation pass is required; defaults derive from this script's own location (repo root = the parent of tools/), never a machine-pinned absolute path; exit 0 repinned or already pinned, 2 usage, 3 manifest missing, 4 source missing or unreadable, 5 manifest unparsable / no skill_id / id mismatch, 6 manifest write failed, 7 verify red - skill_query selftest nonzero; zero network) -> tools/manifest_repin.py
+#                 cw.sh manifest-repin repin <id> [--repo-root DIR] [--manifest-dir DIR] [--sources-dir DIR] [--no-verify] [--dry-run] [--verify-tool PATH] | status [--manifest-dir DIR] | selftest | --selftest
 #   capability-ratchet  the nine-metric capability ratchet (append-only capability readings that only roll forward: four capability-carrier metrics (triage classes, regression vectors, taxonomy rows, cure patterns) plus five mechanism metrics (MCP roster, selftest vectors, repair action rate, B-gate ready classes, calibration agreement rate) are re-derived from their source accounts at every run, never hand-filled; unmeasured is null, never 0; --measure derives fresh readings, --gate judges against a --baseline (below rc 1), --compare validates the whole ledger chain against fresh readings, --append lands exactly one chain-linked snapshot line and is the only write face; --selftest is an offline vector group, repository-write-free; zero network) -> tools/capability_ratchet.py
 #                 cw.sh capability-ratchet [--repo DIR] [--measure [--json [PATH]]] [--gate --baseline FILE] [--compare FILE] [--append FILE [--allow-dirty-anchor]] [--from-sha SHA] | --selftest
 #   repo-sync-status  local repository sync offset reader (the staleness face a remote consumer checks before trusting this checkout: how far HEAD is ahead of and behind the last fetched origin/main, with head_sha, tag, origin_sha, and the up_to_date verdict, every field a {value, basis} pair; zero network - the origin side is the last fetched ref, never a live remote query; an unmeasurable offset is exit 9 with the reason, never a guessed zero) -> tools/repo_sync_status.py
@@ -261,7 +271,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() { cat <<'EOF'
-cw.sh — unified entry for the rocqwash tool suite (32 tools · bash 3.2 compatible)
+cw.sh — unified entry for the rocqwash tool suite (100 tools · bash 3.2 compatible)
 (zh transition note: this help is English-first; the full original Chinese quick reference is archived in README-cw.zh.md)
 
 Usage: bash cw.sh <tool> [args...]
@@ -409,12 +419,20 @@ Tools:
   cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest
   prm-pack  PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py
   cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest
-  prm-route  PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py
-  cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest
+  prm-route  PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py
+  cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest
   prm-score  PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py
   cw.sh prm-score --rows FILE [--out FILE] | --selftest
   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
   cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+  ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
+  cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
+  count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
+  cw.sh count-faces-gen [--repo DIR] [--print] [--apply] [--json OUT] | --selftest
+  prm-ci-knowledge CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes) -> tools/prm_ci_knowledge.py
+  cw.sh prm-ci-knowledge --symptom TEXT [--phase PH00-PH05] [--gate NAME] [--id ID] [--limit N] [--out FILE] [--knowledge FILE] | --selftest
+  skill-query query skill manifests (paths-not-contents, verbatim slices, read-time md5) -> tools/skill_query.py
+  cw.sh skill-query [--selftest] {list,query,batch,selftest} ...
   statement-identity two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py
   cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest
   capability-index capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py
@@ -473,6 +491,8 @@ Tools:
 
   census-rescan  AST word-face census re-scan generator (the in-repo reproduction face of the census lane: the standing docs/census-tools.json was produced by a lane-side one-off absent from the repository, so this tool re-produces records under its own documented v1 rules - file facts, main guard, docstring head truncation at 600, argparse capture, import buckets incl. guarded conditionals, network classification with the git-bridge subset, skip-face token vocabulary, selftest flag vs token face, invocation reconstruction - and --merge appends the missing tools to the standing census with the old rows preserved verbatim and meta.rescan_generation recording the split: mixed-generation lineage is data, never passed off as one method; deterministic sorted rows, double-run byte-identical; zero network, zero subprocess on the scan face) -> tools/census_rescan.py
                 cw.sh census-rescan --repo DIR [--tools DIR] [--only NAME,NAME] [--stand FILE] [--merge] [--out F] | --selftest
+  manifest-repin  skill-manifest md5 repin (after docs/skill-sources/<id>/SKILL.md is edited, the pinned md5 in docs/skill-manifests/<id>.json goes stale and skill_query serves MANIFEST-STALE rc 4 fail-loud at every read - this tool recomputes the source md5 (and the byte size when the manifest carries the field) and writes the pin back in one step, then verifies the coupling by spawning tools/skill_query.py selftest against the manifest root; a pin writer ONLY - section/behavioral-line/header-line anchors are curation data it never re-derives, and when an edit moved lines the verify leg surfaces the anchor drift loudly (rc 7, the repinned pin STANDS on disk) so a human curation pass is required; defaults derive from this script's own location (repo root = the parent of tools/), never a machine-pinned absolute path; exit 0 repinned or already pinned, 2 usage, 3 manifest missing, 4 source missing or unreadable, 5 manifest unparsable / no skill_id / id mismatch, 6 manifest write failed, 7 verify red - skill_query selftest nonzero; zero network) -> tools/manifest_repin.py
+                cw.sh manifest-repin repin <id> [--repo-root DIR] [--manifest-dir DIR] [--sources-dir DIR] [--no-verify] [--dry-run] [--verify-tool PATH] | status [--manifest-dir DIR] | selftest | --selftest
   capability-ratchet  the nine-metric capability ratchet (append-only capability readings that only roll forward: four capability-carrier metrics (triage classes, regression vectors, taxonomy rows, cure patterns) plus five mechanism metrics (MCP roster, selftest vectors, repair action rate, B-gate ready classes, calibration agreement rate) are re-derived from their source accounts at every run, never hand-filled; unmeasured is null, never 0; --measure derives fresh readings, --gate judges against a --baseline (below rc 1), --compare validates the whole ledger chain against fresh readings, --append lands exactly one chain-linked snapshot line and is the only write face; --selftest is an offline vector group, repository-write-free; zero network) -> tools/capability_ratchet.py
                 cw.sh capability-ratchet [--repo DIR] [--measure [--json [PATH]]] [--gate --baseline FILE] [--compare FILE] [--append FILE [--allow-dirty-anchor]] [--from-sha SHA] | --selftest
   repo-sync-status  local repository sync offset reader (the staleness face a remote consumer checks before trusting this checkout: how far HEAD is ahead of and behind the last fetched origin/main, with head_sha, tag, origin_sha, and the up_to_date verdict, every field a {value, basis} pair; zero network - the origin side is the last fetched ref, never a live remote query; an unmeasurable offset is exit 9 with the reason, never a guessed zero) -> tools/repo_sync_status.py
@@ -561,9 +581,13 @@ hint_for() {  # $1=tool
     numeric-probe) echo "cw.sh numeric-probe --claim FILE [--out FILE] | --selftest   # numerical claim verifier (stdlib exact arithmetic executes rational-bound and interval-containment claims; transcendental plans stay honestly PLANNED) -> tools/numeric_probe.py" ;;
     prm-ledger) echo "cw.sh prm-ledger [--append ROW.json] [--read] [--state] [--domain NAME] [--ledger FILE] | --selftest   # PRM calibration ledger face (append/read/state over docs/prm-calibration-ledger.jsonl; schema rocqwash-prm-ledger/1, idempotent seen set, append-only) -> tools/prm_ledger.py" ;;
     prm-pack) echo "cw.sh prm-pack --spec FILE [--spec-dir DIR] [--out FILE] [--rubric-ver VER] | --selftest   # PRM evidence-pack packer face (pack-spec json to schema pack; --spec-dir batch face) -> tools/prm_pack.py" ;;
-    prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] [--chain-id S] [--step-no S] [--pack-md5 S] [--pack-ref S] [--rows FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row; --rows batch face; --chain-id/--step-no/--pack-md5/--pack-ref envelope stamps) -> tools/prm_route.py" ;;
+    prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py" ;;
     prm-score) echo "cw.sh prm-score --rows FILE [--out FILE] | --selftest   # PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py" ;;
     verify-prm-install) echo "cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest   # one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py" ;;
+    ci-knowledge-validate) echo "cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest   # knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py" ;;
+    count-faces-gen) echo "cw.sh count-faces-gen [--repo DIR] [--print] [--apply] [--json OUT] | --selftest   # count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py" ;;
+    prm-ci-knowledge) echo "cw.sh prm-ci-knowledge --symptom TEXT [--phase PH00-PH05] [--gate NAME] [--id ID] [--limit N] [--out FILE] [--knowledge FILE] | --selftest   # CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes) -> tools/prm_ci_knowledge.py" ;;
+    skill-query) echo "cw.sh skill-query [--selftest] {list,query,batch,selftest} ...   # query skill manifests (paths-not-contents, verbatim slices, read-time md5) -> tools/skill_query.py" ;;
     statement-identity) echo "cw.sh statement-identity --claimed FILE --proven FILE [--out FILE] | --selftest   # two-face statement identity prober (claimed vs proven normalization, three-seam classification, uncast-region matrix) -> tools/statement_identity.py" ;;
     capability-index) echo "cw.sh capability-index [--mode full|summary] [--tool NAME] | --selftest   # capability index reader (full and summary modes plus single-tool query over the census masters; summary exists because the full index overran harness response caps) -> tools/capability_index.py" ;;
     axiom-audit) echo "cw.sh axiom-audit census --repo DIR [--json OUT] | --selftest   # Coq-side axiom audit (fixture-corpus census per coqc engine; declared axioms with file/line/form, reverse map, platform grades; live engine required) -> tools/axiom_audit.py" ;;
@@ -591,6 +615,7 @@ hint_for() {  # $1=tool
     require-rewire) echo "cw.sh require-rewire --tree DIR --retire M --successor S [--out F] | --plan FILE [same flags] | --tree DIR --retire M --verify [--out F] | --selftest   # module-retirement rewiring orchestrator (plan -> wash_engine patch ledger -> standalone verify closure face; survivors fail loud rc 1; zero network, zero toolchain) -> tools/require_rewire.py" ;;
     independence-screener) echo "cw.sh independence-screener --manifest FILE --library FILE [--out F] | --selftest   # name-level independence screening (anchor manifest x mutant library; underscore-part collisions listed fail-loud rc 1; no-name rows recorded; screening is not proof; zero network) -> tools/independence_screener.py" ;;
     census-rescan) echo "cw.sh census-rescan --repo DIR [--tools DIR] [--only NAME,NAME] [--stand FILE] [--merge] [--out F] | --selftest   # census lane reproduction (AST word-face rows v1; --merge appends missing tools verbatim-preserving; meta generation split; zero network) -> tools/census_rescan.py" ;;
+    manifest-repin) echo "cw.sh manifest-repin repin <id> [--repo-root DIR] [--manifest-dir DIR] [--sources-dir DIR] [--no-verify] [--dry-run] [--verify-tool PATH] | status [--manifest-dir DIR] | selftest | --selftest   # skill-manifest md5 repin (one-step pin write + skill_query selftest verify coupling; anchor drift surfaces rc 7 with the repinned pin standing; zero network) -> tools/manifest_repin.py" ;;
     capability-ratchet) echo "cw.sh capability-ratchet [--repo DIR] [--measure [--json [PATH]]] [--gate --baseline FILE] [--compare FILE] [--append FILE [--allow-dirty-anchor]] [--from-sha SHA] | --selftest   # nine-metric capability ratchet (append-only readings re-derived from source accounts, never hand-filled; unmeasured is null, never 0; --append is the only write face; zero network) -> tools/capability_ratchet.py" ;;
     repo-sync-status) echo "cw.sh repo-sync-status [--repo DIR] [--json OUT] | --selftest   # local repository sync offset reader (ahead/behind against the last fetched origin/main, {value, basis} fields, up_to_date verdict; zero network; unmeasurable is exit 9 with the reason) -> tools/repo_sync_status.py" ;;
     usage-audit) echo "cw.sh usage-audit --scan PATH [--repo DIR] [--json OUT] | --selftest   # sticky-consumption auditor (mcp__rocqwash__ word-face hits, not-applicable sections, live-roster classification, five-scenario coverage, stickiness propositions; unknown faces RED; zero network) -> tools/usage_audit.py" ;;
@@ -698,6 +723,10 @@ case "${1:-}" in
   prm-route) shift; run_tool prm-route "tools/prm_route.py" "$@" ;;
   prm-score) shift; run_tool prm-score "tools/prm_score.py" "$@" ;;
   verify-prm-install) shift; run_tool verify-prm-install "tools/verify_prm_install.py" "$@" ;;
+  ci-knowledge-validate) shift; run_tool ci-knowledge-validate "tools/ci_knowledge_validate.py" "$@" ;;
+  count-faces-gen) shift; run_tool count-faces-gen "tools/count_faces_gen.py" "$@" ;;
+  prm-ci-knowledge) shift; run_tool prm-ci-knowledge "tools/prm_ci_knowledge.py" "$@" ;;
+  skill-query) shift; run_tool skill-query "tools/skill_query.py" "$@" ;;
   statement-identity) shift; run_tool statement-identity "tools/statement_identity.py" "$@" ;;
   capability-index) shift; run_tool capability-index "tools/capability_index.py" "$@" ;;
   axiom-audit) shift; run_tool axiom-audit "tools/axiom_audit.py" "$@" ;;
@@ -724,6 +753,7 @@ case "${1:-}" in
   require-rewire) shift; run_tool require-rewire "tools/require_rewire.py" "$@" ;;
   independence-screener) shift; run_tool independence-screener "tools/independence_screener.py" "$@" ;;
   census-rescan) shift; run_tool census-rescan "tools/census_rescan.py" "$@" ;;
+  manifest-repin) shift; run_tool manifest-repin "tools/manifest_repin.py" "$@" ;;
   lean-parity-crosswalk) shift; run_tool lean-parity-crosswalk "tools/lean_parity_crosswalk.py" "$@" ;;
   capability-ratchet) shift; run_tool capability-ratchet "tools/capability_ratchet.py" "$@" ;;
   repo-sync-status) shift; run_tool repo-sync-status "tools/repo_sync_status.py" "$@" ;;

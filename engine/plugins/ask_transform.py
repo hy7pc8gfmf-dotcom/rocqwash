@@ -38,21 +38,31 @@ precedent of this directory):
                                     RW-C7-HOOK-RED red line; this face
                                     never raises through the hook door.
 
-Candidate sourcing order (the dispatching ask, verbatim)
+Candidate sourcing order (the dispatching ask, verbatim; resolution
+contract repaired at fullrepair-20261213, path-law v0.6(3))
 --------------------------------------------------------
-    1. the unified corpus index -- the round-3 index.json if present
-       (DEFAULT_INDEX; --index / env / context override).  Filter the
-       index document records whose symptoms / skills / mcp_tools match
-       the stage context; cap the candidate list at 8 cards (hard
+    1. the unified corpus index -- resolved as context/--index > env
+       ROCWASH_ASK_TRANSFORM_INDEX > none (no machine-pinned default:
+       the corpus lives outside this repository, and the old absolute
+       default was a hosted landmine).  An unconfigured index is the
+       honest gap row "index-unconfigured" naming the env var.  Filter
+       the index document records whose symptoms / skills / mcp_tools
+       match the stage context; cap the candidate list at 8 cards (hard
        ceiling: a cap request above 8 is a usage fault, never a silent
        clamp).
-    2. if the index is absent / unreadable / unusable -> derive the
-       candidates from the routing atoms
-       (DEFAULT_ATOMS = round3 corpus atoms/routing.jsonl; same
-       matching, same cap, one card per routing record).
+    2. if the index is unconfigured / absent / unreadable / unusable ->
+       derive the candidates from the routing atoms
+       (DEFAULT_ATOMS = the md5-pinned in-repo copy
+       install/hooks/atoms/routing.jsonl, derived from this script's own
+       location, the skill_query 90fac64 technique; context/--index-env
+       override).  Same matching, same cap.
     3. if both sources are unavailable -> an honest empty block plus GAP
        registration (GAP-[ROUND3]-ASKTRANS-CANDIDATES rows naming each
-       missing source).  An empty result is a value, not a failure.
+       missing source).  An empty result is a value, not a failure.  If
+       NEITHER source is even configured (no explicit path, no env var,
+       and the in-repo atoms pin is gone from a broken checkout), that
+       is a usage fault (rc 2) naming both env vars -- "no candidates
+       possible and nothing configured" is a caller error, not a value.
 
 Card shape (strict, exactly four keys per card)
 -----------------------------------------------
@@ -134,13 +144,28 @@ BLOCK_MARK_END = "=== END CANDIDATE BLOCK ==="
 RC_OK = 0
 RC_USAGE = 2
 
-DEFAULT_INDEX = ("D:/ComplexAnalysis/attn/"
-                 "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf"
-                 "/round3-\u8bed\u6599\u5e93-20261212/index.json")
-DEFAULT_ATOMS = ("D:/ComplexAnalysis/attn/"
-                 "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf"
-                 "/round3-\u8bed\u6599\u5e93-20261212"
-                 "/atoms/routing.jsonl")
+# Repo-relative path derivation (path-law v0.6(3); the skill_query
+# 90fac64 technique -- the machine-pinned absolute defaults were a
+# hosted-environment landmine, repaired fullrepair-20261213):
+#   DEFAULT_INDEX = None    the unified round-3 corpus index lives
+#                           OUTSIDE this repository; there is no honest
+#                           built-in default.  Resolution is
+#                           --index/context > env ROCWASH_ASK_TRANSFORM_
+#                           INDEX > none; an unconfigured index is
+#                           recorded as the honest gap row
+#                           "index-unconfigured" naming the env var (the
+#                           sourcing chain then falls to the routing
+#                           atoms), never a machine pin.
+#   DEFAULT_ATOMS           the md5-pinned in-repo copy of the routing
+#                           atoms (install/hooks/atoms/routing.jsonl,
+#                           pinned by install/hooks/tokens.json basis;
+#                           any checkout, hosted CI included, reads its
+#                           committed copy).
+_REPO_ROOT = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir, os.pardir))
+DEFAULT_INDEX = None
+DEFAULT_ATOMS = os.path.join(_REPO_ROOT, "install", "hooks", "atoms",
+                             "routing.jsonl")
 ENV_INDEX = "ROCWASH_ASK_TRANSFORM_INDEX"
 ENV_ATOMS = "ROCWASH_ASK_TRANSFORM_ATOMS"
 
@@ -391,7 +416,15 @@ def transform(ask, stage, context=None):
 
     index_path = resolve_source(context.get("index"), ENV_INDEX,
                                 DEFAULT_INDEX)
-    records, gap = load_index(index_path)
+    if index_path is None:
+        gap = _gap(
+            "index-unconfigured",
+            "no unified index configured: set %s or pass index in the "
+            "context (no built-in default; the machine-pinned absolute "
+            "default was removed at fullrepair-20261213, path-law "
+            "v0.6(3))" % ENV_INDEX)
+    else:
+        records, gap = load_index(index_path)
     if gap is None:
         source, source_ref = "index", index_path
         candidates = build_candidates(records, text, stage, cap)
@@ -399,13 +432,22 @@ def transform(ask, stage, context=None):
         gaps.append(gap)
         atoms_path = resolve_source(context.get("atoms"), ENV_ATOMS,
                                     DEFAULT_ATOMS)
+        if atoms_path is None:
+            raise AskTransformUsageError(
+                "no candidate source configured: the unified index is "
+                "unresolved (%s: %s) and neither atoms were given nor %s "
+                "is set, and the in-repo atoms pin is gone; set "
+                "%s / %s or pass index/atoms in the context"
+                % (gap["kind"], gap["reason"][:60], ENV_ATOMS, ENV_INDEX,
+                   ENV_ATOMS))
         records, atoms_gap = load_atoms(atoms_path)
+        shown_index = index_path if index_path else "(unconfigured)"
         if atoms_gap is None:
             gaps.append(_gap(
                 "index-absent-fallback-atoms",
                 "unified index unavailable at %s (%s: %s); candidates "
                 "derived from the routing atoms at %s"
-                % (index_path, gap["kind"], gap["reason"], atoms_path)))
+                % (shown_index, gap["kind"], gap["reason"], atoms_path)))
             source, source_ref = "routing-atoms", atoms_path
             candidates = build_candidates(records, text, stage, cap)
         else:
@@ -414,7 +456,7 @@ def transform(ask, stage, context=None):
                 "no-source",
                 "both candidate sources unavailable: unified index at %s "
                 "and routing atoms at %s; honest empty block, no "
-                "candidates invented" % (index_path, atoms_path)))
+                "candidates invented" % (shown_index, atoms_path)))
             source, source_ref = "none", None
             candidates = []
 
@@ -639,16 +681,20 @@ def run_selftest():
     results = []
     tmp = tempfile.mkdtemp(prefix="ask_transform_selftest_")
     try:
-        # v00 escape consistency: the built-in source paths resolve to the
-        # intended round-3 corpus names (environment-free string check).
-        ok00 = (DEFAULT_INDEX.endswith("round3-\u8bed\u6599\u5e93-20261212"
-                                       "/index.json")
-                and "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf" in DEFAULT_INDEX
-                and DEFAULT_ATOMS.endswith("atoms/routing.jsonl")
-                and DEFAULT_ATOMS.startswith(DEFAULT_INDEX[:-len("index.json")]))
-        results.append(_report("v00", "default source path escapes", ok00,
-                               "round-3 corpus index + atoms/routing.jsonl",
-                               [DEFAULT_INDEX, DEFAULT_ATOMS]))
+        # v00 path-law v0.6(3): no machine-pinned absolute default index
+        # (the corpus lives outside the repo); the atoms pin derives from
+        # this script's own location into the repo (skill_query 90fac64
+        # technique) and lands inside install/hooks/atoms/.
+        ok00 = (DEFAULT_INDEX is None
+                and "D:/" not in repr(DEFAULT_ATOMS)
+                and DEFAULT_ATOMS.endswith(os.path.join(
+                    "install", "hooks", "atoms", "routing.jsonl"))
+                and DEFAULT_ATOMS.startswith(_REPO_ROOT))
+        results.append(_report("v00", "repo-derived atoms pin, no machine "
+                               "index default", ok00,
+                               "DEFAULT_INDEX=None; DEFAULT_ATOMS inside "
+                               "<repo>/install/hooks/atoms/",
+                               [str(DEFAULT_INDEX), DEFAULT_ATOMS]))
 
         fixture_path = os.path.join(tmp, "fixture_index.json")
         with open(fixture_path, "w", encoding="utf-8") as handle:
@@ -718,7 +764,10 @@ def run_selftest():
                                 str(len(r2b["candidate_block"]["candidates"])),
                                 ",".join(faults)]))
 
-        # v03 both sources absent -> honest EMPTY-GAP + GAP registration.
+        # v03 both sources absent (explicit paths) -> honest EMPTY-GAP +
+        # GAP registration; the unconfigured-no-source case (nothing
+        # given, env unset, repo pin gone) is the rc2 usage fault naming
+        # both env vars.
         r3 = transform(ask1, "st1",
                        {"index": os.path.join(tmp, "absent.json"),
                         "atoms": os.path.join(tmp, "absent.jsonl")})
@@ -735,6 +784,44 @@ def run_selftest():
                                "EMPTY-GAP, gap rows + GAP line in ask",
                                [b3["status"],
                                 ",".join(g["kind"] for g in b3["gaps"])]))
+
+        # v03b nothing configured at all: index unconfigured -> the honest
+        # gap row naming the env var (chain proceeds); with even the repo
+        # atoms pin gone (simulated: DEFAULT_ATOMS=None, env unset) the
+        # usage fault (rc2 family) names both env vars (path-law v0.6(3)
+        # form; "no candidates possible and nothing configured" is a
+        # caller error, not a value).
+        saved_env_i = os.environ.pop(ENV_INDEX, None)
+        saved_env_a = os.environ.pop(ENV_ATOMS, None)
+        try:
+            r3b = transform(ask1, "st1", {"atoms": atoms_path})
+            b3b = r3b["candidate_block"]
+            unconf_row = [g for g in b3b["gaps"]
+                          if g["kind"] == "index-unconfigured"]
+            old_atoms = globals()["DEFAULT_ATOMS"]
+            try:
+                globals()["DEFAULT_ATOMS"] = None
+                try:
+                    transform(ask1, "st1", {})
+                    fault3b, msg3b = False, "no fault raised"
+                except AskTransformUsageError as exc:
+                    fault3b, msg3b = True, str(exc)
+            finally:
+                globals()["DEFAULT_ATOMS"] = old_atoms
+        finally:
+            if saved_env_i is not None:
+                os.environ[ENV_INDEX] = saved_env_i
+            if saved_env_a is not None:
+                os.environ[ENV_ATOMS] = saved_env_a
+        results.append(_report(
+            "v03b", "unconfigured index gap row + nothing-configured rc2",
+            bool(unconf_row) and ENV_INDEX in unconf_row[0]["reason"]
+            and fault3b and ENV_INDEX in msg3b and ENV_ATOMS in msg3b,
+            "index-unconfigured gap naming the env; then usage fault "
+            "naming both env vars",
+            [b3b["status"],
+             unconf_row[0]["kind"] if unconf_row else "no-row",
+             msg3b[:100]]))
 
         # v04 index absent, atoms present -> routing-atoms source + the
         # honest fallback gap row.
@@ -906,9 +993,12 @@ def run_selftest():
             + [r.line() for r in reds_ghost]))
 
         # v11 real-source smoke (environment-gated): with the round-3
-        # corpus present on this machine, a real symptom must return a
-        # GREEN block within the cap; reported SKIP when absent.
-        if os.path.isfile(DEFAULT_INDEX):
+        # corpus index configured (env ROCWASH_ASK_TRANSFORM_INDEX) and
+        # present, a real symptom must return a GREEN index-sourced block
+        # within the cap; reported SKIP when unconfigured/absent.  The
+        # in-repo atoms pin itself is exercised unconditionally (v11b).
+        real_index = resolve_source(None, ENV_INDEX, DEFAULT_INDEX)
+        if real_index and os.path.isfile(real_index):
             r11 = transform("CI \u53c8\u7ea2\u4e86, PR \u6392\u961f"
                             "\u9738\u673a\u4e0d\u52a8", "st1", {})
             b11 = r11["candidate_block"]
@@ -925,8 +1015,27 @@ def run_selftest():
         else:
             results.append(_report(
                 "v11", "real round-3 corpus candidates", True,
-                "SKIP: index absent on this machine",
-                ["index not present: %s" % DEFAULT_INDEX]))
+                "SKIP: index unconfigured or absent on this machine",
+                ["index not present: %s" % real_index]))
+
+        # v11b the in-repo atoms pin: DEFAULT_ATOMS must exist in any
+        # checkout and route a real atom id (the hosted-CI lane; the
+        # skill_query 90fac64 lesson).  Absent pin = honest FAIL here.
+        pin_ok = os.path.isfile(DEFAULT_ATOMS)
+        if pin_ok:
+            r11b = transform("CI \u53c8\u7ea2\u4e86", "st1",
+                             {"index": os.path.join(tmp, "absent.json")})
+            b11b = r11b["candidate_block"]
+            pin_ok = (b11b["source"] == "routing-atoms"
+                      and b11b["source_ref"] == DEFAULT_ATOMS
+                      and os.path.getsize(DEFAULT_ATOMS) > 0)
+            pin_got = ["source=%s" % b11b["source"],
+                       "candidates=%d" % len(b11b["candidates"])]
+        else:
+            pin_got = ["atoms pin missing: %s" % DEFAULT_ATOMS]
+        results.append(_report(
+            "v11b", "in-repo routing-atoms pin serves a checkout", pin_ok,
+            "repo pin exists, non-empty, sources routing-atoms", pin_got))
 
         # v12 registration fragment: strict three-key shape, slot/plugin
         # bind this face, the plugin path resolves from the plugins dir,
@@ -982,12 +1091,14 @@ def main(argv=None):
                       help="path to a JSON object holding the transform "
                            "context (symptoms/keywords/text/index/atoms/cap)")
     p_tr.add_argument("--index", default=None,
-                      help="unified corpus index override (default: env %s, "
-                           "then the built-in round-3 corpus path)"
+                      help="unified corpus index override (default: env "
+                           "%s; unset = honest index-unconfigured gap row, "
+                           "the chain then falls to the routing atoms)"
                            % ENV_INDEX)
     p_tr.add_argument("--atoms", default=None,
                       help="routing atoms override (default: env %s, then "
-                           "the built-in atoms path)" % ENV_ATOMS)
+                           "the md5-pinned in-repo copy "
+                           "install/hooks/atoms/routing.jsonl)" % ENV_ATOMS)
     p_tr.add_argument("--cap", type=int, default=None,
                       help="candidate cap, 1..%d (default %d)"
                            % (MAX_CANDIDATES, MAX_CANDIDATES))

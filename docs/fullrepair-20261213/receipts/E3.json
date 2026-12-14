@@ -1,0 +1,140 @@
+{
+  "seat": "E3-path-mines",
+  "wave": "fullrepair-20261213",
+  "date": "2026-12-13",
+  "files_owned": [
+    "engine/plugins/task_intake.py",
+    "engine/plugins/ask_transform.py",
+    "engine/orchestrator/planner.py",
+    "install/hooks/tokens.json",
+    "engine/plugins/registry.json (owned, bytes UNTOUCHED -- see blockers #3 for why)",
+    "engine/plugins/registry-fragments/push-gate-pending.json (new, registry registration face)",
+    "install/hooks/atoms/routing.jsonl (new, fix-3-mandated md5-pinned corpus copy, md5=3432d27c3171e332f64702cf17276157, byte-identical to upstream)",
+    "install/hooks/emit_tokens_registry.py (NEIGHBOR FILE -- edited strictly per fix-item-3 explicit instruction '若 emit_tokens_registry.py 存在则同步其默认路径面'; ratification requested, see blockers #1)"
+  ],
+  "fixed": [
+    {
+      "item": "fix-1a task_intake machine-pinned DEFAULT_INDEX (was task_intake.py:162)",
+      "change": "machine pin removed; resolution --index > env ROCWASH_TASK_INTAKE_INDEX > none; unconfigured index = IntakeUsageError rc2 naming the env var (path-law v0.6(3), skill_query 90fac64 form A)",
+      "where": [
+        "engine/plugins/task_intake.py:189 (RC_EMPTY=7 constant block)",
+        "engine/plugins/task_intake.py:197 (ENV_INDEX)",
+        "engine/plugins/task_intake.py:345 (resolve_index: explicit > env > None)",
+        "engine/plugins/task_intake.py:651-656 (rc2 raise naming ROCWASH_TASK_INTAKE_INDEX)"
+      ],
+      "evidence": "selftest v00/v03b PASS; live CLI probe rc=2 'FAULT task_intake: no corpus index configured: pass --index or set ROCWASH_TASK_INTAKE_INDEX ...'"
+    },
+    {
+      "item": "fix-2 silent-degrade upgrade: index missing only logged GAP and emitted green artifact (was task_intake.py:300-324 load_index/resolve region)",
+      "change": "configured-but-unusable index now fails loud rc=7 (IntakeIndexEmptyError) BEFORE any ledger row is written (refusal cannot poison the settled route); the explicit --allow-empty CLI flag / allow_empty run+HOOK context key is the one sanctioned green path: SKIP-GAP value + GAP-[ROUND3]-INTAKE-INDEX row + ledger route suffix + loud BELL line",
+      "where": [
+        "engine/plugins/task_intake.py:318-329 (IntakeIndexEmptyError, rc=RC_EMPTY)",
+        "engine/plugins/task_intake.py:657-662 (rc7 raise before ledger append)",
+        "engine/plugins/task_intake.py:1337 (--allow-empty flag)",
+        "engine/plugins/task_intake.py:829 (BELL line)",
+        "engine/plugins/task_intake.py:743 (run() allow_empty)",
+        "engine/plugins/task_intake.py:782 (HOOK allow_empty)"
+      ],
+      "evidence": "selftest v02 (rc7 refusal, ledger file NOT created) / v02b (allow-empty SKIP-GAP + route suffix) / v03 (corrupt index both paths) PASS; live CLI probes: absent index rc=7 with FAULT naming --allow-empty; --allow-empty rc=0 with 'BELL intake status=SKIP-GAP :: ...' line"
+    },
+    {
+      "item": "fix-1b ask_transform machine-pinned DEFAULT_INDEX/DEFAULT_ATOMS (was ask_transform.py:137,140)",
+      "change": "DEFAULT_INDEX=None (index unconfigured = honest gap row 'index-unconfigured' naming ROCWASH_ASK_TRANSFORM_INDEX, sourcing chain then falls to atoms); DEFAULT_ATOMS = md5-pinned in-repo copy install/hooks/atoms/routing.jsonl derived from script location (_REPO_ROOT, skill_query 90fac64 form B) so hosted checkouts work with zero env; when NEITHER source is even configured (repo pin gone, env unset) = rc2 usage fault naming both env vars",
+      "where": [
+        "engine/plugins/ask_transform.py:164-168 (_REPO_ROOT + DEFAULT_INDEX=None + DEFAULT_ATOMS repo pin)",
+        "engine/plugins/ask_transform.py:421-427 (index-unconfigured gap row)",
+        "engine/plugins/ask_transform.py:435-443 (nothing-configured rc2 naming both env vars)",
+        "engine/plugins/ask_transform.py:795-820 (v03b vector)",
+        "engine/plugins/ask_transform.py:977-996 (v11b repo-pin vector)"
+      ],
+      "evidence": "selftest 15/15 PASS with env set AND env unset; v11b proves the repo pin serves a checkout; live CLI probe (no env): 'ASKTRANS EMPTY source=routing-atoms' with index-unconfigured GAP line naming the env var"
+    },
+    {
+      "item": "fix-1c planner machine-pinned DEFAULT_INDEX (was planner.py:142)",
+      "change": "machine pin removed; load_index: explicit --index > env ROCWASH_PLANNER_INDEX > none; unconfigured = PlannerFault PL-C7-INDEX-UNCONFIGURED rc2 naming the env var; selftest de-machine-pinned (fixture routing atom FIX-RT-05 written in-temp, index_path threaded through t01/t02/t03/t04/t05/t06; new t07 unconfigured-fault vector) so the battery is environment-free",
+      "where": [
+        "engine/orchestrator/planner.py:141-147 (ENV_INDEX block replaces DEFAULT_INDEX)",
+        "engine/orchestrator/planner.py:305-313 (PL-C7-INDEX-UNCONFIGURED fault)",
+        "engine/orchestrator/planner.py:1013-1041 (selftest fixture index)",
+        "engine/orchestrator/planner.py:1223-1243 (t07 vector)"
+      ],
+      "evidence": "selftest 7 vectors PASS rc=0 with ROCWASH_PLANNER_INDEX unset; live CLI probe rc=2 'FAULT PL-C7-INDEX-UNCONFIGURED field=index :: ... set ROCWASH_PLANNER_INDEX ...'"
+    },
+    {
+      "item": "fix-3 tokens.json routing_atoms machine-pinned absolute path (install/hooks/tokens.json basis)",
+      "change": "corpus atoms landed in-repo as md5-pinned copy install/hooks/atoms/routing.jsonl (md5=3432d27c3171e332f64702cf17276157, byte-identical to upstream, 8 atoms / 10445 bytes, manifests file/md5 pattern); basis.routing_atoms now repo-relative 'atoms/routing.jsonl' + basis.routing_atoms_md5 pin + basis.routing_atoms_upstream provenance key (data, never a resolved code path); tokens.json regenerated via emit_tokens_registry.py so on-disk bytes equal the decision+atoms join",
+      "where": [
+        "install/hooks/atoms/routing.jsonl (new pinned copy)",
+        "install/hooks/tokens.json:8-10 (repo-relative + md5 pin + upstream provenance)"
+      ],
+      "evidence": "md5sum both files -> 3432d27c3171e332f64702cf17276157 twice; emit_tokens_registry.py --selftest rc0 ('on-disk tokens.json equals decision+atoms join'); rwf_live_hook.py --selftest rc0 (consumer intact)"
+    },
+    {
+      "item": "fix-3b emit_tokens_registry.py default path face sync (fix-item-3 explicit instruction)",
+      "change": "ATOMS_PATH machine pin replaced by script-location derivation onto the repo copy (ROUTING_ATOMS_REL='atoms/routing.jsonl'); load_atoms returns + pins md5; build_registry writes repo-relative basis + md5 + upstream provenance; check_registry fails loud on md5/pin drift",
+      "where": [
+        "install/hooks/emit_tokens_registry.py:17-31 (ROUTING_ATOMS_REL / ATOMS_PATH / ATOMS_UPSTREAM)",
+        "install/hooks/emit_tokens_registry.py:91-110 (load_atoms md5)",
+        "install/hooks/emit_tokens_registry.py:221-223 (basis fields)",
+        "install/hooks/emit_tokens_registry.py:251-258 (check_registry drift fail)"
+      ],
+      "evidence": "emitter regenerate rc0 + selftest rc0; NEIGHBOR FILE ratification requested (blockers #1)"
+    },
+    {
+      "item": "fix-4a dual plugin protocol: registry.json declared run() protocol but rwf_run only loads module.HOOK",
+      "change": "task_intake.py gained the HOOK(ctx) adapter (prm_close.py:1033 / ask_transform.py:475 precedent, one implementation two doors): runner stage-8a ctx (no task card yet, engine/rwf_run.py:1056-1070) = honest no-op ok (builtin intake-note precedent); ctx carrying task_card = real intake with ok/red verdicts, rc7 red on unusable index unless ctx allow_empty, never raises through the hook door; fixes the RW-E-HOOK-SHAPE death of any wave spec listing task_intake.py as a script-path plugin",
+      "where": [
+        "engine/plugins/task_intake.py:749-800 (HOOK adapter)",
+        "engine/plugins/task_intake.py:1064-1093 (v14 HOOK-face vector)",
+        "engine/plugins/task_intake.py:1095-1117 (v15 dual-door vector: importlib load + getattr run/HOOK, the rwf_run.py:501 shape)"
+      ],
+      "evidence": "selftest v14/v15 PASS; engine battery b12 five-plugin smoke rc0"
+    },
+    {
+      "item": "fix-4b push_gate two-face no-silent-absence registration",
+      "change": "both push_gate faces verified protocol-less (grep: neither run(context) nor HOOK(ctx); they are CLI claim/release/verify faces) and unregistered in all five slots; honest 'LANES IN FLIGHT, NOT REGISTERED' annotation written on the registry registration face as registry-fragments/push-gate-pending.json (the ask-transform.json staging precedent); registry.json bytes untouched because rwf-plugins/1 strict shape has no note key and slot entries execute at stage time (see blockers #3)",
+      "where": [
+        "engine/plugins/registry-fragments/push-gate-pending.json (new; slot=unregistered, plugin=[push_gate.py, push_gate_distributed.py], no-silent-absence note)"
+      ],
+      "evidence": "fragment parses, all-ASCII, keys {slot, plugin, note}; grep 'def run(/def HOOK(' on both push_gate files exit 1; registry.py validate stays GREEN"
+    }
+  ],
+  "deferred": [
+    {
+      "what": "install/hooks/tokens.json card_root + zeroth_gates gate-2 machine path 'C:/Users/Live/.zcode/cli/memories/projects/attn-.../memory/'",
+      "why": "same machine-pin FAMILY but outside fix-3's scoped surface (the ask names routing_atoms only); the card library has no in-repo home yet, so 'repo-relative' has no target -- relocating the card library into the repo is a separate volume needing a corpus decision, not a path-law patch. Left as-is, flagged here honestly (no silent ride-along)."
+    },
+    {
+      "what": "push_gate.py / push_gate_distributed.py protocol doors (run/HOOK) and slot wiring",
+      "why": "their lanes are in flight and their call-point (push/claim moment) is not one of the five stage hooks; wiring them would execute a CLI face at stage time. Recorded on the registration-face fragment; wiring is the push-lane owner's move (also outside E3 file ownership)."
+    }
+  ],
+  "battery": [
+    {"cmd": "python -I engine/plugins/task_intake.py selftest  (env unset)", "rc": 0, "detail": "18/18 vectors"},
+    {"cmd": "ROCWASH_TASK_INTAKE_INDEX=<round3 corpus> python -I engine/plugins/task_intake.py selftest", "rc": 0, "detail": "18/18 vectors, v11 real-corpus GREEN"},
+    {"cmd": "python -I engine/plugins/ask_transform.py selftest  (env unset)", "rc": 0, "detail": "15/15 vectors, v11b repo-pin lane"},
+    {"cmd": "ROCWASH_ASK_TRANSFORM_INDEX=<round3 corpus> python -I engine/plugins/ask_transform.py selftest", "rc": 0, "detail": "15/15 vectors"},
+    {"cmd": "env -u ROCWASH_PLANNER_INDEX python -I engine/orchestrator/planner.py selftest", "rc": 0, "detail": "t01-t07 PASS, environment-free fixture"},
+    {"cmd": "python -I engine/plugins/registry.py selftest", "rc": 0, "detail": "9/9 vectors"},
+    {"cmd": "python -I engine/plugins/registry.py validate", "rc": 0, "detail": "GREEN rwf-plugins/1 registry.json (bytes untouched)"},
+    {"cmd": "python -I install/hooks/emit_tokens_registry.py --selftest", "rc": 0, "detail": "on-disk tokens.json equals decision+atoms join"},
+    {"cmd": "python -I install/hooks/rwf_live_hook.py --selftest", "rc": 0, "detail": "consumer of regenerated tokens.json intact"},
+    {"cmd": "python -I engine/selftest/battery.py", "rc": 0, "detail": "BATTERY 12/12 incl. b12 five-plugin smoke (task_intake/ask_transform/prm_close/registry/task_ledger)"},
+    {"cmd": "CLI probe: task_intake intake --index <absent> --ledger tmp", "rc": 7, "detail": "rc7 empty-index fault naming --allow-empty; ledger file NOT created"},
+    {"cmd": "CLI probe: task_intake intake --index <absent> --allow-empty", "rc": 0, "detail": "SKIP-GAP + 'BELL intake status=SKIP-GAP :: ...' line + single ledger row"},
+    {"cmd": "CLI probe: task_intake intake (env unset, no --index)", "rc": 2, "detail": "usage fault naming ROCWASH_TASK_INTAKE_INDEX"},
+    {"cmd": "CLI probe: planner plan --task-card ... (env unset)", "rc": 2, "detail": "FAULT PL-C7-INDEX-UNCONFIGURED naming ROCWASH_PLANNER_INDEX"},
+    {"cmd": "CLI probe: ask_transform transform --stage probe (env unset)", "rc": 0, "detail": "source=routing-atoms via repo pin + index-unconfigured GAP line"}
+  ],
+  "blockers": [
+    "BLOCKER-1 (ratification): install/hooks/emit_tokens_registry.py is OUTSIDE the E3 ownership list but fix-item-3 explicitly instructs '若 emit_tokens_registry.py 存在则同步其默认路径面'; the file exists, so E3 synced ONLY its default-path face (constants ATOMS_PATH/ROUTING_ATOMS_REL/ATOMS_UPSTREAM, load_atoms md5, basis fields, check_registry drift check -- emitter lines 17-31/91-110/221-223/251-258). Without this sync its selftest would have gone red against the new tokens.json basis ('tokens.json on disk drifted from decision+atoms join'). Wave owner: ratify or revert; both states keep every other battery green except the emitter pair.",
+    "BLOCKER-2 (neighbor defect, JSONL law family): engine/plugins/task_ledger.py:290 appends ledger rows with open(path, 'a', encoding='utf-8') and NO newline='\\n' -> on Windows text mode rows land with CRLF endings in docs/task-ledger.jsonl (task_intake's ledger leg rides this face). task_ledger.py is not E3-owned; wave owner to adjudicate the one-line newline fix.",
+    "BLOCKER-3 (shape constraint, fix-4b placement): the ask says register the push_gate annotation '在 registry.json 里', but registry.json's rwf-plugins/1 strict shape (engine/plugins/registry.py:16-27 _strict_keys) turns any note key into PL-C7-ROOT/SLOTS-UNKNOWNKEY red and any slot entry into a stage-executed plugin (both push_gate files expose neither run() nor HOOK(ctx) -- grep-verified exit 1), so an in-file note is impossible without reding the shipped registry and breaking every loader. The honest registration therefore lives on the registration-face fragment engine/plugins/registry-fragments/push-gate-pending.json (owned surface, ask-transform.json staging precedent); registry.py itself (neighbor) would need a shape extension if in-file notes are wanted.",
+    "NOTE (no action): install/hooks/README-hooks.md checked for stale routing_atoms/absolute-path docs -- zero mentions found, no sync needed."
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E3.json",
+  "artifacts_md5": {
+    "install/hooks/atoms/routing.jsonl": "3432d27c3171e332f64702cf17276157",
+    "install/hooks/tokens.json": "de5268422305b1efa1c71b0a6619f6cf"
+  }
+}

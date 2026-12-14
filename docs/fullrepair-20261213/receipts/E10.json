@@ -1,0 +1,71 @@
+{
+  "seat": "E10-process",
+  "wave": "fullrepair-20261213",
+  "files_owned": [
+    "tools/evolve.py",
+    "tools/selfevolve_round.py",
+    ".github/workflows/selfevolve-cron.yml",
+    "tools/manifest_repin.py"
+  ],
+  "fixed": [
+    "fix1 evolve.py clean-HEAD fitness harvest: tools/evolve.py:503-593 new tree_probe/extract_head_tree/clean_scan_tree (git archive HEAD unpacked into the harvest temp dir via stdlib tarfile; git failure fails loud 9 - never a silent dirty-tree fallback; 30eaf61 -855/+367 polluted-delta precedent cited in code)",
+    "fix1 evolve.py harvest wiring: tools/evolve.py:1494-1531 run_pipeline scans the HEAD image for the norm (a) fitness signal and the gate (g) tree signal; live tree only behind --worktree-scan (tools/evolve.py:1622)",
+    "fix1 evolve.py disclosure-not-fitness: tools/evolve.py:1458-1491 build_report adds the tree_state face (mode/head/dirty_entries/dirty_sample) OUTSIDE signals and fitness so derive rules structurally cannot score the dirty count; summary line prints tree=/dirty= (tools/evolve.py:1669-1672); selftest vector [12] tools/evolve.py:2305-2395 proves a dirty live tree reads fitness delta 0 on HEAD and delta +2 only under --worktree-scan",
+    "fix1 selfevolve_round.py census on clean HEAD: tools/selfevolve_round.py:217-281 census_scan_root (git archive HEAD image for the jargon plan; live dirty count + capped sample = loud disclosure; full pre-round dirty set rides for overlap accounting; atexit temp cleanup); wired at tools/selfevolve_round.py:1181-1196 with the tree disclosure line and census: would_fix=N (<mode> tree)",
+    "fix1 selfevolve_round.py commit no longer swallows the shared tree: tools/selfevolve_round.py:205-215 written_files() extracts round-apply.json rows with written=true; commit set = exactly those faces (tools/selfevolve_round.py:1221-1240), replacing the old whole-tree git diff --name-only face; SHARED-TREE NOTE prints any written face that carried pre-round uncommitted neighbor content",
+    "fix2 selfevolve_round.py PR exit: tools/selfevolve_round.py:300-357 exit_face - default pushes HEAD to a selfevolve/round-<ts>-<sha7> branch and opens the PR via POST /repos/.../pulls (open_pr tools/selfevolve_round.py:157; base main; body carries the faces, tree disclosure, overlap accounting and the 走pr 令 20261213 line, pr_body tools/selfevolve_round.py:181); credentials = GITHUB_TOKEN Bearer or netrc Basic (api_auth tools/selfevolve_round.py:95, netrc candidates NETRC env / ~/.netrc / ~/_netrc, machines github.com + api.github.com); no credential face = fail loud rc 2 with the branch name; CI judge dispatched at the PR-head ref (dispatch_judge tools/selfevolve_round.py:283, R13 sub-face 4 carried over)",
+    "fix2 --direct-main exemption: tools/selfevolve_round.py:391-396 flag (default off, selftest-asserted) paired with a mandatory repair-plan ledger row action=direct-main-exemption (tools/selfevolve_round.py:300-312); called at tools/selfevolve_round.py:1271",
+    "fix2 workflow permissions: .github/workflows/selfevolve-cron.yml:30 pull-requests: write added (PR-open permission for GITHUB_TOKEN); header comment lines 4-13 rewritten for the clean-HEAD census + PR exit; YAML parse-checked",
+    "fix3 new tool tools/manifest_repin.py (丁5): repin <id> recomputes the source md5 (bytes field updated only when present) and writes docs/skill-manifests/<id>.json preserving insertion order/envelope keys (write_manifest tools/manifest_repin.py:154; flat+envelope forms load_manifest tools/manifest_repin.py:113; default source docs/skill-sources/<id>/SKILL.md + script-position-derived repo root per path law v0.6③, source_of tools/manifest_repin.py:142); verify leg runs the REAL skill_query selftest over the manifest root (tools/manifest_repin.py:166) - note the ask's `--selftest` flag spelling cannot carry --manifest-dir in skill_query's argparse, so the leg uses the subcommand form `selftest --manifest-dir` (the same frozen battery); idempotent already-pinned = no write; --dry-run, --no-verify, typed exits 3/4/5/6/7; status face = read-only staleness table (tools/manifest_repin.py:239)",
+    "fix3 manifest_repin selftest: tools/manifest_repin.py:306-569, ten vector groups incl. the real end-to-end md5 bite (a stale fixture manifest reds the REAL skill_query query face rc 4 MANIFEST-STALE and greens rc 0 after repin) and verify-red pin-stands mechanics (rc 7, correct pin stays on disk)"
+  ],
+  "deferred": [
+    {
+      "what": "Live REST PR-open + real push of a round branch not exercised from the desk",
+      "why": "zero-push/zero-commit law (owner lands the wave via PR) and the shared tree is mid-wave; the offline selftest covers the pure faces (auth headers from a fixture netrc incl. Basic-over-netrc fallback, PR payload builders, written-files extraction, --direct-main flag) and the hosted cron's next due round is the live exercise; exit-code contract: PR-open HTTP failure = fail loud rc 2"
+    },
+    {
+      "what": "Live round face not executed against the real shared tree",
+      "why": "jargon_apply --apply would rewrite neighbor seats' uncommitted faces in place (write surface outside my ownership); flow covered by the stub selftest (32 vectors) plus a real temp git volume vector proving the clean-HEAD census disclosure"
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "python -m py_compile tools/evolve.py tools/selfevolve_round.py tools/manifest_repin.py",
+      "rc": 0
+    },
+    {
+      "cmd": "python tools/evolve.py --selftest",
+      "rc": 0
+    },
+    {
+      "cmd": "python tools/selfevolve_round.py --selftest",
+      "rc": 0
+    },
+    {
+      "cmd": "python -I tools/manifest_repin.py --selftest",
+      "rc": 0
+    },
+    {
+      "cmd": "python -I tools/manifest_repin.py status  (read-only real-tree probe: 13 manifests, 0 stale)",
+      "rc": 0
+    },
+    {
+      "cmd": "python -I tools/skill_query.py --selftest  (read-only real-tree probe; 81 PASS, 6 FAIL V2 query_examples want-miss = pre-existing curation red, see blockers)",
+      "rc": 8
+    },
+    {
+      "cmd": "python -I tools/manifest_repin.py repin cw-ci-sop  (live probe: already pinned, no write; verify leg honestly lands red on the pre-existing curation red)",
+      "rc": 7
+    },
+    {
+      "cmd": "yaml.safe_load(.github/workflows/selfevolve-cron.yml)  (perms contents/actions/pull-requests=write)",
+      "rc": 0
+    }
+  ],
+  "blockers": [
+    "REAL-TREE skill_query selftest is RED (rc 8) for a reason outside my ownership: 6 V2 query_examples want-miss vectors fail (cw-deep-mining#0, cw-deep-mining#3, cw-paper-sop#0, cw-paper-sop#1, cw-paper-sop#2, cw-wf-dispatch#2 - curated expect lists vs current section matching). This is the manifest curation face owned by E9, NOT md5 staleness: manifest_repin status reads 13 manifests / 0 stale and all skill_query pin vectors (V1/V3/V7) pass. Consequence for E9: until the query_examples expectations are cured, every manifest_repin repin on the real tree lands rc 7 (verify red, pin correctly written and standing) - E9 may pass --no-verify for pure pin writes in the meantime; no manifest byte was touched by me (git status: docs/skill-manifests/ dirt = 3 manifests already modified in-flight by E9's hand work: cw-ci-sop.json, cw-dispatch-protocol.json, rocqwash-net-ops.json; my live probe printed already-pinned/no-write and the v4 vector asserts byte-identity on that path)",
+    "ROUTING NOTE for the wave owner: selfevolve_round.py census now measures the committed HEAD tree, so a round on a dirty shared desk counts only HEAD-state jargon (by design, the 30eaf61 rule) - the apply face still edits the live working tree and the commit carries only the apply-written faces; on a shared tree a written face that overlaps a neighbor's uncommitted content commits that content as-is and is disclosed loudly (SHARED-TREE NOTE), it cannot be split at file granularity"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E10.json"
+}

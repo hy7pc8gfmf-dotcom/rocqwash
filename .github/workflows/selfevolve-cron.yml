@@ -1,10 +1,15 @@
 # selfevolve-cron.yml - the standing self-evolution cadence (20261117 desk
 # order: one deterministic mechanical round per tick, zero model cost).
 #
-#   * census (jargon_apply --plan) -> apply -> verify -> auto_round commit
-#     (ledger + anchor, jargon admitted at 1.0 >= 0.80) -> push -> dispatch
-#     the CI judge (the push rides GITHUB_TOKEN: GitHub suppresses its push
-#     event, so the round dispatches ci.yml@main itself - R13 sub-face 4).
+#   * census (jargon_apply --plan, measured on the committed HEAD tree,
+#     30eaf61 clean-HEAD fitness rule) -> apply -> verify -> auto_round
+#     commit (ledger + anchor, jargon admitted at 1.0 >= 0.80, only the
+#     faces the apply wrote) -> the PR exit: push a selfevolve/round-*
+#     branch and open the PR through POST /repos/.../pulls (走pr 令
+#     20261213; --direct-main is the flag+ledger-row exemption) ->
+#     dispatch the CI judge at the round ref (GITHUB_TOKEN events do not
+#     trigger workflows, so the round dispatches ci.yml itself - R13
+#     sub-face 4; pull-requests:write is the PR-open permission).
 #   * zero qualifying fixes = clean no-op pass (no commit, no push, no CI).
 #   * frozen faces (certify/scan/verify/wrapper + repair roster) are
 #     excluded by jargon_apply itself (the round-1 standing rule).
@@ -22,6 +27,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pull-requests: write
 
 concurrency:
   group: selfevolve-round

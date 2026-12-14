@@ -1,0 +1,81 @@
+{
+  "seat": "E8-counts-docs",
+  "wave": "fullrepair-20261213",
+  "measured_date": "2026-12-14",
+  "files_owned": [
+    "README.md",
+    "README-cw.md",
+    "docs/CAPABILITY-INDEX.md",
+    "docs/skillmcp-derivations/decision.json",
+    "docs/task-coordination-ci-embedding.md"
+  ],
+  "alignment": {
+    "fetch": "direct git fetch https://GitHub.com/... FAILED (port 443 connect timeout, unreachable in this environment); fell back to configured origin remote (ghproxy.net proxy): git fetch origin main rc=0, origin/main tip = 26a0f0e == local HEAD 26a0f0e",
+    "count_faces_gen_lane": "NOT landed: origin/main == HEAD carries the stale faces; the lane's tool tools/count_faces_gen.py sits UNTRACKED on disk (counted by the guard as part of the 97). E8 closed the four count faces itself per ask item 1; no face credit given to the other lane."
+  },
+  "fixed": [
+    "README.md:320 - selftest-universe count tokens re-pinned 90/93 -> 94/97 (disk measured: ls tools/*.py | wc -l = 97 total, 94 non-underscore, 3 `_` helpers; 97 = 94 committed at HEAD 26a0f0e + 3 untracked lane files ci_knowledge_validate.py / count_faces_gen.py / prm_ci_knowledge.py)",
+    "docs/CAPABILITY-INDEX.md:34 - Tree `.py` files row re-pinned 93 -> 97 with dated measurement chain (2026-12-14 E8 reading; committed tree 88 at e51dfff -> 94 at 26a0f0e via f663d72 12-10 four PRM files + e0829d3 skill_query + 4a9def1 verify_prm_install 12-12, plus 3 untracked; the Nov-30 working-tree reading of 93 ran five ahead of its own commit tree of 88 - left as anchored history per the row's own convention, not silently rewritten)",
+    "README-cw.md:1 - resolved the stale git merge-conflict block (<<<<<<< HEAD / ======= / >>>>>>> f53077d, both sides byte-identical) sitting on the count-title face, markers now 0 (grep rc verified); title re-pinned to 101 routes over 99 tools (registry union measured 99 by repair_scope.doc_count_derive; routes moved 97 -> 101 mid-session by a parallel lane editing cw.sh, re-pinned to measured value)",
+    "README-cw.md:26-27 - targets face re-pinned 97 routes onto 95 target scripts (97 = 95 + 2 alias) -> 101 routes onto 99 target scripts (101 = 99 + 2 alias; alias arithmetic preserved: distinct routed targets measured 99)",
+    "README-cw.md:448 - design-contract count echo re-pinned (97 routes over 96 tools) -> (101 routes over 99 tools) for internal consistency",
+    "docs/skillmcp-derivations/decision.json:139 - count_guard account rewritten per the no-PASS-without-a-run law: the prior '6/6 PASS at roster 78 (refreshed this session)' did NOT hold on the wave tree (E8 pre-repair reading 2026-12-14: rc=1 red=4, stale 90/93, tree 93, tools 96); now cites the actual measured post-repair run (command + date + per-check values + lag census 88 vs disk 97 declared-lag) and records the pre-repair red reading; concurrency note: cw.sh 97 -> 101 routes mid-session by parallel lane",
+    "docs/skillmcp-derivations/decision.json:128 - pilot battery item (4) 'count_guard 6/6 green at roster 79' annotated as a precondition spec, NOT a run record: roster is 78, the 79 registration has not landed, the four-piece pilot battery has NOT been run at this tree, no PASS claimed",
+    "docs/task-coordination-ci-embedding.md:4 - stale anchor docs/ci-gate-crosswalk-v2.md (does not exist; docs/ carries only ci-gate-crosswalk.json) re-anchored to the actual docs/ci-gate-crosswalk.json (schema rocqwash-ci-gate-crosswalk/1, owner_seat S07, generated 2026-12-13 - identity verified by reading the JSON head)",
+    "docs/task-coordination-ci-embedding.md:153 - version-compatibility clause now states verbatim: CI workflow 嵌入不在本轮范围·现为零嵌入 (verified: .github/workflows/ = ci.yml / mac-verify.yml / selfevolve-cron.yml / selfheal.yml, grep for prm_ci_knowledge and ci_knowledge/ci-knowledge both rc=1 = zero references; step-zero access stays CLI-direct)",
+    "docs/task-coordination-ci-embedding.md:155 - follow-up hook clause aligned to the landed crosswalk JSON (was '就位后' implying absence; the crosswalk IS landed)"
+  ],
+  "deferred": [
+    {
+      "what": "doc_lint VERDICT consistent (rc=0) not achieved at receipt time",
+      "why": "doc_lint full run returns rc=1 VERDICT: drift from exactly two files, BOTH outside E8 file ownership (越界即废单): docs/evolve-draft-cycle9-20261212.md L50+L54 phantom flag --gate-ledger-dir vs tools/doc_lint.py real help (committed file, pre-existing drift), and docs/fullrepair-20261213/designs/worktree-isolation-v1.md L227 phantom flag --porcelain vs tools/registry_audit.py (untracked in-wave design file). All five E8-owned files read [flag] ok / [count] ok in the same run. E8 may not edit them; escalated to wave owner as blocker."
+    },
+    {
+      "what": "tests/run_tests.sh suite case t_count_guard not run standalone",
+      "why": "the ask names count_guard 6/6 + doc_lint as the battery; both ran at full scale (main check + embedded selftest). The suite case duplicates the same guard logic; not named, not run, recorded here honestly."
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/count_guard.py --repo .",
+      "rc": 0,
+      "verdict": "COUNT-GUARD PASS (6/6 checks green; lag: census 88 vs disk 97, declared-lag, rc-neutral); pre-repair baseline same command was rc=1 red=4"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/count_guard.py --selftest",
+      "rc": 0,
+      "verdict": "COUNT-GUARD-SELFTEST PASS (7 vectors, 0 FAIL, 0.390s)"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/doc_lint.py --repo .",
+      "rc": 1,
+      "verdict": "VERDICT: drift - 2 drift files / 3 refs, both OUTSIDE E8 ownership (see deferred+blockers); E8-owned files all ok in the same report (/tmp/b3.txt lines 18/20/34/162)"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/doc_lint.py --selftest",
+      "rc": 0,
+      "verdict": "DOC-LINT-SELFTEST PASS (7 vectors)"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && git fetch origin main && git log --oneline origin/main -1",
+      "rc": 0,
+      "verdict": "origin/main = 26a0f0e == local HEAD; direct https://GitHub.com fetch FAILED (port 443 timeout, network-unreachable environment) - proxy fallback recorded honestly"
+    },
+    {
+      "cmd": "python -I -c json.load(docs/skillmcp-derivations/decision.json)",
+      "rc": 0,
+      "verdict": "decision.json parses after the account rewrite (JSON OK, 11 top-level keys)"
+    }
+  ],
+  "e9_interface": {
+    "boundary": "README-cw.md: E8 owns count lines (title :1, targets :26-27, echo :448); E9 owns flag lines",
+    "status": "no conflict observed: E8 touched only count tokens + the stale conflict block on the title line; doc_lint flag check on README-cw.md reads [flag] ok in the same battery run; E9's receipt (E9.json, present in receipts/) should register the same interface per the ask"
+  },
+  "blockers": [
+    "doc_lint VERDICT consistent is blocked by two files E8 must not edit: docs/evolve-draft-cycle9-20261212.md:50,54 (phantom --gate-ledger-dir vs tools/doc_lint.py real help, 5 flags emitted) and docs/fullrepair-20261213/designs/worktree-isolation-v1.md:227 (phantom --porcelain vs tools/registry_audit.py, 14 flags emitted) - wave owner must route these to their owning seats/lane before the wave can claim doc_lint green",
+    "cw.sh moved 97 -> 101 routes (+4 targets 95 -> 99) DURING this session by a parallel lane (cw.sh not E8-owned; was already dirty at session start); E8 re-pinned README-cw tokens to the measured 101/99 - if the lane keeps moving cw.sh, the count faces must be re-reconciled by count_guard at wave close before PR",
+    "docs/task-coordination-ci-embedding.md.zh.md:11 (zh mirror) still names the stale ci-gate-crosswalk-v2.md inside its勘误三 record - zh mirror is not in E8 ownership; its owning seat should sync the mirror with the re-anchored main file",
+    "the count_faces_gen lane's tool (tools/count_faces_gen.py) is untracked and its faces were NOT closed by that lane (origin/main == HEAD still carries stale faces) - E8 closed them manually; wave owner should either land or retract that lane's untracked tool before PR so the count faces it regenerated match the guard"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E8.json"
+}

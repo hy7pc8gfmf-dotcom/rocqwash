@@ -5,33 +5,50 @@ Purpose.  The scheduler_lite plan face decides the verdict gate (quiet
   plan rides the commit as the scheduling_input trace; a plan-face
   failure = loud fail-open, unenforced, no trace), then census ->
   apply -> verify (py_compile / bash -n gates, norm_lint / doc_lint
-  advisory) -> auto_round commit -> push -> route the CI judge (R13
-  sub-face 4).  Frozen faces stay excluded by jargon_apply; zero fixes
-  = no-op pass; residue != 0 = fail-loud red.  --pin-repair (before
-  census, never fatal): no drift = clean skip; absent pins = hosted
-  blind (one ledger row, no commit); drift = --apply + an independent
-  R15-repair commit riding the round push; refusal = loud; --dry-run
-  plans only.  The cadence report line maps docs/scheduling-feedback
-  .json onto the in-code tier table (read_cadence_hint); escalated >= 3
-  appends one cadence-alert row (loud).
-Interface.  python3 tools/selfevolve_round.py [--dry-run] [--pin-repair
-  [--seed P]] | --selftest (frozen offline vectors, exits).
+  advisory) -> auto_round commit -> the PR exit -> route the CI judge
+  at the PR head (R13 sub-face 4).  The exit face defaults to the 走pr
+  form (令 20261213): push the round to a selfevolve/round-* branch and
+  open the PR through POST /repos/.../pulls (GITHUB_TOKEN or netrc
+  credentials); --direct-main is the explicit exemption flag and must
+  be paired with a ledger row.  Frozen faces stay excluded by
+  jargon_apply; zero fixes = no-op pass; residue != 0 = fail-loud red.
+  The census fitness face measures the committed HEAD tree (git archive
+  into a temp dir; 30eaf61 pollution rule) while the apply face edits
+  the working tree, and the commit carries only the faces the apply
+  wrote - the live tree's dirty count stays a loud disclosure and is
+  never a fitness input.  --pin-repair (before census, never fatal):
+  no drift = clean skip; absent pins = hosted blind (one ledger row,
+  no commit); drift = --apply + an independent R15-repair commit riding
+  the round push; refusal = loud; --dry-run plans only.  The cadence
+  report line maps docs/scheduling-feedback .json onto the in-code tier
+  table (read_cadence_hint); escalated >= 3 appends one cadence-alert
+  row (loud).
+Interface.  python3 tools/selfevolve_round.py [--dry-run] [--direct-main]
+  [--pin-repair [--seed P]] | --selftest (frozen offline vectors, exits).
 Dependencies.  Stdlib only; subprocess faces: scheduler_lite.py (plan face,
   read-only), jargon_apply.py, pin_repair.py (-I), auto_round.py,
-  py_compile / bash -n, the lints; no network face added (judge routing
-  reuses gh_dispatch); ledger env ROCQWASH_REPAIR_PLAN_LEDGER (default
-  docs/repair-plan-ledger.jsonl).
+  py_compile / bash -n, the lints, git (census probe/archive, push), and
+  one network face - the REST pulls/actions POST for the PR exit and CI
+  judge routing (gh_dispatch/open_pr; GITHUB_TOKEN or netrc credentials;
+  offline rounds fail loud only at that face); ledger env
+  ROCQWASH_REPAIR_PLAN_LEDGER (default docs/repair-plan-ledger.jsonl).
 Evidence.  Vectors: zero-drift skip; hosted-blind row; refusal
   fail-loud; cadence fixtures; verdict-gate fixtures (quiet skip,
-  blocked skip, due pass-through, fail-open).  Offline selftest: a
-  private temp cwd with stub executors (a plan-face stub included),
-  zero network, the default docs/ ledger inside the temp volume.
+  blocked skip, due pass-through, fail-open); clean-HEAD census
+  disclosure on a real temp git volume; exit-face unit vectors
+  (netrc credentials, PR payload builders, applied-face extraction,
+  --direct-main flag).  Offline selftest: a private temp cwd with stub
+  executors (a plan-face stub included), zero network, the default
+  docs/ ledger inside the temp volume; the live REST POSTs run only on
+  a real round.
 Exit-codes.  0 green / clean no-op / verdict skip; 2 fail-loud red; 3 census
   unreadable; 1 selftest red; pin-repair and cadence never change the exit code.
 """
 import argparse
+import atexit
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -56,6 +73,13 @@ FEEDBACK_PATH = os.path.join("docs", "scheduling-feedback.json")
 CADENCE_ALERT_ESCALATED = 3
 CADENCE_ALERT_MIN_ACTIONS = 5
 CADENCE_SLOW_RATE = 0.2
+# the PR exit face (走pr 令 20261213): the round lands by pull request,
+# never a direct main push; --direct-main is the flag+ledger exemption
+PR_BASE_BRANCH = "main"
+CI_WORKFLOW = "ci.yml"
+ROUND_BRANCH_PREFIX = "selfevolve/round-"
+NETRC_MACHINES = ("github.com", "api.github.com")
+DIRTY_SAMPLE_CAP = 20   # disclosure cap on dirty-path names (tree face)
 
 
 def run(cmd, timeout=300):
@@ -63,18 +87,268 @@ def run(cmd, timeout=300):
                           encoding="utf-8", errors="replace")
 
 
-def gh_dispatch(token, repo, workflow, ref):
+def compact_ts():
+    """Branch-safe UTC stamp for the round branch name."""
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+
+
+def api_auth():
+    """Authorization headers for api.github.com: GITHUB_TOKEN first,
+    then netrc basic credentials (machine github.com or api.github.com).
+    None = no credential face (the caller fails loud, never guesses)."""
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        return {"Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token}
+    import base64
+    import netrc
+    home = os.path.expanduser("~")
+    candidates = []
+    env_netrc = os.environ.get("NETRC")
+    if env_netrc:
+        candidates.append(env_netrc)
+    candidates.append(os.path.join(home, ".netrc"))
+    candidates.append(os.path.join(home, "_netrc"))
+    for path in candidates:
+        try:
+            auth = netrc.netrc(path)
+        except (OSError, netrc.NetrcParseError):
+            continue
+        for machine in NETRC_MACHINES:
+            entry = auth.authenticators(machine)
+            if entry and entry[2]:
+                basic = base64.b64encode(
+                    ("%s:%s" % (entry[0], entry[2])).encode("utf-8")
+                ).decode("ascii")
+                return {"Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json",
+                        "Authorization": "Basic " + basic}
+    return None
+
+
+def netrc_credentials(path):
+    """(login, password) for the first known machine in one netrc file;
+    None on a missing, unparsable, or credential-free file (never a
+    guessed credential)."""
+    import netrc
+    try:
+        auth = netrc.netrc(path)
+    except (OSError, netrc.NetrcParseError):
+        return None
+    for machine in NETRC_MACHINES:
+        entry = auth.authenticators(machine)
+        if entry and entry[2]:
+            return entry[0], entry[2]
+    return None
+
+
+def gh_dispatch(auth, repo, workflow, ref):
     import urllib.request
     req = urllib.request.Request(
         "https://api.github.com/repos/%s/actions/workflows/%s/dispatches"
         % (repo, workflow),
         data=json.dumps({"ref": ref}).encode(),
-        headers={"Accept": "application/vnd.github+json",
-                 "Authorization": "Bearer " + token,
-                 "Content-Type": "application/json"},
-        method="POST")
+        headers=auth, method="POST")
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.status
+
+
+def open_pr(auth, repo, branch, title, body):
+    """POST the pull request (head = the round branch, base = main).
+    Returns (http_status, payload dict); an HTTPError carries the
+    response body tail so the refusal stays loud and named."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(
+        "https://api.github.com/repos/%s/pulls" % repo,
+        data=json.dumps({"title": title, "head": branch,
+                         "base": PR_BASE_BRANCH, "body": body}).encode(),
+        headers=auth, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            return resp.status, payload
+    except urllib.error.HTTPError as err:
+        tail = (err.read() or b"").decode("utf-8", "replace")[-300:]
+        return err.code, {"error": tail}
+
+
+def pr_title(n_faces):
+    return "selfevolve round: mechanical jargon sweep (%d face(s))" % n_faces
+
+
+def pr_body(files, tree, overlap):
+    """The round PR body: provenance, the written faces, the tree
+    disclosure, and the shared-tree overlap accounting (30eaf61)."""
+    lines = [
+        "Automated selfevolve round (走pr 令 20261213: the round lands by "
+        "pull request, never a direct main push).",
+        "",
+        "- round branch: `%s`" % tree.get("branch", "?"),
+        "- committed HEAD: `%s`" % (tree.get("head") or "?"),
+        "- census fitness tree: %s (dirty_entries=%s, disclosure only)"
+        % (tree.get("mode", "?"), tree.get("dirty_entries")),
+        "- written faces (%d): %s"
+        % (len(files), ", ".join("`%s`" % f for f in files[:20])
+           or "(none)"),
+        "- shared-tree overlap: %s"
+        % (", ".join("`%s`" % f for f in overlap[:10])
+           or "none (no written face carried pre-round uncommitted "
+              "content)"),
+        "- pin-repair leg: any R15 re-sign commit on this branch is "
+        "recorded in the repair-plan ledger.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def written_files(apply_report):
+    """The faces the apply face actually rewrote (round-apply.json rows
+    with written=true). The commit carries exactly this set - never the
+    whole `git diff` of a shared tree (30eaf61 swallow rule)."""
+    rows = apply_report.get("files") if isinstance(apply_report, dict) \
+        else None
+    if not isinstance(rows, list):
+        return []
+    return [r.get("path") for r in rows
+            if isinstance(r, dict) and r.get("written") and r.get("path")]
+
+
+def census_scan_root(root):
+    """(scan_root, tree disclosure, pre-round dirty path set).
+
+    The census fitness face measures the committed HEAD tree: a git
+    archive of HEAD is unpacked (stdlib tarfile) into a temp dir and the
+    census scans that image, so uncommitted parallel-seat faces never
+    enter the would_fix count (30eaf61 pollution rule). The live tree's
+    dirty account (entry count + capped sample) is returned as a loud
+    disclosure; the full pre-round dirty path set rides along for the
+    commit face's overlap accounting. A root that is not a committed
+    git work tree is scanned as given with the fallback recorded. The
+    temp image is removed at process exit (atexit)."""
+    tree = {"mode": "no-git-tree", "head": None, "dirty_entries": None,
+            "dirty_sample": [], "reason": None}
+    rc = run(["git", "-C", root, "rev-parse", "--is-inside-work-tree"])
+    if rc.returncode != 0:
+        tree["reason"] = "not a git work tree; scanned as given"
+        return root, tree, set()
+    tree["mode"] = "git-tree"
+    rc = run(["git", "-C", root, "rev-parse", "HEAD"])
+    if rc.returncode != 0:
+        tree["reason"] = "no commit on HEAD yet; scanned as given"
+        return root, tree, set()
+    tree["head"] = rc.stdout.strip()
+    rc = run(["git", "-C", root, "status", "--porcelain",
+              "--untracked-files=normal"])
+    paths = set()
+    if rc.returncode == 0:
+        for ln in rc.stdout.splitlines():
+            if len(ln) >= 4 and ln.strip():
+                paths.add(ln[3:].strip().replace("\\", "/"))
+    tree["dirty_entries"] = len(paths)
+    tree["dirty_sample"] = sorted(paths)[:DIRTY_SAMPLE_CAP]
+    round_tmp = tempfile.mkdtemp(prefix="rocqwash_round_head_")
+    tar_path = os.path.join(round_tmp, "head.tar")
+    rc = run(["git", "-C", root, "archive", "--format=tar", "HEAD",
+              "-o", tar_path], timeout=120)
+    if rc.returncode != 0:
+        shutdown_tree(round_tmp)
+        print("FAIL-LOUD: clean-HEAD archive failed rc=%s: %s"
+              % (rc.returncode, (rc.stderr or "").strip()[-300:]))
+        raise SystemExit(2)
+    import tarfile
+    scan_root = os.path.join(round_tmp, "head_tree")
+    os.makedirs(scan_root)
+    try:
+        with tarfile.open(tar_path) as tf:
+            try:
+                tf.extractall(scan_root, filter="data")
+            except TypeError:  # stdlib without the 3.12 filter seam
+                tf.extractall(scan_root)
+    except tarfile.TarError as exc:
+        shutdown_tree(round_tmp)
+        print("FAIL-LOUD: clean-HEAD archive unpack failed: %s" % (exc,))
+        raise SystemExit(2)
+    atexit.register(shutdown_tree, round_tmp)
+    tree["mode"] = "clean-head"
+    tree["reason"] = "census fitness scanned the committed HEAD tree"
+    return scan_root, tree, paths
+
+
+def shutdown_tree(path):
+    import shutil
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def dispatch_judge(ref):
+    """Route the CI judge (R13 sub-face 4): a GITHUB_TOKEN push or PR
+    open does not trigger workflows, so the round dispatches ci.yml at
+    its own ref; a failed dispatch stays loud data (desk watch covers)."""
+    auth = api_auth()
+    if auth is None:
+        print("no credential face: CI judge dispatch skipped (desk watch "
+              "covers)")
+        return
+    try:
+        gh_dispatch(auth, REPO, CI_WORKFLOW, ref)
+        print("CI judge dispatched@%s (push-event suppression bypass "
+              "- R13 sub-face 4)" % ref)
+    except Exception as err:
+        print("CI judge dispatch failed (desk watch covers): %r" % err)
+
+
+def exit_face(files, tree, overlap, direct_main):
+    """Land the committed round: the PR exit by default (走pr 令 20261213),
+    a direct main push only behind the explicit --direct-main flag, and
+    even then recorded as a ledger row (the exemption never rides
+    silently). Returns the round exit code."""
+    if direct_main:
+        ledger_append({"schema": LEDGER_SCHEMA, "ts": utc_ts(),
+                       "run": "round", "class": "exit",
+                       "action": "direct-main-exemption", "ok": True,
+                       "drifted": [], "verdict": "exemption",
+                       "note": ("--direct-main flag: pushing the round to "
+                                "main (flag+ledger-row exemption from the "
+                                "default PR exit)")})
+        res = run(["git", "push", "origin", "HEAD:main"], timeout=300)
+        print("push rc=%s %s" % (res.returncode,
+                                 (res.stderr or "").strip()[-200:]))
+        if res.returncode != 0:
+            print("FAIL-LOUD: push refused")
+            return 2
+        dispatch_judge("main")
+        return 0
+    rc_head = run(["git", "rev-parse", "HEAD"])
+    if rc_head.returncode != 0:
+        print("FAIL-LOUD: cannot resolve HEAD for the PR exit")
+        return 2
+    head_sha = rc_head.stdout.strip()
+    branch = "%s%s-%s" % (ROUND_BRANCH_PREFIX, compact_ts(), head_sha[:7])
+    pr_tree = dict(tree, branch=branch)
+    res = run(["git", "push", "origin",
+               "HEAD:refs/heads/%s" % branch], timeout=300)
+    print("branch push rc=%s %s" % (res.returncode,
+                                    (res.stderr or "").strip()[-200:]))
+    if res.returncode != 0:
+        print("FAIL-LOUD: round-branch push refused")
+        return 2
+    auth = api_auth()
+    if auth is None:
+        print("FAIL-LOUD: no PR credential face (no GITHUB_TOKEN, no "
+              "netrc) - branch %s is pushed but no PR was opened"
+              % branch)
+        return 2
+    status, payload = open_pr(auth, REPO, branch,
+                              pr_title(len(files)),
+                              pr_body(files, pr_tree, overlap))
+    if status != 201:
+        print("FAIL-LOUD: PR open failed (HTTP %s): %s"
+              % (status, payload.get("error", "")))
+        return 2
+    print("PR opened #%s: %s" % (payload.get("number"),
+                                 payload.get("html_url", "?")))
+    dispatch_judge(branch)
+    return 0
 
 
 def utc_ts():
@@ -114,6 +388,10 @@ def build_parser():
     ap.add_argument("--pin-repair", dest="pin_repair", action="store_true",
                     help="arm the R15 pin-repair leg (desk/local opt-in; "
                          "the hosted cron passes no flag)")
+    ap.add_argument("--direct-main", dest="direct_main", action="store_true",
+                    help="explicit exemption from the default PR exit "
+                         "(走pr 令 20261213): push the round to main; "
+                         "the exemption is recorded as a ledger row")
     ap.add_argument("--seed", default=PIN_REPAIR_SEED_DEFAULT,
                     help="seed path forwarded to pin_repair (default: "
                          + PIN_REPAIR_SEED_DEFAULT + ")")
@@ -504,16 +782,17 @@ def selftest():
     global FEEDBACK_PATH
     saved_feedback = FEEDBACK_PATH
 
-    def spawn(argv):
-        """One round invocation of this script in the temp cwd; the child
-        env drops the ledger seam variable so the round resolves its
-        default docs/ path inside the temp volume (the standing ledger
-        never takes test rows, even on a host that exports the seam)."""
+    def spawn(argv, cwd=None):
+        """One round invocation of this script in the temp cwd (or an
+        explicit volume for the git census vector); the child env drops
+        the ledger seam variable so the round resolves its default docs/
+        path inside the temp volume (the standing ledger never takes
+        test rows, even on a host that exports the seam)."""
         child_env = {k: v for k, v in os.environ.items()
                      if k != LEDGER_ENV}
         try:
             p = subprocess.run([sys.executable, "-B", script] + argv,
-                               cwd=tmp, stdout=subprocess.PIPE,
+                               cwd=cwd or tmp, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, timeout=90,
                                env=child_env)
         except subprocess.TimeoutExpired:
@@ -557,6 +836,70 @@ def selftest():
             outcome_count(True) == 0 and outcome_count(-3) == 0
             and outcome_count([1, 2, 3]) == 3 and outcome_count("5") == 0,
             "bool / negative / list / string read as 0 / 0 / 3 / 0")
+
+        # exit-face unit vectors (pure faces; the REST POSTs and the git
+        # push run only on a live round and stay offline-untested here)
+        import base64
+        netrc_fix = os.path.join(tmp, "fixture.netrc")
+        with open(netrc_fix, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("machine github.com\n"
+                     "login round-bot\n"
+                     "password hunter2\n"
+                     "machine api.github.com\n"
+                     "login round-bot2\n"
+                     "password s3cret\n")
+        vec("netrc-credentials-first-machine",
+            netrc_credentials(netrc_fix) == ("round-bot", "hunter2"),
+            "got=%s" % (netrc_credentials(netrc_fix),))
+        vec("netrc-credentials-missing-file-none",
+            netrc_credentials(os.path.join(tmp, "absent.netrc")) is None,
+            "an unreadable netrc reads as no credential")
+        saved_token = os.environ.get("GITHUB_TOKEN")
+        saved_netrc = os.environ.get("NETRC")
+        try:
+            os.environ["GITHUB_TOKEN"] = "tok-123"
+            a = api_auth()
+            vec("api-auth-token-bearer",
+                bool(a) and a["Authorization"] == "Bearer tok-123",
+                "the token face wins first")
+            del os.environ["GITHUB_TOKEN"]
+            os.environ["NETRC"] = netrc_fix
+            a = api_auth()
+            want = base64.b64encode(b"round-bot:hunter2").decode("ascii")
+            vec("api-auth-netrc-basic",
+                bool(a) and a["Authorization"] == "Basic " + want,
+                "the netrc face backs the token face")
+        finally:
+            if saved_token is None:
+                os.environ.pop("GITHUB_TOKEN", None)
+            else:
+                os.environ["GITHUB_TOKEN"] = saved_token
+            if saved_netrc is None:
+                os.environ.pop("NETRC", None)
+            else:
+                os.environ["NETRC"] = saved_netrc
+        body = pr_body(["a.md"], {"branch": "selfevolve/round-b",
+                                  "head": "h", "mode": "clean-head",
+                                  "dirty_entries": 4}, ["a.md"])
+        vec("pr-payload-faces",
+            "3 face(s)" in pr_title(3) and "20261213" in body
+            and "`a.md`" in body and "dirty_entries" in body,
+            "title/body carry the count, the order id, faces, disclosure")
+        vec("written-files-extraction",
+            written_files({"files": [{"path": "a.py", "written": True},
+                                     {"path": "b.py", "written": False},
+                                     {"path": "c.py", "written": True}]})
+            == ["a.py", "c.py"]
+            and written_files(None) == [] and written_files({}) == [],
+            "only written=true rows enter the commit set")
+        vec("compact-ts-face",
+            re.match(r"^\d{8}T\d{6}Z$", compact_ts()) is not None,
+            "branch-safe UTC stamp: %s" % compact_ts())
+        vec("direct-main-flag-face",
+            build_parser().parse_args([]).direct_main is False
+            and build_parser().parse_args(
+                ["--direct-main"]).direct_main is True,
+            "the exemption flag defaults off and parses on")
 
         # cadence tier table (fixtures through read_cadence_hint)
         def cadence(doc, raw=None):
@@ -695,6 +1038,62 @@ def selftest():
             rc == 0 and len(rows) == 1 and rows[0]["ok"] is False
             and "exit 3" in rows[0]["note"],
             "rc=%s a failed plan records one loud ledger row" % rc)
+
+        # clean-HEAD census face on a real temp git volume (30eaf61 rule):
+        # the census plan measures the committed HEAD image and the live
+        # tree's dirty count is a loud disclosure, never a fitness input
+        git_tmp = tempfile.mkdtemp(prefix="rocqwash_round_git_")
+        try:
+            os.makedirs(os.path.join(git_tmp, "tools"))
+            for name, source in (("pin_repair.py", STUB_PIN_REPAIR),
+                                 ("jargon_apply.py", STUB_JARGON_APPLY),
+                                 ("scheduler_lite.py",
+                                  STUB_SCHEDULER_LITE)):
+                with open(os.path.join(git_tmp, "tools", name), "w",
+                          encoding="utf-8", newline="\n") as fh:
+                    fh.write(source)
+            env_g = {k: v for k, v in os.environ.items()
+                     if k != LEDGER_ENV}
+            env_g.update({"GIT_AUTHOR_NAME": "t",
+                          "GIT_AUTHOR_EMAIL": "t@t",
+                          "GIT_COMMITTER_NAME": "t",
+                          "GIT_COMMITTER_EMAIL": "t@t",
+                          "GIT_AUTHOR_DATE": "2026-01-01T00:00:00 +0000",
+                          "GIT_COMMITTER_DATE":
+                              "2026-01-01T00:00:00 +0000"})
+            for g_args in (("init",), ("add", "tools"),
+                           ("commit", "-m", "seed")):
+                p = subprocess.run(["git", "-C", git_tmp] + list(g_args),
+                                   env=env_g, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT)
+                if p.returncode != 0:
+                    fails.append("git %s failed: %s"
+                                 % (g_args[0], p.stdout[-200:]))
+            with open(os.path.join(git_tmp, "untracked-face.md"), "w",
+                      encoding="utf-8", newline="\n") as fh:
+                fh.write("live dirt\n")
+            rc, out = spawn(["--dry-run"], cwd=git_tmp)
+            disclosure = None
+            for ln in out.splitlines():
+                if ln.startswith("tree: "):
+                    try:
+                        disclosure = json.loads(ln[len("tree: "):])
+                    except ValueError:
+                        pass
+            vec("census-clean-head-disclosure",
+                rc == 0 and disclosure is not None
+                and disclosure.get("mode") == "clean-head"
+                and disclosure.get("dirty_entries") == 1
+                and bool(disclosure.get("head")),
+                "rc=%s mode=%s dirty=%s"
+                % (rc, disclosure and disclosure.get("mode"),
+                   disclosure and disclosure.get("dirty_entries")))
+            vec("census-dry-run-still-clean-noop",
+                rc == 0 and "dry-run" not in out
+                and "clean no-op pass" in out,
+                "rc=%s the zero-fix HEAD census exits clean" % rc)
+        finally:
+            shutil.rmtree(git_tmp, ignore_errors=True)
     finally:
         FEEDBACK_PATH = saved_feedback
         shutil.rmtree(tmp, ignore_errors=True)
@@ -775,7 +1174,13 @@ def main(argv=None):
         discard_plan()
         return 0
 
-    plan = run([PY, "tools/jargon_apply.py", "--tree", ".", "--plan",
+    # census fitness face: the plan measures the committed HEAD tree
+    # (clean-head image), the live tree's dirty count is a loud
+    # disclosure, and the pre-round dirty set rides along for the
+    # commit face's overlap accounting (30eaf61 pollution rule)
+    scan_root, tree, pre_dirty = census_scan_root(".")
+    print("tree: " + json.dumps(tree, sort_keys=True))
+    plan = run([PY, "tools/jargon_apply.py", "--tree", scan_root, "--plan",
                 "--json", "round-plan.json"])
     try:
         report = json.load(open("round-plan.json", encoding="utf-8"))
@@ -788,7 +1193,7 @@ def main(argv=None):
              or report.get("would_fix_count")
              or [])
     n = len(fixes) if isinstance(fixes, list) else int(fixes or 0)
-    print("census: would_fix=%s" % n)
+    print("census: would_fix=%s (%s tree)" % (n, tree["mode"]))
     if n == 0:
         print("no qualifying mechanical fixes this round - clean no-op pass")
         discard_plan()
@@ -807,12 +1212,30 @@ def main(argv=None):
         discard_plan()
         return 2
 
-    changed = run(["git", "diff", "--name-only"]).stdout.split()
+    # the commit carries exactly the faces the apply wrote (round-apply
+    # .json written=true rows) - never the whole `git diff` of a shared
+    # tree, which once swallowed parallel-seat uncommitted work (30eaf61
+    # swallow rule). A written face that was already dirty before the
+    # round is disclosed loudly: the commit carries that neighbor content
+    # as-is (file-granular staging cannot split it).
+    try:
+        with open("round-apply.json", encoding="utf-8") as fh:
+            apply_report = json.load(fh)
+    except Exception as err:
+        print("FAIL-LOUD: apply report unreadable: %r" % err)
+        discard_plan()
+        return 2
+    changed = written_files(apply_report)
     if not changed:
-        print("apply produced no diff - no-op pass")
+        print("apply wrote no faces - no-op pass")
         discard_plan()
         return 0
     print("changed faces (%d): %s" % (len(changed), ", ".join(changed[:20])))
+    overlap = sorted(set(changed) & pre_dirty)
+    if overlap:
+        print("SHARED-TREE NOTE: %d written face(s) carry pre-round "
+              "uncommitted content committed as-is: %s"
+              % (len(overlap), ", ".join(overlap[:10])))
 
     for f in changed:
         if f.endswith(".py"):
@@ -827,9 +1250,9 @@ def main(argv=None):
                 print("FAIL-LOUD: bash -n %s red" % f)
                 discard_plan()
                 return 2
-    for face, args in (("norm_lint", ["--tree", "."]),
-                       ("doc_lint", [])):
-        rc = run([PY, "tools/%s.py" % face] + args, timeout=600)
+    for face, largs in (("norm_lint", ["--tree", "."]),
+                        ("doc_lint", [])):
+        rc = run([PY, "tools/%s.py" % face] + largs, timeout=600)
         print("advisory %s rc=%s" % (face, rc.returncode))
 
     files_arg = ",".join(changed)
@@ -845,25 +1268,7 @@ def main(argv=None):
         print("FAIL-LOUD: auto_round admission refused the round")
         return 2
 
-    res = run(["git", "push", "origin", "HEAD:main"], timeout=300)
-    print("push rc=%s %s" % (res.returncode,
-                             (res.stderr or "").strip()[-200:]))
-    if res.returncode != 0:
-        print("FAIL-LOUD: push refused")
-        return 2
-
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if token:
-        try:
-            gh_dispatch(token, REPO, "ci.yml", "main")
-            print("post-commit CI dispatched@main (push-event suppression "
-                  "bypass - R13 sub-face 4)")
-        except Exception as err:
-            print("post-commit CI dispatch failed (desk watch covers): %r"
-                  % err)
-    else:
-        print("no GITHUB_TOKEN: post-commit CI dispatch skipped")
-    return 0
+    return exit_face(changed, tree, overlap, args.direct_main)
 
 
 if __name__ == "__main__":

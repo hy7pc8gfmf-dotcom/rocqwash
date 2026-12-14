@@ -1,0 +1,41 @@
+{
+  "seat": "SEEDX",
+  "wave": "fullrepair-20261213",
+  "files_owned": [
+    "engine/rwf_spec.py"
+  ],
+  "fixed": [
+    {
+      "item": "journal 半行恢复（validator 面）：rwf_spec._journal_rows 尾行截断具名红线＋隔离＋resume 可续＋修复规程文案",
+      "sites": [
+        "engine/rwf_spec.py:535-561 _journal_rows 增加 recover_tail 双模形参（默认 False：严格语义与现 v13/v14 向量读数不变）＋新增 _journal_quarantine_tail：尾半行逐字节隔离到 <journal>.truncated（追加、去重），journal 仅去除该尾行重写（上方 settled 行字节原样保留）",
+        "engine/rwf_spec.py:548 非 JSON 行 fault 改道：recover_tail=True 且最后一行「无行终止符＋非 JSON」时隔离并续读，事件落具名红 RW-C7-JOURNAL-TAIL-TRUNCATED（与 runner 面 E1-f4 落地同构）；完整但违约的行两模式都 fault（坏结算永不静默治愈）",
+        "engine/rwf_spec.py:564-588 validate_file 增加 recover_tail 形参并接线 journal 读（:588 rows = _journal_rows(journal_path, recover_tail=recover_tail)），validate 窗口默认保持严格（fail-loud），resume 重验场景开恢复读",
+        "engine/rwf_spec.py:869 SELFTEST 报数面：v16/v17 两向量入册后报 17/17"
+      ],
+      "verified_by": "rwf_spec selftest v16（单位面：严格读 fault＋恢复读隔离＋幂等二次零事件）＋ v17（端到端：validate rc1 具名红 RW-C7-JOURNAL-TAIL-TRUNCATED＋修复规程文案（查 .truncated sidecar→卷外结算或丢弃→重跑 validate resume 绿））。缺陷源＝E1 receipt deferred[0]（validator 面 _journal_rows 对任意非 JSON 行仍直接 fault）·allocation.md E1-deferred① 移交单。"
+    }
+  ],
+  "deferred": [
+    {
+      "what": "planner.gate1_spec_validate（engine/orchestrator/planner.py:690）调用面未传 recover_tail——resume 场景 validator 恢复读的开启由调度面 argv 决定",
+      "why": "调用面在 planner.py（非本席所权文件）·E1 receipt blockers[0] 同律（接口约定跨席移交，禁越界改）；validate_file 形参已就位，调用面接线候后续波"
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "python -I engine/rwf_spec.py selftest",
+      "rc": 0,
+      "detail": "SELFTEST 17/17 vectors pass（v01-v15 原有＋新增 v16 validator 尾半行隔离单位／v17 validator 面 resume 续读端到端）"
+    },
+    {
+      "cmd": "python -I engine/selftest/battery.py",
+      "rc": 0,
+      "detail": "BATTERY 8/8 vectors pass（b01-b08 全 PASS）"
+    }
+  ],
+  "blockers": [
+    "rwf_spec.py 在 E1 receipt files_owned（E1-engine-core grant·receipt:E1.json fixed[3]/deferred[0]）内：validator 面同型恢复系 E1 明示 deferred 移交单（allocation.md E1-deferred①），本席接单落地但 grant 面与 E1 重叠——波主裁：追认本席 follow-up grant 或并回 E1 后续波；本 receipt 先落盘候裁，代码面不回退"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/SEEDX.json"
+}

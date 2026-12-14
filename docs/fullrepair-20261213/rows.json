@@ -1,0 +1,15 @@
+[
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G1", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MISMATCH", "grade": "G3", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MISMATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MATCH", "grade": "G2", "label": true, "route": null},
+  {"verdict": "MISMATCH", "grade": "G3", "label": false, "route": null}
+]
