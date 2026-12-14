@@ -1,0 +1,46 @@
+{
+ "seat": "R3-planner",
+ "wave": "fullrepair-20261213",
+ "date": "2026-12-14",
+ "files_owned": [
+  "engine/orchestrator/planner.py"
+ ],
+ "fixed": [
+  "【发射面闭合 E6 deferred[0]】planner.py:299-304 新增 resolve_index_path()（--index > env ROCWASH_PLANNER_INDEX > none 的路径解析链单一来源；load_index :316 同源改走此 helper，杜绝双面漂移）；:460-470 build_plan 签名增 index_path=None 形参＋docstring 成文；:501-514 发射面把 index 解析结果以 --index <abs path> 形追加进 loop gate argv（atom_check_cmd 即 check-atoms 门；abs 化同 :502 planner 面自引 os.path.abspath(__file__) 先例，任意 cwd 重放可解析）；:845-847 issue_plan 把 index_path 线穿进 build_plan。'有 index 才加'＝resolve_index_path 返回非空才追加；'无则维持现状'＝argv 原样不加（gate 落 env 链或诚实炸 PL-C7-INDEX-UNCONFIGURED，与修前逐字同形）。修后 loop gate argv standalone 自足，standalone 跑不再必炸 PL-C7-INDEX-UNCONFIGURED",
+  "【selftest 新向量 t08】planner.py:1267-1312 三断言：(a) issue_plan 发射 plan 的 gate argv 实带 --index 且值＝os.path.abspath(fixture_index_path)；(b) 同一 argv 以蚀除 ROCWASH_PLANNER_INDEX 的 env 字典子进程真跑 rc0 且 stdout 含 GREEN planner check-atoms（standalone 完整性真证，非仅形检）；(c) env 蚀除后直调 build_plan(index_path=None) 的 argv 不含 --index（无则维持现状分支钉死）。t01-t07 原向量不动全绿"
+ ],
+ "deferred": [],
+ "battery": [
+  {
+   "cmd": "env -u ROCWASH_PLANNER_INDEX python -I engine/orchestrator/planner.py selftest（D:/ComplexAnalysis/rocqwash 下·点名电池①）",
+   "rc": 0,
+   "note": "8/8 PASS：t01 covered/gate1 真子进程 rc0、t02 gap 草案+GAP 行、t03 未知 cite 红、t04 沉积晋升、t05 晋升即时入面、t06 字节确定性、t07 未配置 fault、新 t08 三断言全绿（argv 带 --index <abs fixture>＋env 蚀除子进程 rc0＋bare argv 无 --index）"
+  },
+  {
+   "cmd": "python -I $TEMP/r3_battery/r3_demo_dryrun.py（点名电池②·orchestrator demo dry-run：rwf_orchestrator.run(demo/card-covered.json, dry_run=True, step_id_prefix='r3-demo-dry'，fixture corpus-index/1 单 RT-05 记录，全输出 pin 临时盘；电池脚本在 $TEMP 非库内，仿 E6 电池形）",
+   "rc": 0,
+   "note": "ALL_GREEN 7/7：exit_code=0·verdict=PLAN·plan covered·0 red；发射 plan 工件 gate cmd 实带 --index <abs fixture>（编排流内活证）；同 argv 蚀除 ROCWASH_PLANNER_INDEX 子进程重跑 rc0 GREEN；5 行 journal 全带 r3-demo-dry. 前缀（E6 约定完好）"
+  },
+  {
+   "cmd": "修前失败形实证：历史工件 demo/plans/demo-spec-negvec.plan.json 的 gate argv（无 --index）以蚀除 env 子进程真跑",
+   "rc": 2,
+   "note": "FAULT PL-C7-INDEX-UNCONFIGURED field=index——E6 deferred[0] 所记 standalone 必炸形在盘可复现；修后形（电池②同 argv 带索引 rc0）同面闭合"
+  },
+  {
+   "cmd": "env -u ROCWASH_PLANNER_INDEX python -I engine/orchestrator/planner.py plan --task-card $TEMP/r3_battery/neg-card.json --out $TEMP/r3_battery/out（无 --index 无 env 的 CLI 发射·反例）",
+   "rc": 2,
+   "note": "FAULT PL-C7-INDEX-UNCONFIGURED field=index——'无则维持现状'分支在 CLI 面与修前逐字同形，诚实 fault 不静默"
+  },
+  {
+   "cmd": "env -u ROCWASH_PLANNER_INDEX python -I engine/orchestrator/rwf_orchestrator.py selftest（邻座回归·额外跑，非点名电池）",
+   "rc": 0,
+   "note": "9/9 PASS（o01-o09）——argv 增 --index 后 rwf_spec gate1 与全编排向量不受扰（E6 env 交接 :1180-1181 保留未动）"
+  }
+ ],
+ "blockers": [
+  "【确定性面·如实登记】发射 plan 字节自本修起含 index 绝对路径（--index <abs>）——与 plan_path/out_dir 同一调用面确定性类（同输入＋同调用路径⇒同字节；planner.py:89 确定性声明按调用面读）；demo/plans/ 等在盘历史 plan 工件为旧 argv 字形，按'历史回执不可复跑基线'惯例不重铸",
+  "【E6 面保留】rwf_orchestrator.py:1180-1181 的 env 交接（E6 fixed 末条）本席未动——修后 gate argv 自足，env 交接由'依赖'降为'冗余'，是否撤除归 wave owner 裁",
+  "【在飞邻座·如实登记】git status 可见 CHANGELOG.md/README.md/docs/* 等多件他席未提交改（非本席产物）；本席唯改 engine/orchestrator/planner.py（git status 该件外 engine 面无本席写），全部电池输出 pin 临时盘"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/R3.json"
+}

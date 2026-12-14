@@ -1,0 +1,53 @@
+{
+ "seat": "RSEED",
+ "wave": "fullrepair-20261213",
+ "date": "2026-12-14",
+ "files_owned": [
+  "engine/carriers/dry_run.py"
+ ],
+ "owned_files_md5_post": {
+  "engine/carriers/dry_run.py": "ded6d820a6d1cc11b207be7ea1604e02"
+ },
+ "fixed": [
+  "【修1·误族分流】dry_run.py:313-319 座名语法错族分流（E4 receipt blockers[0] 点名的同型邻座缺陷·镜像 zcode_bridge.py:407-419 fix-3 后形＋rwf_spec.py:318 PH-E-SEAT-NAME 先例）：SEAT_NAME_RE miss（:315，正则本体 :189）按 _ascii(name) 分流——纯 ASCII 名 → 新码 PH-E-SEAT-NAME-GRAMMAR（值面语法错·消息 'seat name %r violates the grammar %s (bad grammar is a PH-E value fault; PH-D is the non-ASCII discipline face)' 与 zcode_bridge.py:416-419 逐字同形）；真非 ASCII 名 → PH-D-SEAT-NAME-ASCII 保留（:142-143 律面 PH-D＝non-ASCII packet file name discipline·旧码把 '../escape' 这类纯 ASCII 语法违例误挂 PH-D 即 v06 所钉实例）。本面单站点：SEAT_NAME_RE 全文唯 :315 一处校验（无 spawn-packet 座名支——zcode_bridge 双站点 :407-419/:574-586 形在本面无对应，分流只落 context 校验面）",
+  "【修2·v06 重钉＋v11 负证向量】dry_run.py:885-887 v06 want 第三元 ('PH-D-SEAT-NAME-ASCII','seats[2].name') → ('PH-E-SEAT-NAME-GRAMMAR','seats[2].name')（E4 blockers[0].extra 明令 'the vector must be updated together with the code or the sibling selftest will red after the split'）；新 v11 附 selftest 尾 :989 __main__ 守卫前：_mini_context(seats=[{'name':'举措席'}]) 断言 ('PH-D-SEAT-NAME-ASCII','seats[0].name')——真非 ASCII 名仍走 discipline 支的负证钉（镜像 zcode_bridge v14 'seat grammar faults carry PH-E-SEAT-NAME-GRAMMAR; PH-D-SEAT-NAME-ASCII stays non-ASCII-only' 家族向量）。向量 10→11（selftest 报数面 :985 无需改·%d/%d 自取 total）",
+  "【修3·docstring 律面同步】dry_run.py:142-143 PH-E/PH-D 两定义行补座名归属——PH-E 行尾加 'seat-name grammar (SEAT_NAME_RE miss on an ASCII name, incl. path-shaped names)'、PH-D 行改 'engine discipline faults (non-ASCII seat/packet-file names)'——与修1分流后实码逐句一致，法面不再容忍误族（spool 文件名面 :376 PH-D-SPOOL-FILENAME-ASCII 语义不动·见 deferred[1]）"
+ ],
+ "deferred": [
+  {
+   "what": "receipt_collect.py:322-325 同判例误族（E4 receipt blockers[1] 同点名·同 :142 律面·emit 支 :322-326 未分流）——同法镜像即可（_ascii 分流＋该面自测向量同检 'the vector must be updated together'）",
+   "why": "本席 grant 单件唯 dry_run.py；双文件一 receipt 系 grant 越界形（R1 notes '唯改 task_ledger.py 一件·邻居零触碰' 先例）——移交后席或并波，E4 blocker 原文已 turnkey"
+  },
+  {
+   "what": "dry_run.py:376 PH-D-SPOOL-FILENAME-ASCII 不动——spool 文件名面系真 non-ASCII discipline（packet 文件名从 seat name 派生·:317-318 旧消息面自证 'packet file names derive from it'）",
+   "why": "family 本就正确·分流只及座名语法支（修1）——非 ASCII discipline 面零触碰，动它反而毁 :142-143 律面"
+  }
+ ],
+ "battery": [
+  {
+   "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/carriers/dry_run.py selftest（点名电池·修后终跑）",
+   "rc": 0,
+   "detail": "SELFTEST 11/11 vectors pass（v01-v10 原有·v06 行 want 重钉 'PH-E-SEAT-KIND seats[0].kind; PH-E-SEAT-DUP seats[1].name; PH-E-SEAT-NAME-GRAMMAR seats[2].name'·新 v11 PASS v11 non-ASCII seat name keeps the PH-D discipline family）"
+  },
+  {
+   "cmd": "cd D:/ComplexAnalysis/rocqwash && grep -c PH-E-SEAT-NAME-GRAMMAR engine/carriers/dry_run.py（误族闭合机检）",
+   "rc": 0,
+   "detail": "3（emit 支 :316-320＋v06 want :887＋v11 断言）——旧码 PH-D-SEAT-NAME-ASCII 全文 2 处（:316 emit＋:887 v06 旧钉）修后只剩 non-ASCII 分支保留＋v11 负证断言 2 处，误挂与旧钉俱除"
+  },
+  {
+   "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/carriers/zcode_bridge.py selftest（邻座 fix-3 后形回归·非点名）",
+   "rc": 0,
+   "detail": "SELFTEST 17/17 vectors pass（v14 座名家族向量 'seat grammar faults carry PH-E-SEAT-NAME-GRAMMAR; PH-D-SEAT-NAME-ASCII stays non-ASCII-only' 不受扰——本修即其判例向 dry_run 面的镜像）"
+  },
+  {
+   "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/selftest/battery.py（例行非点名·载入守卫面）",
+   "rc": 0,
+   "detail": "BATTERY 13/13 vectors pass (battery rwf_selftest_battery/1.2.0)（b12 五插件 smoke 含 task_ledger 17/17·battery 面与 carriers 无涉·跑通为空交叉核验）"
+  }
+ ],
+ "blockers": [
+  "engine/carriers/dry_run.py 不在本波任何已落 receipt 的 files_owned（E4 receipt 将 :316-319 点为邻座缺陷·其 fix-3 即本修判例源）——本席接单属波主追认 grant 形：receipt 先落盘候裁·代码面不回退（E3.json blockers[0] emit_tokens_registry.py 追认先例·本席唯改 dry_run.py 一件·零 commit/push）",
+  "共享树在飞同居如实登记（git status --porcelain 实读·23 面）：M README.md / docs/CAPABILITY-INDEX.md / docs/exp-ledger.jsonl / docs/skill-manifests/cw-paper-sop.json / engine/orchestrator/journal/demo-rt05-orch.feedback.jsonl / engine/orchestrator/planner.py / engine/plugins/task_ledger.py＋untracked（R1/R2/R3 receipts·docs/round4-pilot/·docs/round4-token-accounting.md·tools/count_faces_gen.py·docs/task-ledger.jsonl 等）——他席未提交面与本席唯改面（engine/carriers/dry_run.py）零交集"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/RSEED.json"
+}

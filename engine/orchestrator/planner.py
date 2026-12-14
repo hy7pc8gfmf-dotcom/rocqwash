@@ -296,6 +296,15 @@ def load_card(path):
 # lookup surface: served index routing records UNION the sediment stream
 # --------------------------------------------------------------------------
 
+def resolve_index_path(path=None):
+    """The documented index resolution chain as a pure path question:
+    explicit --index path > ROCWASH_PLANNER_INDEX env > None (no load, no
+    fault).  Single source shared by load_index and the loop-gate argv
+    emission face (build_plan), so the two resolution faces cannot
+    drift."""
+    return path or os.environ.get(ENV_INDEX)
+
+
 def load_index(path=None):
     """Load the corpus index; returns (records, index_ref).
 
@@ -304,7 +313,7 @@ def load_index(path=None):
     --index and no env var) is likewise a usage fault naming
     ROCWASH_PLANNER_INDEX: the machine-pinned absolute default was
     removed at fullrepair-20261213 (path-law v0.6(3))."""
-    path = path or os.environ.get(ENV_INDEX)
+    path = resolve_index_path(path)
     if not path:
         raise PlannerFault(
             "PL-C7-INDEX-UNCONFIGURED", "index",
@@ -449,12 +458,16 @@ def _screen_volatile(text, field, reds):
 
 
 def build_plan(card, matches, atoms, gap_row, plan_id=None,
-               plan_path=None, gaps_path=None, sediment_path=None):
+               plan_path=None, gaps_path=None, sediment_path=None,
+               index_path=None):
     """Cast the plan dict (rwf-wave/1 strict) out of the matched atoms.
 
     gap_row is None for a covered plan, or the registered GAP row dict for
     a gap-born draft.  plan_path is the final on-disk plan location (the
-    runtime atom-check gate argv pins it).  Returns (plan, reds)."""
+    runtime atom-check gate argv pins it).  index_path is the caller's
+    --index (None = resolve through the env chain); its resolution result
+    rides the emitted loop-gate argv as --index <abs path> so the gate
+    subprocess is standalone-complete.  Returns (plan, reds)."""
     reds = []
     plan_id = plan_id or sanitize_plan_id(card["task_id"])
     if not PLAN_ID_RE.match(plan_id):
@@ -489,6 +502,16 @@ def build_plan(card, matches, atoms, gap_row, plan_id=None,
         sys.executable or "python", "-I", os.path.abspath(__file__),
         "check-atoms", "--plan", plan_path,
     ]
+    # E6 deferred residual, closed at fullrepair-20261213 (R3 seat): the
+    # loop-gate argv is standalone-complete.  The index resolution result
+    # (--index > env > none, the load_index chain verbatim) is appended
+    # as --index <abs path> -- abs like the planner-face pin above, so a
+    # gate replay from any cwd resolves.  With no index configured at
+    # emission the argv stays exactly as before (the gate then leans on
+    # the env chain and fails PL-C7-INDEX-UNCONFIGURED honestly).
+    resolved_index = resolve_index_path(index_path)
+    if resolved_index:
+        atom_check_cmd += ["--index", os.path.abspath(resolved_index)]
     if gaps_path is not None:
         atom_check_cmd += ["--gaps", gaps_path]
     if sediment_path is not None:
@@ -820,7 +843,8 @@ def issue_plan(card, out_dir=None, index_path=None, sediment_path=None,
     plan_path = os.path.join(out_dir, "%s.plan.json" % plan_id)
     plan, reds = build_plan(card, matches, atoms, gap_row,
                             plan_path=plan_path, gaps_path=gaps_path,
-                            sediment_path=sediment_path)
+                            sediment_path=sediment_path,
+                            index_path=index_path)
     if reds:
         if gap_row is not None:
             close_gap_red(gap_row, reds, gaps_path=gaps_path)
@@ -1239,6 +1263,58 @@ def run_selftest():
             fault7 and ENV_INDEX in msg7,
             "PL-C7-INDEX-UNCONFIGURED naming ROCWASH_PLANNER_INDEX",
             [msg7])
+
+        # t08 loop-gate argv standalone completeness (the E6 deferred
+        # residual, closed at the emission face): the issued plan's
+        # check-atoms argv carries --index <abs resolution result> and
+        # the gate re-runs green as a subprocess with the env var
+        # scrubbed from its environment; with no index configured at
+        # emission the argv stays exactly as before (no --index token).
+        card_gate = {"task_id": "gate-argv-demo",
+                     "goal": "loop-gate argv standalone probe",
+                     "symptoms": ["\u56de\u6267\u600e\u4e48\u7ec4\u5305"]}
+        gate_cmd, argv_bare, proc = None, None, None
+        try:
+            result_g = issue_plan(card_gate, out_dir=plans_dir,
+                                  index_path=fixture_index_path,
+                                  gaps_path=gaps_path,
+                                  sediment_path=sediment_path,
+                                  derivations_dir=deriv_dir)
+            gate_cmd = result_g["plan"]["phases"][0]["gates"][0]["cmd"]
+            gate_env = {k: v for k, v in os.environ.items()
+                        if k != ENV_INDEX}
+            proc = subprocess.run(gate_cmd, capture_output=True,
+                                  env=gate_env)
+        except PlannerRed as red:
+            ok &= _report("t08", "loop-gate argv emission", False,
+                          "issued",
+                          [r.line() for r in red.reds])
+        saved_env = os.environ.pop(ENV_INDEX, None)
+        try:
+            argv_bare = build_plan(card_gate, [], [], None,
+                                   plan_path=os.path.join(
+                                       work, "bare.plan.json")
+                                   )[0]["phases"][0]["gates"][0]["cmd"]
+        finally:
+            if saved_env is not None:
+                os.environ[ENV_INDEX] = saved_env
+        idx_at = gate_cmd.index("--index") if gate_cmd and \
+            "--index" in gate_cmd else -1
+        ok &= _report(
+            "t08", "gate argv carries --index <abs fixture> and reruns "
+            "rc0 with env scrubbed; unconfigured emission stays "
+            "argv-unchanged", (
+                idx_at >= 0
+                and gate_cmd[idx_at + 1] == os.path.abspath(
+                    fixture_index_path)
+                and proc is not None and proc.returncode == 0
+                and b"GREEN planner check-atoms" in proc.stdout
+                and "--index" not in argv_bare),
+            "--index <abs fixture> in argv + subprocess rc0 (env "
+            "scrubbed) + bare argv without --index",
+            ["argv=%s" % gate_cmd,
+             "rc=%s" % (proc.returncode if proc else "n/a"),
+             "bare_has_index=%s" % ("--index" in argv_bare)])
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

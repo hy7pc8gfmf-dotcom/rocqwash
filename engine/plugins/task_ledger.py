@@ -110,6 +110,7 @@ RC_OK = 0
 RC_USAGE = 2
 RC_CONFLICT = 4
 RC_LEDGER = 9
+AXIS_MIDWRITE = "id-conflict-midwrite"
 
 CARRIER_FIELDS = ("goal_ref", "route", "budget", "ts_kind")
 ROW_FIELDS = ("schema", "task_id") + CARRIER_FIELDS + ("fingerprint",)
@@ -332,11 +333,13 @@ def append_row(task_id, goal_ref, route, budget, ts_kind, ledger_path=None,
                    if e["task_id"] == task_id)
     if twin_fps - {fp}:
         return RC_CONFLICT, (
-            "id-conflict task_id=%s axis=id-conflict-midwrite ledger=%s "
+            "id-conflict task_id=%s axis=%s ledger=%s "
             "(a concurrent append landed a different fingerprint under this "
             "id while our pre-check read a stale ledger; both rows stay on "
-            "the append-only volume and the seen set keeps the first -- "
-            "re-append with a fresh explicit task_id)" % (task_id, path)), None
+            "the append-only volume and the seen set keeps the first -- the "
+            "ambiguous pair needs operator attention, since a like-for-like "
+            "re-append dedupes onto the twin row rather than a fresh id)"
+            % (task_id, AXIS_MIDWRITE, path)), None
     return RC_OK, "appended task_id=%s ledger=%s" % (task_id, path), task_id
 
 
@@ -354,9 +357,15 @@ def append_minted(goal_ref, route, budget, ts_kind, ledger_path=None,
 
     A mid-write twin (the twin row lands between our pre-check and the
     append, so append_row only sees it on its post-append verify) is also
-    RC_CONFLICT, and it is NOT retried here: the volume already carries an
-    ambiguous id pair that needs operator attention, and auto-re-minting
-    over it would paper over the divergence.  Clock use stays confined to
+    RC_CONFLICT, and it is NOT retried here: the bounded retry covers only
+    the pre-check axis (id-conflict).  The volume already carries an
+    ambiguous id pair that needs operator attention -- re-minting cannot
+    clean it (the volume is append-only), and because the twin row carries
+    our own fingerprint, a retry would not land a fresh id at all: the
+    fingerprint seen-set trips first and returns rc0 duplicate-skip
+    pointing at the twin's ambiguous id, relabeling our task onto the
+    other task's id.  The twin therefore propagates loud rc4
+    (axis=id-conflict-midwrite, row_id None).  Clock use stays confined to
     the minted path (`now` injection keeps the selftest clock-free-running
     and the intake path clock-free).
     """
@@ -374,6 +383,13 @@ def append_minted(goal_ref, route, budget, ts_kind, ledger_path=None,
                                          ts_kind, ledger_path=ledger_path,
                                          dry_run=dry_run)
         if rc != RC_CONFLICT:
+            return rc, message, row_id
+        if "axis=%s" % AXIS_MIDWRITE in message:
+            # Mid-write twin: the volume already carries the ambiguous id
+            # pair and append-only keeps both rows.  Retrying cannot clean
+            # it, and the twin row carries our own fingerprint, so a re-mint
+            # would trip the fingerprint seen-set and return rc0 under the
+            # twin's ambiguous id -- fail loud instead, operator attends.
             return rc, message, row_id
     return RC_CONFLICT, (
         "id-conflict task_id=minted axis=mint-retries-exhausted ledger=%s "
@@ -725,6 +741,55 @@ def run_selftest():
         results.append(_report(
             "v16", "mid-write id twin reports the conflict loud",
             ok16, "rc4 axis=id-conflict-midwrite, both rows stay", [msg]))
+
+        # v17 minted mid-write twin: the twin row lands between
+        # append_minted's pre-read and append_row's pre-check (both stale,
+        # empty) and the append.  The minted path must fail loud rc4
+        # axis=id-conflict-midwrite and NOT retry: a re-mint cannot clean
+        # the ambiguous id pair, and the twin row carries our own
+        # fingerprint, so a retry would trip the fingerprint seen-set and
+        # return rc0 duplicate-skip under the twin's ambiguous id --
+        # relabeling our task onto the other task's id.  The pair stays on
+        # the volume for operator attention (2 rows, 1 id, 2 fingerprints)
+        # and no third row is written (3 reads = one attempt only).
+        path17 = os.path.join(tmp, "v17.jsonl")
+        clock17 = datetime.datetime(2026, 12, 13,
+                                    tzinfo=datetime.timezone.utc)
+        twin17 = {"schema": SCHEMA, "task_id": "TL-20261213-0001",
+                  "goal_ref": "g17-rival", "route": "workflow", "budget": 6,
+                  "ts_kind": "runtime-utc",
+                  "fingerprint": fingerprint("g17-rival", "workflow", 6,
+                                             "runtime-utc")}
+        with open(path17, "a", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(twin17, sort_keys=True,
+                                    separators=(",", ":")) + "\n")
+        saved_read17 = read_ledger
+        reads17 = []
+
+        def _stale_read17(p):
+            reads17.append(p)
+            if len(reads17) <= 2:
+                return []  # mint view and pre-check both saw a stale empty ledger
+            return saved_read17(p)
+
+        globals()["read_ledger"] = _stale_read17
+        try:
+            rc, msg, tid = append_minted("g17-ours", "workflow", 5,
+                                         "runtime-utc", ledger_path=path17,
+                                         now=clock17)
+        finally:
+            globals()["read_ledger"] = saved_read17
+        entries17 = read_ledger(path17)
+        ids17 = set(e["task_id"] for e in entries17)
+        fps17 = set(e["fingerprint"] for e in entries17)
+        ok17 = (rc == RC_CONFLICT and "axis=id-conflict-midwrite" in msg
+                and tid is None and len(reads17) == 3
+                and len(entries17) == 2 and len(ids17) == 1
+                and len(fps17) == 2)
+        results.append(_report(
+            "v17", "minted mid-write twin fails loud and is not retried",
+            ok17, "rc4 axis=id-conflict-midwrite, ambiguous pair stays "
+                  "(2 rows, 1 id, 2 fingerprints), no third row", [msg]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

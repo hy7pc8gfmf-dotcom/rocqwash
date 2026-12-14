@@ -22,7 +22,7 @@
   "query_examples": [
     {"q": "论文语句能不能自己改写", "expect": ["cw-paper-sop::s02", "cw-paper-sop::s04"], "note": "verbatim-law symptom lands on constitutions row and master-template laws row"},
     {"q": "审稿意见怎么分级怎么收口", "expect": ["cw-paper-sop::s05", "cw-paper-sop::s09"], "note": "review-grade symptom lands on tiering row and cross-rolling engine row"},
-    {"q": "文献查无证据怎么写", "expect": ["cw-paper-sop::s06"], "note": "no-evidence symptom lands on literature row carrying the negative-finding boundary law"}
+    {"q": "文献查无证据怎么写", "expect": ["cw-paper-sop::s02", "cw-paper-sop::s06"], "note": "no-evidence symptom lands on six-constitution honesty row (literal curated symptom, top hit) and literature row carrying the negative-finding boundary law"}
   ],
   "sections": [
     {

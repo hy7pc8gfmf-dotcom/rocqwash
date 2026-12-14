@@ -1,0 +1,45 @@
+{
+  "seat": "R2-manifest-recure",
+  "files_owned": [
+    "D:/ComplexAnalysis/rocqwash/docs/skill-manifests/cw-deep-mining.json",
+    "D:/ComplexAnalysis/rocqwash/docs/skill-manifests/cw-paper-sop.json",
+    "D:/ComplexAnalysis/rocqwash/docs/skill-manifests/cw-wf-dispatch.json"
+  ],
+  "owned_files_md5_post": {
+    "docs/skill-manifests/cw-deep-mining.json": "2c93406a4a2daf4dc5ceed360d43569f",
+    "docs/skill-manifests/cw-paper-sop.json": "f847eb7d0ebac05e9a6dd4949c81f026",
+    "docs/skill-manifests/cw-wf-dispatch.json": "4e15dfe6f5d8efa9f6ebef83ce71e32f"
+  },
+  "fixed": [
+    "cw-paper-sop.json query_examples[2]（docs/skill-manifests/cw-paper-sop.json:25）expect [\"cw-paper-sop::s06\"] → [\"cw-paper-sop::s02\", \"cw-paper-sop::s06\"]·note 同步——本席唯一实质改动·治愈 E5.json deferred[0] 第 5 例点名「expect 漏 s02·期望面自身不完整」。语义不撒谎证据：s02＝§1 六条宪法行·其 curated symptom「查无证据怎么写」（manifest :40）为 q「文献查无证据怎么写」的字面子串·整词层 frac=1.0≥0.5 杠·与 bigram 代码面无关（E5 旧代码下已咬·E5.json:29 自证「got 现含 s02」）；实测 rank-1（tools/skill_query.py query --skill cw-paper-sop --q 文献查无证据怎么写 → got[0]=s02）。s06＝§5 文献行·behavioral :77 负发现自划边界律在 :73-88 区间内（manifest :71）·symptom「负发现边界怎么划」真命中·实测 rank-3。改后 want={s02,s06}⊆got（8 命中）·非凑：s02 是本问的字面 curated 症状行·非噪声回填",
+    "逐例重 curate 判定·cw-deep-mining#0（:44-47）q='以前判过墙现在基建变强了还作数吗' expect=[s01,s02]：keep 不改——query 子命令实测 got(5)=[s01,s02,s05,s04,s03]·want⊆got·语义真（s01 symptom「旧难度判定还作数吗」＋summary「基建扩张旧判定自动过期一档强制重估」＝原理行；s02 symptoms「能引用历史难度结论吗」「墙判词过期还能引用吗」＋keywords「反陈旧难度锚」「复审条件」＝规则行）",
+    "逐例重 curate 判定·cw-deep-mining#3（:59-62）q='墙判词还有效吗' expect=[s02,s04]：keep 不改——实测 got(4)=[s02,s01,s05,s04]·want⊆got·语义真（s02＝W-3「判词有效期≤24h」所在规则 5a 行；s04 symptom「墙候选台账谁维护」＋keywords「复审台账」＝台账义务行·与 note 一致）",
+    "逐例重 curate 判定·cw-paper-sop#0（:23）q='论文语句能不能自己改写' expect=[s02,s04]：keep 不改——实测 got(8) 头两名即 [s02,s04]·语义真（s02 symptom 字面「论文语句能不能自己改写」；s04 symptom「论文语句能不能自己改写（禁·逐字取档）」＝d977271 波提交补入的字面症状·:46 语句逐字铁律在 :63-68 区间内）",
+    "逐例重 curate 判定·cw-paper-sop#1（:24）q='审稿意见怎么分级怎么收口' expect=[s05,s09]：keep 不改——实测 got(8) 含 s05(rank-1)·s09(rank-3)·want⊆got·语义真（s05 symptoms「审稿意见怎么分级」字面＋「审稿循环何时收口」；s09 title「复审×修正交叉滚动（草稿→终版的收敛引擎）」＝收口引擎行）",
+    "逐例重 curate 判定·cw-wf-dispatch#2（:26）q='席位第一步不动光规划怎么防' expect=[s05]：keep 不改——实测 got(8) rank-1 即 s05·语义真（s05 title「首动作铁律——反席位过度规划零编译」＋behavioral :74「首动作＝确定性命令……覆盖规划冲动」＝本问正解·E5 时零命中全灭形现已头名命中）",
+    "盘面披露（非本席改动）：入席时电池已 rc0——E5.json 记的 6/59 V2 红在本席开工前已由波提交 d977271（「wave cure of the 37-item coordination-system list」·其 message 自认「6 curated query examples await manifest re-curation」）治愈：tools/skill_query.py:262-289/:328-339 bigram 扩展（_tokens 增 CJK 双字组 BIGRAM_SCALE=0.25 次信号·docstring :272-273 明引 E5 报出之 6 例）＋cw-paper-sop.json:56 s04 新增 symptom/keyword（git show d977271 实读）。judges/j5.json:6 已证：内存回退该 bigram 块即精确复现 E5 钉 md5 20d52385608c87a746b6c6f6580b82cd。本席入席基线自跑证实 rc0·与 j5 判词咬合"
+  ],
+  "deferred": [],
+  "battery": [
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py selftest （入席基线·本席改 manifest 前）→ 87 PASS / 0 FAIL·59 条 V2 全咬含 6 被点名例全 want-miss=[]", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-deep-mining --q 以前判过墙现在基建变强了还作数吗 → got(5)=[s01,s02,s05,s04,s03]·want{s01,s02}⊆got", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-deep-mining --q 墙判词还有效吗 → got(4)=[s02,s01,s05,s04]·want{s02,s04}⊆got", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-paper-sop --q 论文语句能不能自己改写 → got(8)=[s02,s04,s11,s13,s15,s03,s09,s06]·want{s02,s04}⊆got·头两名即 want", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-paper-sop --q 审稿意见怎么分级怎么收口 → got(8)=[s05,s13,s09,s15,s01,s04,s06,s14]·want{s05,s09}⊆got", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-paper-sop --q 文献查无证据怎么写 → got(8)=[s02,s01,s06,s04,s10,s07,s12,s03]·s02 rank-1·s06 rank-3（定 expect=[s02,s06] 的实测据）", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-wf-dispatch --q 席位第一步不动光规划怎么防 → got(8)=[s05,s08,s07,s04,s11,s02,s09,s12]·want{s05}⊆got·rank-1", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/manifest_repin.py repin cw-deep-mining → already pinned (md5 35a3573e6bc45e493efc159f0be66787) - no write·verify green selftest rc0", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/manifest_repin.py repin cw-paper-sop （本席唯一改动面·query_examples 不触源 pin）→ already pinned (md5 8b0c804c8c3088adbb42acaf8dd0d052) - no write·verify green selftest rc0", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/manifest_repin.py repin cw-wf-dispatch → already pinned (md5 e3a3acdc8d9a7df38c64b7a165475687) - no write·verify green selftest rc0", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py query --skill cw-paper-sop --q 文献查无证据怎么写 （改后复测）→ rc0·want{s02,s06}⊆got=True", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis/rocqwash && python -I tools/skill_query.py selftest （工单点名电池·改后终跑）→ 87 PASS / 0 FAIL·V2 paper-sop#2 行 want-miss=[]", "rc": 0},
+    {"cmd": "cd D:/ComplexAnalysis && python -I D:/ComplexAnalysis/rocqwash/tools/skill_query.py selftest （陌生 cwd）→ 87 PASS / 0 FAIL·stdout 与 repo cwd 跑逐字一致（sorted diff 空·cwd 无关性）", "rc": 0}
+  ],
+  "battery_note": "工单预题「6/59 红」与本席入席盘面不符·如实披露：入席基线 selftest 即 rc0（87 PASS/0 FAIL）——E5 面报的 6 例检索红已由波提交 d977271 的 bigram 代码面扩展＋cw-paper-sop s04 症状补入治愈（judges/j5.json 硬证：回退 bigram 块精确复现 E5 钉 md5）。本席按工单逐例重 curate：6 例全部 python -I query 子命令实测 got（上表 2-7 行）·5 例 keep（expect 已＝语义真值集且实测可达·改 q 去复述 curated 症状＝凑·禁）·1 例实改（paper-sop#2 expect 补 s02＝E5 点名不完整面·字面 curated 症状行真命中非凑）。改后工单点名电池 python -I tools/skill_query.py selftest rc0：87 向量＝59 条 V2 全咬＋28 条其余·全 PASS·6 被点名例逐行 want-miss=[]。V2 计数 59 与 E5.json blockers[2] 记载逐 manifest 计数一致。repin 三连全「already pinned - no write」且各自 verify leg 独立跑 selftest 全绿＝改后三重独立 rc0 证据",
+  "blockers": [
+    "交波主裁决（可达性依赖披露）：6 例中 5 例的 want 成员可达性依赖 E5 所权文件 tools/skill_query.py 的 bigram 扩展（d977271 波提交内容·非本席写域）——cw-deep-mining#0 s02（整词层 frac 0.375<0.5）·#3 s04（0.286）·cw-paper-sop#1 s09（0.400）·cw-paper-sop#2 s06（0.444 全灭形）·cw-wf-dispatch#2 s05（0.308 全灭形）在整词 ≥0.5 杠下唯 bigram 次信号可达。若代码面回退，此 5 例即复红（paper-sop#0 s04 与 paper-sop#2 s02 为字面整词命中·代码面无关·独绿）。manifest 单面替代法（改 q 复述 curated 症状原文）经本席判为凑形（回声测试非检索语义）而弃用——请波主明示：bigram 面保留为正典·或另派席重裁",
+    "repin 前提勘误（如实记·非阻塞执行）：工单谓「改后 manifest md5 变化→repin 重钉」——manifest_repin.py:5-11/:102-110 语义为重写 manifest 内对源 SKILL.md 的 md5 pin（源文件本席未触·pin 8b0c804c/35a3573e/e3a3acdc 均实测仍咬·status 面即 already pinned）·query_examples 编辑不触该 pin·故三连 repin 全 no-write。manifest JSON 自身 md5（cw-paper-sop 0590e80fcffd51063727b9e9d6fe0cdc→f847eb7d0ebac05e9a6dd4949c81f026）在全仓未发现 pin 面（frozen-head-v2.md 无 manifest-md5 行·V7 只轮源 pin）·如实记录备查",
+    "共享工作树并发观察（非本席动作·如实上报防对撞）：本席电池窗内工作树携未提交在飞面 CHANGELOG.md(+9)/CHANGELOG.md.zh.md(+11)/README.md(±2)/docs/CAPABILITY-INDEX.md(±2)/engine/orchestrator/planner.py(+84)/engine journal(＋1)——与本席三 manifest 零交集·V1 roster/V3 verbatim/V7 全 13 家源 pin 轮询全绿证无撞（git status --porcelain 实读·本席 diff 面仅 cw-paper-sop.json 1 行）"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/R2.json"
+}
