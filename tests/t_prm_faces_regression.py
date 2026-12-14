@@ -4,14 +4,15 @@
 legacy PRM faces (route, score, pack, ledger) against semantic drift.
 
 Mission.  Invoke each legacy face's own --selftest and require rc 0 plus
-  its frozen single-line PASS mark; spot-check the SCHEMA constant of each
-  face verbatim at its pinned source line; exercise each face's usage face
-  (no action flag given) expecting rc 2; exercise red-input probes
-  (malformed rows, unreadable files, a verification-red spec, a corrupt
-  ledger record) expecting the face's documented loud-exit code with the
-  named stderr wording and with nothing written to --out or the ledger.
-  The suite is read-only toward the four faces and every other in-repo
-  file: it writes only inside a temp dir it deletes afterwards.
+  its frozen single-line PASS mark; content-pin the SCHEMA constant of each
+  face verbatim (exactly one line of the face strip-matches the pinned
+  text); exercise each face's usage face (no action flag given) expecting
+  rc 2; exercise red-input probes (malformed rows, unreadable files, a
+  verification-red spec, a corrupt ledger record) expecting the face's
+  documented loud-exit code with the named stderr wording and with nothing
+  written to --out or the ledger.  The suite is read-only toward the four
+  faces and every other in-repo file: it writes only inside a temp dir it
+  deletes afterwards.
 
 Interface.  `python tests/t_prm_faces_regression.py [--selftest]`.
   Default mode runs all seventeen probes; --selftest runs the in-process
@@ -23,9 +24,20 @@ Dependencies.  Python 3 standard library only; zero network.  The four
   faces are invoked out-of-process via `python -I tools/prm_<face>.py`, so
   the suite pins the shipped CLI surface, never an in-process copy.
 
-Evidence.  Every pinned value below was observed live against the current
-  faces before being frozen here: four selftests rc 0 with their exact
-  PASS marks; four bare invocations rc 2 with argparse "error:" on stderr;
+Evidence.  Observed-at-commit discipline, stated honestly: every pinned
+  value in this file was observed against the committed faces at freeze
+  time (each pin value verified by `git show` on the freeze commit before
+  landing this suite) and is re-derived from the faces at every run, never
+  asserted from memory.  The SCHEMA anchors are content pins - the exact
+  constant text, not a line number - so docstring growth above the line
+  cannot red them while any semantic SCHEMA change still does.  The PASS
+  marks are exact single-line pins including the ledger face's vector
+  count (29 vectors, the then-live mark this suite's re-pin round
+  observed twice before pinning); the re-pin checklist below binds a
+  round that grows a face's vector count to move that pin in the same
+  round.
+  Probe behavior at freeze: four selftests rc 0 with their exact PASS
+  marks; four bare invocations rc 2 with argparse "error:" on stderr;
   score red rows rc 9 ("SCORE-RED", "no score written (fail loud)");
   score unreadable rows file rc 9 ("rows unreadable"); pack unreadable
   spec rc 9 ("spec unreadable"); pack verification red rc 1 ("PACK-RED",
@@ -43,9 +55,13 @@ Exit-codes.  0 every probe green; 1 at least one probe red (each red
 # Probe roster (17).  Four selftest probes (one per face), four schema
 #   anchors (one per face), four usage probes (one per face), five red
 #   probes (score bad-row, score unreadable rows, pack unreadable spec,
-#   pack verification red, ledger corrupt record).  The schema anchors pin
-#   the SCHEMA constant verbatim at its observed line: route L53, score
-#   L82, pack L128, ledger L75.  The selftest marks pin the exact final
+#   pack verification red, ledger corrupt record).  The schema anchors are
+#   content pins: (file, exact text) - the probe strip-matches the pinned
+#   text against every line of the face and requires exactly one match
+#   (0 matches = the SCHEMA changed or is gone, red; >1 = a duplicated
+#   constant, red).  Line numbers are deliberately not pinned: docstring
+#   growth above the SCHEMA line must not red a probe that never tested
+#   line numbers on purpose.  The selftest marks pin the exact final
 #   stdout line of each face's selftest.
 #
 # Route has no rc 9 by design: its argparse choices pre-validate the input
@@ -58,10 +74,10 @@ Exit-codes.  0 every probe green; 1 at least one probe red (each red
 #   stays green), asserting the red names the quote and no pack is
 #   written - the fail-loud face of the packer, byte-pinned.
 #
-# Roster note.  Integration into tests/run_tests.sh (static named-case
-#   roster; counts are pinned by the doc lint) is deliberately deferred to
-#   a later round: this suite is standalone-runnable so the current round
-#   touches zero existing files.
+# Roster note.  Rostered in tests/run_tests.sh as case t_prm_faces
+#   (20261214, PRM-build-16 wave): one named case, green criterion rc 0;
+#   the suite stays standalone-runnable (`python3 -I
+#   tests/t_prm_faces_regression.py`).
 
 import argparse
 import hashlib
@@ -84,18 +100,24 @@ EXIT_RED = 1
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS_DIR = os.path.join(ROOT, "tools")
 
+# SCHEMA content pins: (file, exact text).  The probe requires exactly one
+#   strip()-matching line per face; never re-introduce a line-number pin
+#   (docstring growth above the constant is not drift this suite tests).
 SCHEMA_ANCHORS = {
-    "route": ("prm_route.py", 53, 'SCHEMA = "rocqwash-prm-route/1"'),
-    "score": ("prm_score.py", 82, 'SCHEMA = "rocqwash-prm-score/1"'),
-    "pack": ("prm_pack.py", 128, 'SCHEMA = "rocqwash-prm-pack/1"'),
-    "ledger": ("prm_ledger.py", 75, 'SCHEMA = "rocqwash-prm-ledger/1"'),
+    "route": ("prm_route.py", 'SCHEMA = "rocqwash-prm-route/1"'),
+    "score": ("prm_score.py", 'SCHEMA = "rocqwash-prm-score/1"'),
+    "pack": ("prm_pack.py", 'SCHEMA = "rocqwash-prm-pack/1"'),
+    "ledger": ("prm_ledger.py", 'SCHEMA = "rocqwash-prm-ledger/1"'),
 }
 
+# Re-pin checklist (mirrors the GRID27 re-freeze law, tools/prm_route.py:71
+#   and :270-274): a round that grows a face's selftest vector count updates
+#   that face's PASS-mark pin in the same round.
 PASS_MARKS = {
     "route": "prm_route selftest: PASS",
     "score": "prm_score selftest: PASS",
     "pack": "prm_pack selftest: PASS",
-    "ledger": "PRM-LEDGER-SELFTEST PASS (11 vectors)",
+    "ledger": "PRM-LEDGER-SELFTEST PASS (29 vectors)",
 }
 
 SELFTEST_RED_MARKS = ("SELFTEST RED", "SELFTEST FAIL")
@@ -126,17 +148,31 @@ def last_line(text):
 
 
 def schema_probes():
-    """Pin each face's SCHEMA constant verbatim at its observed line."""
+    """Content-pin each face's SCHEMA constant: exactly one strip match.
+
+    The pinned value is the exact constant text, not a line number.  0
+    matching lines means the SCHEMA changed or is gone (red); more than
+    one means the constant was duplicated (also red); exactly one is
+    green regardless of where docstring growth has pushed the line.
+    """
     rows = []
     for face in FACES:
-        rel, lineno, exact = SCHEMA_ANCHORS[face]
+        rel, exact = SCHEMA_ANCHORS[face]
         path = os.path.join(TOOLS_DIR, rel)
         with open(path, "r", encoding="utf-8") as handle:
             lines = handle.read().splitlines()
-        actual = lines[lineno - 1].strip() if lineno <= len(lines) else "<short file>"
-        ok = actual == exact
-        rows.append(("schema.%s" % face, ok,
-                     "" if ok else "%s:%d holds %r" % (rel, lineno, actual)))
+        hits = [no for no, ln in enumerate(lines, 1) if ln.strip() == exact]
+        ok = len(hits) == 1
+        if ok:
+            detail = ""
+        elif not hits:
+            detail = ("%s holds no line matching %r "
+                      "(SCHEMA changed or gone)" % (rel, exact))
+        else:
+            detail = ("%s holds %d lines matching %r (duplicate SCHEMA"
+                      " constant): lines %s"
+                      % (rel, len(hits), exact, hits))
+        rows.append(("schema.%s" % face, ok, detail))
     return rows
 
 
@@ -301,7 +337,7 @@ def _report(rows):
         sys.stdout.write("%s RED (%d red of %d probes)\n"
                          % (SUITE_MARK, reds, total))
         return EXIT_RED
-    sys.stdout.write("%s PASS (%d/%d probes)\n" % (SUITE_MARK, total, total))
+    sys.stdout.write("%s PASS (%d probes)\n" % (SUITE_MARK, total))
     return EXIT_OK
 
 

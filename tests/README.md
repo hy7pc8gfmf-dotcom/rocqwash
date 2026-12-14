@@ -1,6 +1,6 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 94 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 95 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（94 例）` and
->   `预期 94 过`: both read 94 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（95 例）` and
+>   `预期 95 过`: both read 95 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +35,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 94 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 95 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (94 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (95 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -315,6 +315,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 94 passing / 1
 | 92 | `t_tool_probes` | the planted-fault probe proof face of the tools/ selftest meta enumerator (`tests/test_tool_selftests.py --prove`, the `PROBE_ROSTER` constant): every rostered carrier's `--selftest` must come back green AND carry its declared probe literal - a planted known-bad input the guard actually reported: `count_guard` V2 drift injection, `norm_lint` planted jargon/forbidden vectors, `axiom_guard` strict red plants, `statement_identity` uncast row, `anchor_guard` vacuous-certificate pipeline | the `--prove` face over the declared roster: a green carrier whose probe literal is absent answers CANNOT-FAIL rc 2 (the proof face proves nothing); a carrier selftest that runs red answers the ordinary rc 1; the toolchain-gated carrier (`anchor_guard`) is listed `SKIPPED-TOOLCHAIN` on its honest rc 111 - visible, never counted green, never a FAIL; exit 0 every rostered literal proven; zero network, zero repository writes; rostered at the probe-proof-face increment (November 28, 2026) |
 | 93 | `t_detached_safe_derive` | the derived Detached-safe column's standing regression gate: `.github/scripts/detached_safe_derive.py --repo . --check` re-derives the column of the two census summary faces (`docs/CAPABILITY-INDEX.md` section 1, `docs/census.md` section 2) from `docs/census-tools.json` and compares cell by cell - the gate whose absence let the column loss survive six landed waves unobserved before desk PR #183 restored it (desk recursive-output item 1, closing report 7257606392) | rc 0 with the closed report (schema `rocqwash-detached-safe-report/1`, faces 2, mismatches empty); any drifted cell answers rc 1 and the report names it; zero network, zero repository writes; rostered at the detached-safe gate increment (December 2, 2026) |
 | 94 | `t_rwf_battery` | `engine/selftest/battery.py` (the frozen rwf-wave/1 engine battery: the fixture-and-matrix battery over the engine faces `engine/rwf_run.py` + `engine/rwf_spec.py`; standalone form `python3 -I engine/selftest/battery.py`; battery 1.1.0, 9 vectors b01-b09; mounted as one lane by review recommendation #1, December 13, 2026) | the whole battery run is the case's assertion face: rc 0 = every vector passes (b01 the mini wave spec green under the validator / b02 the invalid-spec battery naming code and field for all 8 red forms / b03 dry-run plans / b04 fresh run settles green / b05 resume replays every prior settlement / b06 full settlement on run 3 / b07 gate rc mismatch fails loud / b08 spec rejected at intake / b09 the interpreter seam), rc 1 = at least one vector fails with its got-lines printed (fail-loud; the frozen-fixture guard fires before anything else); side-effect free for the engine tree (temp engine trees only, mkdtemp removed per vector; the frozen fixture bytes never rewritten - the interpreter seam substitutes `sys.executable` for the fixtures' literal `python` gate head exactly when a `python -I` probe does not actually run); zero network, zero compile, zero repository writes |
+| 95 | `t_prm_faces` | the four-face PRM regression suite (`tests/t_prm_faces_regression.py`; drives `tools/prm_route.py` / `prm_score.py` / `prm_pack.py` / `prm_ledger.py`; standalone form `python3 -I tests/t_prm_faces_regression.py`; rostered at the PRM-build-16 wave increment, December 14, 2026) | 17 probes, rc 0 all green with the summary line `T-PRM-FACES-REGRESSION PASS (17 probes)`: four `--selftest` probes (rc 0 plus the frozen single-line PASS mark - route/score/pack `prm_<face> selftest: PASS`, ledger `PRM-LEDGER-SELFTEST PASS (29 vectors)`, re-pinned in-round per the checklist law when a face's vector count grows), four SCHEMA content anchors (each face's `SCHEMA = "rocqwash-prm-<face>/1"` constant text must strip-match exactly one line - 0 matches = schema changed/gone, >1 = duplicate constant; line-number drift such as docstring growth never reds), four usage probes (bare invocation rc 2, argparse `error:` on stderr), five red-input probes fail-loud with nothing written (score verdict outside the frozen vocabulary rc 9 `SCORE-RED` / score unreadable rows rc 9 / pack unreadable spec rc 9 / pack quote-miss verification red rc 1 `PACK-RED` / ledger corrupt record rc 9 with the ledger never created); the suite is read-only toward the four faces and writes only inside its own temp dir; zero network, zero compile, zero repository writes |
 
 > **Independent-battery mount note (December 13, 2026, review recommendation #1):** the engine battery
 > (`engine/selftest/battery.py` + the frozen fixtures under `engine/selftest/fixtures/`) is an

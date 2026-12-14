@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 94-case suite one case at a time with a
+# Purpose.  Run the statically rostered 95-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (94
+# Evidence.  One case per t_* function below; the per-case contract tables (95
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -230,7 +230,8 @@ t_dual_scan \
  t_anchor_guard_shape \
  t_lean_parity \
  t_detached_safe_derive \
- t_rwf_battery"
+ t_rwf_battery \
+ t_prm_faces"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1343,6 +1344,26 @@ t_rwf_battery() {
   # fallback chain resolves.  Zero network, zero compile, zero repository
   # writes; battery changes append a row to engine/VERSIONING.md.
   "$PY" -B "$REPO/engine/selftest/battery.py"
+}
+
+t_prm_faces() {
+  # 20261214 PRM-build-16 wave hookup (docs/prm-derive16/d16.md d16-prop-1,
+  # unit b8): the four-face PRM regression suite
+  # (tests/t_prm_faces_regression.py), 17 probes over tools/prm_route.py +
+  # prm_score.py + prm_pack.py + prm_ledger.py: four --selftest probes
+  # (rc 0 plus the frozen single-line PASS mark), four SCHEMA content
+  # anchors (each face's SCHEMA constant must strip-match the pinned text
+  # exactly once - 0 matches = schema changed/gone, >1 = duplicate
+  # constant), four usage probes (bare invocation rc 2, argparse error on
+  # stderr), five red-input probes fail-loud with nothing written (score
+  # bad verdict row rc 9 SCORE-RED / score unreadable rows rc 9 / pack
+  # unreadable spec rc 9 / pack quote-miss verification red rc 1 PACK-RED /
+  # ledger corrupt record rc 9, ledger never created).  The suite is
+  # read-only toward the four faces and writes only inside its own temp
+  # dir; standalone form python3 -I tests/t_prm_faces_regression.py stays
+  # the acceptance face (summary T-PRM-FACES-REGRESSION PASS (17 probes)).
+  # Zero network, zero compile, zero repository writes.
+  "$PY" -B "$REPO/tests/t_prm_faces_regression.py"
 }
 
 # ---------- summary execution ----------
