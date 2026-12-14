@@ -1,0 +1,8 @@
+{
+  "unit_id": "E2",
+  "verdict": "MATCH",
+  "grade": "G1",
+  "confidence": "HIGH",
+  "reasons": "hop1自洽通过（fixed 12项、deferred空、battery 3绿+1设计负证rc=5，blockers明示docs/push-gate-distributed.md属非E2所有权的下游文档待更，依law4不扣本席）；hop2交叉核通过（已开卷：D:/ComplexAnalysis/rocqwash/engine/plugins/push_gate.py:100-299,301-325,437-458、push_gate_distributed.py:80-179,265-364,725-768；咬合账：_gitdir :100-114、_lock_path tempdir sha256 :135-139、_append_row/_create_lock_atomic/_write_lock newline='\\n' :149/:199/:213、_read_lock GateError(4) :153-178、O_CREAT|O_EXCL|O_WRONLY :195、cmd_verify kind mismatch rc=3 :301-320、CLI --ref-kind必填 :437-455、GATE_VER v2 :85、ROW_KEYS七键 :95、_append_row newline='\\n' :168、_claim_message含ref_kind :270-274、_delete_ref expect形参与重扫CAS :302-327、main except Exception包GateError(5) :755-763均逐字咬合；本席重放battery 4条全过：py_compile rc=0、push_gate.py selftest rc=0(v1-v11 PASS)、push_gate_distributed.py selftest rc=0(v1-v16 PASS)、注入TypeError实测输出'PUSH-GATE-DIST: internal failure wrapped rc=5 (TypeError): judge-injected'且rc=5；未核清单：push_gate_distributed.py:188-217/441/457-459未逐行开卷，8次机械查在Z界≤12内）；Y四族造假信号零命中，判MATCH/G1/HIGH。",
+  "verdict_path": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/judges/j2.json"
+}

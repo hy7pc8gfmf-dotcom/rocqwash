@@ -1,0 +1,98 @@
+{
+  "seat": "E1-engine-core",
+  "files_owned": [
+    "engine/rwf_run.py",
+    "engine/rwf_spec.py"
+  ],
+  "fixed": [
+    {
+      "item": "1. JSONL 追加写统一 LF（newline=\"\\n\"），治 Windows CRLF 字节面漂移",
+      "sites": [
+        "engine/rwf_run.py:393 journal_append 追加写补 newline=\"\\n\"（原 :310）",
+        "engine/rwf_run.py:537 _builtin_feedback_jsonl sink 追加写补 newline=\"\\n\"（原 :452）",
+        "engine/rwf_spec.py:606-610 validate_file journal 追加写补 newline=\"\\n\"（原 :604）",
+        "engine/rwf_spec.py:703 与 :740 selftest 播种 journal 的两处 JSONL 写（\"w\" 模式）同律补 newline=\"\\n\"（同字节面类，属我面内文件）"
+      ],
+      "note": "rwf_run.py 的 route.log 追加（_builtin_route_logger）是纯文本日志非 JSONL，按律面外不动（无任何 md5/字节面消费者）。",
+      "verified_by": "rwf_run selftest v02（journal 字节 b\"\\r\" 不存在）＋ v07（feedback+journal 字节 LF-only）＋ rwf_spec selftest v13（lf_clean=True）；Windows 平台实测。"
+    },
+    {
+      "item": "2. gate 子进程 cwd 死代码：_spec_path 键全文件零写入且 validator 严查 gate 键集，读取为死代码",
+      "sites": [
+        "engine/rwf_run.py:647-665 _run_gate 增加 spec_dir 显式参数，cwd=spec_dir，删除 gate.get(\"_spec_path\", \".\") 键读取",
+        "engine/rwf_run.py:1210-1212 :1081 调用点注入 os.path.dirname(spec_path)"
+      ],
+      "note": "行为面变更：gate 子进程 cwd 由「进程 cwd 的父目录」（_spec_path 恒缺省落回 \".\" 的死语义）变为「spec 文件所在目录」。冻结电池两个 fixture 的 gate cmd 均为 python -I -c（cwd 无关），电池 8/8 不受影响。",
+      "verified_by": "新自测向量 v13（gate 打印 os.getcwd() 与 spec 目录 realpath 相等）。"
+    },
+    {
+      "item": "3. spec 严查但 runner 不认的四字段 reserved-not-enforced 显式标注（禁静默空头担保）",
+      "sites": [
+        "engine/rwf_run.py:1020-1032 receipt 第 8 节保留字段表：wave.budget / phases[*].join / gates[*].capture_stderr / holes[*] 四条逐一写明 runner 实际行为",
+        "engine/rwf_run.py:1146-1147 slots 消费点注释（wave.budget 仅渲染/显示）",
+        "engine/rwf_run.py:1170-1172 gate content 消费点注释（capture_stderr 恒双流捕获）",
+        "engine/rwf_run.py:1242-1244 phase.join 消费点注释（仅渲染进 ask，无 join 语义）"
+      ],
+      "note": "holes 在 rwf_run 中零消费（grep 证实，仅 selftest spec 字面量）；四个保留字段的 enforcement 本体（预算核算/join 语义/capture 开关/holes 填充）是产品决定，非最小诚实修范围，如实留在 deferred。",
+      "verified_by": "rwf_run selftest v02 断言 receipt 含 reserved-not-enforced 及四字段名。"
+    },
+    {
+      "item": "4. journal 半行恢复：尾行截断具名红线＋隔离＋resume 可续＋修复规程文案",
+      "sites": [
+        "engine/rwf_run.py:275-305 新增 _journal_quarantine_tail：尾半行逐字节隔离到 <journal>.truncated（追加、去重），journal 仅去除该尾行重写（上方 settled 行字节原样保留）",
+        "engine/rwf_run.py:308-352 journal_read 增加 recovery/recover_tail 参数：默认严格模式保持原 RW-C7-JOURNAL-ROW fault（v11 语义不变）；recover_tail=True 时对「无行终止符＋非 JSON 的最后一行」隔离并续读；完整但违约的行两模式都是 fault（坏结算永不静默治愈）",
+        "engine/rwf_run.py:1106-1124 run_wave 接线：recover_tail=not dry_run（dry-run 不碰卷面，截断尾行照旧 fail-loud），事件落 RED RW-C7-JOURNAL-TAIL-TRUNCATED，human form 带修复规程（查 sidecar→卷外结算或丢弃→重跑 resume）",
+        "engine/rwf_run.py:924-928 receipt 第 3 节隔离事件行"
+      ],
+      "verified_by": "rwf_run selftest v14（单位面：严格读 fault＋恢复读隔离＋幂等二次零事件）＋ v15（端到端：rc1 具名红＋receipt 照写＋下一轮 rc0 绿）。"
+    },
+    {
+      "item": "5. --journal --step-id 死参数（rwf_orchestrator.py:1019/:1466 传参 run() 零消费）",
+      "sites": [
+        "本席两文件零改动——死参数与全部 step_id 拼接点（\"0.intake\"、\"0.plan\"、:750 \"%d.gate.%s\"、:918 \"%s.prm-close\"、settle() :1039-1043）全在 rwf_orchestrator.py（E6 席）",
+        "planner.py:679-690 gate1_spec_validate 调 rwf_spec 未传 --journal/--step-id，故无需向 rwf_run/rwf_spec 做跨文件管道；接口约定写入 blockers 交 E6"
+      ],
+      "verified_by": "grep 证实 step_id_prefix 仅出现于 rwf_orchestrator.py:1019 与 :1466，run() 体内零读取。"
+    }
+  ],
+  "deferred": [
+    {
+      "what": "rwf_spec._journal_rows（validator 面 journal 读取）对任意非 JSON 行（含截断尾行）仍直接 fault",
+      "why": "修复项 4 工单明确定界 rwf_run.py:261-265（runner 面）；validator 面同型恢复不在本单范围，如实留待后续波次裁决，不越界改"
+    },
+    {
+      "what": "四个保留字段的 enforcement 本体（budget 核算、join 屏障/流水语义、capture_stderr 开关、holes 用户填充）未实现",
+      "why": "工单指定最小诚实修＝显式标注 reserved-not-enforced（已落 receipt 第 8 节＋消费点注释）；加语义属产品决定，不凑"
+    },
+    {
+      "what": "rwf_run _builtin_route_logger 的 route.log 追加未补 newline=\"\\n\"",
+      "why": "JSONL 律面定 JSONL；route.log 为纯文本日志，无字节面消费者，不越律面乱补"
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "python -I engine/selftest/battery.py",
+      "rc": 0,
+      "detail": "BATTERY 8/8 vectors pass（b01-b08 全 PASS）"
+    },
+    {
+      "cmd": "python -I engine/rwf_run.py selftest",
+      "rc": 0,
+      "detail": "SELFTEST 15/15 vectors pass（v01-v12 原有＋新增 v13 gate cwd／v14 尾截断单位／v15 尾截断端到端）"
+    },
+    {
+      "cmd": "python -I engine/rwf_spec.py selftest",
+      "rc": 0,
+      "detail": "SELFTEST 15/15 vectors pass（v13 增加 journal 字节 lf_clean 断言）"
+    },
+    {
+      "cmd": "python -I engine/rwf_run.py --selftest",
+      "rc": 0,
+      "detail": "组合跑：15 自测向量＋8 电池向量共 23 PASS"
+    }
+  ],
+  "blockers": [
+    "E6（orchestrator 席）须落实：rwf_orchestrator.py run() 的 step_id_prefix（:1019 形参、:1466 传参）在 run() 体内零消费——--journal --step-id 死参数的修复面全在该文件，本席不可越界。接口约定（E6 落实）：在 run() 的局部 settle() 助手（约 :1039-1043）book.settle 之前一次性套前缀——if step_id_prefix: step_id = '%s.%s' % (str(step_id_prefix).strip(), step_id)——覆盖全部行（\"0.intake\"/\"0.plan\"/\"%d.gate.%s\"/\"%s.prm-close\"）且只需改一处；result_ref 不动；保持 planner.py:436 「loop state rides step_id」性质（前缀为常量命名空间，所有行统一获得）。planner.gate1_spec_validate 未向 rwf_spec 传 --journal/--step-id，validator 侧无需管道。"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E1.json"
+}

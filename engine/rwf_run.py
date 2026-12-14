@@ -20,7 +20,8 @@ Stage order (one wave run)
                        separate spool files (stream mixing hid a coqchk
                        false negative once -- streams stay separate); rc is
                        compared against expect_rc (a nonzero exit code is a
-                       value, not a harness failure)
+                       value, not a harness failure); the subprocess runs
+                       with cwd = the spec file's directory
     5. seats           ask_template rendered with path/id slots only
                        (paths-not-contents), handed to the carrier face
                        (registered plugin first, built-in fallback); the
@@ -64,6 +65,18 @@ whose content_sha256 equals its settled row is SKIPPED-settled and its
 settled result_ref is reused; a step whose content differs runs fresh and
 appends a new row.  The receipt reports both counts honestly.
 
+Tail recovery: a truncated half-row on the LAST journal line (a writer
+crashed mid-write: no line terminator, not valid JSON) is not a contract
+fault on the runner path.  It is quarantined byte-exact to
+``<journal>.truncated``, dropped from the journal (the settled rows above
+it keep their original bytes), and named by the red
+``RW-C7-JOURNAL-TAIL-TRUNCATED`` whose human form carries the repair
+procedure.  The run continues on the intact rows (resume can continue);
+that run's verdict is RED so the repair is never silent.  A dry-run does
+not repair: it faults on the truncated tail without touching the volume.
+A COMPLETE row that violates the five-key contract stays a fault in both
+modes (a bad settlement is never healed silently).
+
 Feedback contract (PRM feedback law)
 ------------------------------------
 Every PRM/MCP face call this runner makes lands one feedback row with
@@ -86,6 +99,17 @@ Pathology registry (family prefixes; two-form signature)
     RW-E-*   execution faults (gate rc mismatch, spawn failure, timeout,
              PRM face nonzero rc, hook crash or red verdict)
     RW-D-*   engine discipline faults (non-ASCII derived filename)
+
+Reserved spec fields (validator-checked, runner-not-enforced)
+-------------------------------------------------------------
+The validator face strict-checks spec fields this runner does not enforce;
+the receipt (section 8) carries the reserved-fields table so no silent
+guarantee is claimed:
+    wave.budget             displayed/rendered only; no budget accounting
+    phases[*].join          rendered into seat asks only; phases run in
+                            declaration order, no join semantics enforced
+    gates[*].capture_stderr both streams are always captured; flag ignored
+    holes[*]                shape-checked only; never consumed
 
 Exit codes
 ----------
@@ -248,43 +272,100 @@ def _looks_like_path(entry):
 # journal (append-only; five-key rows; replay map)
 # --------------------------------------------------------------------------
 
-def journal_read(path):
-    """Read journal rows; [] when absent. Contract violations are faults."""
+def _journal_quarantine_tail(path, tail_line, lineno):
+    """Quarantine a truncated journal tail line and drop it from the file.
+
+    The half-line is appended byte-exact to ``<path>.truncated`` (one
+    LF-terminated line per recovery event, deduplicated); the journal is
+    then rewritten without exactly that tail line -- the settled rows above
+    it keep their original bytes (the append-only contract covers settled
+    rows; an incomplete tail was never a settled row).  Returns the
+    recovery event dict.
+    """
+    sidecar = path + ".truncated"
+    tail_bytes = tail_line.encode("utf-8")
+    event_line = tail_bytes if tail_bytes.endswith(b"\n") \
+        else tail_bytes + b"\n"
+    existing = b""
+    if os.path.exists(sidecar):
+        with open(sidecar, "rb") as handle:
+            existing = handle.read()
+    if event_line not in existing:
+        with open(sidecar, "ab") as handle:
+            handle.write(event_line)
+    with open(path, "rb") as handle:
+        data = handle.read()
+    if not data.endswith(tail_bytes):
+        raise Fault("RW-C7-JOURNAL-ROW", "journal.tail=%d" % lineno,
+                    "journal tail changed while recovering the truncated "
+                    "line: %s" % path)
+    with open(path, "wb") as handle:
+        handle.write(data[:-len(tail_bytes)])
+    return {"line": lineno, "sidecar": sidecar, "path": path,
+            "text": _clip(tail_line, 72)}
+
+
+def journal_read(path, recovery=None, recover_tail=False):
+    """Read journal rows; [] when absent. Contract violations are faults.
+
+    Tail recovery (recover_tail=True; the runner face uses it): when the
+    file's LAST line is a truncated half-row -- no line terminator, not
+    valid JSON, i.e. a writer crashed mid-write -- the line is quarantined
+    byte-exact to ``<path>.truncated``, dropped from the journal, one
+    recovery event dict is appended to ``recovery``, and the read proceeds
+    over the intact rows (resume can continue).  With recover_tail=False
+    the read stays strict: a truncated tail is the same RW-C7-JOURNAL-ROW
+    fault as any other non-JSON line.  A COMPLETE row that violates the
+    five-key contract is a fault in both modes (a bad settlement is never
+    healed silently).
+    """
     if not os.path.exists(path):
         return []
+    with open(path, "r", encoding="utf-8", newline="") as handle:
+        raw_lines = handle.readlines()
+    if recover_tail and raw_lines \
+            and not raw_lines[-1].endswith(("\n", "\r")) \
+            and raw_lines[-1].strip():
+        tail = raw_lines[-1]
+        try:
+            json.loads(tail.strip())
+        except ValueError:
+            event = _journal_quarantine_tail(path, tail, len(raw_lines))
+            raw_lines = raw_lines[:-1]
+            if recovery is not None:
+                recovery.append(event)
     rows = []
-    with open(path, "r", encoding="utf-8") as handle:
-        for lineno, raw_line in enumerate(handle, 1):
-            text = raw_line.strip()
-            if not text:
-                continue
-            try:
-                row = json.loads(text)
-            except ValueError:
-                raise Fault("RW-C7-JOURNAL-ROW", "journal.line=%d" % lineno,
-                            "row %d is not JSON: %s" % (lineno, path))
-            if not isinstance(row, dict) or set(row.keys()) != set(JOURNAL_KEYS):
+    for lineno, raw_line in enumerate(raw_lines, 1):
+        text = raw_line.strip()
+        if not text:
+            continue
+        try:
+            row = json.loads(text)
+        except ValueError:
+            raise Fault("RW-C7-JOURNAL-ROW", "journal.line=%d" % lineno,
+                        "row %d is not JSON: %s" % (lineno, path))
+        if not isinstance(row, dict) or set(row.keys()) != set(JOURNAL_KEYS):
+            raise Fault(
+                "RW-C7-JOURNAL-ROW", "journal.line=%d" % lineno,
+                "row %d violates the five-key row contract (exactly %s): %s"
+                % (lineno, ", ".join(JOURNAL_KEYS), path))
+        for key in JOURNAL_KEYS:
+            if not (isinstance(row.get(key), str) and row.get(key)):
                 raise Fault(
-                    "RW-C7-JOURNAL-ROW", "journal.line=%d" % lineno,
-                    "row %d violates the five-key row contract (exactly %s): %s"
-                    % (lineno, ", ".join(JOURNAL_KEYS), path))
-            for key in JOURNAL_KEYS:
-                if not (isinstance(row.get(key), str) and row.get(key)):
-                    raise Fault(
-                        "RW-C7-JOURNAL-ROW", "journal.line=%d.%s" % (lineno, key),
-                        "row %d field %s must be a non-empty string: %s"
-                        % (lineno, key, path))
-            if row["kind"] not in STEP_KINDS:
-                raise Fault("RW-C7-JOURNAL-ROW", "journal.line=%d.kind" % lineno,
-                            "row %d kind %r is outside %s: %s"
-                            % (lineno, row["kind"], str(STEP_KINDS), path))
-            if row["ts_kind"] != TS_KIND:
-                raise Fault(
-                    "RW-C7-JOURNAL-ROW", "journal.line=%d.ts_kind" % lineno,
-                    "row %d ts_kind %r must be the constant %r (a replayable "
-                    "volume carries no wall-clock values): %s"
-                    % (lineno, row["ts_kind"], TS_KIND, path))
-            rows.append(row)
+                    "RW-C7-JOURNAL-ROW", "journal.line=%d.%s" % (lineno, key),
+                    "row %d field %s must be a non-empty string: %s"
+                    % (lineno, key, path))
+        if row["kind"] not in STEP_KINDS:
+            raise Fault("RW-C7-JOURNAL-ROW", "journal.line=%d.kind" % lineno,
+                        "row %d kind %r is outside %s: %s"
+                        % (lineno, row["kind"], str(STEP_KINDS), path))
+        if row["ts_kind"] != TS_KIND:
+            raise Fault(
+                "RW-C7-JOURNAL-ROW", "journal.line=%d.ts_kind" % lineno,
+                "row %d ts_kind %r must be the constant %r (a replayable "
+                "volume carries no wall-clock values): %s"
+                % (lineno, row["ts_kind"], TS_KIND, path))
+        rows.append(row)
     return rows
 
 
@@ -307,7 +388,9 @@ def journal_append(path, row):
     parent = os.path.dirname(path)
     if parent and not os.path.isdir(parent):
         os.makedirs(parent, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as handle:
+    # newline="\n": rows are LF-terminated on every platform (no CRLF
+    # byte-face drift on Windows)
+    with open(path, "a", encoding="utf-8", newline="\n") as handle:
         handle.write(line)
     return True
 
@@ -449,7 +532,9 @@ def _builtin_feedback_jsonl(ctx):
             with open(path, "r", encoding="utf-8") as handle:
                 if any(existing == line for existing in handle):
                     continue
-        with open(path, "a", encoding="utf-8") as handle:
+        # newline="\n": feedback rows are LF-terminated on every platform
+        # (no CRLF byte-face drift on Windows)
+        with open(path, "a", encoding="utf-8", newline="\n") as handle:
             handle.write(line)
         written += 1
     return {"verdict": "ok",
@@ -559,11 +644,15 @@ def _resolve_carrier(carrier_name, ctx):
 # stage 4: gates (argv subprocess; both streams captured separately)
 # --------------------------------------------------------------------------
 
-def _run_gate(gate, phase_name, spool_gates, timeout):
+def _run_gate(gate, phase_name, spool_gates, timeout, spec_dir):
     """Execute one gate; returns (rc, stdout_path, stderr_path, tail).
 
     Streams go into two separate files -- a combined capture once hid a
-    coqchk false negative behind the success stream.
+    coqchk false negative behind the success stream.  The subprocess runs
+    with cwd = the spec file's directory; the spec path is injected
+    explicitly at the call site (the old ``_spec_path`` gate key was never
+    written by any caller and the validator strict-keys gate objects, so
+    reading it was dead code).
     """
     stem = "%s-%s" % (_safe_name(phase_name), _safe_name(gate["name"]))
     stdout_path = os.path.join(spool_gates, stem + ".stdout.txt")
@@ -573,7 +662,7 @@ def _run_gate(gate, phase_name, spool_gates, timeout):
             gate["cmd"],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            cwd=os.path.dirname(os.path.abspath(gate.get("_spec_path", "."))),
+            cwd=spec_dir,
             timeout=timeout,
         )
     except OSError as exc:
@@ -833,6 +922,11 @@ def build_receipt(spec, ctx, book, receipts_found, notes, verdict):
     lines.append("- these counts are taken before the receipt row of this "
                  "run settles (the receipt hashes its own bytes); the final "
                  "RUN line on stdout carries the post-receipt totals")
+    for entry in ctx.get("journal_recovery", []):
+        lines.append("- tail-truncated line %d quarantined to %s "
+                     "(RW-C7-JOURNAL-TAIL-TRUNCATED; repaired on read)"
+                     % (entry["line"],
+                        _rel(entry["sidecar"], ctx["engine_dir"])))
     for entry in book.skipped:
         lines.append("  - SKIPPED-settled %s (%s) -> %s"
                      % (entry["step_id"], entry["kind"], entry["result_ref"]))
@@ -923,6 +1017,20 @@ def build_receipt(spec, ctx, book, receipts_found, notes, verdict):
     lines.append("- not covered: model seats were dispatched to the %s "
                  "carrier and are settled SKIPPED-honest, not executed"
                  % wave["carrier"])
+    lines.append("- reserved-not-enforced: the validator face strict-checks "
+                 "these spec fields; this runner does not enforce them "
+                 "(no silent guarantees):")
+    lines.append("  - wave.budget: displayed in section 1 and rendered as "
+                 "the {{wave.budget}} slot; no budget accounting is "
+                 "performed")
+    lines.append("  - phases[*].join: rendered into seat asks as the "
+                 "{{phase.join}} slot; phases run in declaration order and "
+                 "no barrier/pipeline join semantics are enforced")
+    lines.append("  - gates[*].capture_stderr: this runner always captures "
+                 "both streams into separate files; the flag changes "
+                 "nothing")
+    lines.append("  - holes[*]: shape-checked by the validator; this runner "
+                 "never reads them (no user-fill substitution)")
     if ctx.get("missing_spool"):
         lines.append("- settled evidence missing on disk: %s"
                      % "; ".join(ctx["missing_spool"]))
@@ -996,7 +1104,23 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
     journal_path = journal_path or os.path.join(paths["journal_dir"],
                                                 "%s.jsonl" % wave_id)
     ctx["journal_path"] = journal_path
-    rows = journal_read(journal_path)
+    # tail recovery is a repair side effect on the volume; a dry-run must
+    # stay side-effect free, so in dry-run the strict read faults on a
+    # truncated tail instead of repairing it
+    journal_recovery = []
+    rows = journal_read(journal_path, recovery=journal_recovery,
+                        recover_tail=not dry_run)
+    for event in journal_recovery:
+        ctx.setdefault("journal_recovery", []).append(event)
+        ctx["reds"].append(Red(
+            "RW-C7-JOURNAL-TAIL-TRUNCATED",
+            "journal.line=%d" % event["line"],
+            "journal %s ends in a truncated half-row (a writer crashed "
+            "mid-write); the line was quarantined byte-exact to %s and the "
+            "journal now ends at the last intact row; repair: inspect the "
+            "sidecar line and settle or discard it out of band, then "
+            "re-run -- resume continues from the intact rows"
+            % (journal_path, _rel(event["sidecar"], engine_dir))))
     book = StepBook(journal_path, rows, dry_run)
 
     spool_dir = os.path.join(paths["spool_root"], wave_id)
@@ -1019,7 +1143,9 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
     steps.append({"step_id": "intake", "disposition": disposition,
                   "result_ref": ref})
 
-    # slot map: paths and ids only, never file contents (paths-not-contents)
+    # slot map: paths and ids only, never file contents (paths-not-contents).
+    # wave.budget is rendered/displayed only -- reserved-not-enforced
+    # (receipt section 8)
     wave = spec["wave"]
     shared = spec.get("shared")
     slots = {
@@ -1041,6 +1167,9 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
     for p_index, phase in enumerate(spec["phases"]):
         for gate in phase.get("gates", []):
             step_id = "%d.gate.%s" % (p_index, _safe_name(gate["name"]))
+            # capture_stderr is required by the validator but reserved here:
+            # both streams are always captured regardless of the flag
+            # (reserved-not-enforced, receipt section 8)
             content = _canon({"phase": phase["name"], "name": gate["name"],
                               "cmd": gate["cmd"], "expect_rc": gate["expect_rc"],
                               "capture_stderr": gate["capture_stderr"]})
@@ -1078,8 +1207,9 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
                               "disposition": "skipped-settled",
                               "result_ref": settled["result_ref"]})
                 continue
-            rc, out_path, err_path, tail = _run_gate(gate, phase["name"],
-                                                     spool_gates, gate_timeout)
+            rc, out_path, err_path, tail = _run_gate(
+                gate, phase["name"], spool_gates, gate_timeout,
+                os.path.dirname(spec_path))
             match = rc == gate["expect_rc"]
             ref = "%s#RC=%d/EXPECT=%d/%s" % (
                 _rel(out_path, engine_dir), rc, gate["expect_rc"],
@@ -1109,6 +1239,8 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
             seat_slots = dict(slots)
             seat_slots["seat.name"] = seat["name"]
             seat_slots["phase.name"] = phase["name"]
+            # phase.join is rendered into the ask only; no join semantics
+            # are enforced (reserved-not-enforced, receipt section 8)
             seat_slots["phase.join"] = phase["join"]
             if seat.get("result_schema_ref"):
                 seat_slots["seat.result_schema_ref"] = seat["result_schema_ref"]
@@ -1507,7 +1639,7 @@ def _report(tag, desc, ok, want, got_lines):
 
 
 def run_selftest():
-    """Twelve vectors over the runner stages; rc0 iff all pass."""
+    """Fifteen vectors over the runner stages; rc0 iff all pass."""
     results = []
     py = sys.executable
 
@@ -1533,7 +1665,8 @@ def run_selftest():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # v02 fresh real run: gate executed, volume settled, GREEN
+    # v02 fresh real run: gate executed, volume settled, GREEN; journal
+    # bytes LF-only; receipt section 8 carries the reserved-fields table
     tmp = tempfile.mkdtemp(prefix="rwf_run_v02_")
     try:
         engine = _selftest_engine(tmp)
@@ -1542,16 +1675,28 @@ def run_selftest():
         journal = os.path.join(engine, "journal", "vec-wave.jsonl")
         rows = journal_read(journal)
         gate = summary["gates"][0]
+        with open(journal, "rb") as handle:
+            journal_bytes = handle.read()
+        with open(summary["receipt_path"], "r", encoding="utf-8") as handle:
+            receipt_text = handle.read()
+        reserved_ok = ("reserved-not-enforced" in receipt_text
+                       and "wave.budget" in receipt_text
+                       and "phases[*].join" in receipt_text
+                       and "gates[*].capture_stderr" in receipt_text
+                       and "holes[*]" in receipt_text)
         ok = (summary["rc"] == RC_GREEN and summary["verdict"] == "GREEN"
               and len(rows) == 5  # intake + gate + two seats + receipt
               and gate["rc"] == 0 and gate["match"]
               and os.path.isfile(gate["stdout_path"])
-              and os.path.isfile(gate["stderr_path"]))
-        results.append(_report("v02", "fresh run settles the volume green",
+              and os.path.isfile(gate["stderr_path"])
+              and b"\r" not in journal_bytes  # JSONL rows stay LF-terminated
+              and reserved_ok)
+        results.append(_report("v02", "fresh run settles the volume green "
+                               "(LF-only journal, section 8 reserved table)",
                                ok, "rc0 GREEN, 5 rows, both streams on disk",
-                               ["rc=%d verdict=%s rows=%d"
+                               ["rc=%d verdict=%s rows=%d reserved=%s"
                                 % (summary["rc"], summary["verdict"],
-                                   len(rows))]))
+                                   len(rows), reserved_ok)]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1679,16 +1824,24 @@ def run_selftest():
                      "worked" for r in rows)
         ledger = os.path.join(engine, "journal", "vec-wave.prm-ledger.jsonl")
         route_rc = [rec for rec in summary["prm"] if rec["face"] == "prm_route"]
+        journal = os.path.join(engine, "journal", "vec-wave.jsonl")
+        with open(feedback, "rb") as handle:
+            feedback_bytes = handle.read()
+        with open(journal, "rb") as handle:
+            journal_bytes = handle.read()
+        lf_ok = b"\r" not in feedback_bytes and b"\r" not in journal_bytes
         ok = (summary["rc"] == RC_GREEN and len(rows) == 3 and shapes
               and os.path.isfile(ledger)
               and len(summary["prm"]) == 3
-              and all(rec["rc"] == 0 for rec in summary["prm"]))
+              and all(rec["rc"] == 0 for rec in summary["prm"])
+              and lf_ok)
         results.append(_report("v07", "PRM close packs, routes, ledgers and "
-                               "lands nine-field feedback rows", ok,
+                               "lands nine-field LF-only feedback rows", ok,
                                "rc0, 3 worked rows, ledger written",
-                               ["feedback=%d ledger=%s route_rc=%s"
+                               ["feedback=%d ledger=%s route_rc=%s lf=%s"
                                 % (len(rows), os.path.isfile(ledger),
-                                   route_rc[0]["rc"] if route_rc else "?")]))
+                                   route_rc[0]["rc"] if route_rc else "?",
+                                   lf_ok)]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1780,6 +1933,107 @@ def run_selftest():
                                "PLAN, no journal, seats dry-plan",
                                [second["verdict"],
                                 "journal=%s" % os.path.exists(journal)]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # v13 gate subprocess cwd: the spec file's directory (explicit param,
+    # replacing the never-written _spec_path gate key)
+    tmp = tempfile.mkdtemp(prefix="rwf_run_v13_")
+    try:
+        engine = _selftest_engine(tmp)
+        cmd = [py, "-I", "-c", "import os; print(os.getcwd())"]
+        spec_path = _selftest_spec(tmp, **{"phases.0.gates.0.cmd": cmd})
+        summary = run_wave(spec_path, engine_dir=engine)
+        gate = summary["gates"][0]
+        with open(gate["stdout_path"], "rb") as handle:
+            reported = handle.read().decode("utf-8", "replace").strip()
+        want = os.path.dirname(os.path.abspath(spec_path))
+        ok = (gate["rc"] == 0 and gate["match"]
+              and os.path.realpath(reported) == os.path.realpath(want))
+        results.append(_report("v13", "gate subprocess runs with cwd = the "
+                               "spec file's directory", ok,
+                               "cwd == spec dir",
+                               [reported or "(no stdout)"]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # v14 journal tail truncation (unit): strict read faults; recovered
+    # read quarantines the half-line byte-exact and resumes on intact rows
+    tmp = tempfile.mkdtemp(prefix="rwf_run_v14_")
+    try:
+        journal = os.path.join(tmp, "j.jsonl")
+        rows_ok = [
+            {"step_id": "a", "kind": "intake", "content_sha256": "0" * 64,
+             "result_ref": "a#GREEN", "ts_kind": TS_KIND},
+            {"step_id": "b", "kind": "gate", "content_sha256": "1" * 64,
+             "result_ref": "b#RC=0/EXPECT=0/MATCH", "ts_kind": TS_KIND},
+        ]
+        with open(journal, "w", encoding="utf-8", newline="\n") as handle:
+            for row in rows_ok:
+                handle.write(json.dumps(row, ensure_ascii=True) + "\n")
+        with open(journal, "a", encoding="utf-8", newline="") as handle:
+            handle.write('{"step_id": "c", "kind": "se')
+        strict_code = "no-fault"
+        try:
+            journal_read(journal)
+        except Fault as fault:
+            strict_code = fault.code
+        events = []
+        rows = journal_read(journal, recovery=events, recover_tail=True)
+        sidecar = journal + ".truncated"
+        with open(sidecar, "rb") as handle:
+            sidecar_bytes = handle.read()
+        with open(journal, "rb") as handle:
+            journal_bytes = handle.read()
+        events2 = []
+        rows2 = journal_read(journal, recovery=events2, recover_tail=True)
+        ok = (strict_code == "RW-C7-JOURNAL-ROW"
+              and len(rows) == 2 and len(events) == 1
+              and events[0]["line"] == 3
+              and sidecar_bytes.endswith(b'{"step_id": "c", "kind": "se\n')
+              and b'"kind": "se' not in journal_bytes
+              and b'"step_id": "a"' in journal_bytes
+              and len(rows2) == 2 and len(events2) == 0)
+        results.append(_report("v14", "truncated tail: strict read faults; "
+                               "recovered read quarantines the half-line and "
+                               "keeps the intact rows (idempotent)", ok,
+                               "fault strict; 2 rows + 1 event + sidecar",
+                               ["strict=%s events=%d rows=%d events2=%d"
+                                % (strict_code, len(events), len(rows),
+                                   len(events2))]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # v15 journal tail truncation (end to end): named red, run continues
+    # with a receipt, next resume run is green again
+    tmp = tempfile.mkdtemp(prefix="rwf_run_v15_")
+    try:
+        engine = _selftest_engine(tmp)
+        spec_path = _selftest_spec(tmp)
+        first = run_wave(spec_path, engine_dir=engine)
+        journal = os.path.join(engine, "journal", "vec-wave.jsonl")
+        with open(journal, "a", encoding="utf-8", newline="") as handle:
+            handle.write('{"step_id": "receipt", "content_sha256": "ab')
+        second = run_wave(spec_path, engine_dir=engine, journal_path=journal)
+        sidecar = journal + ".truncated"
+        tail_red = any(r.startswith("RED RW-C7-JOURNAL-TAIL-TRUNCATED")
+                       for r in second["reds"])
+        with open(journal, "rb") as handle:
+            journal_bytes = handle.read()
+        third = run_wave(spec_path, engine_dir=engine, journal_path=journal)
+        ok = (first["rc"] == RC_GREEN
+              and second["verdict"] == "RED" and tail_red
+              and os.path.isfile(sidecar)
+              and b'"content_sha256": "ab' not in journal_bytes
+              and os.path.isfile(second["receipt_path"])
+              and third["rc"] == RC_GREEN
+              and not any("JOURNAL-TAIL-TRUNCATED" in r
+                          for r in third["reds"]))
+        results.append(_report("v15", "truncated journal tail: named red, "
+                               "quarantined to .truncated, resume continues, "
+                               "next run green", ok,
+                               "rc1 RED named, sidecar written, then rc0",
+                               second["reds"][:2] or ["no reds"]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

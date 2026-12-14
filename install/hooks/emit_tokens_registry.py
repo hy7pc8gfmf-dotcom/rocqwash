@@ -6,6 +6,7 @@
 # Run: python -I emit_tokens_registry.py            (write tokens.json)
 #      python -I emit_tokens_registry.py --selftest (check only, rc0 expected)
 
+import hashlib
 import json
 import os
 import re
@@ -14,8 +15,17 @@ import sys
 HOOKS_DIR = os.path.dirname(os.path.abspath(__file__))
 DECISION_PATH = os.path.join(HOOKS_DIR, "tokens-hooks-decision.json")
 REGISTRY_PATH = os.path.join(HOOKS_DIR, "tokens.json")
-ATOMS_PATH = ("D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/"
-              "atoms/routing.jsonl")
+# md5-pinned in-repo copy of the routing atoms (fullrepair-20261213,
+# path-law v0.6(3)): the machine-pinned absolute corpus path was a
+# hosted-environment landmine (the skill_query 90fac64 incident class).
+# The copy lives at install/hooks/atoms/routing.jsonl, resolved from this
+# script's own location so any checkout reads its committed bytes; the
+# upstream corpus location is recorded as data provenance only (never a
+# resolved code path).  Pin: basis.routing_atoms_md5.
+ROUTING_ATOMS_REL = "atoms/routing.jsonl"
+ATOMS_PATH = os.path.join(HOOKS_DIR, *ROUTING_ATOMS_REL.split("/"))
+ATOMS_UPSTREAM = ("D:/ComplexAnalysis/attn/任务协调系统/"
+                  "round3-语料库-20261212/atoms/routing.jsonl")
 
 CASCADE = ["intake", "zeroth", "channel"]
 BLAST_CAP = 16
@@ -79,15 +89,23 @@ def load_decision():
 
 
 def load_atoms():
+    """Load the pinned routing atoms copy; returns (atoms, md5_hex).
+
+    The md5 rides the emitted basis (routing_atoms_md5) so any drift of
+    the in-repo copy against the emitted registry is caught by --selftest
+    (on-disk tokens.json must equal the decision+atoms join)."""
+    raw = b""
     atoms = {}
-    with open(ATOMS_PATH, "r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            row = json.loads(line)
-            atoms[row["id"]] = row
-    return atoms
+    with open(ATOMS_PATH, "rb") as fh:
+        raw = fh.read()
+    for line in raw.decode("utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        atoms[row["id"]] = row
+    digest = hashlib.md5(raw).hexdigest()
+    return atoms, digest
 
 
 def parse_atom_ids(subgraph):
@@ -120,7 +138,7 @@ def card_from_atoms(atom_ids, atoms):
     return parts
 
 
-def build_registry(decision, atoms):
+def build_registry(decision, atoms, atoms_md5):
     units = []
     parents = {}
     for entry in decision["tokens"]:
@@ -191,12 +209,18 @@ def build_registry(decision, atoms):
 
     return {
         "schema": "rwf-live-tokens-1",
-        "generated": "2026-12-12",
+        "generated": "2026-12-13",
         "basis": {
             "decision_file": "tokens-hooks-decision.json",
             "decision_present": True,
             "degraded_basis": False,
-            "routing_atoms": ATOMS_PATH,
+            # Repo-relative pinned copy (path-law v0.6(3), fullrepair-
+            # 20261213): consumers resolve it against install/hooks/;
+            # the upstream corpus path is data provenance, not a code
+            # path; the md5 pins the exact copy bytes.
+            "routing_atoms": ROUTING_ATOMS_REL,
+            "routing_atoms_md5": atoms_md5,
+            "routing_atoms_upstream": ATOMS_UPSTREAM,
             "atom_count": len(atoms),
             "derivations": [
                 "derivation-token-tree.md",
@@ -216,7 +240,7 @@ def build_registry(decision, atoms):
     }
 
 
-def check_registry(reg, decision, atoms):
+def check_registry(reg, decision, atoms, atoms_md5):
     accepted = [t for t in reg["tokens"] if t["kind"] == "unit"]
     faces = [t for t in reg["tokens"] if t["kind"] == "route_face"]
     if len(accepted) != len(decision["tokens"]):
@@ -224,6 +248,12 @@ def check_registry(reg, decision, atoms):
              % (len(accepted), len(decision["tokens"])))
     if len(atoms) != 8:
         fail("routing atom count %d != 8" % len(atoms))
+    if reg["basis"]["routing_atoms_md5"] != atoms_md5:
+        fail("basis routing_atoms_md5 %s != loaded copy digest %s"
+             % (reg["basis"]["routing_atoms_md5"], atoms_md5))
+    if reg["basis"]["routing_atoms"] != ROUTING_ATOMS_REL:
+        fail("basis routing_atoms must be the repo-relative pin %r, got %r"
+             % (ROUTING_ATOMS_REL, reg["basis"]["routing_atoms"]))
     covered = set()
     for t in accepted:
         if t["cascade"] != CASCADE:
@@ -260,9 +290,9 @@ def check_registry(reg, decision, atoms):
 
 def selftest():
     decision = load_decision()
-    atoms = load_atoms()
-    reg = build_registry(decision, atoms)
-    check_registry(reg, decision, atoms)
+    atoms, atoms_md5 = load_atoms()
+    reg = build_registry(decision, atoms, atoms_md5)
+    check_registry(reg, decision, atoms, atoms_md5)
     on_disk = None
     if os.path.exists(REGISTRY_PATH):
         with open(REGISTRY_PATH, "r", encoding="utf-8") as fh:
@@ -289,9 +319,9 @@ def main():
     if "--selftest" in sys.argv:
         return selftest()
     decision = load_decision()
-    atoms = load_atoms()
-    reg = build_registry(decision, atoms)
-    check_registry(reg, decision, atoms)
+    atoms, atoms_md5 = load_atoms()
+    reg = build_registry(decision, atoms, atoms_md5)
+    check_registry(reg, decision, atoms, atoms_md5)
     with open(REGISTRY_PATH, "w", encoding="utf-8") as fh:
         json.dump(reg, fh, ensure_ascii=False, indent=2, sort_keys=False)
         fh.write("\n")

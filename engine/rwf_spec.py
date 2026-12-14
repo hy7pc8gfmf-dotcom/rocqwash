@@ -155,7 +155,9 @@ With --journal PATH --step-id ID, one JSONL row is appended per validation:
     entries; a derived verdict that diverges from the settled one is a C9
     divergence);
   - idempotency: a byte-identical row is not appended twice (zero re-rows;
-    seen-set precedent of the PRM ledger).
+    seen-set precedent of the PRM ledger);
+  - rows are appended LF-terminated (append writes pass newline="\n"; no
+    CRLF byte-face drift on Windows).
 
 Exit codes
 ----------
@@ -601,7 +603,10 @@ def validate_file(spec_path, journal_path=None, step_id=None):
             "verdict": verdict,
         }
         if not any(row == new_row for row in rows):
-            with open(journal_path, "a", encoding="utf-8") as handle:
+            # newline="\n": journal rows are LF-terminated on every platform
+            # (no CRLF byte-face drift on Windows)
+            with open(journal_path, "a", encoding="utf-8",
+                      newline="\n") as handle:
                 handle.write(json.dumps(new_row, ensure_ascii=True) + "\n")
     return (RC_RED if reds else RC_GREEN), reds
 
@@ -695,7 +700,7 @@ def _journal_vector_consistent():
         journal_path = os.path.join(tmp, "journal.jsonl")
         settled = {"step_id": "s1", "spec_sha256": digest,
                    "result_ref": "spec.json#GREEN", "verdict": "pass"}
-        with open(journal_path, "w", encoding="utf-8") as handle:
+        with open(journal_path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(settled, ensure_ascii=True) + "\n")
         rc1, reds1 = validate_file(spec_path, journal_path=journal_path,
                                    step_id="s1")
@@ -703,9 +708,14 @@ def _journal_vector_consistent():
         rc2, _reds2 = validate_file(spec_path, journal_path=journal_path,
                                     step_id="s1")
         rows2 = _journal_rows(journal_path)
+        with open(journal_path, "rb") as handle:
+            journal_bytes = handle.read()
+        lf_clean = b"\r" not in journal_bytes
         ok = (rc1 == RC_GREEN and not reds1 and rc2 == RC_GREEN
-              and len(rows1) == 1 and len(rows2) == 1)
-        detail = ("rc1=%d rows1=%d rc2=%d rows2=%d" % (rc1, len(rows1), rc2, len(rows2)))
+              and len(rows1) == 1 and len(rows2) == 1
+              and lf_clean)
+        detail = ("rc1=%d rows1=%d rc2=%d rows2=%d lf_clean=%s"
+                  % (rc1, len(rows1), rc2, len(rows2), lf_clean))
         return _report("v13", "journal replay consistent + zero re-rows", ok,
                        "rc0, settled row reused, no duplicate row", [detail])
     finally:
@@ -727,7 +737,7 @@ def _journal_vector_diverge():
         journal_path = os.path.join(tmp, "journal.jsonl")
         settled = {"step_id": "s1", "spec_sha256": digest,
                    "result_ref": "spec.json#GREEN", "verdict": "pass"}
-        with open(journal_path, "w", encoding="utf-8") as handle:
+        with open(journal_path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(settled, ensure_ascii=True) + "\n")
         rc, reds = validate_file(spec_path, journal_path=journal_path,
                                  step_id="s2")

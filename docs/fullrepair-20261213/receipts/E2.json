@@ -1,0 +1,34 @@
+{
+  "seat": "E2-gates",
+  "wave": "fullrepair-20261213",
+  "files_owned": [
+    "engine/plugins/push_gate.py",
+    "engine/plugins/push_gate_distributed.py"
+  ],
+  "fixed": [
+    "push_gate_distributed.py:302-328 修复项1 _delete_ref 补 expect 形参（实测语义）：expect 给定时 pre-delete 重扫 CAS（tip!=expect 不删、tip 已消失视为 back-off 已生效），删除后重扫断言（rc==0 且 _ref_absent 才 True）；无条件路径同样补 post-delete 重扫。原 :391 调用点（现 :441）expect=new_sha 不再 TypeError",
+    "push_gate_distributed.py:441+755-761 修复项1 selftest 新增 v16 竞态向量（racing_scan 注入：pre-scan 空、post-scan 见 lane-early）直接命中该 back-off 行，实测输出 'claim rejected - lane lane-early holds an earlier live claim (61s old); own branch backed off and deleted'，败者分支经 CAS-expect delete 删除，v16 前 TypeError 即崩、现 rc=3",
+    "push_gate_distributed.py:752-761 修复项1 main 裸 traceback 包成 GateError：except Exception → GateError(5, 'internal failure wrapped rc=5 (...)')，码域 3（GateError 拒绝原路 :752-754）/ 5（意外异常包裹）；实测模拟 TypeError → 'PUSH-GATE-DIST: internal failure wrapped rc=5 (TypeError)' 退出码 5、无裸 traceback",
+    "push_gate.py:188-213+238-283 修复项2 claim 原子化：_create_lock_atomic 用 os.open(O_CREAT|O_EXCL|O_WRONLY)（:195）原子建锁；O_EXCL 败者经 _read_lock 重判（同 lane live → renewal、异 lane live → rc=3 指名 holder、异常态 rc=5 fail-loud）；selftest v10 实测首次建锁 True/二次 False",
+    "push_gate.py:135-138+216-226 修复项2 锁体 remote URL 做键：锁文件移至 <tempdir>/rwf-push-gate-<sha256(remote)[:16]>.lock（同机多 clone 互见），锁体含 {lane,head,ts,gate_ver,remote,ref_kind,repo,gitdir,host,pid}；selftest v2 双 clone（repo_a 持锁、repo_b claim）实测 rc=3，v6b 异 remote 不互斥；边界如实注记：tempdir 键同机同用户，URL 异拼法不归一，跨机走 push_gate_distributed",
+    "push_gate.py:153-186 修复项2 _read_lock 裸 except 改 rc=4 fail-loud：corrupt/malformed（lane 非串或 ts 非数）一律 GateError(4) 'holder undeterminable, no guess'，禁静默当无锁清场；selftest v9 实测 claim/verify 均 rc=4",
+    "push_gate.py:100-118 修复项2 worktree .git 文件裸崩消除：新增 _gitdir 用 git rev-parse --git-dir 穿透 gitfile 解析真 gitdir；锁不再住 .git（makedirs 进 .git 文件的两处 :49/:68 旧崩点随之消失），锁体记录真 gitdir；selftest v11 实测 git worktree 下 claim rc=0 且锁体 gitdir 含 worktrees",
+    "push_gate.py:238-283+301-323+437-455 修复项3 PR 流出口：claim/verify 协议加 ref_kind（branch|pr），CLI --ref-kind 必填（缺省 rc=2 显式报用法），verify kind mismatch rc=3 'PR pushes claim explicitly: --ref-kind pr; no silent bypass'，锁体与账行均带 ref_kind；selftest v5 实测 branch claim 验 pr rc=3、pr 窗口验 pr rc=0",
+    "push_gate.py:149+199+213 修复项4 JSONL/锁写补 newline=\"\\n\"（账册 _append_row :149 为 JSONL 律主体；两处锁体写同加无害保险）",
+    "push_gate_distributed.py:270-276+287-291 修复项3 claim 对象 schema 升 rwf-push-claim/2 加 ref_kind 行（:85 GATE_VER → push-gate-distributed-v2）；_parse_claim :188-217 兼容 /1 旧对象读作 branch（仍被闸：verify pr → rc=3），ref_kind 非法值按非 claim 处理；claim/verify 行均带 ref_kind，ROW_KEYS 七键 :95",
+    "push_gate_distributed.py:358-359+457-459+731-746 修复项3 cmd_claim/cmd_verify 签名加 ref_kind 并 _check_ref_kind 校验（rc=2），CLI --ref-kind 必填；selftest v14 实测 pr claim/verify ok、kind mismatch rc=3；v15 实测 /1 旧对象 branch 可验、pr 拒 rc=3",
+    "push_gate_distributed.py:168 修复项4 账册 _append_row 补 newline=\"\\n\"（JSONL 律）"
+  ],
+  "deferred": [],
+  "battery": [
+    {"cmd": "python -I -m py_compile engine/plugins/push_gate.py engine/plugins/push_gate_distributed.py", "rc": 0},
+    {"cmd": "python -I engine/plugins/push_gate.py selftest", "rc": 0},
+    {"cmd": "python -I engine/plugins/push_gate_distributed.py selftest", "rc": 0},
+    {"cmd": "python -I -c <inject TypeError into pgd.cmd_claim, call main(['claim',...,'--ref-kind','branch'])>（按设计退出码 5，面文 'PUSH-GATE-DIST: internal failure wrapped rc=5 (TypeError)'）", "rc": 5}
+  ],
+  "battery_notes": "两闸 selftest 最终态各复跑一遍：local SELFTEST PASS（24 向量 v1-v11 全绿，含多 clone 互斥/坏锁 rc4/O_EXCL/worktree gitdir/ref-kind），distributed SELFTEST PASS（v1-v16 全绿，v16 为修复前必崩行）。第 4 条为 wrapper 的模拟注入负证，非协议内故障路径；本面无能在纯协议内自然触发非 GateError 异常，如实注记。",
+  "blockers": [
+    "docs/push-gate-distributed.md（合同文档·非 E2 所有权·未动）：其 §0 关系段钉 push-gate-v0.1（本地闸已升 v0.2：锁移 tempdir 按 remote URL 键、--ref-kind 必填、rc=4/5 新码域）、§2 schema 块钉 rwf-push-claim/1 七行（现 /2 八行含 ref_kind）、§3 API 行无 --ref-kind、头部 gate_ver push-gate-distributed-v1（现 v2）——需 doc 席按本次协议变更重钉，否则合同面与实现面漂移"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E2.json"
+}

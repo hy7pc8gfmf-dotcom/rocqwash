@@ -29,13 +29,24 @@ contract of this directory).
 
 This face is registered as the script-path entry "task_intake.py" under
 plugins.before_intake in the sibling registry.json (kind rwf-plugins/1,
-engine/plugins/registry.py).  The registry's script-plugin protocol calls
-``run(context)``: the adapter below accepts a JSON-able dict context
-carrying {"task_card": {...}} plus optional {"index", "ledger", "top"},
-runs intake(), and returns the new stage context (the input context
-extended with the intake result fields).  A bad context raises the usage
-error family; the registry turns a raise into its loud PL-R red naming
-this plugin and the slot (fail-loud by contract, no second chance).
+engine/plugins/registry.py).  Dual protocol, one implementation (the
+prm_close.py run()/HOOK() precedent of this directory):
+    run(context)     the registry's script-plugin protocol: a JSON-able
+                     dict {"task_card": {...}} plus optional {"index",
+                     "ledger", "top", "allow_empty"} in, the new stage
+                     context out.  A bad context raises the usage error
+                     family; the registry turns a raise into its loud
+                     PL-R red naming this plugin and the slot (fail-loud
+                     by contract, no second chance).
+    HOOK(ctx)        the runner hook protocol (engine/rwf_run.py
+                     _run_hooks: getattr(module, "HOOK"), engine line
+                     501): returns {"verdict": "ok"|"red", "note": ...}.
+                     Never raises through the hook door; a red verdict
+                     is a value the engine turns into its RW-C7-HOOK-RED
+                     red line.  Without this adapter a wave spec listing
+                     this file died at RW-E-HOOK-SHAPE (the registry
+                     declares the run() protocol, the runner only loads
+                     module.HOOK -- fixed at fullrepair-20261213).
 
 Task card contract (strict shape; unknown keys are usage faults)
 ----------------------------------------------------------------
@@ -113,20 +124,38 @@ dispatcher owns the final route call; this proposal is assembled data.
 
 Index resolution
 ----------------
-    --index PATH  >  env ROCWASH_TASK_INTAKE_INDEX  >  DEFAULT_INDEX
-    (the round-3 corpus index named by the dispatching ask)
+    --index PATH  >  env ROCWASH_TASK_INTAKE_INDEX  >  (none)
 
-Index absent / unreadable / unusable is NOT a crash: the block is emitted
-with status "SKIP-GAP" carrying the reason and a GAP-[ROUND3]-INTAKE-INDEX
-row, and the ledger route records the gap suffix.  The ledger row is
-appended in both the GREEN and the SKIP-GAP path (durable bookkeeping of
-the attempt, replay-idempotent per the exp_port contract).
+There is NO built-in default index path: the round-3 corpus lives outside
+this repository, so the old machine-pinned absolute default was a hosted
+environment landmine (the skill_query 90fac64 incident class, repaired
+fullrepair-20261213).  No --index and no env var is a usage fault (rc 2)
+naming ROCWASH_TASK_INTAKE_INDEX; an index that resolves but cannot
+serve is the rc-7 empty-index fault (below), never a silent green.
+
+Empty-index fault (fullrepair-20261213, silent-degrade upgrade)
+---------------------------------------------------------------
+    A configured index that is absent / unreadable / unusable used to be
+    downgraded silently: a green SKIP-GAP artifact with only a GAP row
+    went out and rc stayed 0.  It now fails loud with rc=7 naming the
+    gap, BEFORE any ledger row is written (the ledger records settled
+    routes; a retry after the index is restored appends the honest row,
+    so the refusal cannot poison the route record).  The explicit
+    --allow-empty flag (CLI) / "allow_empty" context key (run + HOOK
+    protocols) is the one sanctioned green path for an unusable index:
+    the block is then emitted with status "SKIP-GAP" carrying the
+    GAP-[ROUND3]-INTAKE-INDEX row, the ledger route records the gap
+    suffix, and the CLI prints a BELL line naming the skip (loud, never
+    silent).
 
 Exit codes
 ----------
-    0  intake assembled (GREEN or SKIP-GAP both count: the skip is a
-        value, not a failure)
-    2  usage fault (bad task card, bad argument; field named)
+    0  intake assembled (GREEN, or SKIP-GAP behind an explicit
+        --allow-empty: the skip is a value, not a failure)
+    2  usage fault (bad task card, bad argument, index unconfigured;
+        field named)
+    7  empty-index fault (configured index missing / unreadable /
+        unusable; --allow-empty not given)
     9  ledger-side fault (the ledger leg refused; the intake cannot
         honestly claim a ledger_row_id without one)
 
@@ -157,11 +186,14 @@ BLOCK_VERSION = "task-intake-zeroth-step/1"
 CHANNEL_VERSION = "task-intake-channel/1"
 RC_OK = 0
 RC_USAGE = 2
+RC_EMPTY = 7
 RC_LEDGER = 9
 
-DEFAULT_INDEX = ("D:/ComplexAnalysis/attn/"
-                 "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf"
-                 "/round3-\u8bed\u6599\u5e93-20261212/index.json")
+# No built-in default index path (path-law v0.6(3): the machine-pinned
+# absolute default was a hosted-environment landmine, the skill_query
+# 90fac64 incident class).  Resolution is --index > env > None; an
+# unconfigured index is a usage fault naming the env var, a configured
+# but unusable index is the rc-7 empty-index fault.
 ENV_INDEX = "ROCWASH_TASK_INTAKE_INDEX"
 
 CARD_REQUIRED = ("task_id", "goal")
@@ -283,6 +315,19 @@ class IntakeUsageError(Exception):
     """Bad task card or argument; callers exit 2 with the field named."""
 
 
+class IntakeIndexEmptyError(Exception):
+    """A configured index that cannot serve (missing / unreadable /
+    unusable); callers exit 7 with the gap named.  The one sanctioned
+    green path is the explicit allow_empty flag, which turns this fault
+    into a SKIP-GAP value plus a BELL line (never silent)."""
+
+    rc = RC_EMPTY
+
+    def __init__(self, message, gap=None):
+        Exception.__init__(self, message)
+        self.gap = gap
+
+
 class IntakeLedgerError(Exception):
     """The ledger leg refused; callers exit 9 (no honest row id exists)."""
 
@@ -298,13 +343,10 @@ def canonical_json(obj):
 
 
 def resolve_index(explicit=None):
-    """Index path: --index arg > env var > DEFAULT_INDEX."""
+    """Index path: --index arg > env var > None (no built-in default)."""
     if explicit:
         return explicit
-    env = os.environ.get(ENV_INDEX, "")
-    if env:
-        return env
-    return DEFAULT_INDEX
+    return os.environ.get(ENV_INDEX) or None
 
 
 def load_index(path):
@@ -312,7 +354,10 @@ def load_index(path):
 
     records is a list of document-record dicts (possibly empty), routing is
     the mcp_routing list (possibly empty), index_ref describes the source,
-    gap is None on success or {"gap_id", "kind", "reason"} on skip.
+    gap is None on success or {"gap_id", "kind", "reason"} on skip.  The
+    caller decides the gap's fate: intake() raises the rc-7 empty-index
+    fault unless the caller passed the explicit allow_empty flag, in
+    which case the gap rides the SKIP-GAP block (never a silent green).
     """
     if not os.path.isfile(path):
         return [], [], None, {
@@ -585,18 +630,35 @@ def _validate_card(card):
             % (ts_kind,))
 
 
-def intake(task_card, index_path=None, ledger_path=None, top_n=6):
+def intake(task_card, index_path=None, ledger_path=None, top_n=6,
+           allow_empty=False):
     """Assemble the zeroth-step block + channel + ledger row (the slot contract).
 
     Returns {"zeroth_step_block": ..., "channel": ..., "ledger_row_id": ...}.
-    Raises IntakeUsageError (rc2 family) on a bad card and IntakeLedgerError
-    (rc9 family) when the ledger leg refuses.
+    Raises IntakeUsageError (rc2 family) on a bad card and on an
+    unconfigured index (no --index / env var), IntakeIndexEmptyError
+    (rc7 family) on a configured index that cannot serve unless
+    allow_empty is passed, and IntakeLedgerError (rc9 family) when the
+    ledger leg refuses.
     """
     _validate_card(task_card)
     if not isinstance(top_n, int) or isinstance(top_n, bool) or top_n < 1:
         raise IntakeUsageError("top_n must be an int >= 1, got %r" % (top_n,))
+    if not isinstance(allow_empty, bool):
+        raise IntakeUsageError("allow_empty must be a boolean, got %r"
+                               % (allow_empty,))
     index_path = resolve_index(index_path)
+    if index_path is None:
+        raise IntakeUsageError(
+            "no corpus index configured: pass --index or set %s (there is "
+            "no built-in default; the machine-pinned absolute default was "
+            "removed at fullrepair-20261213)" % ENV_INDEX)
     records, routing, index_ref, gap = load_index(index_path)
+    if gap is not None and not allow_empty:
+        raise IntakeIndexEmptyError(
+            "corpus index unusable (%s): %s; pass --allow-empty (CLI) or "
+            "allow_empty=true (run/HOOK context) to emit the SKIP-GAP "
+            "artifact explicitly" % (gap["kind"], gap["reason"]), gap=gap)
     text = task_text(task_card)
     tokens = task_tokens(text)
     artifact_types = (task_card.get("artifact_types")
@@ -651,17 +713,18 @@ def run(context):
     """Script-plugin protocol adapter (rwf-plugins/1, sibling registry.py).
 
     context is a JSON-able dict: {"task_card": {...}} required, optional
-    {"index": path, "ledger": path, "top": int}.  Returns the new stage
+    {"index", "ledger", "top", "allow_empty"}.  Returns the new stage
     context: the input context extended with the intake result fields
     (zeroth_step_block / channel / ledger_row_id).  Raises IntakeUsageError
     on a bad context (the registry reports it as the loud PL-R red naming
-    this plugin and the slot) and IntakeLedgerError when the ledger leg
-    refuses (rc9 family).
+    this plugin and the slot), IntakeIndexEmptyError (rc7 family) on an
+    unusable index unless allow_empty is set, and IntakeLedgerError when
+    the ledger leg refuses (rc9 family).
     """
     if not isinstance(context, dict):
         raise IntakeUsageError("run(context) requires a JSON-able dict "
                                "context, got %s" % type(context).__name__)
-    known = ("task_card", "index", "ledger", "top")
+    known = ("task_card", "index", "ledger", "top", "allow_empty")
     unknown = sorted(k for k in context if k not in known)
     if unknown:
         raise IntakeUsageError(
@@ -676,10 +739,61 @@ def run(context):
     if top is None:
         top = 6
     result = intake(task_card, index_path=context.get("index"),
-                    ledger_path=context.get("ledger"), top_n=top)
+                    ledger_path=context.get("ledger"), top_n=top,
+                    allow_empty=bool(context.get("allow_empty")))
     merged = dict(context)
     merged.update(result)
     return merged
+
+
+def HOOK(ctx):
+    """Runner hook protocol (engine/rwf_run.py _run_hooks contract).
+
+    Never raises: a red verdict is a value the engine turns into its
+    RW-C7-HOOK-RED red line.  Two shapes:
+
+    - the runner's before_intake stage-8a ctx (engine/rwf_run.py:1056-1070)
+      carries no task card yet -- the hook is the honest no-op there
+      (the builtin intake-note precedent: "nothing to do"), so the dual
+      protocol door resolves callable-HOOK instead of dying at
+      RW-E-HOOK-SHAPE;
+    - a ctx carrying {"task_card": {...}} (a driver that stages the card
+      into the hook) gets the real intake: verdict ok with the block
+      status + row id, red on an unusable index (rc7 family) unless
+      ctx["allow_empty"], red on a bad card (rc2 family note), red when
+      the ledger leg refuses (rc9 family note).
+    """
+    if not isinstance(ctx, dict):
+        return {"verdict": "red",
+                "note": "HOOK requires a dict ctx, got %s"
+                        % type(ctx).__name__}
+    card = ctx.get("task_card")
+    if card is None:
+        return {"verdict": "ok",
+                "note": "before_intake: no task_card in ctx; intake "
+                        "deferred to the engine intake face (hook door "
+                        "no-op)"}
+    top = ctx.get("top")
+    if top is None:
+        top = 6
+    try:
+        result = intake(card, index_path=ctx.get("index"),
+                        ledger_path=ctx.get("ledger"), top_n=top,
+                        allow_empty=bool(ctx.get("allow_empty")))
+    except IntakeIndexEmptyError as exc:
+        return {"verdict": "red",
+                "note": "task_intake empty-index (rc7): %s" % exc}
+    except IntakeUsageError as exc:
+        return {"verdict": "red", "note": "task_intake usage (rc2): %s" % exc}
+    except IntakeLedgerError as exc:
+        return {"verdict": "red",
+                "note": "task_intake ledger (rc9): %s" % exc}
+    block = result["zeroth_step_block"]
+    note = "task_intake %s task_id=%s ledger_row_id=%s" % (
+        block["status"], card.get("task_id"), result["ledger_row_id"])
+    if block["status"] != "GREEN":
+        note = "BELL " + note
+    return {"verdict": "ok", "note": note}
 
 
 def _cmd_intake(args):
@@ -692,10 +806,13 @@ def _cmd_intake(args):
         return RC_USAGE
     try:
         result = intake(card, index_path=args.index, ledger_path=args.ledger,
-                        top_n=args.top)
+                        top_n=args.top, allow_empty=args.allow_empty)
     except IntakeUsageError as exc:
         sys.stderr.write("FAULT task_intake: %s\n" % exc)
         return RC_USAGE
+    except IntakeIndexEmptyError as exc:
+        sys.stderr.write("FAULT task_intake: %s\n" % exc)
+        return RC_EMPTY
     except IntakeLedgerError as exc:
         sys.stderr.write("FAULT task_intake: %s\n" % exc)
         return RC_LEDGER
@@ -704,6 +821,12 @@ def _cmd_intake(args):
     # as \uXXXX escapes; consumers decode the JSON, not the console).
     print(json.dumps(result, ensure_ascii=True, sort_keys=True, indent=2))
     block = result["zeroth_step_block"]
+    if block["status"] != "GREEN":
+        # Bell line (fullrepair-20261213): the explicit --allow-empty path is
+        # loud -- the BELL line names the skip before the summary line.
+        reason = (block["gaps"][0]["reason"] if block["gaps"]
+                  else "index unusable")
+        print("BELL intake status=%s :: %s" % (block["status"], reason))
     print("INTAKE %s task_id=%s ledger_row_id=%s"
           % (block["status"], card.get("task_id"), result["ledger_row_id"]))
     return RC_OK
@@ -780,16 +903,23 @@ def run_selftest():
     results = []
     tmp = tempfile.mkdtemp(prefix="task_intake_selftest_")
     try:
-        # v00 escape consistency: the default index path resolves to the
-        # intended round-3 corpus path (environment-free string check).
-        ok00 = (DEFAULT_INDEX.endswith("round3-\u8bed\u6599\u5e93-20261212"
-                                       "/index.json")
-                and "\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf" in DEFAULT_INDEX)
-        results.append(_report("v00", "default index path escapes",
+        # v00 path-law v0.6(3): no machine-pinned default index exists; the
+        # resolution order is --index > env > None (unconfigured = usage
+        # fault naming the env var).  Environment-free check.
+        saved_env = os.environ.pop(ENV_INDEX, None)
+        try:
+            unconfigured = resolve_index(None)
+            ok00 = (unconfigured is None
+                    and ENV_INDEX == "ROCWASH_TASK_INTAKE_INDEX"
+                    and "DEFAULT_INDEX" not in globals())
+        finally:
+            if saved_env is not None:
+                os.environ[ENV_INDEX] = saved_env
+        results.append(_report("v00", "no machine-pinned default index",
                                ok00,
-                               "D:/.../\u4efb\u52a1\u534f\u8c03\u7cfb\u7edf/"
-                               "round3-\u8bed\u6599\u5e93-20261212/index.json",
-                               [DEFAULT_INDEX]))
+                               "resolve_index(None)=None (env unset); "
+                               "DEFAULT_INDEX removed",
+                               [str(unconfigured), ENV_INDEX]))
 
         fixture_path = os.path.join(tmp, "fixture_index.json")
         with open(fixture_path, "w", encoding="utf-8") as handle:
@@ -832,38 +962,89 @@ def run_selftest():
                                 str(len(result["channel"]["exceptions"])),
                                 result["ledger_row_id"]]))
 
-        # v02 index missing -> SKIP-GAP + gap row + route carries the GAP.
+        # v02 empty-index fault (fullrepair-20261213): a configured but
+        # absent index refuses loud (rc7 family) BEFORE any ledger row
+        # lands -- the refusal cannot poison the route record.
+        absent_path = os.path.join(tmp, "absent.json")
         ledger2 = os.path.join(tmp, "ledger2.jsonl")
-        result2 = intake(card, index_path=os.path.join(tmp, "absent.json"),
-                         ledger_path=ledger2)
+        try:
+            intake(card, index_path=absent_path, ledger_path=ledger2)
+            fault2, msg2 = False, "no fault raised"
+        except IntakeIndexEmptyError as exc:
+            fault2 = (exc.rc == RC_EMPTY
+                      and "--allow-empty" in str(exc)
+                      and "allow_empty" in str(exc))
+            msg2 = str(exc)
+        results.append(_report(
+            "v02", "absent index -> rc7 empty-index fault, no ledger row",
+            fault2 and not os.path.exists(ledger2),
+            "IntakeIndexEmptyError rc=7 naming the flag; ledger untouched",
+            [msg2, "ledger_exists=%s" % os.path.exists(ledger2)]))
+
+        # v02b the sanctioned green path: allow_empty=True emits the
+        # SKIP-GAP value + GAP row + ledger row with the GAP route suffix.
+        result2 = intake(card, index_path=absent_path, ledger_path=ledger2,
+                         allow_empty=True)
         block2 = result2["zeroth_step_block"]
-        ok02 = (block2["status"] == "SKIP-GAP"
-                and block2["gaps"][0]["gap_id"] ==
-                "GAP-[ROUND3]-INTAKE-INDEX"
-                and block2["gaps"][0]["kind"] == "index-missing"
-                and result2["channel"]["mode"] == "workflow"
-                and block2["index_ref"] is None)
         rows2 = __import__("task_ledger").read_ledger(ledger2)
-        ok02 = ok02 and len(rows2) == 1 and \
-            rows2[0]["route"].endswith(SKIP_ROUTE_SUFFIX)
-        results.append(_report("v02", "index missing -> SKIP-GAP", ok02,
-                               "SKIP-GAP + GAP row + route suffix",
+        ok02b = (block2["status"] == "SKIP-GAP"
+                 and block2["gaps"][0]["gap_id"] == INDEX_GAP_ID
+                 and block2["gaps"][0]["kind"] == "index-missing"
+                 and result2["channel"]["mode"] == "workflow"
+                 and block2["index_ref"] is None
+                 and len(rows2) == 1
+                 and rows2[0]["route"].endswith(SKIP_ROUTE_SUFFIX))
+        results.append(_report("v02b", "allow_empty -> SKIP-GAP + GAP row + "
+                               "route suffix", ok02b,
+                               "SKIP-GAP + GAP-[ROUND3]-INTAKE-INDEX + "
+                               "route suffix",
                                [block2["status"],
                                 block2["gaps"][0]["kind"],
                                 rows2[0]["route"] if rows2 else "no-row"]))
 
-        # v03 corrupt index bytes -> SKIP-GAP with parse reason.
+        # v03 corrupt index bytes: the refusal names the parse reason; the
+        # explicit flag still yields the SKIP-GAP value (never silent).
         corrupt = os.path.join(tmp, "corrupt.json")
         with open(corrupt, "w", encoding="utf-8") as handle:
             handle.write("{not json")
+        try:
+            intake(card, index_path=corrupt,
+                   ledger_path=os.path.join(tmp, "ledger3.jsonl"))
+            fault3 = "no fault raised"
+        except IntakeIndexEmptyError as exc:
+            fault3 = str(exc)
         result3 = intake(card, index_path=corrupt,
-                         ledger_path=os.path.join(tmp, "ledger3.jsonl"))
+                         ledger_path=os.path.join(tmp, "ledger3.jsonl"),
+                         allow_empty=True)
         kind3 = result3["zeroth_step_block"]["gaps"][0]["kind"]
-        results.append(_report("v03", "corrupt index -> SKIP-GAP",
-                               kind3 == "index-unreadable"
-                               and result3["zeroth_step_block"]["status"] ==
-                               "SKIP-GAP",
-                               "index-unreadable", [kind3]))
+        results.append(_report(
+            "v03", "corrupt index -> rc7 refusal, then SKIP-GAP behind "
+            "the flag",
+            "index-unreadable" in fault3
+            and kind3 == "index-unreadable"
+            and result3["zeroth_step_block"]["status"] == "SKIP-GAP",
+            "index-unreadable on both paths",
+            [fault3[:80], kind3]))
+
+        # v03b unconfigured index (no --index, env unset): usage fault
+        # (rc2 family) naming the env var (path-law v0.6(3) form).
+        saved_env = os.environ.pop(ENV_INDEX, None)
+        try:
+            try:
+                intake(card, index_path=None,
+                       ledger_path=os.path.join(tmp, "ledger3b.jsonl"))
+                fault3b, msg3b = False, "no fault raised"
+            except IntakeUsageError as exc:
+                fault3b, msg3b = True, str(exc)
+        finally:
+            if saved_env is not None:
+                os.environ[ENV_INDEX] = saved_env
+        results.append(_report(
+            "v03b", "unconfigured index -> usage fault naming the env var",
+            fault3b and ENV_INDEX in msg3b
+            and not os.path.exists(os.path.join(tmp, "ledger3b.jsonl")),
+            "IntakeUsageError naming ROCWASH_TASK_INTAKE_INDEX",
+            [msg3b]))
 
         # v04 card shape faults, each named at its field.
         faults = []
@@ -1011,10 +1192,11 @@ def run_selftest():
             [str(len(result2["channel"]["exceptions"]))]))
 
         # v11 real-index smoke (environment-gated): with the round-3 corpus
-        # present, the real intake must be GREEN and family coverage must
-        # hold over the 8 real constraint atoms; reported SKIP when absent.
+        # configured (env ROCWASH_TASK_INTAKE_INDEX) and present, the real
+        # intake must be GREEN and family coverage must hold over the 8
+        # real constraint atoms; reported SKIP when unconfigured/absent.
         real_index = resolve_index(None)
-        if os.path.isfile(real_index):
+        if real_index and os.path.isfile(real_index):
             ledger11 = os.path.join(tmp, "ledger11.jsonl")
             r11 = intake(card, index_path=real_index, ledger_path=ledger11)
             b11 = r11["zeroth_step_block"]
@@ -1036,7 +1218,7 @@ def run_selftest():
         else:
             results.append(_report(
                 "v11", "real round-3 corpus intake",
-                True, "SKIP: index absent on this machine",
+                True, "SKIP: index unconfigured or absent on this machine",
                 ["index not present: %s" % real_index]))
 
         # v12 artifact_types filter: requesting only C drops the A-only
@@ -1076,6 +1258,59 @@ def run_selftest():
             "entries=[task_intake.py], trace source=script, block+row in ctx",
             [str(entries), str(trace0.get("source")),
              str(stage.context.get("ledger_row_id")), str(len(rows13))]))
+
+        # v14 HOOK face (engine/rwf_run.py _run_hooks contract): the
+        # runner's stage-8a ctx (no task card) is the honest no-op (ok);
+        # a ctx carrying the card runs the real intake (ok, row lands);
+        # an unusable index is a red verdict naming rc7 unless
+        # allow_empty; a non-dict ctx is a red value.  Never raises.
+        hook_a = HOOK({"engine_dir": "x"})
+        ledger14 = os.path.join(tmp, "ledger14.jsonl")
+        hook_b = HOOK({"task_card": card, "index": fixture_path,
+                       "ledger": ledger14})
+        hook_c = HOOK({"task_card": card, "index": absent_path})
+        hook_d = HOOK({"task_card": card, "index": absent_path,
+                       "allow_empty": True})
+        rows14 = task_ledger.read_ledger(ledger14)
+        hook_e = HOOK(None)
+        ok14 = (hook_a["verdict"] == "ok"
+                and "no task_card" in hook_a["note"]
+                and hook_b["verdict"] == "ok"
+                and "GREEN" in hook_b["note"]
+                and len(rows14) == 1
+                and hook_c["verdict"] == "red"
+                and "rc7" in hook_c["note"]
+                and hook_d["verdict"] == "ok"
+                and hook_d["note"].startswith("BELL ")
+                and "SKIP-GAP" in hook_d["note"]
+                and hook_e["verdict"] == "red")
+        results.append(_report(
+            "v14", "HOOK face: stage-8a no-op, green, rc7 red, BELL ok",
+            ok14,
+            "ok(no task_card), ok+row, red rc7, ok BELL SKIP-GAP, "
+            "non-dict->red",
+            [str(hook_a), str(hook_b), str(hook_c), str(hook_d),
+             str(hook_e)]))
+
+        # v15 dual protocol door: loaded exactly the way the runner loads
+        # a script plugin (importlib from the file path), the module must
+        # expose BOTH callable doors -- run (registry protocol) and HOOK
+        # (runner hook door, engine/rwf_run.py:501 getattr).  Before
+        # fullrepair-20261213 this file died at RW-E-HOOK-SHAPE through
+        # the hook door.
+        import importlib.util
+        spec15 = importlib.util.spec_from_file_location(
+            "task_intake_dualprobe", os.path.abspath(__file__))
+        mod15 = importlib.util.module_from_spec(spec15)
+        spec15.loader.exec_module(mod15)
+        doors = [name for name in ("run", "HOOK")
+                 if callable(getattr(mod15, name, None))]
+        ok15 = doors == ["run", "HOOK"]
+        results.append(_report(
+            "v15", "dual protocol doors (run + HOOK)", ok15,
+            "both getattr doors callable (runner HOOK shape)",
+            [str(doors)]))
+        sys.modules.pop("task_intake_dualprobe", None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1096,8 +1331,14 @@ def main(argv=None):
     p_intake = sub.add_parser("intake", help="intake one JSON task card")
     p_intake.add_argument("task_card", help="path to the task card JSON file")
     p_intake.add_argument("--index", default=None,
-                          help="unified corpus index (default: env %s, then "
-                               "the built-in round-3 corpus path)" % ENV_INDEX)
+                          help="unified corpus index (default: env %s; "
+                               "unset env with no flag is a usage fault "
+                               "naming it)" % ENV_INDEX)
+    p_intake.add_argument("--allow-empty", action="store_true",
+                          help="explicitly allow the SKIP-GAP artifact when "
+                               "the index cannot serve (default is the rc-7 "
+                               "empty-index fault; the green path prints a "
+                               "BELL line)")
     p_intake.add_argument("--ledger", default=None,
                           help="task ledger JSONL (default: the task_ledger "
                                "face default, <cwd>/docs/task-ledger.jsonl)")

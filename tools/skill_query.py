@@ -20,8 +20,12 @@ is resolved from this file's own location, so any checkout (hosted CI
 included) finds the committed manifests. A manifest carries PATHS and
 anchors, never SKILL.md body content: the source SKILL.md is located via
 the manifest ``file`` field (alias ``source_path`` accepted), resolved
-repo-relative against the committed copies under docs/skill-sources/,
-and read at serve time. Two on-disk shapes are
+repo-root FIRST (realpath of this file's own location) with a single
+cwd fallback try, against the committed copies under docs/skill-sources/,
+and read at serve time. A total miss raises typed SOURCE-MISSING;
+absolute pins pass through realpath-normalized, so a dangling absolute
+pin (legacy desktop form) fails SOURCE-MISSING exactly like a dangling
+relative one -- never a silently-empty serve. Two on-disk shapes are
 normalized: flat (skill fields at top level) and envelope
 (fields under a ``skill`` key; observed: coq-toy-replacement.json).
 The manifest pins ``md5`` of the source file; md5 is recomputed from disk
@@ -41,6 +45,8 @@ Caps (decision.json ``caps``; compose by multiplication, never clamp):
   max hits per query 8; max preview lines per hit 8 (``--lines``, default
   8); max response body lines 64 = 8x8 exactly; max batch queries 8.
   Over-cap requests fail typed CAP-EXCEEDED, never a silent clamp.
+  ``--lines`` values < 1 are a typed USAGE-FAULT (rc 2): a 0/negative cap
+  would slice the preview to nothing or from the tail silently.
   Mode ``section-fetch`` (q names a section id) returns the whole section
   verbatim; the line cap applies to the ``symptom-search`` preview only.
 
@@ -50,7 +56,9 @@ Fail-loud typed errors and exit codes
   3  SKILL-ID-UNKNOWN   unknown skill id; never silent family-wide fallback
   4  MANIFEST-STALE     source md5 != manifest md5; never served
   5  MANIFEST-MISSING   named skill has no manifest file; result lists
-                        what exists + GAP (honest fallback per ticket law)
+                        what exists + GAP (honest fallback per ticket law);
+                        SOURCE-MISSING / SOURCE-UNREADABLE (source file pin
+                        unresolved / unreadable) exit under the same code 5
   6  CAP-EXCEEDED       over-cap request, typed
   7  MANIFEST-DIR-MISSING  manifest root absent
   8  SELFTEST-FAIL      at least one selftest vector failed
@@ -88,11 +96,13 @@ import re
 import sys
 import tempfile
 
-# Repo-relative: resolved from this file's own location so any checkout (hosted
-# CI included) finds the committed manifests; the dev-machine absolute path was
-# a hosted-environment landmine (MANIFEST-DIR-MISSING -> selftest rc1).
+# Repo-relative: resolved from this file's own location (realpath, not
+# abspath: a symlinked checkout would otherwise keep the alias path and
+# miss the committed tree) so any checkout (hosted CI included) finds the
+# committed manifests; the dev-machine absolute path was a
+# hosted-environment landmine (MANIFEST-DIR-MISSING -> selftest rc1).
 _REPO_ROOT = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), os.pardir))
+    os.path.dirname(os.path.realpath(__file__)), os.pardir))
 MANIFEST_DIR_DEFAULT = os.path.join(_REPO_ROOT, "docs", "skill-manifests")
 EXPECTED_ROSTER = 13          # decision.json manifest_format canonical draft:
                               # "13 skills / 175 sections" (count drift = honest FAIL)
@@ -145,17 +155,31 @@ def normalize_manifest(raw, path):
 def source_path_of(block):
     """Locate the SKILL.md path: manifest ``file`` field, ``source_path`` alias.
 
-    Manifests pin repo-relative paths (docs/skill-sources/<id>/SKILL.md) so
-    any checkout -- hosted CI included -- reads its committed copies: a
-    relative path that misses from the current working directory is retried
-    against the repo root derived from this file's own location
-    (cwd-independent, same technique as MANIFEST_DIR_DEFAULT). Absolute
-    paths pass through unchanged (legacy desktop pins keep working).
+    Resolution order: repo-root FIRST, cwd fallback. Manifests pin
+    repo-relative paths (docs/skill-sources/<id>/SKILL.md) so any checkout
+    -- hosted CI included -- reads its committed copies: a relative path is
+    resolved against the repo root derived from this file's own location
+    (realpath: survives symlinked checkouts, same technique as
+    MANIFEST_DIR_DEFAULT); only if that candidate misses on disk does the
+    current working directory get one fallback try. A total miss returns
+    the repo-root candidate so ServeCache raises typed SOURCE-MISSING with
+    a cwd-independent detail (fail-loud, never a silent cwd-dependent
+    serve). Absolute pins pass through realpath-normalized (legacy desktop
+    pins keep working; a dangling absolute pin fails SOURCE-MISSING exactly
+    like a dangling relative one -- never silently zero-vector).
     """
     path = block.get("file") or block.get("source_path")
-    if not path or os.path.isabs(path) or os.path.isfile(path):
+    if not path:
         return path
-    return os.path.normpath(os.path.join(_REPO_ROOT, path))
+    if os.path.isabs(path):
+        return os.path.realpath(path)
+    rooted = os.path.realpath(os.path.join(_REPO_ROOT, path))
+    if os.path.isfile(rooted):
+        return rooted
+    cwd_try = os.path.realpath(os.path.join(os.getcwd(), path))
+    if os.path.isfile(cwd_try):
+        return cwd_try
+    return rooted
 
 
 def load_manifests(manifest_dir):
@@ -235,8 +259,34 @@ _CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
 _ASCII_WORD = re.compile(r"[a-z0-9_][a-z0-9_\-.]*")
 
 
+BIGRAM_SCALE = 0.25       # bigram contribution weight: secondary signal.
+
+
 def _tokens(q):
-    return [t for t in q.casefold().split() if t]
+    """Weighted token list [(token, scale)]: whitespace tokens at scale 1.0,
+    plus character bigrams of every CJK run at BIGRAM_SCALE.
+
+    The curated Chinese query_examples are single space-free sentences; as
+    one whitespace token each, _token_score's whole-token >=0.5 char-
+    coverage test over one layer misses sections whose layers answer the
+    query in different phrases (V2 full-bite failures: deep-mining#0/#3,
+    paper-sop#0/#1/#2, wf-dispatch#2 zero hits).  Bigrams restore
+    phrase-level matching: a bigram scores only when BOTH of its chars are
+    present in the layer text (the same presence rule, finer grained), so
+    a match is never fabricated.  The whole-token coverage signal keeps
+    scale 1.0 and stays the primary ranking face (the ci-sop curated
+    expects are ranked-shaped on it); bigrams enter discounted so they
+    lift content-matching sections without crowding the primary order.
+    Deterministic order: whitespace tokens first, then bigrams per run.
+    """
+    toks = [t for t in q.casefold().split() if t]
+    out = [(t, 1.0) for t in toks]
+    for t in toks:
+        for run in _CJK_RUN.findall(t):
+            if len(run) >= 2:
+                out.extend((run[i:i + 2], BIGRAM_SCALE)
+                           for i in range(len(run) - 1))
+    return out
 
 
 def _section_layers(sec):
@@ -275,17 +325,18 @@ def _token_score(tok, layers):
 
 
 def score_section(sec, tokens):
-    """Sum of per-token best-layer scores; 0 when no token lands.
-    Empty-symptom rows (mirror/admin) never score - demotion rule."""
+    """Sum of per-token best-layer scores (tokens are (text, scale) pairs,
+    the scale discounting secondary bigram contributions); 0 when no token
+    lands.  Empty-symptom rows (mirror/admin) never score - demotion rule."""
     if not sec.get("symptoms"):
         return 0
     layers = _section_layers(sec)
     total, landed = 0.0, 0
-    for tok in tokens:
+    for tok, scale in tokens:
         sc = _token_score(tok, layers)
         if sc > 0:
             landed += 1
-            total += sc
+            total += sc * scale
     return total if landed else 0
 
 
@@ -388,6 +439,15 @@ def fetch_hit_result(cache, by_id, order, sid, sec, lines_cap, fetch_all):
 
 def run_query(by_id, order, gaps, cache, skill_id, q, lines_cap):
     """Dispatch one query: section-fetch by id, else symptom search."""
+    if lines_cap is not None and lines_cap < 1:
+        # 0/negative would slice the preview to nothing / from the tail
+        # silently (body[:0] == [] / body[:-2] drops tail lines) - typed
+        # USAGE-FAULT, never a silent short serve.
+        raise TypedFault(
+            "USAGE-FAULT", EXIT_USAGE,
+            {"lines_requested": lines_cap,
+             "detail": "lines must be >= 1; 0/negative caps slice the "
+                       "preview silently and are refused"})
     if lines_cap is not None and lines_cap > MAX_LINES_PER_HIT:
         raise TypedFault(
             "CAP-EXCEEDED", EXIT_CAP_EXCEEDED,
@@ -520,7 +580,11 @@ _md5_cache_patch(ServeCache)
 # ---------------------------------------------------------------- selftest
 
 def _check(name, ok, detail=""):
-    print("PASS %s%s" % (name, (" :: %s" % detail) if detail else ""))
+    # Label follows the verdict (a failing vector printed as "PASS name ::
+    # detail" contradicted its own detail face; verdict line and rc were
+    # correct, the per-vector label was not).
+    print("%s %s%s" % ("PASS" if ok else "FAIL", name,
+                       (" :: %s" % detail) if detail else ""))
     return ok
 
 
@@ -529,20 +593,31 @@ def run_selftest(manifest_dir):
 
     V1  roster: manifests parse = expected 13, per-skill sections >= 1,
         anchors within source bounds, md5 bites disk at read time.
-    V2  per-skill curated query: every manifest's query_examples[0] must
-        land >= 1 expected section (decision.json: zero hits = red).
+    V2  per-skill curated query: EVERY query_example (not just [0]) must
+        land ALL its expected sections, want ⊆ got (full bite; the old
+        half-bite law let uncured curated examples pass).
     V3  verbatim fidelity: section-fetch body == exact source line slice;
         anchors == manifest bounds; md5 read-time == manifest pin.
     V4  empty-symptom demotion: a title token of an empty-symptom section
         never surfaces that section in symptom-search hits.
     V5  fail-loud: unknown id / NOT_FOUND honesty / CAP-EXCEEDED on
-        lines > 8 and on batch > 8.
+        lines > 8 and on batch > 8 / USAGE-FAULT on lines < 1.
     V6  missing-manifest honest form: temp dir with one manifest ->
         named-missing skill = typed fault listing what exists + GAP;
         empty dir list = found 0 + GAP rows, zero fabricated rows.
-    V7  stale manifest: corrupted md5 copy in temp dir = MANIFEST-STALE,
-        never served.
+    V7  stale manifest: md5-corrupted copy of EVERY loaded skill (all 13
+        polled, not a sample) = MANIFEST-STALE, never served.
     V8  batch dedup union: two queries hitting one section -> union size 1.
+    V9  SOURCE-MISSING fail-loud: relative file pin missing both the repo
+        root and the cwd -> typed SOURCE-MISSING with the repo-rooted
+        candidate in the detail.
+    V10 absolute pin: dangling absolute pin = SOURCE-MISSING (never a
+        silent pass); absolute pin at a real byte copy serves with the
+        read-time md5 bite intact.
+    V11 frozen-head S anchors: every docs/frozen-head-v2.md S row names a
+        loaded skill exactly once, pins in-bounds lines (single pins
+        non-blank), and the Keys line pins the repo-relative source root
+        docs/skill-sources/<id>/SKILL.md.
     """
     ok_all = True
     cache = ServeCache()
@@ -566,20 +641,25 @@ def run_selftest(manifest_dir):
     v1b = _check("V1 anchors-in-bounds", not bad_anchors, str(bad_anchors[:3]))
     ok_all &= v1b
 
-    # V2 per-skill curated query vector (>=1 expect hit, zero hits = red)
+    # V2 per-skill curated query vectors, FULL bite: EVERY query_example
+    # (not just [0]) must retrieve ALL its expected sections, want ⊆ got
+    # (the pre-fullrepair law tested only qex[0] with half-bite
+    # got ∩ want ≠ ∅ and let uncured curated examples pass; zero hits =
+    # red; extra hits beyond want are honest noise, not a fault).
     for sid in order:
         qex = by_id[sid].get("query_examples") or []
         if not qex:
             ok_all &= _check("V2 %s" % sid, False, "no query_examples in manifest")
             continue
-        exp = qex[0]
-        res = run_query(by_id, order, gaps, ServeCache(), sid, exp["q"], None)
-        got = {h["section_id"] for h in res["hits"]}
-        want = set(exp.get("expect") or [])
-        hit_ok = bool(got & want) if want else bool(got)
-        ok_all &= _check("V2 %s" % sid, hit_ok,
-                         "q=%r got=%s want=%s" % (exp["q"], sorted(got)[:4],
-                                                  sorted(want)[:4]))
+        for qi, exp in enumerate(qex):
+            res = run_query(by_id, order, gaps, ServeCache(), sid, exp["q"], None)
+            got = {h["section_id"] for h in res["hits"]}
+            want = set(exp.get("expect") or [])
+            hit_ok = want.issubset(got) if want else bool(got)
+            ok_all &= _check("V2 %s#%d" % (sid, qi), hit_ok,
+                             "q=%r got=%s want-miss=%s" % (exp["q"],
+                                                           sorted(got)[:4],
+                                                           sorted(want - got)[:4]))
 
     # V3 verbatim fidelity, one section per skill
     for sid in order:
@@ -666,22 +746,31 @@ def run_selftest(manifest_dir):
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # V7 stale manifest never served (corrupted md5 copy in temp dir)
+    # V7 stale manifest never served: corrupt the md5 of EVERY loaded
+    # skill's manifest copy in a temp dir and poll each one (the previous
+    # single-skill sample at order[0] let sibling stale manifests through
+    # untested).
     tmp = tempfile.mkdtemp(prefix="skill_query_stale_")
     try:
-        with open(os.path.join(manifest_dir, "%s.json" % order[0]), "rb") as fh:
-            raw = json.loads(fh.read().decode("utf-8"))
-        block, _env = normalize_manifest(raw, "mem")
-        block["md5"] = "0" * 32
-        with open(os.path.join(tmp, "%s.json" % order[0]), "w",
-                  encoding="utf-8") as fh:
-            json.dump(raw, fh)
+        for sid in order:
+            with open(os.path.join(manifest_dir, "%s.json" % sid), "rb") as fh:
+                raw = json.loads(fh.read().decode("utf-8"))
+            block, _env = normalize_manifest(raw, "mem")
+            block["md5"] = "0" * 32
+            with open(os.path.join(tmp, "%s.json" % sid), "w",
+                      encoding="utf-8") as fh:
+                json.dump(raw, fh)
         by4, order4, gaps4 = load_manifests(tmp)
-        probe_id = by4[order[0]]["sections"][0]["section_id"]
-        v7 = fault_of(lambda: run_query(by4, order4, gaps4, ServeCache(),
-                                        order[0], probe_id, None))
-        ok_all &= _check("V7 MANIFEST-STALE-never-served",
-                         v7 == "MANIFEST-STALE", str(v7))
+        stale_rows = []
+        for sid in order4:
+            probe_id = by4[sid]["sections"][0]["section_id"]
+            code = fault_of(lambda s=sid, p=probe_id: run_query(
+                by4, order4, gaps4, ServeCache(), s, p, None))
+            if code != "MANIFEST-STALE":
+                stale_rows.append((sid, code))
+        v7 = _check("V7 MANIFEST-STALE-never-served-x%d" % len(order4),
+                    not stale_rows, str(stale_rows))
+        ok_all &= v7
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -697,6 +786,146 @@ def run_selftest(manifest_dir):
           and len(ids_in_union) == len(set(ids_in_union)))
     ok_all &= _check("V8 batch-dedup-union", v8,
                      "union=%s" % (ids_in_union[:4],))
+
+    # V9 SOURCE-MISSING fail-loud: a manifest whose relative file pin
+    # misses both the repo root and the cwd raises typed SOURCE-MISSING
+    # and the detail carries the repo-rooted candidate (cwd-independent
+    # form), never a silently-empty serve.
+    tmp = tempfile.mkdtemp(prefix="skill_query_srcmiss_")
+    try:
+        with open(os.path.join(manifest_dir, "%s.json" % order[0]), "rb") as fh:
+            raw = json.loads(fh.read().decode("utf-8"))
+        block, _env = normalize_manifest(raw, "mem")
+        miss_pin = "docs/skill-sources/no-such-dir-xq72/SKILL.md"
+        block["file"] = miss_pin
+        block.pop("source_path", None)
+        with open(os.path.join(tmp, "%s.json" % order[0]), "w",
+                  encoding="utf-8") as fh:
+            json.dump(raw, fh)
+        by5, order5, gaps5 = load_manifests(tmp)
+        probe_id = by5[order[0]]["sections"][0]["section_id"]
+        v9 = None
+        try:
+            run_query(by5, order5, gaps5, ServeCache(), order[0],
+                      probe_id, None)
+        except TypedFault as fault:
+            v9 = (fault.code == "SOURCE-MISSING"
+                  and fault.detail.get("source") == os.path.realpath(
+                      os.path.join(_REPO_ROOT, miss_pin)))
+        ok_all &= _check("V9 SOURCE-MISSING-relative-miss", bool(v9),
+                         str(v9))
+    finally:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # V10 absolute pin two-face: (a) a dangling desktop-style absolute pin
+    # (the pre-90fac64 form, here derived platform-honestly from the temp
+    # dir -- no machine-pinned literal) fails typed SOURCE-MISSING, never
+    # a silent pass; (b) an absolute pin at a real byte copy of the
+    # committed source is served with the read-time md5 bite intact.
+    tmp_dang = tempfile.mkdtemp(prefix="skill_query_abspin_dang_")
+    tmp_pin = tempfile.mkdtemp(prefix="skill_query_abspin_pin_")
+    try:
+        with open(os.path.join(manifest_dir, "%s.json" % order[0]), "rb") as fh:
+            raw = json.loads(fh.read().decode("utf-8"))
+        base_block, _env = normalize_manifest(raw, "mem")
+        with open(source_path_of(base_block), "rb") as fh:
+            src_bytes = fh.read()
+        dangling = json.loads(json.dumps(raw))
+        dang_block, _e2 = normalize_manifest(dangling, "mem")
+        dang_block["file"] = os.path.join(tempfile.gettempdir(),
+                                          "skill_query_no_such_xq72",
+                                          "SKILL.md")
+        with open(os.path.join(tmp_dang, "%s.json" % order[0]), "w",
+                  encoding="utf-8") as fh:
+            json.dump(dangling, fh)
+        by6, order6, gaps6 = load_manifests(tmp_dang)
+        probe_dang = by6[order[0]]["sections"][0]["section_id"]
+        v10a = fault_of(lambda: run_query(by6, order6, gaps6, ServeCache(),
+                                          order[0], probe_dang, None))
+        ok_all &= _check("V10 absolute-pin-dangling-SOURCE-MISSING",
+                         v10a == "SOURCE-MISSING", str(v10a))
+        abs_copy = os.path.join(tmp_pin, "SKILL.md")
+        with open(abs_copy, "wb") as fh:
+            fh.write(src_bytes)
+        pinned = json.loads(json.dumps(raw))
+        pin_block, _e3 = normalize_manifest(pinned, "mem")
+        pin_block["file"] = abs_copy
+        with open(os.path.join(tmp_pin, "%s.json" % order[0]), "w",
+                  encoding="utf-8") as fh:
+            json.dump(pinned, fh)
+        by7, order7, gaps7 = load_manifests(tmp_pin)
+        probe_pin = by7[order[0]]["sections"][0]["section_id"]
+        res7 = run_query(by7, order7, gaps7, ServeCache(), order[0],
+                         probe_pin, None)
+        v10b = (res7["hits"]
+                and res7["hits"][0]["source_md5"] == by7[order[0]]["md5"])
+        ok_all &= _check("V10 absolute-pin-real-file-served", bool(v10b),
+                         str(res7["hits"][0]["source_md5"]) if res7["hits"]
+                         else "no hits")
+    finally:
+        import shutil
+        shutil.rmtree(tmp_dang, ignore_errors=True)
+        shutil.rmtree(tmp_pin, ignore_errors=True)
+
+    # V11 frozen-head S anchors bite the in-repo copies line-by-line:
+    # each "- S<n> <skill-id> :a,b-c:" row of the docs/frozen-head-v2.md
+    # FH2 block must (i) name a loaded skill exactly once across the 13
+    # rows, (ii) pin every line/range within the repo-local SKILL.md
+    # bounds, (iii) have every SINGLE-line pin land on a non-blank content
+    # line (range pins span blank separators by design); plus the Keys
+    # line must pin the repo-relative source root
+    # docs/skill-sources/<id>/SKILL.md (desktop absolute copies are
+    # pre-90fac64 residue, committed in-repo canonical since 90fac64).
+    fh_path = os.path.join(_REPO_ROOT, "docs", "frozen-head-v2.md")
+    fh_block = ""
+    if os.path.isfile(fh_path):
+        with open(fh_path, "rb") as fh:
+            fh_text = fh.read().decode("utf-8")
+        m = re.search(r"<!--FH2:BEGIN-->(.*?)<!--FH2:END-->", fh_text, re.S)
+        if m:
+            fh_block = m.group(1)
+    fh_bad = []
+    if not fh_block:
+        fh_bad.append("frozen-head-v2.md FH2 block missing/unreadable")
+    else:
+        rows = re.findall(r"^-\s+(S\d+)\s+([A-Za-z0-9_.\-]+)\s+"
+                          r":([0-9][0-9,\-]*):", fh_block, re.M)
+        seen = {}
+        for tag, sid2, spec in rows:
+            if sid2 not in by_id:
+                fh_bad.append("%s names unloaded skill %s" % (tag, sid2))
+                continue
+            if sid2 in seen:
+                fh_bad.append("%s duplicate S row for %s" % (tag, sid2))
+            seen[sid2] = tag
+            src = cache.source_lines(by_id[sid2])
+            for tok in spec.split(","):
+                if "-" in tok:
+                    a, b = (int(x) for x in tok.split("-"))
+                    if a < 1 or b > len(src) or a > b:
+                        fh_bad.append("%s %s range %s out of bounds "
+                                      "(len=%d)" % (tag, sid2, tok, len(src)))
+                else:
+                    ln = int(tok)
+                    if ln < 1 or ln > len(src):
+                        fh_bad.append("%s %s single pin L%d out of bounds "
+                                      "(len=%d)" % (tag, sid2, ln, len(src)))
+                    elif not src[ln - 1].strip():
+                        fh_bad.append("%s %s single pin L%d is blank"
+                                      % (tag, sid2, ln))
+        missing = [s for s in order if s not in seen]
+        if missing:
+            fh_bad.append("no S row for %s" % missing)
+        if len(rows) != EXPECTED_ROSTER:
+            fh_bad.append("S rows=%d expected %d"
+                          % (len(rows), EXPECTED_ROSTER))
+        if "skills=docs/skill-sources/<id>/SKILL.md" not in fh_block:
+            fh_bad.append("Keys line does not pin the repo-relative "
+                          "docs/skill-sources/<id>/SKILL.md")
+    v11 = _check("V11 frozen-head-S-anchors-bite-repo-copies", not fh_bad,
+                 str(fh_bad[:3]))
+    ok_all &= v11
 
     print("SELFTEST %s (manifest_dir=%s)" %
           ("PASS" if ok_all else "FAIL", manifest_dir))
@@ -760,9 +989,10 @@ def main(argv=None):
     if not args.cmd:
         ap.print_help()
         return EXIT_USAGE
-    if getattr(args, "selftest", False):
-        return 0 if run_selftest(args.manifest_dir) else EXIT_SELFTEST_FAIL
 
+    # (dead fork removed: a top-level --selftest was already caught above,
+    # and past the not-cmd guard args.cmd is always one of the four
+    # subcommands, so args.selftest could never be True here)
     try:
         if args.cmd == "selftest":
             return 0 if run_selftest(args.manifest_dir) else EXIT_SELFTEST_FAIL

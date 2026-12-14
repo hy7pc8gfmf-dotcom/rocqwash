@@ -1,0 +1,119 @@
+{
+ "seat": "E9-doc-lint",
+ "wave": "fullrepair-20261213",
+ "date": "2026-12-14",
+ "files_owned": [
+  "docs/skill-sources/cw-ci-sop/SKILL.md",
+  "docs/skill-sources/cw-dispatch-protocol/SKILL.md",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md",
+  "docs/skill-manifests/cw-ci-sop.json",
+  "docs/skill-manifests/cw-dispatch-protocol.json",
+  "docs/skill-manifests/rocqwash-net-ops.json",
+  "cw.sh"
+ ],
+ "fixed": [
+  "docs/skill-sources/cw-ci-sop/SKILL.md:23 — red_dispatch --file 幻影 ×2 修复：同行走线引注（cw-dispatch-protocol 条款 N 同步成文）移位至两个 --file 词面之后（四件与派发协议条款 N 同步成文＝cw-dispatch-protocol），逐字内容保留仅移位；幻影根因＝行内 cw-dispatch-protocol 之 ASCII 词 dispatch 命中 bare-name（cw.sh 路由 dispatch→tools/red_dispatch.py，red_dispatch --help 无 --file 逐字核实）——修后该两词面 ownerless＝doc_lint 教义内诚实 unresolved（同文件 :324 同旗标既有先例形），定向扫描 drift=0",
+  "docs/skill-sources/cw-dispatch-protocol/SKILL.md:125 — red_dispatch --file 幻影 ×2 修复：实证判例括注内自引「同席 cw-dispatch-protocol 可载而」改自指「同席本协议可载而」（本文件即该协议·语义等价），拔除旗标前误归属锚；两 --file 词面原样保留，修后 ownerless＝诚实 unresolved，定向扫描 drift=0",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md:30 — net_diag --resolve 幻影 ×1（CN 症状表 API 000 行）修复：curl --resolve 逐候选 → curl 层逐候选 resolve 直打（引注改指真实面＝curl 二进制层·registry 无 --resolve 发射方，net_diag --help 逐字核实 11 旗标无之）",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md:80 — net_diag --resolve 幻影 ×1（EN mirror §1）修复：per-candidate curl --resolve → per-candidate resolve probes at the curl layer",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md:82 — cure_applier --resolve 幻影 ×1（EN §2 dead-pin cure；行内普通英文词 cure 撞路由名 wash/cure_applier.py）修复：repin via curl --resolve per-candidate measurement → repin via per-candidate resolve measurement at the curl layer",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md:84 — probe_engine --resolve 幻影 ×2（EN §3 api 路＋律5）修复：curl --resolve per candidate → per-candidate resolve probes at the curl layer；the pick still needs curl --resolve measurement → the pick still needs per-candidate resolve measurement",
+  "docs/skill-sources/rocqwash-net-ops/SKILL.md:86 — registry_audit --resolve 幻影 ×1（EN §4；行内 tools/mcp_server.py tier-1＋audit 词撞路由）修复：candidates come from curl --resolve measurement → candidates come from per-candidate resolve measurement at the curl layer；注：CN 正本 :41/:49/:55/:62 四处同义 curl --resolve 词面未动（ownerless 未被咬·中文面保持机器检载体原样；EN 4 处由此与 CN 词面级措辞有「curl 层 resolve」代字偏差·事实保真·如实登记）",
+  "cw.sh:166-173（header）+ :426-433（usage）+ :583-586（hint）+ :721-724（case）— 四工具四位路由补齐（f53077d 判例同形纯插入 24 行）：ci-knowledge-validate→tools/ci_knowledge_validate.py、count-faces-gen→tools/count_faces_gen.py、prm-ci-knowledge→tools/prm_ci_knowledge.py、skill-query→tools/skill_query.py；usage 行旗标逐字取自各工具真实 --help；四路由 bash cw.sh <name> --selftest rc=0 ×4",
+  "cw.sh:272 — cwsh-title 派生计数面对齐：(32 tools)→(99 tools)，generator 期望 token 逐字（HEAD:264 即为 32·入波前已陈旧非本席引入；count_faces_gen verify 该面 [ok]）",
+  "docs/skill-manifests/cw-ci-sop.json — md5 重钉 4af240ec660e502b516f755f75770150→ba3adc7b7d97089b7327011cdd657121（bytes 145506→145526，hashlib 重算·外科式仅 bytes/md5 两行·git diff 4 行/文件）",
+  "docs/skill-manifests/cw-dispatch-protocol.json — md5 重钉 760ba46dcbe23ad0eefa21fa3c4e0545→c32a1a7813533c764e1db71531287819（bytes 78903→78890）",
+  "docs/skill-manifests/rocqwash-net-ops.json — md5 重钉 9c67b018879cf7e52168c808acd78c45→a5e933ebc9e2f6c24eab4e3d277db557（bytes 22049→22136）",
+  "咬合验证：python tools/skill_query.py --selftest rc=0（重钉后跑·SELFTEST PASS manifest_dir=docs/skill-manifests）"
+ ],
+ "deferred": [
+  {
+   "what": "docs/evolve-draft-cycle9-20261212.md:50 与 :54 的 --gate-ledger-dir 幻影 ×2 未修",
+   "why": "文件所有权铁律：该文件不在 E9 owns 清单（仅 docs/skill-sources/3 份＋docs/skill-manifests/＋cw.sh＋red_dispatch/net_diag/doc_lint）——越界即废单，故按铁律写入 blockers 交波主裁决。已勘明真实面与精确替换文案（见 blockers[0]）：旗标真实归属 tools/evolve.py（--help 含之，doc_lint.py 5 旗标无之），doc 行因行内先提及 doc_lint 被机械误归属——非工具缺旗标·是引注归属错面·修法=doc 行点名真实面，E9 一线无权改该文件"
+  }
+ ],
+ "battery": [
+  {
+   "cmd": "python tools/doc_lint.py --repo . --json $TEMP/doclint_after.json",
+   "rc": 1,
+   "note": "修后全量：tool_table drift=0（4 未路由全 cured）·count 5/5 ok·flag 117 ok/1 drift 文件＝docs/evolve-draft-cycle9-20261212.md L50/L54（即 blockers[0] 邻座文件项）；三份 SKILL.md 修后全 drift=0；rc1 唯一残因=所有权外阻塞项·非本席面内缺陷"
+  },
+  {
+   "cmd": "python tools/doc_lint.py --repo . --json /tmp/doclint_before.json（修前基线）",
+   "rc": 0,
+   "note": "修前 verdict 输出 tool_table drift=4 unrouted·flag drift=12（L23×2/L125×2/L30+L80+L82+L84×2+L86/L50+L54）·12 处与本工单清单一一吻合"
+  },
+  {
+   "cmd": "bash -n cw.sh",
+   "rc": 0,
+   "note": "路由插入＋title 修改＋他席并发 prm-route 行改动后的合并态均过"
+  },
+  {
+   "cmd": "bash tests/test_cw_entry.sh",
+   "rc": 0,
+   "note": "42 passed / 0 failing（与 f53077d 判例同数）"
+  },
+  {
+   "cmd": "bash cw.sh ci-knowledge-validate --selftest",
+   "rc": 0
+  },
+  {
+   "cmd": "bash cw.sh count-faces-gen --selftest",
+   "rc": 0
+  },
+  {
+   "cmd": "bash cw.sh prm-ci-knowledge --selftest",
+   "rc": 0
+  },
+  {
+   "cmd": "bash cw.sh skill-query --selftest",
+   "rc": 0
+  },
+  {
+   "cmd": "python tools/skill_query.py --selftest",
+   "rc": 0,
+   "note": "manifest md5 重钉后咬合验证 SELFTEST PASS"
+  },
+  {
+   "cmd": "python tools/count_faces_gen.py（verify 模式）",
+   "rc": 2,
+   "note": "VERIFY FAIL hard=2（README-cw.md:1/:3/:5 未决 merge markers·E8 owns 文件·HEAD 已带非本席引入）＋drift=2（README.md:320 universe 面 90/93→94/97、docs/CAPABILITY-INDEX.md:34 tree row 93→97·均 E9 所权外·系本波 tools/ 落件 93→97 未对齐）；ok=6（含本席修的 cwsh-title）；derived 行＝本席交付 E8 的新计数（见 blockers[2]）"
+  },
+  {
+   "cmd": "定向扫描（doc_lint scan_doc 三份 SKILL.md 修后复扫）",
+   "rc": 0,
+   "note": "rocqwash-net-ops drift=0（refs 12→6）·cw-ci-sop drift=0（unresolved 23→25·诚实 unresolved）·cw-dispatch-protocol drift=0（unresolved 13→15）"
+  },
+  {
+   "cmd": "【复核轮 fullrepair 重交付验证】bash -n cw.sh",
+   "rc": 0
+  },
+  {
+   "cmd": "【复核轮】bash tests/test_cw_entry.sh",
+   "rc": 0
+  },
+  {
+   "cmd": "【复核轮】python tools/skill_query.py --selftest（3 manifest pin 与现盘 md5 全 match）",
+   "rc": 0
+  },
+  {
+   "cmd": "【复核轮】bash cw.sh ci-knowledge-validate/count-faces-gen/prm-ci-knowledge/skill-query --selftest ×4",
+   "rc": 0
+  },
+  {
+   "cmd": "【复核轮】python tools/doc_lint.py --repo . --json $TEMP/doclint_final.json（当前共享盘重跑：verdict drift·drift_total=1＝唯一 docs/evolve-draft-cycle9-20261212.md L50/L54 邻座阻塞项·tool_table drift=0·count 5/5 ok·flag 117 ok）",
+   "rc": 1
+  },
+  {
+   "cmd": "【复核轮】三份 SKILL.md 行态复查（cw-ci-sop:23/dispatch:125 两 --file 词面在位=ownerless 设计形·net-ops:30 无旗标·3 manifest pin==现盘 md5）",
+   "rc": 0
+  }
+ ],
+ "blockers": [
+  "【邻座文件·交波主裁决】docs/evolve-draft-cycle9-20261212.md:50 与 :54（doc_lint drift 残余 ×2·12 处中仅此 2 处未修）：旗标 --gate-ledger-dir 真实归属＝tools/evolve.py（argparse :1475·其 --help 实发），doc 行因句中先提及 doc_lint 被机械误归属（doc_lint.py 实发仅 5 旗标·无此旗标）＝引注归属错面·非工具缺旗标。精确替换文案（点名真实面后 tier-1 可证·即 verified）：L50「recorded suite ledger unreadable (no --gate-ledger-dir given)」→「recorded suite ledger unreadable (tools/evolve.py --gate-ledger-dir not given)」；L54「suite ledger unreadable (no --gate-ledger-dir given)」→「suite ledger unreadable (tools/evolve.py --gate-ledger-dir not given)」。若波主裁可·E9 即改；若归他席·文案 turnkey 可用。改后 doc_lint 预期 rc=0 verdict consistent（其余 117 文件 flag 面已全净）",
+  "【他席并发写 cw.sh·如实登记】本席作业窗内 cw.sh 的 prm-route 四位行被并发改写（envelope-stamps 版被退回 f53077d 素版·git diff HEAD 可见±行）；合并态当前 bash -n rc=0＋t_cw_entry 42/42＋doc_lint tool_table 无 drift＝咬合未破；另 tools/mcp_server.py(-911)/prm_ledger.py(-337)/prm_route.py(-1231) 大幅在飞改动系他席面（E9 未触碰）；请波主确认写权归属与收口顺序",
+  "【README-cw.md 新计数·交 E8 对齐（E8 owns）】派生新计数＝101 routes / 99 targets（count_faces_gen --print derived：alias=2 disk_helpers=3 disk_nonu=94 disk_total=97 registry=99 roster=78 routes=101 targets=99）；对齐 token（generator --print 生成块逐字）：title（README-cw.md:1 区）「…· 97 routes over 96 tools)」→「…· 101 routes over 99 tools)」；targets 面行「**97 routes onto 95 target scripts**」→「**101 routes onto 99 target scripts**」；derivation 括注「97 = 95 target scripts + 2 alias routes」→「101 = 99 target scripts + 2 alias routes」（README-cw.md 后续衍生 prose 面同步）。另：该文件 HEAD 即带未决 merge markers（<<<<<<< HEAD / >>>>>>> f53077d·:1/:3/:5·两侧文本相同）＝poison 面·count_faces_gen 判 hand-fix·须 E8 先手工解冲突再 token-swap（a token swap must not collapse somebody's merge）",
+  "【邻座计数面在飞漂移·如实登记非 E9 面】README.md:320 universe 面（on-disk 90/93 vs 派生 94/97）与 docs/CAPABILITY-INDEX.md:34 tree row（93 vs 97）——系本波 tools/ 落件（93→97 .py）后未对齐·归该两文件 owns 席；E9 未触碰"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E9.json"
+}

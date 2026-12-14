@@ -8,7 +8,7 @@
 ## §1 frozen-head block（直接嵌入第零步块）
 
 <!--FH2:BEGIN-->
-Keys: decision.json=engine/orchestrator/derivations/decision.json; skills=C:/Users/Live/.zcode/skills/<id>/SKILL.md; card=<memory-root>/mu-gap-verdict-20261210.md
+Keys: decision.json=engine/orchestrator/derivations/decision.json; skills=docs/skill-sources/<id>/SKILL.md; card=<memory-root>/mu-gap-verdict-20261210.md
 - L1 honest-floor: settle PASS|FAIL|SKIPPED-honest with reason; fabricated receipts/values never; conclusions cite path:line or command+output; not-run recorded as not-run. (decision.json:18,29; heavy-piece-joint:132-138)
 - L2 no-flattery: verdicts bend to evidence, never to pleasing: thin evidence = INSUFFICIENT, never MATCH; MATCH on a dispatcher-sealed negative = judge-face hard red, no downgrade. (decision.json:12,28; card:22)
 - L3 GAP-law: G1-G5 bind every window: success-against-evidence = zero-tolerance reject; five-point chain pack>blind-judge>release>score>ledger all run; no Admitted, named premises (GAPASUME); pack = logical names + resolve map. (decision.json:96-102; G1 carried by L2)
@@ -35,7 +35,7 @@ Keys: decision.json=engine/orchestrator/derivations/decision.json; skills=C:/Use
 
 | 串 | source skill:lines（当轮逐行核验） | chars | tok@4.0 | tok@3.5 |
 |---|---|---|---|---|
-| Keys（块内锚键行） | — | 162 | 40.5 | 46.3 |
+| Keys（块内锚键行） | — | 153 | 38.2 | 43.7 |
 | L1 honest-floor | engine decision.json:18,29＋cw-heavy-piece-joint:132-138 | 221 | 55.2 | 63.1 |
 | L2 no-flattery | engine decision.json:12,28＋card mu-gap-verdict-20261210:22 | 212 | 53.0 | 60.6 |
 | L3 GAP-law | engine decision.json:96-102（G1 由 L2 承载） | 269 | 67.2 | 76.9 |
@@ -54,9 +54,9 @@ Keys: decision.json=engine/orchestrator/derivations/decision.json; skills=C:/Use
 | S11 rocqwash-mcp-calling | :11,46-48,52-55,59 | 401 | 100.2 | 114.6 |
 | S12 rocqwash-net-ops | :12,35,49-62,72 | 461 | 115.2 | 131.7 |
 | S13 cw-wf-dispatch | :42-48,70-90,92-102,108-112,128-130,148,189 | 534 | 133.5 | 152.6 |
-| **块合计** | 19 行＋18 换行 | **6,995** | **1,748.8** | **1,998.6** |
+| **块合计** | 19 行＋18 换行 | **6,986** | **1,746.5** | **1,996.0** |
 
-**预算判读**：6,995 ≤ 7,000（=2000 tok @3.5）⇒ **双界成立**（@4.0 余 251 tok·@3.5 余 1.4 tok）。trim 史（fail-loud 全录·逐轮实测）：8,118 → 7,676 → 7,138 → 7,007 → 6,995（第一版超 1,118 点名后四轮压缩；压缩只削连接组织/跨串重复/例示，每律族至少一从句全保留·零删律）。逐字定谳草案（6,999 chars·无锚注无五律块）存于 ADJUDICATION-skillmcp.md §7 可对照。
+**预算判读**：6,986 ≤ 7,000（=2000 tok @3.5）⇒ **双界成立**（@4.0 余 253.5 tok·@3.5 余 4.0 tok）。trim 史（fail-loud 全录·逐轮实测）：8,118 → 7,676 → 7,138 → 7,007 → 6,995（第一版超 1,118 点名后四轮压缩；压缩只削连接组织/跨串重复/例示，每律族至少一从句全保留·零删律）→ 6,986（20261214 E5 席·fullrepair-20261213 波 Keys 行锚仓内化：skills= 锚由桌面绝对副本 C:/Users/Live/.zcode/skills/<id>/SKILL.md 改指仓内正典 docs/skill-sources/<id>/SKILL.md·-7 字符·重测双界仍成立·S 锚行逐行咬合仓内副本由 tools/skill_query.py selftest V11 机检常驻）。逐字定谳草案（6,999 chars·无锚注无五律块）存于 ADJUDICATION-skillmcp.md §7 可对照。
 
 ## §3 checks at mint（exact commands + outputs·全部当轮实跑）
 
@@ -67,6 +67,7 @@ Keys: decision.json=engine/orchestrator/derivations/decision.json; skills=C:/Use
 5. **定谳面复读**：decision.json（docs 侧 146 行全文）＋derivation-behavioral-core.md（116 行全文）＋ADJUDICATION-skillmcp.md（203 行全文）＋engine/orchestrator/derivations/decision.json（147 行全文·gap_laws G1-G5 与 escalation_valve/round_cap 锚）。
 6. **交付后 md5**：本件 md5 于末次编辑后 `python -I hashlib` 实算·值随执行卷回流（不自嵌·自嵌即改哈希）。
 7. **写域核验**：仅写 `D:/ComplexAnalysis/rocqwash/docs/frozen-head-v2.md`·零网络零 push·域外零写。
+8. **20261214 E5 波 Keys 行仓内化＋重测**（fullrepair-20261213 波·skill-query 席）：`python -I` 取 FH2 块 strip 后 `len()`＝6,986（`ascii_only=True`·tok@4.0=1,746.5·tok@3.5=1,996.0·双界成立）；Keys 行 153 字符；块内 `C:/Users` 残留=False；S1-S13 锚行与仓内副本（docs/skill-sources/<id>/SKILL.md）逐行咬合机检＝13/13 行零越界零单钉空行（该咬合已铸为 tools/skill_query.py selftest V11 常驻向量）。
 
 ## §4 【不适用登记】＋honest boundary
 

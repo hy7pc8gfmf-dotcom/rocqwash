@@ -1,8 +1,8 @@
 {
   "skill_id": "cw-dispatch-protocol",
   "file": "docs/skill-sources/cw-dispatch-protocol/SKILL.md",
-  "bytes": 78903,
-  "md5": "760ba46dcbe23ad0eefa21fa3c4e0545",
+  "bytes": 78890,
+  "md5": "c32a1a7813533c764e1db71531287819",
   "header_lines": [1, 14],
   "casting": "curated-complete",
   "behavioral_lines": [

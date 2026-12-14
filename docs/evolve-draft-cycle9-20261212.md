@@ -47,11 +47,11 @@ executed, and the engine wrote nothing outside its explicit output paths.
 
 ## Candidate 1 - gate-repair (rank 1, score 10.0000)
 
-- **Goal** - Repair the adverse gate-health readings that gate the evolution loop: doc_lint consistent (rc 0), recorded suite ledger unreadable (no --gate-ledger-dir given), whitelist-variant norm error mass 1412.
+- **Goal** - Repair the adverse gate-health readings that gate the evolution loop: doc_lint consistent (rc 0), recorded suite ledger unreadable (the evolve.py gate face was invoked without a gate-ledger directory), whitelist-variant norm error mass 1412.
 - **Approach** - Repair each adverse reading at its own face: doc_lint drift is repaired on the doc faces its report names (never by weakening the check), a recorded suite red is reproduced in isolation and fixed at the tool face the case attests (never weaken the case), and the whitelist-variant norm errors are carried per the mapping table with .zh.md archive siblings; an unreadable suite reading is repaired by recording a fresh ledger capture.
 - **Acceptance** - doc_lint exits 0 (consistent); the latest recorded run ledger parses with 0 red; the whitelist-variant norm error count decreases against the starting account; no gate engine face was weakened.
 - **Grading** - impact 2 x evidence 10 (raw 1412, clamped to 10) / effort 2 = score 10.0000; recorded gate readings are evidence over the loop's own gates; live faces own the primary signals.
-- **Evidence** - gate signal: doc_lint rc 0 (consistent); suite ledger unreadable (no --gate-ledger-dir given); whitelist-variant norm errors 1412 (whitelist `/Users/apple/Desktop/rocqwash/docs/norm-lint-cjk-whitelist-20261113.txt`).
+- **Evidence** - gate signal: doc_lint rc 0 (consistent); suite ledger unreadable (the evolve.py gate face was invoked without a gate-ledger directory); whitelist-variant norm errors 1412 (whitelist `/Users/apple/Desktop/rocqwash/docs/norm-lint-cjk-whitelist-20261113.txt`).
 
 ## Candidate 2 - longtail-translation (rank 2, score 10.0000)
 

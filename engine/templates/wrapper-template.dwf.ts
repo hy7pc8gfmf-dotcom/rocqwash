@@ -78,14 +78,16 @@ const ASK_PREFIX = [
 
 // Deterministic receipt writer: argv-driven, pure stdlib, no wall clock (the
 // packet name is content-addressed, so re-runs write nothing new).
-// argv: spool seat state evidence standards wave rubric
+// argv: spool seat state evidence standards wave rubric ask_path
 // Writes, per seat: the strict 3-key packet {seat,state,evidence} at the
 // spool top level (zcode-<seat>-<sha12>.json); the typed result under
-// results/<seat>.receipt.json; one nine-field PRM feedback row appended to
-// prm-feedback.jsonl (first-hand feedback law).
+// results/<seat>.receipt.json (schema zcode-seat-result/2; ask_sha256 is
+// the sha256 of the ask file bytes hashed here at launch -- the
+// deterministic run_seat pairing key); one nine-field PRM feedback row
+// appended to prm-feedback.jsonl (first-hand feedback law).
 const WRITER_PY = `
 import hashlib, json, os, sys
-spool, seat, state, evidence, standards, wave, rubric = sys.argv[1:8]
+spool, seat, state, evidence, standards, wave, rubric, ask_path = sys.argv[1:9]
 if not os.path.isdir(spool):
     os.makedirs(spool)
 packet = dict(seat=seat, state=state, evidence=evidence)
@@ -104,12 +106,18 @@ else:
     with open(target, 'wb') as handle:
         handle.write(blob)
     print('PACKET-WRITTEN', target)
+ask_sha = ''
+try:
+    with open(ask_path, 'rb') as ask_handle:
+        ask_sha = hashlib.sha256(ask_handle.read()).hexdigest()
+except OSError:
+    print('ASKSHA-UNREADABLE', ask_path)
 resdir = os.path.join(spool, 'results')
 if not os.path.isdir(resdir):
     os.makedirs(resdir)
-typed = dict(schema='zcode-seat-result/1', seat=seat, wave_id=wave,
+typed = dict(schema='zcode-seat-result/2', seat=seat, wave_id=wave,
              state=state, evidence=evidence, standards=standards,
-             packet=name, packet_sha256=sha)
+             packet=name, packet_sha256=sha, ask_sha256=ask_sha)
 typed_path = os.path.join(resdir, seat + '.receipt.json')
 with open(typed_path, 'wb') as handle:
     handle.write(json.dumps(typed, sort_keys=True,
@@ -128,7 +136,7 @@ if os.path.exists(fb_path):
 if line in existing:
     print('FEEDBACK-KEPT', fb_path)
 else:
-    with open(fb_path, 'a', encoding='ascii') as handle:
+    with open(fb_path, 'a', encoding='ascii', newline=chr(10)) as handle:
         handle.write(line)
     print('FEEDBACK-APPENDED', fb_path)
 print('TYPED', typed_path)
@@ -182,7 +190,7 @@ for (const p of SEATS) {
   try {
     out = await world.run('python',
       ['-I', '-c', WRITER_PY, SPOOL, p.seat, state, evidence,
-       stdOk ? receipt.standards : '', WAVE_ID, RUBRIC],
+       stdOk ? receipt.standards : '', WAVE_ID, RUBRIC, p.ask_path],
       { timeoutMs: 120000 });
   } catch (err) {
     out = 'WRITER-FAILED ' + singleLine(String(err)).slice(0, 150);

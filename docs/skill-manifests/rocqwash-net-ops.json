@@ -1,8 +1,8 @@
 {
   "skill_id": "rocqwash-net-ops",
   "file": "docs/skill-sources/rocqwash-net-ops/SKILL.md",
-  "bytes": 22049,
-  "md5": "9c67b018879cf7e52168c808acd78c45",
+  "bytes": 22136,
+  "md5": "a5e933ebc9e2f6c24eab4e3d277db557",
   "header_lines": [1, 24],
   "casting": "curated-complete",
   "behavioral_lines": [

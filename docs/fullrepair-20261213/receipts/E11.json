@@ -1,0 +1,84 @@
+{
+  "seat": "E11-deepcheck",
+  "wave": "fullrepair-20261213",
+  "date": "2026-12-14",
+  "files_owned": [
+    "docs/fullrepair-20261213/allocation.md",
+    "docs/fullrepair-20261213/receipts/E11.json"
+  ],
+  "fixed": [
+    "docs/fullrepair-20261213/allocation.md:1-31 §0 正本状况声明：37 项工单正本（甲8乙15丙7丁7 题面）盘面搜查全记录（8 搜查面实跑清单：仓内 grep fullretry/[甲乙丙丁][0-9]、波目录 find、跨线镜像、attn grep、任务包/workorders/OUT/Live_*/infra/knowledge、.zcode workspace+v2+tmp+workflow-artifacts(14 dwfrun)、排程卷）——正本未落盘＝如实声明禁凑（BLK-0）",
+    "docs/fullrepair-20261213/allocation.md §1 证据源清单：S-ASK/S-R1/S-R2/S-R5/S-R8/S-R9/S-D1/S-D2/S-CODE/S-SM/S-GIT 十一源逐字可回溯表",
+    "docs/fullrepair-20261213/allocation.md §2.1 席位分片全清单：12 席三源（receipt/ask/design）并集表——已证 9 席（E1/E2/E5/E8/E9 落 receipt·E12 设计面·E6 经 E1 blocker 点名·E4/E11 题面 grant）·E3/E7/E10 候 receipt 如实标注",
+    "docs/fullrepair-20261213/allocation.md §2.2 双主核查（本席职分①实跑）：跨席双主 0（NO-DUAL-OWNERSHIP rc=0）·同席多源一致钉 3（push_gate×2 归 E2、ci-embedding 归 E8·一致非冲突）·E8/E9 README-cw 交界＝行内分工非双主（E8 receipt e9_interface 自证）·在飞面归属候 receipt 注记",
+    "docs/fullrepair-20261213/allocation.md §3.1 丁组边界表（ask 逐字）：丁1 worktree 隔离→E12 设计席 fixed-as-design（designs/worktree-isolation-v1.md:161 工单 scope 在证）·丁4 rwf spawn 原语→E12 设计席 fixed-as-design（designs/rwf-fanout-primitive-v1.md:17＋§7 实现诚实 deferred）·丁6 insteadOf→候用户裁 deferred（S-SM §2 :26 近源在证）·丁2/3/5/7 候正本禁凑",
+    "docs/fullrepair-20261213/allocation.md §3.2 落座池 50 条目逐项（finding→seat→预期修复形→状态→证据）：E1 8（fixed 4 表行＋f5 blocked→E6＋deferred 散文 3）·E2 5（item1-4 对应代码内 fullrepair-20261213 item 标记 :692/:756/:29/:52/:104/:156/:189/:28/:670＋b1 合同漂移 blocked）·E5 13（fixed 11＋d1 六例 manifest 红 deferred·逐例机检证据随录＋b 如实登记）·E8 14（fixed 10＋d2＋b3/b4）·E9 5（fixed 3 摘要行＋d1 两席互证＋b 已闭/移交）·E12 3（丁1/丁4/E12-b1 :227 幻影旗标 blocked）·代码在证 C-f1 路径律（task_intake.py:192/:655 实读）＋C-p1 在飞面清单（git diff --stat HEAD 27 files 实跑）",
+    "docs/fullrepair-20261213/allocation.md §3.3 37 槽框架对账：丁组 3/7 已钉＋甲乙丙 0/30 槽号对号（正本未落盘·禁代钉）·池机械读数 50 条目（fixed 形 35·deferred/blocked/已闭/候 15）——初稿误写「35 条目（fixed 32·等 13）」经 check_alloc.py A4 机械读数揭差后改正如上（32+13=45 与 38 行 census 双不符·诚实律改正）",
+    "docs/fullrepair-20261213/allocation.md §4 blockers 汇总 BLK-0..BLK-8 交波主/用户：正本落盘／E6 死参数／push-gate 合同重钉／evolve-draft-cycle9 文档行（E9/E8 两席同指）／E12 设计文件幻影旗标／zh 镜像同步／count_faces_gen 落或撤／6 例 curated manifest 重 curate／丁6 候用户裁",
+    "docs/fullrepair-20261213/allocation.md §5＋本 receipt battery 块：本席面内电池全实跑（cmd+rc 见 battery）·复核义务登记：receipts 12/12 齐后重跑 §2.2 出 v1.0 槽号钉定版",
+    "本席零代码改动（工单「禁改代码」铁律）·零 commit/push·未触碰任何邻居所权文件（对 E4 低债散件零冲突——本席只写 allocation.md＋E11.json 两面）"
+  ],
+  "deferred": [
+    {
+      "what": "37 槽位对号钉定（哪条池项＝甲几/乙几/丙几）未做",
+      "why": "工单正本未在盘面（§0 八搜查面全空）——题面唯波主持有；代钉＝编造·诚实律禁。已入 BLK-0 交波主：落盘正本后本表 v1.0 即钉"
+    },
+    {
+      "what": "§2.2 双主核查 12/12 席终态复核未做",
+      "why": "本席落表时点 receipts 5/12（E1/E2/E5/E8/E9）·E3/E4/E6/E7/E10/E12 receipt 未落——在飞面（task_ledger/evolve/mcp_server/prm_ledger/prm_route/t_mcp_face 等）归属禁本席代猜（越界即废单律）；receipt 齐后重跑 check_dualown.py 即可机械复核"
+    },
+    {
+      "what": "丁2/丁3/丁5/丁7 四槽题面与落座未做",
+      "why": "同 BLK-0——ask 仅明示丁1/丁4/丁6 三边界·余四槽正本未落盘·禁凑"
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "python -I C:/Users/Live/AppData/Local/Temp/e11_deepcheck/check_dualown.py <repo>/docs/fullrepair-20261213/receipts <repo>/docs/fullrepair-20261213/designs（终态·语义修正后）",
+      "rc": 0,
+      "note": "扫描 receipts=5 designs=2 授权 16 面：NO-DUAL-OWNERSHIP among attested grants（跨席双主 0）·同席多源一致钉 3 如实列出。注：首跑（语义修正前）rc=1——把同席 ask+receipt 两源一致钉误报为 DUAL·经 seat-id 规一化（E2-gates→E2）＋双主判据改「异席才算」后 rc=0·两次运行全如实录"
+    },
+    {
+      "cmd": "python -I C:/Users/Live/AppData/Local/Temp/e11_deepcheck/check_alloc.py <repo>/docs/fullrepair-20261213/allocation.md（终态）",
+      "rc": 0,
+      "note": "A1 框架 37=8+15+7+7·A2 三丁边界行·A3 全 38 census 行状态+证据格非空·A4 池机械读数·A5 池内零槽号宣称·A6 正本缺席+禁凑声明——全 ok RESULT PASS。注：首跑即 rc=0 但 A4 读数揭穿 §3.3 初稿手写数字不符（census 38/34 vs 手写 35/32）→§3.3 改正后复跑 rc=0·两次全录"
+    },
+    {
+      "cmd": "grep -c \"丁1\" <repo>/docs/fullrepair-20261213/designs/worktree-isolation-v1.md",
+      "rc": 0,
+      "note": "输出 1（丁1 边界设计面在证）"
+    },
+    {
+      "cmd": "grep -c \"丁4\" <repo>/docs/fullrepair-20261213/designs/rwf-fanout-primitive-v1.md",
+      "rc": 0,
+      "note": "输出 2（丁4 边界设计面在证）"
+    },
+    {
+      "cmd": "grep -n \"insteadOf\" D:/ComplexAnalysis/attn/_fix_skillmerge_20261213/SHARED-SKILLMERGE-20261213.md",
+      "rc": 0,
+      "note": "命中 :26（丁6 insteadOf 题面近源在证·「insteadOf 桥不匹配 cred 前缀·B-5/§五.10 正形」）"
+    },
+    {
+      "cmd": "python -I -c \"import json;json.load(open(r'<repo>/docs/fullrepair-20261213/receipts/E11.json',encoding='utf-8'))\"",
+      "rc": 0,
+      "note": "本 receipt JSON 有效性自证（写盘后实跑）"
+    },
+    {
+      "cmd": "git -C <repo> status --porcelain（核查面读证·非改动）＋git diff --stat HEAD（在飞面规模读证）",
+      "rc": 0,
+      "note": "27 files ±1246/3061 读数入 §3.2 C-p1·本席零新增改动面（工作树共享·改完即止·零 commit）"
+    }
+  ],
+  "blockers": [
+    "BLK-0【交波主】37 项工单正本（甲8乙15丙7丁7 题面逐项）落盘 docs/fullrepair-20261213/（如 workorder.md）——本席八搜查面全空（allocation.md §0 实录）；落盘后 allocation.md 升 v1.0 钉槽号",
+    "BLK-1【交 E6】E1-f5 --journal --step-id 死参数（rwf_orchestrator.py:1019/:1466/settle:1039-1043·E1 receipt blockers[0] 单点修法随附）",
+    "BLK-2【交波主派】E2-b1 docs/push-gate-distributed.md 合同重钉（v0.1→v0.2/schema /1→/2 八行/--ref-kind API/gate_ver v1→v2·现无席自认该文件）",
+    "BLK-3【交波主派】E9-d1＝E8-b1 docs/evolve-draft-cycle9-20261212.md:50/:54 幻影 --gate-ledger-dir（真实面 tools/evolve.py·两席同指互证·turnkey 文案在 E9 receipt blockers[0]）",
+    "BLK-4【交 E12】E12-b1 designs/worktree-isolation-v1.md:227 幻影 --porcelain（vs tools/registry_audit.py 实发·E8 doc_lint rc=1 漂移源之一·E12 自面自修）",
+    "BLK-5【交镜像所属席】E8-b3 docs/task-coordination-ci-embedding.md.zh.md:11 仍钉 v2 锚（与 E8-f8 主面重锚不同步）",
+    "BLK-6【交波主】E8-b4 tools/count_faces_gen.py untracked lane 工具落或撤（其计数面已被 E8 手闭·若落须与 count_guard 对表）",
+    "BLK-7【交 manifest 席】E5-d1 六条 curated 例（cw-deep-mining [0][3]·cw-paper-sop [0][1][2]·cw-wf-dispatch [2]·逐例 frac 机检在 E5 receipt deferred[0]）重 curate 后 E5 selftest 即自愈 rc0",
+    "BLK-8【候用户】丁6 insteadOf（用户裁前禁动·波主勿代裁）"
+  ],
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E11.json"
+}

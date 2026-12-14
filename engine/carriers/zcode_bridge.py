@@ -86,8 +86,11 @@ deterministic writer pass (world.run python -I) that appends to the spool:
     PASS only when the seat returned ok AND a non-empty standards field --
     the step-zero law; standards empty means void ticket, state FAIL);
   - the typed result <spool>/results/<seat>.receipt.json
-    (schema zcode-seat-result/1; harvested by the runner stage-5b family
-    *.receipt.json, paths only);
+    (schema zcode-seat-result/2, carrying ask_sha256 -- the sha256 of the
+    ask file bytes the wrapper hashed at launch, the deterministic run_seat
+    pairing key; zcode-seat-result/1 rows without ask_sha256 stay valid
+    legacy records, pairing-unavailable; harvested by the runner stage-5b
+    family *.receipt.json, paths only);
   - one nine-field PRM feedback row appended to
     <spool>/prm-feedback.jsonl (first-hand feedback law: every face
     experience lands a row; kind worked on PASS, broken otherwise).
@@ -206,7 +209,10 @@ SPAWN_PACKET_OPT_KEYS = ("phase",)
 LEDGER_KEYS = ("sha256", "seat", "source")
 TYPED_KEYS = ("schema", "seat", "wave_id", "state", "evidence", "standards",
               "packet", "packet_sha256")
-TYPED_SCHEMA = "zcode-seat-result/1"
+TYPED_V2_KEYS = TYPED_KEYS + ("ask_sha256",)
+TYPED_SCHEMA = "zcode-seat-result/2"
+TYPED_SCHEMA_LEGACY = "zcode-seat-result/1"
+ASKSHA_RE = re.compile(r"^[0-9a-f]{64}$")
 FEEDBACK_KEYS = ("call_point", "rubric_ver", "kind", "what", "evidence",
                  "suggestion", "seat", "actor", "batch")
 FEEDBACK_KINDS = ("worked", "broken", "doc-gap", "missing-feature",
@@ -402,10 +408,16 @@ def validate_context(context):
             if _needs(reds, _nonempty_str(name), "PH-E-SEAT-NAME",
                       field + ".name", "seat name must be a non-empty string"):
                 if not SEAT_NAME_RE.match(name):
-                    _add(reds, "PH-D-SEAT-NAME-ASCII", field + ".name",
-                         "seat name %r violates %s (engine discipline: "
-                         "ASCII filenames)" % (_clip(name),
-                                               SEAT_NAME_RE.pattern))
+                    if not _ascii(name):
+                        _add(reds, "PH-D-SEAT-NAME-ASCII", field + ".name",
+                             "seat name %r is not ASCII (engine discipline: "
+                             "ASCII filenames)" % _clip(name))
+                    else:
+                        _add(reds, "PH-E-SEAT-NAME-GRAMMAR", field + ".name",
+                             "seat name %r violates the grammar %s (bad "
+                             "grammar is a PH-E value fault; PH-D is the "
+                             "non-ASCII discipline face)"
+                             % (_clip(name), SEAT_NAME_RE.pattern))
                 if name in seen:
                     _add(reds, "PH-E-SEAT-DUP", field + ".name",
                          "seat name %r is not unique in the context; first "
@@ -563,9 +575,16 @@ def validate_spawn_packets(packets):
                   field + ".seat", "spawn packet seat must be a non-empty "
                   "string"):
             if not SEAT_NAME_RE.match(name):
-                _add(reds, "PH-D-SEAT-NAME-ASCII", field + ".seat",
-                     "seat name %r violates %s (ASCII filenames)"
-                     % (_clip(name), SEAT_NAME_RE.pattern))
+                if not _ascii(name):
+                    _add(reds, "PH-D-SEAT-NAME-ASCII", field + ".seat",
+                         "seat name %r is not ASCII (ASCII filenames)"
+                         % _clip(name))
+                else:
+                    _add(reds, "PH-E-SEAT-NAME-GRAMMAR", field + ".seat",
+                         "seat name %r violates the grammar %s (bad grammar "
+                         "is a PH-E value fault; PH-D is the non-ASCII "
+                         "discipline face)"
+                         % (_clip(name), SEAT_NAME_RE.pattern))
             if name in seen:
                 _add(reds, "PH-E-SEAT-DUP", field + ".seat",
                      "seat name %r is not unique; first bound at %s"
@@ -791,7 +810,7 @@ def append_ledger(spool_dir, row):
     rows = read_ledger(spool_dir)
     if any(existing == row for existing in rows):
         return False
-    with open(path, "a", encoding="utf-8") as handle:
+    with open(path, "a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(row, ensure_ascii=True) + "\n")
     return True
 
@@ -800,7 +819,14 @@ def append_ledger(spool_dir, row):
 
 
 def read_typed_results(spool_dir):
-    """Read <spool>/results/*.json typed results; returns (typed, reds)."""
+    """Read <spool>/results/*.json typed results; returns (typed, reds).
+
+    zcode-seat-result/2 rows carry ask_sha256 (the run_seat pairing key);
+    zcode-seat-result/1 rows stay valid legacy records (no pairing key);
+    any other schema is red.  The packet shape at the spool top level is
+    frozen elsewhere, so the typed result is the only artifact that can
+    bind a landed packet to the ask that produced it.
+    """
     typed = []
     reds = []
     resdir = os.path.join(spool_dir, RESULTS_DIRNAME)
@@ -828,11 +854,25 @@ def read_typed_results(spool_dir):
             _add(reds, "PH-C7-TYPED-NOTOBJ", field,
                  "typed result must be a JSON object")
             continue
-        _strict_keys(reds, obj, TYPED_KEYS, (), "PH-C7-TYPED", field)
-        if obj.get("schema") != TYPED_SCHEMA:
+        schema = obj.get("schema")
+        if schema == TYPED_SCHEMA:
+            _strict_keys(reds, obj, TYPED_V2_KEYS, (), "PH-C7-TYPED", field)
+            ask_sha = obj.get("ask_sha256")
+            if not _needs(reds, _is_str(ask_sha) and ASKSHA_RE.match(ask_sha),
+                          "PH-E-TYPED-ASKSHA", field + ".ask_sha256",
+                          "typed result schema %s requires ask_sha256 as 64 "
+                          "lowercase hex (the run_seat ask pairing key)"
+                          % TYPED_SCHEMA):
+                continue
+        elif schema == TYPED_SCHEMA_LEGACY:
+            # legacy row: valid record, no ask pairing key -- run_seat
+            # pairing is unavailable for it and says so in its note.
+            _strict_keys(reds, obj, TYPED_KEYS, (), "PH-C7-TYPED", field)
+        else:
+            _strict_keys(reds, obj, TYPED_KEYS, (), "PH-C7-TYPED", field)
             _add(reds, "PH-E-TYPED-SCHEMA", field + ".schema",
-                 "typed result schema %r is not %r"
-                 % (_clip(obj.get("schema")), TYPED_SCHEMA))
+                 "typed result schema %r is not %r (or the legacy %r)"
+                 % (_clip(schema), TYPED_SCHEMA, TYPED_SCHEMA_LEGACY))
             continue
         if obj.get("state") not in STATE_REGISTRY:
             _add(reds, "PH-E-TYPED-STATE", field + ".state",
@@ -914,7 +954,10 @@ def relay_feedback(spool_dir, context, reds):
     existing = []
     if os.path.exists(sink):
         with open(sink, "r", encoding="utf-8") as handle:
-            existing = handle.readlines()
+            # normalize historical CRLF rows so the byte-identical dedup
+            # stays decisive across line-ending history
+            existing = [line.rstrip("\r\n") + "\n"
+                        for line in handle.readlines()]
     for _field, row in rows:
         line = json.dumps(row, ensure_ascii=True, sort_keys=True) + "\n"
         if line in existing:
@@ -923,7 +966,7 @@ def relay_feedback(spool_dir, context, reds):
         parent = os.path.dirname(sink)
         if parent and not os.path.isdir(parent):
             os.makedirs(parent, exist_ok=True)
-        with open(sink, "a", encoding="utf-8") as handle:
+        with open(sink, "a", encoding="utf-8", newline="\n") as handle:
             handle.write(line)
         existing.append(line)
         appended += 1
@@ -1043,17 +1086,54 @@ def _spool_from_ask_path(ask_path):
     return os.path.dirname(asks_dir)
 
 
+def _ask_file_sha256(ask_path):
+    """sha256 over the ask file bytes as they sit on disk -- the one
+    quantity both the wrapper writer (hashes at launch) and this face
+    (hashes at poll) see.  None when unreadable."""
+    if not _nonempty_str(ask_path):
+        return None
+    try:
+        with open(ask_path, "rb") as handle:
+            return _sha256_hex(handle.read())
+    except OSError:
+        return None
+
+
+def _packet_mtime(path):
+    """Packet mtime for the deterministic ordering; 0.0 when stat fails
+    (an unreadable packet sorts oldest and never wins the pick)."""
+    try:
+        return os.path.getmtime(path)
+    except OSError:
+        return 0.0
+
+
 def run_seat(entry):
     """Runner binding: poll the spool once for this seat's packet.
 
-    Landed -> "executed" (the receipt exists; this face executed nothing
-    itself -- the wrapper wrote it after a HOST launch).  Not landed ->
-    honest "skipped-honest": the wrapper is host-launched only, the
-    engine cannot self-launch it, so without a landed packet nothing ran.
-    Never raises.
+    Settlement is deterministic and ask-bound -- never hits[0] by
+    content-sha order:
+
+      1. ask pairing: a typed result (schema zcode-seat-result/2) whose
+         ask_sha256 equals the sha256 of the on-disk ask file names the
+         exact landed packet.  The entry's pinned ask_sha256 predates any
+         ask_transform hook append, so the on-disk bytes are the shared
+         quantity; the entry pin is surfaced in the note for divergence.
+         Several records pair -> newest packet mtime wins and the note
+         names the ambiguity.
+      2. freshness rule (no pairing record): a packet whose mtime is
+         older than the ask file's predates this ask and is NEVER settled
+         -- a stale packet must not fake "executed".  Among packets newer
+         than the ask file the newest mtime wins and the note names the
+         pick and the candidate count.
+      3. nothing lands (or the ask file is unreadable so nothing can be
+         proven) -> honest "skipped-honest": the wrapper is host-launched
+         only, the engine cannot self-launch it, so without a landed
+         packet nothing ran.  Never raises.
     """
     seat_name = entry.get("seat.name") if isinstance(entry, dict) else None
     ask_path = entry.get("ask_path") if isinstance(entry, dict) else None
+    entry_sha = entry.get("ask_sha256") if isinstance(entry, dict) else None
     spool_dir = _spool_from_ask_path(ask_path)
     note = ("zcode bridge: no spool derivable (ask_path %s); the wrapper is "
             "host-launched only, so nothing ran and nothing is fabricated"
@@ -1063,19 +1143,90 @@ def run_seat(entry):
         hits = [p for p in packets
                 if p["record"] is not None and p["record"]["seat"] == seat_name]
         if hits:
-            packet = hits[0]
-            note = ("zcode bridge: receipt packet %s landed (state %s, "
-                    "evidence %s); the bridge executed nothing itself -- "
-                    "the host-launched wrapper wrote it"
-                    % (packet["name"], packet["record"]["state"],
-                       _clip(packet["record"]["evidence"], 32)))
-            return {"disposition": "executed", "model_seat": True,
-                    "receipt": packet["path"], "note": note}
-        bad = len(reds)
-        note = ("zcode bridge: no receipt packet for seat %r has landed yet "
-                "(%d malformed packet(s) seen); settled skipped-honest -- "
-                "the wrapper must be host-launched first (registered, not "
-                "hidden)" % (seat_name, bad))
+            ask_sha = _ask_file_sha256(ask_path)
+            ask_mtime = None
+            if ask_sha is not None:
+                try:
+                    ask_mtime = os.path.getmtime(ask_path)
+                except OSError:
+                    ask_mtime = None
+            typed_records, typed_reds = read_typed_results(spool_dir)
+            boundary = ("the bridge executed nothing itself -- the "
+                        "host-launched wrapper wrote it")
+            # 1) ask-sha pairing through the typed results.
+            paired = []
+            for record in typed_records:
+                if record.get("seat") != seat_name or ask_sha is None:
+                    continue
+                if record.get("ask_sha256") != ask_sha:
+                    continue
+                named = [p for p in hits if p["name"] == record.get("packet")]
+                if not named:
+                    continue
+                if _nonempty_str(record.get("packet_sha256")) \
+                        and named[0]["sha256"] != record["packet_sha256"]:
+                    continue  # pointer integrity: the record names other bytes
+                paired.append(named[0])
+            if paired:
+                paired.sort(key=lambda p: (-_packet_mtime(p["path"]),
+                                           p["name"]))
+                packet = paired[0]
+                ambiguity = ""
+                if len(paired) > 1:
+                    ambiguity = (" (%d typed records pair ask sha %s; picked "
+                                 "newest by mtime: %s)"
+                                 % (len(paired), ask_sha[:12], packet["name"]))
+                note = ("zcode bridge: receipt packet %s landed for ask sha "
+                        "%s (paired via the typed result, state %s, "
+                        "evidence %s)%s; %s"
+                        % (packet["name"], ask_sha[:12],
+                           packet["record"]["state"],
+                           _clip(packet["record"]["evidence"], 32),
+                           ambiguity, boundary))
+                return {"disposition": "executed", "model_seat": True,
+                        "receipt": packet["path"], "note": note}
+            # 2) freshness rule: nothing was proven ask-bound by a record.
+            if ask_mtime is not None:
+                fresh = [p for p in hits
+                         if _packet_mtime(p["path"]) >= ask_mtime]
+                stale = [p for p in hits
+                         if _packet_mtime(p["path"]) < ask_mtime]
+            else:
+                fresh, stale = [], list(hits)
+            if fresh:
+                fresh.sort(key=lambda p: (-_packet_mtime(p["path"]),
+                                          p["name"]))
+                packet = fresh[0]
+                note = ("zcode bridge: receipt packet %s landed (state %s, "
+                        "evidence %s); no typed record pairs ask sha %s "
+                        "(entry pin %s), %d packet(s) newer than the ask "
+                        "file, picked newest by mtime%s; %s"
+                        % (packet["name"], packet["record"]["state"],
+                           _clip(packet["record"]["evidence"], 32),
+                           ask_sha[:12] if ask_sha else "<unreadable>",
+                           _clip(entry_sha, 12)
+                           if _nonempty_str(entry_sha) else "<unset>",
+                           len(fresh),
+                           (" (ambiguity: %d fresh candidates)"
+                            % len(fresh)) if len(fresh) > 1 else "",
+                           boundary))
+                return {"disposition": "executed", "model_seat": True,
+                        "receipt": packet["path"], "note": note}
+            # 3) stale-only or unprovable: never fake executed.
+            if stale:
+                why = ("%d packet(s) for seat %r predate the ask file "
+                       "(stale: %s) and are not settled"
+                       % (len(stale), seat_name,
+                          ", ".join(sorted(p["name"] for p in stale)[:3])))
+            else:
+                why = ("the ask file is unreadable so no packet can be "
+                       "proven to belong to this ask")
+            bad = len(reds) + len(typed_reds)
+            note = ("zcode bridge: no receipt packet for seat %r is "
+                    "settleable yet (%s; %d malformed packet/result(s) "
+                    "seen); settled skipped-honest -- the wrapper must be "
+                    "host-launched first (registered, not hidden)"
+                    % (seat_name, why, bad))
     return {"disposition": "skipped-honest", "model_seat": True,
             "receipt": None, "note": note}
 
@@ -1140,7 +1291,7 @@ def append_journal(journal_path, step_id, content_sha, result_ref, verdict,
     new_row = {"step_id": step_id, "content_sha256": content_sha,
                "result_ref": result_ref, "verdict": verdict}
     if not any(row == new_row for row in rows):
-        with open(journal_path, "a", encoding="utf-8") as handle:
+        with open(journal_path, "a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(new_row, ensure_ascii=True) + "\n")
     return True
 
@@ -1223,7 +1374,6 @@ def collect_once(context, journal_path=None, step_id=None):
             summary.get("settled_skipped", 0))
         append_journal(journal_path, step_id, content_sha, result_ref,
                        verdict, reds)
-        verdict = "red" if reds else "pass"
     lines = [red.line() for red in reds]
     lines.append(json.dumps(summarize(receipts, summary), ensure_ascii=True,
                             sort_keys=True))
@@ -1504,25 +1654,33 @@ def run_selftest():
             "ingested=2 then 0; settled_seats=[intake, judge]",
             [r.line() for r in reds6] + [r.line() for r in reds6b]))
 
-        # v07 typed results: wrapper-shaped results read under results/;
-        # a malformed one is red and never counted.
+        # v07 typed results: /2 rows (with ask_sha256) and legacy /1 rows
+        # read under results/; a malformed one is red and never counted.
         resdir = os.path.join(spool, RESULTS_DIRNAME)
         os.makedirs(resdir, exist_ok=True)
         typed = dict(schema=TYPED_SCHEMA, seat="intake", wave_id="mini-wave",
                      state="PASS", evidence="ran", standards="loaded",
-                     packet="zcode-intake-aa.json", packet_sha256="0" * 64)
+                     packet="zcode-intake-aa.json", packet_sha256="0" * 64,
+                     ask_sha256="a" * 64)
         with open(os.path.join(resdir, "intake.receipt.json"), "wb") as handle:
             handle.write(canonical_bytes(typed))
+        legacy = dict(schema=TYPED_SCHEMA_LEGACY, seat="judge",
+                      wave_id="mini-wave", state="FAIL", evidence="ran",
+                      standards="", packet="zcode-judge-bb.json",
+                      packet_sha256="b" * 64)
+        with open(os.path.join(resdir, "judge.receipt.json"), "wb") as handle:
+            handle.write(canonical_bytes(legacy))
         with open(os.path.join(resdir, "broken.receipt.json"), "wb") as handle:
             handle.write(b"{\"schema\": \"x\"}")
         _receipts7, summary7, reds7 = collect(context6)
         codes7 = set(r.code for r in reds7)
-        ok = (summary7["typed_results"] == 1
+        ok = (summary7["typed_results"] == 2
               and "PH-C7-TYPED-MISSINGKEY" in codes7)
         results.append(_report(
-            "v07", "typed results read under results/; malformed named and "
-                   "not counted", ok,
-            "typed_results=1 plus one PH-C7-TYPED-MISSINGKEY",
+            "v07", "typed results read under results/ (schema /2 with "
+                   "ask_sha256; legacy /1 stays valid); malformed named "
+                   "and not counted", ok,
+            "typed_results=2 plus one PH-C7-TYPED-MISSINGKEY",
             [r.line() for r in reds7][:3]))
         os.remove(os.path.join(resdir, "broken.receipt.json"))
 
@@ -1575,7 +1733,8 @@ def run_selftest():
                                     sort_keys=True).encode("ascii") + b"\n")
 
         # v10 wrapper presence: collect reports the wrapper when spawn ran,
-        # wrapper_present False otherwise; run_seat honest both ways.
+        # wrapper_present False otherwise; run_seat honest on a miss and on
+        # an unset spool (settlement determinism is v16/v17).
         ok = ("zcode-bridge" in CARRIER_NAMES
               and default_feedback_path("w").replace("\\", "/").endswith(
                   "journal/w.feedback.jsonl"))
@@ -1592,27 +1751,23 @@ def run_selftest():
             handle.write("rendered ask\n")
         entry = {"seat.name": "intake", "phase.name": "intake",
                  "ask_path": ask_path10, "ask_sha256": "0" * 64}
-        disp_hit = run_seat(dict(entry))
         entry2 = dict(entry)
         entry2["seat.name"] = "ghost"
         disp_miss = run_seat(entry2)
         disp_none = run_seat({})
         ok = (ok and not reds10 and not reds10b
               and summary10["wrapper_present"] is True
-              and disp_hit["disposition"] == "executed"
-              and disp_hit["receipt"] is not None
               and disp_miss["disposition"] == "skipped-honest"
               and disp_miss["receipt"] is None
               and "host-launched" in disp_miss["note"]
               and disp_none["disposition"] == "skipped-honest"
               and disp_none["receipt"] is None)
         results.append(_report(
-            "v10", "wrapper presence surfaced; run_seat honest on hit, "
-                   "miss and unset spool", ok,
-            "wrapper_present=True; executed with receipt; skipped-honest "
-            "with the boundary in the note",
-            [json.dumps(disp_hit, sort_keys=True),
-             json.dumps(disp_miss, sort_keys=True)]
+            "v10", "wrapper presence surfaced; run_seat honest on miss "
+                   "and unset spool", ok,
+            "wrapper_present=True; skipped-honest with the boundary in "
+            "the note",
+            [json.dumps(disp_miss, sort_keys=True)]
             + [r.line() for r in reds10]))
 
         # v11 explicit spool_dir missing is a FAULT (tool-side, rc2).
@@ -1642,6 +1797,179 @@ def run_selftest():
             "4 placeholders x1, zero volatile and structural hits",
             [json.dumps(counts, sort_keys=True)]
             + _volatile_hits(tpl) + _struct_hits(tpl)))
+
+        # v13 JSONL law: every JSONL volume this face writes is LF-only
+        # (newline="\n" on every append; no platform line-end translation).
+        with open(ledger_path(spool), "rb") as handle:
+            ledger_blob = handle.read()
+        with open(os.path.join(tmp, "fb.jsonl"), "rb") as handle:
+            sink_blob = handle.read()
+        ok = (b"\r" not in ledger_blob and b"\r" not in sink_blob
+              and ledger_blob.endswith(b"\n") and sink_blob.endswith(b"\n")
+              and ledger_blob.count(b"\n") >= 2
+              and sink_blob.count(b"\n") >= 1)
+        results.append(_report(
+            "v13", "driver ledger and feedback sink JSONL are LF-only", ok,
+            "zero CR bytes, LF-terminated rows",
+            ["ledger_bytes=%d cr=%d" % (len(ledger_blob),
+                                        ledger_blob.count(b"\r")),
+             "sink_bytes=%d cr=%d" % (len(sink_blob),
+                                      sink_blob.count(b"\r"))]))
+
+        # v14 red-line family discipline: a seat-name grammar fault is a
+        # PH-E value fault (registry: PH-E is bad grammar / value faults;
+        # rwf_spec.py _validate_seat uses PH-E-SEAT-NAME); only a genuinely
+        # non-ASCII name is PH-D (the ASCII-filename discipline face).
+        bad_ctx = _mini_context(seats=[{"name": "bad name"},
+                                       {"name": "\u5ea7\u4f4d"}])
+        reds14 = validate_context(bad_ctx)
+        grammar14 = any(r.code == "PH-E-SEAT-NAME-GRAMMAR"
+                        and r.field == "seats[0].name" for r in reds14)
+        nonascii14 = any(r.code == "PH-D-SEAT-NAME-ASCII"
+                         and r.field == "seats[1].name" for r in reds14)
+        leak14 = any(r.code == "PH-D-SEAT-NAME-ASCII"
+                     and r.field == "seats[0].name" for r in reds14)
+        ask14 = _stage_ask(tmp, "intake")
+        reds14b = validate_spawn_packets([{"seat": "bad name",
+                                           "ask_path": ask14}])
+        grammar14b = any(r.code == "PH-E-SEAT-NAME-GRAMMAR"
+                         and r.field == "packets[0].seat" for r in reds14b)
+        leak14b = any(r.code == "PH-D-SEAT-NAME-ASCII" for r in reds14b)
+        ok = (grammar14 and nonascii14 and not leak14
+              and grammar14b and not leak14b)
+        results.append(_report(
+            "v14", "seat grammar faults carry PH-E-SEAT-NAME-GRAMMAR; "
+                   "PH-D-SEAT-NAME-ASCII stays non-ASCII-only", ok,
+            "context and spawn packets: grammar named PH-E, non-ASCII "
+            "named PH-D, zero family leaks",
+            [r.line() for r in reds14] + [r.line() for r in reds14b]))
+
+        # v15 carrier journal: one row per settled state; a byte-identical
+        # row is never appended twice; the journal is LF-only JSONL.
+        journal15 = os.path.join(tmp, "carrier-journal.jsonl")
+        context15 = _mini_context(spool_dir=spool,
+                                  feedback_path=os.path.join(
+                                      tmp, "fb15.jsonl"))
+        _rc15a, _lines15a = collect_once(context15, journal_path=journal15,
+                                         step_id="s1")
+        _rc15b, _lines15b = collect_once(context15, journal_path=journal15,
+                                         step_id="s1")
+        with open(journal15, "rb") as handle:
+            journal_blob = handle.read()
+        rows15 = [json.loads(line) for line
+                  in journal_blob.decode("utf-8").splitlines() if line.strip()]
+        ok = (len(rows15) == 1
+              and rows15[0]["step_id"] == "s1"
+              and rows15[0]["verdict"] in VERDICTS
+              and re.match(r"^[0-9a-f]{64}$", rows15[0]["content_sha256"])
+              and b"\r" not in journal_blob)
+        results.append(_report(
+            "v15", "carrier journal appends one row, zero re-rows, LF-only",
+            ok, "exactly one s1 row, verdict in registry, no CR bytes",
+            [json.dumps(rows15, sort_keys=True)[:400]]))
+
+        # v16 run_seat settlement determinism: a packet older than the ask
+        # file predates this ask and is never settled executed (the
+        # hits[0]-by-content-sha bug this face shipped with); a packet
+        # newer than the ask file lands executed with the pick named in
+        # the note and the entry pin divergence disclosed.
+        spool2 = os.path.join(tmp, "spool2", "mini-wave")
+        asks2 = os.path.join(spool2, "asks")
+        os.makedirs(asks2, exist_ok=True)
+        ask2 = os.path.join(asks2, "0-intake.md")
+        with open(ask2, "w", encoding="ascii", newline="\n") as handle:
+            handle.write("rendered ask v16\n")
+        t0, t1, t2 = 1000000000.0, 1100000000.0, 1200000000.0
+        os.utime(ask2, (t1, t1))
+        blob16 = _packet_blob("intake", "PASS", "stale run evidence")
+        stale_name = "zcode-intake-%s.json" % _sha256_hex(blob16)[:12]
+        stale_path = os.path.join(spool2, stale_name)
+        with open(stale_path, "wb") as handle:
+            handle.write(blob16)
+        os.utime(stale_path, (t0, t0))
+        entry16 = {"seat.name": "intake", "phase.name": "intake",
+                   "ask_path": ask2, "ask_sha256": "0" * 64}
+        disp_stale = run_seat(dict(entry16))
+        blob16b = _packet_blob("intake", "PASS", "fresh run evidence")
+        fresh_name = "zcode-intake-%s.json" % _sha256_hex(blob16b)[:12]
+        fresh_path = os.path.join(spool2, fresh_name)
+        with open(fresh_path, "wb") as handle:
+            handle.write(blob16b)
+        os.utime(fresh_path, (t2, t2))
+        disp_fresh = run_seat(dict(entry16))
+        ok = (disp_stale["disposition"] == "skipped-honest"
+              and disp_stale["receipt"] is None
+              and "stale" in disp_stale["note"]
+              and stale_name in disp_stale["note"]
+              and disp_fresh["disposition"] == "executed"
+              and os.path.basename(disp_fresh["receipt"]) == fresh_name
+              and "newest by mtime" in disp_fresh["note"]
+              and "no typed record pairs" in disp_fresh["note"]
+              and "entry pin 000000000000" in disp_fresh["note"])
+        results.append(_report(
+            "v16", "run_seat never settles a stale packet; a fresh packet "
+                   "lands executed with the pick and pin divergence named",
+            ok,
+            "stale -> skipped-honest naming the stale packet; fresh -> "
+            "executed newest-by-mtime with the entry pin disclosed",
+            [json.dumps(disp_stale, sort_keys=True),
+             json.dumps(disp_fresh, sort_keys=True)]))
+
+        # v17 run_seat ask-sha pairing: the typed result (schema /2) binds
+        # the landed packet to the ask bytes -- sha pairing overrides the
+        # freshness filter (same-bytes re-runs keep their old packet
+        # mtime); multi-pair and multi-fresh resolve newest-by-mtime with
+        # the ambiguity named.
+        typed_dir = os.path.join(spool2, RESULTS_DIRNAME)
+        os.makedirs(typed_dir, exist_ok=True)
+        # the pairing key is the sha of the ask file bytes AS ON DISK --
+        # the same quantity the wrapper writer hashes at launch
+        ask_sha17 = _ask_file_sha256(ask2)
+        rec_a = dict(schema=TYPED_SCHEMA, seat="intake",
+                     wave_id="mini-wave", state="PASS",
+                     evidence="stale run evidence", standards="loaded",
+                     packet=stale_name, packet_sha256=_sha256_hex(blob16),
+                     ask_sha256=ask_sha17)
+        with open(os.path.join(typed_dir, "intake.receipt.json"),
+                  "wb") as handle:
+            handle.write(canonical_bytes(rec_a))
+        disp_pair = run_seat(dict(entry16))
+        rec_b = dict(rec_a)
+        rec_b["packet"] = fresh_name
+        rec_b["packet_sha256"] = _sha256_hex(blob16b)
+        with open(os.path.join(typed_dir, "intake-2.receipt.json"),
+                  "wb") as handle:
+            handle.write(canonical_bytes(rec_b))
+        disp_multi = run_seat(dict(entry16))
+        os.remove(os.path.join(typed_dir, "intake.receipt.json"))
+        os.remove(os.path.join(typed_dir, "intake-2.receipt.json"))
+        blob16c = _packet_blob("intake", "PASS", "second fresh evidence")
+        fresh2_name = "zcode-intake-%s.json" % _sha256_hex(blob16c)[:12]
+        fresh2_path = os.path.join(spool2, fresh2_name)
+        with open(fresh2_path, "wb") as handle:
+            handle.write(blob16c)
+        os.utime(fresh2_path, (t2 + 5, t2 + 5))
+        disp_multi2 = run_seat(dict(entry16))
+        ok = (disp_pair["disposition"] == "executed"
+              and os.path.basename(disp_pair["receipt"]) == stale_name
+              and "paired via the typed result" in disp_pair["note"]
+              and ask_sha17[:12] in disp_pair["note"]
+              and disp_multi["disposition"] == "executed"
+              and os.path.basename(disp_multi["receipt"]) == fresh_name
+              and "2 typed records pair" in disp_multi["note"]
+              and disp_multi2["disposition"] == "executed"
+              and os.path.basename(disp_multi2["receipt"]) == fresh2_name
+              and "(ambiguity: 2 fresh candidates)" in disp_multi2["note"])
+        results.append(_report(
+            "v17", "typed-result ask-sha pairing binds the packet; multi "
+                   "hits resolve newest-by-mtime with the ambiguity named",
+            ok,
+            "paired -> executed naming the ask sha (staleness overridden "
+            "by proof); 2 records pair -> newest packet; no records -> "
+            "2 fresh candidates named",
+            [json.dumps(disp_pair, sort_keys=True),
+             json.dumps(disp_multi, sort_keys=True),
+             json.dumps(disp_multi2, sort_keys=True)]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,0 +1,99 @@
+{
+  "seat": "E4-zcode-bridge",
+  "wave": "fullrepair-20261213",
+  "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/E4.json",
+  "files_owned": [
+    "engine/carriers/zcode_bridge.py",
+    "engine/templates/wrapper-template.dwf.ts"
+  ],
+  "files_owned_md5": {
+    "engine/carriers/zcode_bridge.py": "ce880b7285bddd294ca4bf2d6ba01d5f",
+    "engine/templates/wrapper-template.dwf.ts": "848988982909ae953ae79f367afef811"
+  },
+  "fixed": [
+    {
+      "item": "fix-1 packet settlement determinism",
+      "detail": "run_seat no longer takes hits[0] by seat name (content-sha order). New settlement: (1) ask-sha pairing -- a typed result whose ask_sha256 equals the sha256 of the ON-DISK ask file names the exact landed packet (the entry's pinned ask_sha256 predates ask_transform hook appends, so on-disk bytes are the shared quantity; entry pin divergence is disclosed in the note); sha pairing overrides the freshness filter (same-bytes re-runs keep their old packet mtime); (2) multi-hit resolves newest packet mtime (deterministic tiebreak on name), note names the ambiguity and candidate count; (3) freshness rule -- a packet older than the ask file predates this ask and is NEVER settled executed (stale packets cannot fake executed); ask file unreadable -> nothing provable -> skipped-honest.",
+      "locations": [
+        "engine/carriers/zcode_bridge.py:1111-1231 (run_seat rewrite; was :1046-1080)",
+        "engine/carriers/zcode_bridge.py:1089 (_ask_file_sha256 helper)",
+        "engine/carriers/zcode_bridge.py:1102 (_packet_mtime helper)",
+        "engine/carriers/zcode_bridge.py:212 (TYPED_V2_KEYS)",
+        "engine/carriers/zcode_bridge.py:858-874 (read_typed_results schema dispatch: /2 requires ask_sha256 as 64-hex -> PH-E-TYPED-ASKSHA :862; legacy /1 stays a valid unpairable record; other schema reds PH-E-TYPED-SCHEMA)",
+        "engine/templates/wrapper-template.dwf.ts:90 (WRITER_PY argv gains ask_path)",
+        "engine/templates/wrapper-template.dwf.ts:110-114 (writer hashes the ask file bytes at launch)",
+        "engine/templates/wrapper-template.dwf.ts:118-120 (typed dict schema zcode-seat-result/2 with ask_sha256)",
+        "engine/templates/wrapper-template.dwf.ts:193 (world.run call passes p.ask_path)"
+      ]
+    },
+    {
+      "item": "fix-2 JSONL law newline=\"\\n\" + collect_once verdict dedup",
+      "detail": "All JSONL append writes in the face now pass newline=\"\\n\" (Windows text mode no longer translates LF to CRLF, which had silently broken the byte-identical dedup in relay_feedback on Windows). relay_feedback additionally normalizes historical CRLF rows on read so the never-append-twice contract is decisive across line-ending history. collect_once computed the verdict twice (old :1219 and dead recomputation :1226); the duplicate is removed.",
+      "locations": [
+        "engine/carriers/zcode_bridge.py:813 (append_ledger newline=\"\\n\"; was :794)",
+        "engine/carriers/zcode_bridge.py:957-960 (relay_feedback read-side CRLF normalization)",
+        "engine/carriers/zcode_bridge.py:969 (relay_feedback sink append newline=\"\\n\"; was :926)",
+        "engine/carriers/zcode_bridge.py:1294 (append_journal newline=\"\\n\"; was :1143 -- not in the ask's cited list but covered by the JSONL law: all JSONL appends)",
+        "engine/carriers/zcode_bridge.py:1370 (collect_once single verdict computation; duplicate at old :1226 removed)",
+        "engine/templates/wrapper-template.dwf.ts:139 (writer feedback append newline=chr(10); chr(10) is used because the WRITER_PY block lives in a TS template literal where \\n would be escape-processed)"
+      ]
+    },
+    {
+      "item": "fix-3 red-line family discipline",
+      "detail": "Seat-name grammar faults no longer carry PH-D-SEAT-NAME-ASCII. Per this face's own pathology registry (docstring PH-E-* = bad grammar/value faults; PH-D-* = non-ASCII discipline) and the rwf_spec.py:318 precedent (PH-E-SEAT-NAME), the check is split: an ASCII name violating SEAT_NAME_RE is a PH-E value fault (new code PH-E-SEAT-NAME-GRAMMAR); only a genuinely non-ASCII name carries PH-D-SEAT-NAME-ASCII. Applied at both sites (context validation and spawn-packet validation). PH-D-SEAT-NAME-ASCII is left to the pure ASCII-filename discipline face.",
+      "locations": [
+        "engine/carriers/zcode_bridge.py:407-419 (context site; PH-E-SEAT-NAME-GRAMMAR :416, PH-D non-ASCII :412; old :405)",
+        "engine/carriers/zcode_bridge.py:574-586 (spawn-packet site; PH-E :583, PH-D :579; old :566)"
+      ]
+    },
+    {
+      "item": "selftest battery extended for the three fixes",
+      "detail": "v07 now covers schema /2 (with ask_sha256) plus legacy /1 acceptance; v10 rewritten (wrapper presence + honest miss/unset spool); new v13 (ledger and feedback sink JSONL LF-only, zero CR), v14 (PH family split, zero leaks both sites), v15 (carrier journal one row, zero re-rows, LF-only), v16 (stale packet never settled; fresh packet executed newest-by-mtime with entry-pin divergence disclosed), v17 (typed-result ask-sha pairing binds the packet and overrides staleness by proof; 2-records multi-pair and 2-fresh-candidates multi-fresh both resolve newest-by-mtime with the ambiguity named). v17 also pins the pairing-key semantics: the pairing sha is the sha of the ask file bytes AS ON DISK (the first battery run caught the selftest hashing intended bytes instead of on-disk bytes -- CRLF from Windows text mode -- and the pairing correctly rejected it).",
+      "locations": [
+        "engine/carriers/zcode_bridge.py:1514+ (run_selftest; vectors v13-v17 added, v07/v10 updated)"
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "what": "The wrapper's TS execution layer (agent/ask facade, artifact board/markdown) is not executable in this environment -- the wrapper is HOST-LAUNCHED ONLY by contract.",
+      "why": "No ZCode host launch surface exists in this repair environment. The battery instead extracts WRITER_PY from the RENDERED wrapper (real template bytes) and runs it as the host would (`python -I -c WRITER_PY ...`), verifying packet write, typed /2 record with the correct ask_sha256, and LF-only feedback row end-to-end. The TS layer above WRITER_PY remains host-side and untested here (registered boundary of the face, not a new defect)."
+    }
+  ],
+  "battery": [
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/carriers/zcode_bridge.py selftest",
+      "rc": 0,
+      "output": "SELFTEST 17/17 vectors pass (v01-v17; v11's FAULT line is its expected SystemExit)"
+    },
+    {
+      "cmd": "python -I C:/Users/Live/AppData/Local/Temp/e4battery/e4_smoke.py",
+      "rc": 0,
+      "output": "E4-SMOKE 0 fail(s) -- 11 checks: cli-load, cli-spawn, writer-run (WRITER_PY extracted from the rendered wrapper), writer-packet, typed-v2 (ask_sha256 matches the on-disk ask sha), writer-fb-lf, run-seat-paired, cli-collect-settle, cli-collect, journal-zero-re-row (rows=1/1, no CR), sink-lf"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/carriers/dry_run.py selftest",
+      "rc": 0,
+      "output": "SELFTEST 10/10 vectors pass (collateral: sibling carrier unaffected)"
+    },
+    {
+      "cmd": "cd D:/ComplexAnalysis/rocqwash && python -I engine/carriers/receipt_collect.py selftest",
+      "rc": 0,
+      "output": "SELFTEST 10/10 vectors pass (collateral: sibling carrier unaffected)"
+    }
+  ],
+  "blockers": [
+    {
+      "file": "engine/carriers/dry_run.py:316-319",
+      "finding": "Same defect as E4's fix-3: seat-name grammar faults (SEAT_NAME_RE miss on ASCII names) carry PH-D-SEAT-NAME-ASCII instead of a PH-E value-fault code. Neighbor file -- another seat's ownership; needs the same PH-E/PH-D split.",
+      "extra": "engine/carriers/dry_run.py:887 -- its selftest vector v06 EXPECTS the old misfamily behavior (\"../escape\", an ASCII grammar fault, asserted as PH-D-SEAT-NAME-ASCII); the vector must be updated together with the code or the sibling selftest will red after the split."
+    },
+    {
+      "file": "engine/carriers/receipt_collect.py:322-325",
+      "finding": "Same defect as E4's fix-3 (PH-D-SEAT-NAME-ASCII fired on grammar faults). Neighbor file -- another seat's ownership; needs the same PH-E/PH-D split."
+    }
+  ],
+  "blockers_note": "E4's own face is self-contained (no cross-references into my two files; both sibling selftests pass rc=0 post-change). The blockers above are same-defect instances in neighbor files submitted for wave-master adjudication per the ownership law, not prerequisites of E4's fixes.",
+  "path_law": "No new absolute paths: template and spool/journal defaults still derive from __file__ (engine_dir/default_template_path/default_spool_dir/default_feedback_path unchanged); run_seat derives the spool from the entry's ask_path as before; battery scripts live outside the repo and take paths as arguments.",
+  "commit_law": "Zero commits/pushes: `git status --porcelain` on D:/ComplexAnalysis/rocqwash shows exactly the two owned files modified; no add/commit/push executed."
+}

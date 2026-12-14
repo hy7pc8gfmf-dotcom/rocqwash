@@ -17,7 +17,8 @@ Purpose.  The law-three harvest→derive→draft pipeline: turn live repository
 Interface.  python3 tools/evolve.py --draft-out PATH [--json PATH] [--top N]
   [--baseline PATH] [--watch-repo ORG/REPO]... [--sentinel-state PATH]
   [--suite-ledger PATH | --suite-now] [--gate] [--registry-git REPO
-  --registry-ref REF] | --selftest; see the extended contract below.
+  --registry-ref REF] [--worktree-scan] | --selftest; see the extended
+  contract below.
 
 Dependencies.  Python 3 stdlib only; sibling engines norm_lint.py, doc_lint.py,
   cw_sentinel.py, registry_audit.py, tests/run_tests.sh and the frozen eight
@@ -25,7 +26,9 @@ Dependencies.  Python 3 stdlib only; sibling engines norm_lint.py, doc_lint.py,
 
 Evidence.  --selftest vectors: canned signal injection (real subprocesses
   and stub engines), candidate-rule unit judgments, draft formation, frozen
-  exclusion, sentinel seen-idempotence, deterministic double run.
+  exclusion, sentinel seen-idempotence, deterministic double run, and the
+  clean-HEAD fitness face (a dirty live tree measures delta 0 on HEAD and
+  only moves under --worktree-scan).
 
 Exit-codes.  0 = harvest/derive/draft completed (adverse signals are data);
   2 = usage error; 9 = missing or unreachable input (fail-loud).
@@ -120,6 +123,22 @@ Exit-codes.  0 = harvest/derive/draft completed (adverse signals are data);
 #                       so its growth is not a fitness regression);
 #                       reduction_rate = (baseline - current) / baseline per
 #                       counter, 0.0 when the baseline counter is zero.
+# Clean-HEAD fitness.   The norm (a) and gate (g) tree signals scan the
+#                       committed HEAD tree (git archive unpacked into the
+#                       harvest temp dir), never the live working tree:
+#                       uncommitted parallel-seat faces must not enter a
+#                       fitness delta (30eaf61 precedent - a -855/+367
+#                       delta that included 10 uncommitted seats was a
+#                       polluted signal). --worktree-scan is the explicit
+#                       opt-in back to the live-tree scan. The live tree's
+#                       dirty account (git status --porcelain entry count
+#                       plus a capped path sample) rides the report's
+#                       tree_state face as disclosure only - it never
+#                       enters a fitness field, a candidate's evidence, or
+#                       any derived score. A tree that is not a committed
+#                       git work tree (selftest fixtures, bare checkouts)
+#                       is scanned as given with the fallback recorded in
+#                       tree_state.mode.
 # Scoring.  score = impact * min(evidence_raw, 10) / effort, rounded to 4
 #                       decimals; evidence_raw is the underlying item count
 #                       per rule (regressing files, error mass, maintained
@@ -166,6 +185,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 
 PROG = "evolve"
@@ -192,6 +212,8 @@ SENTINEL_TIMEOUT = 600     # sentinel once-round cap (network retries included)
 SUITE_TIMEOUT = 900        # run_tests.sh cap (measured run ~150s)
 AUDIT_TIMEOUT = 180        # registry_audit child cap (tmp clone included)
 DOC_LINT_TIMEOUT = 120     # doc_lint child cap (measured run ~9s)
+GIT_TIMEOUT = 60           # git probe/archive child cap (clean-HEAD face)
+DIRTY_SAMPLE_CAP = 20      # disclosure cap on dirty-path names (tree_state)
 FROZEN_LEDGER = "更新账.md"   # append-only frozen ledger (read-only surface)
 REPO_RE = re.compile(r"^[^/\s]+/[^/\s]+$")
 SUITE_SUMMARY_RE = re.compile(
@@ -473,6 +495,98 @@ def clip(text, cap=200):
     """Single-line evidence clip (same convention as the event stream)."""
     text = " ".join(str(text).split())
     return text if len(text) <= cap else text[:cap - 3] + "..."
+
+
+# ---- clean-HEAD fitness harvest (30eaf61 pollution rule) ---------------------
+
+
+def tree_probe(repo_root):
+    """Disclose the live tree state (data only; never a fitness input).
+
+    Returns {"mode", "head", "dirty_entries", "dirty_sample", "reason"}.
+    mode is "git-tree" when repo_root is inside a git work tree, else
+    "no-git-tree"; "head" is the committed HEAD sha (None on a repository
+    with no commit yet). The dirty account is the honest disclosure of the
+    live working tree (30eaf61 precedent: uncommitted parallel-seat faces
+    must never enter a fitness delta - the count and a capped name sample
+    stay data)."""
+    state = {"mode": "no-git-tree", "head": None, "dirty_entries": None,
+             "dirty_sample": [], "reason": None}
+    rc, _out, _err = run_child(["git", "-C", repo_root, "rev-parse",
+                                "--is-inside-work-tree"],
+                               "git work-tree probe", GIT_TIMEOUT)
+    if rc != 0:
+        state["reason"] = "not a git work tree; scanned as given"
+        return state
+    state["mode"] = "git-tree"
+    rc, out, _err = run_child(["git", "-C", repo_root, "rev-parse", "HEAD"],
+                              "git HEAD probe", GIT_TIMEOUT)
+    if rc == 0:
+        state["head"] = out.strip()
+    else:
+        state["reason"] = "no commit on HEAD yet; scanned as given"
+    rc, out, _err = run_child(["git", "-C", repo_root, "status",
+                               "--porcelain", "--untracked-files=normal"],
+                              "git dirty disclosure", GIT_TIMEOUT)
+    if rc == 0:
+        paths = sorted({ln[3:].strip().replace("\\", "/")
+                        for ln in out.splitlines() if len(ln) >= 4
+                        and ln.strip()})
+        state["dirty_entries"] = len(paths)
+        state["dirty_sample"] = paths[:DIRTY_SAMPLE_CAP]
+    return state
+
+
+def extract_head_tree(repo_root, tmpdir):
+    """Materialize the committed HEAD tree read-only (git archive face).
+
+    Writes <tmpdir>/head.tar via `git archive` and unpacks it (stdlib
+    tarfile, data filter) into <tmpdir>/head_tree - a byte image of the
+    committed state that the live working tree's uncommitted files cannot
+    reach. A git failure fails loud 9: silently falling back to the dirty
+    tree would be the exact 30eaf61 pollution this face exists to stop."""
+    tar_path = os.path.join(tmpdir, "head.tar")
+    rc, _out, err = run_child(["git", "-C", repo_root, "archive",
+                               "--format=tar", "HEAD", "-o", tar_path],
+                              "clean-HEAD archive", GIT_TIMEOUT)
+    if rc != 0:
+        fail("clean-HEAD extraction failed rc=%d: %s" % (rc, clip(err)), 9)
+    head_tree = os.path.join(tmpdir, "head_tree")
+    os.makedirs(head_tree)
+    try:
+        with tarfile.open(tar_path) as tf:
+            try:
+                tf.extractall(head_tree, filter="data")
+            except TypeError:  # stdlib without the 3.12 filter seam
+                tf.extractall(head_tree)
+    except tarfile.TarError as exc:
+        fail("clean-HEAD archive unpack failed: %s" % clip(exc), 9)
+    return head_tree
+
+
+def clean_scan_tree(repo_root, tmpdir, worktree_scan):
+    """Where the fitness signals must scan, plus the disclosure face.
+
+    Default: the committed HEAD tree (git archive) whenever repo_root is
+    a committed git work tree - fitness is a property of committed state,
+    never of a dirty shared working tree (30eaf61). The live tree is
+    scanned only when the caller passes --worktree-scan or the root is
+    not a committed git work tree; the fallback is recorded in
+    tree_state.mode/reason. The returned disclosure dict carries the
+    dirty account; callers keep it out of every fitness field."""
+    state = tree_probe(repo_root)
+    scan_root = repo_root
+    if state["mode"] != "git-tree" or state["head"] is None:
+        state["mode"] = "worktree-as-given"
+        return scan_root, state
+    if worktree_scan:
+        state["mode"] = "worktree-as-given"
+        state["reason"] = "--worktree-scan flag: live working tree scanned"
+        return scan_root, state
+    scan_root = extract_head_tree(repo_root, tmpdir)
+    state["mode"] = "clean-head"
+    state["reason"] = "fitness scanned the committed HEAD tree (git archive)"
+    return scan_root, state
 
 
 # ---- stage 1: harvest -------------------------------------------------------
@@ -1341,8 +1455,13 @@ def render_draft(draft_path, repo_root, candidates, notes, signals, top):
 # ---- pipeline ---------------------------------------------------------------
 
 
-def build_report(repo_root, top, signals, candidates, notes, draft_path):
-    """Assemble the rocqwash-evolve/1 report (fitness face included)."""
+def build_report(repo_root, top, signals, candidates, notes, draft_path,
+                 tree_state=None):
+    """Assemble the rocqwash-evolve/1 report (fitness face included).
+
+    tree_state is the disclosure face of the live working tree (dirty
+    count + capped path sample); it sits outside signals and fitness so
+    a derive rule can never score it (30eaf61 clean-HEAD rule)."""
     norm = signals.get("norm")
     fitness = {
         "baseline_delta": (norm["baseline_delta"] if norm else None),
@@ -1365,6 +1484,9 @@ def build_report(repo_root, top, signals, candidates, notes, draft_path):
         "notes": list(notes),
         "draft_path": os.path.abspath(draft_path),
         "fitness": fitness,
+        "tree_state": tree_state or {"mode": "unrecorded", "head": None,
+                                     "dirty_entries": None,
+                                     "dirty_sample": [], "reason": None},
     }
 
 
@@ -1372,12 +1494,17 @@ def run_pipeline(args):
     """harvest → derive → draft; returns the report object."""
     tmpdir = tempfile.mkdtemp(prefix="rocqwash_evolve_")
     try:
+        # the tree signals scan the committed HEAD state by default; the
+        # live working tree is opt-in (--worktree-scan) and the dirty
+        # account is disclosure only (30eaf61 clean-HEAD fitness rule)
+        scan_root, tree_state = clean_scan_tree(
+            args.repo_root, tmpdir, args.worktree_scan)
         signals = {}
         if args.baseline:
             jargon_map = args.jargon_map or os.path.join(
                 args.repo_root, DEFAULT_JARGON_MAP)
             signals["norm"] = harvest_norm(
-                args.repo_root, jargon_map, args.baseline, tmpdir)
+                scan_root, jargon_map, args.baseline, tmpdir)
         if args.watch_repos:
             signals["sentinel"] = harvest_sentinel(
                 args.watch_repos, args.sentinel_state,
@@ -1397,7 +1524,7 @@ def run_pipeline(args):
             whitelist = args.gate_whitelist or os.path.join(
                 args.repo_root, DEFAULT_GATE_WHITELIST)
             signals["gate"] = harvest_gate(
-                args.repo_root, whitelist, args.gate_ledger_dir, tmpdir)
+                scan_root, whitelist, args.gate_ledger_dir, tmpdir)
         if not signals:
             fail("no signal source requested: give at least one of "
                  "--baseline / --watch-repo / --suite-ledger / --suite-now / "
@@ -1407,7 +1534,7 @@ def run_pipeline(args):
                                   notes, signals, args.top)
         write_text(args.draft_out, draft_text)
         return build_report(args.repo_root, args.top, signals, candidates,
-                            notes, args.draft_out)
+                            notes, args.draft_out, tree_state)
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
@@ -1492,6 +1619,12 @@ def parse_args(argv):
     ap.add_argument("--registry-baseline", dest="registry_baseline",
                     default=None, metavar="PATH",
                     help="prior audit report for the increment accounting")
+    ap.add_argument("--worktree-scan", dest="worktree_scan",
+                    action="store_true",
+                    help="scan the live working tree instead of the clean "
+                         "HEAD tree (fitness measured on a dirty shared "
+                         "tree is the 30eaf61 pollution form; this flag "
+                         "is the explicit opt-in)")
     args = ap.parse_args(argv)
     if not args.draft_out:
         fail("--draft-out is required (the draft is the spawn-gate "
@@ -1533,10 +1666,13 @@ def main():
     delta_txt = ("error %s warn %s" % (fmt_int(delta["error"]),
                                        fmt_int(delta["warn"]))
                  if delta else "not harvested")
+    tree = report.get("tree_state") or {}
     print("evolve %s: signals=%d candidates=%d drafted=%d draft=%s "
-          "fitness_delta(%s)" % (SCHEMA, len(report["signals"]),
-                                 len(report["candidates"]), n_draft,
-                                 report["draft_path"], delta_txt))
+          "tree=%s dirty=%s fitness_delta(%s)"
+          % (SCHEMA, len(report["signals"]),
+             len(report["candidates"]), n_draft,
+             report["draft_path"], tree.get("mode", "unrecorded"),
+             tree.get("dirty_entries"), delta_txt))
     if args.json:
         print("json: " + os.path.abspath(args.json))
     return 0
@@ -1637,7 +1773,12 @@ def selftest():
           rule with the healthy-gate note, and the standing-writer row
           shape (the run_tests.sh ROCWASH_GATE_LEDGER_DIR append face)
           reading recorded with its counts carried as data on the Gate
-          health draft line.
+          health draft line;
+      [12] clean-HEAD fitness (30eaf61 rule): a dirty live tree discloses
+          its dirty count, the default CLI measures the committed HEAD
+          (delta 0 vs a clean baseline, uncommitted faces absent from the
+          extraction), --worktree-scan measures the dirt, and non-git
+          trees fall back with the mode recorded.
     """
     fails = []
     tmp = tempfile.mkdtemp(prefix="rocqwash_evolve_self_")
@@ -2161,12 +2302,103 @@ def selftest():
         print("PASS [11] gate-health harvest (stub rc faces, ledger scan, "
               "real norm child)")
 
+        # ---- [12] clean-HEAD fitness harvest + dirty disclosure ----
+        fit_repo = os.path.join(tmp, "fitrepo")
+        os.makedirs(fit_repo)
+        env12 = dict(os.environ)
+        env12.update({"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                      "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+                      "GIT_AUTHOR_DATE": "2026-01-01T00:00:00 +0000",
+                      "GIT_COMMITTER_DATE": "2026-01-01T00:00:00 +0000"})
+
+        def g12(*a):
+            p = subprocess.run(["git", "-C", fit_repo] + list(a), env=env12,
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT)
+            _expect(p.returncode == 0,
+                    "vector12 git %s failed: %s" % (a[0], p.stdout[-200:]),
+                    fails)
+            return p.stdout.decode("utf-8", errors="replace").strip()
+
+        g12("init")
+        _wf(os.path.join(fit_repo, "clean.py"), CLEAN_FIXTURE)
+        g12("add", "clean.py")
+        g12("commit", "-m", "committed clean face")
+        base12 = os.path.join(tmp, "fit_baseline.json")
+        rc, _o, err = run_child(
+            [sys.executable, "-B", NORM_TOOL, "--tree", fit_repo,
+             "--jargon-map", map_path, "--json", base12],
+            "vector12 baseline scan", NORM_TIMEOUT)
+        _expect(rc == 0, "vector12 baseline scan rc=%d %s" % (rc, err), fails)
+        # the 30eaf61 pollution form: an uncommitted jargon edit on the
+        # committed face plus an untracked jargon carrier
+        _wf(os.path.join(fit_repo, "clean.py"),
+            CLEAN_FIXTURE + "# persist-to-disk here\n")
+        _wf(os.path.join(fit_repo, "dirty_untracked.py"), DIRTY_FIXTURE)
+        probe = tree_probe(fit_repo)
+        _expect(probe["mode"] == "git-tree" and probe["dirty_entries"] == 2,
+                "vector12 dirty disclosure (2 live entries): %s" % probe,
+                fails)
+        _expect(probe["head"] == g12("rev-parse", "HEAD"),
+                "vector12 head disclosure", fails)
+        _expect(tree_probe(tree)["mode"] == "no-git-tree"
+                and tree_probe(tree)["dirty_entries"] is None,
+                "vector12 non-git probe falls back honestly", fails)
+        head_tree12 = extract_head_tree(fit_repo, tmp)
+        _expect(sorted(os.listdir(head_tree12)) == ["clean.py"],
+                "vector12 extraction carries committed faces only: %s"
+                % sorted(os.listdir(head_tree12)), fails)
+        _expect(open(os.path.join(head_tree12, "clean.py"),
+                     encoding="utf-8").read() == CLEAN_FIXTURE,
+                "vector12 extraction holds the committed bytes (the "
+                "uncommitted jargon edit is absent)", fails)
+        os.makedirs(os.path.join(tmp, "d3"))
+        out_clean = os.path.join(tmp, "report_clean.json")
+        out_live = os.path.join(tmp, "report_live.json")
+        common12 = ["--repo-root", fit_repo, "--baseline", base12,
+                    "--jargon-map", map_path, "--top", "1"]
+        rc, sout, _e = run_child(
+            [sys.executable, "-B", tool, "--draft-out",
+             os.path.join(tmp, "d3", "d_clean.md"), "--json", out_clean]
+            + common12, "vector12 clean run", SUITE_TIMEOUT)
+        _expect(rc == 0, "vector12 clean run rc=%d: %s" % (rc, sout[-300:]),
+                fails)
+        rc, sout, _e = run_child(
+            [sys.executable, "-B", tool, "--draft-out",
+             os.path.join(tmp, "d3", "d_live.md"), "--json", out_live,
+             "--worktree-scan"] + common12,
+            "vector12 worktree-scan run", SUITE_TIMEOUT)
+        _expect(rc == 0, "vector12 worktree-scan run rc=%d: %s"
+                % (rc, sout[-300:]), fails)
+        rep_clean = load_json(out_clean, "vector12 clean report")
+        rep_live = load_json(out_live, "vector12 live report")
+        _expect(rep_clean["tree_state"]["mode"] == "clean-head"
+                and rep_clean["tree_state"]["dirty_entries"] == 2,
+                "vector12 clean-head mode with the dirty count disclosed: %s"
+                % rep_clean["tree_state"], fails)
+        _expect(rep_clean["fitness"]["translatable_delta"]["error"] == 0
+                and rep_clean["signals"]["norm"]["current"]["files"] == 1,
+                "vector12 fitness measured on HEAD: dirty tree reads delta 0 "
+                "and 1 face: %s / %s"
+                % (rep_clean["fitness"]["translatable_delta"],
+                   rep_clean["signals"]["norm"]["current"]), fails)
+        _expect(rep_live["tree_state"]["mode"] == "worktree-as-given"
+                and "--worktree-scan" in (rep_live["tree_state"]["reason"]
+                                          or ""),
+                "vector12 worktree-scan opt-in recorded: %s"
+                % rep_live["tree_state"], fails)
+        _expect(rep_live["fitness"]["translatable_delta"]["error"] == 2
+                and rep_live["signals"]["norm"]["current"]["files"] == 2,
+                "vector12 live scan measures the dirt (delta 2, 2 faces): %s"
+                % rep_live["fitness"]["translatable_delta"], fails)
+        print("PASS [12] clean-HEAD fitness harvest + dirty disclosure")
+
         if fails:
             print("== evolve selftest: %d FAIL ==" % len(fails))
             for f in fails:
                 print("FAIL:", f)
             return 2
-        print("EVOLVE-SELFTEST PASS: eleven vector groups green")
+        print("EVOLVE-SELFTEST PASS: twelve vector groups green")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -1,8 +1,8 @@
 {
   "skill_id": "cw-ci-sop",
   "file": "docs/skill-sources/cw-ci-sop/SKILL.md",
-  "bytes": 145506,
-  "md5": "4af240ec660e502b516f755f75770150",
+  "bytes": 145526,
+  "md5": "ba3adc7b7d97089b7327011cdd657121",
   "header_lines": [1, 13],
   "casting": "mechanical-only",
   "behavioral_lines": [
@@ -44,7 +44,7 @@
     {"section_id": "cw-ci-sop::s12", "title": "§1·G EOF 五步发射序列与五证预配（v2.1 20261023 新立——S10 EOF 后 72 magic 意外→S11/S12 前置化零危簇的流程化沉淀·判例源 `_S12R4预扫-20261023`〔edf2bad2〕＋S11/S12 收口回执）", "lines": [190, 199], "symptoms": ["EOF 后收口流程", "五证是哪五证", "清单陈旧禁用", "正本 md5 漂移", "预配前置"], "keywords": ["EOF五步", "五证", "预配前置", "移动靶", "禁推"], "summary": "EOF 后五步发射序列（扩位/清单重生成/fire/parse/判读）+五证预配前置制；陈旧清单禁用，任一证 FAIL 禁推，跨漂恒定性须显式验证。"},
     {"section_id": "cw-ci-sop::s13", "title": "§1·H 两向门选律六条（v2.1 20261023 新立——红线② Set 承载律配套·QeqT/QleT'/QltT/NatLe 双面桥方向判定可执行判据·S10 六十炮「反转族」全账沉淀·判例源 `_S10终段问题详析-20261023` §二〔38e1d8dc〕）", "lines": [200, 211], "symptoms": ["双向桥方向用反", "面转向报错", "QltT 参数省略红", "NatLe 裸 lia 红", "接口形债"], "keywords": ["两向门", "QeqT", "QleT'", "QltT", "NatLe", "面转向", "q_neq正典", "REQNOEXPORT"], "summary": "双面桥方向判定六条（先定目标面/开门口诀门名前半=来源面/裹桥禁 term 形 apply/QltT 两参显式/NatLe 双桥/三面纠缠先勘实质面）+q_neq match 正典+接口形债三路线。"},
     {"section_id": "cw-ci-sop::s14", "title": "§1·I Set 仓双闸现役判读（v2.3 20261026 新立——红线律 v2.5 裁决八落地·ConstructiveWorld-Set 仓 gate6/gate7 转现役·法有文亦有牙）", "lines": [212, 221], "symptoms": ["gate6 词面普查红", "gate7 magic 增量", "基线再生成", "跨机 run 连坐取消", "信任缓存泄漏", "两向总线"], "keywords": ["gate6", "gate7", "Obj.magic", "基线纪律", "CI链位次", "跨机不破坏", "绿门回写"], "summary": "Set 仓 gate6/gate7 现役判读：红在增量基线 0/0/0、gate7 泄露最终仲裁（三源判读）、基线再生成须同 commit 申报、跨机不破坏+绿门回写+两向总线。"},
-    {"section_id": "cw-ci-sop::s15", "title": "§1·J gate7 假绿判例与 E3/E2 处方（v2.4 20261104 新立——云端 CI #178 gate7 全树普查五件 27 处 magic〔工单标题误计 28·逐件枚举与 CI 实测均 27·justification-20261104 已登记〕 泄露判例·UpAblMetaWindow 落位假绿事故·工单定谳 E3/E2 两处方·gate7 工具两故障处置·拒 rebaseline 冻结）", "lines": [222, 235], "symptoms": ["gate7 假绿", "落位记录与 CI 实测不符", "泛型引理 magic", "Record 字段 magic", "局部探针 scope 假绿", "中文注释漏网", "虚报收工"], "keywords": ["gate7", "假绿三形态", "E3特化", "E2标注", "全名普查", "CJK零扫描", "附件级实测", "零属性令"], "summary": "gate7 假绿判例族：提取终判唯一采信现势第一手实测；E3=具体载体特化/E2=显式类型标注；假绿三形态+附件级实测收工即抽+仓库界面零属性令。"},
+    {"section_id": "cw-ci-sop::s15", "title": "§1·J gate7 假绿判例与 E3/E2 处方（v2.4 20261104 新立——云端 CI #178 gate7 全树普查五件 27 处 magic〔工单标题误计 28·逐件枚举与 CI 实测均 27·justification-20261104 已登记〕 泄露判例·UpAblMetaWindow 落位假绿事故·工单定谳 E3/E2 两处方·gate7 工具两故障处置·拒 rebaseline 冻结）", "lines": [222, 235], "symptoms": ["gate7 假绿", "双闸红了怎么判读的 gate7 腿", "落位记录与 CI 实测不符", "泛型引理 magic", "Record 字段 magic", "局部探针 scope 假绿", "中文注释漏网", "虚报收工"], "keywords": ["gate7", "双闸判读", "假绿三形态", "E3特化", "E2标注", "全名普查", "CJK零扫描", "附件级实测", "零属性令"], "summary": "gate7 假绿判例族：提取终判唯一采信现势第一手实测；E3=具体载体特化/E2=显式类型标注；假绿三形态+附件级实测收工即抽+仓库界面零属性令。"},
     {"section_id": "cw-ci-sop::s16", "title": "§2 段二·信任缓存验证 SOP", "lines": [236, 251], "symptoms": ["改一行要重编多少", "E949 闭包预算", "签名移位下游谁改", "撕裂 Inconsistent", "收编外来包", "快照对表绿但装载红"], "keywords": ["E949", "闭包预算", "签名移位", "双环境差分", "收编五步", "TORN", "咬合性", "digest失效"], "summary": "段二信任缓存：E949 闭包预算（注释改也失效）/签名移位全库实扫/双环境差分定位/邻居收编五步/digest 失效 SOP/E963 咬合性盲区/TORN 撕裂处置。"},
     {"section_id": "cw-ci-sop::s17", "title": "§3 段三·云端认证 SOP", "lines": [252, 264], "symptoms": ["什么时候能 push", "推前闸门四件套", "模块落装推送", "CI 盯守红域判读", "存量红还是新伤红", "queued 该不该重跑"], "keywords": ["推前四件套", "白名单add", "落装runbook", "红域校验单", "run盯守", "ls-remote", "NETRED钉IP"], "summary": "段三云端认证：推前闸门四件套（含本地哨兵全套预演）/白名单逐件 add 禁 add . /落装成例复用制/run 盯守分层判红——存量红禁动闸禁降级黄档。"},
     {"section_id": "cw-ci-sop::s18", "title": "§4 跨段禁忌总表（二十二条，违者即停）", "lines": [265, 289], "symptoms": ["并发开几路", "4 路并行 OOM", "假绿变体族谱", "硬闸能不能降黄档", "vm_compute 卡死", "叶子怎么拆", "CI 空磨到强杀", "PR 旧炉霸机"], "keywords": ["禁忌22条", "并发三档", "假绿族谱", "硬闸红保持", "vm_compute", "独立叶律", "早停", "PR不对称并发"], "summary": "跨段禁忌 22 条：并发三档分级/注释改=缓存失效/假绿族谱/冰川件禁早杀/硬闸红保持禁降级/vm_compute let 提拎/独立叶律/批处理诊断/CI 早停显式帽/PR 航道不对称并发/五字段句点形/跨线四闸。"},

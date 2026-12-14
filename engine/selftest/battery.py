@@ -61,14 +61,31 @@ Matrices (one battery vector each)
          settled gate row carries the MISMATCH tag
     b08  spec rejected at intake through the runner face: SpecRejected
          carries the validator red lines (fail-loud, the wave cannot start)
-    b09  interpreter seam: every run-wave gate argv head actually runs
+    b09  push_gate selftest passes (the single-flight push gate's frozen
+         lifecycle / concurrent / ttl / crash vectors, run in-process)
+    b10  push_gate_distributed selftest passes (its frozen vectors run
+         against a local throwaway bare remote; needs the git binary on
+         PATH, zero network)
+    b11  zcode_bridge carrier selftest passes (its frozen vectors: load /
+         spawn / collect / run_seat / template contract)
+    b12  five-plugin smoke: task_ledger / task_intake / ask_transform /
+         prm_close / registry each run_selftest() rc0 in-process
+
+    b09-b12 close the runner-only blind spot: until the fullrepair wave
+    these selftests ran only by hand, and a face that drifted (a renamed
+    parameter, a broken import) stayed invisible to the battery.  Each
+    vector loads the face by explicit file path and calls its selftest
+    entry point in-process; a face that fails to LOAD is a failed vector
+    naming the exception, never a battery crash.
+
+    b13  interpreter seam: every run-wave gate argv head actually runs
          (passthrough heads untouched; the literal "python" head
          substituted by sys.executable exactly when a "python -I" probe
          does not actually run - a PATH-resolvable name can still be a
          broken stub); the adapted temp spec validates green and the
          frozen fixture bytes still carry the pinned head
 
-Interpreter seam (battery 1.1.0)
+Interpreter seam (battery 1.2.0)
 --------------------------------
     The frozen fixtures pin the gate argv head "python" (the wave specs'
     "cmd" arrays).  A name that merely exists on PATH is not enough: the
@@ -82,7 +99,7 @@ Interpreter seam (battery 1.1.0)
     The substitution applies only to the temp spec copy each vector
     feeds run_wave; on a host where the head actually runs, the vectors
     use the frozen fixture paths exactly as before.  The seam is pinned
-    loud by b09; the frozen fixture bytes are never rewritten (a battery
+    loud by b13; the frozen fixture bytes are never rewritten (a battery
     change appends a row to engine/VERSIONING.md).
 
 Frozen fixtures (fixtures/)
@@ -121,7 +138,7 @@ import sys
 import tempfile
 
 FACE = "rwf_selftest_battery"
-BATTERY_VERSION = "1.1.0"
+BATTERY_VERSION = "1.2.0"
 RC_GREEN = 0
 RC_RED = 1
 
@@ -139,6 +156,23 @@ GATE_MISMATCH = os.path.join(FIXTURES_DIR, "mini-wave-gate-mismatch.json")
 SPOOL_FIXTURE = os.path.join(FIXTURES_DIR, "spool-selftest-mini-wave")
 INVALID_DIR = os.path.join(FIXTURES_DIR, "invalid")
 GHOST_PLUGIN = os.path.join(INVALID_DIR, "ghost-hook.py")
+
+PLUGINS_DIR = os.path.join(ENGINE_DIR, "plugins")
+CARRIERS_DIR = os.path.join(ENGINE_DIR, "carriers")
+PUSH_GATE = os.path.join(PLUGINS_DIR, "push_gate.py")
+PUSH_GATE_DIST = os.path.join(PLUGINS_DIR, "push_gate_distributed.py")
+ZCODE_BRIDGE = os.path.join(CARRIERS_DIR, "zcode_bridge.py")
+
+# The five coordination plugin faces, one smoke entry point each -- the
+# b12 aggregate-run vector drives all five in-process (paths derived from
+# this script's own location; no machine-pinned absolutes).
+SMOKE_FACES = (
+    ("task_ledger", os.path.join(PLUGINS_DIR, "task_ledger.py")),
+    ("task_intake", os.path.join(PLUGINS_DIR, "task_intake.py")),
+    ("ask_transform", os.path.join(PLUGINS_DIR, "ask_transform.py")),
+    ("prm_close", os.path.join(PLUGINS_DIR, "prm_close.py")),
+    ("registry", os.path.join(PLUGINS_DIR, "registry.py")),
+)
 
 # (fixture filename, expected code, expected dotted field) -- the two-form
 # signature the battery asserts, one invalid spec per red form.
@@ -160,10 +194,23 @@ RED_FORMS = (
 
 
 def _load_module(name, path):
-    """Import one module from an explicit file path (no sys.path use)."""
+    """Import one module from an explicit file path (no sys.path use).
+
+    The module is registered in sys.modules under ``name`` before exec
+    (the importlib-recipes pattern): a face's selftest may look itself up
+    in-process -- push_gate_distributed v16 patches its own ``_scan``
+    through ``sys.modules[__name__]`` -- and an unregistered load
+    KeyErrors there.  A failed exec pops the registration again so a
+    later run (a neighbor face being repaired live) re-executes cleanly.
+    """
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    sys.modules[name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
     return module
 
 
@@ -635,6 +682,72 @@ def _vector_interpreter_seam(runner, spec_face):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _run_face_selftest(name, path, entry):
+    """Load one face by explicit path and run its selftest entry point.
+
+    Returns (ok, got_lines).  A face that fails to load, carries no entry
+    point, or whose selftest exits non-zero is a FAIL with the fact named:
+    a broken neighbor face is a red vector, never a battery crash and
+    never a silently skipped vector (SystemExit counted too -- a face that
+    sys.exits at import or inside its selftest is the same red).
+    """
+    if not os.path.isfile(path):
+        return False, ["face missing: %s" % path]
+    try:
+        module = _load_module("rwf_battery_face_%s" % name, path)
+    except (Exception, SystemExit) as exc:
+        return False, ["%s failed to load: %s: %s"
+                       % (os.path.basename(path), type(exc).__name__, exc)]
+    runner = getattr(module, entry, None)
+    if runner is None:
+        return False, ["%s carries no %s()" % (os.path.basename(path), entry)]
+    try:
+        rc = runner()
+    except (Exception, SystemExit) as exc:
+        return False, ["%s %s() raised %s: %s"
+                       % (os.path.basename(path), entry,
+                          type(exc).__name__, exc)]
+    return rc == 0, ["rc=%r" % (rc,)]
+
+
+def _vector_push_gate():
+    """b09: the single-flight push gate selftest passes."""
+    ok, got = _run_face_selftest("push_gate", PUSH_GATE, "selftest")
+    return _report("b09", "push_gate selftest (lifecycle / concurrent / "
+                   "ttl / crash vectors, in-process)", ok, "rc0", got)
+
+
+def _vector_push_gate_distributed():
+    """b10: the distributed push gate selftest passes (local bare remote)."""
+    ok, got = _run_face_selftest("push_gate_distributed", PUSH_GATE_DIST,
+                                 "selftest")
+    return _report("b10", "push_gate_distributed selftest (frozen vectors "
+                   "against a local throwaway bare remote; git on PATH)",
+                   ok, "rc0", got)
+
+
+def _vector_zcode_bridge():
+    """b11: the zcode_bridge carrier selftest passes."""
+    ok, got = _run_face_selftest("zcode_bridge", ZCODE_BRIDGE, "run_selftest")
+    return _report("b11", "zcode_bridge carrier selftest (load / spawn / "
+                   "collect / run_seat / template vectors)", ok, "rc0", got)
+
+
+def _vector_plugin_smoke():
+    """b12: the five coordination plugins' selftests all pass."""
+    got = []
+    ok = True
+    for name, path in SMOKE_FACES:
+        face_ok, face_got = _run_face_selftest(name, path, "run_selftest")
+        ok = ok and face_ok
+        got.append("%s: %s" % (name, "; ".join(face_got)))
+    return _report("b12", "five-plugin smoke (task_ledger / task_intake / "
+                   "ask_transform / prm_close / registry run_selftest)",
+                   ok, "rc0 per face", got)
+
+
+
+
 def run_battery():
     """Run the frozen battery; rc0 iff every vector passes."""
     missing = _fixtures_present()
@@ -643,18 +756,43 @@ def run_battery():
         for path in missing:
             print("     got: missing/invalid: %s" % path)
         return RC_RED
-    runner, spec_face = _load_faces()
-    results = [
-        _vector_green_spec(spec_face),
-        _vector_red_forms(spec_face),
-        _vector_dry_run(runner),
-        _vector_fresh_run(runner),
-        _vector_resume(runner),
-        _vector_resume_stable(runner),
-        _vector_gate_mismatch(runner),
-        _vector_intake_loud(runner),
-        _vector_interpreter_seam(runner, spec_face),
-    ]
+    results = []
+    try:
+        runner, spec_face = _load_faces()
+    except (Exception, SystemExit) as exc:
+        runner = spec_face = None
+        load_got = ["%s: %s" % (type(exc).__name__, exc)]
+        print("FAIL battery-face-load rwf_run/rwf_spec failed to load")
+        for line in load_got:
+            print("     got: %s" % line)
+    if runner is not None:
+        results.extend([
+            _vector_green_spec(spec_face),
+            _vector_red_forms(spec_face),
+            _vector_dry_run(runner),
+            _vector_fresh_run(runner),
+            _vector_resume(runner),
+            _vector_resume_stable(runner),
+            _vector_gate_mismatch(runner),
+            _vector_intake_loud(runner),
+            _vector_interpreter_seam(runner, spec_face),
+        ])
+    else:
+        # The runner faces are neighbor-owned and may be mid-repair; the
+        # eight runner vectors AND the b13 interpreter seam fail loud by
+        # tag (nothing suppressed, no crash) while b09-b12 stay evaluable
+        # -- they do not need rwf_run.
+        for tag in list(range(1, 9)) + [13]:
+            results.append(_report(
+                "b%02d" % tag, "runner/validator face load guard", False,
+                "rwf_run/rwf_spec failed to load - the vector cannot run",
+                load_got))
+    results.extend([
+        _vector_push_gate(),
+        _vector_push_gate_distributed(),
+        _vector_zcode_bridge(),
+        _vector_plugin_smoke(),
+    ])
     total = len(results)
     passed = sum(1 for ok in results if ok)
     print("BATTERY %d/%d vectors pass (battery %s/%s)"
