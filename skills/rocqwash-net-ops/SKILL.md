@@ -1,5 +1,7 @@
 ---
 name: rocqwash-net-ops
+description: >-
+  Entry skill for rocqwash network operations (dual-pin hosts distillation, sticky entry). Any session hitting a network red - ls-remote red, API 000, HTTP 500, checkout not-our-ref - loads this skill before acting: (1) symptom-to-action routing on the net_diag face, diagnose first then prescribe (the network-domain shape of "diagnose before firing"; net-gated faces follow the ROCWASH_MCP_ALLOW_NET ...
 descriptionZh: >-
   rocqwash 网络运维入口技能（双钉 hosts 蒸馏·黏性②入口）。凡会话撞网络红——ls-remote failing／API 000／HTTP 500／checkout not-our-ref——先加载本技能再动手：①症状→动作路由（面名 net_diag·先 diagnose 后 prescribe＝网络域「先诊后炮」正形·net-gated 照 ROCQWASH_MCP_ALLOW_NET 惯例）；②五族判别表（dead-pin／bridge-hijacked／probe-masked／deep-window／WAF-异网 各一行·治法与不可行项如实）；③三路判别式蒸馏五律（桥劫检查先行／ghproxy 掩盖律／MinGW curl 不读 hosts／PowerShell 真读／DNS 勿作判据）；④repin elicitation 纪律（identifier=目标 IP 逐字·平台自动提权·ROCWASH_NET_LOG 审计账·ROCWASH_HOSTS_PATH 重定向 temp·real hosts 零触碰）；⑤喂镜联动（镜面滞后族→attn/_feed_mirror_rocqwash.py 指路·rc 0/9 幂等）；⑥自检句三点（面在册／五族五行齐／md5 三点一致）。触发词：ls-remote failing／API 000／HTTP 500／hosts 死钉／双钉／桥劫／ghproxy／深窗／repin／喂镜／not-our-ref。
 descriptionEn: >-

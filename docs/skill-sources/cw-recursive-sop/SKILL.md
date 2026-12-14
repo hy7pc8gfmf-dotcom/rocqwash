@@ -1,9 +1,7 @@
 ---
 name: cw-recursive-sop
 description: >-
-
-  Execution SOP for recursive evolution: recursive-chain networking, loop turnover, self-correction, and safe progression as a reusable operating procedure for any project or repository. Encodes three necessary conditions (meta-verification layer, chain self-adjudication without waiting for candidate orders, same-round experience write-back to canon), seven iron laws (continue on completion, five-class escalation interception, cap control, queue-exit receipts, write-back, optional watch, self-continuation), seven methodological pillars (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-blind cross-confirmation, cap cross-check, self-continuation), the three-tier parallel-safety layer law, the repair-round self-healing autopsy law, and a CreateWorkflow phase template. Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-verifiers work is requested.
-
+  Execution SOP for recursive evolution: it turns the networking, loop turnover, self-correction, and safe progression of a recursive chain into a reusable operating procedure, applicable to the recursive-evolution adaptation and operation of any project or repository. Encodes the three necessary conditions (a meta-verification layer, chain self-adjudication without waiting for candidate orders, and same-round experience write-back to canon), the seven iron laws (continue on completion, escalation interception for five classes, cap control, queue-exit receipts, write-back, optional watch, self-continuation), the seven methodological pillars (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template. Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-verifiers work is requested.
 descriptionZh: >-
   递归式演进的执行级 SOP。把递归链的组网、转环、自纠与安全推进固化为可复用的操作规程，适用于任何项目或仓库的递归式演进改造与运行。覆盖三个必要条件（元验证层、递归链自裁决、经验同轮回写）、七条硬性要求、七根方法支柱、并行安全的三档层律、修复轮的自动修复剖析责任，以及一个 CreateWorkflow 阶段模板。凡涉及递归式演进、自裁决推进、递归链或验证器的验证器时加载。
 descriptionEn: >-
@@ -48,8 +46,8 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## 七支柱（方法论）
 
 1. **契约先行并行法**：接口冻结在契约面→席位互不等零交叠
-2. **多飞谱系**：首飞→升级→裁决→修正→续飞→绿（红=闸抓真问题的信号）
-3. **元验证层**：test_tool_selftests 枚举全工具 --selftest·红/缺/未豁免 fail-loud
+2. **多飞谱系**：首飞→升级→裁决→修正→续飞→passing（failing=闸抓真问题的信号）
+3. **元验证层**：test_tool_selftests 枚举全工具 --selftest·failing/缺/未豁免 fail-loud
 4. **红必吐**：失败印首 40＋尾 20 行＋fail-first 摘要（禁裁剪吞红）
 5. **双盲互证**：两独立诊断收敛＝根因实锤
 6. **帽对表**：declared cap vs git diff 实际文件集（超帽=blocker）
@@ -85,7 +83,7 @@ Phase 0: 撞单闸（files.glob 回执探在）＋基线复验（head==BASE·dir
 Phase 1: N 席并行（契约先行·帽对表）
 Phase 1.5: 元层/补丁收口席（如有裁决产物）
 Phase 2: 五闸全稿＋集成测试（忠实壳·沙箱窄PATH判例内置）
-Phase 3: 复核（帽对表＋layer-law＋survey 对表＋五闸双面抽验）
+Phase 3: 复核（帽对表＋layer-law＋survey cross-check against the reference＋五闸双面抽验）
 Phase 4: 推岸（API git-data·-uall/尾斜杠/--no-filters 判例内置）＋CI 判读 FULL
 Phase 5: 回执＋递归输出（下一轮队列·自续环驱动）
 ```

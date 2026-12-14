@@ -3,13 +3,13 @@ name: cw-tail-supply
 description: >-
   Batch supply methodology that dissolves interface assumptions of tail modules into substantive supplied theorems, as a complete pipeline SOP. Covers the four redlines, a three-color coverage map against duplicate supply, wall-family quick judgment, face sorting, the naming law and merging law, the sandbox quick-test method, the G3 controlled-experiment protocol, and an eight-slot pitfall library; v1.1 adds the five consumer-site wash laws (quantity-scale grep sweeps, statement-face earn is not consumer-site clearing, two-way gate selection with the q_neq match canon, handoff ledger three-defect guard, static-read probe arbitration and trimming law); v1.2 adds the pre-pin and proof-close loop with three-level export. Use for assumption-to-theorem conversion, supplied-piece work orders, partial supply upgrades, no-supply-first strikes, sandbox compile probes, consumer-site clearing after supply lands, and full-domain pre-pin inventory minting.
 descriptionZh: >-
-  ConstructiveWorld 尾百假设消解批量供给方法论——对库尾模块的接口假设做批量「消解为非平凡供给定理」的完整流水线 SOP。涵盖：红线四条纲领、三色图防重复供给、墙族速判、面分拣、命名律与合并律、沙箱快测、G3 对照实验口径、八坑位库；v1.1 20261023 增消费位洗波五律（§12——洗面引理/供给件落库后下游模块消费位批量清偿：消费位量级六式 grep 专扫律「语句面 earn≠消费位清」、两向门选律六条＋q_neq match 正典、交割账条三病防呆＋静态判读探针仲裁律、批量裹桥工装化四要件）；v1.2 20261024 增预勘-炮证闭环（§12.6——守席三产出：全域预钉清单/漏网新现形登记/糖账·攻席义务＝炮证逐站回填·预钉不构成免验）。凡涉以下任务必先加载：假设消解转定理、伴生供给件书写、🟡部分供升级、⚪无供首攻、供给模块合并、rocq 沙箱快测编译、洗面引理/供给件下游消费位清偿、裹桥交割账铸造、消费位量级估算、大模块消解掘进配账、全域预钉清单铸造与炮证回填闭环。
+  ConstructiveWorld 尾百假设消解批量供给方法论——对库尾模块的接口假设做批量「消解为非平凡供给定理」的完整流水线 SOP。涵盖：红线四条纲领、三色图防重复供给、墙族速判、面分拣、命名律与合并律、沙箱快测、G3 对照实验口径、八坑位库；v1.1 20261023 增消费位洗波五律（§12——洗面引理/供给件落库后下游模块消费位批量清偿：消费位量级六式 grep 专扫律「语句面 earn≠消费位清」、两向门选律六条＋q_neq match canonical、交割账条三病防呆＋静态判读探针仲裁律、批量裹桥工装化四要件）；v1.2 20261024 增预勘-炮证闭环（§12.6——守席三产出：全域预钉清单/漏网新现形登记/糖账·攻席义务＝炮证逐站回填·预钉不构成免验）。凡涉以下任务必先加载：假设消解转定理、伴生供给件书写、🟡部分供升级、⚪无供首攻、供给模块合并、rocq 沙箱快测编译、洗面引理/供给件下游消费位清偿、裹桥交割账铸造、消费位量级估算、大模块消解掘进配账、全域预钉清单铸造与炮证回填闭环。
 descriptionEn: >-
   Batch supply methodology that dissolves interface assumptions of tail modules into substantive supplied theorems, as a complete pipeline SOP. Covers the four redlines, a three-color coverage map against duplicate supply, wall-family quick judgment, face sorting, the naming law and merging law, the sandbox quick-test method, the G3 controlled-experiment protocol, and an eight-slot pitfall library; v1.1 adds the five consumer-site wash laws (quantity-scale grep sweeps, statement-face earn is not consumer-site clearing, two-way gate selection with the q_neq match canon, handoff ledger three-defect guard, static-read probe arbitration and trimming law); v1.2 adds the pre-pin and proof-close loop with three-level export. Use for assumption-to-theorem conversion, supplied-piece work orders, partial supply upgrades, no-supply-first strikes, sandbox compile probes, consumer-site clearing after supply lands, and full-domain pre-pin inventory minting.
 ---
 
 # Skill: cw-tail-supply
-# 尾百假设消解批量供给方法论（20261001 两批实战沉淀；供给模块 63-70 八件 48 定理全链零 FAIL；**v1.1 20261023 收编入包＋S 系 Prop 清除战役主战场五律增补——§12 新立（消费位洗波五律：§12.1 消费位量级六式 grep 专扫律／§12.2 两向门选律六条＋q_neq match 正典／§12.3 交割账条三病防呆＋静态判读探针仲裁律／§12.4 批量裹桥工装化四要件／§12.5 供家实签第一手律）·本战役正是本技能的消费位主战场·增量仅 §12 与本版本注记·§0-§11 一字未动**；**v1.2 20261024 收官——S 线 15/15 全绿收官增补：§12.6 预勘-炮证闭环新立（守席三产出＝全域预钉清单〔§12.5 字段照用〕/漏网新现形登记/糖账·攻席义务＝炮证逐站回填·预钉不构成免验·判例源 S14 接任席全域预钉三站全命中）·增量仅 §12.6 与本版本注记·§0-§12.5 一字未动**；**v1.3 20261201 反向修订——§5 坑位库增第 9 条（`vm_compute` 映射内重复求值爆炸坑：`map`/`fold`/`nth` 内重算子必于 Section 0 以 `let L := <重算子> in map ...` 单次绑定＋纯 `reflexivity` 桥接，零声明面变动，Set CI PR#96 `#41/#42` 实证 `s2n17/18` 22s/26s vs 无 `let` 八件 11.5m→3h22m 撞 6h/12h 超时，100×–250× 加速）·增量仅 §5#9 与本版本注记·余文未动**；**v1.4 20261207 反向修订——§5 坑位库增第 10 条 born-clean 提取干净形坑（gate7 红判唯一口径＝相对基线的回归·处方 `intros H. inversion H. Qed.` 零 magic·探针先验再落刀——Set CI #33 born-clean 红判→#34 attempt2 绿实证·判例总账 L5）·增量仅 §5#10＋§5 题行＋本版本注记·余文未动**）
+# 尾百假设消解批量供给方法论（20261001 两批实战沉淀；供给模块 63-70 八件 48 定理全链零 FAIL；**v1.1 20261023 收编入包＋S 系 Prop 清除战役主战场五律增补——§12 新立（消费位洗波五律：§12.1 消费位量级六式 grep 专扫律／§12.2 两向门选律六条＋q_neq match canonical／§12.3 交割账条三病防呆＋静态判读探针仲裁律／§12.4 批量裹桥工装化四要件／§12.5 供家实签第一手律）·本战役正是本技能的消费位主战场·增量仅 §12 与本版本注记·§0-§11 一字未动**；**v1.2 20261024 收官——S 线 15/15 全绿收官增补：§12.6 预勘-炮证闭环新立（守席三产出＝全域预钉清单〔§12.5 字段照用〕/漏网新现形登记/糖账·攻席义务＝炮证逐站回填·预钉不构成免验·判例源 S14 接任席全域预钉三站全命中）·增量仅 §12.6 与本版本注记·§0-§12.5 一字未动**）
 
 Purpose.  The tail-module batch supply methodology: dissolving interface assumptions
   into substantive supplied theorems through the pipeline SOP.
@@ -70,7 +70,7 @@ cd <沙箱池> && nice -19 rocq c -native-compiler no -Q <统一缓存根绝对�
 
 提取 Obj.magic 计数非零≠本件引入——**分解归桶**：仅提取在役库件，若复现同段记录=闭包固有（判例：cms_sum_ext 提取复现 71 处）；本件语句面引入须逐处归因（型别同义 cast/见证转写）。豁免登记三要件：对照实验实证+PA Closed 双证+如实登记（虚报归零=绿判超配违规）。prod-Prop 提取器硬错（正名位）=已知豁免形态，沙箱补验 skel 探针兜底。
 
-## §5 坑位库十条（详 `沙箱/现役/abl_tail_supply_pool/_log/供给件配方笔记` §2.3/§十；第 9 条 20261201 v1.3 增补·第 10 条 20261207 v1.4 增补）
+## §5 坑位库八条（详 `沙箱/现役/abl_tail_supply_pool/_log/供给件配方笔记` §2.3/§十）
 
 1. naive grep 件名自咬假红（日志禁词锚 `^Error|Error:`）；
 2. rocq 9.1 检查器更名 coqchk→rocqchk（绝对路径调用）；
@@ -79,9 +79,7 @@ cd <沙箱池> && nice -19 rocq c -native-compiler no -Q <统一缓存根绝对�
 5. 影子世界坑——目标件文尾自持段重声明恒等件族，裸名遮蔽三连红；处方=基座件名 `S01_BaseRing.` 全限定；
 6. 跨层转写判伪——具体层配方（依赖 Or 透明定义面）转写抽象接口层机判直毙 `Not an inductive definition`；转写前核透明定义面依赖，不可成证改判 W 类响亮登记；
 7. 面分拣强制——同族槽异面混处（Id 面钉定 vs real 面）开工前逐槽分拣表，W-IDPIN-01（非典范载体 Id 面钉定槽，req→Id 桥需 funext 禁开）族禁碰；
-8. W 账纪律——真前提槽三要素登记（语句形现档逐字/族归属/不可消融理由锚），禁硬证禁占位；
-9. **`vm_compute` 映射内重复求值爆炸坑（20261201 v1.3 铁律·Set CI PR#96 `#41/#42` 实证）**——点位/读表校验件若直接对含 `map (fun j => nth ... (heavy n))` 的管线函数跑 `vm_compute`，每取一位即重算整条重算子（如 Laurent 级数除法 `planb4_g1_laur` 重复 `3n+2` 次，在 `n=19..21` 放大 ~60×），致单件耗时从 22s 暴涨至 **97min–3h22m** 直接撞穿 6h/12h CI 超时墙。**正形处方**（零声明面变动，采自 `planb4_u4c3_freezewin_s2n17.v` Section 0）：前置特化定义用 `let L := <重算子> in map (fun j => nth ... L ...) ...` 单次绑定，配纯 conversion 引理 `Proof. unfold ... reflexivity. Defined.` 桥回原签名，`rewrite <- spec; vm_compute. reflexivity.`——实证 **100×–250×** 加速（`s2n17/18` 22s/26s vs 无 `let L` 八件 `s2n12–16`/`s2n19–21` 11.5m→3h22m）；属红线 4d 结构性违规，不可豁免，投前必查（卡 `E-CI-VMCOMPUTE-LETSHARE-FAILFAST-PRCONCUR-20261201`）。**〔20261202 `s2b.v` 桥接双防线〕**：①`*_spec` 桥接引理**严禁加 `vm_compute.`**（否则反噬重算未优化 RHS 10–15h 且骗过 `grep "let L :="`）；②RHS 含 `if Nat.eqb` 分支头时先 `cbn [Nat.eqb].` 再 `rewrite; reflexivity.` 防裸 `reflexivity.` 展开 LHS 落入内核慢路（`s2b.v` 实测 64.4s >500×）。上位规范：《规范面与计算面双轨分离技术白皮书 v1.0》（`knowledge/docs/规范面与计算面双轨分离技术白皮书-v1.0-20261202.md`）；
-10. **born-clean 提取干净形坑（20261207 v1.4·L5）**——gate7 红判唯一口径＝**相对基线的回归**（magic 增长/missing 候选/新模块带 magic＝born-clean 违规·驱动失败不计红——magic=None 不可比较）；依赖 match return-type 型消除器提取 `Obj.magic`×2＝born-clean 红（C0_SetOrderQ 实证）；**处方＝`intros H. inversion H. Qed.`**——提取 `assert false (* absurd case *)` 零 magic（S12_B5RecycleSF sf_id_* 先例·match-with-end 形同出 `Obj.magic __` 不可用·S13_NLiveAudit id_*_absurd 同族）；纪律＝模块级单发探针（`gate7_extract_run.py`）先验 magic=0 再落刀＋落刀后整模块探针复验 names 守恒；改后下游 vo 全陈序＝按 order.txt 拓扑整闭包重编（41 件电池）。
+8. W 账纪律——真前提槽三要素登记（语句形现档逐字/族归属/不可消融理由锚），禁硬证禁占位。
 
 ## §6 供给定理书写句式（A/B 两型）
 
@@ -131,12 +129,12 @@ cd <沙箱池> && nice -19 rocq c -native-compiler no -Q <统一缓存根绝对�
 4. `exact \(` 项位裸供家（结论桥漏裹·`exact (QleT'_to_Qle _ _ (H…))` 形补桥）；
 5. `apply [A-Za-z_]*<族>` 直 apply（结论面失配）；
 6. 值 Hyp 位 `rewrite \(H<N>` ／`NatLe` 散点。
-旁证法：**编译绿正本对照**（如 S11 绿本全文六式=0·全部已裹金标形）可证「已清态」存在；廉价探针 `_probe_bare_*.v` 一发证「裸消费必红」。主会话预算裁定判例：S12 预算 2.5-4 席→6-9 席（专扫证伪后上修）。
+旁证法：**编译绿正本对照**（如 S11 绿本全文六式=0·全部已裹金标形）可证「已清态」存在；廉价探针 `_probe_bare_*.v` 一发证「裸消费必红」。主会话预算裁定判例：S12 预算 2.5-4 agent→6-9 agent（专扫证伪后上修）。
 
-### §12.2 两向门选律六条＋q_neq match 正典
+### §12.2 两向门选律六条＋q_neq match canonical
 
 双向桥两副面孔形似对称实各认一结论面（`qeqT_imp_qeq` vs `qeq_imp_qeqT`·`QltT_to_Qlt` vs `Qlt_to_QltT`）——方向凭猜必翻车。六条（全文与判例链见 cw-ci-sop §1·H）：①**先定目标面**：Id 裹（`Id (Qle_bool…)`）=Set 面／`Gt -> False` 形=Prop 面；②**开门口诀「门名前半=手里证来源面·后半=目标面」**：目标 QeqT→`apply qeq_imp_qeqT`·目标 Qeq→`apply qeqT_imp_qeq`；③**裹桥禁 term 形 apply**：`rewrite (qeqT_imp_qeq _ _ 件)` 合法·`(qeqT_imp_qeq _ _ 件)` 直接 apply **禁用**（elaboration 先于目标统一·`_ _` 变不可解 evar·S122/124 判例）→改三战术链（开门→apply 件→补前提）；④**QltT 两参显式**：`QltT_to_Qlt _ _`/`Qlt_to_QltT _ _` 禁省参；⑤**NatLe 双桥**：`NatLe_drop _ _`（可 lia）/`NatLe_lift _ _`（S01:L100）；⑥**三面纠缠先勘实质面**：stdlib-Qle（Gt->False）/QleT'（Id(Qle_bool)）/Qle——`QleT'_to_Qle`/`Qle_to_QleT'` 先勘后选。
-**q_neq_of_lt match 正典（exact 直闭两代废案）**：q_neq_of_lt 结论＝世界 Set 版 `Not` codomain 非 Empty_set 直闭形——S10 甲乙原方/S11 尾账原方两代 `exact` 直闭均废（探针定谳）；正典＝`intro Hz; apply qeq_imp_qeqT in Hz; apply (q_neq_of_lt <x> <Hprem>) in Hz; destruct Hz` 或 match 形（S11 援2 正典 L9998/L11110 实证·S12 F3 十站照抄）；Hyp 为 Qlt 面则 `Qlt_to_QltT` 单层提升禁双层。**供家实签第一手律**：一切引理结论面/参序以世界件 `grep -A8 'Lemma <name>'` 第一手实签为准——禁凭 Main 旧忆/行文想象签名（「==面想象签名」系统病·S10 乙席 26 括号雷同席判例）；正本直改前先勘 enclosing assert 目标面（Qle 目标→前桥 `QleT'_to_Qle`·QleT' 目标→零改）。
+**q_neq_of_lt match canonical（exact 直闭两代废案）**：q_neq_of_lt 结论＝世界 Set 版 `Not` codomain 非 Empty_set 直闭形——S10 甲乙原方/S11 尾账原方两代 `exact` 直闭均废（探针定谳）；canonical＝`intro Hz; apply qeq_imp_qeqT in Hz; apply (q_neq_of_lt <x> <Hprem>) in Hz; destruct Hz` 或 match 形（S11 援2 canonical L9998/L11110 实证·S12 F3 十站照抄）；Hyp 为 Qlt 面则 `Qlt_to_QltT` 单层提升禁双层。**供家实签第一手律**：一切引理结论面/参序以世界件 `grep -A8 'Lemma <name>'` 第一手实签为准——禁凭 Main 旧忆/行文想象签名（「==面想象签名」系统病·S10 乙席 26 括号雷同席判例）；正本直改前先勘 enclosing assert 目标面（Qle 目标→前桥 `QleT'_to_Qle`·QleT' 目标→零改）。
 
 ### §12.3 交割账条三病防呆＋静态判读探针仲裁律
 
@@ -154,7 +152,7 @@ cd <沙箱池> && nice -19 rocq c -native-compiler no -Q <统一缓存根绝对�
 
 ### §12.5 交割账体例与收割协同
 
-交割账（JSON）标准字段：old 串逐字／new 全形／count_assert／collision（已炮站 skip 标记）／CONFIRMED-REVIEW-UNCERTAIN 三态·UNCERTAIN 禁硬配；带域硬隔离（≥前沿+300）·收割权+veto 权在编译席（条款 R'）；账本冻结——修正走援账/炮账互证禁回改原账（S10 三账冻结·零否决实证）；S11 量级参照：中 174＋尾 137＝311 条全带预配→头部面纯收割（40-52s/炮→~1 炮/分钟加速）。
+交割账（JSON）标准字段：old 串逐字／new 全形／count_assert／collision（已炮站 skip 标记）／CONFIRMED-REVIEW-UNCERTAIN 三态·UNCERTAIN 禁硬配；带域硬隔离（≥前沿+300）·收割权+veto 权在编译席（条款 R'）；账本冻结——修正走援账/炮账互证禁回改原账（S10 三账冻结·零否决实证）；S11 量级参照：中 174＋尾 137＝311 条全带预配→头部面纯收割（40-52s/run→~1 run/分钟加速）。
 
 ### §12.6 预勘-炮证闭环（v1.2 20261024 新立——S14 接任席全域预钉三站全命中判例·攻守同盟守席作业细化·与 §12.5 交割账体例衔接）
 

@@ -7,6 +7,7 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 
 **正典单源**：《重件识别与叶子化拆分技术规程 v2.2》`D:\ComplexAnalysis\knowledge\docs\重件识别与叶子化拆分技术规程-v2.0-20261205.md`（本文=操作核蒸馏；细节/案例/诚实边界一律以规程为准）。伴生正典：公共数据文档（红线/四证阶梯/语域/分诊正典）`attn\跨线资产\分析与工单\公共数据文档-纯构造红线与语域与分诊正典-20261205.md`。
 **20261212 收官役回灌：§3 退役双册律＋§7 速查行（炉 48755887662 锚）**——与 cw-ci-sop v2.17 §4 禁忌 23 同源。
+**20261213 收官二波回灌：§4 DEP-PRECHECK 闭包预检法（炉 49014783946 锚·递归 glob+正则·源优先序·carriers 链 7 层深）**。
 
 **第零步（动手前强制）**：①Read 载入本技能所指规程 §1-§3、§7；②Read 公共数据文档全文；③首回复申报『第零步：已载 cw-leafification + 已读公共数据』。缺申报＝产出按废票处理。
 
@@ -22,6 +23,15 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 | 6 僵死 | running 但 token 冻结＋盘面静默 | 与编译等待区分：后者 token 仍推进/有编译进程 |
 | 7 会话级资源 | 单席 >30M tokens，或独占 >2h 且盘面推进 ≤2 叶；cached_steps=0＝分派序列断链征兆 | 处置＝并行化或换席，非继续磨 |
 | 8 陈述形态墙 | **同一墙族跨 ≥2 代复发**（重件不止编译重件） | 按原层继续磨/换战术/加帽＝全禁；直接进 §2 决策树第 1 步 |
+
+### 1.1 算法类重件边界（拆叶前必过的一刀·20261213 新立）
+
+**症状**：慢点集中在单一运算的数学结构上（余项表/大整数位宽随 n 指数级膨胀——如幂级数长除 Z 炸 14k 位、vm_compute 重算族）。
+
+**裁定**：这是**算法选择问题**，不是实现病——拆叶/提拎/温控全治标，叶子拆得再细也带着同一个慢算法。
+
+**处方**：先算法换道（例：幂级数除法长除→线性递推 c_j=(a_j−Σb_i·c_{j−i})/b₀·Fraction 域 max 8 位·缩数 ~1750×＋提速 ~100×·三 bite 机验 PASS——正典《技术文档-幂级数除法线性递推与二项式闭式-20261213》attn\跨线资产\分析与工单\）；换道不可行再回拆叶序。
+
 
 ## 2. 拆绕决策树（一叶仍红的判定序·每步只判一是非）
 
@@ -44,6 +54,7 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 
 ## 4. 并行编译与发射
 
+- **DEP-PRECHECK 闭包预检法（20261213 收官二波回灌）**：供给推岸前先走查目标件 Require 闭包全链——漏依赖件本体＝coqdep 第一步即毙，非编译错（炉 49014783946 DEP-PRECHECK 毙·commit 6842d85 三依赖件缺实证）。走查法：python 递归 glob＋正则抽 `Require Import` 裸名逐层展开至闭包不动点；同名候选按**源优先序**取正：Main 仓 Live > 落岸准备区 > zt 回传沙箱；实证 carriers 链 7 层深，全闭包 19 件一并落岸方过预检。
 - 发射序三段：小叶真并行（`&`＋`wait`）→ 重件单叶独占温控守卫满速（帽按占空换算先读守卫日志再定，禁拍脑袋）→ 快叶收尾。重件与快叶同窗并发互相挤压占空。
 - 进程处置前必勘 `Get-CimInstance` CommandLine 归属（文件路径＋loadpath）；他线在编件一律礼让；清理按具体 PID/词边界匹配，禁子串扫杀。
 - 温控：`cpu_guard_v3 -TempLimit 98/99 -AllowG3 -GearForce 0`＋绝对路径 coqc（禁裸 coqc=9.1 陷阱）；`.vo` 头 8 字节必验 `436f7121 000160bc`。

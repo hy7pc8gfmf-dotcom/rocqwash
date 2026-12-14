@@ -287,3 +287,27 @@ signature (silent continuation of another seat's paragraph is forbidden).
 "attribution law = the receipt head-note first line carries 王小哥 (<line name> · <session tag>); bare
 self-reference is forbidden") -- a receiving seat that works from the package signs automatically.
 ```
+
+## 16. User standing-injunction canon (INJ; user directive 20261214; zero-step upgraded from three passes to four)
+
+```
+Zero-step FOUR passes (user order 20261214, every mint; pass ④ rides every seat ask as a shared discipline
+string; four fork points adjudicated via AskUserQuestion the same day, all resolved to the recommended form):
+①load skills ②search card library ③read SHARED/techdoc ④Read D:/ComplexAnalysis/attn/跨线资产/用户常令卷-20261214.md
+(the user's twelve standing injunctions; this section is the pointer, the canon file is the single authority -
+paths-not-contents; never fork the wording here, amend the canon and this pointer follows)
+Compressed outline (inline ONLY when the ask cannot afford the Read):
+- language five gates: internationalization / standardization / English-facing / no jargon / no engineering-speak / no AI-flavor
+- hard defaults on any workflow wording: CreateWorkflow mandatory + max_concurrency 16 + PRM self-hosting chain
+  embedded + one nine-field feedback row per seat (no per-wave re-declaration needed)
+- align-before-PR: align the cloud tip before PR assembly, assemble on the aligned base, then push the PR
+- cache KPI: every wave receipt carries the measured cache-hit-rate (harness cached_steps); an amend round under
+  98% is flagged red into the KPI account (visible and non-blocking per adjudication)
+- package return: outputs zip to D:/ComplexAnalysis/OUT (this side) or ~/Downloads/ (祖光照 side); incoming
+  重件必看.zip and PRM-发行包.zip are extracted on receipt
+- pure-constructive red lines (zero axiom / assumption / premise / temporary axiom / skip / admit / Prop-leak)
+  + engineering-value law: extracted code is NOT compliant merely by being extractable - it must carry engineering value
+- MCP three laws + seven-field chain schema (claim/source/cert/prior/bound/gaps/chainType) + GAP-[mainline]-[n]
+  explicit registration + paths-not-contents + shared discipline strings + dual-form index (INDEX.md §0 MCP
+  routing table + index.json with skills/mcp_tools fields)
+```

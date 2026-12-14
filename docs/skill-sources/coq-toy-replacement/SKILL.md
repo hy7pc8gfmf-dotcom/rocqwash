@@ -1,6 +1,11 @@
 ---
 name: coq-toy-replacement
-description: "Coq/Rocq 玩具级定理非平凡替换方法论。当需要在 Coq/Rocq 代码库中扫描、筛选并替换玩具级（TOY_STRONG/TOY_LIGHT）定理证明为非平凡实现时使用。覆盖微刀正体三式、不可化四类定谳、编译通路选择、金标代理筛分工法、质量验收四证、环境坑卡体系。适用于 Rocq/Coq 9.1.0 环境、Set 层构造性证明、逐件同名替换工作流。"
+description: >-
+  Method for replacing toy-level theorem proofs in Coq/Rocq repositories with substantive implementations. Use when a repository must be scanned for toy proofs (TOY_STRONG or TOY_LIGHT: single-step tactics, bare reflexivity, definitional closes), graded, and replaced while statement text, declaration order, and the Require set stay unchanged. Covers three canonical micro-knife replacement forms, the four irreducible classes and how they are recorded, compile-path selection, gold-standard proxy screening, the four-evidence quality acceptance, and an environment pitfall table. Fits Rocq/Coq 9.1.0 work, constructive Set-layer proofs, and piece-by-piece same-name replacement.
+descriptionZh: >-
+  Coq/Rocq 玩具级定理非平凡替换方法论。当需要在 Coq/Rocq 代码库中扫描、筛选并替换玩具级（TOY_STRONG/TOY_LIGHT）定理证明为非平凡实现时使用。覆盖微刀正体三式、不可化四类定谳、编译通路选择、金标代理筛分工法、质量验收四证、环境坑卡体系。适用于 Rocq/Coq 9.1.0 环境、Set 层构造性证明、逐件同名替换工作流。
+descriptionEn: >-
+  Method for replacing toy-level theorem proofs in Coq/Rocq repositories with substantive implementations. Use when a repository must be scanned for toy proofs (TOY_STRONG or TOY_LIGHT: single-step tactics, bare reflexivity, definitional closes), graded, and replaced while statement text, declaration order, and the Require set stay unchanged. Covers three canonical micro-knife replacement forms, the four irreducible classes and how they are recorded, compile-path selection, gold-standard proxy screening, the four-evidence quality acceptance, and an environment pitfall table. Fits Rocq/Coq 9.1.0 work, constructive Set-layer proofs, and piece-by-piece same-name replacement.
 ---
 
 # Coq/Rocq 玩具级定理非平凡替换方法论
@@ -155,3 +160,7 @@ assert new_body in text_after               # 同文断言
 - 总册 `消融50/T244-ToyR战役总册.md`：全役滚动记录+五态终计+候裁决
 - 白皮书 `融合工艺白皮书-同事成果融入规范-v1.0-20260924.md`：三融合法+闭包精算+冻结名单
 - 批量落刀器：各席工池 `/tmp/toyr_work_*/` 下 make_toyr 系/knife 系/手术脚本
+
+## EN summary
+
+This skill grades toy-level theorem proofs in a Rocq/Coq repository and replaces them with substantive bodies. Replacement goes through three canonical micro-knife forms while statement text, declaration order, and the Require set stay unchanged. Four irreducible classes are recorded as such instead of being forced into longer proofs. Acceptance rests on four machine-checked evidences, including Print Assumptions output and a byte-level same-text comparison. An environment pitfall table carries the known Rocq 9.1.0 traps.

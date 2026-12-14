@@ -131,8 +131,8 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 ### 2.6 术语与语域纪律（稿面/注释面双轨·逐字块见 references §十三）
 
-**双轨划界**：工单/回执/脚本系内部工程文书——内部语（席/波/回执/工单/候令等）可用；**席位产出的稿面与注释面文本按下面两册清洗**（清洗义务＝产出方·禁转嫁）：
-①**注释面**：黑话→规范表述映射表正本＝注释规范白皮书 §4（`D:/ComplexAnalysis/规范术语/`·判据尺＝「mathlib 评审会不会接受这句话」）＋§4.5 修订过程性用语废止清单（席/波/回执/工单/台账/落刀/候令/收官/战役/登记册/现势/对账等——**随稿面与注释面禁用·补充材料随稿受检不存在豁免**）。
+**双轨划界**：工单/回执/脚本系内部工程文书——内部语（agent/波/回执/工单/候令等）可用；**席位产出的稿面与注释面文本按下面两册清洗**（清洗义务＝产出方·禁转嫁）：
+①**注释面**：黑话→规范表述映射表正本＝注释规范白皮书 §4（`D:/ComplexAnalysis/规范术语/`·判据尺＝「mathlib 评审会不会接受这句话」）＋§4.5 修订过程性用语废止清单（agent/波/回执/工单/台账/落刀/候令/收官/战役/登记册/现势/对账等——**随稿面与注释面禁用·补充材料随稿受检不存在豁免**）。
 ②**叙述面**：术语表唯一维护点＝`规范术语/术语表-通用-项目级-20260921.md`（旧称→规范形→英文·**分离窗口级** 20261020 现行映射·标准含义直用原则规则 0）＋AI 味词面登记册 §4.6（中文：赋能/抓手/闭环/底层逻辑族；英文：delve/underscore/leverage/foster/showcase 族＋It is worth noting that/serves as/plays a crucial role in 句式族＋em-dash 每千字符 ≤1）。
 
 **Rocq 形注释修订机械细则**（注释白皮书 §6·逐字块见 references §十四）：行数 1:1 铁律＋CR 守恒＋剥离相等门（零语义变更机械凭证）＋`.(*` 词法陷阱＋gate4 空扫描域坑（`_` 前缀件 `--file` 显式传入）＋`.v.v` 假绿禁令＋词面遮蔽复扫。
@@ -140,13 +140,13 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## 三、裁决补充约束（六包判例·铸包时按适用全数烧入）
 
 1. **撞单闸（跨会话）**：journal 按 mint-cwd 分项目键=跨会话 run 互不可见→闸走**盘面 marker**。**正形＝`files.glob` 精确名探在**（回执/认领位）——**`world.run("test",...)` 本机必炸（spawn ENOENT：test 系 shell 内建非可执行·node 不在 PATH——20261112 判例·B2 中招后修正）**。跨 cwd 场景用 files.glob 精确名＋定装行约束解包根。命中即零动作退出。
-2. **基线复验 fail-loud 门**：包基线可能陈旧（判例：路线2 11-06 包·Set 桥 11-11 摘+树换代）→**第 0 相复验席**（源路由/异签映射抽验/工具链版本/manifest 对表）——漂移即零施工退出·**禁跳过复验直开工**。
+2. **基线复验 fail-loud 门**：包基线可能陈旧（判例：路线2 11-06 包·Set 桥 11-11 摘+树换代）→**第 0 相复验席**（源路由/异签映射抽验/工具链版本/manifest cross-check against the reference）——漂移即零施工退出·**禁跳过复验直开工**。
 3. **工具链版本硬闸**：9.3.0（Rocq）／v4.35.0-rc3（Lean）——他版禁发炮（版本漂移毁定谳·.vo 魔数 od 复验）。
 4. **条37 热读数登记不闸**（用户令 20261111）：温度永不回落定谳·全席禁候窗——热读数登记随回执·发射照常（先例 coqchk 40m24s@96-97C）；外席按其环境规则替代·HARDFAULT 级「建议关机保养」同律禁发炮。
 5. **NETRED 五款**：先查 /rate_limit（限流池多席共享）·批量+间隔+退避勿打满·「取件失败≠漂移」分支必写·撞号类引注红线（hexagonmath.org:2610.00200v1 禁 arXiv 同号）·**NETRED 登记表逐次取件含失败项随回执**。
 6. **凭据排除**：远端 URL 内嵌 token **不入包不入脚本**（只载仓址 slug·凭据各席自带·_gh_netrc 类凭据件禁复制禁外传）。
 7. **fail-loud 总条＋不臆补**：盘面冲突以盘面为准停工上报；【未送达】槽位按已证事实自铸登记面·修复席补铸件到以外来件为准；禁凑值禁降档。
-8. **升级通道内建**（UPGRADE 串）：接口缺位/语句面需真改/损耗超预算（窗口类 >18 炮/件）/修复超帽/新增差件/纪律块违反——触发即 ok=false+blockers 升格·**禁带病续炮**。
+8. **升级通道内建**（UPGRADE 串）：接口缺位/语句面需真改/损耗超预算（窗口类 >18 run/件）/修复超帽/新增差件/纪律块违反——触发即 ok=false+blockers 升格·**禁带病续炮**。
 9. **机械闸工具随包**：gate6_statement_census.py＋gate6_baseline.json＋gate7_extract_run.py（修复版·禁 20261104 病版·超时分级 ≤50→240s/>50→600s）＋gate4_comment_guard.py——techdocs/ 同束＋CONSTRAINTS.md 红线正本＋纪律压缩版自铸件。
 10. **双钟登记**：谋略硬钟/复审钟随回执·跨钟状态如实（12-30+ 席位单大概率跨硬钟·硬钟面=定稿与收口类动作）。
 11. **papers/ 授权面圈定**：唯一触碰面显式列出（三稿+编译面+Audit-Log 一条）·其余零触碰·**备份先行**（_bak_<标识>_<日期>·A9 判例）·**最小 diff 律**（恰 N 行变更其余零字节·diff 对备份逐行断言）·**双语同步律**（中文整波→EN 单波镜像→delta 账）·**随稿面语域五族禁令**（模拟评审叙事/过程称谓批化/内部编号脱前缀/称谓归属/英文对应词——稿面只写做了什么测得什么·**双防线**=回填席自查+双审席全稿独立普查）。
@@ -162,9 +162,9 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 
 | 形态 | Prop 泄露机械闸 | 四关 | 注释律机械面 |
 |---|---|---|---|
-| **Rocq 形** | gate6 `--tree --gate`（rc=1 红）＋gate7 修复版 magic=0 逐字报数 | coqc rc/语句面 grep/PA Closed/coqchk CHKRC=0 | gate4 留痕（英文件盲区→人工十点单双轨） |
-| **Lean 形** | sorry/admit 零＋native_decide 禁＋**新增 axiom=红**＋`#print axioms` 逐定理（三标准公理 propext/Classical.choice/Quot.sound 容忍·sorryAx 零·逐字报数） | lake build rc/grep 面/print axioms/**无外部 checker——映射面如实登记** | gate4 不适用→人工十点单自检 |
-| **零编译形** | 登记不适用（回执载限定语） | NETRED 台账/md5 对表/窗口重扫 | markdown 标题双语＋表头英文 |
+| **Rocq 形** | gate6 `--tree --gate`（rc=1 failing）＋gate7 修复版 magic=0 逐字报数 | coqc rc/语句面 grep/PA Closed/coqchk CHKRC=0 | gate4 留痕（英文件盲区→人工十点单双轨） |
+| **Lean 形** | sorry/admit 零＋native_decide 禁＋**新增 axiom=failing**＋`#print axioms` 逐定理（三标准公理 propext/Classical.choice/Quot.sound 容忍·sorryAx 零·逐字报数） | lake build rc/grep 面/print axioms/**无外部 checker——映射面如实登记** | gate4 不适用→人工十点单自检 |
+| **零编译形** | 登记不适用（回执载限定语） | NETRED 台账/md5 cross-check against the reference/窗口重扫 | markdown 标题双语＋表头英文 |
 | **papers 形** | 核验器活跑（CI 锚不变式+污染样本拒） | 最小 diff+双语 delta+页数双锚 | LaTeX 注释行全英文 |
 
 ## 五、铸包自检四查（铸毕必跑·全绿才交付）

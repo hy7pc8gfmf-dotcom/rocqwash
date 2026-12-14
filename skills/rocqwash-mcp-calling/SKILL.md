@@ -1,5 +1,7 @@
 ---
 name: rocqwash-mcp-calling
+description: >-
+  Entry skill for calling any rocqwash repository tool face through MCP (sticky loop, entry attached to the body). Load it before touching any rocqwash face in five scenarios (audit chain, tree and registration, evolution adjudication, landing evidence, environment and thermal): two calls give the whole picture (capability_index mode=summary plus skills_get on this skill); the routing table lists ...
 descriptionZh: >-
   rocqwash 仓库 MCP 调用入口技能（黏性①入口附着本体）。凡会话要调 rocqwash 任何工具面——审计链／树面注册／演进判定／落岸证据／环境温控五场景——先加载本技能再动手：①两调知全貌（capability_index mode=summary ＋ skills_get 本技能）；②五场景路由表逐场景给正典面名，含新内建读面（skills_list/skills_get/exp_list/exp_get/memory_list/memory_get）、task 慢车道（tasks_create/tasks_status/tasks_cancel/tasks_result）、七写面 elicitation 确认闸与 HTTP upload 进料口；③三执行律（席内实弹必 MCP／不适用登记／fail-loud）；④黏性环（用→exp_append 记账→gap_cluster 产票→usage_audit 验消费）。触发词：rocqwash／MCP／工具面／审计链／capability_index／不适用登记／fail-loud／经验账。
 descriptionEn: >-
