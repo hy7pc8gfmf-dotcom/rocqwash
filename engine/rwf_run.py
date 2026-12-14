@@ -1158,6 +1158,15 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
         "receipts.dir": _rel(paths["receipts_dir"], engine_dir),
         "prm.domain": spec["prm"]["domain"],
         "prm.rubric_ver": spec["prm"]["rubric_ver"],
+        # prm.route.*: path-only pointers to the stage-6 route artifacts
+        # (the --out target and the face capture named by _run_prm_face);
+        # paths only, never contents, so an ask can name its governing
+        # route row before that row exists (a resumed run names the
+        # settled row)
+        "prm.route.path": _rel(os.path.join(spool_prm, "route.json"),
+                               engine_dir),
+        "prm.route.capture": _rel(
+            os.path.join(spool_prm, "prm_route.py.rc.txt"), engine_dir),
     }
 
     carrier_module, carrier_provenance = _resolve_carrier(wave["carrier"], ctx)
@@ -1639,7 +1648,7 @@ def _report(tag, desc, ok, want, got_lines):
 
 
 def run_selftest():
-    """Fifteen vectors over the runner stages; rc0 iff all pass."""
+    """Sixteen vectors over the runner stages; rc0 iff all pass."""
     results = []
     py = sys.executable
 
@@ -2034,6 +2043,94 @@ def run_selftest():
                                "next run green", ok,
                                "rc1 RED named, sidecar written, then rc0",
                                second["reds"][:2] or ["no reds"]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # v16 prm.route.* ask slots: path-only route pointers.  A template with
+    # the token names the spool route path and never carries route content
+    # (route bytes are planted in the spool before the run and must stay
+    # out of the ask); a template without the token renders byte-identically
+    # to the pre-change rendering; the dry-plan path renders the same bytes
+    tmp = tempfile.mkdtemp(prefix="rwf_run_v16_")
+    try:
+        engine = _selftest_engine(tmp)
+        route_rel = "spool/vec-wave/prm/route.json"
+        capture_rel = "spool/vec-wave/prm/prm_route.py.rc.txt"
+        marker = "ROUTE-ROW-CONTENT-MARKER-NEVER-IN-ASKS"
+        planted = os.path.join(engine, "spool", "vec-wave", "prm",
+                               "route.json")
+        os.makedirs(os.path.dirname(planted), exist_ok=True)
+        with open(planted, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write('{"route": "%s"}' % marker)
+        route_template = ("Route row: {{prm.route.path}} capture "
+                          "{{prm.route.capture}}.")
+        spec_path = _selftest_spec(
+            tmp, **{"phases.1.seats.0.ask_template": route_template})
+        summary = run_wave(spec_path, engine_dir=engine)
+        asks = os.path.join(engine, "spool", "vec-wave", "asks")
+        with open(os.path.join(asks, "1-scribe.md"), "rb") as handle:
+            rendered = handle.read()
+        # compat subject: the untouched watcher ask carries no route token;
+        # its bytes minus the volume-owned absolute spec-dir prefix stay
+        # byte-identical to the pre-change rendering
+        with open(os.path.join(asks, "0-watcher.md"), "rb") as handle:
+            watcher = handle.read()
+        spec_dir_prefix = (os.path.dirname(os.path.abspath(spec_path))
+                           .replace("\\", "/") + "/").encode("utf-8")
+        watcher_compat = watcher.replace(spec_dir_prefix, b"")
+        want_compat = (b"Read spec.json and the journal "
+                       b"journal/vec-wave.jsonl; report at spool/vec-wave.")
+        # frozen fixture compat: engine/selftest/fixtures/mini-wave.json
+        # carries no prm.route.* tokens; dry-run renders its asks byte-
+        # identically to the pre-change rendering
+        fixture = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "selftest", "fixtures", "mini-wave.json")
+        fixture_ok = True
+        if os.path.isfile(fixture):
+            fix_root = os.path.join(tmp, "fix")
+            os.makedirs(fix_root, exist_ok=True)
+            eng_fix = _selftest_engine(fix_root)
+            res_fix = run_wave(fixture, engine_dir=eng_fix, dry_run=True)
+            with open(os.path.join(eng_fix, "spool", "selftest-mini-wave",
+                                   "asks", "1-receipt-scribe.md"),
+                      "rb") as handle:
+                fix_scribe = handle.read()
+            want_fix = (b"Draft the wave selftest-mini-wave summary for "
+                        b"domain selftest-battery; receipts live in receipts.")
+            fixture_ok = (res_fix["rc"] == RC_GREEN
+                          and res_fix["verdict"] == "PLAN"
+                          and fix_scribe == want_fix)
+        # dry-run parity: fresh engine tree proves the dry plan renders the
+        # exact same ask bytes independently of the real run
+        dry_root = os.path.join(tmp, "dry")
+        os.makedirs(dry_root, exist_ok=True)
+        engine_dry = _selftest_engine(dry_root)
+        spec_dry = _selftest_spec(
+            dry_root, **{"phases.1.seats.0.ask_template": route_template})
+        summary_dry = run_wave(spec_dry, engine_dir=engine_dry, dry_run=True)
+        with open(os.path.join(engine_dry, "spool", "vec-wave", "asks",
+                               "1-scribe.md"), "rb") as handle:
+            rendered_dry = handle.read()
+        want_rendered = ("Route row: %s capture %s."
+                         % (route_rel, capture_rel)).encode("utf-8")
+        ok = (summary["rc"] == RC_GREEN
+              and rendered == want_rendered
+              and marker.encode("ascii") not in rendered
+              and watcher_compat == want_compat
+              and fixture_ok
+              and summary_dry["verdict"] == "PLAN"
+              and rendered_dry == rendered)
+        results.append(_report("v16", "prm.route.* slots render the spool "
+                               "paths, never route content; token-free ask "
+                               "bytes unchanged; dry-run parity", ok,
+                               "rc0, exact path bytes, no content, compat "
+                               "bytes, dry parity",
+                               [rendered.decode("utf-8", "replace"),
+                                "content_marker=%s" %
+                                (marker.encode("ascii") in rendered),
+                                "compat=%s fixture=%s dry=%s"
+                                % (watcher_compat == want_compat,
+                                   fixture_ok, rendered_dry == rendered)]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

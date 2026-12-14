@@ -91,8 +91,8 @@ isolated interpreter is safe on any host.
    that carries **paths and ids only, never file contents**
    (paths-not-contents): `wave.id/version/budget/carrier`, `shared.path`,
    `spec.path/name/sha256`, `journal.path`, `spool.path`, `receipts.dir`,
-   `prm.domain/rubric_ver`, plus per-seat `seat.name`, `phase.name`,
-   `phase.join`, optional `seat.result_schema_ref`, `seat.owner_file`.
+   `prm.domain/rubric_ver`, `prm.route.path/capture`, plus per-seat `seat.name`,
+   `phase.name`, `phase.join`, optional `seat.result_schema_ref`, `seat.owner_file`.
    An unknown token is wave red `RW-C7-ASK-SLOT-UNKNOWN` naming the
    dotted field.  The rendered ask is staged under spool `asks/`.  The
    carrier resolves **registered plugin first**
