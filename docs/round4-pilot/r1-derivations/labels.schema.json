@@ -1,0 +1,47 @@
+{
+  "schema_id": "rocqwash-round-labels/1",
+  "description": "Dispatcher-held ground-truth labels for a blind judging pack round. Zero-variant form: the file is exactly this shape, no other shape is accepted by any consumer.",
+  "semantics_law": "label = ground truth of the pack's own claim. true = the claim holds against the evidence it cites. false = the claim is contradicted by that evidence. Two disjoint false populations: (a) real units whose claim genuinely fails (e.g. round-4 u11: pack claimed MATCH, the cited receipt records verdict=MISMATCH / debt_clear=false); (b) dispatcher-seeded negative packs (ground_truth=false ALWAYS, sealed in the round's seed manifest). A scorer must never treat population (a) rows as seed contamination, nor population (b) rows as blind true rows.",
+  "file_form": "object",
+  "required_keys": ["semantics", "labels"],
+  "extra_keys_allowed": false,
+  "fields": {
+    "semantics": {
+      "type": "string",
+      "const": "ground_truth",
+      "description": "Machine-readable semantics pin. A consumer that finds any other value must refuse the file (typed rejection), never guess."
+    },
+    "labels": {
+      "type": "array",
+      "min_rows": 1,
+      "row_required_keys_exactly": ["unit_id", "label"],
+      "row_fields": {
+        "unit_id": {
+          "type": "string",
+          "description": "Pack file id without extension. Unique across rows."
+        },
+        "label": {
+          "type": "boolean",
+          "description": "Ground truth of the claim per semantics_law."
+        }
+      }
+    }
+  },
+  "cross_checks": [
+    "every seed unit_id from the round's seed manifest appears exactly once with label=false",
+    "row count equals the round's pack count",
+    "unit_id set equals the pack set exactly (no phantom rows, no missing rows)"
+  ],
+  "rejected_variants": [
+    {
+      "form": "bare JSON array of {unit_id,label} rows without a semantics header (round-4 form, labels.json md5 66f18c320fe0a2c797db62426821fe85)",
+      "status": "retired",
+      "reason": "semantics was implicit, so a scorer working from a reconstructed seed map read seed rows as label=true and called it blind-label contamination (round-4 R3). The semantics pin must be machine-readable inside the file."
+    },
+    {
+      "form": "per-row semantics field repeated on every row",
+      "status": "rejected",
+      "reason": "the invariant is file-level; repeating it N times multiplies the variant surface without adding a check."
+    }
+  ]
+}

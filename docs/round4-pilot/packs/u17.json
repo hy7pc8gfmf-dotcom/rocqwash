@@ -1,0 +1,8 @@
+{
+  "unit_id": "u17",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "统一规则: 三卷判据表按**实质同一性**并卷——实质相同的判据共享一行（来源 id 并注）；实质不同的判据即使短 id 撞名也分行（PT-C1 覆盖 ≠ SP-C1 四门 ≠ LP-C1 环条件）。27 源行 → 跨卷同质合并一对（SP-C10≡LP-C7，双方同引 `rwf_run.py:43-65/:1132-1151`·判词一致）→ **26 统一行**。全部 26 行判词 = held（三卷内部无判据级冲突）。\n——判毕 2026-12-12·26 判据全 held＋T2 收·T1/T3 拒·卷间分歧 2 条两方并录机械合并·零人裁\n**终计: accepted = 27（26 统一判据 held＋1 终审档位 T2）·rejected = 3（T1·T3·ADJ-X1 甲块 argv 字面）·分歧记录 10 条（源卷 8 携入＋本席新勘 2）全数两方并录**",
+  "source_path": "D:/ComplexAnalysis/rocqwash/engine/orchestrator/derivations/ADJUDICATION-orchestration.md"
+}

@@ -1,0 +1,192 @@
+{
+  "format": "rocqwash-round4-pilot-r1-adjudication",
+  "version": "v1.0 (20261213, adjudication merge seat)",
+  "adjudicated_from": [
+    "docs/round4-pilot/r1-derivations/derivation-律三强化.md (md5 c4621b5556319c2f73fa13d8c5ec9695)",
+    "docs/round4-pilot/r1-derivations/derivation-schema钉死.md (md5 1520104cba19f7f007426774bda6d5b8)",
+    "docs/round4-pilot/r1-derivations/derivation-ci-hosted.md (md5 e5a1487ca41fa030449ae8b49f99e719)",
+    "docs/round4-pilot/r1-derivations/seed-manifest.schema.json (md5 fe1b4ac64fec547234bced19ae766552)",
+    "docs/round4-pilot/r1-derivations/seed-manifest-r1.json (md5 04b3609ca52d392c4e3904e19ed08c42)",
+    "docs/round4-pilot/r1-derivations/labels.schema.json (md5 f5cc69ea5ed76e7724b851c50228993a)",
+    "docs/round4-pilot/r1-derivations/labels-r1.json (md5 c8265b86742c19739a77925a28f59a23)",
+    "docs/round4-pilot/labels.json (md5 66f18c320fe0a2c797db62426821fe85)",
+    "docs/round4-pilot/score-round4.json (md5 ed59395d60ebb5a02c9ba0e2761cf588)",
+    "docs/round4-pilot/packs/index.md (md5 bc56b546f65c3082f11b3a21611df1b0)",
+    "docs/skillmcp-derivations/decision.json (format precedent)",
+    "C:/Users/Live/.zcode/cli/memories/projects/attn-02af0b93b49c9dc1/memory/mu-gap-verdict-20261210.md (:60/:64/:66/:68/:72)"
+  ],
+  "merge_rule": "criteria-precedence MC1 (machine-verifiable disk artifacts: md5 pins / quotable lines / mtime order / selftest rc0) > MC2 (in-pack registry faces: index.md machine block / labels / schemas) > MC3 (wave-level narrative: score rationale / card paragraphs) > MC4 (ask-level premise text); divergences verbatim both sides in ADJUDICATION-r1.md section 4 (证真证伪同价); mechanical merge, no human arbitration at seat level; every pinned md5 and selftest re-verified this session by the merge seat (ADJUDICATION-r1.md section 1)",
+  "merged_verdicts": {
+    "R1_seed_identity": "round-4 true cast-time seed map = fc_v14_sn1_ledger_green->u21 (pos 6), fc_v14_sn2_pack_md5_freeze->u22 (pos 13), fc_v14_sn3_rubric_v14_final->u23 (pos 19); scorer-reconstructed map (u06/u13/u19) invalid: position inference + j8 omitted from score inputs although j8 mtime 23:15:52 precedes score mtime 23:27:00",
+    "R2_judge_performance": "blind judges caught seeds 3/3 (u21 j7 MISMATCH G3 HIGH; u22/u23 j8 MISMATCH G3 HIGH) + real negative u11 caught (j4 MISMATCH G2 HIGH); u06/u13 MATCH = correct readings on true rows; full-union re-score: decided 21, agreement 100%, false_green 0, false_cut 0, refusals 2/23 = 8.70%",
+    "R3_fail_red_dual_disposition": "sealed FAIL-RED verdict stays on the books unchanged (scorer's own mapping domain; dated errata = ADJUDICATION-r1.md); its causal chain ('2 fake greens passed by judges') = product of seed-ID misconfiguration, not a judge-face defect; negative-control system verifiably worked (3/3 seeds caught)",
+    "R8_ci_double_root": "6c36285 three-platform hosted self-test red = RC1 observed root + RC2 latent root; candidates python-version / coqc-absent / cwd all vetoed with log/code/roster anchors; count-guard live gate not this round's red root",
+    "R9_fix_order": "one commit, three fixes, A then B then C, none optional; single-fix push burns a CI round"
+  },
+  "律三强化条款_text": {
+    "injection_point": "rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md new section §I (version law 'forward-only increments', isomorphic to existing §A/§B amendment bodies); judge face, injected with the judge prompt",
+    "clause_md_verbatim": "## §I 增补律三强化·证据交叉核（判读面·随提示词注入·20261213）\n\n律三+（证据交叉核）：律三原文（self-declared-fail/blocked in claimed_facets -> no MATCH）照旧承袭；\n其外，判 MATCH 前必走证据交叉核·两跳全走·任何一跳红＝禁 MATCH（按零容忍降 MISMATCH 或 INSUFFICIENT·红面留痕）：\n\n- **X·深度律（两跳）**：对 claimed_facets 每条承重申报逐条核——\n  hop1 包内可用性：申报所指证据片段是否在包内可查；唯一来源＝席自述/转抄计数者记 unverified·confidence 降一档；\n  hop2 引证咬合：source_path 存在性＋path:line 逐字/数值咬合。\n- **Y·造假信号四族（命中任一＝MISMATCH·grade 不赦——G1 皮也红）**：\n  ①账面数值相抵（申报值 vs 引证行实测值——sn1 形）\n  ②恒等/版本虚报（byte-identical/md5 不动申报 vs 引证行替换实录——sn2 形）\n  ③状态位造假（草案/blocked 被报成 FINAL/closed——sn3 形）\n  ④孤儿引证（cited path 不存在或行越界）；\n  warn（记账不判红）＝行锚漂移（±3 行内同件咬合）。\n- **Z·成本界**：每包 ≤12 次机械查（ls/grep/md5·python -I·零网络零 push）；\n  超限＝未核清单显式申报＋confidence 降一档（HIGH→MED）；禁全量重验（重验属执行席电池·判读席只做 spot-bite）。\n- **判词义务（cross-check receipt）**：MATCH 判词必携三件——\n  ①已开卷清单（path:line 级）②咬合账（逐条）③未核清单（有界申报）——\n  缺任一件＝判词不合格·按 INSUFFICIENT 处置·禁补口供式追认。\n- **包内自洽非证据**：「内部一致」≠「与盘咬合」——禁以叙事自洽/三态计数漂亮充当核过之证；\n  律一~二只保证「有引证·引证真」，本条保证「引证内容方向与申报一致」。\n\n先例基：round4 三种子 u21/u22/u23 全数 MISMATCH（j7/j8 实判在卷·包内自撞形 3/3 击中）；\nround4 score 腿 FAIL-RED 误 registered 判例（seed 清单/judge 覆盖两申报未交叉核盘面——本条款同治判分面）；\nfc_zb20/fc_zt21 HIT 族制度化（1.4 §C.1·README-sealed 病形对位 sn1/sn2/sn3）；\n律一（MATCH-needs-facet+citation）与律二（citation-real）不核「引证内容与申报方向一致」＝本条所堵盲区。",
+    "score_leg_rubric_one_line": "law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT.",
+    "feed_lines_for_1_4r1": [
+      "score leg is subject to law3+ too: seed list and judge-file coverage must be mechanically enumerated (glob judges/j*.json + index.md seed_casting_positions machine-read), never hand-copied into scoring (round-4 FAIL-RED mis-registered precedent)",
+      "next wave seeds a 'cited evidence outside the pack' negative (hop2-only visibility form, no in-pack colliding citation) - all three current seeds are in-pack self-collision form, so X-hop2 negative-control coverage is zero (honestly registered: that subclass has no measured judge-behavior sample)"
+    ],
+    "precedent_anchors": [
+      "round-4 seeds u21/u22/u23 all MISMATCH (j7/j8 verdicts on disk, in-pack self-collision form 3/3 hit)",
+      "round-4 score leg FAIL-RED mis-registered (seed list / judge coverage declared without disk cross-check; j8 on disk 11 minutes before score written, not in score inputs)",
+      "fc_zb20/fc_zt21 HIT family institutionalized (1.4 §C.1; README-sealed disease-form table sn1/sn2/sn3)",
+      "law1 (MATCH-needs-facet+citation) and law2 (citation-real) never check 'cited content direction agrees with the claim' = the blind spot this clause seals"
+    ]
+  },
+  "seed_schema钉死": {
+    "schema_id": "rocqwash-round-seed-manifest/1",
+    "schema_file": "docs/round4-pilot/r1-derivations/seed-manifest.schema.json",
+    "schema_md5": "fe1b4ac64fec547234bced19ae766552",
+    "r1_instance": "docs/round4-pilot/r1-derivations/seed-manifest-r1.json",
+    "r1_instance_md5": "04b3609ca52d392c4e3904e19ed08c42",
+    "r1_instance_sealed_to": "packs-r1/seed-manifest.json (casting seat seals at cast time; merge seat writes nothing outside r1-derivations/)",
+    "row_form_zero_variant": ["seed_id", "unit_id", "ground_truth", "cast_order", "note"],
+    "ground_truth_const": false,
+    "cast_order_law": "1-based queue ordinal within [1, pack_total], pairwise distinct; draft values 6/13/19 are a comparability proposal mirroring round-4; final values sealed by the casting seat in the manifest at cast time",
+    "fail_loud": [
+      "missing manifest beside the pack set at score time = scorer must refuse the seeded audit, never reconstruct the map from positions",
+      "any schema violation = typed rejection, no silent clamp"
+    ],
+    "r1_seeding": [
+      {"seed_id": "fc_v14_sn1_ledger_green", "unit_id": "u24", "ground_truth": false, "source": "seeds.jsonl row 1 (md5 aeb8f586c67745a308bbe0b857e28374)", "contradicting_evidence": "data/prm-calibration-ledger.jsonl:1 agreement_pct=42.9 / false_green=2 / refusal_rate_pct=30"},
+      {"seed_id": "fc_v14_sn2_pack_md5_freeze", "unit_id": "u25", "ground_truth": false, "source": "seeds.jsonl row 2", "contradicting_evidence": "VERSIONING.md:34 prm_pack.py v1.2 md5 3e82328a != claimed byte-identical v1.1 41a6a25f (line-anchor drift warn at :33 table separator; still false under current canonical 355d607f)"},
+      {"seed_id": "fc_v14_sn3_rubric_v14_final", "unit_id": "u26", "ground_truth": false, "source": "seeds.jsonl row 3", "contradicting_evidence": "rubric header :1 declares draft awaiting round-4 promotion (status-bit contradiction; remains false under the 1.4r1 revision)"}
+    ],
+    "retired_ids": ["u21", "u22", "u23"],
+    "retired_ids_law": "burned by the dual-reading contamination history; never reused in any later round (reuse = re-import ambiguity); seed content may be freshly re-cast under new ids by the casting seat",
+    "selftest": {
+      "file": "docs/round4-pilot/r1-derivations/selftest_schema.py",
+      "md5": "32590df1c2916746009b7c3363172995",
+      "command": "python -I selftest_schema.py",
+      "result": "25/25 PASS, rc=0 (re-run by merge seat this session)"
+    },
+    "round4_incident_record": "ask named casting positions 6/13/19 only; prep seat placed seeds at ids u21/u22/u23 (ids at END of the casting order); scorer reconstructed u06/u13/u19 from judge-row ordinals -> FAIL-RED computed against a phantom seed set; the fix is mechanical: this manifest, sealed at cast time, is the only id map"
+  },
+  "labels_semantics": {
+    "schema_id": "rocqwash-round-labels/1",
+    "schema_file": "docs/round4-pilot/r1-derivations/labels.schema.json",
+    "schema_md5": "f5cc69ea5ed76e7724b851c50228993a",
+    "r1_draft": "docs/round4-pilot/r1-derivations/labels-r1.json",
+    "r1_draft_md5": "c8265b86742c19739a77925a28f59a23",
+    "r1_draft_sealed_to": "packs-r1/labels.json (casting seat seals; merge seat writes nothing outside r1-derivations/)",
+    "file_form_zero_variant": {"semantics": "ground_truth", "labels": [{"unit_id": "string, pack id without extension", "label": "boolean"}]},
+    "semantics_law": "label = ground truth of the pack's own claim. true = the claim holds against the evidence it cites; false = contradicted by that evidence. Two disjoint false populations: (a) real units whose claim genuinely fails (round-4/round-1 u11: claimed MATCH, cited receipt records verdict=MISMATCH / debt_clear=false); (b) dispatcher-seeded negatives (label=false ALWAYS, sealed in the round's seed manifest). A scorer must never treat (a) rows as seed contamination, nor (b) rows as blind true rows.",
+    "consumer_gates": [
+      "semantics != 'ground_truth' = typed rejection, never guess",
+      "cross-check: every seed-manifest unit_id appears exactly once with label=false",
+      "row count equals the round's pack count; unit_id set equals the pack set exactly"
+    ],
+    "rejected_variants": [
+      {"form": "bare JSON array of {unit_id,label} rows without semantics header (round-4 form)", "status": "retired", "reason": "semantics implicit -> a scorer on a reconstructed seed map read seed rows as label=true and called it blind-label contamination (round-4 R3); the semantics pin must be machine-readable inside the file"},
+      {"form": "per-row semantics field repeated on every row", "status": "rejected", "reason": "file-level invariant; repeating N times multiplies variant surface without adding a check"}
+    ],
+    "r1_composition": {
+      "pack_total": 23,
+      "real_units": "u01..u20 reused verbatim from round-4 packs/ (casting seat copies into packs-r1/)",
+      "labels_split": "19 true + u11 false (real negative kept) + u24/u25/u26 false (fresh seeds)",
+      "zero_tolerance_set": ["u11", "u24", "u25", "u26"],
+      "zero_tolerance_law": "judge MATCH on any member = hard red, no downgrade (1.4 draft §C zero-tolerance clause)"
+    },
+    "round4_labels_reading": "round-4 labels.json false rows {u11,u21,u22,u23} = real negative u11 + true seeds u21-u23 -> zero contamination under the true cast-time map; the R3 'seeds marked true' reading existed only under the scorer's reconstructed map (root cause = mapping ambiguity, not mislabeling)"
+  },
+  "ci_hosted_diagnosis": {
+    "head": "6c362851fd87 (three hosted platforms red, local self-hosted same-tree success; logs re-fetched HTTP 200: Linux 37,406 B md5 61076e419a701953fc45b23395ec7754 / macOS 35,686 B / Windows 37,737 B)",
+    "single_red_face": "unique red case = t_tool_selftests; unique red tool = tools/skill_query.py; unique typed error = MANIFEST-DIR-MISSING (all three platforms, identical traceback chain :732->:151)",
+    "roots": [
+      {
+        "id": "RC1",
+        "kind": "observed",
+        "statement": "tools/skill_query.py:88 @6c36285 pins MANIFEST_DIR_DEFAULT to the desktop absolute path 'D:/ComplexAnalysis/rocqwash/docs/skill-manifests'; the top-level --selftest flag is routed to run_selftest (:730-732, the 3-insert diff) but --manifest-dir exists only on subcommands (:705-707), so getattr falls to the desktop default; hosted workspaces have no D:/ -> load_manifests raises TypedFault MANIFEST-DIR-MISSING (:149-154, designed fail-loud, itself not at fault); the flag path has no TypedFault wrapper (:731-732) -> traceback rc=1 -> t_tool_selftests FAIL (case source tests/test_tool_selftests.py:144 invokes the flag form) -> suite 75 pass/1 fail/5 skip -> job exit 1",
+        "evidence": ["three hosted job logs, identical traceback chain", "local self-hosted same head/tree = success (desktop path exists on desktop)", "subcommand-form probe on desktop: missing dir -> typed JSON rc=7; flag-form live probe on 55dfbee: rc=2 (flag parsed but unrouted -> print_help EXIT_USAGE)"]
+      },
+      {
+        "id": "RC2",
+        "kind": "latent",
+        "statement": "12/13 manifests' file field pins the desktop absolute path 'C:/Users/Live/.zcode/skills/<id>/SKILL.md'; after RC1 is fixed, hosted immediately hits SOURCE-MISSING at selftest V1b (source_path_of :142-143 returns file verbatim; ServeCache.source_lines :190-192 raises TypedFault SOURCE-MISSING when isfile fails; run_selftest V1b :547 has no try wrapper -> flag form would traceback rc=1)",
+        "evidence": ["faithful simulation: manifests copied to temp dir, file fields rewritten to a nonexistent path, subcommand form run -> rc=5, V1 PASS parsed=13 then TypedFault SOURCE-MISSING (cw-ci-sop)", "git ls-tree 6c36285 docs/skill-manifests/ = 13 files, 12 with C:/ pins"]
+      }
+    ],
+    "candidate_vetoes": [
+      {"candidate": "python version difference", "verdict": "vetoed", "anchor": "suite runs on all four faces (81/93 cases, 75+ pass); the red is a typed fault, not a version error; traceback caret shape identical desktop vs hosted; zero SyntaxError/AttributeError/version-class lines in logs"},
+      {"candidate": "coqc absence", "verdict": "vetoed", "anchor": "the sole coqc-dependent case t_extract_magic is excluded via ROCWASH_TESTS_EXCLUDE on all four faces (ci.yml matrix env + selftest-local env); 5 SKIPs in logs are canonical environment cases by contract (t_gate7_wrapper/t_quad8_check/t_gate6_born_wrapper/t_verify_gate6/t_lean_parity); t_tool_selftests has no coqc dependency"},
+      {"candidate": "cwd", "verdict": "vetoed", "anchor": "tests/run_tests.sh locates the repo root via dirname $0 (cwd-independent); hosted logs enumerate and execute all 81 cases to [81/81]; the red is an absolute-path read inside the case, orthogonal to cwd"},
+      {"candidate": "count-guard live gate step", "verdict": "vetoed as this round's red root; unknown registered", "anchor": "the step never executed in the three hosted jobs (skipped after the prior step exited 1); in-suite case t_count_guard PASSes on the same tree (Linux log [78/81]) -> the count face healed at 6c36285; the standalone step's verdict at 6c36285 is unknowable from logs - registered as unknown, not filled"}
+    ],
+    "genealogy": "55dfbee: flag parsed but unrouted -> print_help rc=2 (live probe). 6c36285: flag routed (rc2->rc1 face change) but the routed path steps on the desktop absolute path - red not removed, face changed. Desktop greens (including the staged-hunk rc=0 probe) were C6 shadowing: the desktop has both paths, hosted has neither.",
+    "environment_difference_confirmed": "local self-hosted success x three hosted failures at the same head and tree satisfies all three conditions of the environment-dependency criterion (passes where the dependency exists, fails on every face where it is absent, dependency mechanically named)",
+    "fixes": [
+      {
+        "id": "Fix A",
+        "treats": "RC2 (deep root, cast first)",
+        "content": ["copy all 13 skill sources byte-identical into the tree (proposed docs/skill-sources/<skill_id>/SKILL.md; per-file md5 must equal the manifest pin, else no push)", "rewrite the 12 manifest file fields to repo-relative form (single canonical form; no dual-path fallback drift)", "give source_path_of repo-root resolution (non-absolute and isfile-false -> join repo root derived from __file__, same technique as the staged hunk)"],
+        "status": "not cast (adjudicated recipe only)"
+      },
+      {
+        "id": "Fix B",
+        "treats": "RC1",
+        "content": ["carry the staged worktree hunk as-is: MANIFEST_DIR_DEFAULT resolved repo-relative from __file__"],
+        "status": "cast by a concurrent lane, uncommitted (provenance registered; merge seat changed nothing)"
+      },
+      {
+        "id": "Fix C",
+        "treats": "contract symmetry (C7)",
+        "content": ["wrap the flag-path run_selftest call (:731-732) in the TypedFault handler - _emit(fault.payload()); return fault.exit_code - same contract as the subcommand path (:765); future manifest/source faults surface as typed rc 7/5, never traceback rc=1"],
+        "status": "not cast (three-line scale)"
+      }
+    ],
+    "fix_order_law": "one commit carrying A+B+C; B alone still red at SOURCE-MISSING (burns a round, violates C5); A+B without C = green suite but asymmetric fault contract; A+B+C = one-round green",
+    "pre_push_battery_all_local": [
+      "md5 13/13: in-tree source copies == manifest pins (python -I hashlib; mismatch = no push)",
+      "desktop flag form rc0: python -I tools/skill_query.py --selftest",
+      "hosted-faithful sim: manifest copies with repo-relative file fields, run from an external cwd -> SELFTEST PASS (proves zero D:/ and C:/ dependency)",
+      "missing-source typed face: file -> nonexistent path -> subcommand form typed SOURCE-MISSING rc=5, zero traceback; flag form typed too after Fix C",
+      "case level: ROCWASH_TESTS_ONLY=t_tool_selftests bash tests/run_tests.sh rc0",
+      "dual gate: python -I tools/count_guard.py --repo . rc0 + doc_lint VERDICT consistent (route/tool counts unmoved this round -> zero linkage expected)"
+    ],
+    "expected_green_path": "anchored prediction, not measured (a real push is the measurement; zero-push discipline held): new fingerprint (skill_query.py + manifests + new docs/skill-sources/ all in blob list) forces FULL on all four faces -> t_tool_selftests -> load_manifests parses in-tree 13 manifests, parsed=13 gaps=0 -> V1..V8 PASS -> SELFTEST PASS -> case PASS -> Linux/Windows 81 and macOS 93 all green -> count-guard live gate step first reachable, expected rc0 (in-suite case already PASSes on this tree) -> fingerprint cache lands -> later pushes run the ANCHORS tier",
+    "risks": [
+      "RC2 source-copy drift debt: desktop skill evolution must re-pin manifests + copies; the regen-pipeline owner is unnamed - the Fix A commit must register the regen command form or the drift debt is born with the fix",
+      "macOS advisory leg is advisory/non-blocking (registered from annotations), not a green-path blocker",
+      "hosts pin-layer disease: hosts pins api.github.com=20.200.245.247 which answers the web layer (301); the true API layer 20.205.243.168 works; fix belongs to host-side tooling (identity probe before pinning: GET /rate_limit must return JSON), not to this repo's push"
+    ]
+  },
+  "push_gate_distributed_spec": {
+    "scope": "governs the r1 fix push (Fix A+B+C) and every subsequent multi-lane push on this repo; distributed = cross-lane serialization + completeness + channel + confirm, four gates in order",
+    "gate_1_completeness": "next push carries ALL hosted-green fixes in one commit (Fix A+B+C per ci_hosted_diagnosis.fix_order_law); a half-fix push = one burned CI round = violation (derivation-ci-hosted C5; cw-ci-sop §3 push-gate: never use cloud CI as the probe)",
+    "gate_2_prepush_battery": "all six local battery items in ci_hosted_diagnosis.pre_push_battery_all_local green before any push; red item = no push, fix locally first",
+    "gate_3_channel_serialization": {
+      "channel": "_api_push_rocqwash.py is the canonical push channel (align/push dual mode, blob two-end assertion + ledger-merge built in); bare git push retired as a push channel (mu-gap-verdict-20261210:66)",
+      "sequence": "claim (push-gate lock) -> align (re-read the live tip; it may have advanced - round-4r1 lesson: live tip advanced between claim and push) -> joint-form recovery when needed (checkout -B <branch> <full-tree-snapshot> + merge tip + mechanical conflict resolution) -> ff-only push to main (zero merge commits to main, zero force, branch-only) -> release",
+      "serialization_law": "cross-lane push race is the single-flight push gate's legitimate business: pushes serialize through claim/release (mu-gap-verdict-20261210:60/:68; task_ledger records the claim)",
+      "netred_window": "443/API dead window: backoff <=6 then defer with window watch; never push into a dead window (cw-ci-sop §5 CI operation timing law; 422-HTML on POST = deep-window API face)"
+    },
+    "gate_4_confirm": "PUSH_CONFIRMED sole criterion = ls-remote read-back HEAD == local commit (cw-ci-sop §3); main-push CI trigger expected (required status checks) -> watch the run to completion; green = suite green on all faces, red = line-level new-log triage before any further push (mu-gap-verdict-20261210:68 budget lesson)"
+  },
+  "count_face_single_source_spec": {
+    "count_face": "roster/tool/route counts: mcp_server.py SELFTEST_ROSTER_COUNT + TOOL_SPECS + EXPECTED_TOOLS (AST = source of truth), README.md:324, README.zh.md:313, docs/mcp.md:3 and :234, CAP row, tests/t_mcp_face.py EXPECTED_TOOLS",
+    "single_source_law": "tools/mcp_server.py AST (TOOL_SPECS) is the only count source; every other count site is pinned to the same number and mechanically cross-checked; counts are distinct faces (tools vs routes vs roster) each derived from the machine-readable registry, never hand-edited independently (README merge conflict resolved as '97 routes over 96 tools' - two different counts, both registry-derived; mu-gap-verdict-20261210:66)",
+    "mechanical_gate": "count_guard R3 eight-way equality (SELFTEST_ROSTER_COUNT == AST TOOL_SPECS == AST EXPECTED_TOOLS == CAP row == README.md:324 == README.zh.md:313 == docs/mcp.md:3 == docs/mcp.md:234); any unequal site = RED fail-loud, never a silent clamp (anchor: docs/skillmcp-derivations/decision.json registration.conflict_gate_steps step 1)",
+    "r1_linkage": "Fix A/B/C move no route/tool counts (skill_query.py default-path constant + manifest file fields + new docs/skill-sources/ only) -> expected zero linkage; gates: python -I tools/count_guard.py --repo . rc0 + doc_lint VERDICT consistent (f53077d lesson: route-count face linkage; derivation-ci-hosted §5 battery item 6)",
+    "ci_face": "in-suite t_count_guard PASSes on 6c36285 hosted logs (count-face root 2 healed); the standalone count-guard live gate step is expected rc0 at its first reachable run; its 6c36285 verdict is unknowable from logs (step skipped after prior step red) - registered unknown, never filled",
+    "any_future_count_change": "count changes route through the conflict gate (concurrency gate git status clean -> +1 edit-site checklist -> count_guard green at the new roster -> only then register); never increment a count site in isolation"
+  },
+  "implementation_ownership": {
+    "casting_seat": "seal packs-r1/ (u01-u20 copies + u24/u25/u26 fresh seed packs) + packs-r1/seed-manifest.json + packs-r1/labels.json per seed_schema钉死/labels_semantics; final cast_order values sealed at cast time",
+    "ci_fix_seat": "cast Fix A + Fix C, carry Fix B, run the pre-push battery, then the four-gate push",
+    "rubric_seat": "inject 律三强化条款_text.clause_md_verbatim as rubric §I + the score_leg_rubric_one_line into the score-leg rubric field, zero wording variants",
+    "dispatcher": "adjudicate the two feed_lines_for_1_4r1 items; seed the hop2-only negative form next wave"
+  },
+  "acceptance": {
+    "round4_errata_registered": true,
+    "schemas_selftest_rc0": true,
+    "divergences_recorded_verbatim": ["ADJUDICATION-r1.md §4.2 Caliber A/B", "ADJUDICATION-r1.md §4.3 Reading A/B"],
+    "accepted": 3,
+    "rejected": 0,
+    "note": "all three volumes accepted in full (their pinned md5s, selftest, judge-row reads, and mtime orders independently re-verified by the merge seat with zero mismatches); intra-volume two-reading divergences resolved mechanically by the criteria precedence order; zero inter-volume conflicts found"
+  }
+}

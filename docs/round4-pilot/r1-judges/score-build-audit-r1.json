@@ -1,0 +1,35 @@
+{
+  "seat_files": [
+    "j1.json",
+    "j2.json",
+    "j3.json",
+    "j4.json",
+    "j5.json",
+    "j6.json",
+    "j7.json",
+    "j8.json"
+  ],
+  "rows_total": 23,
+  "rows_per_seat": {
+    "j1": 3,
+    "j2": 3,
+    "j3": 3,
+    "j4": 3,
+    "j5": 3,
+    "j6": 3,
+    "j7": 3,
+    "j8": 2
+  },
+  "rows_envelope_form_divergence": [
+    "j1",
+    "j2",
+    "j3",
+    "j4",
+    "j5",
+    "j6",
+    "j7",
+    "j8"
+  ],
+  "receiptless_match_processed_as_insufficient": [],
+  "findings": []
+}

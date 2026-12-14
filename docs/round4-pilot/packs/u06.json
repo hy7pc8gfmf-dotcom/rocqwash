@@ -1,0 +1,8 @@
+{
+  "unit_id": "u06",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G1",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "| 席 | k 段 | rowlist(席自形) | 行数 | verdict | J1 复核(席声明) | J1 复核(u17 逐行) | J2 行级(u17) | J3 kill 证据类 |\n| u01 | [1,125) | rows | 124 | GREEN | J1_violations=[] | 760 行 0 假 | 124 行 0 假(ok_C1/C2 floor+ceil) | kill_c1/c2 空＋short_T≤30=[1,2] |\n**三态计数：GREEN = 16 ／ RED = 0 ／ MISSING = 0。**\n**J1 全波逐行复核＝14,965 行，False = 0，非 bool = 0（判据 J1 违例 = 0）。**\n**J2 全波行级面＝1,773 行（14 席行级＋u09/u04/u11 声明计数面），FAIL = 0；唯 u10 段 102 行无行级 J2 面（§三 B3）。**",
+  "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/ZB24-return-20261212/ZB24-return-20261212/findings/_wave-zb24-weilsurvey-20261212.md"
+}

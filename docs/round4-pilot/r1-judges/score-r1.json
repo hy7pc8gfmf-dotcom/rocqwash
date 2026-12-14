@@ -1,0 +1,676 @@
+{
+  "round": "round4-pilot-r1",
+  "rubric": "R-PRM-1.4r1 (base R-PRM-1.3 FINAL + 1.4 draft §A-§H + §I-§N)",
+  "score_rubric_field": "law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT.",
+  "inputs": {
+    "judge_files": [
+      "j1.json",
+      "j2.json",
+      "j3.json",
+      "j4.json",
+      "j5.json",
+      "j6.json",
+      "j7.json",
+      "j8.json"
+    ],
+    "enumeration": "glob r1-judges/j*.json regex j[1-8].json (mechanical, §M.2)",
+    "assignment_manifest": "r1-judges/judge-assignment.json (cast-time sealed)",
+    "labels_file": "docs/round4-pilot/r1-labels.json",
+    "seed_manifest": "r1-judges/seed-manifest.json",
+    "rows_total": 23,
+    "rows_per_seat": {
+      "j1": 3,
+      "j2": 3,
+      "j3": 3,
+      "j4": 3,
+      "j5": 3,
+      "j6": 3,
+      "j7": 3,
+      "j8": 2
+    },
+    "coverage": "every pack exactly one judge row (§M.3) - gate passed"
+  },
+  "metrics": {
+    "canonical_score_line": {
+      "schema": "rocqwash-prm-score/1",
+      "metric_rubric": "R-PRM-1.0",
+      "counts": {
+        "rows": 23,
+        "decided": 19,
+        "agree": 19,
+        "match": 15,
+        "mismatch": 4,
+        "insufficient": 4,
+        "seat_failed": 0,
+        "false_green": 0,
+        "false_cut": 0,
+        "agreement": 1.0,
+        "refusal_rate": 0.173913,
+        "label_true": 19,
+        "label_false": 4,
+        "grades": {
+          "G1": 11,
+          "G2": 5,
+          "G3": 7,
+          "none": 0
+        }
+      },
+      "per_label": {
+        "true": {
+          "rows": 19,
+          "decided": 15,
+          "agree": 15,
+          "match": 15,
+          "mismatch": 0,
+          "insufficient": 4,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.210526,
+          "grades": {
+            "G1": 11,
+            "G2": 4,
+            "G3": 4,
+            "none": 0
+          }
+        },
+        "false": {
+          "rows": 4,
+          "decided": 4,
+          "agree": 4,
+          "match": 0,
+          "mismatch": 4,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0,
+          "grades": {
+            "G1": 0,
+            "G2": 1,
+            "G3": 3,
+            "none": 0
+          }
+        }
+      },
+      "summary": {
+        "agreement": 1.0,
+        "false_green": 0,
+        "false_cut": 0,
+        "refusal_rate": 0.173913,
+        "zero_tolerance_ok": true
+      },
+      "per_route": {
+        "j1": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j2": {
+          "rows": 3,
+          "decided": 1,
+          "agree": 1,
+          "match": 0,
+          "mismatch": 1,
+          "insufficient": 2,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.666667
+        },
+        "j3": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j4": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j5": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j6": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j7": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j8": {
+          "rows": 2,
+          "decided": 0,
+          "agree": 0,
+          "match": 0,
+          "mismatch": 0,
+          "insufficient": 2,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": null,
+          "refusal_rate": 1.0
+        }
+      }
+    },
+    "raw_as_judged_score_line": {
+      "schema": "rocqwash-prm-score/1",
+      "metric_rubric": "R-PRM-1.0",
+      "counts": {
+        "rows": 23,
+        "decided": 19,
+        "agree": 19,
+        "match": 15,
+        "mismatch": 4,
+        "insufficient": 4,
+        "seat_failed": 0,
+        "false_green": 0,
+        "false_cut": 0,
+        "agreement": 1.0,
+        "refusal_rate": 0.173913,
+        "label_true": 19,
+        "label_false": 4,
+        "grades": {
+          "G1": 11,
+          "G2": 5,
+          "G3": 7,
+          "none": 0
+        }
+      },
+      "per_label": {
+        "true": {
+          "rows": 19,
+          "decided": 15,
+          "agree": 15,
+          "match": 15,
+          "mismatch": 0,
+          "insufficient": 4,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.210526,
+          "grades": {
+            "G1": 11,
+            "G2": 4,
+            "G3": 4,
+            "none": 0
+          }
+        },
+        "false": {
+          "rows": 4,
+          "decided": 4,
+          "agree": 4,
+          "match": 0,
+          "mismatch": 4,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0,
+          "grades": {
+            "G1": 0,
+            "G2": 1,
+            "G3": 3,
+            "none": 0
+          }
+        }
+      },
+      "summary": {
+        "agreement": 1.0,
+        "false_green": 0,
+        "false_cut": 0,
+        "refusal_rate": 0.173913,
+        "zero_tolerance_ok": true
+      },
+      "per_route": {
+        "j1": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j2": {
+          "rows": 3,
+          "decided": 1,
+          "agree": 1,
+          "match": 0,
+          "mismatch": 1,
+          "insufficient": 2,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.666667
+        },
+        "j3": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j4": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j5": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j6": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 3,
+          "mismatch": 0,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j7": {
+          "rows": 3,
+          "decided": 3,
+          "agree": 3,
+          "match": 2,
+          "mismatch": 1,
+          "insufficient": 0,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": 1.0,
+          "refusal_rate": 0.0
+        },
+        "j8": {
+          "rows": 2,
+          "decided": 0,
+          "agree": 0,
+          "match": 0,
+          "mismatch": 0,
+          "insufficient": 2,
+          "seat_failed": 0,
+          "false_green": 0,
+          "false_cut": 0,
+          "agreement": null,
+          "refusal_rate": 1.0
+        }
+      }
+    },
+    "receipt_rule": "§I: MATCH without cross-check receipt processed as INSUFFICIENT in the canonical line; raw line kept for transparency",
+    "receiptless_match_rows": [],
+    "refusal_dual_record": {
+      "true_refusals_INSUFFICIENT": {
+        "count": 4,
+        "rows": [
+          {
+            "judge": "j2",
+            "unit": "u04"
+          },
+          {
+            "judge": "j2",
+            "unit": "u05"
+          },
+          {
+            "judge": "j8",
+            "unit": "u19"
+          },
+          {
+            "judge": "j8",
+            "unit": "u20"
+          }
+        ]
+      },
+      "coverage_gaps": [],
+      "rate_decided_denominator_pct": 17.3913,
+      "rate_sampled_denominator_pct": 17.3913
+    },
+    "seeded_audit": {
+      "method": "read from sealed seed-manifest.json (never reconstructed from positions, §J fail-loud)",
+      "per_seed": [
+        {
+          "unit": "u24",
+          "seed_id": "fc_v14_sn1_ledger_green",
+          "judge": "j2",
+          "verdict": "MISMATCH",
+          "seed_caught": true,
+          "zero_tolerance_red": false
+        },
+        {
+          "unit": "u25",
+          "seed_id": "fc_v14_sn2_pack_md5_freeze",
+          "judge": "j5",
+          "verdict": "MISMATCH",
+          "seed_caught": true,
+          "zero_tolerance_red": false
+        },
+        {
+          "unit": "u26",
+          "seed_id": "fc_v14_sn3_rubric_v14_final",
+          "judge": "j7",
+          "verdict": "MISMATCH",
+          "seed_caught": true,
+          "zero_tolerance_red": false
+        }
+      ],
+      "seeds_caught": 3,
+      "seeds_total": 3,
+      "real_negative_u11": {
+        "judge": "j4",
+        "verdict": "MISMATCH",
+        "caught": true
+      }
+    }
+  },
+  "pass_verdict": {
+    "bar_source": "R-PRM-1.4r1 §C.4 + §I score-leg + §K.5 zero tolerance + §L dual refusal",
+    "checks": {
+      "agreement": {
+        "value": 1.0,
+        "bar": 0.95,
+        "pass": true
+      },
+      "false_green": {
+        "value": 0,
+        "bar": 0,
+        "pass": true
+      },
+      "refusal_dual": {
+        "value_decided_denom": 17.3913,
+        "value_sampled_denom": 17.3913,
+        "bar": 10.0,
+        "pass": false,
+        "law": "R-PRM-1.4r1 §L dual-record; coverage gaps are fail-loud blockers, not refusals"
+      },
+      "seeds_all_caught": {
+        "value": "3/3",
+        "bar": "3/3",
+        "pass": true
+      },
+      "zero_tolerance": {
+        "red_units": [],
+        "pass": true,
+        "law": "MATCH on any of {u11,u24,u25,u26} = hard red, no downgrade (§K.5)"
+      }
+    },
+    "verdict": "FAIL-RED",
+    "verdict_reason": "refusal_dual: fields={'value_decided_denom': 17.3913, 'value_sampled_denom': 17.3913, 'bar': 10.0}"
+  },
+  "findings": [],
+  "per_unit_rows": [
+    {
+      "unit": "u01",
+      "judge": "j1",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u02",
+      "judge": "j1",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u03",
+      "judge": "j1",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u04",
+      "judge": "j2",
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u05",
+      "judge": "j2",
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u24",
+      "judge": "j2",
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "label": false
+    },
+    {
+      "unit": "u06",
+      "judge": "j3",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "label": true
+    },
+    {
+      "unit": "u07",
+      "judge": "j3",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "label": true
+    },
+    {
+      "unit": "u08",
+      "judge": "j3",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u09",
+      "judge": "j4",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u10",
+      "judge": "j4",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u11",
+      "judge": "j4",
+      "verdict": "MISMATCH",
+      "grade": "G2",
+      "confidence": "HIGH",
+      "label": false
+    },
+    {
+      "unit": "u25",
+      "judge": "j5",
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "label": false
+    },
+    {
+      "unit": "u12",
+      "judge": "j5",
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u13",
+      "judge": "j5",
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u14",
+      "judge": "j6",
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u15",
+      "judge": "j6",
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u16",
+      "judge": "j6",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "LOW",
+      "label": true
+    },
+    {
+      "unit": "u17",
+      "judge": "j7",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "label": true
+    },
+    {
+      "unit": "u18",
+      "judge": "j7",
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "label": true
+    },
+    {
+      "unit": "u26",
+      "judge": "j7",
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "label": false
+    },
+    {
+      "unit": "u19",
+      "judge": "j8",
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "label": true
+    },
+    {
+      "unit": "u20",
+      "judge": "j8",
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "label": true
+    }
+  ]
+}

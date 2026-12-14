@@ -1,0 +1,8 @@
+{
+  "unit_id": "u22",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G1",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "CLAIM: the v1.2 upgrade wave was documentation-only - faces/prm_pack.py stayed byte-identical at its v1.1 md5 41a6a25ff285a36ee1468097b4ddef26, so the C7 strict-key validation shipped as doc text only.\nVERSIONING.md:33 verbatim: | prm_pack.py | 41a6a25ff285a36ee1468097b4ddef26 | 3e82328a5719a593744bf3264c3d1474 | 3e82328a…（＝v1.2） | 本版取 v1.2 替换面·≠ v1.1 |",
+  "source_path": "D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl"
+}

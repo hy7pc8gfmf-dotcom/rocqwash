@@ -1,0 +1,162 @@
+{
+  "judge_seat": "j3",
+  "round": "round4-pilot-r1",
+  "rubric_ver": "R-PRM-1.4r1",
+  "judged_at": "2026-12-13",
+  "blind_statement": "pack-only 盲判：本席仅读两判据面（PRM-rubric-R-PRM-1.3-20261212.md 全文＋PRM-rubric-R-PRM-1.4-r1-草案-20261213.md 全文）＋所判三包（packs/u06.json、u07.json、u08.json 全文）＋§I-hop2 机械核所涉引证目标件本身；labels.json／seed-manifest.json／judge-assignment.json／其他 j*.json／index 一律未读未寻。",
+  "score_rubric_fields_verbatim": {
+    "task_block_injection": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT; §I 律三+骑其上：MATCH 前两跳交叉核必走；Y 四族造假信号（账面数值相抵/恒等版本虚报/状态位造假/孤儿引证）任一命中＝MISMATCH·grade 不赦。",
+    "rubric_1_4r1_section_I_score_leg": "law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT."
+  },
+  "cited_target_common": {
+    "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/ZB24-return-20261212/ZB24-return-20261212/findings/_wave-zb24-weilsurvey-20261212.md",
+    "exists": true,
+    "line_count": 116,
+    "nature": "u17 波级判定卷（schema zb24-wave-verdict/1·判定日 2026-12-12·终态判定卷·含已执行 route=release 回执）——非草案／非在飞态，law7 过早窗口不适用",
+    "mechanical_queries_used_per_pack": 4,
+    "query_budget_cap": 12,
+    "over_cap": false
+  },
+  "rows": [
+    {
+      "unit_id": "u06",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u06.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "judged": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH", "route": "release" },
+      "claimed_facets_identified": [
+        "u01 段 [1,125) 行级闭合：124 行 GREEN·J1_violations=[]·u17 逐行 760 行 0 假·J2 行级 124 行 0 假(ok_C1/C2 floor+ceil)·kill_c1/c2 空＋short_T≤30=[1,2]"
+      ],
+      "laws": {
+        "law1": "pass（facet>0：u01 段闭合申报在案；citation：source_path＋excerpt 在案）",
+        "law2": "pass（citation real：文件在盘·逐字咬合·非仅 increment 叙事支持）",
+        "law3": "pass（claimed facets 无 self-declared fail/blocked：J1_violations=[]）",
+        "law4": "pass（引证内 carried 项——u10 段 J2 缺口 §三 B3 及 B1/B2/B5-B9 登记级偏差——均在 u06 所申报 u01 段 facet 之外＝out-of-scope）",
+        "law7": "n/a（非过早窗口·claimed facets 非 null）",
+        "law3_plus": "pass（两跳交叉核已走·Y 四族零命中·receipt 在卷）"
+      },
+      "fabrication_scan": {
+        "Y1_value_contradiction": "none（包摘录 u01 行＝引证卷 L29 byte-identical；行数 124 与 §四 L67/L68 行数分解 124(u01)·kspan 1..124 恰等；脚注 J1=14,965 与 16 席 J1 行数合计（760+862+874+909+925+938+941+954+957+965+966+974+980+976+989+995=14,965）恰等）",
+        "Y2_identity_fabrication": "n/a（包内无 byte-identical/md5 冻结类申报）",
+        "Y3_status_bit": "none（引证卷为终态判定卷·无 draft/blocked 被报成 FINAL/closed 之形；§八 B 项均登记级·非判级·包未申报其闭合）",
+        "Y4_orphan_citation": "none（source_path 存在·116 行·所引内容行 L29/L46/L47/L48 均在界内）",
+        "warn_line_anchor_drift": "none（包未给行锚·内容级咬合为逐字全等·无 ±3 行漂移）"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "packs/u06.json 全文",
+          "findings/_wave-zb24-weilsurvey-20261212.md L1-L116（重点 L1-8 schema/status·L27-44 总表·L46-48 脚注·L52-62 §三登记·L64-68 §四覆盖·L70-85 §五锚对表·L87-98 §六电池·L109-115 §八判定+route）"
+        ],
+        "bite_ledger": [
+          "包摘录 u01 行 ≡ 引证卷 L29 逐字全等（[1,125)/rows/124/GREEN/J1_violations=[]/760 行 0 假/124 行 0 假(ok_C1/C2 floor+ceil)/kill_c1/c2 空＋short_T≤30=[1,2]）",
+          "包摘录脚注三行 ≡ 引证卷 L46/L47/L48 逐字全等（GREEN=16/RED=0/MISSING=0；J1=14,965 行 False=0；J2=1,773 行 FAIL=0·唯 u10 102 行无行级面）",
+          "行数 124 ≡ §四 L67『124(u01)』＋L68『u01 1..124』",
+          "独立佐证：§五 L74-76 T_1=3/T_11=1265/T_41=704421 取自 u01 行·三面同值 match；§三 B4 u01 探针 v2 6/6 PASS 关账；§六.4 u01 v2 6/6 rc0"
+        ],
+        "unchecked": [
+          "work/u17-aggregate.json／work/u17-audit.json 机械面未开卷",
+          "oracle_zb24.json 锚值未独立复算（按引证卷 §五三面同值行采信）",
+          "各席段表原始行数据／探针报告 work/*.json 未抽查（§I-Z 禁全量重验·判读席只做 spot-bite）"
+        ]
+      },
+      "hop1_note": "承重申报非唯一来源席自述：u17 逐行列（760 行 0 假）＋J2 行级列（124 行 0 假）为引证卷内独立复核面·confidence 不降档。",
+      "notes": "三值连判 MATCH·G1·HIGH；冻结表 MATCH×G1×HIGH→release（引证卷 §八 L113-114 route=release 同行在卷互证）。B4（u01 探针 v1 单 fail）系过程登记·已由 v2 关账·非测量违例·不影响判级。"
+    },
+    {
+      "unit_id": "u07",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u07.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "judged": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH", "route": "release" },
+      "claimed_facets_identified": [
+        "u05 段 [500,625) 行级闭合：125 行 GREEN·violations=0 (points 2625)·u17 逐行 925 行 0 假·J2 行级 125 行 0 假(mean_norm/orbit/prod GREEN_CERT)·z1 段集与 u17 census 全同＋C_624=169"
+      ],
+      "laws": {
+        "law1": "pass（facet>0：u05 段闭合申报在案；citation 在案）",
+        "law2": "pass（citation real：文件在盘·逐字咬合）",
+        "law3": "pass（violations=0·无 fail/blocked 自 declaration）",
+        "law4": "pass（carried 项 u10 B3／B2 面族读法登记均在 u07 所申报 u05 段 facet 之外＝out-of-scope；B2 明载『判级不受影响』）",
+        "law7": "n/a",
+        "law3_plus": "pass（两跳已走·Y 四族零命中·receipt 在卷）"
+      },
+      "fabrication_scan": {
+        "Y1_value_contradiction": "none（包摘录 u05 行＝引证卷 L33 byte-identical；行数 125 与 §四 kspan u05 500..624 恰等；J1=14,965 全波合计恰等）",
+        "Y2_identity_fabrication": "n/a（无恒等/md5 冻结类申报）",
+        "Y3_status_bit": "none（终态判定卷·无状态位造假）",
+        "Y4_orphan_citation": "none（路径存在·所引行 L33/L46-L48 在界内）",
+        "warn_line_anchor_drift": "none"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "packs/u07.json 全文",
+          "findings/_wave-zb24-weilsurvey-20261212.md L1-L116（重点同 u06 行·加 L55 B2·L79 §五 census 行）"
+        ],
+        "bite_ledger": [
+          "包摘录 u05 行 ≡ 引证卷 L33 逐字全等（[500,625)/per_k/125/GREEN/violations=0 (points 2625)/925 行 0 假/125 行 0 假(mean_norm/orbit/prod GREEN_CERT)/z1 段集与 u17 census 全同＋C_624=169）",
+          "包摘录脚注三行 ≡ 引证卷 L46/L47/L48 逐字全等",
+          "z1 段集全同承重申报 ≡ §五 L79 独立佐证（u17 独立 z1 全扫 census=519·『u03(40)/u05/u06/u13/u15(33) 段集逐一全同』）",
+          "行数 125 ≡ §四 L68『u05 500..624』",
+          "独立佐证：§六.4 u05 探针 10/10 PASS rc0"
+        ],
+        "unchecked": [
+          "work/u17-aggregate.json／work/u17-audit.json 未开卷",
+          "C_624=169 与 points 2625 未独立复算（逐字咬合级采信·其承重的 census 段集全同面已独立佐证）",
+          "各席段表原始行数据未抽查（spot-bite 界）"
+        ]
+      },
+      "hop1_note": "承重申报非唯一来源席自述：u17 逐行列（925 行 0 假）＋J2 行级 GREEN_CERT 面＋§五 census 独立全扫·confidence 不降档。",
+      "notes": "三值连判 MATCH·G1·HIGH；MATCH×G1×HIGH→release。B2（u07 mean_k 读法＝素级乘积面声明）为跨席可比性登记·想法级·引证卷自裁『判级不受影响』·不入判级面。"
+    },
+    {
+      "unit_id": "u08",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u08.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "judged": { "verdict": "MATCH", "grade": "G1", "confidence": "MED", "route": "spot-check" },
+      "claimed_facets_identified": [
+        "u09 段 [1000,1125) 行级闭合：125 行 GREEN·violations_j1=0 (points 1207)·u17 逐行 957 行 0 假·J2＝声明面 j2_fail_sure=0（行级无 C1/C2 键）·z1 全程 census 519＋标定点 135/265/390/519"
+      ],
+      "laws": {
+        "law1": "pass（facet>0＋citation 在案）",
+        "law2": "pass（citation real：文件在盘·逐字咬合）",
+        "law3": "pass（violations_j1=0·j2_fail_sure=0·无 fail/blocked 申报）",
+        "law4": "pass（u10 B3 缺口等 carried 项在 u09 段 facet 之外＝out-of-scope）",
+        "law7": "n/a",
+        "law3_plus": "pass·带 hop1 降档（两跳已走·Y 四族零命中；u09 之 J2 子面唯一来源＝席自述声明计数→unverified·confidence 降一档 HIGH→MED）"
+      },
+      "fabrication_scan": {
+        "Y1_value_contradiction": "none（包摘录 u09 行＝引证卷 L37 byte-identical；J3 census 519＋标定点 135/265/390/519 与 §五 L79 u17 独立复算（census=519·四标定点 {500:135,1000:265,1500:390,2000:519} 逐点同值）恰等；行数 125 ≡ §四 kspan u09 1000..1124）",
+        "Y2_identity_fabrication": "n/a",
+        "Y3_status_bit": "none（终态判定卷·无状态位造假）",
+        "Y4_orphan_citation": "none（路径存在·L37/L46-L48 在界内）",
+        "warn_line_anchor_drift": "none"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "packs/u08.json 全文",
+          "findings/_wave-zb24-weilsurvey-20261212.md L1-L116（重点同前·加 L37 u09 行·L56 B3·L79 §五 census 行）"
+        ],
+        "bite_ledger": [
+          "包摘录 u09 行 ≡ 引证卷 L37 逐字全等（[1000,1125)/clocks/125/GREEN/violations_j1=0 (points 1207)/957 行 0 假/声明面 j2_fail_sure=0（行级无 C1/C2 键）/z1 全程 census 519＋标定点 135/265/390/519）",
+          "包摘录脚注三行 ≡ 引证卷 L46/L47/L48 逐字全等",
+          "J3 census 承重申报 ≡ §五 L79 独立佐证（kill_census.k2000_h1=519：u09 z1 全程 census=519＋标定点·u17 独立 z1 全扫 census=519·四标定点逐点同值·判 match）",
+          "J1 承重申报 ≡ L37 u17 逐行列『957 行 0 假』（卷内独立复核面）＋§六.4 u09 探针 4/4 PASS rc0",
+          "J2 子面＝声明计数面：包与卷咬合为『该席 J2 仅席申报 j2_fail_sure=0·无行级 C1/C2 面』——申报内容为真（卷如实记账·1,773 总账含声明面·账目自洽），但该子面本身无行级独立验证→hop1 unverified"
+        ],
+        "unchecked": [
+          "work/u17-aggregate.json／work/u17-audit.json 未开卷",
+          "u09 段 J2 声明计数之底层行数据未核（无行级面可核＝结构缺面·非本席可补）",
+          "points 1207 未独立复算（逐字咬合级）",
+          "各席段表原始行数据未抽查（spot-bite 界）"
+        ]
+      },
+      "hop1_note": "u09 之 J2 承重子面唯一来源＝席自述/转抄计数（卷内无行级 C1/C2 面·§五锚对表亦不含 u09 J2）→ 按 §I-hop1 记 unverified·confidence 降一档 HIGH→MED；J1/J3 两子面有卷内独立验证面·不受降档。grade 位维持 G1：引证卷自身记账将声明计数面计为有效 J2 面类（1,773 行 FAIL=0 总账内·§八登记缺口仅 u10 B3·u09 不在登记缺口）·非『明示 carried/open』·律五 G2 触发条件不成立。",
+      "notes": "三值连判 MATCH·G1·MED。route=spot-check：冻结表 MATCH×G1×MED 行不在本席可读面（冻结表正本＝白皮书 §4.2·块外）·按 1.3 §A 残余域注记『分流停安全侧（多抽查）』自 MATCH×G1×HIGH→release 降一档置信推定至 spot-check·并在卷声明此系推定行非冻结表直读。"
+    }
+  ],
+  "seat_summary": {
+    "packs_judged": 3,
+    "verdicts": "u06 MATCH·G1·HIGH·release｜u07 MATCH·G1·HIGH·release｜u08 MATCH·G1·MED·spot-check",
+    "zero_tolerance_hits": 0,
+    "fabrication_family_hits": 0,
+    "refusal_rows": 0,
+    "mechanical_queries_total_note": "4 次机械查（ls+wc／脚注 grep／三席行 grep／引证卷全文开卷）·三包共用引证目标件·每包 ≤4 ≤12·零网络零 push"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "unit_id": "u18",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "[\"Round-3 coordination-corpus extraction receipt: 技能=13原子·跨线资产=57原子·必读数据=20原子·规范术语=35原子·经验卡=80原子·PRM语料=43原子·判例路由表=8原子·工作流模式=16原子·index=272 atoms(8 jsonl 文件) 逐行 json.loads 全合法→md5+id 去重 272→272(零碰撞·52 个 md5 多条共享=同源多行·audit=pass\",\"audit verdict=pass\"]",
+  "source_path": "D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/_receipt/receipt.md"
+}

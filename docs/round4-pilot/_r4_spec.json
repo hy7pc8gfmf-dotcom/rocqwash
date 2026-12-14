@@ -1,0 +1,37 @@
+{
+ "chain": {
+  "chain_id": "round4-pilot-20261212",
+  "chain_type": "audit",
+  "step_no": 1,
+  "round": 4
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "round-4 calibration pilot per R-PRM-1.4 草案 §C (seeded negatives + 23-row blind judging + token accounting)",
+  "auth_span": {
+   "span": "docs/round4-pilot/ only",
+   "ok": true
+  }
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": 8,
+  "ledger_delta": 1,
+  "artifact_delta": 3
+ },
+ "evidence": [
+  {
+   "file": "rcpt",
+   "line": 1,
+   "text": "["
+  },
+  {
+   "file": "rcpt",
+   "line": 2,
+   "text": "  {"
+  }
+ ],
+ "resolve": {
+  "rcpt": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/labels.json"
+ }
+}

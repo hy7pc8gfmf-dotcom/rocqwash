@@ -1,0 +1,8 @@
+{
+  "unit_id": "u05",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G1",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "| ⑤ 打分/入账/路由（u17 终实例） | 本卷＋typed 回执＋exp_append（batch=zt21-census5k-20261212）；prm_route MCP 面实弹复 issuing（MATCH/G1/HIGH→release·route-zt21.json）；prm_ledger MCP 面实弹 append verdict=pending 一行（ledger=prm-calibration-u17.jsonl·id=PRM-zt21-census5k-20261212-zt21-census5k-20-1ed581df）·终 verdict 派发方定 |\n- **电池 10/10＝对路 · oracle 逐值闭合 · fail-loud 全程零修数 · 真 16 并发成立 · PRM 五点链闭环 · prm-feedback 类完整（17 件 77 条 0 错误）**。\n- **verdict=MATCH · grade=G1 · confidence=HIGH**（grade 依据：全部判据面一手闭合＋判定席小域独立复推咬合＋两代独立实现交叉同值；confidence 依据：判据域证据全第一手·仅存发现均在判据面外且已 verbatim 登记）。\n- 路由=release（prm_route 冻结表·MCP 实弹）·ledger 行 verdict=pending·**终 verdict 派发方定**。\n—— by u17-judge（W3 终实例）· 2026-12-12 · 判据＝闭合＝对路 ——",
+  "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/verdict-zt21.md"
+}

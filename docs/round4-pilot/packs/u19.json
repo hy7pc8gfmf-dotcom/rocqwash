@@ -1,0 +1,8 @@
+{
+  "unit_id": "u19",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "rwf v0.1 build receipt: spec=done·五席=runner:done,carrier:done,PRM收口:done,intake:done,插件注册表:done·selftest=done·README=done·e2e+battery+resume 在卷·audit=pass",
+  "source_path": "D:/ComplexAnalysis/rocqwash/engine/receipts/receipt.md"
+}

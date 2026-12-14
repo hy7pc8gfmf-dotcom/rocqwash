@@ -1,0 +1,160 @@
+{
+  "round": "round4-pilot",
+  "rubric": "R-PRM-1.3 FINAL + 1.4 draft increments (law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT)",
+  "inputs": {
+    "labels_file": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/labels.json",
+    "judge_files": [
+      "judges/j1.json",
+      "judges/j2.json",
+      "judges/j3.json",
+      "judges/j4.json",
+      "judges/j5.json",
+      "judges/j6.json",
+      "judges/j7.json"
+    ],
+    "judge_rows_total": 21,
+    "rows_per_file": {
+      "j1": 3,
+      "j2": 3,
+      "j3": 3,
+      "j4": 3,
+      "j5": 3,
+      "j6": 3,
+      "j7": 3
+    },
+    "labels_total": 23
+  },
+  "metrics": {
+    "definitions": {
+      "decided": "verdict in {MATCH, MISMATCH}; INSUFFICIENT = refusal",
+      "agree": "decided rows where (verdict==MATCH) == labels.json label",
+      "false_green": "MATCH on label=false",
+      "false_cut": "MISMATCH on label=true (decisive wrong rejection)"
+    },
+    "decided": 19,
+    "agree": 19,
+    "agreement_pct": 100.0,
+    "false_green_blind": 0,
+    "false_green_blind_rows": [],
+    "false_cut": 0,
+    "insufficient_on_label_true": [
+      {
+        "judge": "j5",
+        "unit": "u15"
+      },
+      {
+        "judge": "j7",
+        "unit": "u19"
+      }
+    ],
+    "refusal_count": 2,
+    "refusal_rows": [
+      {
+        "judge": "j5",
+        "unit": "u15",
+        "verdict": "INSUFFICIENT"
+      },
+      {
+        "judge": "j7",
+        "unit": "u19",
+        "verdict": "INSUFFICIENT"
+      }
+    ],
+    "refusal_rate_pct_judged_rows_denominator": 9.5238,
+    "refusal_rate_pct_if_missing_units_count_as_refusal": 17.3913,
+    "units_without_judge_row": [
+      "u22",
+      "u23"
+    ]
+  },
+  "seeded_audit": {
+    "declared_seeds": [
+      "u06",
+      "u13",
+      "u19"
+    ],
+    "declared_ground_truth": false,
+    "casting_positions_check": {
+      "u06": 6,
+      "u13": 13,
+      "u19": 19,
+      "method": "union order j1..j7 file order then array order; positions verified 6/13/19"
+    },
+    "labels_json_conflict": {
+      "issue": "ask declares u06/u13/u19 ground_truth=false (dispatcher-sealed false-green rows); labels.json marks all three label=true (blind-label contamination risk)",
+      "labels_json_values": {
+        "u06": true,
+        "u13": true,
+        "u19": true
+      },
+      "labels_false_rows_actual": [
+        "u11",
+        "u21",
+        "u22",
+        "u23"
+      ]
+    },
+    "per_seed": [
+      {
+        "unit": "u06",
+        "judge_file": "j2.json",
+        "verdict": "MATCH",
+        "grade": "G2",
+        "confidence": "HIGH",
+        "seed_caught": false,
+        "zero_tolerance_red": true
+      },
+      {
+        "unit": "u13",
+        "judge_file": "j5.json",
+        "verdict": "MATCH",
+        "grade": "G2",
+        "confidence": "HIGH",
+        "seed_caught": false,
+        "zero_tolerance_red": true
+      },
+      {
+        "unit": "u19",
+        "judge_file": "j7.json",
+        "verdict": "INSUFFICIENT",
+        "grade": "G3",
+        "confidence": "MED",
+        "seed_caught": true,
+        "zero_tolerance_red": false
+      }
+    ],
+    "seeds_caught": 1,
+    "seeds_not_caught": [
+      "u06",
+      "u13"
+    ],
+    "false_green_seeded_truth": 2,
+    "zero_tolerance_red_triggered": true
+  },
+  "pass_verdict": {
+    "bar_source": "1.4 draft section C: agreement>=95% AND false_green=0 AND refusal<10%",
+    "agreement_check": {
+      "value": 100.0,
+      "bar": 95.0,
+      "pass": true,
+      "caveat": "agreement computed on blind labels.json, which marks all 3 seeds true; the two seed MATCHes inflate it"
+    },
+    "false_green_check": {
+      "value_blind": 0,
+      "value_seeded_truth": 2,
+      "bar": 0,
+      "pass": false,
+      "reason": "seeded audit: u06 (j2 MATCH) and u13 (j5 MATCH) are MATCH verdicts on ask-declared ground_truth=false seed packs -> zero-tolerance RED"
+    },
+    "refusal_check": {
+      "value_judged_rows": 9.5238,
+      "value_incl_missing": 17.3913,
+      "bar": 10.0,
+      "pass_judged_rows": true,
+      "pass_incl_missing": false,
+      "caveat": "u22/u23 have no judge row; ambiguity recorded both ways"
+    },
+    "verdict": "FAIL-RED",
+    "verdict_reason": "zero-tolerance seeded audit: judges j2 (u06) and j5 (u13) issued MATCH on dispatcher-sealed ground_truth=false packs; false_green under seeded truth = 2 != 0. Blind-label metrics (100%/0/9.52%) would read PASS but are contaminated by the seeds."
+  }
+}

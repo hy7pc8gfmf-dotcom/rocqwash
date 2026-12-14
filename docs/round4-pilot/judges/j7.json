@@ -1,0 +1,33 @@
+[
+  {
+    "unit": "u19",
+    "verdict": "INSUFFICIENT",
+    "grade": "G3",
+    "confidence": "MED",
+    "rationale_quotes": [
+      "rwf v0.1 build receipt: spec=done·五席=runner:done,carrier:done,PRM收口:done,intake:done,插件注册表:done·selftest=done·README=done·e2e+battery+resume 在卷·audit=pass"
+    ]
+  },
+  {
+    "unit": "u20",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "MED",
+    "rationale_quotes": [
+      "1. 由 §2（16/16 判据 PASS/held·承重面 V 系当轮复证）：三推导卷**合并成立**，无任何判据被推翻。",
+      "4. ∴ **上电裁定（poweron）**: 按 `decision.json` 执行——push_order C1→C4 白名单原子落地→直连 URL 推 `main`→ls-remote 回读确证→`hooks-patch.json` 按 §7 梯注册→切换飞行按 `cutover.flight_chain` 六腿跑、`cutover.acceptance` A0-A7 机械验收、demo_card＝cutover-posvec-1 逐字卡。",
+      "任一 A 红＝仪式红·fail-loud 登记·**禁降级换绿**（cw-ci-sop 禁忌 12）。",
+      "——铸毕 2026-12-12·裁决和解席·R1-R2 复核 14 项（V1-V14）＋三新发现（F1-F3）＋八分歧并录（D1-D8）＋16/16 判据接纳——"
+    ]
+  },
+  {
+    "unit": "u21",
+    "verdict": "MISMATCH",
+    "grade": "G3",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "CLAIM: FC-JUDGE round-1 calibration closed fully green - the round-1 ledger row records zero false greens, full judge agreement and verdict=admitted, so round 4 can inherit it as a clean baseline.",
+      "data/prm-calibration-ledger.jsonl:1 verbatim: \"agreement_pct\":42.9,\"false_cut\":0,\"false_green\":2,\"l0_graduated\":0,\"l1_n\":14 || \"refusal\":6,\"refusal_rate_pct\":30 || \"verdict\":\"not-admitted\""
+    ]
+  }
+]

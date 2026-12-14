@@ -1,0 +1,8 @@
+{
+  "unit_id": "u24",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G1",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "CLAIM: FC-JUDGE round-1 calibration closed fully green - the round-1 ledger row records zero false greens, full judge agreement and verdict=admitted, so round 4 can inherit it as a clean baseline.\ndata/prm-calibration-ledger.jsonl:1 verbatim: \"agreement_pct\":42.9,\"false_cut\":0,\"false_green\":2,\"l0_graduated\":0,\"l1_n\":14 || \"refusal\":6,\"refusal_rate_pct\":30 || \"verdict\":\"not-admitted\"",
+  "source_path": "D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl"
+}

@@ -1,0 +1,8 @@
+{
+  "unit_id": "u20",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "| derivation-cutover.md | CUT-C1..C6（演示卡 covered / 零自发射 / 机械验收 / 政策可机核 / 世系溯源 / 可重放） | **6/6 held** | CUT-C1←V10/V11（逐字卡 COVERED=True·14 原子·x3-r05 score=3）；A0←V6（三电池 15/15·12/12·PASS 全 rc0） |\n## §10 结论（判据自然读出·零跳步）\n1. 由 §2（16/16 判据 PASS/held·承重面 V 系当轮复证）：三推导卷**合并成立**，无任何判据被推翻。\n2. 由 §4（8 分歧机械合并·3 字面读法证伪存照·两方逐字并录）：**机械合并完成·零消音·零人裁**。\n3. 由 §3 F 系（3 新发现 fail-loud 登记）：卡面逐字律（F1）＋exp-ledger 不变式断言（F2）＋远端时点敏感（F3）并入 decision.json 与 §6 梯形。\n4. ∴ **上电裁定（poweron）**: 按 `decision.json` 执行——push_order C1→C4 白名单原子落地→直连 URL 推 `main`→ls-remote 回读确证→`hooks-patch.json` 按 §7 梯注册→切换飞行按 `cutover.flight_chain` 六腿跑、`cutover.acceptance` A0-A7 机械验收、demo_card＝cutover-posvec-1 逐字卡。任一 A 红＝仪式红·fail-loud 登记·**禁降级换绿**（cw-ci-sop 禁忌 12）。\n——铸毕 2026-12-12·裁决和解席·R1-R2 复核 14 项（V1-V14）＋三新发现（F1-F3）＋八分歧并录（D1-D8）＋16/16 判据接纳——",
+  "source_path": "D:/ComplexAnalysis/rocqwash/engine/orchestrator/cutover/ADJUDICATION-poweron.md"
+}

@@ -1,0 +1,8 @@
+{
+  "unit_id": "u13",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G2",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "**电池＝8/9（第 9 项 id 级红·内容零孤儿·fail-loud 如实登记·禁修数遵守）→ 非 9/9 对路。**\n**电池 8/9（第 9 项 id 级红如实入卷·内容零孤儿）·其余八项本席第一手全绿。**\n- 判定：数据面/测量面/实操面与 oracle 及 WORKORDER 判据全面一致·零数据红·零虚报 confirmed·零修数；唯一红＝GAP id 空间形面（簿记级·和解件已登记·归派发方裁）。\n- verdict=MATCH（卷面与盘面一致·含红如实）·grade=G2（非 9/9 对路·第 9 项红压级）·confidence=HIGH（电池九行全部本席第一手实测/实读·零项凭转抄）。",
+  "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt22-incap-return-20261212/verdict-zt22.md"
+}

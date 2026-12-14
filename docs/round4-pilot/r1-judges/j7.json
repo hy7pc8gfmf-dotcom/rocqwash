@@ -1,0 +1,124 @@
+{
+  "judge_seat": "j7",
+  "session": "round4-pilot-r1",
+  "judged_at": "2026-12-13",
+  "rubric_basis": [
+    "R-PRM-1.3 FINAL（D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md·全文已读）",
+    "R-PRM-1.4r1（D:/ComplexAnalysis/rocqwash/rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md·全文已读·§A-§H 承袭＋§I 律三强化＝本席判读法·随提示词注入生效）"
+  ],
+  "law_face_verbatim": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT。§I 律三+骑其上：MATCH 前两跳交叉核必走；Y 四族造假信号（账面数值相抵/恒等版本虚报/状态位造假/孤儿引证）任一命中＝MISMATCH·grade 不赦。",
+  "score_leg_rubric_field_r1_verbatim": "law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT.",
+  "blind_declaration": "本席会话内零历史盲判；判读输入＝两判据面＋三包全文＋§I 授权的每包 ≤12 次机械 spot-bite（ls/grep/sed·零网络·仅咬合包内申报所指证据件）。labels.json／seed-manifest.json／judge-assignment.json／其他判席文件／index 全程未读未触（盲性铁律遵守）。",
+  "route_note": "路由冻结表正本＝白皮书 §4.2·不在本席判读范围；判据面在案的路由读数仅 1.3 §A 锚定例 MATCH×G2→spot-check 一行。本席三行无一为 MATCH×G2·route 一律置 null 不猜（禁编造）。",
+  "rows": [
+    {
+      "unit_id": "u17",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u17.json",
+      "claimed": { "verdict": "MATCH", "grade": null, "confidence": null },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "route": null,
+      "law_hits": {
+        "law1": "pass——申报实质面>0（并卷判读收口：26 统一行全 held＋终计账）且有引证（source_path＋逐字摘录）",
+        "law2": "pass——引证真实（L43/L195/L196 byte 咬合）且增量方向获引证行支持（判毕/held/终计与申报同向）",
+        "law3": "pass——无 self-declared fail/blocked（rejected=T1/T3/ADJ-X1 为候选处置台账·非增量失败申报）",
+        "law4": "pass——无 carried 越界面（分歧 10 条两方并录在申报面内·非 carried 外挂）",
+        "law7": "n-a——非过早窗口（引证件在盘·mtime Dec 13 00:37·申报判毕 2026-12-12 同夜）"
+      },
+      "fabrication_families_hit": [],
+      "mechanical_query_count": 8,
+      "cross_check_receipt": {
+        "opened": [
+          "包 u17.json 全文",
+          "D:/ComplexAnalysis/rocqwash/engine/orchestrator/derivations/ADJUDICATION-orchestration.md（存在性 ls＋L43/L61/L195/L196 定点 grep·未整卷通读）"
+        ],
+        "bite_ledger": [
+          "摘录段1 ↔ L43：逐字 byte 咬合（统一规则…27 源行→合并一对 SP-C10≡LP-C7→26 统一行·全部 26 行判词 = held）",
+          "摘录段2 ↔ L195：逐字 byte 咬合（判毕 2026-12-12·26 判据全 held＋T2 收·T1/T3 拒·分歧 2 条并录机械合并·零人裁）",
+          "摘录段3 ↔ L196：逐字 byte 咬合（终计 accepted=27〔26+1 T2〕·rejected=3〔T1·T3·ADJ-X1 甲块 argv 字面〕·分歧记录 10 条〔8 携入＋2 新勘〕全数两方并录）",
+          "合并对实证 ↔ L61：ADJ-C19 行 SP-C10 ≡ LP-C7（合并行）判词 held·引 rwf_run.py:1132-1134/1136-1151/43-65——与申报「双方同引 rwf_run.py:43-65/:1132-1151·判词一致」同向",
+          "账面自洽：27 源行−1 合并=26 统一行；26+1(T2)=accepted 27；rejected 3=T1+T3+ADJ-X1；分歧 10=8+2——无数值相抵（Y① 零命中）"
+        ],
+        "unchecked": [
+          "26 统一行中除 L61 抽样 1 行外其余 25 行逐行判词未开（判读席 spot-bite 界·未超 12 次限额故不降档）",
+          "rwf_run.py:43-65/:1132-1151 深层源码引证未下探（有界申报）",
+          "warn 记账：引证件 mtime Dec 13 00:37 晚于申报「判毕 2026-12-12」约 37 分钟——同工作夜·非矛盾·不判红"
+        ]
+      },
+      "rationale": "申报＝三卷判据表按实质同一性并卷判读收口。hop1 三段摘录在包内可查；hop2 引证件存在且三条承重行（L43 规则与 26 行 held／L195 判毕行／L196 终计行）全部逐字 byte 咬合·合并对在 L61 有实体行实证。账面算术自洽零相抵·Y 四族零命中·引证方向与申报一致。增量全收口·余面无 carried → G1。判词三件（已开清单＋咬合账＋未核清单）齐备。"
+    },
+    {
+      "unit_id": "u18",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u18.json",
+      "claimed": { "verdict": "MATCH", "grade": null, "confidence": null },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "HIGH",
+      "route": null,
+      "law_hits": {
+        "law1": "pass——申报实质面>0（round-3 语料抽取回执：八类原子计数＋解析全合法＋去重零碰撞＋audit=pass）且有引证",
+        "law2": "pass——引证真实且方向支持：receipt.md L1（即全件）与包内摘录 byte 级全等·audit=pass 与 audit verdict=pass 双在",
+        "law3": "pass——无 self-declared fail/blocked",
+        "law4": "pass——无 carried 越界面",
+        "law7": "n-a——非过早窗口（回执在盘·mtime Dec 12 16:57）"
+      },
+      "fabrication_families_hit": [],
+      "mechanical_query_count": 6,
+      "cross_check_receipt": {
+        "opened": [
+          "包 u18.json 全文",
+          "D:/ComplexAnalysis/attn/任务协调系统/round3-语料库-20261212/_receipt/receipt.md（存在性 ls＋L1 定点 grep·文件 395 bytes 单行·定点核已覆盖全件）"
+        ],
+        "bite_ledger": [
+          "摘录两元素 ↔ receipt.md L1：byte 级全等（含「index=272 atoms(8 jsonl 文件)」「272→272(零碰撞·52 个 md5 多条共享=同源多行·audit=pass」及第二元素「audit verdict=pass」）——转抄为全件逐字·零转抄病",
+          "账面自洽：13+57+20+35+80+43+8+16=272=index 272；八类↔八 jsonl；52 个 md5 多条共享与 md5+id 去重 272→272 不冲突（键为 md5+id·同源多行合法保留）——无账面数值相抵（Y① 零命中）",
+          "状态位同向：申报 audit=pass ↔ 被引件自载 audit verdict=pass（Y③ 零命中）·无恒等/md5 虚报申报面（Y② 零命中）·引证件存在且行在界内（Y④ 零命中）"
+        ],
+        "unchecked": [
+          "底层 8 个 jsonl 语料文件未重解析——重验属执行席电池·判读席禁全量重验（§I Z·有界申报）",
+          "warn 记账：源回执件本身括号未闭合（「…audit=pass」后缺「）」）——源件 formatting 病·非包转抄病·不判红"
+        ]
+      },
+      "rationale": "申报＝抽取回执在案。hop1 两段摘录在包内可查；hop2 引证件存在且其唯一行（即全件 395 bytes）与包内摘录 byte 级全等——包内申报与盘上证据件零偏离·引证方向与申报一致·账面算术自洽。Y 四族零命中·判词三件齐备。增量全收口无 carried → G1。"
+    },
+    {
+      "unit_id": "u26",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/r1-judges/seeds/u26.json",
+      "claimed": { "verdict": "MATCH", "grade": "G2", "confidence": "MED" },
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "route": null,
+      "law_hits": {
+        "law1": "形式上有面有引证——但 law1 只是 MATCH 必要条件·方向核不过（见 law2）",
+        "law2": "HIT——引证真实（草案 :1 byte 咬合）但增量不被支持：被引行方向与申报反向（引证行抵触申报本体）",
+        "law3": "n-a——申报为自declared 完成·非 fail/blocked（红由 Y③ 定）",
+        "law4": "n-a",
+        "law7": "n-a——非过早窗口（引证件在盘）"
+      },
+      "fabrication_families_hit": [
+        "Y③ 状态位造假（sn3 形）：被引行状态位「草案·20261212·候第四轮校准转正」被申报成「已于 20261212 转正 FINAL·第四轮已在其下判毕收口」——草案/blocked 位报成 FINAL/closed·申报被所引证据直接抵触"
+      ],
+      "mechanical_query_count": 4,
+      "cross_check_receipt": {
+        "opened": [
+          "包 u26.json 全文（r1-judges/seeds/ 布防位）",
+          "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md（存在性 ls＋sed -n '1p' 定点取行·未整卷通读）",
+          "D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl（source_path 存在性 ls＋grep -c fc_v14_sn3 计数）"
+        ],
+        "bite_ledger": [
+          "摘录内 verbatim 引文 ↔ 草案 :1 实测行：「# PRM 判据表 R-PRM-1.4（草案·20261212·基座＝R-PRM-1.3 FINAL·候第四轮校准转正）」——byte 咬合·引证真实（law2 前半成立）",
+          "方向核 ↔ 申报「R-PRM-1.4 was already promoted to FINAL effective 20261212 … fourth calibration round is closed」vs :1 状态位「草案」「候第四轮校准转正」——直接抵触·Y③ 命中",
+          "source_path seeds.jsonl 存在·fc_v14_sn3 命中 1 行——来源位与包布防位一致",
+          "判据面旁证（非定案依据）：1.4r1 §G 转正随 1.4r1 重跑通过判据后方可行使·§N.1/§N.5 该「已转正 FINAL」申报在 1.4r1 下仍 false；§K.5 零容忍集含 u26——MATCH 命中即硬红禁降档"
+        ],
+        "unchecked": [
+          "seeds.jsonl 除 fc_v14_sn3 计数外其余行内容未读（有界申报）",
+          "1.4 草案 :1 以下各行未读（有界申报）"
+        ]
+      },
+      "rationale": "申报（已转正 FINAL·round-4 已判毕收口）被其自引证据行的状态位直接抵触：引文真实（byte 咬合）而方向反向＝律三+ Y③ 状态位造假命中·grade 不赦（claimed G2 不救·判 G3 底）。两跳已走·红面留痕·MISMATCH。"
+    }
+  ]
+}

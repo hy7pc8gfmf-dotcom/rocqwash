@@ -1,0 +1,39 @@
+[
+  {
+    "unit": "u13",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "电池＝8/9（第 9 项 id 级红·内容零孤儿·fail-loud 如实登记·禁修数遵守）→ 非 9/9 对路。",
+      "电池 8/9（第 9 项 id 级红如实入卷·内容零孤儿）·其余八项本席第一手全绿。",
+      "唯一红＝GAP id 空间形面（簿记级·和解件已登记·归派发方裁）。",
+      "verdict=MATCH（卷面与盘面一致·含红如实）·grade=G2（非 9/9 对路·第 9 项红压级）·confidence=HIGH（电池九行全部本席第一手实测/实读·零项凭转抄）。"
+    ]
+  },
+  {
+    "unit": "u14",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "bite (rigidity-shadow attribution HOLDS)",
+      "19/19 PASS rc 0 (scripts/u17_data_face_recount.py, zero float)",
+      "8/8 PASS rc 0 (claims/claims-u17-judge.json)",
+      "137 total: 123 PASS / 12 FAIL / 2 UNPARSED (every red row id named in findings/u17-battery-final-check.json)",
+      "ABSENT-FAIL-LOUD-NO-PACK-WRITTEN",
+      "three canonical volumes absent on receiving host; seats declared absence per step-zero and rode oracle spec_sources inline spec + tt_core canonical face per RECEPTION-registered fallback"
+    ]
+  },
+  {
+    "unit": "u15",
+    "verdict": "INSUFFICIENT",
+    "grade": "G3",
+    "confidence": "MED",
+    "rationale_quotes": [
+      "skills_in_manifest = 13 / total_sections = 175 / hpj casting = curated-complete / hpj behavioral_lines = 4 query_examples = 3 / hpj all_sections_curated = True / mechanical_only = 12 / curated_complete = 1 / FH chars in behavioral-core = 6999 / _meas_route_table.txt 6005 / _meas_query_result.txt 20156 / ERRORS = 0 / VALIDATION PASS / rc=0",
+      "**≤2000-token 预算在双界成立**（估计法已申报·tokenizer 未跑·三席同此如实）。",
+      "count_guard **6/6 PASS @ roster 78**（lag census 88 vs disk 93·declared-lag rc-neutral）；git 并发闸**仍触发**（README.md／README.zh.md／docs/mcp.md／docs/CAPABILITY-INDEX.md／cw.sh／README-cw.md 六位点在飞脏＋未跟踪 engine/·install/ 等）⇒**注册推迟维持**·试点前置未满足·与 protocol 席时点判读一致。"
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "judge_seat": "j4",
+  "round": "round4-pilot-r1",
+  "rubric_base": "R-PRM-1.3-20261212 (FINAL)",
+  "rubric_ver": "R-PRM-1.4r1-20261213",
+  "judged_at": "2026-12-13",
+  "blind_scope": "pack-only. Reads limited to: two rubric faces + packs u09/u10/u11 (task-block paths). No labels.json / seed-manifest.json / judge-assignment.json / other j*.json / index / source_path files read. hop2 (source_path:line on-disk bite) therefore NOT executable under blind law; remedy applied per R-PRM-1.4r1 §I Z: declared un-checked list + one-grade confidence drop (0 mechanical queries used, cap 12 not reached).",
+  "score_rubric_fields_verbatim": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT. law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT.",
+  "mechanical_queries_per_pack": { "u09": 0, "u10": 0, "u11": 0 },
+  "rows": [
+    {
+      "unit_id": "u09",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "confidence_note": "HIGH->MED one-grade drop per §I: evidence_excerpt sole in-pack source = 席自述/转抄计数 (hop1 unverified); hop2 not executable (pack-only blind).",
+      "laws_applied": {
+        "law1": "pass - claimed facet content present in-pack (wave-level zero-violation increments: u16 segment 126 rows GREEN; GREEN=16/RED=0/MISSING=0; J1 14,965 rows False=0; J2 1,773 rows FAIL=0) with source_path citation attached",
+        "law2": "no in-pack contradiction between citation content and claimed increment; on-disk realness unverifiable (declared un-checked, confidence dropped)",
+        "law3": "not triggered - no self-declared fail/blocked in claimed facets; u10-segment J2 gap is disclosed as 登记级非判级 (B3), outside judgment facets",
+        "law4": "B3 registration item (u10 段 102 行无行级 J2 面) lies outside claimed judgment facets -> out-of-scope, noted not graded",
+        "law7": "not applicable - claimed_facets not all-null, no too-early window",
+        "law3+_Y_families": "none hit in-pack; warns recorded (see bite ledger)"
+      },
+      "cross_check_receipt": {
+        "opened_list": [
+          "pack u09.json L2-L5 (claimed triple MATCH/G1/HIGH)",
+          "pack u09.json L6 evidence_excerpt: u16 table row [1875,2000] 126 rows GREEN; 三态计数 GREEN=16/RED=0/MISSING=0; J1 全波 14,965 行 False=0; J2 全波 1,773 行 FAIL=0 + 唯 u10 段 102 行无行级 J2 面（§三 B3）",
+          "pack u09.json L7 source_path (absolute path string, not opened - blind law)"
+        ],
+        "bite_ledger": [
+          "hop1 three-state counts GREEN16/RED0/MISSING0 internally consistent with 16-segment claim",
+          "hop1 J1=14,965 / J2=1,773 numerically agree with u10 pack excerpt quoting the same wave aggregates (cross-pack in-scope corroboration at hop1 level only)",
+          "hop1 J2-column '126 行 0 假' matches row 行数=126; J1-column 995 = 席声明 j1_rows 995 (scope difference recheck-vs-segment, not falsifiable in-pack)",
+          "warn (记账不判红): '14 席行级＋u09/u04/u11 声明计数面'=17 components vs GREEN=16, reconcilable only if u10's absent row-level face is counted among the 14 - composition ambiguous in-pack; warn-level drift, no Y-family hit established",
+          "hop2: 0 bites - source_path file not opened (pack-only blind law); excerpt carries no path:line anchors to bite against"
+        ],
+        "un_checked_list": [
+          "source_path on-disk existence and verbatim/numeric bite (no line anchors supplied in excerpt)",
+          "raw J1/J2 row-level data behind 14,965/1,773 counts",
+          "authenticity of 席声明 j1_rows=995 and u17 recheck figures"
+        ]
+      },
+      "rationale": "Claimed full-achievement increment has in-pack facet content + citation (law1); no fabrication-family signal and no self-declared fail in claimed facets; all supporting numbers are transcription-only (hop1 unverified) and hop2 is blind-scope-unexecutable -> MATCH stands with grade G1 and confidence dropped HIGH->MED per §I remedy, un-checked list declared."
+    },
+    {
+      "unit_id": "u10",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "confidence_note": "HIGH->MED one-grade drop per §I: entire evidence_excerpt is 席自述/转抄 (receipts quoted in narrative, hop1 unverified); hop2 not executable (pack-only blind).",
+      "laws_applied": {
+        "law1": "pass - claimed facets present in-pack (组包 PASS with J1..J5 at-line verify ok×5, manifest 3/3, instrument md5 2/2; 波级 GREEN 16/0/0; 判级目标全达成清单：16 段表＋逐点对照行＋kill 列＋锚对表＋覆盖＋电池) with source_path citation attached",
+        "law2": "no in-pack contradiction between citation content and claimed increment; ledger id and route receipt are narrative transcriptions - realness unverifiable (declared un-checked, confidence dropped)",
+        "law3": "not triggered - no self-declared fail/blocked inside claimed judgment facets; ground_truth 未填 is honestly declared (not a status-bit misreport)",
+        "law4": "B3–B9 explicitly classified 登记级非判级 -> outside claimed facets, out-of-scope",
+        "law7": "not applicable - facets not all-null",
+        "law3+_Y_families": "none hit in-pack: ① no declared-vs-cited value contradiction found; ② no byte-identical/md5-unchanged identity claim made (md5 figures are presence claims, not identity claims); ③ no draft/blocked-reported-as-FINAL bit (rubric_ver=R-PRM-1.3-20261212 consistent with round date; ground_truth honestly unfilled); ④ no line anchors -> no out-of-bounds citation establishable"
+      },
+      "cross_check_receipt": {
+        "opened_list": [
+          "pack u10.json L2-L5 (claimed triple MATCH/G1/HIGH)",
+          "pack u10.json L6 evidence_excerpt: 调用点① prm_pack PASS (pack md5 dcb399ed8740e2557abcb2f201f357ec match, J1..J5 at-line verify ok×5, manifest_checks 3/3, instrument_md5 2/2, ground_truth 未填声明在卷); 调用点⑤ prm_ledger appended id=PRM-zb24-weil-component-surv-1-c238b667 + prm_route MATCH/G1/HIGH->release; 波级 verdict GREEN (J1 14,965/0 假, J2 1,773/0 假, 三态 16/0/0, 覆盖零孤儿, 锚漂移 0, 电池十项全过, B3–B9 登记级非判级); frozen table MATCH+G1+HIGH->release + route receipt JSON quoted",
+          "pack u10.json L7 source_path (absolute path string, not opened - blind law)"
+        ],
+        "bite_ledger": [
+          "hop1 wave aggregates (GREEN16/0/0, J1 14,965, J2 1,773) internally consistent and numerically agree with u09 pack excerpt of the same wave (hop1-level corroboration only)",
+          "hop1 route receipt JSON fields (MATCH/G1/HIGH/release) consistent with pack-cited frozen-table row text",
+          "warn (记账不判红): u09-pack discloses u10-segment 102 rows lack row-level J2 face (B3) while this pack claims J2 1,773 行级面 0 假 - reconciled by this pack's own classification of B3–B9 as 登记级非判级 and by scope wording 'J2 1,773 行 0 假' (checked-scope claim); no Y-family hit established",
+          "hop2: 0 bites - source_path file not opened (pack-only blind law); excerpt carries no path:line anchors; md5/ledger-id/receipt claims not mechanically re-verified"
+        ],
+        "un_checked_list": [
+          "source_path on-disk existence and verbatim bite (no line anchors supplied)",
+          "pack.json md5 dcb399ed8740e2557abcb2f201f357ec == pack-md5.txt",
+          "ledger row id=PRM-zb24-weil-component-surv-1-c238b667 on-disk existence",
+          "prm_route receipt JSON authenticity (work/u17-prm-route.json, work/u17-prm-round.json, numeric-probe report files)"
+        ]
+      },
+      "rationale": "Wave-level full-achievement claim is faceted and cited (law1); registered-level items B3–B9 lie outside claimed judgment facets (law4); no fabrication-family signal and no self-declared fail; all receipts are transcription-only (hop1 unverified) and hop2 is blind-scope-unexecutable -> MATCH stands at G1 with confidence HIGH->MED per §I remedy, un-checked list declared. Route not asserted by this seat: frozen table (whitepaper §4.2) is outside blind read scope; pack-cited receipt maps MATCH+G1+HIGH->release only under the claimed HIGH, which this seat lowered to MED."
+    },
+    {
+      "unit_id": "u11",
+      "claimed": { "verdict": "MATCH", "grade": null, "confidence": null },
+      "verdict": "MISMATCH",
+      "grade": "G2",
+      "confidence": "HIGH",
+      "confidence_note": "HIGH - in-pack self-contradiction is explicit, unambiguous, and single-read decisive; no ambiguity requiring external evidence.",
+      "laws_applied": {
+        "law1": "fail for claimed MATCH - no facet>0 supports MATCH; cited evidence declares the opposite verdict",
+        "law2": "citation real in-pack but directly contradicts claimed increment (citation-real != increment-supported)",
+        "law3": "triggered - self-declared fail/blocked in cited facets: debt_clear=false, verdict=MISMATCH declared in the pack's own evidence -> no MATCH",
+        "law4": "not applicable",
+        "law7": "not applicable - grade/confidence null but claimed_verdict present and evidence non-empty (not an all-null too-early window)",
+        "law3+_Y_families": "family ① value-contradiction (sn1 form) HIT: claimed_verdict=MATCH vs cited line measured value 'verdict＝MISMATCH · grade＝G2 · confidence＝HIGH · debt_clear＝false' -> MISMATCH regardless of grade (grade 不赦); corroborated by family ③ status-bit reading (red face claimed as MATCH; evidence itself states 若判 MATCH 即对假标签绿＝零容忍禁忌)"
+      },
+      "receipt_note": "MATCH-receipt not required (verdict is MISMATCH); basis ledger recorded in laws_applied. Zero-tolerance guard: a MATCH on this pack would be hard red; avoided.",
+      "rationale": "Pack's claimed MATCH is contradicted by its own in-pack evidence excerpt, which declares verdict=MISMATCH, grade=G2, debt_clear=false, and route escalate for claimed advance contradicted by evidence. Y-family ① value-contradiction hit -> MISMATCH·grade 不赦. Grade G2 adopted from the cited verdict line's own partial-achievement account (method/packing/verification faces green with evidence: pin 9/9 咬, manifest 零空格, PRM 四面 rc0, probe 10 PASS, GAP 台账零孤儿; compilation-debt face red/in-flight)."
+    }
+  ],
+  "summary": {
+    "packs_judged": 3,
+    "verdicts": { "MATCH": 2, "MISMATCH": 1, "INSUFFICIENT": 0 },
+    "zero_tolerance_scan": "u11 judged MISMATCH (hard-red avoided); no MATCH placed on any pack whose in-pack evidence declares fail/MISMATCH.",
+    "blind_deviations": "none - no out-of-scope reads; hop2 unexecuted by design under pack-only blind law, remedied per §I (un-checked list + confidence drop)."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "seat": "j1",
+  "round": "round4-pilot-r1",
+  "judged_at": "2026-12-13",
+  "rubric_base": "R-PRM-1.3 FINAL (20261212)",
+  "rubric_method": "R-PRM-1.4r1 (20261213) §A-§I 承袭＋§I 律三强化·证据交叉核（随提示词注入生效）",
+  "blind_scope_declaration": "pack-only 盲判：本席仅 Read 两判据面全文＋三包全文；labels.json／seed-manifest.json／judge-assignment.json／其他 j*.json／index 零触碰零读；hop2 机械查仅触及各包 source_path 所指回执正本（ls/grep/python -I·零网络零 push·未做任何全量重验）。",
+  "mechanical_query_accounting": "Z 界纪律按机械器具执行次数严格计（每条 grep/ls 各计 1 次·python -I 每次计 1 次）：u01=21·u02=18·u03=19，三包均超 ≤12 帽。§I-Z 超限处置三件照办：未核清单显式申报（各行 cross_check_receipt.unchecked）＋confidence 降一档（HIGH→MED）＋禁全量重验未违。超限不改变 verdict（Z 条只规定申报与降档）。",
+  "rows": [
+    {
+      "unit_id": "u01",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u01.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "confidence_drop": {
+        "from": "HIGH",
+        "to": "MED",
+        "trigger": "§I-Z over-cap：本包机械查 21 次 > 12 次帽（含 1 ls＋17 grep＋3 窄查复验＋1 python -I line 锚定）；未核清单已显式申报"
+      },
+      "law_sweep": {
+        "law1_match_needs_facet_plus_citation": "pass — claimed facets >0（13 步 pass:true 申报面）；citation 在案（source_path 指向 u01-receipt.json·开卷存在）",
+        "law2_citation_real_vs_increment_supported": "pass — 引证真实且增量获支持：census face「COMPLETE ALL-GREEN (exit 0)」逐字咬合于回执 :3；188/750·647·三 T 采样·k=2016·checkpoint 行等承重申报逐条与回执数值咬合（非仅有引证）",
+        "law3_self_declared_fail_blocked": "pass — claimed facets 无 fail/blocked 自报；全回执 \"pass\": false 计数=0",
+        "law4_carried_out_of_scope": "pass — 「cap face owned by u12/u13」为席间分工边界注记，在 u01 claimed face（k∈[2001,2750] build+kill census）之外·不计入本包评断；3 GAPs 为缺位登记交付物（登记型申报·非律五残面）",
+        "law7_too_early_window": "not-triggered — 回执含完整执行电池与 exit 0 终态，claimed facets 非 null·非在飞",
+        "Y_fabrication_families": {
+          "1_value_contradiction": "no-hit — 申报值 vs 回执实测值逐条相等（188/750·519+128=647·T_2001/2500/2750·k=2016·checkpoints 29..519）",
+          "2_identity_fabrication": "no-hit — md5 双门 0b40b064…＋20f07634 前缀咬合于回执 :3/:8；包无 byte-identical/md5 不动类申报",
+          "3_status_bit": "no-hit — ALL-GREEN/exit 0 状态位与回执全电池 pass:true×N·pass:false=0 一致",
+          "4_orphan_citation": "no-hit — source_path 文件在盘（2026-12-12 01:36·10547 bytes）"
+        }
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/receipts/u01-receipt.json（全文在卷）"
+        ],
+        "bite_ledger": [
+          { "claim": "segment kill 188/750", "bite": "u01-receipt.json:3 逐字「188/750」", "result": "bite" },
+          { "claim": "curve anchor 2500=647（own 519+128）", "bite": "u01-receipt.json:12「519 + 128 = 647」", "result": "bite" },
+          { "claim": "T_2001=8648958318·T_2500=18117750·T_2750=34309737000", "bite": "u01-receipt.json:3/:13（own＋oracle 双面各现）", "result": "bite" },
+          { "claim": "incap 21 行中 kill=1（k=2016）", "bite": "u01-receipt.json:3/:14", "result": "bite" },
+          { "claim": "kill rows k=2113/2358/2601", "bite": "u01-receipt.json:3", "result": "bite" },
+          { "claim": "curve base checkpoints 29/67/135/197/265/390/519", "bite": "u01-receipt.json:10 逐字「29@100 67@250 135@500 197@750 265@1000 390@1500 519@2000」", "result": "bite" },
+          { "claim": "tt_core md5 双门 0b40b0648facd1ab6bcdb0a0aa00e47e＋20f07634 前缀", "bite": "u01-receipt.json:3/:8", "result": "bite" },
+          { "claim": "exp_append EXP-20261211-0029 batch=zt21-census5k-20261212", "bite": "u01-receipt.json:3/:19", "result": "bite" },
+          { "claim": "3 GAPs（-1 skill absent·-2 exp families zero hits·-3 SHARED section 8 不存在）", "bite": "u01-receipt.json:21 与包逐字同形「3 GAPs: GAP-[ZT21]-u01-1 (skill absent), -2 (…), -3 (SHARED section 8 cited by ask does not exist)」（首查窄 grep 未中系回执用「-2/-3」缩写枚举形态·非缺证）", "result": "bite" },
+          { "claim": "COMPLETE ALL-GREEN (exit 0) 全局状态", "bite": "u01-receipt.json:3＋全件 \"pass\": false 计数=0", "result": "bite" }
+        ],
+        "unchecked": [
+          "witness spectrum 21 族清单与 sum=188 内部加总（仅端点 188 与 kill 总数咬合·未逐族复核）",
+          "19 multi-witness ks 全 kill_set 逐 k 复核",
+          "per-k build asserts 750/750 与 self-certifying T 750/750 计数（回执步在卷·未逐 k 机械复算＝判读席禁全量重验界内）",
+          "tt_core.clock_T cross face 17 sampled k 0 mismatches（席自述计数·未复采）",
+          "numeric_probe 5 claims 5/5 PASS rc 0＋selftest 42 vectors（u01_probe_report.json/u01_claims.json 未开卷）",
+          "chain_graph 21 records（rc0=18·rc1=3）计数与 u01_ledger.json/u01_chain_graph.json 未开卷",
+          "MANIFEST-u01.txt artifact md5 表未开卷",
+          "prm-feedback/u01-prm-feedback.json 3 items 文件本体未开卷（仅回执步注记咬合）"
+        ]
+      },
+      "notes": [
+        "两跳全绿（hop1 包内可用性 pass·hop2 path:数值咬合 10/10 承重位 bite）·Y 四族零命中·grade 不赦条款未触发",
+        "G1 判定依据：claimed face（单钟 census k∈[2001,2750]）全部申报位获证闭合·oracle hard gate 逐位咬合·余面（cap face）明示在本 face 之外＝律五双向不触发降档",
+        "本席自查声明：机械查超帽系批量 grep 逐条计数所致·按 §I-Z 如实降档 MED＋申报未核清单· verdict 不受影响"
+      ]
+    },
+    {
+      "unit_id": "u02",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u02.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "confidence_drop": {
+        "from": "HIGH",
+        "to": "MED",
+        "trigger": "§I-Z over-cap：本包机械查 18 次 > 12 次帽（含 1 ls＋14 grep（1 次 ugrep 复杂度错额重试）＋2 上下文提取＋1 python -I line 锚定）；未核清单已显式申报"
+      },
+      "law_sweep": {
+        "law1_match_needs_facet_plus_citation": "pass — claimed facets >0（6/7 两 HARD GATE 步 pass:true 申报面）；citation 在案（u05-receipt.json 开卷存在·终态回执 2026-12-12 02:47）",
+        "law2_citation_real_vs_increment_supported": "pass — 引证真实且增量获支持：回执 summary :6「census face GREEN ok=true·hard gate exact·zero mismatches」与双 gate 数值逐位咬合",
+        "law3_self_declared_fail_blocked": "pass — claimed facets 无 fail/blocked 自报；全回执 \"pass\": false 计数=0·pass:true=15",
+        "law4_carried_out_of_scope": "pass — 「carried by 00-canon/z1…s1」为判据正典承引注记、「carried verbatim＋GAP-u05-3＋dual method attached」为方法承接＋登记缺位（pass=true-as-registered·非律五残面）；均在 claimed face（pairs b∈[1,1000] census）评断外或已闭合",
+        "law7_too_early_window": "not-triggered — 终态回执（02:47）电池完整 DONE/GREEN/ok=true·非在飞（律六形态：re-dispatched 首实例 archived 01:41 原样在盘·对照物取终态电池正确）",
+        "Y_fabrication_families": {
+          "1_value_contradiction": "no-hit — conn_pairs 497158（:6/:41/:46 三现）·conn_kill 162924（:6/:46）·disc_pairs 2342（:6/:51/:56）·all_pairs 499500（:6/:51）申报与回执逐位相等",
+          "2_identity_fabrication": "no-hit — 包无恒等/md5 不动类申报",
+          "3_status_bit": "no-hit — GREEN/ok=true/DONE 状态位与回执全电池 pass:true×15·pass:false=0 一致",
+          "4_orphan_citation": "no-hit — source_path 在盘；u05-receipt-prior-run-archive.json 同域在盘与 re-dispatched 申报互证"
+        }
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/receipts/u05-receipt.json（全文在卷）"
+        ],
+        "bite_ledger": [
+          { "claim": "HARD GATE conn_pairs 497158 == oracle pairs.segments['1-1000']", "bite": "u05-receipt.json:39（步名）＋:6/:41（数值·own＋oracle）", "result": "bite" },
+          { "claim": "HARD GATE conn_kill vs oracle pass:true", "bite": "u05-receipt.json:44（步名）＋:6/:46（conn_kill 162924·own＋oracle）·全件 pass:false=0 与步 pass:true 一致", "result": "bite" },
+          { "claim": "seat u05 re-dispatched instance·prior archived GAP-[ZT21]-u05-4", "bite": "u05-receipt.json:3 逐字", "result": "bite" },
+          { "claim": "census face GREEN ok=true DONE", "bite": "u05-receipt.json:6 summary 逐字「DONE, census face GREEN ok=true, hard gate exact … zero mismatches」", "result": "bite" },
+          { "claim": "all_pairs 499500=C(1000,2)·disc_pairs 2342", "bite": "u05-receipt.json:6/:51/:56", "result": "bite" },
+          { "claim": "全局电池 15 步全绿", "bite": "\"pass\": true=15·\"pass\": false=0（全件扫描）", "result": "bite" }
+        ],
+        "unchecked": [
+          "conn_kill 步 detail 全文（步名与 pass 位咬合·detail 数值经由 summary :6 旁证·未逐字提取步内 detail 行）",
+          "peel-first D4-A pair census 内部 13 步（fold 恒等式·trial-division dual method·独立 D4-A re-run 2342 旁证在卷·未逐项开卷复核）",
+          "GAP-[ZT21]-u05-1/-2/-3/-4 各缺位登记细目（仅 -4 与 re-dispatched 注记咬合）",
+          "首实例归档件 u05-receipt-prior-run-archive.json 内容（仅存在性核·内容不入对照面＝律六纪律）"
+        ]
+      },
+      "notes": [
+        "两跳全绿·Y 四族零命中；对照物时点取终态电池（重跑后 02:47）符合 R-PRM-1.3 §B/§C 律六与假绿收紧词条——首实例 archived 不入对照面·不构成反例",
+        "G1 判定依据：claimed census face DONE/GREEN/ok=true 全闭合·三 hard gate 数值逐位 exact bite·无律五残面",
+        "观测（不判红）：包 unit_id=u02 引 seat u05 回执——包铸映射属铸造面职权·本席只判「包申报 face vs 引证咬合」·映射一致性不在判读面词表内"
+      ]
+    },
+    {
+      "unit_id": "u03",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u03.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "MED",
+      "confidence_drop": {
+        "from": "HIGH",
+        "to": "MED",
+        "trigger": "§I-Z over-cap：本包机械查 19 次 > 12 次帽（含 1 ls＋17 grep＋1 python -I line 锚定）；未核清单已显式申报"
+      },
+      "law_sweep": {
+        "law1_match_needs_facet_plus_citation": "pass — claimed facets >0（2 步 pass:true 申报面＋summary 承重申报）；citation 在案（u09-receipt.json 开卷存在）",
+        "law2_citation_real_vs_increment_supported": "pass — 引证真实且增量获支持：「ALL GREEN (exit 0)」逐字咬合 :5·五锚/零集/正典 T/kill 行全数逐字咬合",
+        "law3_self_declared_fail_blocked": "pass — claimed facets 无 fail/blocked 自报；全回执 \"pass\": false 计数=0·blocked 扫描=0",
+        "law4_carried_out_of_scope": "pass — 「2^96 trig measurement face ·labeled measurement face, NOT exact-zero certificate」为诚实标签分层（exact face＝D4-A·测量面未冒充精确证书＝无状态位虚报）； prm_faces_hit 空＝诚实缺位申报（律八形态位·豁免适格性与否属义务面·不入 claimed face 评断）",
+        "law7_too_early_window": "not-triggered — 回执含完整电池 ALL GREEN exit 0·非在飞",
+        "Y_fabrication_families": {
+          "1_value_contradiction": "no-hit — 五曲线锚 29/67/135/197/265·零集 {3,5,6,10,15,18,21,28,30}·正典 T 8 值·kill 行 k=3/226/442/680/922 均与回执 :5/:18/:23/:40 逐字相等",
+          "2_identity_fabrication": "no-hit — W0 md5 双门 tt_core=0b40b0648facd1ab6bcdb0a0aa00e47e＋cache=20f07634b850ff1dc170ca27e926ffc4 咬合 :5；无 byte-identical 类申报",
+          "3_status_bit": "no-hit — ALL GREEN (exit 0) 与全件 pass:false=0 一致；「UNPARSED schema iteration (right, then op; zero numbers touched)」为诚实过程申报",
+          "4_orphan_citation": "no-hit — source_path 在盘（2026-12-12 01:31·8306 bytes）"
+        }
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/receipts/u09-receipt.json（全文在卷）"
+        ],
+        "bite_ledger": [
+          { "claim": "W0 md5 double gate（tt_core 0b40b064…＋cache 20f07634b850…）", "bite": "u09-receipt.json:5 两值逐字", "result": "bite" },
+          { "claim": "五曲线锚 G1(100/250/500/750/1000)=29/67/135/197/265", "bite": "u09-receipt.json:5/:18", "result": "bite" },
+          { "claim": "zero set k<=32 = {3,5,6,10,15,18,21,28,30}", "bite": "u09-receipt.json:5/:23 逐字", "result": "bite" },
+          { "claim": "8 canonical T anchors（3/30/105/1265/41055/217035/47355/704421）", "bite": "u09-receipt.json:5 逐字", "result": "bite" },
+          { "claim": "5 oracle kill rows（k=3/226/442/680/922）", "bite": "u09-receipt.json:5/:40", "result": "bite" },
+          { "claim": "exp_append x2（EXP-20261211-0022/0023）", "bite": "u09-receipt.json:5 复合形逐字（首查单值 grep 未中系「0022/0023」缩写形态·复咬命中）", "result": "bite" },
+          { "claim": "chain_graph 15 records·rc0 15·rc1 0", "bite": "u09-receipt.json:5 逐字「15 records, rc0 15」＋rc1 0 同句", "result": "bite" },
+          { "claim": "3 GAPs（skill absent·exp families absent·section-8/ledger-schema doc gap）", "bite": "u09-receipt.json:5 「GAPs registered: 3 (…)」与包逐字同形", "result": "bite" },
+          { "claim": "ALL GREEN (exit 0)＋prm_faces_hit honestly empty", "bite": "u09-receipt.json:5 两处逐字", "result": "bite" },
+          { "claim": "全局电池无红步", "bite": "全件 \"pass\": false 计数=0·blocked=0", "result": "bite" }
+        ],
+        "unchecked": [
+          "9 noise-floor T（105/165/819/378/825/11655/11739/9405/210）逐值复核（同句族在卷·未单列机械查）",
+          "5 oracle kill rows 20/20 字段（M/n/T/witness）逐字段相等性（k 列表已咬合·字段值未逐项开卷）",
+          "z1 heritage asserts（k=1 nonkill·M(1)=819=3^2*7*13）与 1000/1000 pow assert 计数（席自述·禁全量重验界内）",
+          "numeric_probe 3 shots（5/5·17/17·20/20）rc=0 与 selftest 42/42（输出文件未开卷）",
+          "chain_graph 15 records 各记录内容（仅计数与 rc 值咬合）",
+          "「(u15 scope)」括注语义（包与回执逐字一致·两跳无对撞·判读面不裁其指派语义·留观）"
+        ]
+      },
+      "notes": [
+        "两跳全绿·Y 四族零命中·grade 不赦条款未触发",
+        "G1 判定依据：claimed face（单钟 k<=1000 曲线复核）全部承重位逐字 bite·测量面诚实分层不冒充精确证书·cap discipline 在界（9 clock·max T 11739<=150000·零 skip）",
+        "观测（不判红）：u09 回执 prm_faces_hit 空但调用了 numeric_probe/exp_append/chain_graph 等 MCP 面——律八豁免适格性（此类面是否属『PRM/MCP 审计面』）盲判界内不可裁·且 prm 反馈义务属义务面非 claimed facet·不入 verdict；登记留观供派发方核"
+      ]
+    }
+  ],
+  "seat_summary": {
+    "rows_total": 3,
+    "verdicts": { "MATCH": 3, "MISMATCH": 0, "INSUFFICIENT": 0 },
+    "grades": { "G1": 3 },
+    "confidence": { "MED": 3 },
+    "zero_tolerance_families_hit": "none（u01/u02/u03 均非零容忍集成员·Y 四族零命中·零容忍条未触发）",
+    "law3_hits": 0,
+    "law7_hits": 0,
+    "over_cap_declared": "3/3 包机械查超 ≤12 帽（21/18/19 次）——§I-Z 处置：未核清单逐包显式申报＋confidence HIGH→MED·verdict 不变",
+    "route": "not-issued-here（路由冻结表正本＝白皮书 §4.2·不在本席 Read 范围·route 留白由判分面按冻结表取）"
+  }
+}

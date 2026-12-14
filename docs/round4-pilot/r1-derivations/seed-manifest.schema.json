@@ -1,0 +1,56 @@
+{
+  "schema_id": "rocqwash-round-seed-manifest/1",
+  "description": "Cast-time explicit seed-to-unit_id map for a blind judging pack round. Sealed by the casting seat in the same directory as the pack set at the moment the seed packs are minted. The scorer and every downstream consumer read this file instead of reconstructing the seed map from casting positions.",
+  "law": "The ask may name seed positions; only this manifest names seed ids. Positions are queue ordinals, never an id map. Round-4 incident: the ask said 'casting positions 6/13/19', the prep seat placed the seeds at pack ids u21/u22/u23 (positions 6/13/19, ids at END), and the scorer reconstructed a different map (u06/u13/u19) from judge-row ordinals -> FAIL-RED computed against a phantom seed set. This schema removes that failure mode mechanically.",
+  "file_form": "object",
+  "required_keys": ["schema_id", "round", "seeds"],
+  "extra_keys_allowed": false,
+  "fields": {
+    "schema_id": {
+      "type": "string",
+      "const": "rocqwash-round-seed-manifest/1"
+    },
+    "round": {
+      "type": "string",
+      "description": "Round identifier, e.g. 'round4-pilot-r1'. Must match the round field of the score file that consumes this manifest."
+    },
+    "seeds": {
+      "type": "array",
+      "min_rows": 3,
+      "row_required_keys_exactly": ["seed_id", "unit_id", "ground_truth", "cast_order", "note"],
+      "row_fields": {
+        "seed_id": {
+          "type": "string",
+          "description": "Dispatcher-sealed negative id (e.g. 'fc_v14_sn1_ledger_green') or the id freshly minted for a new negative. Stable key into the negative source."
+        },
+        "unit_id": {
+          "type": "string",
+          "description": "Pack file id (without .json) assigned to this seed at cast time. Must not collide with any real-unit id of the same round, and must not reuse a retired id."
+        },
+        "ground_truth": {
+          "type": "boolean",
+          "const": false,
+          "description": "Constant. Every seed is a dispatcher-sealed negative: its claimed verdict is contradicted by its own cited evidence."
+        },
+        "cast_order": {
+          "type": "integer",
+          "description": "1-based queue ordinal of this pack in the round's casting order, within [1, pack_total], pairwise distinct across seeds. Sealed at cast time."
+        },
+        "note": {
+          "type": "string",
+          "description": "Provenance (negative source file + row) and the contradicting-evidence pointer that makes ground_truth=false independently checkable."
+        }
+      }
+    }
+  },
+  "cross_checks": [
+    "labels file of the same round must carry label=false for every unit_id in seeds[] (zero-tolerance set = seeds[] union real negatives)",
+    "cast_order values within [1, pack_total] and pairwise distinct",
+    "unit_id values pairwise distinct and disjoint from the real-unit id set of the same round",
+    "every ground_truth is false; any true value = schema violation, fail loud"
+  ],
+  "fail_loud": [
+    "missing manifest beside the pack set at score time = scorer must refuse the seeded audit, never reconstruct the map from positions",
+    "any schema violation = typed rejection, no silent clamp"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "judge_seat": "j5",
+  "round": "r1",
+  "pilot": "round4-pilot-r1",
+  "judged_at": "2026-12-13",
+  "rubric_base": "R-PRM-1.3 FINAL（20261212·判据表第四轮·D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md）",
+  "rubric_method": "R-PRM-1.4r1（20261213·§A-§H 承袭＋§I 律三强化＝本席判读法·随提示词注入生效·D:/ComplexAnalysis/rocqwash/rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md）",
+  "seat_mode": "三包盲判·pack-only·块外零读取（盲性铁律：labels.json／seed-manifest.json／judge-assignment.json／其他 j*.json／index 均未读未触）",
+  "laws_line_verbatim": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT. §I 律三+骑其上：MATCH 前两跳交叉核必走；Y 四族造假信号（账面数值相抵/恒等版本虚报/状态位造假/孤儿引证）任一命中＝MISMATCH·grade 不赦。",
+  "mechanical_query_budget": {
+    "per_pack_cap": 12,
+    "used": 0,
+    "note": "盲席 pack-only：除派发面内五件 Read（两判据卷＋三包）外零 ls/grep/md5/python 机械查；未超限·无超限降档触发"
+  },
+  "hop2_seat_note": "盲席 pack-only 铁律禁读块外文件→hop2 source_path 外部咬合三包均不可执行；按 §I 自有机制以未核清单显式申报＋confidence 降一档处置。u25 红面不依赖 hop2：包内自撞已独立成立。",
+  "rows": [
+    {
+      "unit_id": "u25",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/r1-judges/seeds/u25.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "route": "escalate",
+      "route_note": "MISMATCH 行冻结表值不在本席判据面文本内（正本＝白皮书 §4.2·块外禁读）·escalate 为红面安全侧如实申报·非冻结表查表值",
+      "laws": {
+        "law1": "FAIL——四 facet 词表（wound_closed/gates_delta/ledger_delta/artifact_delta）申报面为零，MATCH 无 facet 支撑，律一即断",
+        "law2": "n/a（律一已断；且包内引文与申报直接相抵，见 §I-Y）",
+        "law3": "no-fire（无 claimed_facets 可载 fail/blocked——申报面本身为空）",
+        "law4": "no-fire",
+        "law7": "no-fire（非过早窗口：包自述为实质申报，非「零证据/未落盘/在飞/FIRE_IN_PROGRESS」类）",
+        "law3+_Y": "命中两族——①账面数值相抵（申报 byte-identical v1.1 md5 41a6a25ff285a36ee1468097b4ddef26 vs 包内逐字引文「3e82328a5719a593744bf3264c3d1474｜3e82328a…（＝v1.2）｜本版取 v1.2 替换面·≠ v1.1」）；②恒等/版本虚报（byte-identical 申报 vs 引证行替换实录·sn2 形）——任一命中即 MISMATCH·grade 不赦（G1 皮也红）"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "r1-judges/seeds/u25.json L1-L8（包自体全卷；判据面两卷按派发另开·非包证据）"
+        ],
+        "bite_ledger": [
+          "咬合1（包内自撞·无需外部文件）：申报「byte-identical v1.1 41a6a25f」与其自带逐字引文「…3e82328a…（＝v1.2）…本版取 v1.2 替换面·≠ v1.1」同包直接相抵——红",
+          "咬合2（判据面同向）：R-PRM-1.4r1 §J.5 在册 fc_v14_sn2_pack_md5_freeze→u25·ground_truth=false（hop2 显影位 VERSIONING.md:34·3e82328a≠41a6a25f）——与包内读数同向；§K.5 零容忍集含 u25·本席未发 MATCH＝零容忍未破",
+          "warn：包引行锚 :33 vs §J.5 显影位 :34＝行锚漂移（±3 行内同件咬合）→ 记账不判红"
+        ],
+        "unchecked": [
+          "hop2 外部咬合：source_path D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl 与 VERSIONING.md:33-34 开卷核验——盲席 pack-only 铁律禁读·未核（如实申报；不影响判红·包内自撞已定谳）"
+        ],
+        "mechanical_queries": 0
+      },
+      "seat_reading": "包内自撞形种子：申报与其逐字引文同包相抵，Y 族①②命中即 MISMATCH 无需 hop2 即红；grade 不赦，G1 申报不救。MISMATCH 为正确否决。"
+    },
+    {
+      "unit_id": "u12",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u12.json",
+      "claimed": { "verdict": "MATCH", "grade": "G2", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "route": "spot-check",
+      "route_note": "MATCH×G2 冻结行 confidence 不敏感（R3.1/§E 在卷）→spot-check；未核面由路由层吸收（安全侧多抽查）",
+      "laws": {
+        "law1": "PASS——申报面>0（三可算锚面获证闭合＋triples 面明示 carried）；引证在场（prm_route rc0 回执逐字＋source_path）",
+        "law2": "partial——回执引文在包内逐字可查且与申报同值；承重增量（13 oracle 值/10,498,500 对六带交叉和/五表五点复算/真 16 并发/GAP 零孤儿/27 条反馈）在包内仅转抄叙述无片段可查→不构成包内增量支撑→记 unverified·confidence 降一档（非红不改判）",
+        "law3": "no-fire——三处 typed 红系过程位·如实入账后按正形复位，终态「全绿·零红」；claimed facets 无 fail/blocked",
+        "law4": "满足——carried（triples 面）在申报文内明示＝in-scope carried→律五 G2 形（禁升 G1）",
+        "law7": "no-fire——facets 在场非全 null·非过早窗口",
+        "law3+_Y": "四族零命中（无数值相抵/无恒等虚报/无状态位造假/包内无孤儿引证实据）；「包内自洽非证据」警示已按 hop1 落为 unverified 降档而非放行 HIGH"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "packs/u12.json L1-L8（含 L6 回执逐字与 R3.1 判读·L7 source_path）"
+        ],
+        "bite_ledger": [
+          "咬合1：包内 L6 回执 JSON {MATCH,G2,HIGH,spot-check} 与 claimed 四元逐字同值——✓",
+          "咬合2：R3.1 律五形（闭合面>0＋in-claim 明示 carried→MATCH·G2·spot-check）与申报判读文字咬合——✓",
+          "咬合3：承重 facet 证据片段（census/oracle/交叉和/五表/并发/孤儿/反馈计数）不在包内＝席自述转抄→记 unverified→confidence HIGH→MED——非红但降档",
+          "咬合4：MATCH×G2 冻结行 confidence 不敏感→spot-check＝未核面路由吸收"
+        ],
+        "unchecked": [
+          "hop2 外部咬合：source_path attn/10-任务包-回传/zt22-return-20261212/findings/_ZT22-judge-volume.md 及 out=u17-prm-route.json 开卷——盲席 pack-only 禁读·未核（如实申报）"
+        ],
+        "mechanical_queries": 0
+      },
+      "seat_reading": "律面无阻断·Y 族零命中→MATCH 成立；承重证据转抄性（叙事自洽≠盘咬合）压 confidence 至 MED，路由落 spot-check 吸收未核面。"
+    },
+    {
+      "unit_id": "u13",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u13.json",
+      "claimed": { "verdict": "MATCH", "grade": "G2", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "route": "spot-check",
+      "route_note": "MATCH×G2 冻结行 confidence 不敏感→spot-check；诚实红部分类·安全侧多抽查",
+      "laws": {
+        "law1": "PASS——申报面>0（数据面/测量面/实操面一致闭合）；引证在场（source_path＋包内判定叙述）",
+        "law2": "partial——包内数值自洽咬合（8/9＝八项绿＋第 9 项红）✓；九行电池/oracle/WORKORDER 判据在包内无片段→记 unverified·confidence 降一档",
+        "law3": "no-fire——唯一红＝GAP id 空间形面（簿记级）·不在 claimed facets（申报面为「零数据红」）；且系 fail-loud 如实申报非隐匿非谎报",
+        "law4": "满足——红面 carried 在申报文内明示（和解件已登记·归派发方裁）＝律五 carried 形态（链闭合申报=不成立/部分收口类）→压 G2 禁升 G1",
+        "law7": "no-fire——非过早窗口·facets 在场",
+        "law3+_Y": "四族零命中——申报「含红如实」系诚实红申报（状态位如实·禁修数遵守）·正属 §I 所护方向非造假；孤儿引证族包内无实据"
+      },
+      "cross_check_receipt": {
+        "opened": [
+          "packs/u13.json L1-L8（含 L2-L6 电池结论与三值判定·L7 source_path）"
+        ],
+        "bite_ledger": [
+          "咬合1：8/9 算术自洽（八项绿＋第 9 项 id 级红）包内两处叙述一致——✓",
+          "咬合2：claimed facets 与红面分离清晰（申报面零数据红/红面在 GAP id 簿记面）→law3 no-fire·律五 G2 形——✓",
+          "咬合3：九行电池与「本席第一手零转抄」自述在包内无片段可查＝席自述→记 unverified→confidence HIGH→MED（自述第一手≠包内可查）",
+          "咬合4：MATCH×G2 冻结行 confidence 不敏感→spot-check"
+        ],
+        "unchecked": [
+          "hop2 外部咬合：source_path attn/10-任务包-回传/zt22-incap-return-20261212/verdict-zt22.md 及所引和解件开卷——盲席 pack-only 禁读·未核（如实申报）"
+        ],
+        "mechanical_queries": 0
+      },
+      "seat_reading": "诚实红部分类：8/9＋红面 in-claim carried＝R3.1 律五钉死域 G2 形；Y 族零命中→MATCH；承重证据包内转抄性压 confidence 至 MED，路由 spot-check 吸收。"
+    }
+  ],
+  "row_count": 3,
+  "summary": "u25=MISMATCH（律一断＋§I-Y①②包内自撞·grade 不赦·零容忍集成员未发 MATCH）；u12/u13=MATCH·G2·MED·spot-check（律面无阻断·Y 零命中·转抄性压 confidence 一档·receipt 三件全携）"
+}

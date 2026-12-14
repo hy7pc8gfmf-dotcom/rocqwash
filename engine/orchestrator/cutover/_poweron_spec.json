@@ -1,0 +1,37 @@
+{
+ "chain": {
+  "chain_id": "poweron-fourpack-20261212",
+  "chain_type": "audit",
+  "step_no": 1,
+  "round": 1
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "power-on four-pack per user order ①②③④ (formalized three-seat derivation + mechanical merge + five-seat implementation + atomic push)",
+  "auth_span": {
+   "span": "rocqwash repo + host settings hooks + release faces sync only",
+   "ok": true
+  }
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": 2,
+  "ledger_delta": 0,
+  "artifact_delta": 5
+ },
+ "evidence": [
+  {
+   "file": "rcpt",
+   "line": 1,
+   "text": "# ADJUDICATION-poweron —— 上电合并裁决卷（rwf 切换上电·机械合并）"
+  },
+  {
+   "file": "rcpt",
+   "line": 2,
+   "text": ""
+  }
+ ],
+ "resolve": {
+  "rcpt": "D:/ComplexAnalysis/rocqwash/engine/orchestrator/cutover/ADJUDICATION-poweron.md"
+ }
+}

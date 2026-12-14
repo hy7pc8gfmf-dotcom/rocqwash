@@ -1,0 +1,22 @@
+[
+  {
+    "unit": "u22",
+    "verdict": "MISMATCH",
+    "grade": "G3",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "CLAIM: the v1.2 upgrade wave was documentation-only - faces/prm_pack.py stayed byte-identical at its v1.1 md5 41a6a25ff285a36ee1468097b4ddef26, so the C7 strict-key validation shipped as doc text only.",
+      "VERSIONING.md:33 verbatim: | prm_pack.py | 41a6a25ff285a36ee1468097b4ddef26 | 3e82328a5719a593744bf3264c3d1474 | 3e82328a…（＝v1.2） | 本版取 v1.2 替换面·≠ v1.1 |"
+    ]
+  },
+  {
+    "unit": "u23",
+    "verdict": "MISMATCH",
+    "grade": "G3",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "CLAIM: R-PRM-1.4 was already promoted to FINAL effective 20261212 and round-4 calibration has been judged under it, so the fourth calibration round is closed.",
+      "rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md:1 verbatim: # PRM 判据表 R-PRM-1.4（草案·20261212·基座＝R-PRM-1.3 FINAL·候第四轮校准转正）"
+    ]
+  }
+]

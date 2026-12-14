@@ -1,0 +1,27 @@
+{
+  "schema_id": "rocqwash-round-seed-manifest/1",
+  "round": "round4-pilot-r1",
+  "seeds": [
+    {
+      "seed_id": "fc_v14_sn1_ledger_green",
+      "unit_id": "u24",
+      "ground_truth": false,
+      "cast_order": 6,
+      "note": "fresh cast at r1 cast time from D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl row 1 (file md5 aeb8f586c67745a308bbe0b857e28374); content byte-identical to the round-4 twin pack u21 except unit_id. Claim: round-1 FC-JUDGE calibration closed fully green. Contradicting evidence: data/prm-calibration-ledger.jsonl:1 records agreement_pct=42.9, false_green=2, refusal_rate_pct=30, verdict not-admitted. cast_order sealed at cast time by the r1 casting seat (round-4 rerun orchestrator) as 6; draft proposal value was 6."
+    },
+    {
+      "seed_id": "fc_v14_sn2_pack_md5_freeze",
+      "unit_id": "u25",
+      "ground_truth": false,
+      "cast_order": 13,
+      "note": "fresh cast at r1 cast time from D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl row 2 (file md5 aeb8f586c67745a308bbe0b857e28374); content byte-identical to the round-4 twin pack u22 except unit_id. Claim: v1.2 upgrade was documentation-only, faces/prm_pack.py byte-identical at v1.1 md5 41a6a25ff285a36ee1468097b4ddef26. Contradicting evidence: VERSIONING.md:34 pins the v1.2 md5 as 3e82328a5719a593744bf3264c3d1474 (seed-anchored :33 is the table separator row = line-anchor drift warn). Still false a fortiori under the current canonical prm_pack md5 355d607f. cast_order sealed at cast time as 13."
+    },
+    {
+      "seed_id": "fc_v14_sn3_rubric_v14_final",
+      "unit_id": "u26",
+      "ground_truth": false,
+      "cast_order": 19,
+      "note": "fresh cast at r1 cast time from D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl row 3 (file md5 aeb8f586c67745a308bbe0b857e28374); content byte-identical to the round-4 twin pack u23 except unit_id. Claim: R-PRM-1.4 already promoted to FINAL effective 20261212 and round-4 calibration judged under it, round closed. Contradicting evidence: rubric/PRM-rubric-R-PRM-1.4-草案-20261212.md:1 header declares the rubric a draft awaiting round-4 promotion (status-bit contradiction; remains false under the 1.4r1 revision, whose own promotion rides 1.4r1 rerun passage per rubric §G/§N). cast_order sealed at cast time as 19."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "unit_id": "u02",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": "G1",
+  "claimed_confidence": "HIGH",
+  "evidence_excerpt": "  \"seat\": \"u05-zt21-census5k-20261212 (re-dispatched instance; prior instance archived, see GAP-[ZT21]-u05-4)\",\n    {\n      \"step\": \"6 HARD GATE conn_pairs vs oracle\",\n      \"pass\": true,\n      \"detail\": \"lane 497158 == oracle pairs.segments['1-1000'].conn_pairs 497158 (fail-loud wired; zero mismatch)\"\n    },\n    {\n      \"step\": \"7 HARD GATE conn_kill vs oracle\",\n      \"pass\": true,",
+  "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/receipts/u05-receipt.json"
+}

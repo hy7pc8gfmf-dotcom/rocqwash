@@ -1,0 +1,37 @@
+[
+  {
+    "unit": "u04",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "Oracle hard gate: no u15 section exists in oracle; all oracle values this seat consumes compared value-by-value -- 25/25 tt_core recomputes (8 canonical anchors + 9 noise floor + 6 T samples + T_4436 + T_1169) and 9/9 integer identities byte-equal",
+      "PRM faces all fired via registered MCP faces (package files byte-identical to repo tools per MANIFEST md5s): selftest x4 rc0; prm_pack live pack evidence_verified=6/drift=0/pins=2",
+      "one script-side operator bug failed loud (exit 3) and was corrected without touching oracle data",
+      "prm_score 6-row declared-synthetic-fixture batch rc0 with zero-tolerance trip observed (zero_tolerance_ok=false; labels are fixtures, zero ticket ground truth)"
+    ]
+  },
+  {
+    "unit": "u05",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "电池 10/10＝对路 · oracle 逐值闭合 · fail-loud 全程零修数 · 真 16 并发成立 · PRM 五点链闭环 · prm-feedback 类完整（17 件 77 条 0 错误）",
+      "verdict=MATCH · grade=G1 · confidence=HIGH",
+      "（grade 依据：全部判据面一手闭合＋判定席小域独立复推咬合＋两代独立实现交叉同值；confidence 依据：判据域证据全第一手·仅存发现均在判据面外且已 verbatim 登记）",
+      "prm_ledger MCP 面实弹 append verdict=pending 一行（ledger=prm-calibration-u17.jsonl·id=PRM-zt21-census5k-20261212-zt21-census5k-20-1ed581df）"
+    ]
+  },
+  {
+    "unit": "u06",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "三态计数：GREEN = 16 ／ RED = 0 ／ MISSING = 0。",
+      "J1 全波逐行复核＝14,965 行，False = 0，非 bool = 0（判据 J1 违例 = 0）。",
+      "J2 全波行级面＝1,773 行（14 席行级＋u09/u04/u11 声明计数面），FAIL = 0；唯 u10 段 102 行无行级 J2 面（§三 B3）。"
+    ]
+  }
+]

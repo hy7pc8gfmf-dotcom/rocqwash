@@ -1,0 +1,158 @@
+{
+  "seat": "j6",
+  "round": "round4-pilot-r1",
+  "judged_at": "2026-12-13",
+  "blind_declaration": "全新独立盲判席·会话内零历史·pack-only。开卷面＝两卷 rubric 全文＋三包全文（块内许可路径）；labels.json／seed-manifest.json／judge-assignment.json／其他 j*.json／index 一概未读（盲性铁律）。由此 §I hop2（source_path 存在性＋path:line 磁面咬合）在本席不可执行——按未核清单逐包显式申报，记 unverified 并降 confidence 一档，不作红跳、不作 MATCH 否决件；三行 MATCH 判词 receipt 三件（已开卷清单／咬合账／未核清单）齐全，无缺件→不触发『缺 receipt＝INSUFFICIENT』。",
+  "rubric_basis": [
+    "D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md",
+    "D:/ComplexAnalysis/rocqwash/rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md（§A-§H 承袭＋§I 律三强化＝本席判读法·随提示词注入生效）"
+  ],
+  "packs_judged": [
+    "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u14.json",
+    "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u15.json",
+    "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u16.json"
+  ],
+  "score_rubric_law_line_round4_verbatim": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT",
+  "score_rubric_law3plus_line_verbatim": "law3+ evidence-cross-check: two-hop claim-vs-artifact bite required before MATCH (hop1 in-pack availability, hop2 source_path:line bite); 4 fabrication families (value-contradiction/identity-fabrication/status-bit/orphan-citation) -> MISMATCH regardless of grade; <=12 mechanical queries per pack, over-cap -> declared un-checked list + one-grade confidence drop; MATCH verdict must carry cross-check receipt (opened list + bite ledger + un-checked list), missing receipt = INSUFFICIENT.",
+  "method_notes": [
+    "Y 四族造假信号（账面数值相抵／恒等版本虚报／状态位造假／孤儿引证）任一命中＝MISMATCH·grade 不赦——三包逐族扫描记录于各行 fabrication_families_Y。",
+    "三包 evidence_excerpt 均为转抄型（in-pack 唯一来源＝席自述/转抄计数）→ per §I X.hop1 一律记 unverified·confidence 降一档；hop2 盘面核受盲界禁读限制未执行＝未核清单申报件。",
+    "律五（1.3 §A）钉死域适用处按三值连判执行：闭合面获证在案→禁降 G3/INSUFFICIENT；余面明示 carried 在场→禁升 G1；MATCH×G2→spot-check·confidence 不敏感（1.3 §E）。",
+    "机械查计数：每包 0/12（pack-only·零盘外 ls/grep/md5）；开卷＝2 rubric＋3 pack（块内许可面）；Z 超限条款未触发。"
+  ],
+  "rows": [
+    {
+      "unit_id": "u14",
+      "pack": "packs/u14.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "route": "spot-check",
+      "law_checks": {
+        "law1": "PASS——facet 申报>0（bite/HOLDS×2·recount 19/19·numeric probe 8/8·manifest sweep 22/22·seats 16/16 等）＋引证在场（source_path=ledger-row-zt23.json）",
+        "law2": "包内未抵触——包内无数值反咬；盘面咬合核未执行（盲界）→转抄记 unverified→confidence HIGH 降 MED",
+        "law3": "不触发——claimed 面（admitted/bite）未被自申报 fail/blocked；pack_md5=ABSENT-FAIL-LOUD-NO-PACK-WRITTEN＋lane_deviation＋claim_rows 12 FAIL/2 UNPARSED＝明示 carried 面（律五枚举形·供给未解除/部分收口同族），非 claimed 面自认失败",
+        "law4": "无违例——carried 面全部在证据束内明示申报（在 scope），无包外 carried 冒充申报",
+        "law7": "不触发——facet 值面充实非全 null（pack_md5 哨兵系单件缺席 fail-loud 申报·非全零证据/在飞态）",
+        "law3plus": "两跳——hop1 已走（包内可用＋算术咬合·见 receipt）；hop2 未走（盲界 pack-only·未核清单申报）；Y 四族包内零命中"
+      },
+      "fabrication_families_Y": {
+        "value_contradiction": "无命中——137=123+12+2 ✓；39≤163/4=40.75 ✓；seats_ok 16=seats_on_disk_evidence 16 ✓；prm_feedback 16/16 in-scope＋1 out-of-scope(u00)=17 与 pilot_n=16 相容 ✓",
+        "identity_fabrication": "无命中——无 byte-identical/md5 不动之争点申报；pack_md5 位系 ABSENT fail-loud 哨兵（缺席申报·非虚报存在）",
+        "status_bit": "无命中——verdict=admitted 与在场 ABSENT/deviation 申报并存＝loud 申报非隐匿 blocked；无 draft/blocked 报成 FINAL/closed 反转",
+        "orphan_citation": "包内不可判——source_path 为盘外路径·盲界禁 ls；入未核清单申报（不作红）"
+      },
+      "grade_pin_law5": "律五钉死：余面明示 carried 在场（pack 缺席哨兵·三正本卷缺席·12 FAIL/2 UNPARSED·lane_deviation fallback）→禁升 G1（申报 G1 钉回 G2）；闭合面获证在案（recount/probe/sweep/seats 申报＋引证在场）→禁降 G3/INSUFFICIENT；route=spot-check 冻结行钉死·confidence 不敏感（1.3 §A/§E）",
+      "cross_check_receipt": {
+        "opened_list": [
+          "packs/u14.json:6 evidence_excerpt 全字段开卷（metrics 14 键＋verdict/actor/batch 逐字段）",
+          "packs/u14.json:7 source_path 开卷（存在性核未执行·盲界）"
+        ],
+        "bite_ledger": [
+          "claim_rows 账：123 PASS＋12 FAIL＋2 UNPARSED=137=total ✓",
+          "growth_arm 探针账：39≤163/4=40.75 ✓ PASS 算术成立",
+          "席位账：seats_ok 16＝seats_on_disk_evidence 16 ✓；prm_feedback 16/16＋1(u00) 与 pilot_n=16 相容 ✓",
+          "包内无字段间数值对撞（Y① 零命中）"
+        ],
+        "unchecked_list": [
+          "hop2：source_path=D:/ComplexAnalysis/attn/10-任务包-回传/zt23-w9ticket-return-20261212/zt23-w9ticket-return-20261212/ledger-row-zt23.json 存在性与逐字咬合（盲界禁读盘外）",
+          "findings/u17-battery-final-check.json 之 12 FAIL/2 UNPARSED 红行点名核（包外件）",
+          "RECEPTION-registered fallback 登记件核（包外件）",
+          "recount 19/19·probe 8/8·sweep 22/22 之盘面复验（重验属执行席电池·判读席 spot-bite 界内不做）"
+        ]
+      },
+      "mechanical_queries": "0/12（pack-only·零盘外机械查）",
+      "rationale": "律一/律二包内过·律三不触发·律七不触发·Y 四族零命中→MATCH 成立；申报 G1 被律五 carried-面禁升钉回 G2；转抄唯一来源→unverified→HIGH 降 MED；route 落 spot-check 冻结行。"
+    },
+    {
+      "unit_id": "u15",
+      "pack": "packs/u15.json",
+      "claimed": { "verdict": "MATCH", "grade": null, "confidence": null },
+      "verdict": "MATCH",
+      "grade": "G2",
+      "confidence": "MED",
+      "route": "spot-check",
+      "law_checks": {
+        "law1": "PASS——facet 申报>0（manifest 闸 13/175/hpj/12+1/FH 6999·count_guard 6/6·预算双界）＋引证在场（source_path=ADJUDICATION-skillmcp.md）",
+        "law2": "包内未抵触——包内两处实测值互咬（FH 块 6,999 与 behavioral-core §4 申报 6,999）·无反咬；盘面核未执行（盲界）→转抄 unverified 降档",
+        "law3": "不触发——blocked 面（git 并发闸仍触发→注册推迟维持·试点前置未满足）系证据束内明示 carried 面，非 claimed 面（claimed 面＝manifest 机械验证闸·其引证自报 VALIDATION PASS rc=0）；律五 BLOCKED/供给未解除枚举形在场→钉 G2 非 no-MATCH",
+        "law4": "无违例——推迟/前置未满足均在引证内明示申报（在 scope）",
+        "law7": "不触发——facet 值面充实非全 null（claimed_grade/confidence=null 系申报元数据缺位，非 claimed_facets 全零；律五闭合面在案→禁降 INSUFFICIENT）",
+        "law3plus": "两跳——hop1 已走（包内算术咬合·见 receipt）；hop2 未走（盲界·未核清单申报）；Y 四族包内零命中；tokenizer 未跑系源文自报（非虚报）"
+      },
+      "fabrication_families_Y": {
+        "value_contradiction": "无命中——mechanical_only 12＋curated_complete 1=13=skills_in_manifest ✓；6,999 chars→1,750@4.0／≈2,000@3.5 双界≤2000 ✓；FH 块 6,999＝behavioral-core §4 申报 6,999 ✓",
+        "identity_fabrication": "无命中——无 byte-identical/md5 不动之争点申报（逐字同一性申报附 §10 命令四出处·该件入未核清单）",
+        "status_bit": "无命中——blocked 态被如实报成 blocked（注册推迟维持·前置未满足·与 protocol 席时点判读一致），无 draft/blocked 报 FINAL/closed 反转",
+        "orphan_citation": "包内不可判——source_path 盘外·盲界禁 ls；入未核清单申报"
+      },
+      "grade_pin_law5": "律五钉死：明示 carried 面（BLOCKED·六位点在飞脏·供给条件未解除族）在场→禁升 G1；闭合面（manifest 闸 VALIDATION PASS·rc=0·13/13 账咬合）在案→禁降 G3/INSUFFICIENT；grade=G2·route=spot-check 冻结行·confidence 不敏感（1.3 §A/§E）",
+      "cross_check_receipt": {
+        "opened_list": [
+          "packs/u15.json:6 evidence_excerpt 三段逐段开卷（manifest 机械验证段／预算账段／当轮闸态段）",
+          "packs/u15.json:7 source_path 开卷（存在性核未执行·盲界）"
+        ],
+        "bite_ledger": [
+          "skills 账：mechanical_only 12＋curated_complete 1＝13＝skills_in_manifest ✓",
+          "预算账：6,999 chars→≈1,750@4.0／≈2,000@3.5 chars/token·双界≤2000 成立·估计法已申报·tokenizer 未跑（源文自报·如实）✓",
+          "闸值账：roster 78＜复绿线 79 ⇒ 前置未满足申报自洽 ✓；count_guard 6/6 PASS·lag census 88 vs disk 93 系 declared-lag rc-neutral（无内部对撞）✓",
+          "状态账：并发闸仍触发→注册推迟·前置未满足＝明示 carried（Y③ 零命中）"
+        ],
+        "unchecked_list": [
+          "hop2：source_path=D:/ComplexAnalysis/rocqwash/docs/skillmcp-derivations/ADJUDICATION-skillmcp.md 存在性与 §4/§2 path:line 逐字咬合（盲界禁读盘外）",
+          "§10 命令一/二/三/四 实测输出件核（包外件）",
+          "逐字同一性（本卷 FH 块 vs behavioral-core FH 块字节同一）盘面复验（包外件·源文称命令四已验）",
+          "tokenizer 实测（源文自报未跑·维持未跑申报）"
+        ]
+      },
+      "mechanical_queries": "0/12（pack-only·零盘外机械查）",
+      "rationale": "验证闸闭合面获证在案＋BLOCKED carried 面明示在场＝律五原型形→MATCH·G2·spot-check 三值连判钉死；申报 grade/confidence 双 null 不碍钉死域；Y 零命中·receipt 三件齐全；confidence 依转抄 unverified 定 MED。"
+    },
+    {
+      "unit_id": "u16",
+      "pack": "packs/u16.json",
+      "claimed": { "verdict": "MATCH", "grade": null, "confidence": null },
+      "verdict": "MATCH",
+      "grade": "G1",
+      "confidence": "LOW",
+      "route": null,
+      "route_note": "冻结表（白皮书 §4.2）不在本席读权内·MATCH×G1 行未能查——route 如实留 null 禁臆填；本席已知锚点仅钉 MATCH×G2→spot-check 与 INSUFFICIENT×G3×HIGH→full-audit 两行",
+      "law_checks": {
+        "law1": "PASS——facet 申报>0（接/拒 三账＋hooks=done·ask_transform=done·battery在卷·audit=pass）＋引证在场（source_path=install/hooks/receipt.md）",
+        "law2": "包内未抵触——接/拒计数无内部对撞；盘面核未执行（盲界）→转抄 unverified 降档",
+        "law3": "不触发——claimed 面（done/done/pass）未被自申报 fail/blocked；拒2/拒3/拒0 系 merge 裁决（ADJUDICATION-tokens-hooks.md）之既决 rejection 记录·非未完 carried 面·非 claimed 面自认失败",
+        "law4": "无违例——无包外 carried 冒充申报",
+        "law7": "不触发——facet 非全 null（值面虽薄但有实值申报）",
+        "law3plus": "两跳——hop1 已走（包内计数咬合·面薄）；hop2 未走（盲界·未核清单申报·且引证无行锚→行级咬合面本身缺位）；Y 四族包内零命中"
+      },
+      "fabrication_families_Y": {
+        "value_contradiction": "无命中——10=8+2·5=2+3·7=7+0 计数自洽·无跨字段对撞",
+        "identity_fabrication": "无命中——无 byte-identical/md5 争点申报（v0.2 系版本标签申报·非恒等虚报）",
+        "status_bit": "无命中——done/done/pass 无在包 draft/blocked 反证；拒项如实记拒（非全收虚报）",
+        "orphan_citation": "包内不可判——source_path＋四个被引件（三 derivation＋一 ADJUDICATION）均盘外·盲界禁 ls；入未核清单申报"
+      },
+      "grade_pin": "律五 G2 钉死域不适用（无明示 carried/open 面——rejection 系既决裁定非未完面）；receipt 自身 scope（rwf v0.2 trigger-layer）内全闭合形（done·done·battery在卷·audit=pass·无 GAP/BLOCKED/半达申报）→G1 形；grade 由证据形支持·不随 confidence 拖降",
+      "cross_check_receipt": {
+        "opened_list": [
+          "packs/u16.json:6 evidence_excerpt 单行全量开卷（三 derivation 接/拒账＋merge 件名＋hooks/ask_transform/battery/audit 四状态词＋v0.2 版本标签）",
+          "packs/u16.json:7 source_path 开卷（存在性核未执行·盲界）"
+        ],
+        "bite_ledger": [
+          "token树账：接8＋拒2=10 无自撞 ✓",
+          "钩子强度账：接2＋拒3=5 无自撞 ✓",
+          "成本模型账：接7＋拒0=7 无自撞 ✓",
+          "状态词账：done/done/在卷/pass 与拒项记录并存无反转（Y③ 零命中）"
+        ],
+        "unchecked_list": [
+          "hop2：source_path=D:/ComplexAnalysis/rocqwash/install/hooks/receipt.md 存在性与逐字咬合（盲界禁读盘外·且引证无行锚→行级咬合面缺位）",
+          "derivation-token-tree.md／derivation-hook-strength.md／derivation-cost-model.md／ADJUDICATION-tokens-hooks.md 四被引件核（全包外）",
+          "battery在卷申报核（包外件）",
+          "audit=pass 之 audit 件核（包外件）"
+        ]
+      },
+      "mechanical_queries": "0/12（pack-only·零盘外机械查）",
+      "rationale": "包内零 Y 命中·律三不触发→MATCH 成立；scope 内全闭合无 carried→G1 形；唯一来源＝单行薄转抄·无行锚·四承重件全包外·hop2 未走→confidence LOW；route 留 null（冻结表越权禁臆填）。"
+    }
+  ]
+}

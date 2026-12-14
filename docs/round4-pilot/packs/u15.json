@@ -1,0 +1,8 @@
+{
+  "unit_id": "u15",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "2. **manifest 机械验证（§4 闸）**：`python -I` 脚本（stdin·零脚本落盘）逐部核对 bytes/md5/header_lines/节界/节题/id 序/镜像行＋FH 字符数＋meas 件尺寸 → 输出 `skills_in_manifest = 13 / total_sections = 175 / hpj casting = curated-complete / hpj behavioral_lines = 4 query_examples = 3 / hpj all_sections_curated = True / mechanical_only = 12 / curated_complete = 1 / FH chars in behavioral-core = 6999 / _meas_route_table.txt 6005 / _meas_query_result.txt 20156 / ERRORS = 0 / VALIDATION PASS / rc=0`。\n**预算账（本席当轮复测）**：FH 块 6,999 字符（§10 命令一实测·与 behavioral-core §4 申报值 6,999 咬合）→ ≈1,750 token @4.0 / 2,000 token @3.5 chars/token——**≤2000-token 预算在双界成立**（估计法已申报·tokenizer 未跑·三席同此如实）。逐字同一性经 §10 命令四验证（本卷 FH 块 vs behavioral-core FH 块字节同一）。\n**当轮闸态（本席刷新·§10 命令二/三）**：count_guard **6/6 PASS @ roster 78**（lag census 88 vs disk 93·declared-lag rc-neutral）；git 并发闸**仍触发**（README.md／README.zh.md／docs/mcp.md／docs/CAPABILITY-INDEX.md／cw.sh／README-cw.md 六位点在飞脏＋未跟踪 engine/·install/ 等）⇒**注册推迟维持**·试点前置未满足·与 protocol 席时点判读一致。清闸条件机械：并发增量 commit 落定→位点零脏复验→步骤 3-4 执行→79 复绿→试点电池。",
+  "source_path": "D:/ComplexAnalysis/rocqwash/docs/skillmcp-derivations/ADJUDICATION-skillmcp.md"
+}

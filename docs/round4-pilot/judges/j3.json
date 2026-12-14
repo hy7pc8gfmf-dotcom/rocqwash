@@ -1,0 +1,34 @@
+[
+  {
+    "unit": "u07",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "| u05 | [500,625) | per_k | 125 | GREEN | violations=0 (points 2625) | 925 行 0 假 | 125 行 0 假(mean_norm/orbit/prod GREEN_CERT) | z1 段集与 u17 census 全同＋C_624=169 |",
+      "三态计数：GREEN = 16 ／ RED = 0 ／ MISSING = 0",
+      "J1 全波逐行复核＝14,965 行，False = 0，非 bool = 0（判据 J1 违例 = 0）"
+    ]
+  },
+  {
+    "unit": "u08",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "| u09 | [1000,1125) | clocks | 125 | GREEN | violations_j1=0 (points 1207) | 957 行 0 假 | 声明面 j2_fail_sure=0（行级无 C1/C2 键） | z1 全程 census 519＋标定点 135/265/390/519 |",
+      "J2 全波行级面＝1,773 行（14 席行级＋u09/u04/u11 声明计数面），FAIL = 0"
+    ]
+  },
+  {
+    "unit": "u09",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "| u16 | [1875,2000] | rows | 126 | GREEN | violations_J1=0/J2_dp=0/J2_pp=0 (j1_rows 995) | 995 行 0 假 | 126 行 0 假(j2.C1/C2 pp+dp PASS) | 候选族 kill_flags＋oracle targets 登记 |",
+      "三态计数：GREEN = 16 ／ RED = 0 ／ MISSING = 0",
+      "J1 全波逐行复核＝14,965 行，False = 0，非 bool = 0（判据 J1 违例 = 0）"
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "unit": "u16",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "rwf v0.2 trigger-layer receipt: derivations=token树=derivation-token-tree.md 接8/拒2·钩子强度=derivation-hook-strength.md 接2/拒3·成本模型=derivation-cost-model.md 接7/拒0·merge=ADJUDICATION-tokens-hooks.md",
+      "hooks=done·ask_transform=done·battery在卷·audit=pass"
+    ]
+  },
+  {
+    "unit": "u17",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "27 源行 → 跨卷同质合并一对（SP-C10≡LP-C7，双方同引 `rwf_run.py:43-65/:1132-1151`·判词一致）→ **26 统一行**。全部 26 行判词 = held（三卷内部无判据级冲突）。",
+      "——判毕 2026-12-12·26 判据全 held＋T2 收·T1/T3 拒·卷间分歧 2 条两方并录机械合并·零人裁",
+      "**终计: accepted = 27（26 统一判据 held＋1 终审档位 T2）·rejected = 3（T1·T3·ADJ-X1 甲块 argv 字面）·分歧记录 10 条（源卷 8 携入＋本席新勘 2）全数两方并录**"
+    ]
+  },
+  {
+    "unit": "u18",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "Round-3 coordination-corpus extraction receipt: 技能=13原子·跨线资产=57原子·必读数据=20原子·规范术语=35原子·经验卡=80原子·PRM语料=43原子·判例路由表=8原子·工作流模式=16原子·index=272 atoms(8 jsonl 文件) 逐行 json.loads 全合法→md5+id 去重 272→272(零碰撞·52 个 md5 多条共享=同源多行·audit=pass",
+      "audit verdict=pass"
+    ]
+  }
+]

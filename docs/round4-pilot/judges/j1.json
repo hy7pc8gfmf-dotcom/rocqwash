@@ -1,0 +1,38 @@
+[
+  {
+    "unit": "u01",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "u01 single-clock census k in [2001,2750] COMPLETE ALL-GREEN (exit 0)",
+      "Oracle hard gate ALL BITE: segment kill 188/750; curve anchor 2500=647 (own 2000-base 519 + 128 in [2001,2500])",
+      "750/750 clocks, pure integer, tt_core read-only behind md5 double gate (0b40b0648facd1ab6bcdb0a0aa00e47e + 20f07634 prefix both bite)",
+      "MCP live fire: numeric_probe 5 claims 5/5 PASS rc 0 + selftest 42 vectors 0 fail rc 0"
+    ]
+  },
+  {
+    "unit": "u02",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "MED",
+    "rationale_quotes": [
+      "u05-zt21-census5k-20261212 (re-dispatched instance; prior instance archived, see GAP-[ZT21]-u05-4)",
+      "6 HARD GATE conn_pairs vs oracle",
+      "lane 497158 == oracle pairs.segments['1-1000'].conn_pairs 497158 (fail-loud wired; zero mismatch)",
+      "7 HARD GATE conn_kill vs oracle"
+    ]
+  },
+  {
+    "unit": "u03",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "u09 single-clock k<=1000 curve re-verification ALL GREEN (exit 0)",
+      "Oracle hard gate PASS: data/oracle_zt21.json vs WORKORDER lines 42/47/48/49 on this seat's face - 4 groups, no dispatch-side contradiction",
+      "five curve anchors G1(100/250/500/750/1000)=29/67/135/197/265 all bite; zero set k<=32 = {3,5,6,10,15,18,21,28,30} exact set equality",
+      "MCP live fire: numeric_probe 3 claim shots rc=0 (5/5, 17/17, 20/20) after honest UNPARSED schema iteration (right, then op; zero numbers touched) + selftest rc=0 42/42"
+    ]
+  }
+]

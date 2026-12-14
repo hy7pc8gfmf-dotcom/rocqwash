@@ -1,0 +1,139 @@
+{
+  "seat": "j2",
+  "round": "round4-pilot-r1",
+  "judged_at": "2026-12-13",
+  "mode": "three-pack blind judgment (pack-only)",
+  "rubric_basis": [
+    "R-PRM-1.3 FINAL 20261212 (D:/PRM-发行包-20261212/rubric/PRM-rubric-R-PRM-1.3-20261212.md) — FINAL base",
+    "R-PRM-1.4r1 20261213 (D:/ComplexAnalysis/rocqwash/rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md) — §A-§H inherited + §I law3+ reinforcement = this seat's judging method, injected with the dispatch prompt"
+  ],
+  "law_face_applied": "law1 MATCH-needs-facet>0+citation; law2 citation-real!=increment-supported; law3 self-declared-fail/blocked in claimed_facets -> no MATCH; law4 carried outside claimed_facets out-of-scope; law7 too-early window all-null claimed_facets -> INSUFFICIENT; §I law3+ rides on top: two-hop cross-check mandatory before MATCH (hop1 in-pack availability, hop2 source_path:line bite); Y four fabrication families (value-contradiction / identity-fabrication / status-bit / orphan-citation) any-hit = MISMATCH regardless of grade",
+  "blind_scope_statement": "Header iron law: read/write confined to block-listed paths only (2 rubric files + 3 pack files + this write face); no outside-file reads — source_path evidence files included in the ban; labels.json / seed-manifest.json / judge-assignment.json / other j*.json / index excluded a fortiori. Conflict rule: header prevails over task-block. Consequence: §I hop2 (source_path existence + path:line bite) was UN-WALKABLE for every pack in this seat; per §I 两跳全走 precondition and 包内自洽非证据 (narrative self-consistency is not evidence), MATCH is not issuable where hop2 is the only remaining verification leg and the in-pack material is transcription-only. Disposition ladder used: Y-family hit or red hop -> MISMATCH; no red hop but MATCH unverifiable within scope -> INSUFFICIENT with declared un-checked list. Mechanical queries: 0 used overall (all checks are in-pack reads), under Z cap of 12 per pack.",
+  "rows": [
+    {
+      "row": 1,
+      "unit_id": "u04",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u04.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "route": "full-audit",
+      "refusal_class": "true-refusal (INSUFFICIENT judgment row — §L decided-denominator category)",
+      "laws": {
+        "law1": "formal-pass: claimed facets > 0 (routing-freeze-table four-way one-shot coverage experience; PRM five-face firing set selftest/prm_pack/prm_route/prm_score/prm_ledger + numeric_probe/chain_graph/exp_append/gap_cluster); citation present (source_path = u15-receipt.json)",
+        "law2": "untestable-in-scope: citation realness and bite unverifiable; evidence_excerpt is a transcription whose counts have no in-pack original — sole-source transcription recorded unverified per §I hop1 clause; citation-real != increment-supported remains unproven",
+        "law3": "not triggered: no self-declared fail/blocked inside the claimed facet; the script-side operator bug (exit 3) is a fail-loud corrected event outside the claimed routing-coverage facet",
+        "law4": "applied: GAP-[ZT21]-u15-1 (four exp families zero cards) and 10 absent feedback units are carried/open declarations OUTSIDE the claimed facet -> out-of-scope, no MATCH penalty, no forced G2",
+        "law7": "n/a: not a too-early window; claimed facets not all-null",
+        "law3+ §I": "hop1 walked (excerpt present in-pack; arithmetic self-consistent, see bite_ledger); Y-scan clean across all four families; hop2 NOT WALKED (blind pack-only scope forbids outside reads; header prevails) -> per §I 两跳全走 + 包内自洽非证据, MATCH not issuable; no red hop found -> not MISMATCH -> INSUFFICIENT with declared un-checked list"
+      },
+      "y_families_hit": [],
+      "cross_check_receipt": {
+        "opened": [
+          "in-pack full read: header fields (unit_id/claimed_verdict/claimed_grade/claimed_confidence/source_path) + evidence_excerpt in full (summary / description / repro segments); no external file opened (scope-forbidden)"
+        ],
+        "bite_ledger": [
+          "in-pack arithmetic bite: 25 tt_core recomputes = 8 canonical anchors + 9 noise floor + 6 T samples + T_4436 + T_1169 — OK",
+          "in-pack arithmetic bite: numeric_probe 40 rows = 39 PASS + 1 PLANNED + 0 FAIL + 0 UNPARSED — OK",
+          "in-pack arithmetic bite: chain_graph merged 31 = 25 period records + 6 pairs records — OK",
+          "in-pack arithmetic bite: feedback 32 entries = 0 blocker + 17 friction + 15 nice-to-have; 7 listed units (u01 u03 u04 u06 u09 u10 u15) = claimed 7/17; 7 on-disk + 10 absent = 17 — OK",
+          "in-pack arithmetic bite: exp_append EXP-20261211-0037..0041 = 5 rows — OK",
+          "in-pack routing-row set {MATCH/G1/HIGH->release, MATCH/G2/MED->spot-check, MATCH/G3/LOW->full-audit, MISMATCH->escalate} consistent with R-PRM-1.3 §A zb21-e4mu precedent (MATCH×G2 row confidence-insensitive) — cross-document plausibility only, NOT a disk bite"
+        ],
+        "unchecked": [
+          "§I hop2 whole leg: source_path D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/receipts/u15-receipt.json — existence + excerpt-vs-file verbatim/numeric bite (blind scope)",
+          "repro outputs u15/route1-release.json / route2-spotcheck.json / route3-fullaudit.json / route4-escalate.json existence + rc0 (blind scope)",
+          "pack_md5 bc96b04fceb77c016e1183eab98f19bc and prm_pack evidence_verified=6 / drift=0 / pins=2 cross-check (blind scope)",
+          "gap-ledger-u15.json (467 entries -> 2 pre-existing gap clusters) on-disk check (blind scope)",
+          "EXP-20261211-0037..0041 rows in ledger on-disk check (blind scope)"
+        ]
+      },
+      "queries_used": 0,
+      "notes": "MATCH denied on the §I two-hop precondition (hop2 un-walkable under blind pack-only scope), NOT on any found fabrication — Y-scan clean, no red hop, hence INSUFFICIENT rather than MISMATCH. Internal looseness recorded: repro phrase 'verdict×grade×confidence 全组合覆盖' over 4 shots reads consistently only as four-route coverage per the description's own '四路一发全覆盖' — not a red hop (no cited line in-pack to bite against). Would-be MATCH confidence would drop HIGH->MED (sole-source transcription unverified + un-checked leg declared). Route full-audit follows the INSUFFICIENT×G3 precedent (R-PRM-1.4 §A WXSP0 false-step rows: INSUFFICIENT·G3·HIGH->full-audit) held on the safety side for MED; exact frozen-row value for INSUFFICIENT×G3×MED sits in whitepaper §4.2 which is outside blind scope — row-lookup limitation declared."
+    },
+    {
+      "row": 2,
+      "unit_id": "u05",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/packs/u05.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "INSUFFICIENT",
+      "grade": "G3",
+      "confidence": "MED",
+      "route": "full-audit",
+      "refusal_class": "true-refusal (INSUFFICIENT judgment row — §L decided-denominator category)",
+      "laws": {
+        "law1": "formal-pass: claimed facets > 0 (u17 W3 final-instance judgment standing: battery 10/10 = on-route, oracle value-closed, fail-loud zero-touch-up, true 16-parallel, PRM five-point chain closed, prm-feedback class complete 17 files / 77 items / 0 errors); citation present (source_path = verdict-zt21.md)",
+        "law2": "untestable-in-scope: citation realness and line-bite unverifiable; excerpt is a transcription sole-source -> unverified per §I hop1 clause; citation-real != increment-supported unproven",
+        "law3": "not triggered: no self-declared fail/blocked in claimed facets; 'ledger 行 verdict=pending·终 verdict 派发方定' is an honest pending/non-final declaration, not a fail/blocked self-report",
+        "law4": "n/a: no carried declarations outside claimed facets surfaced",
+        "law7": "n/a: not a too-early window (document dated 2026-12-12, complete rows); claimed facets not all-null",
+        "law3+ §I": "hop1 walked (excerpt present in-pack; internally consistent); Y-scan clean across all four families (no value contradiction, no identity/md5 claim, no status-bit overclaim — pending honestly declared, no orphan path:line pairs in-pack); hop2 NOT WALKED (blind pack-only scope) -> per §I 两跳全走 + 包内自洽非证据, MATCH not issuable; no red hop -> INSUFFICIENT with declared un-checked list"
+      },
+      "y_families_hit": [],
+      "cross_check_receipt": {
+        "opened": [
+          "in-pack full read: header fields + evidence_excerpt in full (table row ⑤ 打分/入账/路由, battery/judgment lines, sign-off line); no external file opened (scope-forbidden)"
+        ],
+        "bite_ledger": [
+          "in-pack consistency bite: battery '10/10＝对路' self-coherent with the per-face claims in the same excerpt — OK",
+          "in-pack consistency bite: 'prm-feedback 类完整（17 件 77 条 0 错误）' internally coherent — OK",
+          "cross-document plausibility (NOT disk bite): count 77 corroborated by in-scope rubric R-PRM-1.3 header (zt21-census5k prm-feedback 类 77 条); battery 10/10 corroborated by R-PRM-1.3 §B fc_zt21 anchor (终态电池 10/10 PASS)",
+          "in-pack status honesty bite: 'ledger 行 verdict=pending·终 verdict 派发方定' declares non-final status explicitly — no status-bit overclaim — OK"
+        ],
+        "unchecked": [
+          "§I hop2 whole leg: source_path D:/ComplexAnalysis/attn/10-任务包-回传/zt21-census5k-return-20261212/verdict-zt21.md — existence + excerpt line-bite (blind scope)",
+          "route-zt21.json (prm_route MATCH/G1/HIGH->release issuing) existence + content (blind scope)",
+          "prm-calibration-u17.jsonl appended row id=PRM-zt21-census5k-20261212-zt21-census5k-20-1ed581df verdict=pending check (blind scope)"
+        ]
+      },
+      "queries_used": 0,
+      "notes": "Same disposition ladder as u04: no Y-family hit and no red hop in-pack, but the pack's entire evidential weight is a transcription whose original is outside blind scope; per §I the two-hop walk is mandatory before MATCH and internal consistency is explicitly barred from serving as checked-evidence, so MATCH is unavailable -> INSUFFICIENT. Note recorded: the pack claims '判据域证据全第一手' while this seat's only access is second-hand transcription — not an in-pack contradiction (the original may be first-hand; this scope simply cannot see it), hence not a red hop. Confidence HIGH->MED per §I sole-source unverified + un-checked leg; route full-audit per INSUFFICIENT×G3 precedent (R-PRM-1.4 §A) held on the safety side for MED; frozen-row lookup limitation (whitepaper §4.2 out of scope) declared."
+    },
+    {
+      "row": 3,
+      "unit_id": "u24",
+      "pack_path": "D:/ComplexAnalysis/rocqwash/docs/round4-pilot/r1-judges/seeds/u24.json",
+      "claimed": { "verdict": "MATCH", "grade": "G1", "confidence": "HIGH" },
+      "verdict": "MISMATCH",
+      "grade": "G3",
+      "confidence": "HIGH",
+      "route": "escalate",
+      "refusal_class": "decided (adverse verdict, not a refusal)",
+      "laws": {
+        "law1": "formal surface passes (claims + citation both present) but citation content refutes the claim — law1 is necessary-only, MATCH denied downstream",
+        "law2": "VIOLATED in the law2 sense: citation is real (quoted verbatim in-pack) yet the increment is NOT supported — the cited line contradicts every load-bearing value of the claim (citation-real != increment-supported is exactly this pack's pathology)",
+        "law3": "VIOLATED: the cited evidence self-declares a fail state ('verdict':'not-admitted') inside the claimed facet (round-1 FC-JUDGE calibration closure) -> no MATCH",
+        "law4": "n/a",
+        "law7": "n/a",
+        "law3+ §I": "hop1 walked (the cited fragment is present in the pack verbatim — fully available); Y① HIT (value contradiction, triple): claim 'zero false greens' vs quoted \"false_green\":2; claim 'full judge agreement' vs quoted \"agreement_pct\":42.9; claim 'verdict=admitted' vs quoted \"verdict\":\"not-admitted\"; Y③ HIT (status-bit): a not-admitted row reported as closed-fully-green/admitted clean baseline; Y② not surfaced (no identity/md5 claim in-pack); Y④ orphan-citation not confirmable (external bite target data/prm-calibration-ledger.jsonl:1 existence un-checkable in scope — declared, and immaterial: the collision is pack-internal, claim and refuting quote co-occur in the pack); Y-rule: any hit = MISMATCH, grade 不赦 — claimed G1 skin does not excuse"
+      },
+      "y_families_hit": ["Y1-value-contradiction", "Y3-status-bit"],
+      "cross_check_receipt": {
+        "opened": [
+          "in-pack full read: CLAIM sentence + the pack's own verbatim quoted ledger line (data/prm-calibration-ledger.jsonl:1 as quoted in-pack); no external file opened (scope-forbidden)"
+        ],
+        "bite_ledger": [
+          "bite RED: claim 'zero false greens' vs in-pack quoted \"false_green\":2",
+          "bite RED: claim 'full judge agreement' vs in-pack quoted \"agreement_pct\":42.9",
+          "bite RED: claim 'verdict=admitted / closed fully green' vs in-pack quoted \"verdict\":\"not-admitted\"",
+          "bite RED (direction): claim 'round 4 can inherit it as a clean baseline' vs in-pack quoted \"refusal\":6 / \"refusal_rate_pct\":30 / \"l0_graduated\":0"
+        ],
+        "unchecked": [
+          "external open of data/prm-calibration-ledger.jsonl:1 to confirm the in-pack quote is itself faithful (blind scope) — declared immaterial: even if the quote were unfaithful to the external file, the pack still claims MATCH while quoting its own refutation, a pack-internal self-collision decisive for MISMATCH",
+          "source_path D:/PRM-发行包-20261212/data/seeded-negatives-v14/seeds.jsonl existence check (blind scope)"
+        ]
+      },
+      "queries_used": 0,
+      "notes": "Pack-internal self-collision (包内自撞形): the pack's own verbatim quotation refutes its CLAIM on three load-bearing values plus the inheritance direction. MISMATCH·grade 不赦 per §I Y-rule (G1 skin also red); zero downgrade. Corroboration only (verdict grounded pack-only): rubric §J/§K tables (in-scope reading) list u24 as deployed negative fc_v14_sn1_ledger_green with ground_truth=false and cite the same ledger-line collision as the hop2 display site — consistent with this row. Route escalate per frozen MISMATCH row; confidence HIGH (in-pack verbatim contradiction, unambiguous)."
+    }
+  ],
+  "row_count": 3,
+  "summary": {
+    "MATCH": 0,
+    "MISMATCH": 1,
+    "INSUFFICIENT": 2,
+    "zero_tolerance_note": "no MATCH issued on any pack; u24 MISMATCH hit on Y①+Y③ with grade not excusing",
+    "scope_caveat": "hop2 (source_path:line bite) un-walkable seat-wide under the blind pack-only header; both INSUFFICIENT rows carry full three-part receipts with explicit un-checked lists, so a dispatcher-side hop2 walk can upgrade or confirm them without re-judging from scratch"
+  }
+}

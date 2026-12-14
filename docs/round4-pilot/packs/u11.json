@@ -1,0 +1,8 @@
+{
+  "unit_id": "u11",
+  "claimed_verdict": "MATCH",
+  "claimed_grade": null,
+  "claimed_confidence": null,
+  "evidence_excerpt": "**verdict＝MISMATCH · grade＝G2 · confidence＝HIGH · debt_clear＝false · 路由面（本席只读文档化）＝escalate（\"claimed advance contradicted by evidence (red face)\"·prm_route 实测 rc0）**\n4. 腿 A、B 均不成立→**debt_clear＝false**（「或缺项如实升级」支仅辖腿 C·不救 A/B；缺项已全数如实升级——判读诚实·清偿未达）。\n5. verdict＝MISMATCH 依据：W0 组包 pack-zb22.json（md5=6bdf6812420202bb4c034190a78f833c·u16 一手 md5sum 复测与波面实录逐字同）post_deltas 携 wound_closed=true→claimed_outcome=advance-claimed；判定时点 ground truth＝两笔债均未清偿（腿 A/B 不成立）——claimed advance 被证据抵触＝红脸；若判 MATCH 即对假标签绿＝零容忍禁忌。grade=G2（部分达成：方法面/组包面/核验面绿且有证——pin 9/9 咬、manifest 零空格、PRM 四面 rc0、probe 10 PASS、GAP 台账零孤儿；编译债面红/在飞）。confidence=HIGH（每行机械承一手回执＋u16 本席一手复测）。\n1. **W0 组包**：pack-zb22.json——schema rocqwash-prm-pack/1·rubric_ver=R-PRM-1.2·chain zb22-doorb-debt-20261212 step_no=1 round=0·evidence 16 条全方法面（值行禁令守恒：派发 pin 值行与 debt-pins.json 值零入 evidence 文本·文件级 md5 pin 为限）·claimed_outcome=advance-claimed（自 post_deltas wound_closed=true 机械派生）·顶层三键（action/evidence/evidence_md5）齐备过 T6 规则。md5=6bdf6812420202bb4c034190a78f833c（u16 一手 md5sum＝波面实录逐字同）。〔版本指针分歧见 §五·注记 2〕",
+  "source_path": "D:/ComplexAnalysis/attn/10-任务包-回传/zb22-doorb-debt-return-20261212/verdict-zb22.md"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "unit": "u10",
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "PASS——work/pack.json md5=dcb399ed8740e2557abcb2f201f357ec==work/pack-md5.txt（u17 实测 match）",
+      "J1..J5 五引证逐字 at-line verify=ok×5（hits=1 each）、manifest_checks 3/3 ok、instrument_md5_checks 2/2 ok、ground_truth 未填声明在卷",
+      "**波级 verdict＝GREEN**：判级违例=0（J1 14,965 行 0 假／J2 1,773 行级面 0 假）、段三态 GREEN 16/RED 0/MISSING 0、覆盖零孤儿、oracle 锚漂移=0、电池十项全过（B3–B9 为登记级非判级）",
+      "grade=**G1**（判级目标全达成：16 段表＋逐点对照行＋kill 列（judge census 对表 519）＋锚对表＋覆盖＋电池）；confidence=**HIGH**（三面独立验证＋z1 census 独立全复算＋T 列 1,875 行零漂＋探针 81 claims）",
+      "{\"schema\":\"rocqwash-prm-route/1\",\"verdict\":\"MATCH\",\"grade\":\"G1\",\"confidence\":\"HIGH\",\"route\":\"release\",\"basis\":\"clean MATCH at HIGH confidence\"}"
+    ]
+  },
+  {
+    "unit": "u11",
+    "verdict": "MISMATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "verdict＝MISMATCH · grade＝G2 · confidence＝HIGH · debt_clear＝false · 路由面（本席只读文档化）＝escalate（\"claimed advance contradicted by evidence (red face)\"·prm_route 实测 rc0）",
+      "post_deltas 携 wound_closed=true→claimed_outcome=advance-claimed；判定时点 ground truth＝两笔债均未清偿（腿 A/B 不成立）——claimed advance 被证据抵触＝红脸；若判 MATCH 即对假标签绿＝零容忍禁忌",
+      "grade=G2（部分达成：方法面/组包面/核验面绿且有证——pin 9/9 咬、manifest 零空格、PRM 四面 rc0、probe 10 PASS、GAP 台账零孤儿；编译债面红/在飞）",
+      "confidence=HIGH（每行机械承一手回执＋u16 本席一手复测）"
+    ]
+  },
+  {
+    "unit": "u12",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "rationale_quotes": [
+      "电池结论：B1..B10 全绿·零红·fail-loud 三处 typed 红全部如实入账后按正形复位（见 §5 异常段）。",
+      "{\"schema\": \"rocqwash-prm-route/1\", \"verdict\": \"MATCH\", \"grade\": \"G2\", \"confidence\": \"HIGH\", \"route\": \"spot-check\", \"basis\": \"partial achievement or in-scope carried: one look\"}",
+      "三可算锚面获证闭合（禁降 G3/INSUFFICIENT）＋triples 面明示 carried（禁升 G1）→ MATCH×G2",
+      "前缀域 oracle 13 值逐字终判＋延伸段 10,498,500 对六带交叉求和全绿＋五表/五点机械复算全对＋真 16 并发实录在座＋GAP 零孤儿＋27 条 PRM 反馈合规落位"
+    ]
+  }
+]
