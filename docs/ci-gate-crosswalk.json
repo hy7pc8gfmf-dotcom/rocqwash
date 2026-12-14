@@ -1,0 +1,404 @@
+{
+  "schema": "rocqwash-ci-gate-crosswalk/1",
+  "schema_version": 1,
+  "title": "gate1-7 → CI 知识 id 桥（七行 crosswalk ＋ workflow_prechecks annex ＋ id_registry）",
+  "owner_seat": "S07",
+  "generated": "2026-12-13",
+  "purpose": "协调系统症候→知识取用的桥面：每个 CI 闸（gate1-7）给出脚本权威路径·语义·症候词·knowledge_ids·一手锚（炉号/commit/卡行），任何 id 经 id_registry 可溯源到炉号/commit/卡行。",
+  "script_repo": "D:/ComplexAnalysis/ConstructiveWorld-Set",
+  "script_dir": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates",
+  "script_dir_evidence": {
+    "command": "ls scripts/gates/",
+    "run_in_session": true,
+    "authority_note": "本会话一手实勘 ConstructiveWorld-Set 仓 scripts/gates/：gate1_poison_guard.py / gate2_axioms_parser.py / gate3_cross_tree_diff.py / gate4_comment_guard.py / gate5_vodep_quarantine.py / gate6_statement_census.py / gate7_extract_run.py 七名逐一在册（另有 gate6_baseline.json / gate7_extract_baseline.json / poison_digest_blacklist_v2.txt / poison_digest_blacklist_v3_93.txt 数据伴件）。rocqwash 仓无 scripts/gates/（实勘不存在）。",
+    "unlisted_companions_note": "__pycache__ 为缓存目录，非闸脚本；两份 gate7_census_justification-*.json 为普查判例快照，非闸本体。"
+  },
+  "baseline_anchor": {
+    "head": "0914145",
+    "run": "49064485420",
+    "modules": 1396,
+    "verdict": "SUCCESS·attempt1 连续走完全航道·COQCHK_ALL_PASS·gate2 CLEAN·gate7 19/19 clean·gate4 FAIL=0",
+    "source": { "file": "D:/CI/CI_Set.md", "line": 1, "text": "基线=全绿正典 0914145〔run 49064485420 success·attempt1 连续走完全航道·1396 模块 COQCHK_ALL_PASS" }
+  },
+  "id_derivation_rules": {
+    "J*": "cw-ci-sop SKILL.md §6·H 全认证收官役判例（wave-1 三判例＝J01-J03）",
+    "T*": "cw-ci-sop SKILL.md §4 跨段禁忌总表编号（二十四条·L265-290）",
+    "P*": "E-CI-QEQ-ZLEVEL-REWRITE-FAMILY 卡「病型→修法对照」表行号（P13=L28·P14=L29）",
+    "W*": "E-CI-FINALCERT wave-2 新判例族编号（①→W01 … ⑧→W08·L51-58）",
+    "CC#": "构造性约束.txt 条目号（#4=L19）"
+  },
+  "id_registry": {
+    "J01": {
+      "domain": "cw-ci-sop §6·H 判例（wave-1）",
+      "title": "gate1 毒词 import 面律",
+      "furnaces": ["48748313199"],
+      "commits": ["bfdcefd"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 438, "text": "1. **gate1 毒词 import 面律**：修复席补 import 时 Lra≠Lqa 一字差——`Lra` 拖经典实数层进构造性 Set 树＝毒词" },
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 32, "text": "1. **gate1 毒词 import 面律**：`Lra`≠`Lqa` 一字差——`Lra` 拖经典实数层＝毒词，`Lqa` 方是 Q 层 `lra` 正源；零 `lra` 调用的文件也不豁免（import 词面即入屏）；born-clean 词面巡检必含 Require 面。" }
+      ]
+    },
+    "J02": {
+      "domain": "cw-ci-sop §6·H 判例（wave-1）",
+      "title": "coqchk 车道 argv 债与 -norec 换岸律（含三靶锚硬计＋裸名硬计＋豁免三测）",
+      "furnaces": ["48805461437", "48863484557", "48909423361"],
+      "commits": ["38b90d2", "88c7837"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 439, "text": "2. **coqchk 车道 argv 债与 -norec 换岸律**" },
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 439, "text": "点名豁免＋三靶锚（TARGET_AXIOMS）硬计＋裸名硬计" },
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 439, "text": "豁免类改动必须附三测（真日志 CLEAN＋注入裸名必爆＋注入三靶必爆——my_evil_tree_axiom/functional_extensionality_dep 双爆实证）才准入树" },
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 33, "text": "三靶锚（TARGET_AXIOMS）硬计＋裸名硬计，豁免类改动须附三测（真日志 CLEAN＋注入裸名必爆＋注入三靶必爆" }
+      ]
+    },
+    "J03": {
+      "domain": "cw-ci-sop §6·H 判例（wave-1）",
+      "title": "gate7 born-clean 四病型族（详卡 E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211）",
+      "furnaces": ["48764743587"],
+      "commits": ["173bbcc"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 440, "text": "3. **gate7 born-clean 四病型族**（详卡 E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md 四行表）" },
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 34, "text": "3. **gate7 born-clean 四病型族**（§6·H 判例 3 四行表承引·详卡名 E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211）" }
+      ]
+    },
+    "T20": {
+      "domain": "cw-ci-sop §4 跨段禁忌总表",
+      "title": "五字段英文标签句点形律＋注释面日期字面禁＋叙述性承认式词面禁",
+      "furnaces": [],
+      "commits": [],
+      "ci_runs": ["run#38", "run#39"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 286, "text": "五字段英文标签句点形律＋注释面日期字面禁＋叙述性承认式词面禁（v2.16 20261208 新立·Set CI run#38/#39 判例" }
+      ]
+    },
+    "T21": {
+      "domain": "cw-ci-sop §4 跨段禁忌总表",
+      "title": "新文件 `Definition … : Prop` 注记律（gate6 ch1 born-clean 零容忍）",
+      "furnaces": [],
+      "commits": [],
+      "ci_runs": ["run#40"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 287, "text": "21. **新文件 `Definition … : Prop` 注记律（v2.16 20261208 新立·Set CI run#40 gate6 判例）**：gate6 ch1＝STMT_CMDS 句内 `\\bProp\\b` 词面普查，**新增文件零容忍**（born-clean red-on-growth）" }
+      ]
+    },
+    "T24": {
+      "domain": "cw-ci-sop §4 跨段禁忌总表",
+      "title": "供给推岸前本地 DEP-PRECHECK 模拟律",
+      "furnaces": ["49014783946"],
+      "commits": ["6842d85"],
+      "sources": [
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 290, "text": "24. **供给推岸前本地 DEP-PRECHECK 模拟律（v2.18 20261213 新立·炉 49014783946 DEP-PRECHECK 毙——6842d85 三依赖件缺实证）**" }
+      ]
+    },
+    "P13": {
+      "domain": "E-CI-QEQ 病型→修法对照表行 13",
+      "title": "gate4 词面含 ISO 破折日期戳（2026-12-13 破折形）→改八位规范形 20261213",
+      "furnaces": ["49063764278"],
+      "commits": ["5e985ab", "0914145"],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "line": 28, "text": "| gate4 词面含 ISO 破折日期戳（`2026-12-13` 破折形） | 改八位规范形 20261213" }
+      ]
+    },
+    "P14": {
+      "domain": "E-CI-QEQ 病型→修法对照表行 14",
+      "title": "跨代 .vo 链接报 makes inconsistent assumptions→从 .v 源对本树重编即解",
+      "furnaces": [],
+      "commits": [],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "line": 29, "text": "| 跨代 .vo 链接报 `makes inconsistent assumptions`（判例 h2_pibind_cast 对 C0_SetOrderQ） | 供给会话 .vo 是对本树异代产物，非词面病；从 .v 源对本树重编即解，勿磨词面 |" }
+      ]
+    },
+    "W01": {
+      "domain": "FINALCERT wave-2 新判例族",
+      "title": "判例① DEP-PRECHECK 闭包预检法（正典化＝§4 禁忌 24）",
+      "furnaces": ["49014783946"],
+      "commits": ["6842d85", "9d3535c"],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 51, "text": "- **判例① DEP-PRECHECK 闭包预检法**（炉九·已正典＝cw-ci-sop v2.18 §4 禁忌 24）" },
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 444, "text": "5. **DEP-PRECHECK 闭包预检法（判例①·炉 49014783946 DEP-PRECHECK 毙——6842d85 三依赖件缺）**" },
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 444, "text": "正典化＝§4 禁忌 24。" }
+      ]
+    },
+    "W02": {
+      "domain": "FINALCERT wave-2 新判例族（专域登记）",
+      "title": "判例② 异代 .vo 律",
+      "furnaces": [],
+      "commits": [],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 52, "text": "- **判例② 异代 .vo 律**：供给会话 .vo 对本树 C0_SetOrderQ `makes inconsistent assumptions`＝异代产物" },
+        { "file": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "line": 41, "text": "2. **异代 .vo 律**：供给会话交来的 `.vo` 对本树报 `makes inconsistent assumptions over ...`" },
+        { "file": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md", "line": 45, "text": "3. **异代 .vo 律**（判例②）：预编 .vo 是编译世界产物不是源码" }
+      ]
+    },
+    "W03": {
+      "domain": "FINALCERT wave-2 新判例族",
+      "title": "判例③ ISO 破折日期戳同落禁忌 20 词面",
+      "furnaces": ["49063764278"],
+      "commits": ["5e985ab", "0914145"],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 53, "text": "- **判例③ ISO 破折日期戳同落禁忌 20 词面**（炉十一·本卡全录）" },
+        { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 445, "text": "6. **ISO 破折日期戳同落禁忌（判例③·炉 49063764278 gate4 FAIL·5e985ab 词面→0914145 肃清）**" }
+      ]
+    },
+    "W08": {
+      "domain": "FINALCERT wave-2 新判例族",
+      "title": "判例⑧ gate7 分档帽对重闭包模块过紧→显式 --timeout 900 长帽重读",
+      "furnaces": ["49064485420"],
+      "commits": [],
+      "sources": [
+        { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 58, "text": "- **判例⑧ gate7 分档帽对重闭包模块过紧→显式长帽重读**：分档正形 240s（≤50 名）/600s（>50 名）" },
+        { "file": "D:/CI/CI_Set.md", "line": 44, "text": "分档帽 240s 对重闭包模块过紧→**`--timeout 900` 显式长帽重读**为重闭包件正形（一手锚：正典炉 run 49064485420·gate7 19/19 clean）" }
+      ]
+    },
+    "构造性约束#4": {
+      "domain": "构造性约束.txt 条目 #4",
+      "title": "NO Prop leakage: statement faces carried by Set/Type; zero new statement-level Prop declarations",
+      "furnaces": [],
+      "commits": [],
+      "sources": [
+        { "file": "D:/ComplexAnalysis/attn/10-任务包-外发/外发任务包-祖光照-ZT17-收口冲刺滚动波-20261210/00-正本必读/构造性约束.txt", "line": 19, "text": "4. NO Prop leakage: statement faces carried by Set/Type; zero new statement-level Prop declarations (proof-internal Prop logic of a Type-statement is acceptable)." }
+      ]
+    }
+  },
+  "gates": [
+    {
+      "gate": "gate1",
+      "title": "毒闸（源面毒 token grep 守卫）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate1_poison_guard.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate1_poison_guard.py",
+      "script_docstring_quote": { "line": 4, "text": "闸① 毒 token grep 守卫（AX-GUARD 20260925）" },
+      "semantics": "源面 Require 行词面守卫：剥注释（嵌套感知·行号守恒）＋Require 行锚定（含 From Stdlib 句式）＋全名 token＋\\b 词边界＋大小写敏感；零白名单形（任何命中直接 exit 1·无台账无豁免面）——拦 Lra/Reals/ClassicalDedekindReals/FunctionalExtensionality 等公理载体 token 进构造性 Set 树。",
+      "exit_codes": "0=无命中（数据面·命中为零也是数据）/1=命中硬红（fail-loud·禁静默降级）/2=树不存在",
+      "symptoms": ["gate1 HIT", "毒词 Lra", "Lra≠Lqa", "经典实数层", "import 面毒 token", "Require 行带毒", "born-clean 词面巡检 Require 面"],
+      "knowledge_ids": ["J01", "T20"],
+      "contract_mapping": "gate1→J01+T20 Require 面",
+      "knowledge_roles": {
+        "J01": "主判例：gate1 毒词 import 面律——零 lra 调用的文件也不豁免（import 词面即入屏）；born-clean 词面巡检必含 Require 面（J01 原文）",
+        "T20": "词面禁忌族槽位（§4 禁忌 20＝词面禁字总表成员）；本 crosswalk 照录契约映射不改判"
+      },
+      "anchors": {
+        "furnaces": ["48748313199"],
+        "commits": ["bfdcefd"],
+        "hit_site": "pn2_champernowne :26（import 面 Lra）",
+        "sources": [
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 23, "text": "| ① | 48748313199 | gate1 HIT·毒词 `Lra`（拖经典实数层进构造性 Set 树·pn2_champernowne :26） | `bfdcefd` |" },
+          { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 438, "text": "1. **gate1 毒词 import 面律**：修复席补 import 时 Lra≠Lqa 一字差——`Lra` 拖经典实数层进构造性 Set 树＝毒词" }
+        ]
+      },
+      "notes": "硬闸红保持铁律（§4 禁忌 12）适用：exit1 咬合期禁降级黄档换绿。"
+    },
+    {
+      "gate": "gate2",
+      "title": "公理哨（coqchk -o 日志 Axioms 段块状态机解析）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate2_axioms_parser.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate2_axioms_parser.py",
+      "script_docstring_quote": { "line": 4, "text": "闸② CI「Axioms 段=0」哨兵：coqchk 日志块状态机解析器（AX-GUARD 20260925）" },
+      "semantics": "对 coqchk（-o）日志做块状态机解析（只有处于 `Axioms:` 段内部的行才可能被判为公理·裸词 grep 结构性不可能假匹配）；-norec 车道契约（20261212 判例）下逐条 entry 分类：点路径＝std-surface 豁免类（结构性产物非树上公理）·TARGET_AXIOMS 三靶全名硬计·树名裸名硬计。",
+      "exit_codes": "0=CLEAN（bare_count=0 且 target_hits=0 且日志完整）/1=DIRTY（bare_count>0 或 target_hits>0）/2=NO_AXIOMS_SECTION（fail-loud 不可判）/3=LOG_INCOMPLETE（尾行缺失）",
+      "symptoms": ["gate2 DIRTY", "* Axioms: 段点名", "std-surface 260 点名", "NO_AXIOMS_SECTION", "LOG_INCOMPLETE", "TARGET_AXIOMS 命中", "树名裸名公理", "inconsistent assumptions 以外的公理现形"],
+      "knowledge_ids": ["J02"],
+      "contract_mapping": "gate2（公理哨）→J02+canon 三靶锚三测",
+      "canon_tests": {
+        "name": "三靶锚三测（双负测纪律·豁免类改动无三测不入树）",
+        "vectors": [
+          "真日志 CLEAN 判定（正例）",
+          "注入裸名 my_evil_tree_axiom 必爆（负测一）",
+          "注入三靶 functional_extensionality_dep 必爆（负测二）"
+        ],
+        "source_quote": { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 439, "text": "豁免类改动必须附三测（真日志 CLEAN＋注入裸名必爆＋注入三靶必爆——my_evil_tree_axiom/functional_extensionality_dep 双爆实证）才准入树" }
+      },
+      "anchors": {
+        "furnaces": ["48805461437", "48863484557", "48909423361", "49064485420"],
+        "commits": ["38b90d2", "88c7837", "0914145"],
+        "sources": [
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 28, "text": "| ⑥ | 48863484557 | gate2 DIRTY 260 std-surface 点名（-norec 换岸认证面副作用·stdlib 实检转 admit 后 CONTEXT SUMMARY `* Axioms:` 段 260 点名） | `88c7837` |" },
+          { "file": "D:/CI/CI_Set.md", "line": 43, "text": "点名豁免＋三靶锚（TARGET_AXIOMS）硬计＋裸名硬计" },
+          { "file": "D:/CI/CI_Set.md", "line": 42, "text": "一手锚：炉号 48805461437/48863484557（DIRTY 260）/48909423361（校准后 SUCCESS）" }
+        ]
+      },
+      "notes": "消费 coqchk 车道日志（-norec 换岸后）；std-surface 校准随炉现役（CI_Set.md L43 现役注二）。正典复验＝run 49064485420（0914145）gate2 CLEAN。"
+    },
+    {
+      "gate": "gate3",
+      "title": "跨树毒 token diff＋壳模块集隶属检查",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate3_cross_tree_diff.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate3_cross_tree_diff.py",
+      "script_docstring_quote": { "line": 4, "text": "闸③ 跨树毒 token diff ＋ 壳模块集隶属检查扩条（AX-GUARD 20260925 ＋ R130 乙案扩条草案 20260926）" },
+      "semantics": "逐模块比对两树剥注释后的 Require 行集合：[SINGLE-TREE-POISON] 一树带毒另一树无→exit 1；[REQUIRE-DRIFT] 两树 Require 不等但均无毒→exit 0 仅登记；扩条隶属检查（非两树比对·对称复活各自咬合）：[RESURRECT-MODULE]/[RESURRECT-REQUIRE] 壳文件/依赖行面复活→exit 1。",
+      "exit_codes": "0=无单树毒分歧且无壳复活隶属命中/1=存在单树毒分歧或壳复活隶属命中（硬红）/2=树路径无效",
+      "symptoms": ["SINGLE-TREE-POISON", "REQUIRE-DRIFT", "RESURRECT-MODULE", "RESURRECT-REQUIRE", "对称复活"],
+      "knowledge_ids": [],
+      "knowledge_slot_status": "未铸待补",
+      "contract_mapping": "gate3（跨树差异）→专域判例未铸·id 槽位留空待补——不许编造",
+      "knowledge_roles": {},
+      "anchors": {
+        "furnaces": [],
+        "commits": [],
+        "sources": [
+          { "file": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate3_cross_tree_diff.py", "line": 4, "text": "闸③ 跨树毒 token diff ＋ 壳模块集隶属检查扩条（AX-GUARD 20260925 ＋ R130 乙案扩条草案 20260926）" }
+        ]
+      },
+      "notes": "三卡（QEQ/FINALCERT/DEPPRECHECK）＋cw-ci-sop §6·H 无 gate3 专域判例——knowledge_ids 留空即契约面本身，候专域判例铸卡后回填；本行语义仅以本仓 docstring 为准，不虚构历史锚。"
+    },
+    {
+      "gate": "gate4",
+      "title": "注释闸（头注五字段机检＋词面族谱三域＋判定原则）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate4_comment_guard.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate4_comment_guard.py",
+      "script_docstring_quote": { "line": 4, "text": "闸④ 头注五字段机检守卫 · 扩展版 v2.1（GATE4-EXT 20260925" },
+      "semantics": "头注五字段机检（英文标签句点形 `Mission\\s*\\.`——冒号形整段不识别计缺字段硬红）＋禁词 65 词面＋承认式英文词面＋三类禁写＋日期戳禁形（八位 `20\\d{6}`＋ISO 破折形 `2026-12-13` 同落 20 词面）＋三域覆盖（头注/证明体内/子结构头注）＋判定原则模式（--principle 默认开·review 级 exit 2 不硬红）。",
+      "exit_codes": "0=PASS/1=FAIL 词面命中/2=review 级（判定原则启发式命中·人工复核清单）",
+      "symptoms": ["gate4 FAIL", "词面 FAIL=N", "五字段冒号形 Mission:", "缺字段硬红", "20\\d{6} 八位日期戳 HIT", "ISO 破折日期 2026-12-13 HIT", "承认式 Admitted 词面", "禁词命中"],
+      "knowledge_ids": ["T20", "P13", "W03"],
+      "contract_mapping": "gate4（注释闸）→T20+P13+W03",
+      "knowledge_roles": {
+        "T20": "§4 禁忌 20＝五字段英文标签句点形律＋注释面日期字面禁（20\\d{6} 八位形）＋叙述性承认式词面禁——gate4 词面族的禁忌正源",
+        "P13": "QEQ 病型行 13＝gate4 词面含 ISO 破折日期戳→改八位规范形 20261213",
+        "W03": "wave-2 判例③＝ISO 破折日期戳同落禁忌 20 词面（炉 49063764278 FAIL→0914145 肃清）"
+      },
+      "anchors": {
+        "furnaces": ["48751981715", "49063764278"],
+        "commits": ["896aa0b", "0914145"],
+        "hit_site": "C0_EquidistNormal :631/:647/:686（ISO 三 HIT）",
+        "sources": [
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 24, "text": "| ② | 48751981715 | gate4 词面 FAIL=4（4 件） | `896aa0b` |" },
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 47, "text": "| 十一 | 49063764278 | gate4 ISO 日期戳 FAIL（`2026-12-13` 破折形×3·判例③） | `0914145` |" },
+          { "file": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "line": 28, "text": "| gate4 词面含 ISO 破折日期戳（`2026-12-13` 破折形） | 改八位规范形 20261213" },
+          { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 445, "text": "6. **ISO 破折日期戳同落禁忌（判例③·炉 49063764278 gate4 FAIL·5e985ab 词面→0914145 肃清）**" }
+        ]
+      },
+      "notes": "正典复验＝run 49064485420（0914145）gate4 FAIL=0。"
+    },
+    {
+      "gate": "gate5",
+      "title": "vo 检疫（.vo/.vos/.vok 二进制依赖层检疫）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate5_vodep_quarantine.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate5_vodep_quarantine.py",
+      "script_docstring_quote": { "line": 4, "text": "闸⑤ .vo/.vos/.vok 二进制依赖层检疫（GATE-VOQ 20260926）" },
+      "semantics": "gate1 源面扫不到的半径＝休眠毒代二进制：解压感知扫描（raw＋gzip 流 \\x1f\\x8b＋zlib 流 \\x78\\x9c 逐 blob）＋token 五族硬/软分层（硬四族 Lra/Reals/ClassicalDedekindReals/FunctionalExtensionality 命中即红·软一族 Psatz 记录不红）＋毒 digest 黑名单 md5 对账（改名投毒 name_mismatch=true 亮出）＋平台对照组 SELF-HIT fail-loud（零命中在无对照自检时不可信）。",
+      "exit_codes": "0=扫全＋对照过＋零命中三件齐/1=命中/2=无可扫面·树无效·对照失效·黑名单空·扫描出错（fail-loud）",
+      "symptoms": ["vo 检疫命中", "休眠毒代二进制", "SELF-HIT 失败", "毒 digest 黑名单命中", "name_mismatch=true", "跨代 .vo 混本树缓存", "makes inconsistent assumptions（.vo 装载面）"],
+      "knowledge_ids": ["P14", "W02"],
+      "contract_mapping": "gate5（vo 检疫）→P14+W02",
+      "knowledge_roles": {
+        "P14": "QEQ 病型行 14＝跨代 .vo 链接报 makes inconsistent assumptions→非词面病·从 .v 源对本树重编即解",
+        "W02": "wave-2 判例②＝异代 .vo 律（专域登记）——预编 .vo 是编译世界产物·禁外来 .vo 混本树缓存"
+      },
+      "anchors": {
+        "furnaces": [],
+        "commits": [],
+        "sources": [
+          { "file": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "line": 29, "text": "| 跨代 .vo 链接报 `makes inconsistent assumptions`（判例 h2_pibind_cast 对 C0_SetOrderQ） | 供给会话 .vo 是对本树异代产物，非词面病；从 .v 源对本树重编即解，勿磨词面 |" },
+          { "file": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md", "line": 45, "text": "3. **异代 .vo 律**（判例②）：预编 .vo 是编译世界产物不是源码" },
+          { "file": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate5_vodep_quarantine.py", "line": 4, "text": "闸⑤ .vo/.vos/.vok 二进制依赖层检疫（GATE-VOQ 20260926）" }
+        ]
+      },
+      "notes": "异代 .vo 病（P14/W02）与 vo 二进制检疫（本闸）同属 .vo 携带面病族——.vo 病处置一律从 .v 对本树重编·禁磨词面（QEQ L29 修法列原文）。"
+    },
+    {
+      "gate": "gate6",
+      "title": "语句普查（Prop-leakage 词面普查 ch1 语句面/ch2 字段与 Section 面/ch3 全局假设面·基线 0/0/0）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate6_statement_census.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate6_statement_census.py",
+      "script_docstring_quote": { "line": 3, "text": "gate6_statement_census.py -- Prop-leakage word-face census (channels 1+2)." },
+      "semantics": "红线律 II（Path A）机械化预筛：ch1 语句面（Theorem/Lemma/Definition/Fixpoint 等句内 \\bProp\\b）＋ch2 字段与 Section 面（Record/Class/Inductive 字段·Context/Variable/Hypothesis）＋ch3 全局假设面（Axiom/Parameter）；census（默认）只报 exit 0；--gate --baseline 回归闸＝逐文件/逐通道计数超基线或基线外新文件命中即红（born-clean：新文件零容忍·存量冻结只红增量·R15 法：stock is frozen, never retroactive）。",
+      "exit_codes": "0=clean / report-only / 1=gate regression / 2=usage or IO error",
+      "symptoms": [": Prop 注记（新文件 born-clean 红）", "语句面 Prop 词面", "普查基线回归红", "born-clean red-on-growth", "0/0/0 基线", "新增文件带显式 : Prop"],
+      "knowledge_ids": ["构造性约束#4", "T21"],
+      "contract_mapping": "gate6（语句普查 0/0/0）→构造性约束#4+T21",
+      "knowledge_roles": {
+        "构造性约束#4": "红线正源：NO Prop leakage——statement faces carried by Set/Type; zero new statement-level Prop declarations（构造性约束.txt L19）",
+        "T21": "§4 禁忌 21＝新文件 `Definition … : Prop` 注记律——gate6 ch1 born-clean 零容忍·正形＝去注记让 Coq 从命题体推断同一类型（run#40 三件判例）"
+      },
+      "anchors": {
+        "furnaces": [],
+        "commits": [],
+        "ci_runs": ["run#40"],
+        "sources": [
+          { "file": "D:/ComplexAnalysis/attn/10-任务包-外发/外发任务包-祖光照-ZT17-收口冲刺滚动波-20261210/00-正本必读/构造性约束.txt", "line": 19, "text": "4. NO Prop leakage: statement faces carried by Set/Type; zero new statement-level Prop declarations (proof-internal Prop logic of a Type-statement is acceptable)." },
+          { "file": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "line": 287, "text": "21. **新文件 `Definition … : Prop` 注记律（v2.16 20261208 新立·Set CI run#40 gate6 判例）**：gate6 ch1＝STMT_CMDS 句内 `\\bProp\\b` 词面普查，**新增文件零容忍**（born-clean red-on-growth）" },
+          { "file": "D:/CI/CI_Set.md", "line": 4, "text": "`gate6` 语句+字段 Prop 普查基线 0/0/0 与 `gate7` 双面 `Obj.magic` 提取执行双闸现役" }
+        ]
+      },
+      "notes": "词面扫描只是 PRE-SCREEN——语义终审＝提取差分（gate7）（gate6 docstring 原文）。Set 仓基线 0/0/0 现役（CI_Set.md L4 仓域边界声明）。"
+    },
+    {
+      "gate": "gate7",
+      "title": "提取执行（red-line law IV 4a/4b·Obj.magic 双面计数＋语句名在差分）",
+      "script": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/gate7_extract_run.py",
+      "script_repo": "ConstructiveWorld-Set",
+      "script_name": "gate7_extract_run.py",
+      "script_docstring_quote": { "line": 3, "text": "gate7_extract_run.py -- extraction-execution gate (red-line law IV, 4a/4b)." },
+      "semantics": "extractable is NOT enough——对 order.txt 每个带顶层 informative 语句名模块发射单条 `Separate Extraction` 驱动（单命令律）→对建树编译→.ml/.mli 双面记账：Obj.magic 计数（律：=0·存量债走 baseline）＋语句名在差分（缺失＝ERASURE CANDIDATES 词面代理·三源读法人工复核）；--gate 基线回归 born-clean（新模块 magic>0 或缺名即红）；分档帽 240s（≤50 名）/600s（>50 名）·重闭包件显式 --timeout 900 长帽重读。",
+      "exit_codes": "0=clean / report-only / 1=gate regression / 2=usage/IO error",
+      "symptoms": ["Obj.magic>0", "born-clean 件带 magic", "ERASURE CANDIDATES", "145 Obj.magic＋1 missing", "分档帽 240s 过紧误红", "driver rc 0→nonzero 回归", "外引理 coerce/证词 coerce/Prop 面缺名/类型首 match"],
+      "knowledge_ids": ["J03", "W08"],
+      "contract_mapping": "gate7（提取执行）→J03+W08",
+      "knowledge_roles": {
+        "J03": "主判例：gate7 born-clean 四病型族——外引理 coerce 型/证词整体 coerce 型/Prop 面缺名型/类型首 match 面（详卡 E-CI-QEQ 四行表）",
+        "W08": "wave-2 判例⑧＝分档帽对重闭包模块过紧→显式 --timeout 900 长帽重读（脚本 docstring：explicit --timeout honored verbatim）"
+      },
+      "anchors": {
+        "furnaces": ["48764743587", "49064485420"],
+        "commits": ["173bbcc"],
+        "sources": [
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 26, "text": "| ④ | 48764743587 | gate7 born-clean 8 件（145 Obj.magic＋1 missing→0/0） | `173bbcc` |" },
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 34, "text": "3. **gate7 born-clean 四病型族**（§6·H 判例 3 四行表承引·详卡名 E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211）" },
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 58, "text": "- **判例⑧ gate7 分档帽对重闭包模块过紧→显式长帽重读**：分档正形 240s（≤50 名）/600s（>50 名）" },
+          { "file": "D:/CI/CI_Set.md", "line": 44, "text": "gate7 born-clean 四病型＝外引理 coerce／证词 coerce／Prop 面缺名 reface／类型首 match 换岸" }
+        ]
+      },
+      "notes": "正典复验＝run 49064485420（0914145）gate7 19/19 clean。红判口径：born-clean 唯一红判＝基线回归·驱动失败不计红（cw-ci-sop v2.14 文末增补块 L5）。"
+    }
+  ],
+  "workflow_prechecks": [
+    {
+      "precheck": "S4",
+      "name": "新件定向提取扫雷（PR preflight 第 4 屏）",
+      "is_gate": false,
+      "non_gate_note": "明确标注非 gate——S4 属 PR preflight 筛四屏（CI_Set.md 三、gate/preflight 体系 S1-S4·PR 分钟级），不在 gate1-7 序列；行注·DEP-PRECHECK 闭包预检法所指的 CI 航道 DEP-PRECHECK（coqdep 全树依赖预检）是工作流 step，同样非 gate。本 annex 行是 crosswalk 对非 gate 预检面的显式收口，禁与 gate1-7 七行混排。",
+      "semantics": "gate7 官方驱动限定新件（闭包帽 25·超帽 fail-open）＋行注·DEP-PRECHECK 闭包预检法（20261212-13 wave-2 增）：供给推岸前必走递归闭包走查（python glob+正则·源优先序 Main仓Live>落岸准备区>zt回传沙箱）——漏依赖件本体 coqdep 第一步即毙（carriers 链 7 层深·全闭包 19 件落岸方放行）。",
+      "symptoms": ["DEP-PRECHECK 毙", "coqdep 第一步即毙", "module-not-found", "MISSING-DEP", "漏推依赖件本体", "白烧一炉"],
+      "knowledge_ids": ["W01", "T24"],
+      "contract_mapping": "annex S4 DEP-PRECHECK 行→W01/T24（明确标注非 gate）",
+      "anchors": {
+        "furnaces": ["49014783946"],
+        "commits": ["6842d85", "9d3535c"],
+        "sources": [
+          { "file": "D:/CI/CI_Set.md", "line": 39, "text": "行注·DEP-PRECHECK 闭包预检法（20261212-13 wave-2 增）" },
+          { "file": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "line": 45, "text": "| 九 | 49014783946 | DEP-PRECHECK 毙（6842d85 三依赖件缺·coqdep 预检第一步即毙·判例①） | `9d3535c` |" },
+          { "file": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md", "line": 29, "text": "- **炉 49014783946**（head 6842d85）：**DEP-PRECHECK 毙**" },
+          { "file": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md", "line": 43, "text": "1. **推前本地 DEP-PRECHECK 模拟律**（正典化＝cw-ci-sop v2.18 §4 禁忌 24）" }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    { "path": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "contribution": "P 系 id（病型→修法对照表 L16-29）＋gate4/gate5 病型行与修法", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md", "contribution": "J 系 id（五关判例 L31-36）＋七炉谱锚（L19-29）＋wave-2 炉谱与判例族（L40-60）", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md", "contribution": "DEP-PRECHECK 正形五律（L42-47）＋annex S4 行锚", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "contribution": "§4 跨段禁忌总表（T 系·L265-290）＋§6·H 全认证收官役判例（J/W 系·L435-447）·v2.18", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "D:/CI/CI_Set.md", "contribution": "基线锚（L1）＋仓域边界 0/0/0（L4）＋gate/preflight 体系表（L39-40）＋现役注一二三（L42-44）", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "D:/ComplexAnalysis/attn/10-任务包-外发/外发任务包-祖光照-ZT17-收口冲刺滚动波-20261210/00-正本必读/构造性约束.txt", "contribution": "#4 NO Prop leakage（L19）——gate6 红线正源", "usage": "只读引用·不入典拷贝正文" },
+    { "path": "D:/ComplexAnalysis/ConstructiveWorld-Set/scripts/gates/", "contribution": "七闸脚本权威路径与 docstring 语义（一手实勘）", "usage": "只读引用·禁改仓库 gate 脚本" }
+  ],
+  "selftest": {
+    "mode": "structural＋verbatim-anchors（本会话 python -I 实跑）",
+    "frozen_vectors": [
+      "V1 schema == rocqwash-ci-gate-crosswalk/1",
+      "V2 gates 恰 7 行·gate 字段顺序 == gate1..gate7",
+      "V3 七行 script_name 逐一 == ls scripts/gates/ 实证名单（gate1_poison_guard.py/gate2_axioms_parser.py/gate3_cross_tree_diff.py/gate4_comment_guard.py/gate5_vodep_quarantine.py/gate6_statement_census.py/gate7_extract_run.py）",
+      "V4 gate3.knowledge_ids == [] 且 knowledge_slot_status == 未铸待补（不编造）",
+      "V5 workflow_prechecks 恰 1 行且 is_gate == false 且 knowledge_ids == [W01, T24]",
+      "V6 全部 knowledge_ids ∈ id_registry 键集",
+      "V7 全部 anchors.sources ＋ id_registry.sources ＋ script_docstring_quote ＋ canon_tests.source_quote ＋ baseline_anchor.source 逐条（file,line,text）实读命中——text 为该行逐字子串"
+    ],
+    "expected": "PASS",
+    "known_gap": "gate3 专域判例未铸（knowledge_ids 留空·契约面）——候铸卡回填，禁编造。"
+  }
+}

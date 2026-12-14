@@ -7,6 +7,17 @@ v35-v39 五波要点）。逐轮细账以 [`更新账.md`](更新账.md) 各段�
 
 ## [Unreleased]
 
+### v41 — CI 知识正典外部锚点融合（2026-12-14·基线 0914145 / run 49064485420）
+
+**Added**
+
+- `docs/ci-knowledge/ci-knowledge.json` — 将 `docs/ci-knowledge/ci-knowledge-ext.json` 全部 56 条外部权威锚知识按五类映射融合入正典（schema `rocqwash-ci-knowledge/1`，既有 47 项逐字不动，`total_items` 47→103：`pathology` 16→23［`CI-K-P17`..`CI-K-P23` 7 条］、`precedents` 15→42［`CI-K-J06`..`CI-K-J15` 10 条＋`CI-K-W11`..`CI-K-W27` 17 条］、`taboos` 10→14［`CI-K-T25`..`CI-K-T28` 4 条］、`calibration_canon` 6→24［`CI-K-C07`..`CI-K-C24` 18 条］）；全部 `ext:{url,quote}` 依合法位安放于 `anchors.refs`（URL 串置首）与 `refs`，日期锚统一八位形（`20261213`/`20261214`），内部交叉引用重映至新正典 ID 并补登 `sources` 源行。
+- `docs/ci-knowledge/anchor-ledger.jsonl` — 尾追 56 行 `kind="ext_url"` 锚账行（`CI-K-EXTURL-01`..`CI-K-EXTURL-56`，L29-84，既有 L1-28 不动），双面证成全部外链 URL、quote、对应正典 ID、日期与 commit 锚（含 `35038f8`/`af46441`/`6fe2052`/`dd2261a`/`bfdcefd`/`0914145`）。
+
+**Verified**
+
+- `tools/ci_knowledge_validate.py` — 单面与四面联合入树闸（`--knowledge`＋`--crosswalk docs/ci-gate-crosswalk.json`＋`--anchor-ledger docs/ci-knowledge/anchor-ledger.jsonl`）均通过：`items=103 red=0 warn=0 ok=true`（EXIT 0）；`--selftest` 12 向量全绿（EXIT 0）。
+
 ### v35 — CI 诊断工具链波（2026-11-11·acf9fe6）
 
 **Added**
