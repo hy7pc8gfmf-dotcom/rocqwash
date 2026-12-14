@@ -1,0 +1,49 @@
+{
+ "seat": "R1-ledger-e7sem",
+ "wave": "fullrepair-20261213",
+ "files_owned": [
+  "D:/ComplexAnalysis/rocqwash/engine/plugins/task_ledger.py"
+ ],
+ "owned_files_md5_post": {
+  "engine/plugins/task_ledger.py": "ed596f8f3987a724100581753712e226"
+ },
+ "fixed": [
+  "task_ledger.py:344-382旧码 [判读①·实码真实语义·probe实证] 修复前跑 python -I D:/ComplexAnalysis/attn/probe_e7_twin.py 白盒 stale-reader（v16 同法扩到 minted 路径）实证：append_minted 重试循环对任意 RC_CONFLICT 都重试（append_row 两条 rc4 路径 axis=id-conflict :293-298 与 axis=id-conflict-midwrite :334-342 不区分）；且 twin 落盘后第二次 attempt 必被 fingerprint seen-set 拦截——twin row 携带败者自身 fingerprint，重试在 fp dedup 处 rc0 duplicate-skip 指回 twin 的歧义 id（probe B 实录: rc0 'duplicate-skip task_id=TL-20261213-0001 axis=fingerprint'、reads=5 即两次 attempt、tid=歧义 id 且其首行 seen 行是对家任务 g-rival）。即实码既非 docstring/E7.json 所称『不重试→rc4 loud·row_id None』（probe 证伪 rc==RC_CONFLICT=False、axis token=False），也不产生干净重铸——吞掉 loud rc4 并把调用者指到解析为对家任务的 id，违背本面自有不变量（:322-325 'reported loud ... never silent'、:256-260 'never silently dropped'）",
+  "task_ledger.py:113 [修复A·轴常量] 新增 AXIS_MIDWRITE=\"id-conflict-midwrite\"；append_row twin 分支消息 :334-342 改用常量（消息面 axis token 单一出处，v16/v17 以字面量独立钉契约）",
+  "task_ledger.py:387-393 [修复B·minted twin 不重试] append_minted 循环加轴判别：rc==RC_CONFLICT 且消息含 axis=id-conflict-midwrite → 原样 rc4 即返（row_id None），不再重铸；bounded retry 从此只覆盖 pre-check 轴——v15 铸号竞态重试语义不动（probe C 复跑 rc0 -0002 未变，battery v15 PASS）",
+  "task_ledger.py:359-369 [修复C·docstring 对齐实码] append_minted docstring midwrite twin 段改为：NOT retried + 理由落在本面实测机制（重铸清不掉 append-only 歧义对；twin row 带自身 fingerprint 会被 seen-set 先拦、rc0 指回歧义 id 反而糊掉分叉）——文档面与修复后实码逐句一致（probe B 修复后: rc4 axis=id-conflict-midwrite tid=None reads=3 全中申报）",
+  "task_ledger.py:340 [修复D·twin rc4 消息尾语诚实化] 旧尾语 're-append with a fresh explicit task_id' 经 probe 证伪（等价面即 attempt2：fp dedup 指回 twin row 而非新 id），改为 'the ambiguous pair needs operator attention, since a like-for-like re-append dedupes onto the twin row rather than a fresh id'",
+  "task_ledger.py:744-791 [修复E·补自测向量 v17] 白盒 stale-reader（globals() 存取 read_ledger、try/finally 还原，前两读空账=mint 视图+pre-check 均陈旧、第三读真账）：断言 rc4 axis=id-conflict-midwrite、row_id None、reads==3（单 attempt 未重试）、盘面恰 2 行/1 id/2 fingerprint（歧义对保留给人工介入）、无第三行写入；selftest 16/16→17/17"
+ ],
+ "deferred": [
+  {
+   "what": "twin rc4 后的干净恢复路径：fingerprint seen-set 使败者内容被 twin row 永久遮蔽（同内容显式新 id 重附也 duplicate-skip 指回歧义 id）；要让新 id 重附真正落盘需对『被遮蔽 twin row』豁免 fp dedup——会动 v13 幂等重放契约",
+   "why": "本席受权唯 task_ledger.py 且本单边界是申报-实码相抵；豁免遮蔽行属语义扩张（需先定义 shadowedness 判据），现已在 twin rc4 消息（修复D）与 docstring（修复C）如实命名该行为、不静默——是否扩语义留下一席定夺"
+  },
+  {
+   "what": "E7.json fixed[2] 文本（『midwrite twin 不重试…』）与实码的相抵已由本席在实码侧闭环，E7.json 不需改（邻座回执禁动）",
+   "why": "判定走『实码更不安全→改码』分支而非『改文档面』分支，docstring 申报语义本来就是最安全方向，故对账落在实码侧；E7.json 作为历史判词保持原样"
+  }
+ ],
+ "battery": [
+  {
+   "cmd": "python -I engine/plugins/task_ledger.py selftest  (cwd=D:/ComplexAnalysis/rocqwash; 输出 SELFTEST 17/17 vectors pass, 含新 v17 minted mid-write twin fails loud and is not retried)",
+   "rc": 0
+  },
+  {
+   "cmd": "python -I engine/selftest/battery.py  (cwd=D:/ComplexAnalysis/rocqwash; 输出 BATTERY 13/13 vectors pass battery rwf_selftest_battery/1.2.0, 含 b12 五插件冒烟: task_ledger 17/17 / task_intake 18/18 / ask_transform 15/15 / prm_close PASS / registry 9/9)",
+   "rc": 0
+  },
+  {
+   "cmd": "python -I D:/ComplexAnalysis/attn/probe_e7_twin.py  (修复前跑: 实证 j7 相抵——append_minted twin rc0 'duplicate-skip axis=fingerprint' 指歧义 id、reads=5; 修复后复跑: rc4 axis=id-conflict-midwrite tid=None reads=3, scenario C pre-check 重试 rc0 -0002 未变)",
+   "rc": 0
+  }
+ ],
+ "blockers": [],
+ "notes": [
+  "j7 残项判定：E7.json fixed[2] 申报（midwrite twin 不重试→rc4 loud·人工介入）与实码方向相抵属实——但被证伪的既有 docstring 也有 receipt 申报面；二选一取『改码+补向量』：实码端到端行为（吞 rc4、把调用者 rc0 指到解析为对家任务的歧义 id）比申报语义更不安全，申报方向（rc4 loud、盘面歧义对保留、人工介入）才是最安全语义",
+  "probe 脚本置 D:/ComplexAnalysis/attn/（rocqwash 之外），python -I 运行；自测向量沿用 v16 的 globals() 白盒法，闭环后 probe 场景 B/C 双复跑留痕",
+  "零 commit/push；唯改 engine/plugins/task_ledger.py 一件（五处 Edit 全在该文件），邻居零触碰；rc 契约面零变更（rc0/rc4 语义仅 twin 轴从『被吞』变『loud 透传』，_cmd_append/intake 面自然受益）"
+ ],
+ "receipt": "D:/ComplexAnalysis/rocqwash/docs/fullrepair-20261213/receipts/R1.json"
+}
