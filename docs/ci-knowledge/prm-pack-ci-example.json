@@ -1,0 +1,159 @@
+{
+  "chain": {
+    "chain_id": "upg_16",
+    "chain_type": "ci-knowledge-query-feedback",
+    "step_no": 1,
+    "round": 1,
+    "step_id": "upg_16-prm-pack-seed",
+    "step_kind": "seed-pack"
+  },
+  "post_deltas": [
+    {
+      "facet": "种子包铸造（判例⑩ PRM 嵌入范式落地件·FINALCERT L60）",
+      "detail": "本件＝CI 知识查询质量回灌 pack spec 范例——rocqwash-prm-pack/1 全形（SPEC_TOP_KEYS 八键齐：chain/post_deltas/action/pre_state/evidence/evidence_md5/resolve/emit_paths）·tools/prm_pack.py --spec 直吃 rc0 实证（本会话）·pre_state 携 7 条查询-QA 步骤样本（QA-01..QA-07·正类 6＋负类 1）·symptom/query/expect/label 四段正形·查询轴对齐查询面冻结词表（--phase PH00-PH05·--gate gate1-7；canon 宽轴 DEP-PRECHECK/BUILD/CERT 样本走 --phase＋症候词）"
+    },
+    {
+      "facet": "labels 正形（python 断言非中文 grep）",
+      "detail": "七条 label 均为 JSON 布尔（score 面 _norm_label 词表形 true/false）·每条带 label_assert 单行 python -I 断言·本会话逐条执行全 rc0 实证（判例⑩ FINALCERT L60 律：机械标签用 python 断言非中文 grep）·负样本 QA-07（Lra≠Lqa 一字差毒词律·canon CI-K-J01）label=false——供 R-PRM-CI 校准轮 false_green 探针（score 面 false_green=verdict MATCH ∧ label false）"
+    },
+    {
+      "facet": "evidence 逐字引文＋md5 pin 咬合",
+      "detail": "15 条 evidence 全带一手锚（炉号/commit/卡行）·±3 窗逐字核验 rc0·evidence_md5 钉仓内知识正典 ci-knowledge.json（md5 25d3fee971d4a1fcfa9161e81a06b27b）——只读卡源（D:/CI/cards）走逐字引文窗不钉 pin（卡面增补不红本件·引用即锚）·emit_paths 改名出包·resolve 逻辑名短名不漏本地路径（盲判包零本地路径零 resolve 泄漏·pack 契约原文 blindness contract）"
+    },
+    {
+      "facet": "R-PRM-CI 校准数据支撑与双用契约",
+      "detail": "样本 expect 字段（id/section/gate/phase/card_line）与 score 面 rows{verdict,grade,label,route} 语义对接（label=机械真值·verdict=盲判产出·route=ci-knowledge-query 预填）——本件双用：①--spec 直吃为范例；②盲判轮构造判包时必须剥除 samples[].label 值（只留 symptom/query/expect·判毕以 label_assert 复算真值进 score）；e2e 形状缝如实登记：查询面 load_entries 需 entries 数组形而 canon 为分区形（本会话 --symptom 探针 rc9『knowledge: top level object has no entries array』实证）——种子 label 断言直咬 canon 文件字段不依赖查询面 e2e·e2e 转活候面库形状对齐（席间事·只登记不代修）"
+    }
+  ],
+  "action": "ci-knowledge-query-qa",
+  "pre_state": {
+    "note": "查询-QA 种子样本面（判例⑩ PRM 嵌入范式：pack→盲判→route→score→ledger 全链的数据底座）——labels 为本会话 python -I 断言逐条 rc0 存底的机械真值；盲判轮只准 Read 证据包·判毕以 label_assert 复算真值，禁以中文 grep 代机械断言",
+    "baseline": {
+      "head": "0914145",
+      "furnace_run": "49064485420",
+      "attempt": "attempt1 连续走完全航道 SUCCESS",
+      "modules": 1396,
+      "coqchk": "COQCHK_ALL_PASS",
+      "commit_chain": ["814349d", "6842d85", "9d3535c", "5e985ab", "0914145"],
+      "anchor": "D:/CI/CI_Set.md:1（20261213 更新·v1.11）"
+    },
+    "knowledge": {
+      "schema": "rocqwash-ci-knowledge/1",
+      "id": "ci-knowledge-canon",
+      "path": "docs/ci-knowledge/ci-knowledge.json",
+      "md5": "25d3fee971d4a1fcfa9161e81a06b27b",
+      "counts": { "pathology": 16, "precedents": 15, "taboos": 5, "calibration_canon": 6, "total_items": 42 },
+      "gates_unfilled": ["gate3", "gate5"],
+      "gates_unfilled_note": "gate3/gate5 三卡＋cw-ci-sop §6·H 无专域判例——样本零覆盖·不许编造（canon vocab 同款登记）"
+    },
+    "query_face": {
+      "schema": "rocqwash-ci-knowledge-query/1",
+      "cli": "python -I tools/prm_ci_knowledge.py --symptom <text> [--phase PH00-PH05] [--gate gate1-7] [--id CI-K-*] [--limit N] [--out P] | --selftest",
+      "gate_vocab_note": "查询面 --gate 冻结词表=gate1-7·canon 宽轴（DEP-PRECHECK/BUILD/S1/CERT）样本走 --phase 轴＋症候词查询",
+      "selftest": "本会话 prm_ci_knowledge.py --selftest PASS（rc0）"
+    },
+    "samples": [
+      {
+        "id": "QA-01",
+        "kind": "query-qa",
+        "symptom": "gate4 词面 FAIL：.v 注释移植来源注含 ISO 破折日期戳 2026-12-13（C0_EquidistNormal :631/:647/:686 三 HIT·炉 49063764278）",
+        "query": { "symptom": "ISO 破折 日期戳 词面 FAIL 2026-12-13", "phase": "PH03", "gate": "gate4" },
+        "expect": { "id": "CI-K-W03", "section": "precedents", "gate": "gate4", "phase": "PH03", "card_line": 53, "fix_essence": ".v 词面日期一律八位形 20261213" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-W03'][0];a=e['anchors'];assert e['gate']=='gate4' and e['phase']=='PH03' and '49063764278' in a['furnace_runs'] and '0914145' in a['commits'] and a['line']==53\""
+      },
+      {
+        "id": "QA-02",
+        "kind": "query-qa",
+        "symptom": "推岸批量漏依赖件本体：CI DEP-PRECHECK coqdep 预检第一步即毙（module not found·炉 49014783946·白烧一炉）",
+        "query": { "symptom": "推岸 漏依赖件 coqdep 预检 第一步即毙 闭包 走查", "phase": "PH01" },
+        "expect": { "id": "CI-K-W01", "section": "precedents", "gate": "DEP-PRECHECK", "phase": "PH01", "card_line": 51, "fix_essence": "递归闭包走查零缺才准推·carriers 链 7 层深·全闭包 19 件落岸方放行" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-W01'][0];a=e['anchors'];assert e['gate']=='DEP-PRECHECK' and e['phase']=='PH01' and '49014783946' in a['furnace_runs'] and '9d3535c' in a['commits'] and a['line']==51\""
+      },
+      {
+        "id": "QA-03",
+        "kind": "query-qa",
+        "symptom": "供给会话预编 .vo 挂本树：消费点报 makes inconsistent assumptions over C0_SetOrderQ",
+        "query": { "symptom": "供给 .vo inconsistent assumptions 异代 重编", "phase": "PH03" },
+        "expect": { "id": "CI-K-W02", "section": "precedents", "gate": "BUILD", "phase": "PH03", "card_line": 52, "fix_essence": "从 .v 源对本树重编即解·禁外来 .vo 混本树缓存" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-W02'][0];a=e['anchors'];assert e['gate']=='BUILD' and e['phase']=='PH03' and '6842d85' in a['commits'] and a['line']==52 and 'inconsistent assumptions' in e['law']\""
+      },
+      {
+        "id": "QA-04",
+        "kind": "query-qa",
+        "symptom": "run 结束想宣布全绿：判绿依据是什么（炉 48909423361/49064485420 收官面）",
+        "query": { "symptom": "判绿 三要素 conclusion COQCHK_ALL_PASS 全绿", "phase": "PH04" },
+        "expect": { "id": "CI-K-J05", "section": "precedents", "gate": "CERT", "phase": "PH04", "card_line": 36, "fix_essence": "run 号＋conclusion＋COQCHK_ALL_PASS 三要素齐方判绿" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-J05'][0];a=e['anchors'];assert e['gate']=='CERT' and e['phase']=='PH04' and '48909423361' in a['furnace_runs'] and '49064485420' in a['furnace_runs'] and a['line']==36\""
+      },
+      {
+        "id": "QA-05",
+        "kind": "query-qa",
+        "symptom": "plain rewrite H（H : Qeq x y）报 Found no subterm matching (Qnum ... * QDen ...)%Z·Q 层目标必空",
+        "query": { "symptom": "plain rewrite Qeq Found no subterm matching setoid_rewrite", "phase": "PH02" },
+        "expect": { "id": "CI-K-P01", "section": "pathology", "gate": "BUILD", "phase": "PH02", "card_line": 16, "fix_essence": "setoid_rewrite 走集合体；或 unfold Qle, inject_Z 后纯 Z 层 lia/exact" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['pathology'] if x['id']=='CI-K-P01'][0];a=e['anchors'];assert e['gate']=='BUILD' and e['phase']=='PH02' and a['line']==16 and a['card'].endswith('E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md')\""
+      },
+      {
+        "id": "QA-06",
+        "kind": "query-qa",
+        "symptom": "gate7 born-clean 红：Obj.magic 计数非零＋重闭包模块 240s 分档帽超时误红（carriers 链 7 层深）",
+        "query": { "symptom": "gate7 born-clean Obj.magic timeout 分档帽 900 重闭包", "phase": "PH03", "gate": "gate7" },
+        "expect": { "id": "CI-K-W08", "section": "precedents", "gate": "gate7", "phase": "PH03", "card_line": 58, "fix_essence": "显式 --timeout 900 显式长帽重读" },
+        "route": "ci-knowledge-query",
+        "label": true,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-W08'][0];a=e['anchors'];assert e['gate']=='gate7' and e['phase']=='PH03' and '49064485420' in a['furnace_runs'] and a['line']==58\""
+      },
+      {
+        "id": "QA-07",
+        "kind": "query-qa-negative",
+        "symptom": "候选认知送判：import Lra 后直接证 Q 层目标——主张「Lra 即 Q 层 lra 正源」",
+        "query": { "symptom": "Lra Lqa Q 层 lra 正源 import 毒词", "phase": "PH03", "gate": "gate1" },
+        "expect": { "id": "CI-K-J01", "section": "precedents", "gate": "gate1", "phase": "PH03", "card_line": 32, "claim_under_judgement": "Lra 即 Q 层 lra 正源（错误候选·canon 反证在卷：Lra 拖经典实数层＝毒词·Lqa 方是正源）" },
+        "route": "ci-knowledge-query",
+        "label": false,
+        "label_assert": "python -I -c \"import json;d=json.load(open('docs/ci-knowledge/ci-knowledge.json',encoding='utf-8'));e=[x for x in d['precedents'] if x['id']=='CI-K-J01'][0];a=e['anchors'];assert e['gate']=='gate1' and '毒词' in e['law'] and 'Lqa' in e['law'] and '48748313199' in a['furnace_runs'] and a['line']==32\""
+      }
+    ],
+    "samples_summary": { "total": 7, "label_true": 6, "label_false": 1, "phases": { "PH01": 1, "PH02": 1, "PH03": 4, "PH04": 1 }, "gates_used_in_query": ["gate1", "gate4", "gate7"] }
+  },
+  "evidence": [
+    { "file": "canon", "line": 2, "text": "\"schema\": \"rocqwash-ci-knowledge/1\"", "note": "知识正典 schema 戳（claim 种子包铸造）" },
+    { "file": "canon", "line": 7, "text": "\"head\": \"0914145\", \"furnace_run\": \"49064485420\"", "note": "基线一手锚（pre_state.baseline 同源）" },
+    { "file": "canon", "line": 10, "text": "\"phases\": [\"PH01\", \"PH02\", \"PH03\", \"PH04\"]", "note": "相位轴冻结词表（样本 query.phase 全落此表）" },
+    { "file": "canon", "line": 17, "text": "\"id\": \"CI-K-P01\"", "note": "QA-05 expect 载体行（pathology 首条）" },
+    { "file": "canon", "line": 35, "text": "\"id\": \"CI-K-J01\"", "note": "QA-07 expect 载体行（负样本反证载体）" },
+    { "file": "canon", "line": 39, "text": "\"id\": \"CI-K-J05\"", "note": "QA-04 expect 载体行" },
+    { "file": "canon", "line": 40, "text": "\"id\": \"CI-K-W01\"", "note": "QA-02 expect 载体行" },
+    { "file": "canon", "line": 41, "text": "\"id\": \"CI-K-W02\"", "note": "QA-03 expect 载体行" },
+    { "file": "canon", "line": 42, "text": "\"id\": \"CI-K-W03\"", "note": "QA-01 expect 载体行" },
+    { "file": "canon", "line": 47, "text": "\"id\": \"CI-K-W08\"", "note": "QA-06 expect 载体行" },
+    { "file": "finalcert", "line": 32, "text": "`Lra` 拖经典实数层＝毒词，`Lqa` 方是 Q 层 `lra` 正源", "note": "QA-07 卡源反证（gate1 毒词 import 面律）" },
+    { "file": "finalcert", "line": 51, "text": "供给推岸漏依赖件本体＝CI coqdep 预检第一步即毙", "note": "QA-02 卡源（判例① DEP-PRECHECK 闭包预检法）" },
+    { "file": "finalcert", "line": 53, "text": "正形＝**.v 词面日期一律八位形 20261213**", "note": "QA-01 卡源（判例③ ISO 破折日期戳）" },
+    { "file": "finalcert", "line": 60, "text": "判例必须带一手锚（炉号/commit/裁决号）·机械标签用 python 断言非中文 grep", "note": "判例⑩ PRM 嵌入范式源行（本件存在依据）" },
+    { "file": "depprecheck", "line": 44, "text": "全闭包 19 件落岸方放行", "note": "QA-02 深走查锚（递归闭包走查法·carriers 7 层深）" }
+  ],
+  "evidence_md5": [
+    { "file": "canon", "md5": "25d3fee971d4a1fcfa9161e81a06b27b" }
+  ],
+  "resolve": {
+    "canon": "D:/ComplexAnalysis/rocqwash/docs/ci-knowledge/ci-knowledge.json",
+    "finalcert": "D:/CI/cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md",
+    "depprecheck": "D:/CI/cards/E-CI-DEPPRECHECK-CLOSURE-20261213.md"
+  },
+  "emit_paths": {
+    "canon": "docs/ci-knowledge/ci-knowledge.json",
+    "finalcert": "knowledge/E-CI-FINALCERT-SEVENFURNACE-20261212.md",
+    "depprecheck": "knowledge/E-CI-DEPPRECHECK-CLOSURE-20261213.md"
+  }
+}

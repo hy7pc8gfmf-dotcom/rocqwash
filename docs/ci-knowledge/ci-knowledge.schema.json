@@ -1,0 +1,415 @@
+{
+  "schema_id": "rocqwash-ci-knowledge/1",
+  "title": "ConstructiveWorld CI 知识文件 JSON Schema（S02 席·S01 铸卡与 S06 验证器共同依此）",
+  "description": "知识文件（docs/ci-knowledge/*.json 语料）与知识条目的正形约束面：id 正形 CI-K-{P,J,W,T,C}-NN、锚字段正形（炉号=9-11 位 run 号·commit=hex 7-40 位·日期八位形 20261213 优先〔判例③〕）、kind/symptom/fix/gate/phase 五轴冻结枚举、card 引用正形（E-CI-{NAME}-YYYYMMDD）。知识源（D:/CI/cards 三卡等）只读引用，不入典拷贝正文。",
+  "version": "1.0 (20261213, S02 ci-knowledge-schema seat)",
+  "status": "frozen——frozen_vocabularies 为五轴枚举唯一正源；词表修订须同轮重冻本文件并同步 S01/S05/S06/S07（house 契约同 tools/prm_route.py L53-57 schema 常量置顶＋冻结元组）",
+  "freeze_law": "schema-tag 常量置顶＋冻结词表旁置（数据面照抄四面 house 契约·prm_route.py L53-57/prm_score.py L82-91 同构）；每条知识必带一手锚（炉号/commit/裁决号——E-CI-FINALCERT-SEVENFURNACE-20261212 L60 判例⑩）；机械验证用 python 断言非中文 grep（判例⑩）",
+  "file_form": "object",
+  "required_keys": ["schema", "knowledge"],
+  "optional_keys": ["sources", "baseline", "generated", "title", "owner_seat", "counts", "unfilled"],
+  "extra_keys_allowed": false,
+  "fields": {
+    "schema": {
+      "type": "string",
+      "const": "rocqwash-ci-knowledge/1",
+      "description": "schema 戳置顶；他值=typed rejection 不猜（house 契约同 labels.schema.json semantics 钉、prm_route.py L53 SCHEMA 常量）"
+    },
+    "knowledge": {
+      "type": "array",
+      "min_items": 1,
+      "items": "entry",
+      "description": "知识条目统一数组（kind 字段入条目·禁分节多数组变体——零变体律）；条目正形见 entry 节"
+    },
+    "sources": {
+      "type": "array",
+      "min_items": 1,
+      "items": "source_row",
+      "description": "文件级知识源登记（SOURCES 域）：path 绝对路径＋contribution 贡献域；只读引用·禁整段拷贝源正文入条目"
+    },
+    "baseline": {
+      "type": "object",
+      "description": "文件级现役基线锚（绿判三要素承引：E-CI-FINALCERT-SEVENFURNACE-20261212 L36）"
+    },
+    "generated": {
+      "type": "string",
+      "pattern_any": ["^20[0-9]{6}$", "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"],
+      "preferred": "^20[0-9]{6}$",
+      "description": "铸库日期——md/json 文档两形皆可·八位 20261213 优先（判例③）"
+    },
+    "title": {"type": "string", "min_length": 1},
+    "owner_seat": {"type": "string", "min_length": 1},
+    "counts": {
+      "type": "object",
+      "value_type": "int",
+      "description": "advisory 卷账（各 kind 条数＋total_items·键自由·值一律 int）——非契约面"
+    },
+    "unfilled": {
+      "type": "array",
+      "unique_items": true,
+      "items": {"type": "string", "enum_ref": "frozen_vocabularies.gates"},
+      "description": "已冻枚举但知识库暂无条目的槽位——如实登记·禁编造（gate3/gate5 等未铸待补）"
+    }
+  },
+  "source_row": {
+    "row_required_keys_exactly": ["path"],
+    "row_optional_keys": ["contribution"],
+    "extra_keys_allowed": false,
+    "row_fields": {
+      "path": {"type": "string", "pattern": "^[A-Za-z]:/.+$", "description": "知识源绝对路径·正斜杠形（D:/CI/cards/... 或 C:/Users/Live/.zcode/skills/...）"},
+      "contribution": {"type": "string", "min_length": 1, "description": "贡献域一句（哪段行号→哪些条目）"}
+    }
+  },
+  "baseline_spec": {
+    "row_required_keys_exactly": ["head", "furnace_run", "modules"],
+    "row_optional_keys": ["attempt", "coqchk", "commit_chain", "card", "line"],
+    "extra_keys_allowed": false,
+    "row_fields": {
+      "head": {"type": "string", "pattern_ref": "anchor_rules.commit.pattern"},
+      "furnace_run": {"type": "string", "pattern_ref": "anchor_rules.furnace.pattern"},
+      "modules": {"type": "int", "min": 1},
+      "attempt": {"type": "string", "min_length": 1},
+      "coqchk": {"type": "string", "min_length": 1},
+      "commit_chain": {"type": "array", "min_items": 1, "items": {"type": "string", "pattern_ref": "anchor_rules.commit.pattern"}},
+      "card": {"type": "string", "pattern": "^[A-Za-z]:/.+$"},
+      "line": {"type": "int", "min": 1}
+    }
+  },
+  "frozen_vocabularies": {
+    "kinds": ["P", "J", "W", "T", "C"],
+    "kind_semantics": {
+      "P": "pathology 病型——症候→修法对照行（正源：E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md L14-29 表 14 行＋L42-43 增补 2 行＝16 病型行）",
+      "J": "judgment 判例——关级判例（正源：E-CI-FINALCERT-SEVENFURNACE-20261212.md L31-36 五关判例）",
+      "W": "workflow 工艺律——可执行流程步（现行库 W01-W10＝FINALCERT L50-60 wave-2 判例族十型沉淀的工艺律·与 S01 落盘 corpus 对齐）",
+      "T": "taboo 禁忌——cw-ci-sop §4 跨段禁忌总表条目（L277-290·现行禁忌 20-24）",
+      "C": "calibration canon 校准正典——关卡判读/准入/豁免正形（正源：FINALCERT L33 三靶锚三测准入、L36 绿判三要素）"
+    },
+    "symptom_classes": [
+      "rewrite-face",
+      "syntax-face",
+      "scope-face",
+      "shadowing-face",
+      "type-face",
+      "structure-face",
+      "search-face",
+      "lexicon-face",
+      "dependency-face",
+      "registry-face",
+      "axiom-face",
+      "extract-face",
+      "verdict-face",
+      "runtime-face",
+      "coordination-face"
+    ],
+    "symptom_class_notes": {
+      "rewrite-face": "改写面病——plain rewrite 咬 Qeq（delta 展开找 (Qnum x * QDen y = Qnum y * QDen x)%Z）·多元逗号序逐个炸（QEQ 卡 L16-17）",
+      "syntax-face": "语法面病——括号内句点序列 by (tac1. tac2). 非法（QEQ 卡 L18）",
+      "scope-face": "作用域面病——N/Q 作用域叠加（QEQ 卡 L19）",
+      "shadowing-face": "遮蔽面病——参数名遮蔽 BinNums.N 模块（QEQ 卡 L20）",
+      "type-face": "型面病——Qmake positive 型位/inject_Z 传 N 项/ill-typed 陈述/同目标不同型引理（QEQ 卡 L21-22·L27）",
+      "structure-face": "结构面病——Record 末字段缺 }·mkXxx 构造子缺参（QEQ 卡 L23-24）",
+      "search-face": "搜索面病——lia 上下文敏感偶发 Cannot find witness·QleS 载体 setoid 无 relation 实例屏障（QEQ 卡 L25-26）",
+      "lexicon-face": "词面禁忌面病——ISO 破折日期戳 2026-12-13·五字段冒号形·毒词 Lra import 面（QEQ 卡 L28·cw-ci-sop L286-287 禁忌 20/21）",
+      "dependency-face": "依赖面病——依赖件本体缺席 DEP-PRECHECK 第一步即毙·异代 .vo makes inconsistent assumptions（QEQ 卡 L29·DEPPRECHECK 卡 L29/L32）",
+      "registry-face": "注册面病——order.txt 残行·双册不同步·R 锚重号误报·coqchk argv 债 spawn 拒（FINALCERT 卡 L25/L27/L35·判例⑦）",
+      "axiom-face": "公理面病——coqchk -o CONTEXT SUMMARY Axioms 段 260 点名 DIRTY·公理壳 token import（FINALCERT 卡 L28/L33·cw-ci-sop L277 禁忌 11）",
+      "extract-face": "提取面病——Obj.magic 回魂·born-clean 四病型（外引理 coerce/证词 coerce/Prop 面缺名/类型首 match）（FINALCERT 卡 L26/L34）",
+      "verdict-face": "判读面病——陈旧 json 假绿（重定向吞崩溃＋复用旧 json 路径）·绿判超配·run conclusion 不可单凭轻信（FINALCERT 卡 L36/L44·判例④）",
+      "runtime-face": "性能面病——内核慢路 unfold 链·映射内重算放大·gate7 分档帽 240s 对重闭包过紧（cw-ci-sop L280-283·CI_Set L44 判例⑧）",
+      "coordination-face": "协调面病——注定红炉空磨霸 runner 窗·merge/rebase 拉叉硬复位弃劳动·跨会话推岸缺口（FINALCERT 卡 L55-56 判例⑤⑥）"
+    },
+    "fix_classes": [
+      "setoid-rewrite",
+      "unfold-pure-layer",
+      "scope-annotation",
+      "de-shadow",
+      "type-slot-align",
+      "template-align",
+      "normalize-exact",
+      "syntax-restructure",
+      "explicit-chain-retry",
+      "canon-iff-bridge",
+      "lexical-normalize",
+      "verbatim-transplant",
+      "recompile-from-v",
+      "closure-walkthrough",
+      "registry-sync",
+      "extract-canon",
+      "axiom-calibrate",
+      "verdict-reread",
+      "process-directive"
+    ],
+    "fix_class_notes": {
+      "setoid-rewrite": "改写面换 setoid_rewrite 走集合体/独立句拆分（QEQ 卡 L16-17）",
+      "unfold-pure-layer": "unfold 落纯层后 lia/exact（unfold Qle, inject_Z 后纯 Z 层·QEQ 卡 L16/L26）",
+      "scope-annotation": "作用域标注正形（(0 < ...)%Q 作用域标注·QEQ 卡 L19）",
+      "de-shadow": "脱遮蔽——类型位写 BinNums.N 全名·字段/体类位参数照用（QEQ 卡 L20）",
+      "type-slot-align": "型位对齐——勿传 Z.pos q 进 positive 位·勿 Z.of_N 套 Z 项·构造子补全参数位（QEQ 卡 L21-22/L24）",
+      "template-align": "样板对齐——对齐 C0_SetOrderQ 样板：末字段无句号以 }. 收口（QEQ 卡 L23）",
+      "normalize-exact": "先归一后 exact——rewrite Z.mul_1_r 归一（QEQ 卡 L27）",
+      "syntax-restructure": "句法重构——改分号序或花括号块（QEQ 卡 L18）",
+      "explicit-chain-retry": "显式链替代或重试——显式 N.le_trans 链替代上下文敏感 lia（QEQ 卡 L25）",
+      "canon-iff-bridge": "正典 iff 桥——命名引理 Qle_QleS＋destruct eqn＋proj2 Qle_bool_iff＋discriminate（QEQ 卡 L26/L43·FINALCERT L59 判例⑨）",
+      "lexical-normalize": "词面正形化——日期改八位规范形 20261213·五字段句点形·毒词 Lra 换 Lqa（QEQ 卡 L28·FINALCERT 判例③·SOP L438 判例 1）",
+      "verbatim-transplant": "verbatim 摘块整段搬运＋迭代编译揪漏补齐（star_disc 移植范式·QEQ 卡 L42）",
+      "recompile-from-v": "弃异代 .vo 从 .v 源对本树重编·禁外来 .vo 混本树缓存（QEQ 卡 L29·DEPPRECHECK 卡 L45 律 3）",
+      "closure-walkthrough": "递归闭包走查补落岸——python glob＋正则·源优先序 Main 仓 Live＞落岸准备区＞zt 回传沙箱·全闭包落岸方放行（DEPPRECHECK 卡 L44 律 2·SOP L290 禁忌 24）",
+      "registry-sync": "注册双册同步/拓扑插册 R 锚——order.txt 行＋_CoqProject 裸基名行同提交（SOP L289 禁忌 23·DEPPRECHECK 卡 L46 落岸四步②③）",
+      "extract-canon": "提取面正形——typed intermediate＋单构造子 inversion/reface 到定义展开 Set 面/直比形换岸（FINALCERT 卡 L34 四病型修法）",
+      "axiom-calibrate": "公理面校准——点名豁免＋三靶锚 TARGET_AXIOMS 硬计＋裸名硬计·豁免类改动附三测才准入树（FINALCERT 卡 L33）",
+      "verdict-reread": "判读重读——陈旧 json 三验（全新 json 路径＋EXIT 真取＋EXIT/verdict 双验咬合）·重闭包件 --timeout 900 显式长帽重读（FINALCERT 卡 L44 判例④·L58 判例⑧）",
+      "process-directive": "流程令执行——取消在飞节约令·软复位整合流（git reset --soft→重 stage→线性提交·FINALCERT 卡 L55-56 判例⑤⑥）"
+    },
+    "gates": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "DEP-PRECHECK",
+      "BUILD",
+      "gate1",
+      "gate2",
+      "gate3",
+      "gate4",
+      "gate5",
+      "gate6",
+      "gate7",
+      "CERT"
+    ],
+    "gate_notes": {
+      "S1": "注册面三查（order==树==_CoqProject·锚格式含历史后缀段·幽灵/孤儿——CI_Set.md L36·PR 秒级）",
+      "S2": "依赖闭包快筛（新件 Require 目标在册·From Stdlib 剥离——CI_Set.md L37·PR 秒级）",
+      "S3": "源面词面快筛（Obj.magic/Admitted/admit/Axiom 剥注释扫——CI_Set.md L38·PR 秒级）",
+      "S4": "新件定向提取扫雷（gate7 官方驱动限定新件——CI_Set.md L39·PR 分钟级）",
+      "DEP-PRECHECK": "CI 航道编译环前 coqdep 全树依赖预检——漏依赖件本体第一步即毙（DEPPRECHECK 卡 L33·炉 49014783946）",
+      "BUILD": "构建循环本体（默认首错早停 BUILD_MAX_FAILS=1·order 残行收官步引爆——FINALCERT 卡 L25 炉③）",
+      "gate1": "毒 token 守卫（Lra/Psatz/Reals/ClassicalDedekindReals/FunctionalExtensionality/Micromega 黑名单 import 面——cw-ci-sop L296 §6·B）",
+      "gate2": "Axioms 摘要面（coqchk -o CONTEXT SUMMARY 解析·std-surface 校准现役点名豁免＋三靶锚＋裸名硬计——cw-ci-sop L297·CI_Set.md L43 注二）",
+      "gate3": "跨树 diff（Live vs vo require 行同步——cw-ci-sop L298·专域判例未铸待补）",
+      "gate4": "注释词面屏（五字段句点形/日期字面禁/ISO 破折形/禁词——FINALCERT 判例③ L53·cw-ci-sop L286 禁忌 20）",
+      "gate5": "vo 检疫（CI_Set.md L40 gate 行列名承引·专域判例未铸待补）",
+      "gate6": "语句面普查（新文件 : Prop 注记零容忍 born-clean red-on-growth——cw-ci-sop L287 禁忌 21）",
+      "gate7": "提取面 born-clean（Obj.magic＋missing 清零·四病型族——FINALCERT 卡 L34·cw-ci-sop L440）",
+      "CERT": "认证收官面（coqchk 车道＋绿判三要素 run 号＋conclusion＋COQCHK_ALL_PASS——FINALCERT 卡 L36/L42-48·S01 落盘 corpus 用值）"
+    },
+    "phases": ["PH01", "PH02", "PH03", "PH04"],
+    "phase_meanings": {
+      "PH01": "推岸前预检与落岸整合面（闭包走查·落岸四步·软复位整合·verbatim 移植——DEPPRECHECK 卡 L42-49）",
+      "PH02": "本地修绿循环面（洋葱剥离·编译→读日志→只修当前报错这一个错→再编译——QEQ 卡 L51-56）",
+      "PH03": "CI 认证航道面（DEP-PRECHECK·BUILD·gate1-7·S1-S4——CI_Set.md L36-40）",
+      "PH04": "收官绿判与基线面（绿判三要素·verdict 判读·基线换代·判例回灌 PRM 范式——FINALCERT 卡 L36/L60 判例⑩）"
+    }
+  },
+  "id_rule": {
+    "pattern": "^CI-K-[PJWTC]-[0-9]{2}$",
+    "semantics": "CI-K-{P,J,W,T,C}-NN——NN 两位 01-99；id 第三段字母必须等于条目 kind（MC-03）；全库唯一（MC-04）",
+    "examples": ["CI-K-P-01", "CI-K-J-03", "CI-K-W-10", "CI-K-T-20", "CI-K-C-06"]
+  },
+  "anchor_rules": {
+    "furnace": {
+      "pattern": "^[0-9]{9,11}$",
+      "semantics": "炉号＝GitHub Actions run 号 9-11 位（实证全谱 48748313199/48909423361/49064485420 均 11 位·9-10 位容纳早期 run 号）",
+      "examples": ["48748313199", "49064485420"]
+    },
+    "commit": {
+      "pattern": "^[0-9a-f]{7,40}$",
+      "semantics": "git 短/全 sha 小写 hex（7 位短形 0914145 至 40 位全形 88c7837147571ea7210b63164f96e698c39864ca）",
+      "examples": ["0914145", "88c7837147571ea7210b63164f96e698c39864ca"]
+    },
+    "date": {
+      "pattern_any": ["^20[0-9]{6}$", "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"],
+      "preferred": "^20[0-9]{6}$",
+      "preferred_form": "八位形 20261213",
+      "law": "判例③（E-CI-FINALCERT-SEVENFURNACE-20261212.md L53）：正形＝.v 词面日期一律八位形 20261213（md 文档两形皆可·优先八位）——本 schema 管 md/json 知识文档面故两形皆收·八位优先；.v 词面（一律八位·ISO 破折形同落禁忌 20 词面）不属本 schema 管辖面",
+      "examples": ["20261213", "2026-12-13"]
+    },
+    "verdict": {
+      "pattern": "^dwfq-[0-9a-z-]+$",
+      "semantics": "裁决号（gate7 裁决通道实例 dwfq-fc16c3f9-1——FINALCERT 卡 L34）",
+      "examples": ["dwfq-fc16c3f9-1"]
+    },
+    "r_anchor": {
+      "pattern": "^R[0-9]+$",
+      "semantics": "R 注册锚号（R 锚号跨代复用＝房规·S1 查整行重复非 R 号——FINALCERT L57 判例⑦）",
+      "examples": ["R452", "R456"]
+    },
+    "pr": {
+      "pattern": "^[0-9]+$",
+      "semantics": "PR 号（PR #115 NORM21 归一——FINALCERT 卡 L39）",
+      "examples": ["115"]
+    },
+    "run_ref": {
+      "pattern": "^run#[0-9]{1,6}$",
+      "semantics": "炉号短显示形（run#38）——降级存档形：仅当权威源卡只录短号时使用（cw-ci-sop L286 run#38/#39 判例·源卡未录全号）；全号在册时禁用（正形=furnace 9-11 位）",
+      "examples": ["run#38", "run#41"]
+    },
+    "first_hand_law": "判例⑩一手锚律：每条目的 anchors 至少一行含 furnace/commit/verdict/run_ref 之一——cards/sources 引用只是溯源指针·不构成一手锚"
+  },
+  "card_ref_rule": {
+    "card_pattern": "^E-CI-[A-Z0-9]+(-[A-Z0-9]+)*-20[0-9]{6}$",
+    "lines_pattern": "^L[0-9]+(-[0-9]+)?(,L[0-9]+(-[0-9]+)?)*$",
+    "resolution": "card id 即 D:/CI/cards/<card>.md 文件名正形（E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211 ↔ D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md）",
+    "examples": [
+      {"card": "E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211", "lines": "L16-29,L42-43"},
+      {"card": "E-CI-FINALCERT-SEVENFURNACE-20261212", "lines": "L31-36"},
+      {"card": "E-CI-DEPPRECHECK-CLOSURE-20261213", "lines": "L42-47"}
+    ]
+  },
+  "entry": {
+    "row_required_keys_exactly": ["id", "kind", "title", "symptom", "fix", "gates", "phases", "anchors"],
+    "row_optional_keys": ["cards", "sources", "refs"],
+    "extra_keys_allowed": false,
+    "row_fields": {
+      "id": {"type": "string", "pattern_ref": "id_rule.pattern"},
+      "kind": {"type": "string", "enum_ref": "frozen_vocabularies.kinds", "description": "必须与 id 第三段字母一致（MC-03）"},
+      "title": {"type": "string", "min_length": 1},
+      "symptom": {
+        "type": "object",
+        "row_required_keys_exactly": ["class", "detail"],
+        "extra_keys_allowed": false,
+        "row_fields": {
+          "class": {"type": "string", "enum_ref": "frozen_vocabularies.symptom_classes"},
+          "detail": {"type": "string", "min_length": 1, "description": "症候具文（日志词面/关卡名/爆点行·S05 --symptom 检索主消费面）"}
+        }
+      },
+      "fix": {
+        "type": "object",
+        "row_required_keys_exactly": ["class", "detail"],
+        "extra_keys_allowed": false,
+        "row_fields": {
+          "class": {"type": "string", "enum_ref": "frozen_vocabularies.fix_classes"},
+          "detail": {"type": "string", "min_length": 1, "description": "修法/律文具文（禁忌与判律条目的 law 文落此位）"}
+        }
+      },
+      "gates": {
+        "type": "array",
+        "unique_items": true,
+        "items": {"type": "string", "enum_ref": "frozen_vocabularies.gates"},
+        "description": "可为空数组（流程令类条目可无单一关——现库实证：软复位整合流无关位）；单关条目用一元素数组"
+      },
+      "phases": {
+        "type": "array",
+        "min_items": 1,
+        "unique_items": true,
+        "items": {"type": "string", "enum_ref": "frozen_vocabularies.phases"}
+      },
+      "anchors": {
+        "type": "array",
+        "min_items": 1,
+        "items": "anchor_row"
+      },
+      "cards": {
+        "type": "array",
+        "items": "card_ref_row",
+        "description": "E-CI 卡引用正形（card id＋lines 行段）——知识源只读引用"
+      },
+      "sources": {
+        "type": "array",
+        "items": "source_row",
+        "description": "条目级知识源（非 E-CI 卡的正典源如 CI_Set.md/SKILL.md 走此位）"
+      },
+      "refs": {
+        "type": "array",
+        "items": {"type": "string", "min_length": 1},
+        "description": "advisory 二级指针（path:line（要点）形）——非契约锚"
+      }
+    }
+  },
+  "anchor_row": {
+    "row_keys_exactly": ["furnace", "commit", "date", "verdict", "r_anchor", "pr", "run_ref"],
+    "at_least_one_of": ["furnace", "commit", "verdict", "run_ref"],
+    "extra_keys_allowed": false,
+    "row_fields": {
+      "furnace": {"type": "string", "pattern_ref": "anchor_rules.furnace.pattern"},
+      "commit": {"type": "string", "pattern_ref": "anchor_rules.commit.pattern"},
+      "date": {"type": "string", "pattern_any_ref": "anchor_rules.date.pattern_any"},
+      "verdict": {"type": "string", "pattern_ref": "anchor_rules.verdict.pattern"},
+      "r_anchor": {"type": "string", "pattern_ref": "anchor_rules.r_anchor.pattern"},
+      "pr": {"type": "string", "pattern_ref": "anchor_rules.pr.pattern"},
+      "run_ref": {"type": "string", "pattern_ref": "anchor_rules.run_ref.pattern"}
+    }
+  },
+  "card_ref_row": {
+    "row_required_keys_exactly": ["card"],
+    "row_optional_keys": ["lines"],
+    "extra_keys_allowed": false,
+    "row_fields": {
+      "card": {"type": "string", "pattern_ref": "card_ref_rule.card_pattern"},
+      "lines": {"type": "string", "pattern_ref": "card_ref_rule.lines_pattern"}
+    }
+  },
+  "axis_independence_law": "gates 与 phases 两轴独立取值·禁做 1:1 映射假设（S01 落盘 corpus 实证：病型行 gate=BUILD·phase=PH02 本地修绿循环；判例行 gate=gate1·phase=PH03；软复位工艺律无关位）",
+  "machine_checks": [
+    {"id": "MC-01", "check": "file.schema 恒等 rocqwash-ci-knowledge/1（schema 戳置顶）", "on_fail": "typed rejection·不猜"},
+    {"id": "MC-02", "check": "每条目 id 匹配 id_rule.pattern（CI-K-[PJWTC]-NN）", "on_fail": "typed rejection·点名条目 id"},
+    {"id": "MC-03", "check": "kind ∈ KINDS 且 kind 字母 == id 第三段字母", "on_fail": "typed rejection·点名 id/kind"},
+    {"id": "MC-04", "check": "knowledge[].id 全库唯一", "on_fail": "typed rejection·点名重号"},
+    {"id": "MC-05", "check": "symptom.class ∈ SYMPTOM_CLASSES·fix.class ∈ FIX_CLASSES·gates ⊆ GATES·phases ⊆ PHASES 且 phases 非空", "on_fail": "typed rejection·点名越界值"},
+    {"id": "MC-06", "check": "锚字段逐 pattern：furnace 9-11 位·commit hex 7-40 位·date 两形（八位优先）·verdict/r_anchor/pr/run_ref 各归其形", "on_fail": "typed rejection·点名字段与值"},
+    {"id": "MC-07", "check": "每条目 anchors 至少一行含 furnace/commit/verdict/run_ref 之一（判例⑩一手锚律）", "on_fail": "typed rejection·点名缺锚条目"},
+    {"id": "MC-08", "check": "cards[].card 匹配 E-CI 卡正形·lines 匹配行段正形·sources[].path 绝对路径正形", "on_fail": "typed rejection·点名引用"},
+    {"id": "MC-09", "check": "文件与条目 required/optional 键集恰合（extra_keys_allowed=false 逐层）", "on_fail": "typed rejection·点名多余/缺失键"},
+    {"id": "MC-10", "check": "file.baseline（如在）head/furnace_run/commit_chain 逐 pattern·modules/line 为正 int", "on_fail": "typed rejection·点名字段"},
+    {"id": "MC-11", "check": "fail-loud 收口——任何违反=typed rejection 点名 MC id＋条目 id＋越界原值·禁静默钳制·禁降级放行（house 契约同 prm_score.py L258-274 _red_fail）", "on_fail": "validator 自身红"}
+  ],
+  "conformance_note": "S01 落盘 corpus（docs/ci-knowledge/ci-knowledge.json·owner_seat 实现席1·2026-12-13）先于本 schema 铸成——与本 schema 正形的已勘差异（机械可迁移）：①id 形 CI-K-P01 vs 正形 CI-K-P-01（MC-02）；②kind 由分节数组（pathology/precedents/taboos/calibration_canon）承载 vs 正形统一 knowledge[]＋kind 字段；③symptom/fix 为散文 vs 正形 {class, detail}＋冻结类枚举（MC-05）；④anchors 对象（furnace_runs/commits/baseline/card/line）vs 正形 anchors[] 行（MC-06·行级一手锚判 MC-07 待行结构迁移后方可判）；⑤gate/phase 单值 vs 正形 gates[]/phases[] 数组；⑥card 引用 path＋line int vs 正形 E-CI id＋lines（结构差走 MC-09·迁移后 MC-08 才有判据）。其 furnace 短形 run#38-41 已由 anchor_rules.run_ref 降级形如实收容（源卡未录全号·禁编造）。重铸迁移由 S01 席按本 schema 执行·S06 验证器以本 schema 为唯一正形判据。",
+  "examples": {
+    "valid": [
+      {
+        "id": "CI-K-P-13",
+        "kind": "P",
+        "title": "gate4 词面含 ISO 破折日期戳",
+        "symptom": {"class": "lexicon-face", "detail": "gate4 词面含 ISO 破折日期戳 2026-12-13——C0_EquidistNormal :631/:647/:686 三处 HIT（炉 49063764278 gate4 FAIL）"},
+        "fix": {"class": "lexical-normalize", "detail": "改八位规范形 20261213——ISO 破折形系八位禁忌 20 词面之外的新同落禁忌形态"},
+        "gates": ["gate4"],
+        "phases": ["PH03"],
+        "anchors": [
+          {"furnace": "49063764278", "commit": "0914145", "date": "20261213"}
+        ],
+        "cards": [
+          {"card": "E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211", "lines": "L28"},
+          {"card": "E-CI-FINALCERT-SEVENFURNACE-20261212", "lines": "L53"}
+        ],
+        "sources": [
+          {"path": "D:/CI/cards/E-CI-QEQ-ZLEVEL-REWRITE-FAMILY-20261211.md", "contribution": "病型行 L28（ISO 破折日期戳→改八位规范形）"}
+        ]
+      },
+      {
+        "id": "CI-K-W-01",
+        "kind": "W",
+        "title": "推前本地 DEP-PRECHECK 模拟律",
+        "symptom": {"class": "dependency-face", "detail": "供给推岸漏依赖件本体——CI coqdep 预检第一步即毙（炉 49014783946·head 6842d85 三依赖件缺）白烧一炉"},
+        "fix": {"class": "closure-walkthrough", "detail": "推前本地 coqdep 递归闭包走查零缺才准推——python glob＋正则·源优先序 Main 仓 Live＞落岸准备区＞zt 回传沙箱·carriers 链 7 层深·全闭包 19 件落岸方放行（正典化＝cw-ci-sop v2.18 §4 禁忌 24）"},
+        "gates": ["DEP-PRECHECK"],
+        "phases": ["PH01", "PH03"],
+        "anchors": [
+          {"furnace": "49014783946", "commit": "6842d85"},
+          {"furnace": "49064485420", "commit": "0914145", "date": "20261213"}
+        ],
+        "cards": [
+          {"card": "E-CI-DEPPRECHECK-CLOSURE-20261213", "lines": "L43-44"}
+        ],
+        "sources": [
+          {"path": "C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md", "contribution": "§4 禁忌 24（L290 供给推岸前本地 DEP-PRECHECK 模拟律）"}
+        ]
+      }
+    ],
+    "invalid": [
+      {"doc": {"id": "CI-K-P01", "kind": "P"}, "reject": "MC-02", "reason": "id 形 CI-K-P01 缺第三连字符——正形 CI-K-{P,J,W,T,C}-NN"},
+      {"doc": {"id": "CI-K-P-01", "kind": "J"}, "reject": "MC-03", "reason": "id 字母 P 与 kind J 不一致"},
+      {"doc": {"anchors": [{"furnace": "4906448"}]}, "reject": "MC-06", "reason": "furnace 7 位——正形 9-11 位"},
+      {"doc": {"anchors": [{"commit": "091414G"}]}, "reject": "MC-06", "reason": "commit 含非 hex 字符 G"},
+      {"doc": {"anchors": [{"date": "13/12/2026"}]}, "reject": "MC-06", "reason": "date 既非八位形也非 ISO 破折形"},
+      {"doc": {"anchors": [{"date": "20261213"}]}, "reject": "MC-07", "reason": "仅 date 无 furnace/commit/verdict/run_ref——违反判例⑩一手锚律"},
+      {"doc": {"cards": [{"card": "E-CI-QEQ-ZLEVEL-REWRITE-FAMILY"}]}, "reject": "MC-08", "reason": "card id 缺八位日期后缀"}
+    ],
+    "note": "invalid 例仅示判别性违反——验证器可同报多项·被点名 MC 必须在列"
+  },
+  "consumers": {
+    "S01": "铸卡席——按 entry 正形与五轴枚举铸知识条目（16 病型行/五关判例/wave-2 十型/禁忌 20-24/校准正典）",
+    "S05": "查询面——--symptom 检索主消费 symptom.class＋symptom.detail；输出载荷另带 rocqwash-ci-knowledge-query/1 戳",
+    "S06": "验证器——逐条 enforce machine_checks MC-01..MC-11（python 断言非中文 grep——FINALCERT L60 判例⑩）",
+    "S07": "crosswalk——按 gates×phases 轴对表条目 id（gate3/gate5 未铸槽位显式标注·不许编造）"
+  },
+  "source_handling": "知识源（D:/CI/cards 三卡·cw-ci-sop SKILL.md·D:/CI/CI_Set.md 等）只读引用：sources/cards 记路径与行段·禁把源正文整段拷入条目；每条知识带一手锚（炉号/commit/裁决号——FINALCERT L60 判例⑩）；run 全号缺失时用 run_ref 短形如实登记·禁编造"
+}

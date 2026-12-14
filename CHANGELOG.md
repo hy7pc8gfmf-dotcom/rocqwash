@@ -31,6 +31,15 @@
 
 ## [Unreleased]
 
+### v41: CI knowledge canon external-anchor merge (2026-12-14 · baseline 0914145 / run 49064485420)
+
+**Added**
+- `docs/ci-knowledge/ci-knowledge.json`: merged 56 external-anchor entries from `docs/ci-knowledge/ci-knowledge-ext.json` into the canonical `rocqwash-ci-knowledge/1` tree (47 existing items preserved verbatim; total_items 47 -> 103: `pathology` 16 -> 23 [`CI-K-P17`..`CI-K-P23`], `precedents` 15 -> 42 [`CI-K-J06`..`CI-K-J15`, `CI-K-W11`..`CI-K-W27`], `taboos` 10 -> 14 [`CI-K-T25`..`CI-K-T28`], `calibration_canon` 6 -> 24 [`CI-K-C07`..`CI-K-C24`]); every merged entry places its `ext:{url,quote}` anchor in `anchors.refs` (URL-string first) and item `refs`, normalizes `anchors.dates` to 8-digit form (`20261213`/`20261214`), rewrites internal cross-references to declared canon IDs, and registers the external source row.
+- `docs/ci-knowledge/anchor-ledger.jsonl`: appended 56 `kind="ext_url"` rows (`CI-K-EXTURL-01`..`CI-K-EXTURL-56`, lines 29-84; existing lines 1-28 untouched) attesting every external URL, quote, canon ID, date, furnace run, and commit anchor (`35038f8`, `af46441`, `6fe2052`, `dd2261a`, `bfdcefd`, `0914145`).
+
+**Verified**
+- `tools/ci_knowledge_validate.py`: standalone (`--knowledge docs/ci-knowledge/ci-knowledge.json`) and full four-face (`--crosswalk docs/ci-gate-crosswalk.json --anchor-ledger docs/ci-knowledge/anchor-ledger.jsonl`) intake gates both report `items=103 red=0 warn=0 ok=true` (EXIT 0); `--selftest` PASS (12 vectors, EXIT 0).
+
 ### v40: PRM faces v1.4 work stream (2026-12-12 · T10-R)
 
 **Changed**
