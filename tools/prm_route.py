@@ -66,7 +66,15 @@ Interface.  `prm_route.py --verdict MATCH|MISMATCH|INSUFFICIENT
   (the frozen attention ladder), ties in input row order;
   `governing_row` is its 0-based row index and `governing_id` its
   echoed id (null when that row carries no id; both null when the batch
-  is empty).  Without the flag every batch byte is unchanged.
+  is empty).  The derive16 round (20261214, d1-prop-1) names the
+  contest, not just the winner: the same flag additionally carries
+  `governing_ties` (the ascending 0-based row indices of every routed
+  row at the governing severity - the winner is ties[0], the tie length
+  equals route_counts[highest_scrutiny], [] on an empty batch) and
+  `governing_margin` (the governing severity minus the most severe
+  non-tied severity - null when no runner-up exists or the batch is
+  empty, >= 1 whenever non-null).  Without the flag every batch byte
+  is unchanged.
 
 Route table (frozen; a rubric amendment re-freezes it in the same round):
   MISMATCH                        -> escalate     (claimed advance contradicted: red face)
@@ -123,7 +131,14 @@ Evidence.  --selftest walks the frozen decision table end to end: the full
   batch of releases at full-audit severity, the rc2 when --arbitrate
   rides without --rows, the CLI end-to-end (stdout summary line equals
   the --out doc summary, rerun byte-identical), and the queue seam (the
-  arbiter is the attention_queue head when both flags ride).
+  arbiter is the attention_queue head when both flags ride); the
+  contest group (20261214 d1-prop-1): the governing tie set and margin
+  on the two-escalate tie batch (ties [0, 2], margin 3), on the mixed
+  batch (ties [2], margin 1, escalate over full-audit), the all-release
+  batch (ties [0, 1], margin null - no runner-up), the empty batch
+  ([] and null), the GRID27 batch arbitrated with the ties invariants
+  (ties[0] == governing_row, len == route_counts[highest_scrutiny])
+  and its rerun byte-determinism, and the flag-off key set unchanged.
 
 Exit-codes.  0 routed (a route is data, never an error); 9 batch rows red -
   every offending row is named on stderr and no route or --out is written
@@ -237,6 +252,31 @@ Exit-codes.  0 routed (a route is data, never an error); 9 batch rows red -
 #   reusable form (returns the winning payload verbatim, None on
 #   empty), and when both flags ride the arbiter is the queue head -
 #   severity-first laws pinned to agree at the seam.
+#
+# Contest face (20261214 derive16 round, additive).  The u4 arbitration
+#   named the winner but not the contest: a consumer reading only
+#   governing_row cannot tell a unanimous batch from a photo finish -
+#   whether the governing severity is carried by one row or half the
+#   batch, and how far the runner-up sits below the ceiling, are exactly
+#   the facts an arbiter needs to judge how close the vote was.
+#   --arbitrate now also carries governing_ties (every routed row at the
+#   governing severity, ascending input order) and governing_margin (the
+#   governing severity minus the most severe non-tied severity).  The
+#   two pinned invariants tie the new keys to the laws the face already
+#   owns: ties[0] == governing_row because both are the earliest row at
+#   the maximum severity (arbitrate_routes' strict greater-than fold,
+#   routes ascending by construction), and
+#   len(governing_ties) == route_counts[highest_scrutiny] because both
+#   count the rows at the ceiling - so the summary cannot disagree with
+#   itself about severity.  The margin is null when every routed row
+#   shares the governing severity (no runner-up) or the batch is empty,
+#   and >= 1 whenever non-null since a runner-up is by definition less
+#   severe.  Both keys derive from the same validated routes list the
+#   winner fold consumed: arbitrate_routes and route_of stay untouched,
+#   the winner law and the frozen table do not move; key order stays
+#   append-only (... governing_row, governing_id, governing_ties,
+#   governing_margin, after attention_queue when both flags ride), and
+#   the flag-off bytes stay exactly the flag-off contract.
 
 import argparse
 import contextlib
@@ -387,8 +427,12 @@ def build_batch(records, queue=False, arbitrate=False):
     arbitrate=True the summary additionally carries governing_row and
     governing_id, the deterministic multi-candidate arbitration
     (scrutiny-first): the row carrying the most severe route present
-    governs, ties in input row order.  With neither flag the doc is
-    exactly the wave-1 shape.
+    governs, ties in input row order - plus governing_ties (the
+    ascending 0-based row indices of every routed row at the governing
+    severity; ties[0] is the governing row) and governing_margin (the
+    severity gap down to the most severe non-tied row; null when no
+    runner-up exists or the batch is empty, >= 1 whenever non-null).
+    With neither flag the doc is exactly the wave-1 shape.
     """
     reds = []
     routes = []
@@ -517,6 +561,40 @@ def build_batch(records, queue=False, arbitrate=False):
         winner = arbitrate_routes(routes)
         summary["governing_row"] = winner["row"] if winner else None
         summary["governing_id"] = winner.get("id") if winner else None
+        # d1-prop-1 (20261214 derive round): name the contest, not just
+        # the winner.  Both keys derive from the same validated routes
+        # list the winner fold consumed above (arbitrate_routes and
+        # route_of stay untouched) - pure, no clock, no state.
+        # governing_ties is the ascending 0-based row indices of every
+        # routed row at the governing severity, so ties[0] is the
+        # governing row and the tie length is
+        # route_counts[highest_scrutiny]; [] on an empty batch.
+        # governing_margin is the governing severity minus the most
+        # severe non-tied severity - null when no runner-up exists
+        # (every routed row shares the governing severity) or the batch
+        # is empty, and >= 1 whenever non-null (a runner-up is by
+        # definition less severe).
+        if winner is None:
+            summary["governing_ties"] = []
+            summary["governing_margin"] = None
+        else:
+            gov_rank = SCRUTINY_RANK[winner["route"]]
+            ties = [
+                p["row"] for p in routes
+                if SCRUTINY_RANK[p["route"]] == gov_rank
+            ]
+            runner = max(
+                (
+                    SCRUTINY_RANK[p["route"]]
+                    for p in routes
+                    if SCRUTINY_RANK[p["route"]] != gov_rank
+                ),
+                default=None,
+            )
+            summary["governing_ties"] = ties
+            summary["governing_margin"] = (
+                gov_rank - runner if runner is not None else None
+            )
     return {"schema": BATCH_SCHEMA, "routes": routes, "summary": summary}
 
 
@@ -1194,7 +1272,8 @@ def _selftest():
         "AR2 key order append-only",
         list(s_ar2) == ["schema", "rows", "route_counts",
                         "highest_scrutiny", "governing_row",
-                        "governing_id"],
+                        "governing_id", "governing_ties",
+                        "governing_margin"],
         str(list(s_ar2)),
     )
     # AR3 flag-off omission: without the flag the summary keeps exactly
@@ -1324,8 +1403,90 @@ def _selftest():
         s_ar10["attention_queue"][0] == s_ar10["governing_row"] == 2
         and list(s_ar10) == ["schema", "rows", "route_counts",
                              "highest_scrutiny", "attention_queue",
-                             "governing_row", "governing_id"],
+                             "governing_row", "governing_id",
+                             "governing_ties", "governing_margin"],
         json.dumps(s_ar10),
+    )
+    # AR11 (20261214 derive16 round, d1-prop-1): name the contest - the
+    # governing tie set and the margin.  On the AR4 two-escalate tie
+    # batch the contest is rows [0, 2] (ascending, the winner first) and
+    # the runner-up (release, rank 0) sits 3 below the governing
+    # severity (escalate, rank 3).
+    check(
+        "AR11 ties and margin on the tie batch",
+        s_ar4["governing_ties"] == [0, 2]
+        and s_ar4["governing_margin"] == 3
+        and s_ar4["governing_ties"][0] == s_ar4["governing_row"],
+        json.dumps({k: s_ar4.get(k) for k in
+                    ("governing_row", "governing_ties",
+                     "governing_margin")}),
+    )
+    # AR12 the mixed rows_ar batch: one escalate row wins so the tie is
+    # just the winner, and the margin is one step (escalate rank 3 over
+    # full-audit rank 2).
+    check(
+        "AR12 ties and margin on the mixed batch",
+        s_ar2["governing_ties"] == [2]
+        and s_ar2["governing_margin"] == 1
+        and s_ar2["governing_margin"] >= 1,
+        json.dumps({k: s_ar2.get(k) for k in
+                    ("governing_row", "governing_ties",
+                     "governing_margin")}),
+    )
+    # AR13 all-release batch: every routed row shares the governing
+    # severity, so the tie is the whole batch and there is no runner-up
+    # - margin null.
+    rows_ar13 = [
+        {"id": "w1", "verdict": "MATCH", "grade": "G1",
+         "confidence": "HIGH"},
+        {"id": "w2", "verdict": "MATCH", "grade": "G1",
+         "confidence": "HIGH"},
+    ]
+    doc_ar13 = build_batch(rows_ar13, arbitrate=True)
+    s_ar13 = doc_ar13["summary"]
+    check(
+        "AR13 all-release ties whole batch margin null",
+        s_ar13["governing_row"] == 0
+        and s_ar13["governing_ties"] == [0, 1]
+        and s_ar13["governing_margin"] is None
+        and s_ar13["highest_scrutiny"] == "release",
+        json.dumps(s_ar13),
+    )
+    # AR14 empty batch: the tie set is [] and the margin null, riding
+    # with the AR6 null governing pair (the empty-batch law, contest
+    # form).
+    check(
+        "AR14 empty batch ties [] margin null",
+        s_ar6["governing_ties"] == [] and s_ar6["governing_margin"] is None,
+        json.dumps(s_ar6),
+    )
+    # AR15 GRID27 batch invariants (20261214 derive16 round): the whole
+    # frozen grid arbitrated in one batch - ties[0] is the governing row
+    # and the tie length equals route_counts[highest_scrutiny], the two
+    # severity laws pinned to agree inside one summary line.
+    doc_grid_ar = build_batch(
+        [{"verdict": v, "grade": g, "confidence": c}
+         for v, g, c in grid_cells],
+        arbitrate=True,
+    )
+    s_grid_ar = doc_grid_ar["summary"]
+    check(
+        "AR15 grid27 batch ties invariants",
+        s_grid_ar["governing_ties"][0] == s_grid_ar["governing_row"]
+        and len(s_grid_ar["governing_ties"])
+        == s_grid_ar["route_counts"][s_grid_ar["highest_scrutiny"]],
+        json.dumps({"row": s_grid_ar["governing_row"],
+                    "ties": s_grid_ar["governing_ties"]}),
+    )
+    doc_grid_ar_b = build_batch(
+        [{"verdict": v, "grade": g, "confidence": c}
+         for v, g, c in grid_cells],
+        arbitrate=True,
+    )
+    check(
+        "AR15b grid27 arbitrate rerun deterministic",
+        json.dumps(doc_grid_ar, ensure_ascii=False)
+        == json.dumps(doc_grid_ar_b, ensure_ascii=False),
     )
 
     print("prm_route selftest:", "PASS" if ok else "RED")
@@ -1346,7 +1507,7 @@ def main(argv=None):
     parser.add_argument("--pack-ref", default="", help="envelope: emitted pack path stamped into the route row ref block (what a full-audit or spot-check hop reads)")
     parser.add_argument("--rows", help="batch form: route every row of this json array file ({verdict, grade, confidence?, id?, ref?}) and append one route-count summary line")
     parser.add_argument("--attention-queue", action="store_true", help="batch form: with --rows, the summary additionally carries attention_queue - row indices in deterministic attention order (severity descending per the frozen attention ladder, ties in input row order); requires --rows")
-    parser.add_argument("--arbitrate", action="store_true", help="batch form: with --rows, the summary additionally carries governing_row/governing_id - deterministic multi-candidate arbitration (scrutiny-first): the row carrying the most severe route governs, ties in input row order; requires --rows")
+    parser.add_argument("--arbitrate", action="store_true", help="batch form: with --rows, the summary additionally carries governing_row/governing_id - deterministic multi-candidate arbitration (scrutiny-first): the row carrying the most severe route governs, ties in input row order; plus governing_ties (rows at the governing severity, ascending) and governing_margin (severity gap to the runner-up, null when none); requires --rows")
     parser.add_argument("--selftest", action="store_true", help="walk the frozen decision table and exit")
     args = parser.parse_args(argv)
     if args.selftest:
