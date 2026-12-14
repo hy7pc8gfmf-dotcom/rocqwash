@@ -54,7 +54,9 @@ Dependencies.  Python 3 standard library only.  The default path is
   path additionally uses the netrc token (read-only GET to api.github.com
   under the NETRED rules: 403/429/5xx exponential backoff via the shared
   tools/_http_backoff.py pure functions, Retry-After honored, at most a
-  two-hop manual redirect whose second hop carries no Authorization header),
+  two-hop manual redirect whose second hop carries no Authorization header
+  and is taken only to a strict same-host https Location - any other scheme
+  or a cross-host target is refused before the second request),
   one `git remote get-url origin` query for repo resolution, and time.sleep
   inside backoff waits only (never in the output).
 
@@ -84,7 +86,13 @@ Evidence.  --selftest on frozen in-process vectors (anchor vectors are
   --rows) at rc2; byte-determinism of the anchor block on identical canned
   payloads; the --anchor-max-runs cap respected with a named note; zero
   run_id rows scoring null without fabrication; repo-resolution failure and
-  netrc-token failure each reporting unavailable at rc0.
+  netrc-token failure each reporting unavailable at rc0.  VA13 pins the
+  hop-2 Location gate (d13-prop-4): a hop-1 30x whose Location is file://
+  (or any non-https or cross-host target) is refused before a second
+  request exists - status unavailable with the refusal and the target named,
+  api.requests stuck at the hop-1 count (1), redirect_hops 0 (the refused
+  continuation is not a performed hop); the two-hop vector is same-host
+  https and keeps asserting the credential-free hop 2.
 
 Exit-codes.  0 score emitted (a false green is calibration data: rc0 with
   zero_tolerance_ok false; an anchor-unavailable outcome is likewise data:
@@ -151,7 +159,15 @@ Exit-codes.  0 score emitted (a false green is calibration data: rc0 with
 #   most one continuation (two hops total): hop 1 carries the token, hop 2
 #   re-GETs the Location with NO Authorization header (forwarding credentials
 #   to a redirect target is the failure ci_triage live-probed), a hop-2
-#   redirect or missing Location lands unavailable.  The token is read from
+#   redirect or missing Location lands unavailable.  The hop-2 Location is
+#   parsed before the second request exists: only strict same-host https
+#   continues (scheme == https AND netloc == the hop-1 request's host); a
+#   file://, http://, or cross-host target is refused there - status
+#   unavailable with the reason naming the target and zero extra requests
+#   (d13-prop-4: the credential-free re-GET must not be pivotable onto
+#   file:// or any foreign scheme; a legitimate cross-host continuation
+#   degrades to anchor-unavailable data, never a fabricated dimension).
+#   The token is read from
 #   the netrc machine github.com password field with the same parsing
 #   convention as tools/ci_triage.py netrc_token (single-line 6-column form
 #   and multi-line form); the copy here is convention-parallel and
@@ -170,6 +186,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -548,12 +565,17 @@ def anchor_fetch_run(url, token, timeout, retry_max, _open=None, _sleep=None):
     replaces the delay); redirects are manual and capped at one continuation
     (two hops total; hop 2 carries no Authorization header - forwarding the
     token to a redirect target is the credential-leak face ci_triage
-    live-probed); everything else is AnchorError with the status named.  The
-    error body is never read (no token-adjacent bytes echo into output)."""
+    live-probed; the hop-2 Location itself must parse to strict same-host
+    https - any other scheme or a cross-host target is refused before the
+    second request is built, so the credential-free re-GET cannot be pivoted
+    onto file:// or a foreign host); everything else is AnchorError with the
+    status named.  The error body is never read (no token-adjacent bytes echo
+    into output)."""
     do_open = _open if _open is not None else _real_open
     do_sleep = _sleep if _sleep is not None else time.sleep
     delays = _http_backoff.backoff_delays(retry_max)
     stats = {"requests": 0, "redirect_hops": 0, "backoffs": 0}
+    hop1_netloc = urllib.parse.urlsplit(url).netloc
     attempt = 0
     while True:
         req = urllib.request.Request(
@@ -578,6 +600,13 @@ def anchor_fetch_run(url, token, timeout, retry_max, _open=None, _sleep=None):
                 if not loc:
                     raise AnchorError(
                         "hop 1: HTTP %d redirect without Location" % e.code,
+                        stats,
+                    )
+                target = urllib.parse.urlsplit(loc)
+                if target.scheme != "https" or target.netloc != hop1_netloc:
+                    raise AnchorError(
+                        "hop 2: non-https or cross-host redirect target "
+                        "refused: %s" % loc,
                         stats,
                     )
                 stats["redirect_hops"] += 1
@@ -1375,8 +1404,9 @@ def _selftest():
     )
 
     # VA3 two-hop redirect: hop 1 (with token) 302 -> hop 2 (NO Authorization
-    # header) 200; hops counted; the anchored result lands.
-    signed = "https://signed.example/runs/101?sig=abc"
+    # header) 200; hops counted; the anchored result lands.  Same-host https
+    # (the hop-2 Location gate admits exactly this shape).
+    signed = "https://api.github.com/repos/o/r/actions/runs/101?sig=abc"
     open3 = _CannedOpen(
         body_override=lambda obj: json.dumps(obj).encode("utf-8"),
         payloads={"?sig=abc": canned_run_payload(101, "success")},
@@ -1606,6 +1636,72 @@ def _selftest():
         check("VA12 no-entry red", "no machine github.com" in str(exc))
     check("VA12 token never echoed", "TOK" not in json.dumps(
         json.load(open(outva12, encoding="utf-8"))))
+
+    # VA13 hop-2 Location gate (d13-prop-4): a hop-1 30x whose Location
+    # pivots off the credential scope is refused BEFORE any second request
+    # exists - the credential-free re-GET can otherwise be aimed at file://
+    # or a foreign host, and local/foreign bytes would silently become the
+    # anchored run payload.  Refusal lands anchor-unavailable (data, rc 0)
+    # with the reason naming the target, api.requests stuck at the hop-1
+    # count (1), redirect_hops 0 (the refused continuation is not a
+    # performed hop), and the opener never sees the refused target.
+    rows_va13 = [{"verdict": "MATCH", "grade": "G1", "label": True,
+                  "run_id": 901}]
+    for tag, loc in (
+        ("file-scheme", "file:///tmp/x"),
+        ("cross-host-https", "https://evil.example/runs/901"),
+        ("same-host-http", "http://api.github.com/repos/o/r/actions/runs/901"),
+    ):
+        open13 = _CannedOpen(
+            payloads={"/runs/901": canned_run_payload(901, "success")},
+            failures=[(302, {"Location": loc})],
+        )
+        fva13 = rows_file("rows_va13_%s.json" % tag, rows_va13)
+        outva13 = os.path.join(work, "score_va13_%s.json" % tag)
+        rcva13 = run(fva13, outva13,
+                     anchor=anchor_opts(open13, env={"GITHUB_REPOSITORY": "o/r"}))
+        check("VA13 %s rc stays 0" % tag, rcva13 == 0, "rc=%s" % rcva13)
+        a13 = json.load(open(outva13, encoding="utf-8"))["anchor"]
+        check(
+            "VA13 %s unavailable with refusal named" % tag,
+            a13["status"] == "unavailable"
+            and "hop 2: non-https or cross-host redirect target refused"
+                in (a13["reason"] or "")
+            and loc in (a13["reason"] or "")
+            and a13["agreement"] is None and a13["runs"] == {},
+            json.dumps(a13, default=str)[:300],
+        )
+        check(
+            "VA13 %s zero extra requests" % tag,
+            a13["api"]["requests"] == 1
+            and a13["api"]["redirect_hops"] == 0
+            and a13["api"]["backoffs"] == 0
+            and len(open13.calls) == 1
+            and not any(u.startswith("file:") or "evil.example" in u
+                        for u, _ in open13.calls),
+            json.dumps(a13["api"]) + " | "
+            + json.dumps([u for u, _ in open13.calls]),
+        )
+    # In-process pin: anchor_fetch_run raises the exact refusal and the
+    # stats stay at the hop-1 request with zero performed hops/backoffs.
+    def _hop1_302_file(req, timeout):
+        raise urllib.error.HTTPError(
+            req.full_url, 302, "canned", {"Location": "file:///tmp/x"}, None
+        )
+    try:
+        anchor_fetch_run(
+            "https://api.github.com/repos/o/r/actions/runs/901", "TOK",
+            30, 3, _open=_hop1_302_file, _sleep=lambda s: None,
+        )
+        check("VA13 fetch-level refusal", False, "no AnchorError")
+    except AnchorError as exc:
+        check(
+            "VA13 fetch-level refusal",
+            str(exc) == "hop 2: non-https or cross-host redirect target "
+            "refused: file:///tmp/x"
+            and exc.stats == {"requests": 1, "redirect_hops": 0, "backoffs": 0},
+            "%s | %s" % (exc, exc.stats),
+        )
 
     print("prm_score selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
