@@ -2,33 +2,29 @@
 # -*- coding: utf-8 -*-
 """evolve.py - autonomous evolution engine v1 for rocqwash (tools/).
 
-Purpose.  The law-three harvest→derive→draft pipeline: turn live repository
-  signals into a reviewed, human-gated task-brief draft for the next round.
-  Harvest collects six signal classes by subprocess of the existing engines:
-  norm-lint fitness, new ci-red events from one sentinel --once round, the
-  suite last state, registry-audit accounts with increment, maintained
-  UNRECOGNIZED sentinel events, and the gate-health readings (doc_lint rc,
-  recorded suite ledger, whitelist norm errors). Derive applies fixed
-  scoring rules plus genetic standing candidates; draft renders the
-  human-gated brief to --draft-out; draft-only: selection is not
-  implemented in this code, no candidate is executed, the repository is
-  never written.
+Purpose.  The law-three harvest→derive→draft pipeline: turn live repository signals
+  into a reviewed, human-gated task-brief draft for the next round.  Harvest
+  collects six signal classes by subprocess of the existing engines: norm-lint
+  fitness, new ci-red events from one sentinel --once round, the suite last
+  state, registry-audit accounts with increment, maintained UNRECOGNIZED
+  sentinel events, gate-health readings.  Derive applies fixed scoring rules
+  plus genetic standing candidates; draft renders the brief to --draft-out;
+  draft-only: selection is not implemented in this code, no candidate is
+  executed, the repository is never written.
 
 Interface.  python3 tools/evolve.py --draft-out PATH [--json PATH] [--top N]
   [--baseline PATH] [--watch-repo ORG/REPO]... [--sentinel-state PATH]
   [--suite-ledger PATH | --suite-now] [--gate] [--registry-git REPO
-  --registry-ref REF] [--worktree-scan] | --selftest; see the extended
-  contract below.
+  --registry-ref REF] [--worktree-scan] | --selftest; contract below.
 
 Dependencies.  Python 3 stdlib only; sibling engines norm_lint.py, doc_lint.py,
   cw_sentinel.py, registry_audit.py, tests/run_tests.sh and the frozen eight
   list in certify/frozen8.py live relative to this engine; git on PATH.
 
-Evidence.  --selftest vectors: canned signal injection (real subprocesses
-  and stub engines), candidate-rule unit judgments, draft formation, frozen
-  exclusion, sentinel seen-idempotence, deterministic double run, and the
-  clean-HEAD fitness face (a dirty live tree measures delta 0 on HEAD and
-  only moves under --worktree-scan).
+Evidence.  --selftest vectors: canned signal injection (real subprocesses and
+  stub engines), candidate-rule unit judgments, draft formation, frozen
+  exclusion, sentinel seen-idempotence, deterministic double run, clean-HEAD
+  fitness face (dirty tree: delta 0 on HEAD, moves only under --worktree-scan).
 
 Exit-codes.  0 = harvest/derive/draft completed (adverse signals are data);
   2 = usage error; 9 = missing or unreachable input (fail-loud).

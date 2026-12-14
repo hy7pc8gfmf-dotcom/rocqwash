@@ -950,7 +950,7 @@ t_evolve() {
   # harvest signal classes by subprocess of the existing engines, derive
   # scored candidates by fixed rules, draft the human-gated next-round task
   # brief (constitution three-law preamble auto-carried). tests/test_evolve.py
-  # minimal shell, three checks: --selftest rc=0 with eleven PASS vector
+  # minimal shell, three checks: --selftest rc=0 with twelve PASS vector
   # groups (canned signal injection via real subprocesses and stub engines,
   # gate-health harvest, candidate rules, draft formation, frozen exclusion,
   # sentinel seen-idempotence, deterministic
