@@ -14,11 +14,18 @@ Purpose.  Single append/read port of the PRM calibration-round ledger (one
   ledger into one canonical aggregate line {domains, rows, total_domains}
   where each domain carries its admission_state/last_round (the state
   face's law, per domain), its verdict tallies, and its first/last row
-  ordinals: the one-call answer to where every domain stands.
+  ordinals: the one-call answer to where every domain stands.  --recover
+  performs explicit torn-tail crash recovery: it classifies the ledger
+  lines in file order, refuses interior damage rc 9, and for a torn tail
+  backs the whole file up byte-for-byte, truncates the ledger to the
+  last committed row's newline, and quarantines the torn bytes verbatim
+  (--dry-run prints the same plan plus a bounded tail preview and writes
+  nothing; a clean ledger is idempotent data, quarantined_bytes 0 and no
+  sidecars).
 
 Interface.  `prm_ledger.py --append P | --read [--domain D] | --state
-  --domain D [--ledger P] | --stats [--domain D] | --selftest`.  Exactly
-  one action flag per run.
+  --domain D [--ledger P] | --stats [--domain D] | --recover [--dry-run]
+  | --selftest`.  Exactly one action flag per run.
 
 Dependencies.  Python 3 standard library only; zero network; zero subprocess;
   plain JSONL with one-process-at-a-time discipline; the fingerprint helper
@@ -37,12 +44,24 @@ Evidence.  --selftest on temporary fixtures: happy-path append carrying the
   pin (every stats domain equals its --state answer), --domain narrowing
   with zero-match rc 9, one canonical sorted-key line with ledger byte-hold,
   rerun determinism, a corrupt verdict anywhere in the counted rows rc 9,
-  usage conflicts, empty-ledger empty map and absent-ledger rc 9.
+  usage conflicts, empty-ledger empty map and absent-ledger rc 9.  Recover
+  face: torn-tail recovery checked byte-for-byte (backup equals the
+  pre-recover bytes, quarantine holds the torn tail verbatim, --read lists
+  the kept rows), clean-rerun idempotence (quarantined_bytes 0, no new
+  sidecars, bytes hold), interior-corruption refusal naming the line with
+  the file untouched, dry-run zero-write plan, the append/tear/recover/
+  re-append closed loop proving the seen set survives, usage conflicts and
+  absent-ledger rc 9, plus the clean-with-trailing-blank, unterminated-row
+  and all-corrupt tail rulings and a sidecar collision refusal under a
+  frozen clock.
 
 Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
-  (matches are data; an existing-but-empty ledger stats to the empty map);
-  1 selftest red; 2 usage error; 9 missing or corrupt input (including a
-  counted row whose verdict sits outside the vocabulary).
+  (matches are data; an existing-but-empty ledger stats to the empty map),
+  recover completed, cleanly idempotent, or dry-run planned; 1 selftest
+  red; 2 usage error; 9 missing or corrupt input (including a counted row
+  whose verdict sits outside the vocabulary, an absent ledger under
+  recover, interior damage a recover refuses, or an already existing
+  recover sidecar).
 """
 # Design notes (kept outside the five-field block: annotation-standard
 # budget discipline):
@@ -85,6 +104,30 @@ Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
 #   <repo>/docs/prm-calibration-ledger.jsonl (this file lives in tools/).
 #   An append creates the parent directories; a read or state on an absent
 #   ledger exits 9 (loud, no silent empty).
+#
+# Torn-tail recovery (recover face)
+#   Every committed row is canon(entry) + "\n", so a crash mid-append can
+#   only damage bytes after the last committed newline: the tail.  The
+#   recover face classifies lines in file order exactly like read_ledger
+#   (a newline-terminated line is a row when it parses to a JSON object,
+#   blank when whitespace-only, corrupt otherwise) and demands the crash
+#   signature: every corrupt line sits after the last valid row.  Interior
+#   damage (a valid row after a corrupt line) is refused rc 9 naming the
+#   line - dropping a possibly committed row silently is forbidden.  A
+#   torn tail is recovered in a fixed order: byte-for-byte backup sidecar
+#   first, then the verbatim quarantine sidecar, then the truncate, so a
+#   crash mid-recover can never lose bytes the backup does not already
+#   hold.  A non-empty open tail (bytes after the last newline, whether
+#   they parse or not) is uncommitted by the canon law and always
+#   quarantined, so the kept prefix - up to and including the last valid
+#   row's newline - is exactly the committed-row set.  A clean ledger (no
+#   corrupt line, no open tail) is idempotent data: quarantined_bytes 0,
+#   no sidecars, bytes hold.  Sidecar names carry a UTC stamp; an already
+#   existing target refuses rc 9 rather than ever overwriting original
+#   bytes.  --dry-run prints the same plan plus a bounded tail preview and
+#   writes nothing.  No other face ever auto-recovers: read/state/stats/
+#   append keep the loud rc 9 on damaged lines, so recovery stays an
+#   explicit, named act and the seen set survives it.
 
 import argparse
 import datetime
@@ -101,6 +144,7 @@ SCHEMA = "rocqwash-prm-ledger/1"
 LEDGER_NAME = "prm-calibration-ledger.jsonl"
 SELFTEST_MARK = "PRM-LEDGER-SELFTEST PASS"
 SEP = "\x1f"
+RECOVER_PREVIEW_CAP = 80
 
 VERDICTS = ("admitted", "not-admitted", "pending")
 RECORD_FIELDS = ("round", "rubric_ver", "domain", "pilot_n", "metrics",
@@ -447,6 +491,123 @@ def stats_face(ledger_path, domain, out):
     return EXIT_OK
 
 
+def classify_ledger_bytes(data):
+    """Classify raw ledger bytes for the recover face.
+
+    Lines are classified in file order exactly like read_ledger: a
+    newline-terminated line is a row when it parses to a JSON object,
+    blank when whitespace-only, corrupt otherwise.  A non-empty open tail
+    (bytes after the last newline, whether they parse or not) is
+    uncommitted by the canon(entry)+"\\n" law and always belongs to the
+    torn tail, so the kept prefix - up to and including the last valid
+    row's newline - is exactly the committed-row set.  Returns a dict:
+    kept_rows, kept_prefix_len, first_corrupt (line number or None),
+    last_valid_lineno, tail_bytes, clean (no corrupt line and no open
+    tail).
+    """
+    parts = data.split(b"\n")
+    lines, tail = parts[:-1], parts[-1]
+    offset = 0
+    kept_rows = 0
+    kept_prefix_len = 0
+    last_valid_lineno = 0
+    first_corrupt = None
+    for lineno, raw in enumerate(lines, 1):
+        offset += len(raw) + 1
+        try:
+            text = raw.decode("utf-8").strip()
+        except UnicodeDecodeError:
+            text = None
+        if text == "":
+            continue
+        try:
+            obj = json.loads(text)
+        except (TypeError, ValueError):
+            obj = None
+        if isinstance(obj, dict):
+            kept_rows += 1
+            kept_prefix_len = offset
+            last_valid_lineno = lineno
+        elif first_corrupt is None:
+            first_corrupt = lineno
+    return {
+        "kept_rows": kept_rows,
+        "kept_prefix_len": kept_prefix_len,
+        "first_corrupt": first_corrupt,
+        "last_valid_lineno": last_valid_lineno,
+        "tail_bytes": data[kept_prefix_len:],
+        "clean": first_corrupt is None and not tail,
+    }
+
+
+def recover_face(ledger_path, dry_run, out):
+    """Torn-tail crash recovery: backup, quarantine, truncate.
+
+    Interior damage (a valid row after a corrupt line) is refused rc 9
+    naming the line: it is not a crash signature, and dropping a possibly
+    committed row silently is forbidden.  A clean ledger is idempotent
+    data: the plan line reports quarantined_bytes 0 and nothing is
+    written.  A torn tail is recovered in a fixed order - byte-for-byte
+    backup sidecar, verbatim quarantine sidecar, then the truncate - so a
+    crash mid-recover can never lose bytes the backup does not already
+    hold.  --dry-run prints the same plan plus a bounded tail preview and
+    writes nothing.  An already existing sidecar target refuses rc 9
+    rather than ever overwriting original bytes.
+    """
+    if not os.path.isfile(ledger_path):
+        raise InputError("ledger not found: %s" % os.path.abspath(ledger_path))
+    with open(ledger_path, "rb") as handle:
+        data = handle.read()
+    info = classify_ledger_bytes(data)
+    if (info["first_corrupt"] is not None
+            and info["first_corrupt"] < info["last_valid_lineno"]):
+        raise CorruptLedger(
+            "ledger line %d is corrupt before valid row %d; interior "
+            "damage is not a crash signature, recover refuses (%s)"
+            % (info["first_corrupt"], info["last_valid_lineno"],
+               os.path.abspath(ledger_path)))
+    if info["clean"]:
+        out.write(canon({"action": "recover", "backup": "",
+                         "kept_rows": info["kept_rows"], "quarantine": "",
+                         "quarantined_bytes": 0}) + "\n")
+        out.stderr.write("recover: ledger clean, nothing to do "
+                         "(ledger=%s)\n" % ledger_path)
+        return EXIT_OK
+    tail = info["tail_bytes"]
+    stamp = utcnow().strftime("%Y%m%dT%H%M%SZ")
+    backup_path = "%s.prerecover-%s.bak" % (ledger_path, stamp)
+    quarantine_path = "%s.quarantine-%s.txt" % (ledger_path, stamp)
+    plan = {
+        "action": "recover",
+        "backup": backup_path,
+        "kept_rows": info["kept_rows"],
+        "quarantine": quarantine_path,
+        "quarantined_bytes": len(tail),
+    }
+    if dry_run:
+        out.write(canon(plan) + "\n")
+        out.stderr.write("recover: dry-run, nothing written; tail preview "
+                         "(first %d of %d byte(s)): %r\n"
+                         % (min(len(tail), RECOVER_PREVIEW_CAP), len(tail),
+                            tail[:RECOVER_PREVIEW_CAP]))
+        return EXIT_OK
+    for target in (backup_path, quarantine_path):
+        if os.path.lexists(target):
+            raise InputError("recover sidecar already exists, refusing to "
+                             "overwrite original bytes: %s" % target)
+    with open(backup_path, "wb") as handle:
+        handle.write(data)
+    with open(quarantine_path, "wb") as handle:
+        handle.write(tail)
+    with open(ledger_path, "r+b") as handle:
+        handle.truncate(info["kept_prefix_len"])
+    out.write(canon(plan) + "\n")
+    out.stderr.write("recover: kept %d committed row(s), quarantined %d "
+                     "byte(s) (ledger=%s)\n"
+                     % (info["kept_rows"], len(tail), ledger_path))
+    return EXIT_OK
+
+
 def run(args, out):
     """Command body split out for the selftest's in-process vectors."""
     ledger_path = resolve_ledger(args.ledger)
@@ -457,6 +618,8 @@ def run(args, out):
         return read_face(ledger_path, args.domain, out)
     if args.stats:
         return stats_face(ledger_path, args.domain, out)
+    if args.recover:
+        return recover_face(ledger_path, args.dry_run, out)
     return state_face(ledger_path, args.domain, out)
 
 
@@ -965,6 +1128,262 @@ def selftest():
             ["--stats", "--ledger", os.path.join(work, "stats-absent.jsonl")])
         if rc != EXIT_INPUT:
             fails.append("W8 absent-ledger stats should rc=9 (rc=%d)" % rc)
+
+        def _sidecars(name):
+            return sorted(item for item in os.listdir(work)
+                          if item.startswith(name + ".")
+                          and (".prerecover-" in item
+                               or ".quarantine-" in item))
+
+        def _plan(out_text):
+            got_plan = None
+            try:
+                got_plan = json.loads(out_text)
+            except ValueError:
+                pass
+            return got_plan if isinstance(got_plan, dict) else None
+
+        # R1 torn-tail recovery: rc 0, ledger truncates to the committed
+        # prefix, backup equals pre-recover bytes, quarantine holds the
+        # torn bytes verbatim, --read lists the kept rows.
+        r_ledger = os.path.join(work, "recover-torn.jsonl")
+        r_rows = [canon({"schema": SCHEMA, "id": "R1-%d" % ordinal,
+                         "domain": "repair", "round": "R1",
+                         "verdict": "admitted"}) for ordinal in (1, 2)]
+        r_prefix = ("".join(row + "\n" for row in r_rows)).encode("utf-8")
+        torn = b'{"id": "torn-3", "dom'
+        with open(r_ledger, "wb") as handle:
+            handle.write(r_prefix + torn)
+        r1_pre = open(r_ledger, "rb").read()
+        rc, out, _ = _selftest_vector(["--recover", "--ledger", r_ledger])
+        plan = _plan(out)
+        if rc != 0 or out.count("\n") != 1 or plan is None \
+                or plan.get("action") != "recover" \
+                or plan.get("kept_rows") != 2 \
+                or plan.get("quarantined_bytes") != len(torn) \
+                or not plan.get("backup") or not plan.get("quarantine"):
+            fails.append("R1 recover plan line wrong (rc=%d out=%r)"
+                         % (rc, out))
+        if open(r_ledger, "rb").read() != r_prefix:
+            fails.append("R1 ledger should truncate to the committed prefix")
+        if plan and os.path.isfile(plan.get("backup", "")):
+            if open(plan["backup"], "rb").read() != r1_pre:
+                fails.append("R1 backup should equal pre-recover bytes")
+        else:
+            fails.append("R1 backup sidecar missing (out=%r)" % out)
+        if plan and os.path.isfile(plan.get("quarantine", "")):
+            if open(plan["quarantine"], "rb").read() != torn:
+                fails.append("R1 quarantine should hold torn bytes verbatim")
+        else:
+            fails.append("R1 quarantine sidecar missing (out=%r)" % out)
+        rc, out, err = _selftest_vector(["--read", "--ledger", r_ledger])
+        if rc != 0 or out.count("\n") != 2 or "R1-2" not in out \
+                or "2/2" not in err:
+            fails.append("R1 --read should list the 2 kept rows (rc=%d "
+                         "out=%r err=%r)" % (rc, out, err))
+
+        # R2 clean rerun: quarantined_bytes 0, no new sidecars, bytes hold.
+        r2_sidecars = _sidecars("recover-torn.jsonl")
+        r2_bytes = open(r_ledger, "rb").read()
+        rc, out, _ = _selftest_vector(["--recover", "--ledger", r_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("quarantined_bytes") != 0:
+            fails.append("R2 clean rerun should rc=0 quarantined_bytes=0 "
+                         "(rc=%d out=%r)" % (rc, out))
+        if _sidecars("recover-torn.jsonl") != r2_sidecars:
+            fails.append("R2 clean rerun must not create sidecars")
+        if open(r_ledger, "rb").read() != r2_bytes:
+            fails.append("R2 clean rerun must hold ledger bytes")
+
+        # R3 interior damage: rc 9 naming the line, file and sidecars
+        # untouched.
+        r3_ledger = os.path.join(work, "recover-interior.jsonl")
+        with open(r3_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"id": "R3-1", "domain": "repair"}) + "\n")
+            handle.write("not-json{\n")
+            handle.write(canon({"id": "R3-2", "domain": "repair"}) + "\n")
+        r3_bytes = open(r3_ledger, "rb").read()
+        rc, _, err = _selftest_vector(["--recover", "--ledger", r3_ledger])
+        if rc != EXIT_INPUT or "line 2" not in err:
+            fails.append("R3 interior damage should rc=9 naming line 2 "
+                         "(rc=%d err=%r)" % (rc, err))
+        if open(r3_ledger, "rb").read() != r3_bytes:
+            fails.append("R3 refuse must leave the ledger untouched")
+        if _sidecars("recover-interior.jsonl"):
+            fails.append("R3 refuse must not create sidecars")
+
+        # R4 dry-run: same plan plus bounded preview, zero writes.
+        r4_ledger = os.path.join(work, "recover-dryrun.jsonl")
+        r4_tail = b'{"torn": tru'
+        with open(r4_ledger, "wb") as handle:
+            handle.write(r_prefix + r4_tail)
+        r4_bytes = open(r4_ledger, "rb").read()
+        rc, out, err = _selftest_vector(
+            ["--recover", "--dry-run", "--ledger", r4_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("kept_rows") != 2 \
+                or plan.get("quarantined_bytes") != len(r4_tail) \
+                or not plan.get("backup") or not plan.get("quarantine"):
+            fails.append("R4 dry-run plan wrong (rc=%d out=%r)" % (rc, out))
+        if "preview" not in err:
+            fails.append("R4 dry-run should print a bounded preview "
+                         "(err=%r)" % err)
+        if open(r4_ledger, "rb").read() != r4_bytes:
+            fails.append("R4 dry-run must not write the ledger")
+        if _sidecars("recover-dryrun.jsonl"):
+            fails.append("R4 dry-run must not create sidecars")
+
+        # R5 closed loop: append -> tear the tail -> recover -> re-append
+        # the same record duplicate-skips, proving the seen set survived.
+        r5_ledger = os.path.join(work, "recover-loop.jsonl")
+        rec5_path = os.path.join(work, "round_r5_repair.json")
+        _write_json(rec5_path, rec)
+        rc, _, _ = _selftest_vector(
+            ["--append", rec5_path, "--ledger", r5_ledger])
+        if rc != 0:
+            fails.append("R5 seed append should rc=0 (rc=%d)" % rc)
+        with open(r5_ledger, "ab") as handle:
+            handle.write(b'{"id": "torn", "act')
+        rc, _, _ = _selftest_vector(["--recover", "--ledger", r5_ledger])
+        if rc != 0:
+            fails.append("R5 recover should rc=0 (rc=%d)" % rc)
+        rc, out, _ = _selftest_vector(
+            ["--append", rec5_path, "--ledger", r5_ledger])
+        if rc != 0 or "duplicate-skip id=" not in out:
+            fails.append("R5 re-append should duplicate-skip rc=0 proving "
+                         "the seen set survived (rc=%d out=%r)" % (rc, out))
+
+        # R6 usage face: --recover conflicts rc 2; absent ledger rc 9.
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--append", rec_path, "--ledger", r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --append should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--read", "--ledger", r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --read should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--state", "--domain", "repair", "--ledger",
+             r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --state should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--stats", "--ledger", r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --stats should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(["--recover", "--selftest"])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --selftest should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--domain", "repair", "--ledger", r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --recover --domain should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--dry-run", "--read", "--ledger", r5_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("R6 --dry-run without --recover should rc=2 "
+                         "(rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--recover", "--ledger",
+             os.path.join(work, "recover-absent.jsonl")])
+        if rc != EXIT_INPUT:
+            fails.append("R6 --recover on an absent ledger should rc=9 "
+                         "(rc=%d)" % rc)
+
+        # RE1 a clean ledger with trailing blank lines is idempotent data:
+        # quarantined_bytes 0, no sidecars, bytes hold (dry-run first).
+        re1_ledger = os.path.join(work, "recover-blank.jsonl")
+        with open(re1_ledger, "wb") as handle:
+            handle.write(r_prefix + b"\n")
+        re1_bytes = open(re1_ledger, "rb").read()
+        rc, out, _ = _selftest_vector(
+            ["--recover", "--dry-run", "--ledger", re1_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("quarantined_bytes") != 0 \
+                or plan.get("backup") != "" or plan.get("quarantine") != "":
+            fails.append("RE1 clean dry-run plan wrong (rc=%d out=%r)"
+                         % (rc, out))
+        rc, out, _ = _selftest_vector(["--recover", "--ledger", re1_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("quarantined_bytes") != 0:
+            fails.append("RE1 clean recover should rc=0 quarantined_bytes=0 "
+                         "(rc=%d out=%r)" % (rc, out))
+        if open(re1_ledger, "rb").read() != re1_bytes:
+            fails.append("RE1 clean recover must hold ledger bytes")
+        if _sidecars("recover-blank.jsonl"):
+            fails.append("RE1 clean recover must not create sidecars")
+
+        # RE2 an unterminated final row is uncommitted by the canon law:
+        # it is quarantined verbatim, the committed prefix is kept.
+        re2_ledger = os.path.join(work, "recover-unterminated.jsonl")
+        re2_open = b'{"schema": "rocqwash-prm-ledger/1", "id": "RE2"}'
+        with open(re2_ledger, "wb") as handle:
+            handle.write(r_prefix + re2_open)
+        rc, out, _ = _selftest_vector(["--recover", "--ledger", re2_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("kept_rows") != 2 \
+                or plan.get("quarantined_bytes") != len(re2_open):
+            fails.append("RE2 unterminated-row plan wrong (rc=%d out=%r)"
+                         % (rc, out))
+        if plan and os.path.isfile(plan.get("quarantine", "")):
+            if open(plan["quarantine"], "rb").read() != re2_open:
+                fails.append("RE2 quarantine should hold the open row "
+                             "verbatim")
+        else:
+            fails.append("RE2 quarantine sidecar missing (out=%r)" % out)
+        if open(re2_ledger, "rb").read() != r_prefix:
+            fails.append("RE2 ledger should keep only the committed prefix")
+
+        # RE3 an all-corrupt ledger is pure tail: kept_rows 0, ledger
+        # truncates empty, backup holds the original bytes.
+        re3_ledger = os.path.join(work, "recover-allcorrupt.jsonl")
+        re3_pre = b"garbage\nmore garbage\n"
+        with open(re3_ledger, "wb") as handle:
+            handle.write(re3_pre)
+        rc, out, _ = _selftest_vector(["--recover", "--ledger", re3_ledger])
+        plan = _plan(out)
+        if rc != 0 or plan is None or plan.get("kept_rows") != 0 \
+                or plan.get("quarantined_bytes") != len(re3_pre):
+            fails.append("RE3 all-corrupt plan wrong (rc=%d out=%r)"
+                         % (rc, out))
+        if open(re3_ledger, "rb").read() != b"":
+            fails.append("RE3 ledger should truncate to empty")
+        if plan and os.path.isfile(plan.get("backup", "")):
+            if open(plan["backup"], "rb").read() != re3_pre:
+                fails.append("RE3 backup should equal the original bytes")
+        else:
+            fails.append("RE3 backup sidecar missing (out=%r)" % out)
+
+        # RE4 sidecar collision under a frozen clock: an already existing
+        # target refuses rc 9, ledger untouched, quarantine not written.
+        re4_ledger = os.path.join(work, "recover-collision.jsonl")
+        with open(re4_ledger, "wb") as handle:
+            handle.write(r_prefix + b'{"torn"')
+        frozen = datetime.datetime(2026, 12, 14, 12, 0, 0,
+                                   tzinfo=datetime.timezone.utc)
+        frozen_stamp = frozen.strftime("%Y%m%dT%H%M%SZ")
+        clash = "%s.prerecover-%s.bak" % (re4_ledger, frozen_stamp)
+        with open(clash, "wb") as handle:
+            handle.write(b"stale")
+        saved_utcnow = globals()["utcnow"]
+        globals()["utcnow"] = lambda: frozen
+        try:
+            re4_bytes = open(re4_ledger, "rb").read()
+            rc, _, err = _selftest_vector(
+                ["--recover", "--ledger", re4_ledger])
+            if rc != EXIT_INPUT or "already exists" not in err \
+                    or frozen_stamp not in err:
+                fails.append("RE4 collision should rc=9 naming the target "
+                             "(rc=%d err=%r)" % (rc, err))
+            if open(re4_ledger, "rb").read() != re4_bytes:
+                fails.append("RE4 collision refuse must leave the ledger "
+                             "untouched")
+            if os.path.exists("%s.quarantine-%s.txt"
+                              % (re4_ledger, frozen_stamp)):
+                fails.append("RE4 collision refuse must not write the "
+                             "quarantine")
+        finally:
+            globals()["utcnow"] = saved_utcnow
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -972,15 +1391,15 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return EXIT_SELFTEST
-    sys.stdout.write("%s (19 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (29 vectors)\n" % SELFTEST_MARK)
     return EXIT_OK
 
 
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="prm_ledger.py",
-        description="PRM calibration ledger: append/read/state/stats "
-                    "docs/prm-calibration-ledger.jsonl (schema "
+        description="PRM calibration ledger: append/read/state/stats/"
+                    "recover docs/prm-calibration-ledger.jsonl (schema "
                     "rocqwash-prm-ledger/1, idempotent seen set, "
                     "append-only).")
     parser.add_argument("--append", default="",
@@ -996,6 +1415,14 @@ def build_parser():
                         help="fold the ledger into one aggregate line "
                              "{domains, rows, total_domains} (optional "
                              "--domain narrows; zero match exits 9)")
+    parser.add_argument("--recover", action="store_true",
+                        help="torn-tail crash recovery: back the whole "
+                             "ledger up byte-for-byte, truncate to the last "
+                             "committed row, quarantine the torn tail "
+                             "verbatim; interior damage refuses rc 9")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="recover only: print the plan plus a bounded "
+                             "tail preview, write nothing")
     parser.add_argument("--domain", default="",
                         help="read/state/stats: exact domain filter "
                              "(--state requires it)")
@@ -1015,13 +1442,21 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.selftest:
         if (args.append or args.read or args.state or args.stats
-                or args.domain):
+                or args.recover or args.dry_run or args.domain):
             parser.error("--selftest takes no run flags")
         return selftest()
-    actions = [bool(args.append), args.read, args.state, args.stats]
+    if args.recover:
+        if (args.append or args.read or args.state or args.stats
+                or args.selftest or args.domain):
+            parser.error("--recover takes no other action flags")
+    elif args.dry_run:
+        parser.error("--dry-run is only valid with --recover")
+    actions = [bool(args.append), args.read, args.state, args.stats,
+               args.recover]
     if sum(actions) != 1:
         parser.error("exactly one of --append P | --read [--domain D] | "
-                     "--state --domain D | --stats [--domain D] is required")
+                     "--state --domain D | --stats [--domain D] | "
+                     "--recover [--dry-run] is required")
     if args.state and not args.domain:
         parser.error("--state needs --domain D")
     try:
