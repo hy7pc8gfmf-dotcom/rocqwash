@@ -142,6 +142,19 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
         honest skip deterministic on any host; the anchor-guard
         registration increment's face vector; zero network, the child
         writes only its own removed temporary directory)
+     4j the prm-ledger --stats registration increment's two live calls
+        (zero network, everything on temporary fixtures): prm_ledger
+        {"stats": true, "ledger": <two-row fixture>} -> exit code: 0
+        with exactly the canon aggregate line {domains, rows,
+        total_domains} of those two rows, and prm_ledger {"stats":
+        true, "read": true} -> isError true with exit code: 2 (the
+        CLI's exactly-one-action-flag law surfacing as the typed usage
+        error, no dispatcher exclusivity logic); the in-process pins
+        ride here too (the generic lane's _tasks_registered_flags set
+        for the ledger face now carries --stats, and the schema face
+        mirrors the CLI argparse face one-to-one with the stats
+        boolean property and the description sentence naming the
+        aggregate, empty-map, and zero-match-exits-9 laws)
   14 usage_audit live spot (the usage-audit registration increment's
      face vector, one separate child session, everything on temporary
      fixtures): usage_audit {"scan": <tmp receipts dir>, "repo": REPO}
@@ -989,6 +1002,40 @@ def main():
                   encoding="utf-8", newline="\n") as h:
             h.write("idx\tprobe\tstatus\tnote\n7\twitness\tok\tclean\n")
         sv_out = os.path.join(tmp, "sweep-verdict.json")
+        # the prm-ledger --stats fixture (probe 4j): a two-row calibration
+        # ledger, one admitted repair row and one pending route row, both
+        # full record shape (round/rubric_ver/domain/pilot_n/metrics/
+        # verdict/actor/batch); the expected aggregate is built with the
+        # tool's canon discipline (sorted keys, compact separators,
+        # tools/prm_ledger.py canon())
+        pl_ledger = os.path.join(tmp, "stats-two-row.jsonl")
+        pl_rows = [
+            {"round": "R1", "rubric_ver": "rocqwash-prm-rubric/1",
+             "domain": "repair", "pilot_n": 3,
+             "metrics": {"agreement": 0.7, "false_green": 0.0},
+             "verdict": "admitted", "actor": "seat-b6",
+             "batch": "t-mcp-face-stats"},
+            {"round": "R1", "rubric_ver": "rocqwash-prm-rubric/1",
+             "domain": "route", "pilot_n": 2,
+             "metrics": {"agreement": 0.55, "false_green": 0.1},
+             "verdict": "pending", "actor": "seat-b6",
+             "batch": "t-mcp-face-stats"},
+        ]
+        with open(pl_ledger, "w", encoding="utf-8", newline="\n") as h:
+            for row in pl_rows:
+                h.write(json.dumps(row, sort_keys=True) + "\n")
+        pl_canon = json.dumps(
+            {"domains": {
+                "repair": {"admission_state": "admitted", "first_row": 1,
+                           "last_round": "R1", "last_row": 1, "rounds": 1,
+                           "tallies": {"admitted": 1, "not-admitted": 0,
+                                       "pending": 0}},
+                "route": {"admission_state": "pending", "first_row": 2,
+                          "last_round": "R1", "last_row": 2, "rounds": 1,
+                          "tallies": {"admitted": 0, "not-admitted": 0,
+                                      "pending": 1}}},
+             "rows": 2, "total_domains": 2},
+            ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         rc_assets = os.path.join(tmp, "rc-assets")
         os.mkdir(rc_assets)
         with open(os.path.join(rc_assets, "receipt.md"), "wb") as h:
@@ -1076,6 +1123,13 @@ def main():
             {"jsonrpc": "2.0", "id": 30, "method": "tools/call",
              "params": {"name": "repo_sync_apply",
                         "arguments": {"mode": "check"}}},
+            {"jsonrpc": "2.0", "id": 31, "method": "tools/call",
+             "params": {"name": "prm_ledger",
+                        "arguments": {"stats": True,
+                                      "ledger": pl_ledger}}},
+            {"jsonrpc": "2.0", "id": 32, "method": "tools/call",
+             "params": {"name": "prm_ledger",
+                        "arguments": {"stats": True, "read": True}}},
             "this line is not json",
         ]
         rc, lines, err = _session(requests)
@@ -1769,6 +1823,66 @@ def main():
         elif "memory card not found" not in text26:
             fails.append("probe4i memory_get unknown id should carry the "
                          "not-found face\n%s" % text26[:200])
+
+        # Probe 4j: the prm-ledger --stats registration increment's face
+        # vectors (two live calls on the temporary two-row fixture, zero
+        # network, zero writes; the in-process registered-flag pin and the
+        # schema one-to-one vector ride here too).
+        r31 = _by_id(lines, 31)
+        text31 = _result_text(r31)
+        if not r31 or r31.get("result", {}).get("isError"):
+            fails.append("probe4j prm_ledger stats should not be an "
+                         "error\n%s" % text31)
+        else:
+            face_lines = text31.split("\n")
+            if len(face_lines) < 2 or face_lines[0] != "exit code: 0" \
+                    or face_lines[1] != pl_canon:
+                fails.append("probe4j prm_ledger stats should answer "
+                             "exactly the canon aggregate line of the "
+                             "two-row fixture\nexpected=%r\nactual=%r"
+                             % (pl_canon, text31[:400]))
+        # the exactly-one-action-flag law rides in the CLI tool itself
+        # (tools/prm_ledger.py main(): a stats+read call parser-errors
+        # rc 2); the mapped call surfaces it as the typed usage error,
+        # the same face every CLI usage answer takes -- no dispatcher
+        # exclusivity logic.
+        r32 = _by_id(lines, 32)
+        text32 = _result_text(r32)
+        if not r32 or not r32.get("result", {}).get("isError"):
+            fails.append("probe4j prm_ledger stats+read should land the "
+                         "typed usage error (isError true)\n%s" % text32)
+        elif "exit code: 2" not in text32 or "exactly one of" not in \
+                text32 or "--stats" not in text32:
+            fails.append("probe4j prm_ledger stats+read should carry the "
+                         "CLI rc-2 usage face naming the action-flag "
+                         "law\n%s" % text32[:400])
+        # the registered-flags pin: the generic lane's exposure surface
+        # for the ledger face now carries --stats (the arg_map row), the
+        # same set _tasks_check_args enforces; asserted in-process
+        # against tools/mcp_server.py.
+        if os.path.join(REPO, "tools") not in sys.path:
+            sys.path.insert(0, os.path.join(REPO, "tools"))
+        import mcp_server
+        pl_flags = mcp_server._tasks_registered_flags("prm_ledger")
+        if "--stats" not in pl_flags:
+            fails.append("probe4j the ledger face's "
+                         "_tasks_registered_flags set should carry "
+                         "--stats (got %r)" % sorted(pl_flags))
+        # the schema face vector: the stats boolean property mirrors the
+        # bare CLI flag one-to-one, and the spec description names the
+        # three stats laws (aggregate line, empty map, zero match
+        # exits 9).
+        pl_spec = by_name.get("prm_ledger") or {}
+        pl_props = (pl_spec.get("inputSchema") or {}).get("properties") or {}
+        if pl_props.get("stats", {}).get("type") != "boolean":
+            fails.append("probe4j prm_ledger stats should be a boolean "
+                         "property mirroring the bare CLI --stats flag")
+        pl_desc = pl_spec.get("description") or ""
+        for token in ("{domains, rows, total_domains}", "empty map",
+                      "exits 9"):
+            if token not in pl_desc:
+                fails.append("probe4j prm_ledger description should name "
+                             "the stats law token %r" % token)
 
         # Probe 5: default deny negative sample
         r6 = _by_id(lines, 6)
@@ -4460,7 +4574,7 @@ def main():
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
     sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (19 probe groups, "
-                     "%d capabilities, 49 live-call spot checks)\n"
+                     "%d capabilities, 51 live-call spot checks)\n"
                      % len(EXPECTED_TOOLS))
     return 0
 

@@ -5344,6 +5344,7 @@ TOOL_SPECS = [
             ("append", "--append"),
             ("read", "--read"),
             ("state", "--state"),
+            ("stats", "--stats"),
             ("domain", "--domain"),
             ("ledger", "--ledger"),
             ("selftest", "--selftest"),
@@ -5353,6 +5354,7 @@ TOOL_SPECS = [
                 "append": {"type": "string", "description": "caller-written round record json to append: exactly the eight fields round, rubric_ver, domain, pilot_n (non-negative integer), metrics (json object, finite numbers only), verdict (admitted|not-admitted|pending), actor, batch - any deviation exits 9 before any write; CLI flag --append"},
                 "read": {"type": "boolean", "description": "read ledger rows back, one compact json per line (combine with --domain to filter; zero matches are data, never an error); bare CLI flag --read"},
                 "state": {"type": "boolean", "description": "report {domain, admission_state, last_round} for one domain, where admission_state is the verdict of the last matching row in file order (requires --domain); bare CLI flag --state"},
+                "stats": {"type": "boolean", "description": "fold the ledger into one canon aggregate line {domains, rows, total_domains}; --domain narrows and zero match exits 9; an existing-but-empty ledger stats to the empty map; bare CLI flag --stats"},
                 "domain": {"type": "string", "description": "exact domain filter for --read, required with --state; CLI flag --domain"},
                 "ledger": {"type": "string", "description": "ledger path override (default: the in-repo docs/prm-calibration-ledger.jsonl under the repository root); a read or state on an absent ledger exits 9 loud, an append creates missing parent directories; CLI flag --ledger"},
                 "selftest": {"type": "boolean", "description": "run the temporary-fixture vector group in-process and exit (takes no other flag); bare CLI flag --selftest"},
@@ -5374,11 +5376,19 @@ TOOL_SPECS = [
             "{domain, admission_state, last_round}; recording order is "
             "the time axis, so a same-round re-verdict resolves to the "
             "later recording and an unrecorded domain exits 9 (an "
-            "unrecorded state is never invented).  The whole ledger is "
-            "parsed before any write, so a damaged line exits 9 with "
-            "nothing appended (fail loud, never a partial append; "
+            "unrecorded state is never invented).  --stats folds the "
+            "whole ledger into one canon aggregate line {domains, rows, "
+            "total_domains} where each domain carries its "
+            "admission_state/last_round (the state face's law, per "
+            "domain), its verdict tallies, and its first/last row "
+            "ordinals; an existing-but-empty ledger stats to the empty "
+            "map (matches are data), and a --domain with zero matches "
+            "exits 9 (an unrecorded state is never invented).  The whole "
+            "ledger is parsed before any write, so a damaged line exits 9 "
+            "with nothing appended (fail loud, never a partial append; "
             "existing lines are never rewritten).  rc 0 appended / "
-            "duplicate-skip / read or state answered; rc 1 selftest red; "
+            "duplicate-skip / read, state, or stats answered; rc 1 "
+            "selftest red; "
             "rc 2 usage; rc 9 missing or corrupt input.  --selftest runs "
             "the temporary-fixture vector group offline in-process "
             "(append, rerun idempotence, fingerprint-axis skip, read "
