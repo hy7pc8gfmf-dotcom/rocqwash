@@ -1,112 +1,412 @@
 {
   "skill_id": "cw-recursive-sop",
   "file": "docs/skill-sources/cw-recursive-sop/SKILL.md",
-  "bytes": 8302,
-  "md5": "68adb80a93526c18d07d1aaeb6ba99ee",
-  "header_lines": [1, 27],
+  "bytes": 8450,
+  "md5": "daa99dc59b746b467b669d0470a8b0c2",
+  "header_lines": [
+    1,
+    9
+  ],
   "casting": "curated-complete",
   "behavioral_lines": [
-    {"line": 15, "text": "递归式演进执行级 SOP：递归链建网/转环/自纠/安全推进固化为可复用操作规程，任何项目/仓库适用。"},
-    {"line": 40, "text": "完成即续：收官→回执→台账→自动取下一票禁停。"},
-    {"line": 41, "text": "升格拦截：五类（代码树写/超帽/网络×3/语义歧义/越权）挂起候裁禁带病续工。"},
-    {"line": 42, "text": "帽控：单 run 帽 4-8 票·清空=收队·帽满=续环。"},
-    {"line": 43, "text": "收队回执：收队卷必载逐票台账/下一轮候选/NEXT_ACTION。"},
-    {"line": 44, "text": "回传：经验入卡→回传包预铸。"},
-    {"line": 45, "text": "值守：收队后值守哨可选。"},
-    {"line": 46, "text": "自续环：收队≠停机·按 STANDING-ROLE 重铸下一轮·停机仅三类（升格/用户停止/census 零增长两轮）。"},
-    {"line": 53, "text": "红必吐：失败印首 40＋尾 20 行＋fail-first 摘要（禁裁剪吞红）。"},
-    {"line": 62, "text": "层律三档并行安全不变量：数据层自动·代码层 gated（自裁决限机械可判项·语义歧义/越权升格·多执行者经 PR）·宪法层永不自动。"},
-    {"line": 66, "text": "并行安全五规则：台账追加重试循环／B 闸 actor 去重键／plan 状态 actor 命名空间／认领制撞题停火／canonical 专属层 plan-only。"},
-    {"line": 70, "text": "尸检律两件事：①分析自愈为何没修上（第一手实证）②同轮落地白皮书节＋分诊表行＋经验卡（三处缺一=违规）。"}
+    {
+      "line": 13,
+      "text": "递归式演进的执行级 SOP——把递归链的建网、转环、自纠、安全推进固化为可复用的操作规程。任何项目/仓库的递归式演进改造与运行均适用。"
+    },
+    {
+      "line": 38,
+      "text": "1. **完成即续**：收官→回执→台账→自动取下一票禁停"
+    },
+    {
+      "line": 39,
+      "text": "2. **升格拦截**：五类（代码树写/超帽/网络×3/语义歧义/越权）→挂起候裁禁带病续工"
+    },
+    {
+      "line": 40,
+      "text": "3. **帽控**：单 run 帽（4-8 票）·清空=收队·帽满=续环"
+    },
+    {
+      "line": 41,
+      "text": "4. **收队回执**：收队卷必载逐票台账/下一轮候选/NEXT_ACTION"
+    },
+    {
+      "line": 42,
+      "text": "5. **回传**：经验入卡→回传包预铸"
+    },
+    {
+      "line": 43,
+      "text": "6. **值守**：收队后值守哨可选"
+    },
+    {
+      "line": 44,
+      "text": "7. **自续环**：收队≠停机——按 STANDING-ROLE 重铸下一轮；停机仅三类（升格/用户停止/census 零增长两轮）"
+    },
+    {
+      "line": 51,
+      "text": "4. **红必吐**：失败印首 40＋尾 20 行＋fail-first 摘要（禁裁剪吞红）"
+    },
+    {
+      "line": 60,
+      "text": "| 数据层 | 自动·台账追加走重试循环 |"
+    },
+    {
+      "line": 61,
+      "text": "| 代码层 | gated·自裁决限机械可判项·语义歧义/越权升格·多执行者经 PR |"
+    },
+    {
+      "line": 62,
+      "text": "| 宪法层 | 永不自动 |"
+    },
+    {
+      "line": 64,
+      "text": "并行安全五规则：台账追加重试循环／B 闸 actor 去重键／plan 状态 actor 命名空间／认领制撞题停火／canonical 专属层 plan-only。"
+    },
+    {
+      "line": 68,
+      "text": "1. **分析自愈为何没修上**（第一手实证·marker 匹配/环境差异/沙箱伪影/措辞漂移）"
+    },
+    {
+      "line": 69,
+      "text": "2. **同轮落地**：白皮书类节＋分诊表行＋经验卡（三处缺一=违规）"
+    }
   ],
   "query_examples": [
-    {"q": "验证器的验证器", "expect": ["cw-recursive-sop::s01", "cw-recursive-sop::s02"], "note": "meta-verification trigger vocabulary lands on load condition and concept rows"},
-    {"q": "跑完一票不停", "expect": ["cw-recursive-sop::s01", "cw-recursive-sop::s03"], "note": "continue-on-completion symptom; s01 trigger line + s03 law 1"},
-    {"q": "什么情况必须升格挂起", "expect": ["cw-recursive-sop::s03"], "note": "five escalation classes law row"},
-    {"q": "宪法层能不能自动改", "expect": ["cw-recursive-sop::s05"], "note": "layer law constitution tier"},
-    {"q": "自愈为什么没修上", "expect": ["cw-recursive-sop::s06"], "note": "autopsy duty one, first-hand evidence"},
-    {"q": "CreateWorkflow 模板怎么排 Phase", "expect": ["cw-recursive-sop::s07"], "note": "phase template fetch"}
+    {
+      "q": "验证器的验证器",
+      "expect": [
+        "cw-recursive-sop::s01",
+        "cw-recursive-sop::s02"
+      ],
+      "note": "meta-verification trigger vocabulary lands on load condition and concept rows"
+    },
+    {
+      "q": "跑完一票不停",
+      "expect": [
+        "cw-recursive-sop::s01",
+        "cw-recursive-sop::s03"
+      ],
+      "note": "continue-on-completion symptom; s01 trigger line + s03 law 1"
+    },
+    {
+      "q": "什么情况必须升格挂起",
+      "expect": [
+        "cw-recursive-sop::s03"
+      ],
+      "note": "five escalation classes law row"
+    },
+    {
+      "q": "宪法层能不能自动改",
+      "expect": [
+        "cw-recursive-sop::s05"
+      ],
+      "note": "layer law constitution tier"
+    },
+    {
+      "q": "自愈为什么没修上",
+      "expect": [
+        "cw-recursive-sop::s06"
+      ],
+      "note": "autopsy duty one, first-hand evidence"
+    },
+    {
+      "q": "CreateWorkflow 模板怎么排 Phase",
+      "expect": [
+        "cw-recursive-sop::s07"
+      ],
+      "note": "phase template fetch"
+    }
   ],
   "sections": [
     {
       "section_id": "cw-recursive-sop::s01",
       "title": "触发条件",
-      "lines": [28, 31],
-      "symptoms": ["递归式演进", "自裁决推进", "递归链", "跑完一票不停", "元验证层", "验证器的验证器"],
-      "keywords": ["触发", "递归演进", "递归链", "元验证", "加载条件"],
-      "summary": "载入触发词面：递归式演进/自裁决推进/递归链/元验证层/验证器的验证器。"
+      "lines": [
+        26,
+        29
+      ],
+      "symptoms": [
+        "递归式演进",
+        "自裁决推进",
+        "递归链",
+        "递归式思路",
+        "跑完一票不停",
+        "元验证层",
+        "验证器的验证器"
+      ],
+      "keywords": [
+        "触发",
+        "加载",
+        "递归式演进",
+        "递归链",
+        "元验证层",
+        "验证器的验证器"
+      ],
+      "summary": "加载触发词面：递归式演进/自裁决推进/递归链/递归式思路/跑完一票不停/元验证层/验证器的验证器。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-recursive-sop::s02",
+          "cw-recursive-sop::s04"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s02",
       "title": "核心理念",
-      "lines": [32, 37],
-      "symptoms": ["递归链怎么组网", "下一轮起点如何高于上一轮", "三个必要条件缺一会怎样", "经验怎么回写正典"],
-      "keywords": ["必要条件", "元验证层", "自裁决", "经验回写", "转环"],
-      "summary": "递归演进＝运行中改进验证网并同轮回写正典·三必要条件（元验证层/自裁决/经验回写）缺一退化。"
+      "lines": [
+        30,
+        35
+      ],
+      "symptoms": [
+        "运行中怎么改进验证网",
+        "下一轮起点如何高于上一轮",
+        "三个必要条件缺一会怎样",
+        "经验怎么回写正典"
+      ],
+      "keywords": [
+        "必要条件",
+        "元验证层",
+        "自裁决",
+        "经验回写",
+        "验证网",
+        "缺一退化",
+        "验证器的验证器"
+      ],
+      "summary": "递归演进＝运行中改进验证网并同轮回写正典·三必要条件（元验证层/递归链自裁决/经验回写正典）缺一退化。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-recursive-sop::s01",
+          "cw-recursive-sop::s04"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s03",
       "title": "七律（递归链铁律）",
-      "lines": [38, 47],
-      "symptoms": ["收官后要不要停", "什么情况必须升格挂起", "单 run 帽是几票", "收队回执要载什么", "什么才算合法停机"],
-      "keywords": ["完成即续", "升格拦截", "帽控", "收队回执", "自续环", "停机三类"],
-      "summary": "递归链七铁律：完成即续/五类升格拦截/帽控 4-8 票/收队回执/回传/值守/自续环停机仅三类。"
+      "lines": [
+        36,
+        45
+      ],
+      "symptoms": [
+        "收官后要不要停",
+        "跑完一票后要不要停",
+        "什么情况必须升格挂起",
+        "单 run 帽是几票",
+        "收队回执要载什么",
+        "什么才算合法停机"
+      ],
+      "keywords": [
+        "完成即续",
+        "升格拦截",
+        "帽控",
+        "收队回执",
+        "自续环",
+        "停机仅三类"
+      ],
+      "summary": "递归链七铁律：完成即续/五类升格拦截/帽控 4-8 票/收队回执/回传/值守/自续环停机仅三类。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": []
+      }
     },
     {
       "section_id": "cw-recursive-sop::s04",
       "title": "七支柱（方法论）",
-      "lines": [48, 57],
-      "symptoms": ["席位怎么并行互不等", "失败日志看不到怎么治", "两个诊断谁说了算", "declared cap 与实际文件集对不上", "工具自检怎么枚举"],
-      "keywords": ["契约先行", "多飞谱系", "元验证层", "红必吐", "双盲互证", "帽对表"],
-      "summary": "七方法论支柱：契约先行并行/多飞谱系/元验证层/红必吐/双盲互证/帽对表/自续环。"
+      "lines": [
+        46,
+        55
+      ],
+      "symptoms": [
+        "席位怎么并行互不等",
+        "失败日志看不到怎么治",
+        "两个诊断谁说了算",
+        "declared cap 与实际文件集对不上",
+        "工具自检怎么枚举"
+      ],
+      "keywords": [
+        "契约先行",
+        "多飞谱系",
+        "元验证层",
+        "红必吐",
+        "双盲互证",
+        "帽对表"
+      ],
+      "summary": "七方法论支柱：契约先行并行/多飞谱系/元验证层/红必吐/双盲互证/帽对表/自续环。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-recursive-sop::s01",
+          "cw-recursive-sop::s02"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s05",
       "title": "层律三档（并行安全不变量）",
-      "lines": [58, 67],
-      "symptoms": ["哪些改动可以全自动", "代码层自裁决边界在哪", "宪法层能不能自动改", "并行多席怎么防撞题"],
-      "keywords": ["数据层", "代码层", "宪法层", "gated", "并行安全五规则", "撞题停火"],
-      "summary": "并行安全层律三档：数据层自动·代码层 gated（机械可判项·歧义越权升格）·宪法层永不自动＋五规则。"
+      "lines": [
+        56,
+        65
+      ],
+      "symptoms": [
+        "哪些改动可以全自动",
+        "代码层自裁决边界在哪",
+        "宪法层能不能自动改",
+        "并行多席怎么防撞题"
+      ],
+      "keywords": [
+        "数据层",
+        "代码层",
+        "宪法层",
+        "gated",
+        "并行安全五规则",
+        "撞题停火"
+      ],
+      "summary": "并行安全层律三档：数据层自动·代码层 gated（机械可判项·歧义越权升格）·宪法层永不自动＋并行安全五规则。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": []
+      }
     },
     {
       "section_id": "cw-recursive-sop::s06",
       "title": "修复轮自愈尸检律（每次修 CI 两件事）",
-      "lines": [68, 80],
-      "symptoms": ["自愈为什么没修上", "修完 CI 还要做什么", "同词两病怎么判", "沙箱窄 PATH 假红", "修复经验往哪落"],
-      "keywords": ["尸检", "自愈", "同轮落地", "同词两病", "忠实壳", "帽对表"],
-      "summary": "每次修 CI 两件事：分析自愈未修上原因（第一手实证）＋同轮落地白皮书节/分诊表行/经验卡三处缺一违规。"
+      "lines": [
+        66,
+        78
+      ],
+      "symptoms": [
+        "自愈为什么没修上",
+        "修完 CI 还要做什么",
+        "同词两病怎么判",
+        "沙箱窄 PATH 假红",
+        "修复经验往哪落"
+      ],
+      "keywords": [
+        "尸检",
+        "自愈",
+        "同轮落地",
+        "同词两病",
+        "忠实壳",
+        "帽对表"
+      ],
+      "summary": "每次修 CI 两件事：分析自愈未修上原因（第一手实证）＋同轮落地白皮书节/分诊表行/经验卡三处缺一违规。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-recursive-sop::s04",
+          "cw-recursive-sop::s08"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s07",
       "title": "执行流程（CreateWorkflow 模板）",
-      "lines": [81, 92],
-      "symptoms": ["CreateWorkflow 模板怎么排 Phase", "撞单闸在哪一步", "五闸全稿在哪个阶段", "推岸用哪个 API 判例", "下一轮队列怎么生成"],
-      "keywords": ["CreateWorkflow", "Phase0", "撞单闸", "五闸", "推岸", "递归输出"],
-      "summary": "CreateWorkflow 七阶段模板：撞单闸→N 席并行→收口→五闸→复核→推岸＋CI 判读→回执递归输出。"
+      "lines": [
+        79,
+        90
+      ],
+      "symptoms": [
+        "CreateWorkflow 模板怎么排 Phase",
+        "撞单闸在哪一步",
+        "五闸全稿在哪个阶段",
+        "推岸用哪个 API 判例",
+        "下一轮队列怎么生成"
+      ],
+      "keywords": [
+        "CreateWorkflow",
+        "撞单闸",
+        "五闸",
+        "推岸",
+        "递归输出",
+        "基线复验"
+      ],
+      "summary": "CreateWorkflow 七阶段模板：撞单闸→N 席并行→收口→五闸→复核→推岸＋CI 判读→回执递归输出。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-crossline-assets::s04",
+          "cw-crossline-assets"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s08",
       "title": "判据族速查（六飞实战沉淀）",
-      "lines": [93, 104],
-      "symptoms": ["porcelain 目录收拢不对", "跨树比对 eol 不一致", "失败输出被裁剪", "元层 timeout 假阳", "证据快照算不算撰述", "对齐能裸 reset --hard 吗"],
-      "keywords": ["忠实壳", "-uall", "--no-filters", "fail-first", "timeout 重试", "_snapshots"],
-      "summary": "六飞实战判据族速查表：窄 PATH 忠实壳/-uall/--no-filters/红必吐/timeout 一次重试/禁裸 reset。"
+      "lines": [
+        91,
+        102
+      ],
+      "symptoms": [
+        "porcelain 目录收拢不对",
+        "跨树比对 eol 不一致",
+        "失败输出被裁剪",
+        "元层 timeout 假阳",
+        "证据快照算不算撰述",
+        "对齐能裸 reset --hard 吗"
+      ],
+      "keywords": [
+        "忠实壳",
+        "-uall",
+        "--no-filters",
+        "fail-first",
+        "timeout",
+        "_snapshots"
+      ],
+      "summary": "六飞实战判据族速查表：窄 PATH 忠实壳/-uall/--no-filters/红必吐/timeout 一次重试/禁裸 reset。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "cw-recursive-sop::s06"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s09",
       "title": "基座白皮书",
-      "lines": [105, 108],
-      "symptoms": ["方法论正本在哪", "白皮书路径"],
-      "keywords": ["白皮书", "方法论正本", "docs"],
-      "summary": "指针：方法论正本＝docs/recursive-evolution-whitepaper-v1.0-20261121.md（rocqwash 树内）。"
+      "lines": [
+        103,
+        106
+      ],
+      "symptoms": [
+        "方法论正本在哪",
+        "白皮书路径"
+      ],
+      "keywords": [
+        "白皮书",
+        "方法论正本",
+        "docs"
+      ],
+      "summary": "指针：方法论正本＝docs/recursive-evolution-whitepaper-v1.0-20261121.md（rocqwash 树内）。",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": [
+          "coq-toy-replacement::s08",
+          "cw-ci-sop::s25"
+        ]
+      }
     },
     {
       "section_id": "cw-recursive-sop::s10",
       "title": "EN summary",
-      "lines": [109, 111],
+      "lines": [
+        107,
+        109
+      ],
       "symptoms": [],
       "keywords": [],
-      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+      "flags": {
+        "up": "cw-recursive-sop",
+        "next": []
+      }
     }
-  ]
+  ],
+  "flags": {
+    "up": "INDEX",
+    "next": [
+      "coq-toy-replacement",
+      "cw-ci-sop"
+    ]
+  }
 }

@@ -1,157 +1,504 @@
 {
-  "skill_id": "cw-paper-sop",
-  "file": "docs/skill-sources/cw-paper-sop/SKILL.md",
-  "bytes": 36638,
-  "md5": "8b0c804c8c3088adbb42acaf8dd0d052",
-  "header_lines": [1, 25],
-  "casting": "curated-complete",
-  "behavioral_lines": [
-    {"line": 13, "text": "上位规范：《从零论文构建方法论白皮书 v1.1》（演变/经验/docs/）；本技能=执行级浓缩，案例细节以白皮书+attn 报告链原文为准。"},
-    {"line": 15, "text": "Purpose：以已认证代码库为唯一素材源的十段论文构建流水线——从挖矿拓扑到晋升终门。"},
-    {"line": 19, "text": "Dependencies：代码侧认证技能 cw-ci-sop 并行装载；文献复核三通道自带。"},
-    {"line": 21, "text": "Evidence：母版六铁律与终门机械五查承载验收；每段自带 verdict 判据。"},
-    {"line": 46, "text": "语句逐字铁律：论文引用的一切 Coq 语句逐字取自语句档案（多档并集）零自创零改写，每条挂（文件:行号）；先建档后成文。"},
-    {"line": 47, "text": "可信度代理=注册面成员资格：order.txt 在册=可信；论文线零编译，编译可信度由库云认证链整体承担。"},
-    {"line": 48, "text": "诚实面强制：波次混成表如实、限定语可粘贴、Limitations 强制；代码侧缺口一律转开放项禁写成已解决。"},
-    {"line": 50, "text": "只读红线：挖矿/核验/审稿/合流席零编译零网络（L 席除外）零 git 写；每席唯一落盘=自己的报告。"},
-    {"line": 77, "text": "负发现自划边界律：凡报告未检出/零命中必须四要素自划证据边界（扫了什么/没扫什么/非绝对主张/别名未穷尽）并附复审条件。"},
-    {"line": 168, "text": "占位符制：库态未定谳的锚位以显式占位符入稿，禁空缺禁臆填。"},
-    {"line": 169, "text": "回填唯一触发=对应注册波 CI 认证绿（COQCHK_ALL_PASS 实证），禁按「应该会绿」预填。"},
-    {"line": 179, "text": "随稿面只写做了什么与测得什么，不写扮演了谁；五族禁令（模拟评审叙事/席轮波批化/脱编号保内容/称谓归属纠正/英文面同步）。"}
-  ],
-  "query_examples": [
-    {"q": "论文语句能不能自己改写", "expect": ["cw-paper-sop::s02", "cw-paper-sop::s04"], "note": "verbatim-law symptom lands on constitutions row and master-template laws row"},
-    {"q": "审稿意见怎么分级怎么收口", "expect": ["cw-paper-sop::s05", "cw-paper-sop::s09"], "note": "review-grade symptom lands on tiering row and cross-rolling engine row"},
-    {"q": "文献查无证据怎么写", "expect": ["cw-paper-sop::s02", "cw-paper-sop::s06"], "note": "no-evidence symptom lands on six-constitution honesty row (literal curated symptom, top hit) and literature row carrying the negative-finding boundary law"}
-  ],
-  "sections": [
-    {
-      "section_id": "cw-paper-sop::s01",
-      "title": "§0 十段流水线总图（顺序不可跳跃）",
-      "lines": [26, 43],
-      "symptoms": ["论文从代码库怎么起步", "十段流水线顺序", "各段入口出口判据", "挖矿席有哪些"],
-      "keywords": ["十段流水线", "总图", "席位", "出口判据", "循环"],
-      "summary": "十段流水线总表：每段席位/入口/出口判据一行，段7-8循环至审稿verdict收敛。"
-    },
-    {
-      "section_id": "cw-paper-sop::s02",
-      "title": "§1 六条宪法（全席生效，违反即返工）",
-      "lines": [44, 53],
-      "symptoms": ["论文语句能不能自己改写", "哪些席禁编译禁联网", "注释主张能不能直接信", "查无证据怎么写", "首例/首个说法能用吗", "工程黑话能进正文吗"],
-      "keywords": ["六条宪法", "逐字", "诚实面", "只读红线", "判别三步", "黑话"],
-      "summary": "六条宪法全席生效：语句逐字取档案并集、诚实面强制、只读红线、注释与外部输入三步判别、黑话不入正文。"
-    },
-    {
-      "section_id": "cw-paper-sop::s03",
-      "title": "§2 席位任务书模板（复制即用骨架）",
-      "lines": [54, 62],
-      "symptoms": ["论文席任务书要含什么", "温控条款要不要嵌", "45min到点怎么交接", "各席使命一句话"],
-      "keywords": ["任务书", "温控", "45min交接", "席序", "包装协议"],
-      "summary": "席位任务书骨架：背景自足+领地红线+包装协议A-F+温控条款+45min硬顶交接；各席使命一句。"
-    },
-    {
-      "section_id": "cw-paper-sop::s04",
-      "title": "§3 母版六铁律（写作席）",
-      "lines": [63, 68],
-      "symptoms": ["母版怎么写", "论文语句能不能自己改写（禁·逐字取档）", "自限声明密度过高", "中英稿怎么同步", "AI味词怎么避"],
-      "keywords": ["母版", "六铁律", "语句逐字", "自限去重", "双语同步", "AI味"],
-      "summary": "母版六铁律与增补：语句逐字/数学零新增/证明只概述/诚实面/元卖点/禁AI味词；自限去重与双语同步律。"
-    },
-    {
-      "section_id": "cw-paper-sop::s05",
-      "title": "§4 审稿三分级与循环收口",
-      "lines": [69, 72],
-      "symptoms": ["审稿意见怎么分级", "审稿循环何时收口", "外部评审怎么归档"],
-      "keywords": ["三分级", "收口", "verdict", "近源工作"],
-      "summary": "审稿意见三分级与循环收口verdict判据；外部评审归档同流程；近源工作必补引差异化。"
-    },
-    {
-      "section_id": "cw-paper-sop::s06",
-      "title": "§5 文献四波、三层置信度与三通道联网复核配方",
-      "lines": [73, 88],
-      "symptoms": ["文献置信度怎么分层", "DOI解析连404", "arXiv条目怎么核", "负发现边界怎么划", "聚合名能当实名吗"],
-      "keywords": ["三层置信度", "四波", "DOI", "arXiv", "负发现边界", "七元组"],
-      "summary": "文献A/B/C三层置信度+七元组核实+三通道联网复核配方；负发现自划边界四要素。"
-    },
-    {
-      "section_id": "cw-paper-sop::s07",
-      "title": "§6 终门与晋升",
-      "lines": [89, 96],
-      "symptoms": ["终门机械五查查什么", "晋升正本怎么落", "头注补丁谁做", "镜像滞后能刷吗"],
-      "keywords": ["机械五查", "晋升", "PRM", "HD", "镜像纪律"],
-      "summary": "终门与晋升：G席机械五查→主会话判断层→PRM/HD预备→纯复制晋升；E948镜像纪律。"
-    },
-    {
-      "section_id": "cw-paper-sop::s08",
-      "title": "§7 版本阶梯：草稿→终版（每级有门禁、每级有独立回执；禁跳级禁倒退）",
-      "lines": [97, 110],
-      "symptoms": ["版本能不能跳级", "v0.x各级过门条件", "升版回执要什么", "收敛判据是什么"],
-      "keywords": ["版本阶梯", "门禁", "回执", "禁跳级", "收敛判据"],
-      "summary": "版本阶梯v0.1→晋升逐级门禁与独立回执；禁跳级禁倒退；coq块md5恒定；残余三态禁强行收敛。"
-    },
-    {
-      "section_id": "cw-paper-sop::s09",
-      "title": "§8 复审×修正交叉滚动（草稿→终版的收敛引擎）",
-      "lines": [111, 132],
-      "symptoms": ["审稿修订循环怎么滚", "审修能不能同人", "问题回潮算谁的", "修正席坠席怎么办"],
-      "keywords": ["交叉滚动", "审修分离", "可粘贴修正", "单调收敛", "中断嵌套"],
-      "summary": "复审×修正四步交叉滚动引擎：审修分离+可粘贴修正文字+单调收敛+中断嵌套不重来。"
-    },
-    {
-      "section_id": "cw-paper-sop::s10",
-      "title": "§9 坠席复活与席位工程",
-      "lines": [133, 139],
-      "symptoms": ["席位坠了怎么复活", "同文件读写冲突", "并发帽满了怎么办"],
-      "keywords": ["坠席复活", "断点三问", "写冲突", "并发帽"],
-      "summary": "坠席复活断点自查三问（备份/md5/diff）+写冲突规避+并发帽满载补位。"
-    },
-    {
-      "section_id": "cw-paper-sop::s11",
-      "title": "§10 禁忌速查（全表见白皮书 §9/§9.1，每条有判例）",
-      "lines": [140, 146],
-      "symptoms": ["论文写作禁忌清单", "哪些过程词禁入正文", "行内逻辑符号能用吗", "术语改动有没有裁决"],
-      "keywords": ["禁忌", "废止清单", "逻辑符号", "术语裁决"],
-      "summary": "禁忌速查与§4.5修订过程用语废止清单；行内逻辑符号禁令；术语二轮裁决与迁移路径。"
-    },
-    {
-      "section_id": "cw-paper-sop::s12",
-      "title": "§11 终版清洗工序（晋升前强制段）",
-      "lines": [147, 159],
-      "symptoms": ["晋升前清洗怎么做", "补充材料受检吗", "自造词英文对应怎么找", "glossary要定义标准词吗"],
-      "keywords": ["终版清洗", "过滤清单", "两级规则", "裁据", "glossary"],
-      "summary": "晋升前黑话逐词清洗+grep终扫；术语表§4.5两级规则（不存在豁免）；标准含义直用原则。"
-    },
-    {
-      "section_id": "cw-paper-sop::s13",
-      "title": "§12 与代码侧接口",
-      "lines": [160, 172],
-      "symptoms": ["论文开放项代码缺口怎么补", "锚面三代并存什么意思", "锚位能不能臆填", "投稿冻结后能改什么", "artifact随稿怎么核"],
-      "keywords": ["代码侧接口", "锚面三代", "占位符", "投稿冻结", "artifact"],
-      "summary": "开放项转cw-ci-sop施工；锚面三代并存+占位符制+回填触发=CI绿；投稿冻结只刷锚；artifact三要件。"
-    },
-    {
-      "section_id": "cw-paper-sop::s14",
-      "title": "§13 方法论沉淀工序（战役→资产的元循环；v1.1 重编号勘正——原与「§12 与代码侧接口」重号）",
-      "lines": [173, 176],
-      "symptoms": ["战役收官怎么沉淀", "白皮书怎么增补升版", "技能条款怎么浓缩"],
-      "keywords": ["沉淀工序", "判例收割", "白皮书增补", "记忆同步"],
-      "summary": "战役收官四步沉淀：判例收割→白皮书增补→技能条款浓缩→记忆同步。"
-    },
-    {
-      "section_id": "cw-paper-sop::s15",
-      "title": "§14 随稿面语域与称谓纪律（20261110 新立）",
-      "lines": [177, 192],
-      "symptoms": ["模拟审稿人叙事能写吗", "轮次波次词怎么改", "外部评审怎么称呼", "随稿面能写什么"],
-      "keywords": ["随稿面", "语域", "五族禁令", "称谓", "白名单"],
-      "summary": "随稿面只写做了什么测得什么：五族禁令+合法用途白名单+彼时态保留；规范正本指针在列。"
-    },
-    {
-      "section_id": "cw-paper-sop::s16",
-      "title": "EN summary",
-      "lines": [193, 195],
-      "symptoms": [],
-      "keywords": [],
-      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
-    }
+ "skill_id": "cw-paper-sop",
+ "file": "docs/skill-sources/cw-paper-sop/SKILL.md",
+ "bytes": 36660,
+ "md5": "fa5b84b47698118aaeb3f3b9460e6f29",
+ "header_lines": [
+  1,
+  25
+ ],
+ "casting": "curated-complete",
+ "behavioral_lines": [
+  {
+   "line": 15,
+   "text": "Purpose.  The paper-building SOP over an already-certified codebase: the ten-stage"
+  },
+  {
+   "line": 16,
+   "text": "  pipeline from mining topology to the canon promotion gate."
+  },
+  {
+   "line": 17,
+   "text": "Interface.  Skill-package documentation face; the Skill tool loads it by name"
+  },
+  {
+   "line": 18,
+   "text": "  `cw-paper-sop` when building, rebuilding, or newly constructing a paper from a tree."
+  },
+  {
+   "line": 19,
+   "text": "Dependencies.  The code-side certification skill `cw-ci-sop` loads in parallel; the"
+  },
+  {
+   "line": 20,
+   "text": "  literature re-check recipes name their own channels."
+  },
+  {
+   "line": 21,
+   "text": "Evidence.  The six master-template iron laws and the mechanical final gate's five"
+  },
+  {
+   "line": 22,
+   "text": "  checks carry the acceptance; each stage names its own verdict rules."
+  },
+  {
+   "line": 23,
+   "text": "Exit-codes.  None of its own; this file is an instruction face and defines no process"
+  },
+  {
+   "line": 24,
+   "text": "  exit code, and every command it cites keeps the codes declared by its owning tool."
+  },
+  {
+   "line": 26,
+   "text": "## §0 十段流水线总图（顺序不可跳跃）"
+  }
+ ],
+ "query_examples": [
+  {
+   "q": "论文语句能不能自己改写",
+   "expect": [
+    "cw-paper-sop::s02",
+    "cw-paper-sop::s04"
+   ],
+   "note": "verbatim-law symptom lands on constitutions row and master-template laws row"
+  },
+  {
+   "q": "审稿意见怎么分级怎么收口",
+   "expect": [
+    "cw-paper-sop::s05",
+    "cw-paper-sop::s09"
+   ],
+   "note": "review-grade symptom lands on tiering row and cross-rolling engine row"
+  },
+  {
+   "q": "文献查无证据怎么写",
+   "expect": [
+    "cw-paper-sop::s02",
+    "cw-paper-sop::s06"
+   ],
+   "note": "no-evidence symptom lands on six-constitution honesty row (literal curated symptom, top hit) and literature row carrying the negative-finding boundary law"
+  }
+ ],
+ "sections": [
+  {
+   "section_id": "cw-paper-sop::s01",
+   "title": "§0 十段流水线总图（顺序不可跳跃）",
+   "lines": [
+    26,
+    43
+   ],
+   "symptoms": [
+    "论文从代码库怎么起步",
+    "十段流水线顺序",
+    "各段入口出口判据",
+    "挖矿席有哪些"
+   ],
+   "keywords": [
+    "十段流水线",
+    "总图",
+    "席位",
+    "出口判据",
+    "循环"
+   ],
+   "summary": "十段流水线总表：每段席位/入口/出口判据一行，段7-8循环至审稿verdict收敛。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s02",
+   "title": "§1 六条宪法（全席生效，违反即返工）",
+   "lines": [
+    44,
+    53
+   ],
+   "symptoms": [
+    "论文语句能不能自己改写",
+    "哪些席禁编译禁联网",
+    "注释主张能不能直接信",
+    "查无证据怎么写",
+    "首例/首个说法能用吗",
+    "工程黑话能进正文吗"
+   ],
+   "keywords": [
+    "六条宪法",
+    "逐字",
+    "诚实面",
+    "只读红线",
+    "判别三步",
+    "黑话"
+   ],
+   "summary": "六条宪法全席生效：语句逐字取档案并集、诚实面强制、只读红线、注释与外部输入三步判别、黑话不入正文。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s03",
+   "title": "§2 席位任务书模板（复制即用骨架）",
+   "lines": [
+    54,
+    62
+   ],
+   "symptoms": [
+    "论文席任务书要含什么",
+    "温控条款要不要嵌",
+    "45min到点怎么交接",
+    "各席使命一句话"
+   ],
+   "keywords": [
+    "任务书",
+    "温控",
+    "45min交接",
+    "席序",
+    "包装协议"
+   ],
+   "summary": "席位任务书骨架：背景自足+领地红线+包装协议A-F+温控条款+45min硬顶交接；各席使命一句。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": [
+     "cw-ci-sop::s03",
+     "cw-ci-sop"
+    ]
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s04",
+   "title": "§3 母版六铁律（写作席）",
+   "lines": [
+    63,
+    68
+   ],
+   "symptoms": [
+    "母版怎么写",
+    "论文语句能不能自己改写（禁·逐字取档）",
+    "自限声明密度过高",
+    "中英稿怎么同步",
+    "AI味词怎么避"
+   ],
+   "keywords": [
+    "母版",
+    "六铁律",
+    "语句逐字",
+    "自限去重",
+    "双语同步",
+    "AI味"
+   ],
+   "summary": "母版六铁律与增补：语句逐字/数学零新增/证明只概述/诚实面/元卖点/禁AI味词；自限去重与双语同步律。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s05",
+   "title": "§4 审稿三分级与循环收口",
+   "lines": [
+    69,
+    72
+   ],
+   "symptoms": [
+    "审稿意见怎么分级",
+    "审稿循环何时收口",
+    "外部评审怎么归档"
+   ],
+   "keywords": [
+    "三分级",
+    "收口",
+    "verdict",
+    "近源工作"
+   ],
+   "summary": "审稿意见三分级与循环收口verdict判据；外部评审归档同流程；近源工作必补引差异化。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": [
+     "cw-tail-supply::s10",
+     "rocqwash-net-ops::s01"
+    ]
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s06",
+   "title": "§5 文献四波、三层置信度与三通道联网复核配方",
+   "lines": [
+    73,
+    88
+   ],
+   "symptoms": [
+    "文献置信度怎么分层",
+    "DOI解析连404",
+    "arXiv条目怎么核",
+    "负发现边界怎么划",
+    "聚合名能当实名吗"
+   ],
+   "keywords": [
+    "三层置信度",
+    "四波",
+    "DOI",
+    "arXiv",
+    "负发现边界",
+    "七元组"
+   ],
+   "summary": "文献A/B/C三层置信度+七元组核实+三通道联网复核配方；负发现自划边界四要素。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s07",
+   "title": "§6 终门与晋升",
+   "lines": [
+    89,
+    96
+   ],
+   "symptoms": [
+    "终门机械五查查什么",
+    "晋升正本怎么落",
+    "头注补丁谁做",
+    "镜像滞后能刷吗"
+   ],
+   "keywords": [
+    "机械五查",
+    "晋升",
+    "PRM",
+    "HD",
+    "镜像纪律"
+   ],
+   "summary": "终门与晋升：G席机械五查→主会话判断层→PRM/HD预备→纯复制晋升；E948镜像纪律。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s08",
+   "title": "§7 版本阶梯：草稿→终版（每级有门禁、每级有独立回执；禁跳级禁倒退）",
+   "lines": [
+    97,
+    110
+   ],
+   "symptoms": [
+    "版本能不能跳级",
+    "v0.x各级过门条件",
+    "升版回执要什么",
+    "收敛判据是什么"
+   ],
+   "keywords": [
+    "版本阶梯",
+    "门禁",
+    "回执",
+    "禁跳级",
+    "收敛判据"
+   ],
+   "summary": "版本阶梯v0.1→晋升逐级门禁与独立回执；禁跳级禁倒退；coq块md5恒定；残余三态禁强行收敛。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s09",
+   "title": "§8 复审×修正交叉滚动（草稿→终版的收敛引擎）",
+   "lines": [
+    111,
+    132
+   ],
+   "symptoms": [
+    "审稿修订循环怎么滚",
+    "审修能不能同人",
+    "问题回潮算谁的",
+    "修正席坠席怎么办"
+   ],
+   "keywords": [
+    "交叉滚动",
+    "审修分离",
+    "可粘贴修正",
+    "单调收敛",
+    "中断嵌套"
+   ],
+   "summary": "复审×修正四步交叉滚动引擎：审修分离+可粘贴修正文字+单调收敛+中断嵌套不重来。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s10",
+   "title": "§9 坠席复活与席位工程",
+   "lines": [
+    133,
+    139
+   ],
+   "symptoms": [
+    "席位坠了怎么复活",
+    "同文件读写冲突",
+    "并发帽满了怎么办"
+   ],
+   "keywords": [
+    "坠席复活",
+    "断点三问",
+    "写冲突",
+    "并发帽"
+   ],
+   "summary": "坠席复活断点自查三问（备份/md5/diff）+写冲突规避+并发帽满载补位。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s11",
+   "title": "§10 禁忌速查（全表见白皮书 §9/§9.1，每条有判例）",
+   "lines": [
+    140,
+    146
+   ],
+   "symptoms": [
+    "论文写作禁忌清单",
+    "哪些过程词禁入正文",
+    "行内逻辑符号能用吗",
+    "术语改动有没有裁决"
+   ],
+   "keywords": [
+    "禁忌",
+    "废止清单",
+    "逻辑符号",
+    "术语裁决"
+   ],
+   "summary": "禁忌速查与§4.5修订过程用语废止清单；行内逻辑符号禁令；术语二轮裁决与迁移路径。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s12",
+   "title": "§11 终版清洗工序（晋升前强制段）",
+   "lines": [
+    147,
+    159
+   ],
+   "symptoms": [
+    "晋升前清洗怎么做",
+    "补充材料受检吗",
+    "自造词英文对应怎么找",
+    "glossary要定义标准词吗"
+   ],
+   "keywords": [
+    "终版清洗",
+    "过滤清单",
+    "两级规则",
+    "裁据",
+    "glossary"
+   ],
+   "summary": "晋升前黑话逐词清洗+grep终扫；术语表§4.5两级规则（不存在豁免）；标准含义直用原则。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s13",
+   "title": "§12 与代码侧接口",
+   "lines": [
+    160,
+    172
+   ],
+   "symptoms": [
+    "论文开放项代码缺口怎么补",
+    "锚面三代并存什么意思",
+    "锚位能不能臆填",
+    "投稿冻结后能改什么",
+    "artifact随稿怎么核"
+   ],
+   "keywords": [
+    "代码侧接口",
+    "锚面三代",
+    "占位符",
+    "投稿冻结",
+    "artifact"
+   ],
+   "summary": "开放项转cw-ci-sop施工；锚面三代并存+占位符制+回填触发=CI绿；投稿冻结只刷锚；artifact三要件。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s14",
+   "title": "§13 方法论沉淀工序（战役→资产的元循环；v1.1 重编号勘正——原与「§12 与代码侧接口」重号）",
+   "lines": [
+    173,
+    176
+   ],
+   "symptoms": [
+    "战役收官怎么沉淀",
+    "白皮书怎么增补升版",
+    "技能条款怎么浓缩"
+   ],
+   "keywords": [
+    "沉淀工序",
+    "判例收割",
+    "白皮书增补",
+    "记忆同步"
+   ],
+   "summary": "战役收官四步沉淀：判例收割→白皮书增补→技能条款浓缩→记忆同步。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s15",
+   "title": "§14 随稿面语域与称谓纪律（20261110 新立）",
+   "lines": [
+    177,
+    192
+   ],
+   "symptoms": [
+    "模拟审稿人叙事能写吗",
+    "轮次波次词怎么改",
+    "外部评审怎么称呼",
+    "随稿面能写什么"
+   ],
+   "keywords": [
+    "随稿面",
+    "语域",
+    "五族禁令",
+    "称谓",
+    "白名单"
+   ],
+   "summary": "随稿面只写做了什么测得什么：五族禁令+合法用途白名单+彼时态保留；规范正本指针在列。",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  },
+  {
+   "section_id": "cw-paper-sop::s16",
+   "title": "EN summary",
+   "lines": [
+    193,
+    195
+   ],
+   "symptoms": [],
+   "keywords": [],
+   "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+   "flags": {
+    "up": "cw-paper-sop",
+    "next": []
+   }
+  }
+ ],
+ "flags": {
+  "up": "INDEX",
+  "next": [
+   "cw-ci-sop",
+   "cw-tail-supply"
   ]
+ }
 }

@@ -1,45 +1,45 @@
 {
   "skill_id": "rocqwash-mcp-calling",
   "file": "docs/skill-sources/rocqwash-mcp-calling/SKILL.md",
-  "bytes": 20862,
-  "md5": "9ddcb6d28baef20edc2f84721cb730c0",
-  "header_lines": [1, 23],
+  "bytes": 21285,
+  "md5": "fdc6abee40d42fcc0aafe3b555c7a559",
+  "header_lines": [1, 25],
   "casting": "curated-complete",
   "behavioral_lines": [
     {
-      "line": 11,
+      "line": 13,
       "text": "黏性①入口附着本体：凡消费本仓任何工具面先经本技能对表再动手；正本在仓 skills/rocqwash-mcp-calling/SKILL.md（机检承载面），两处分发镜像 md5 必须与正本一致（双宿主纪律）；零网络纯 stdlib，本文件不写名册计数。"
     },
     {
-      "line": 46,
+      "line": 48,
       "text": "执行律一：席内实弹必走 MCP 注册面（LocalToolSearch→DeferredToolCall，或本地 spawn stdio JSON-RPC）；同工具 CLI 活调=违律，CLI 豁免仅 --selftest 与元验证面。"
     },
     {
-      "line": 47,
+      "line": 49,
       "text": "执行律二：不适用登记——server 不可达／响应窗超帽／无注册面覆盖三形均须写明理由与替代形（【不适用登记】节），禁默不作声。"
     },
     {
-      "line": 48,
+      "line": 50,
       "text": "执行律三：fail-loud——盘/状态冲突即停即报；禁编值、禁降级、禁删检查向量、禁 skip 换绿；红发现是数据不是工具故障。"
     },
     {
-      "line": 52,
+      "line": 54,
       "text": "黏性环·用：按路由表取面实弹，每个被消费面留版本迹（repo_sync_status 记 HEAD sha）。"
     },
     {
-      "line": 53,
+      "line": 55,
       "text": "黏性环·记账：exp_append 一行结构化经验（tool/points/evidence/batch/actor；幂等重放返回既有 id 零写）。"
     },
     {
-      "line": 54,
+      "line": 56,
       "text": "黏性环·产票：缺口素材经 exp_append 入账，gap_cluster 聚合成族形键控缺口账（纯函数等输入等字节）。"
     },
     {
-      "line": 55,
+      "line": 57,
       "text": "黏性环·验消费：usage_audit 提取 mcp__rocqwash__ 命中逐一对活名册分类，未知面/陈旧场景表名=响亮 RED 行禁静默 skip。"
     },
     {
-      "line": 59,
+      "line": 61,
       "text": "自检句：本文件不写名册计数，一切面名以 tools/list 与 capability_index 活读数为准；调用前后三读数一数，不同数即红停消费。"
     }
   ],
@@ -69,7 +69,7 @@
     {
       "section_id": "rocqwash-mcp-calling::s01",
       "title": "一、一键知全貌（两调）",
-      "lines": [24, 30],
+      "lines": [26, 32],
       "symptoms": [
         "要调 rocqwash 工具面从哪开始",
         "capability_index 怎么调",
@@ -78,12 +78,19 @@
         "ROCQWASH_HOME 设什么"
       ],
       "keywords": ["capability_index", "skills_get", "spawn", "stdio JSON-RPC", "ROCQWASH_HOME"],
-      "summary": "两调知全貌：capability_index mode=summary 拿名册＋skills_get 回读本技能；连接未暴露时设 ROCQWASH_HOME 本地 spawn stdio JSON-RPC 仍是正典调用形。"
+      "summary": "两调知全貌：capability_index mode=summary 拿名册＋skills_get 回读本技能；连接未暴露时按 §三·②律登记不适用，设 ROCQWASH_HOME 本地 spawn stdio JSON-RPC 仍是正典调用形。",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": [
+          "rocqwash-net-ops::s01",
+          "rocqwash-net-ops::s06"
+        ]
+      }
     },
     {
       "section_id": "rocqwash-mcp-calling::s02",
       "title": "二、五场景路由表（正典面名·活名册治理）",
-      "lines": [31, 43],
+      "lines": [33, 45],
       "symptoms": [
         "审计链巡检验证用哪些面",
         "改仓加工具加技能走哪个面",
@@ -94,13 +101,20 @@
         "表名与活读数冲突听谁的",
         "elicitation 确认闸怎么过"
       ],
-      "keywords": ["五场景", "路由表", "正典面名", "net_probe", "exp_append", "cpu_guard", "elicitation", "活读数治理"],
-      "summary": "A审计链/B树面注册/C演进判定/D落岸证据/E环境温控＋G对齐增行的正典面名表；词面与活读数冲突时活读数治理，禁静默弃用。"
+      "keywords": ["五场景", "路由表", "正典面名", "net_probe", "exp_append", "cpu_guard", "elicitation", "活读数治理", "tasks_create", "repo_sync_apply"],
+      "summary": "A审计链/B树面注册/C演进判定/D落岸证据/E环境温控＋G对齐增行的正典面名表；词面与活读数冲突时活读数治理，禁静默弃用。",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": [
+          "cw-dispatch-protocol",
+          "cw-dispatch-protocol::s24"
+        ]
+      }
     },
     {
       "section_id": "rocqwash-mcp-calling::s03",
       "title": "三、三执行律（契约 §3 节选·强制）",
-      "lines": [44, 49],
+      "lines": [46, 51],
       "symptoms": [
         "能不能直接 CLI 调工具",
         "server 不可达要不要写登记",
@@ -109,12 +123,19 @@
         "红发现算不算工具故障"
       ],
       "keywords": ["MCP面强制", "不适用登记", "fail-loud", "DeferredToolCall", "--selftest豁免"],
-      "summary": "三执行律：实弹必走 MCP 注册面（CLI 豁免仅 --selftest 与元验证面）；不可达/超帽/无覆盖三形必须不适用登记禁默不作声；盘态冲突 fail-loud 禁降级。"
+      "summary": "三执行律：实弹必走 MCP 注册面（CLI 豁免仅 --selftest 与元验证面）；不可达/超帽/无覆盖三形必须不适用登记禁默不作声；盘态冲突 fail-loud 禁降级。",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": [
+          "cw-dispatch-protocol",
+          "cw-ci-sop::s21"
+        ]
+      }
     },
     {
       "section_id": "rocqwash-mcp-calling::s04",
       "title": "四、黏性环（用→记账→产票→验消费）",
-      "lines": [50, 56],
+      "lines": [52, 58],
       "symptoms": [
         "用了工具面之后怎么记账",
         "exp_append 行字段怎么填",
@@ -123,12 +144,19 @@
         "未知面命中报不报红"
       ],
       "keywords": ["exp_append", "gap_cluster", "usage_audit", "repo_sync_status", "learning_feedback", "capability_ratchet"],
-      "summary": "黏性环四腿：取面实弹留版本迹→exp_append 记账→gap_cluster 聚合产票→usage_audit 验消费逐命中对活名册分类。"
+      "summary": "黏性环四腿：取面实弹留版本迹→exp_append 记账→gap_cluster 聚合产票→usage_audit 验消费逐命中对活名册分类。",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": [
+          "rocqwash-mcp-calling::s02",
+          "cw-dispatch-protocol::s24"
+        ]
+      }
     },
     {
       "section_id": "rocqwash-mcp-calling::s05",
       "title": "五、自检句",
-      "lines": [57, 60],
+      "lines": [59, 62],
       "symptoms": [
         "面名以什么为准",
         "三读数一数怎么跑",
@@ -136,15 +164,33 @@
         "本文件自漂卫兵怎么验"
       ],
       "keywords": ["自检句", "三读数一数", "--selftest", "活读数", "自漂卫兵"],
-      "summary": "本文件不写名册计数、面名以 tools/list 与 capability_index 活读数为准；调用前后三读数一数不同数即红停消费，附 grep 自漂卫兵。"
+      "summary": "本文件不写名册计数、面名以 tools/list 与 capability_index 活读数为准；调用前后三读数一数不同数即红停消费，附 grep 自漂卫兵。",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": []
+      }
     },
     {
       "section_id": "rocqwash-mcp-calling::s06",
       "title": "EN mirror",
-      "lines": [61, 93],
+      "lines": [63, 95],
       "symptoms": [],
       "keywords": ["EN", "mirror", "bilingual canon"],
-      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+      "flags": {
+        "up": "rocqwash-mcp-calling",
+        "next": [
+          "cw-ci-sop::s33",
+          "cw-ci-sop"
+        ]
+      }
     }
-  ]
+  ],
+  "flags": {
+    "up": "INDEX",
+    "next": [
+      "cw-dispatch-protocol",
+      "cw-ci-sop"
+    ]
+  }
 }

@@ -1,31 +1,31 @@
 {
   "format": "rocqwash-skill-manifest",
-  "version": "curated-1 (20261212, manifest casting seat coq-toy-replacement)",
-  "derived_from": "docs/skillmcp-derivations/manifest-format.json (schema verbatim; mechanical rows byte-matched) + docs/skillmcp-derivations/decision.json (manifest_format contract) + docs/skillmcp-derivations/derivation-behavioral-core.md section 2 row 1 (R/Q anchors) + C:/Users/Live/.zcode/skills/coq-toy-replacement/SKILL.md",
-  "status": "curated-complete: 8/8 sections cast (symptoms/keywords/summary) + 14 behavioral_lines + 6 query_examples; mechanical fields (bytes/md5/header_lines/lines) re-verified this session by python -I and byte-match the canonical draft; knife library Q-cast anchored in-body SKILL.md:47-66 (seat-named pointer references/knife-patterns.md absent on disk, registered fail-loud in seat receipt, never fabricated)",
+  "version": "recure-1 (20261215, manifest re-curation seat coq-toy-replacement; wave manifest-recure-flightflag-20261215; supersedes curated-1 20261212)",
+  "derived_from": "docs/skillmcp-derivations/manifest-format.json (schema verbatim; mechanical rows byte-matched) + docs/skillmcp-derivations/decision.json (manifest_format contract) + docs/skill-sources/coq-toy-replacement/SKILL.md (in-repo canonical since 90fac64) + C:/Users/Live/.zcode/skills/coq-toy-replacement/SKILL.md (curated-1 provenance)",
+  "status": "curated-complete: 9/9 sections cast (8 lookup + 1 EN mirror row under empty-symptom demotion) + 14 behavioral_lines + 6 query_examples; mechanical fields (bytes/md5/header_lines/lines) re-pinned 20261215 by python -I against docs/skill-sources/coq-toy-replacement/SKILL.md (bytes 9121, md5 a6b119b365a3ce6becda9757a4fd31d8); knife library in-body anchors re-cast to SKILL.md:52-71 (micro-knife + fusion tables) and :92-99 (irreducible-classes table), was :47-66/:87-94 at curated-1; pitfall table re-counted 18 prescription rows (curated-1 said 19); all 14 curated-1 behavioral rows failed exact match and re-anchored onto semantic successor lines (frontmatter descriptionZh, redline L17, green-evidence L87-90, acceptance L125-132), count floor 14-2=12 held; seat-named pointer references/knife-patterns.md absent on disk, registration kept from curated-1, never fabricated",
   "schema_ref": "docs/skillmcp-derivations/manifest-format.json#schema (frozen)",
   "skill": {
     "skill_id": "coq-toy-replacement",
     "file": "docs/skill-sources/coq-toy-replacement/SKILL.md",
-    "bytes": 7176,
-    "md5": "62921b32899289306e38fbd559d4ca7d",
-    "header_lines": [1, 7],
+    "bytes": 9121,
+    "md5": "a6b119b365a3ce6becda9757a4fd31d8",
+    "header_lines": [1, 12],
     "casting": "curated-complete",
     "behavioral_lines": [
-      {"line": 3, "text": "适用面：Rocq/Coq 9.1.0 环境、Set 层构造性证明、逐件同名替换；玩具级（TOY_STRONG/TOY_LIGHT）定理证明非平凡替换方法论。"},
-      {"line": 12, "text": "红线三连：不产假非平凡（单跳拆等价多行=注水）；不可化处如实标注不硬编；纯构造性 Set 层禁 Prop 泄露。"},
-      {"line": 82, "text": "绿证一：rocq c rc=0 且零 Error/Anomaly/inconsistent。"},
-      {"line": 83, "text": "绿证二：.vo mtime > .v（非 stub）。"},
-      {"line": 84, "text": "绿证三：Print Assumptions 全 Closed under the global context、Axioms 零命中。"},
-      {"line": 85, "text": "绿证四：落件↔室件 cmp 逐字 SAME。"},
-      {"line": 120, "text": "验收：count==1（旧体唯一锚）。"},
-      {"line": 121, "text": "验收：Qed/Defined 计数守恒。"},
-      {"line": 122, "text": "验收：Require 面零改。"},
-      {"line": 123, "text": "验收：语句面与原件零差。"},
-      {"line": 124, "text": "验收：五禁词全零（Axiom/Admitted/Parameter/Conjecture/Abort）。"},
-      {"line": 125, "text": "验收：CRLF/LF 保真（newline='' 读写）。"},
-      {"line": 126, "text": "验收：落件↔室件 cmp 逐字 SAME。"},
-      {"line": 127, "text": "验收：证伪即回退双记。"}
+      {"line": 6, "text": "  Coq/Rocq 玩具级定理非平凡替换方法论。当需要在 Coq/Rocq 代码库中扫描、筛选并替换玩具级（TOY_STRONG/TOY_LIGHT）定理证明为非平凡实现时使用。覆盖微刀正体三式、不可化四类定谳、编译通路选择、金标代理筛分工法、质量验收四证、环境坑卡体系。适用于 Rocq/Coq 9.1.0 环境、Set 层构造性证明、逐件同名替换工作流。"},
+      {"line": 17, "text": "**红线**：不产假非平凡（把单跳拆成等价多行=注水）；不可化处如实标注不硬编；纯构造性 Set 层禁 Prop 泄露。"},
+      {"line": 87, "text": "1. `rocq c` rc=0 ∧ 零 Error/Anomaly/inconsistent"},
+      {"line": 88, "text": "2. .vo mtime > .v（非 stub）"},
+      {"line": 89, "text": "3. Print Assumptions 全 `Closed under the global context`、Axioms 零命中"},
+      {"line": 90, "text": "4. 落件↔室件 cmp 逐字 SAME"},
+      {"line": 125, "text": "- count==1（旧体唯一锚）"},
+      {"line": 126, "text": "- Qed/Defined 计数守恒"},
+      {"line": 127, "text": "- Require 面零改"},
+      {"line": 128, "text": "- 语句面与原件零差"},
+      {"line": 129, "text": "- 五禁词全零（Axiom/Admitted/Parameter/Conjecture/Abort）"},
+      {"line": 130, "text": "- CRLF/LF 保真（newline='' 读写）"},
+      {"line": 131, "text": "- 落件↔室件 cmp 逐字 SAME"},
+      {"line": 132, "text": "- 证伪即回退双记"}
     ],
     "query_examples": [
       {"q": "reflexivity 怎么换成非平凡 exact", "expect": ["coq-toy-replacement::s04"], "note": "micro-knife table Q-layer/Set-layer/Z-layer"},
@@ -39,7 +39,7 @@
       {
         "section_id": "coq-toy-replacement::s01",
         "title": "核心理念",
-        "lines": [8, 13],
+        "lines": [13, 18],
         "symptoms": [
           "玩具证明要换成非平凡证明",
           "什么是假非平凡/注水",
@@ -47,12 +47,16 @@
           "Set 层会不会 Prop 泄露"
         ],
         "keywords": ["非平凡替换", "语句面零改动", "声明序", "零新增Require", "红线"],
-        "summary": "玩具证明换实质证明总纲：语句面零改动、声明序不变、零新增 Require；红线=不产假非平凡/不可化如实标注/零 Prop 泄露。"
+        "summary": "玩具证明换实质证明总纲：语句面零改动、声明序不变、零新增 Require；红线=不产假非平凡/不可化如实标注/零 Prop 泄露。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       },
       {
         "section_id": "coq-toy-replacement::s02",
         "title": "第一步：扫描与判级",
-        "lines": [14, 30],
+        "lines": [19, 35],
         "symptoms": [
           "怎么判一个定理是不是玩具",
           "TOY_STRONG TOY_LIGHT 怎么分级",
@@ -62,12 +66,16 @@
           "扫描器怎么写"
         ],
         "keywords": ["判级", "TOY_STRONG", "TOY_LIGHT", "NONTRIVIAL", "状态机", "判级双判例"],
-        "summary": "扫描器四档判级（TOY_STRONG/TOY_LIGHT/NONTRIVIAL/ADMITTED）＋判级双判例：单句全显式 apply=已实质不烧刀，裸 reflexivity=真玩具可微刀化。"
+        "summary": "扫描器四档判级（TOY_STRONG/TOY_LIGHT/NONTRIVIAL/ADMITTED）＋判级双判例：单句全显式 apply=已实质不烧刀，裸 reflexivity=真玩具可微刀化。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       },
       {
         "section_id": "coq-toy-replacement::s03",
         "title": "第二步：筛分与定性",
-        "lines": [31, 44],
+        "lines": [36, 49],
         "symptoms": [
           "玩具槽三方比对怎么定性",
           "恒等守恒是什么",
@@ -76,12 +84,18 @@
           "母本 δ 面 reflexivity 判成不可化"
         ],
         "keywords": ["三方比对", "不可化四类", "恒等守恒", "母本体勘验"],
-        "summary": "落件/Main 现版/vo_9.1 旧版三方比对定性：真可化落刀、恒等守恒结案、不可化四类批量标注；防误判=先勘母本体再判桥位。"
+        "summary": "落件/Main 现版/vo_9.1 旧版三方比对定性：真可化落刀、恒等守恒结案、不可化四类批量标注；防误判=先勘母本体再判桥位。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": [
+            "coq-toy-replacement::s04"
+          ]
+        }
       },
       {
         "section_id": "coq-toy-replacement::s04",
         "title": "第三步：落刀",
-        "lines": [45, 95],
+        "lines": [50, 100],
         "symptoms": [
           "reflexivity 怎么换非平凡",
           "id_refl 微刀怎么落",
@@ -93,12 +107,18 @@
           "哪些地方禁落刀"
         ],
         "keywords": ["微刀三式", "融合刀法", "exact", "witness", "手术脚本", "判绿四证", "不可化四类", "Qeq_refl"],
-        "summary": "刀法库指针原子（在卷 SKILL.md:47-66）：微刀正体三式＋融合刀法六式，配手术脚本五断言与判绿四证，不可化四类标注表在 :87-94。"
+        "summary": "刀法库在卷原子（SKILL.md:52-71 表载）：微刀正体三式＋融合刀法六式，配手术脚本五断言（:77-84）与判绿四证（:86-90），不可化四类标注表在 :92-99。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": [
+            "coq-toy-replacement::s03"
+          ]
+        }
       },
       {
         "section_id": "coq-toy-replacement::s05",
         "title": "第四步：编译验证",
-        "lines": [96, 117],
+        "lines": [101, 122],
         "symptoms": [
           "编译通路选哪个",
           "vo_ci_cache 怎么用",
@@ -108,12 +128,16 @@
           "rocq check 单件锚"
         ],
         "keywords": ["编译通路", "vo_ci_cache", "净室分室", "降级口径", "假绿防线"],
-        "summary": "编译通路四场景（首选 vo_ci_cache 只读锁定/替代现状树/深依赖净室影室/禁用 vorebuild_901）＋降级口径＋假绿防线四件。"
+        "summary": "编译通路四场景（首选 vo_ci_cache 只读锁定/替代现状树/深依赖净室影室/禁用 vorebuild_901）＋降级口径＋假绿防线四件。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       },
       {
         "section_id": "coq-toy-replacement::s06",
         "title": "第五步：质量验收",
-        "lines": [118, 128],
+        "lines": [123, 133],
         "symptoms": [
           "替换件怎么验收",
           "五禁词是哪些",
@@ -122,12 +146,16 @@
           "证伪了怎么办"
         ],
         "keywords": ["验收", "count==1", "五禁词", "CRLF保真", "回退双记"],
-        "summary": "质量验收八条：count==1、Qed/Defined 守恒、Require 面零改、语句面零差、五禁词全零、CRLF/LF 保真、落件↔室件逐字 SAME、证伪即回退双记。"
+        "summary": "质量验收八条：count==1、Qed/Defined 守恒、Require 面零改、语句面零差、五禁词全零、CRLF/LF 保真、落件↔室件逐字 SAME、证伪即回退双记。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       },
       {
         "section_id": "coq-toy-replacement::s07",
         "title": "环境坑卡速查",
-        "lines": [129, 151],
+        "lines": [134, 156],
         "symptoms": [
           "Qle_to_QleT' 报错参序",
           "real_eq witness 用什么",
@@ -139,12 +167,16 @@
           "CRLF 被改写"
         ],
         "keywords": ["坑卡", "Qle_to_QleT'", "Qeq", "遮蔽件", "-Q形", "opam9.1", "newline", "setsid"],
-        "summary": "环境坑卡速查 19 条逐坑处方：Qle_to_QleT' 参序垫 _、real_eq_refl、setoid rewrite、遮蔽件全限定名、-Q 正确形、opam 9.1 确认、newline='' 保真、跨日 /tmp 落持久区、长编 setsid。"
+        "summary": "环境坑卡速查 18 条逐坑处方：Qle_to_QleT' 参序垫 _、real_eq_refl、setoid rewrite、遮蔽件全限定名、-Q 正确形、opam 9.1 确认、newline='' 保真、跨日 /tmp 落持久区、长编 setsid。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       },
       {
         "section_id": "coq-toy-replacement::s08",
         "title": "参考文件",
-        "lines": [152, 157],
+        "lines": [157, 163],
         "symptoms": [
           "toy r 战役总册在哪",
           "交接文档在哪",
@@ -152,8 +184,34 @@
           "落刀器脚本在哪找"
         ],
         "keywords": ["交接文档", "总册", "白皮书", "批量落刀器"],
-        "summary": "四参考指针：交接文档-20260924（修订层 A-F）、T244 战役总册、融合工艺白皮书 v1.0、各席工池 make_toyr 系/knife 系脚本。"
+        "summary": "四参考指针：交接文档-20260924（修订层 A-F）、T244 战役总册、融合工艺白皮书 v1.0、各席工池 make_toyr 系/knife 系脚本。",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": [
+            "cw-ci-sop::s25",
+            "cw-recursive-sop::s09"
+          ]
+        }
+      },
+      {
+        "section_id": "coq-toy-replacement::s09",
+        "title": "EN summary",
+        "lines": [164, 166],
+        "symptoms": [],
+        "keywords": [],
+        "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+        "flags": {
+          "up": "coq-toy-replacement",
+          "next": []
+        }
       }
-    ]
+    ],
+    "flags": {
+      "up": "INDEX",
+      "next": [
+        "cw-ci-sop",
+        "cw-recursive-sop"
+      ]
+    }
   }
 }

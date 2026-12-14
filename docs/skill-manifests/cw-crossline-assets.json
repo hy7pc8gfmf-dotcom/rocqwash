@@ -3,70 +3,91 @@
   "file": "docs/skill-sources/cw-crossline-assets/SKILL.md",
   "bytes": 7331,
   "md5": "6bdd6c92a65933a25b7d6da7c8df9458",
-  "header_lines": [1, 23],
+  "header_lines": [
+    1,
+    23
+  ],
   "casting": "curated-complete",
   "behavioral_lines": [
     {
+      "line": 13,
+      "text": "Purpose.  The cross-line asset area and the three-way union discipline: the shared"
+    },
+    {
+      "line": 14,
+      "text": "  document zone, the search-first card rules, the return-package replication duty."
+    },
+    {
       "line": 15,
-      "text": "Interface law: the Skill tool loads cw-crossline-assets at step zero before packaging, auditing, routing, and card work."
+      "text": "Interface.  Skill-package documentation face; the Skill tool loads it by name"
     },
     {
-      "line": 33,
-      "text": "本地→回传包复刻义务：本波更新/新建技能与经验卡复刻入回传包 exp/＋skills/＋UNION-登记.md（delta 清单·md5·并集指引）＋MANIFEST 全量重算。"
+      "line": 16,
+      "text": "  `cw-crossline-assets` at step zero for packaging, auditing, routing, and card work."
     },
     {
-      "line": 34,
-      "text": "派发方→本区：回执面勘误反向修订入本区·卡内带日期勘误块·禁静默弃用。"
+      "line": 17,
+      "text": "Dependencies.  The sibling skills it binds by policy (`cw-dispatch-protocol`,"
     },
     {
-      "line": 38,
-      "text": "先检索后动手：先 grep exp\\INDEX.md 症状表（三组关键词：错误原文首 40 字符＋失败战术名＋涉及面名）＋本线 auto-memory＋包内 exp＋判例卷·四重去重后才立新卡。"
+      "line": 18,
+      "text": "  `cw-wf-dispatch`) and the area charter at the area root."
     },
     {
-      "line": 39,
-      "text": "落卡同轮回填 INDEX（症状串｜关键词｜卡｜一句话）·卡面带 frontmatter＋正形＋判例＋Why＋How to apply。"
+      "line": 19,
+      "text": "Evidence.  The five language gates name their instruments (ai_flavor, norm_lint,"
     },
     {
-      "line": 40,
-      "text": "卡非真理：消费前现库实勘；裁决序＝用户法＞工单＞卡面；勘误＝卡内带日期勘误块保留原文并列。"
+      "line": 20,
+      "text": "  doc_lint) and the UNION register plus the recomputed MANIFEST carry replication."
     },
     {
-      "line": 41,
-      "text": "检索台账：回执每阻塞点一行「症状串｜关键词｜命中卡｜是否采用」。"
+      "line": 21,
+      "text": "Exit-codes.  None of its own; this file is an instruction face and defines no process"
     },
     {
-      "line": 45,
-      "text": "五闸豁免必登记（件:行·类·依据）·对外交付面 CLEAN·内部工程文书守尺可用内部语。"
+      "line": 22,
+      "text": "  exit code, and every command it cites keeps the codes declared by its owning tool."
     },
     {
-      "line": 49,
-      "text": "同步铁律：覆盖式同步全式＝bak→cp→三面 md5→区宪章/登记件随改随刷·存史副本禁并集禁触碰·废弃目录清空＋留指引 README 非物理删除。"
+      "line": 24,
+      "text": "## §一 区法（正本=区根 README-区宪章.md·本节为执行浓缩）"
     }
   ],
   "query_examples": [
     {
       "q": "跨线资产区在哪",
-      "expect": ["cw-crossline-assets::s01"],
+      "expect": [
+        "cw-crossline-assets::s01"
+      ],
       "note": "area-path symptom lands on area-layout row"
     },
     {
       "q": "收包技能怎么并入本地",
-      "expect": ["cw-crossline-assets::s02"],
+      "expect": [
+        "cw-crossline-assets::s02"
+      ],
       "note": "incoming-package union symptom lands on three-way-union row"
     },
     {
       "q": "遇错先查什么",
-      "expect": ["cw-crossline-assets::s03"],
+      "expect": [
+        "cw-crossline-assets::s03"
+      ],
       "note": "search-first card symptom lands on card-discipline row"
     },
     {
       "q": "交付面语言闸怎么过",
-      "expect": ["cw-crossline-assets::s04"],
+      "expect": [
+        "cw-crossline-assets::s04"
+      ],
       "note": "language-gate symptom lands on five-gate row"
     },
     {
       "q": "废弃技能目录怎么处置",
-      "expect": ["cw-crossline-assets::s05"],
+      "expect": [
+        "cw-crossline-assets::s05"
+      ],
       "note": "deprecated-dir symptom lands on sync iron-law row"
     }
   ],
@@ -74,82 +95,189 @@
     {
       "section_id": "cw-crossline-assets::s01",
       "title": "§一 区法（正本=区根 README-区宪章.md·本节为执行浓缩）",
-      "lines": [24, 29],
+      "lines": [
+        24,
+        29
+      ],
       "symptoms": [
         "跨线资产区在哪",
         "产出落不落跨线资产区",
         "外发工作流包能不能动",
         "持久面该落哪里"
       ],
-      "keywords": ["区法", "区宪章", "区路径", "布局", "外发工作流包", "exp", "持久面"],
-      "summary": "区=D:\\ComplexAnalysis\\attn\\跨线资产\\分析与工单·外发工作流包路径冻结·exp=卡库正典·跨会话持久面落区·宪章在区根。"
+      "keywords": [
+        "区法",
+        "区宪章",
+        "区路径",
+        "布局",
+        "外发工作流包",
+        "exp",
+        "持久面"
+      ],
+      "summary": "区=D:\\ComplexAnalysis\\attn\\跨线资产\\分析与工单·外发工作流包路径冻结·exp=卡库正典·跨会话持久面落区·宪章在区根。",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": [
+          "cw-wf-dispatch::s01",
+          "cw-wf-dispatch"
+        ]
+      }
     },
     {
       "section_id": "cw-crossline-assets::s02",
       "title": "§二 三向并集",
-      "lines": [30, 35],
+      "lines": [
+        30,
+        35
+      ],
       "symptoms": [
         "收包技能怎么并入本地",
         "包与本地两边都改了怎么办",
         "回传包要带哪些件",
         "派发方勘误怎么回流"
       ],
-      "keywords": ["三向并集", "收包", "回传包", "bak", "md5", "UNION 登记", "MANIFEST"],
-      "summary": "三向并集：收包 bak→cp＋三面 md5·交包复刻本波更新/新建技能与卡＋UNION 登记＋MANIFEST 重算·勘误带日期回区禁静默弃用。"
+      "keywords": [
+        "三向并集",
+        "收包",
+        "回传包",
+        "bak",
+        "md5",
+        "UNION 登记",
+        "MANIFEST"
+      ],
+      "summary": "三向并集：收包 bak→cp＋三面 md5·交包复刻本波更新/新建技能与卡＋UNION 登记＋MANIFEST 重算·勘误带日期回区禁静默弃用。",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": [
+          "cw-crossline-assets::s05",
+          "cw-wf-dispatch::s14"
+        ]
+      }
     },
     {
       "section_id": "cw-crossline-assets::s03",
       "title": "§三 经验卡纪律（继承 experience-card-discipline·本区执行形）",
-      "lines": [36, 42],
+      "lines": [
+        36,
+        42
+      ],
       "symptoms": [
         "遇错先查什么",
         "什么时候能立新卡",
         "卡和工单冲突听谁的",
         "检索台账记什么"
       ],
-      "keywords": ["先检索后动手", "四重去重", "INDEX 回填", "卡非真理", "勘误块", "检索台账"],
-      "summary": "先检索后动手：INDEX 症状表三组关键词＋四重去重才立新卡·落卡同轮回填 INDEX·卡非真理（用户法＞工单＞卡面）。"
+      "keywords": [
+        "先检索后动手",
+        "四重去重",
+        "INDEX 回填",
+        "卡非真理",
+        "勘误块",
+        "检索台账"
+      ],
+      "summary": "先检索后动手：INDEX 症状表三组关键词＋四重去重才立新卡·落卡同轮回填 INDEX·卡非真理（用户法＞工单＞卡面）。",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": [
+          "cw-dispatch-protocol::s27",
+          "cw-wf-dispatch::s14"
+        ]
+      }
     },
     {
       "section_id": "cw-crossline-assets::s04",
       "title": "§四 五闸语言纪律（六项口令→五闸映射·详卡 five-gate-language-discipline-20261115）",
-      "lines": [43, 46],
+      "lines": [
+        43,
+        46
+      ],
       "symptoms": [
         "交付面语言闸怎么过",
         "AI 味怎么剔",
         "黑话工程话怎么剔",
         "语言豁免要不要登记"
       ],
-      "keywords": ["五闸", "ai_flavor", "norm_lint", "CJK=0", "五字段英文头", "doc_lint", "豁免登记"],
-      "summary": "六项口令映射五闸：ai_flavor 36 面＋norm_lint 62 条＋CJK=0＋五字段头 doc_lint＋运行时串英文·豁免必登记（件:行·类·依据）。"
+      "keywords": [
+        "五闸",
+        "ai_flavor",
+        "norm_lint",
+        "CJK=0",
+        "五字段英文头",
+        "doc_lint",
+        "豁免登记"
+      ],
+      "summary": "六项口令映射五闸：ai_flavor 36 面＋norm_lint 62 条＋CJK=0＋五字段头 doc_lint＋运行时串英文·豁免必登记（件:行·类·依据）。",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": [
+          "cw-recursive-sop::s07",
+          "cw-recursive-sop"
+        ]
+      }
     },
     {
       "section_id": "cw-crossline-assets::s05",
       "title": "§五 同步工序铁律",
-      "lines": [47, 50],
+      "lines": [
+        47,
+        50
+      ],
       "symptoms": [
         "技能同步覆盖怎么走",
         "存史副本能不能动",
         "废弃技能目录怎么处置"
       ],
-      "keywords": ["同步工序", "bak", "三面 md5", "存史副本", "指引 README"],
-      "summary": "覆盖式同步全式＝bak→cp→三面 md5→宪章/登记件随改随刷·存史副本禁并集禁触碰·废弃目录留指引 README 非物理删除。"
+      "keywords": [
+        "同步工序",
+        "bak",
+        "三面 md5",
+        "存史副本",
+        "指引 README"
+      ],
+      "summary": "覆盖式同步全式＝bak→cp→三面 md5→宪章/登记件随改随刷·存史副本禁并集禁触碰·废弃目录留指引 README 非物理删除。",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": [
+          "cw-crossline-assets::s02"
+        ]
+      }
     },
     {
       "section_id": "cw-crossline-assets::s06",
       "title": "修订日志",
-      "lines": [51, 54],
+      "lines": [
+        51,
+        54
+      ],
       "symptoms": [],
       "keywords": [],
-      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": []
+      }
     },
     {
       "section_id": "cw-crossline-assets::s07",
       "title": "EN summary",
-      "lines": [55, 57],
+      "lines": [
+        55,
+        57
+      ],
       "symptoms": [],
       "keywords": [],
-      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)",
+      "flags": {
+        "up": "cw-crossline-assets",
+        "next": []
+      }
     }
-  ]
+  ],
+  "flags": {
+    "up": "INDEX",
+    "next": [
+      "cw-wf-dispatch",
+      "cw-dispatch-protocol"
+    ]
+  }
 }
