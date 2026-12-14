@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.4, T10-R merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.5, d13 blindness hit-path merged onto the T10-R base) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -34,7 +34,12 @@ Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`,
   a non-scalar value reds the spec naming the field instead of silently
   degrading to null.
   Blindness contract: the emitted pack carries no ground truth and no local
-  paths (resolve keys never leak; emit_paths rename at emission).
+  paths (resolve keys never leak; emit_paths rename at emission).  v1.5
+  (d13-prop-1) makes the contract mechanical on the resolve-hit path: a
+  resolve-map KEY carrying a path separator is red whether it hits or
+  misses (miss keeps the v1.4 wording byte for byte, hit gets the new
+  named red), and every emitted `file` value must not be an absolute local
+  path (relative display paths with slashes stay legal).
 
 Dependencies.  Python 3 standard library only; zero network; zero subprocess.
 
@@ -52,7 +57,10 @@ Evidence.  --selftest on temporary fixtures: happy-path advance-claimed pack
   naming the field (v1.4 T10), resolve-map red wording for a path separator
   in an unresolved logical name (v1.4 T10, genuine missing-target reds keep
   their original wording byte for byte), batch dir happy and one-red partial
-  (v1.4 T12a), usage face.
+  (v1.4 T12a), usage face, absolute resolve-key HIT red (v1.5 d13-prop-1,
+  V14a - hit path and pin loop), absolute emitted-file red across the posix
+  / drive-letter / UNC forms (V14b), batch form inheriting both reds with
+  stale-pack removal (V14 batch).
 
 Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
   verification red - every red quote or pin is named on stderr and no out is
@@ -115,6 +123,21 @@ Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
 #   misplaced-with-empty-copy, V10 = non-object top level).  The v1.4
 #   additions are V11 (non-scalar post_deltas red), V12 (resolve-map
 #   wording + genuine-missing-target preservation), V13 (batch form).
+#
+# d13-prop-1 (2026-12-14, v1.5).  The resolve-hit path used to trust keys
+#   and emit values verbatim, so `/abs/vol.md` placed in the resolve map
+#   packed happily - the exact leak the blindness contract forbids.  Two
+#   named reds close it, both in one check point per side: (a)
+#   _resolve_or_red gains a hit-path shape check (same separator predicate
+#   as the miss branch) covering the pin loop and the evidence loop - the
+#   miss branch keeps the byte-exact RESOLVE_MAP_RED wording pinned by
+#   V12; (b) the emitted `file` value (emit_paths value or logical-name
+#   fallback) must not be an absolute local path - posix leading `/`,
+#   `\\` UNC, or drive-letter form; relative display paths with slashes
+#   stay legal, so the frozen V1 fixture (volumes/volume.md) and its md5
+#   pin are byte-unchanged.  Batch form inherits both reds unchanged: a
+#   red spec still fails alone and the stale pack is removed.  New vectors
+#   V14a/V14b pin both reds; V1/V6/V13 md5 pins must stay byte-identical.
 
 import argparse
 import hashlib
@@ -143,6 +166,12 @@ REQUIRED_SPEC_TOP_KEYS = ("action", "evidence", "evidence_md5")
 MISPLACED_EVIDENCE_MSG = "misplaced evidence: evidence/evidence_md5 must be spec top-level"
 EMPTY_EVIDENCE_MSG = "empty evidence pack"
 RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑名位·见病理库案三)"
+RESOLVE_KEY_SEPARATOR_RED = "resolve key is not a logical name (path separator): %s"
+ABSOLUTE_EMIT_RED = "emit path is an absolute local path: %s"
+# d13-prop-1 absolute-path shape: posix leading `/` (which also covers the
+# `\\` UNC form, since it starts with one backslash) or a drive-letter root
+# (`C:\` / `C:/`).  Relative display paths with slashes stay legal.
+EMIT_ABS_RE = re.compile(r"^(?:[A-Za-z]:[\\/]|[\\/])")
 
 
 def _fail(messages):
@@ -187,7 +216,11 @@ def _resolve_or_red(logical, index_label, resolve, reds):
     A resolve miss carrying a path separator is the logical-name disease
     (pathology case three) and gets the dedicated wording; a separator-free
     miss or a resolve hit whose file is missing keeps the original
-    missing-target wording.
+    missing-target wording.  d13-prop-1: a resolve-map KEY carrying a path
+    separator is red even on the hit path (same predicate as the miss
+    branch) - an absolute key trusted verbatim used to smuggle a local path
+    straight into the judge pack; the shape check fires before any file
+    stat, so a diseased key is never read.
     """
     path = resolve.get(logical)
     if path is None:
@@ -195,6 +228,9 @@ def _resolve_or_red(logical, index_label, resolve, reds):
             reds.append(RESOLVE_MAP_RED % logical)
         else:
             reds.append("%s target missing: %s" % (index_label, logical))
+        return None
+    if isinstance(logical, str) and ("/" in logical or "\\" in logical):
+        reds.append(RESOLVE_KEY_SEPARATOR_RED % logical)
         return None
     if not os.path.isfile(path):
         reds.append("%s target missing: %s" % (index_label, logical))
@@ -304,8 +340,15 @@ def build_pack(spec, rubric_ver):
                 % (i, logical, ev.get("volume_line"), str(ev.get("text"))[:80])
             )
             continue
+        emitted = emit.get(logical, logical)
+        if isinstance(emitted, str) and EMIT_ABS_RE.match(emitted):
+            # d13-prop-1 (b): the emitted `file` value - emit_paths value or
+            # logical-name fallback - must not be an absolute local path.
+            # Relative display paths with slashes stay legal (V1 pin).
+            reds.append(ABSOLUTE_EMIT_RED % emitted)
+            continue
         item = {
-            "file": emit.get(logical, logical),
+            "file": emitted,
             "line": actual,
             "text": lines[actual - 1],
             "verify": status,
@@ -756,6 +799,92 @@ def _selftest():
     check("V13 all-green rc", rc13b == 0, "rc=%s" % rc13b)
     check("V13 all-green pack landed", os.path.isfile(os.path.join(batch2, "_packs", "only.pack.json")))
     check("V13 all-green one line", len(lines13b) == 1 and lines13b[0]["rc"] == 0, out13b.strip()[:120])
+
+    # V14a (v1.5 d13-prop-1 (a)): a resolve-map KEY carrying a path
+    # separator is red even when it HITS the map - the hit path used to
+    # trust the key verbatim and pack a local path; rc 1, named red, no out
+    # written.  The miss-path wording stays byte-exact (V12 pins it), and
+    # the pin loop gets the same red through the same check point.
+    spec14a = dict(spec)
+    spec14a["evidence"] = [
+        {"file": "/abs/vol.md", "volume_line": "L2", "text": "step closed the wound"}
+    ]
+    spec14a["resolve"] = dict(spec["resolve"])
+    spec14a["resolve"]["/abs/vol.md"] = src  # hits the map - still red
+    out14a = os.path.join(work, "pack14a.json")
+    rc14a, err14a = capture_run(spec14a, out14a)
+    check("V14a red rc", rc14a == 1, "rc=%s" % rc14a)
+    check(
+        "V14a names the hit-path red",
+        "resolve key is not a logical name (path separator): /abs/vol.md" in err14a,
+        err14a.strip().splitlines()[:1],
+    )
+    check("V14a no pack written", not os.path.isfile(out14a))
+    spec14a2 = dict(spec)
+    spec14a2["evidence_md5"] = [{"file": "/abs/probe.v", "md5": "0" * 32}]
+    spec14a2["resolve"] = dict(spec["resolve"])
+    spec14a2["resolve"]["/abs/probe.v"] = probe  # pin loop, hit path
+    rc14a2, err14a2 = capture_run(spec14a2, os.path.join(work, "pack14a2.json"))
+    check(
+        "V14a pin loop same red",
+        rc14a2 == 1
+        and "resolve key is not a logical name (path separator): /abs/probe.v" in err14a2,
+        err14a2.strip().splitlines()[:1],
+    )
+
+    # V14b (v1.5 d13-prop-1 (b)): an absolute emitted `file` value is red -
+    # exactly the "no local paths in the pack" clause made mechanical;
+    # posix leading /, drive-letter, and UNC forms all named; relative
+    # display paths with slashes stay legal (V1 emit pin above).  rc 1,
+    # named red, no out written.
+    for bad_emit in ("/abs/volume.md", "C:\\volume.md", "\\\\server\\share\\volume.md"):
+        spec14b = dict(spec)
+        spec14b["emit_paths"] = {"vol": bad_emit, "probe": "probes/probe.v"}
+        out14b = os.path.join(work, "pack14b.json")
+        rc14b, err14b = capture_run(spec14b, out14b)
+        check("V14b red rc", rc14b == 1, "rc=%s" % rc14b)
+        check(
+            "V14b names the absolute emit red",
+            "emit path is an absolute local path: %s" % bad_emit in err14b,
+            err14b.strip().splitlines()[:1],
+        )
+        check("V14b no pack written", not os.path.isfile(out14b))
+
+    # V14 batch inheritance (d13-prop-1): the batch form carries both reds
+    # unchanged - the red spec fails alone, its stale pack from an earlier
+    # green run is removed and named on the summary line, exit 1.
+    batch3 = os.path.join(work, "batch3")
+    os.makedirs(batch3)
+    json.dump(dict(spec), open(os.path.join(batch3, "b14.json"), "w", encoding="utf-8"))
+    rc14d, out14d = capture_dir(batch3)  # green first: a stale pack lands
+    lines14d = [json.loads(l) for l in out14d.splitlines() if l.strip()]
+    check(
+        "V14 batch stale seed green",
+        rc14d == 0
+        and os.path.isfile(os.path.join(batch3, "_packs", "b14.pack.json"))
+        and lines14d[0]["pack_md5"] == "64020ba2e1ae33a93a9b02feec07cb2e",
+        out14d.strip()[:120],
+    )
+    bad14 = dict(spec)
+    bad14["emit_paths"] = {"vol": "/abs/volume.md", "probe": "probes/probe.v"}
+    json.dump(bad14, open(os.path.join(batch3, "b14.json"), "w", encoding="utf-8"))
+    rc14e, out14e = capture_dir(batch3)  # now red: fails alone, stale removed
+    lines14e = [json.loads(l) for l in out14e.splitlines() if l.strip()]
+    check("V14 batch red rc", rc14e == 1, "rc=%s" % rc14e)
+    check(
+        "V14 batch names the absolute emit red",
+        any(
+            "emit path is an absolute local path: /abs/volume.md" in (l.get("reds") or [])
+            for l in lines14e
+        ),
+        str([l.get("reds") for l in lines14e]),
+    )
+    check(
+        "V14 batch stale pack removed",
+        lines14e[0].get("stale_pack_removed") is True
+        and not os.path.isfile(os.path.join(batch3, "_packs", "b14.pack.json")),
+        str(lines14e[0]),
+    )
 
     print("prm_pack selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
