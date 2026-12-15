@@ -38,8 +38,8 @@
                      frozen-table computation); mono81_certificate_bite
                      (bare reflexivity -> general spine lemma by
                      structural induction + differential rewrite
-                     through mono81_mutual_check + member-fact
-                     dispatch by injection-split induction);
+                     through mono81_mutual_check + bounded member
+                     dispatch over the written 27-cell vector);
                    - irreducible, annotated (7): conf_degrade_high/med/
                      low, grade_degrade_g1/g2/g3, mono81_mutual_check
                      (definitional closure: single-point index facts
@@ -264,13 +264,12 @@ Lemma mono81_certificate_bite :
    induction hypothesis restricted by [or_intror].  (2) The sibling
    differential mono81_mutual_check rewrites the computed differential
    onto the written 27-cell vector -- the certificate provably rides on
-   the mutual check.  (3) A member fact by induction over a generic
-   list equated to the written vector: [injection] splits the cons
-   equation against the unfolded literal, the left membership case
-   substitutes the head literal, the right recurses.  Dispatching it
-   hands all 27 cells to the spine lemma, each closing by computing
-   its cell's triple against the frozen table.  Qed -> Defined
-   (constructive induction recursor). *)
+   the mutual check.  (3) Member dispatch over the
+   written vector itself: [In] unfolds one cons at a time, a bounded
+   [repeat] enumeration substitutes each position's literal and
+   computes its triple against the frozen table, and the empty-list
+   case is uninhabited; the membership face feeds the spine lemma.
+   Qed -> Defined (constructive induction recursor). *)
 Proof.
   assert (Hspine :
     forall l : list (bool * (bool * bool)),
@@ -292,28 +291,18 @@ Proof.
       (* tail: exactly the induction hypothesis. *)
       rewrite (IH (fun y Hy => Hall y (or_intror Hy))).
       exact (@eq_refl bool true). }
-  (* member fact: a generic list equated to the written vector has
-     every member satisfying the all-true triple test.  The cons case
-     unfolds the vector literal, splits the cons equation by injection,
-     substitutes the head literal on the left membership case, and
-     recurses on the right. *)
-  assert (Hmem : forall (l : list (bool * (bool * bool))),
-            l = mono81 -> forall x : bool * (bool * bool),
-              In x l -> andb (fst x) (andb (fst (snd x)) (snd (snd x))) = true).
-  { intros l. induction l as [| x0 l0 IH]; intros Hl x Hx.
-    - (* nil: In over the empty list is uninhabited. *)
-      destruct Hx.
-    - (* cons: the equation pins the head literal; left substitutes,
-         right recurses through the induction hypothesis. *)
-      unfold mono81 in Hl. injection Hl as Hh Ht. subst.
-      destruct Hx as [Hx | Hx].
-      + subst. reflexivity.
-      + apply IH. exact Hx. }
   (* bridge: the computed differential equals the written vector, and
-     the member fact dispatches every one of the 27 written cells. *)
+     the member face dispatches every one of the 27 written cells. *)
   rewrite mono81_mutual_check.
   apply (Hspine mono81).
-  apply (Hmem mono81). reflexivity.
+  intros x Hx. unfold mono81 in Hx.
+  (* In unfolds over the written vector one cons at a time: the bounded
+     enumeration substitutes each position's literal (left case) and
+     recurses (right case); the final empty-list case is uninhabited.
+     Each of the 27 leaves closes by computing its cell's triple. *)
+  repeat (first [ subst; reflexivity
+                | destruct Hx as [Hx | Hx]
+                | destruct Hx ]).
 Defined.
 
 (* ------------------------------------------------------------------
