@@ -29,6 +29,21 @@
 #   + Print Assumptions driver over discovered theorem names) -> .vo magic
 #   anchor -> coqchk -o -> diff_bridge.py -> single JSON verdict step
 #   (coq-verify-verdict.json, uploaded as an artifact).
+# Route extension (P1a route leaf family wave, seat leaf-ci-ext,
+#   20261215): the route legs appended below mirror the backoff battery
+#   one-for-one on verified/route/ - comment-stripped forbidden-word
+#   scan, topologically ordered clean compile (route_prelude.v is the
+#   landed anchor; route_model.v and the theorem modules ride the same
+#   discovery as they land) with the .vo magic anchor folded in, a
+#   qualified Print Assumptions battery over every discovered route
+#   theorem, the 27-cell face capture driver (decide x the frozen
+#   GRID27 table, cast to "<id> = <face>" lines in
+#   verified/route/coq_compute_output.txt), coqchk over every route
+#   module, and the differential bridge verified/route/diff_bridge.py
+#   (zero-arg, same conventions family as the backoff bridge).  A route
+#   family member not landed yet is a loud RED naming the owning seat,
+#   never a skip; the backoff legs and their verdict step above are
+#   untouched by this extension.
 name: coq verify (Rocq 9.3)
 
 on:
@@ -550,3 +565,534 @@ jobs:
             verify_state/proof4_bridge.log
             verify_state/proof4_bridge.txt
             verified/backoff/coq_compute_output.txt
+      - name: Route proof 2a forbidden-word scan (red-line words on comment-stripped route statement faces)
+        run: |
+          python3 - <<'PYEOF'
+          import glob, os, re
+          # Same iron law as the backoff scan above: the route files' own
+          # header comments legitimately document the red-line words ("zero
+          # Axiom, zero Admitted, ..."), so a raw grep bites the
+          # documentation face.  The iron law judges the statement face:
+          # strip nested (* ... *) comments first, then scan; newlines
+          # inside comments are preserved so hit line numbers stay
+          # original-face.
+          def strip_coq_comments(s):
+              out = []
+              depth = 0
+              i = 0
+              n = len(s)
+              while i < n:
+                  if s.startswith("(*", i):
+                      depth += 1
+                      i += 2
+                  elif s.startswith("*)", i) and depth > 0:
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(s[i])
+                      elif s[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+          files = sorted(glob.glob(os.path.join("verified", "route", "*.v")))
+          if not files:
+              print("ROUTE-FORBIDDEN-RED: no .v files under verified/route/ (construction seats have not landed them) - fail loud")
+              raise SystemExit(1)
+          pat = re.compile(r"Axiom|Admitted|Parameter|Conjecture|Abort|excluded_middle|classic")
+          hits = []
+          for p in files:
+              st = strip_coq_comments(open(p, encoding="utf-8", errors="replace").read())
+              for m in pat.finditer(st):
+                  hits.append("%s:%d: %s" % (p, st[:m.start()].count("\n") + 1, m.group(0)))
+          if hits:
+              print("ROUTE-FORBIDDEN-RED: red-line word hits on the route statement faces:")
+              for h in hits:
+                  print(h)
+              raise SystemExit(1)
+          print("ROUTE-FORBIDDEN-GREEN: zero red-line word hits on the route statement faces (%d files)" % len(files))
+          os.makedirs("verify_state", exist_ok=True)
+          with open("verify_state/route_proof2_forbidden.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("0")
+          PYEOF
+
+      - name: Route proof 1 clean compile (topological order over the route family, magic anchor folded in)
+        run: |
+          python3 - <<'PYEOF'
+          import glob, os, re
+          # The route family grows seat by seat (prelude -> model -> theorem
+          # modules), so the compile order is derived from the Require faces
+          # of the comment-stripped sources instead of a frozen name list:
+          # a required name that matches a sibling .v file in
+          # verified/route/ is an internal edge; everything else (Stdlib
+          # and friends) is external.  Kahn rounds; no progress = require
+          # cycle or missing sibling, loud RED naming the stuck set.
+          def strip_coq_comments(s):
+              out = []
+              depth = 0
+              i = 0
+              n = len(s)
+              while i < n:
+                  if s.startswith("(*", i):
+                      depth += 1
+                      i += 2
+                  elif s.startswith("*)", i) and depth > 0:
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(s[i])
+                      elif s[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+          files = sorted(glob.glob(os.path.join("verified", "route", "*.v")))
+          mods = [os.path.splitext(os.path.basename(p))[0] for p in files]
+          if "route_prelude" not in mods:
+              print("ROUTE-COMPILE-RED: route_prelude.v absent (prelude seat has not landed it) - fail loud")
+              raise SystemExit(1)
+          modset = set(mods)
+          deps = {}
+          for p, m in zip(files, mods):
+              st = strip_coq_comments(open(p, encoding="utf-8", errors="replace").read())
+              ds = []
+              for grp in re.findall(r"^\s*(?:From\s+[\w.]+\s+)?Require(?:\s+(?:Import|Export))?\s+([A-Za-z0-9_.,\s]+?)\.", st, re.M):
+                  for name in [t.strip() for t in grp.split(",")]:
+                      if name in modset and name != m and name not in ds:
+                          ds.append(name)
+              deps[m] = ds
+          order = []
+          done = set()
+          pending = list(mods)
+          while pending:
+              ready = [m for m in pending if all(d in done for d in deps[m])]
+              if not ready:
+                  print("ROUTE-COMPILE-RED: unresolved require cycle or missing sibling among %s (deps: %s)" % (pending, {m: deps[m] for m in pending}))
+                  raise SystemExit(1)
+              for m in ready:
+                  order.append(m)
+                  done.add(m)
+              pending = [m for m in pending if m not in done]
+          os.makedirs("verify_state", exist_ok=True)
+          with open("verify_state/route_compile_order.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join(order) + "\n")
+          print("ROUTE-ORDER: %s" % " ".join(order))
+          PYEOF
+          opam exec -- bash -c '
+            set -e
+            cd verified/route
+            : > ../../verify_state/route_proof1_compile.log
+            while IFS= read -r f; do
+              echo "=== coqc $f.v ===" | tee -a ../../verify_state/route_proof1_compile.log
+              if coqc -native-compiler no -q -Q . "" "$f.v" >> ../../verify_state/route_proof1_compile.log 2>&1; then
+                echo "COMPILE-OK: $f.v (rc=0, single root -Q . \"\")"
+              else
+                echo "COMPILE-RED: $f.v rc != 0 - log follows"
+                cat ../../verify_state/route_proof1_compile.log
+                exit 1
+              fi
+            done < ../../verify_state/route_compile_order.txt
+            EXPECT=436f7121000160bc
+            while IFS= read -r f; do
+              if [ ! -f "$f.vo" ]; then echo "MAGIC-RED: $f.vo absent after compile"; exit 1; fi
+              ACT=$(head -c 8 "$f.vo" | od -An -tx1 | tr -d " \n")
+              echo "$f.vo head8=$ACT"
+              if [ "$ACT" != "$EXPECT" ]; then
+                echo "MAGIC-RED: $f.vo magic $ACT != $EXPECT (not the 90300 generation) - file stays out of the record"
+                exit 1
+              fi
+            done < ../../verify_state/route_compile_order.txt
+            echo "ROUTE-PROOF1-GREEN: $(wc -l < ../../verify_state/route_compile_order.txt) route modules compiled clean under Rocq 9.3, every .vo carries the 90300 magic anchor $EXPECT"
+            printf "OK" > ../../verify_state/route_proof1_compile.txt
+          '
+
+      - name: Route proof 2b PA battery (comment-stripped discovery, qualified Print Assumptions)
+        run: |
+          python3 - <<'PYEOF'
+          import glob, os, re
+          def strip_coq_comments(s):
+              out = []
+              depth = 0
+              i = 0
+              n = len(s)
+              while i < n:
+                  if s.startswith("(*", i):
+                      depth += 1
+                      i += 2
+                  elif s.startswith("*)", i) and depth > 0:
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(s[i])
+                      elif s[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+          files = sorted(glob.glob(os.path.join("verified", "route", "*.v")))
+          mods = [os.path.splitext(os.path.basename(p))[0] for p in files]
+          order = [l.strip() for l in open(os.path.join("verify_state", "route_compile_order.txt"), encoding="utf-8") if l.strip()]
+          if not order:
+              print("PA-RED: route compile order missing (compile step did not run green)")
+              raise SystemExit(1)
+          pairs = []
+          for p, m in zip(files, mods):
+              st = strip_coq_comments(open(p, encoding="utf-8", errors="replace").read())
+              for t in re.findall(r"^\s*(?:Theorem|Lemma|Corollary|Proposition)\s+([A-Za-z0-9_]+)", st, re.M):
+                  pairs.append((m, t))
+          uniq = []
+          for e in pairs:
+              if e not in uniq:
+                  uniq.append(e)
+          if not uniq:
+              print("PA-RED: zero theorems discovered on the route statement faces - nothing to certify")
+              raise SystemExit(1)
+          os.makedirs("verify_state", exist_ok=True)
+          with open("verify_state/route_pa_driver.v", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("(* route_pa_driver.v - GENERATED by .github/workflows/coq-verify.yml\n")
+              fh.write("   (route proof 2b step).  Do not edit by hand.\n")
+              fh.write("   Print Assumptions for every theorem discovered on the\n")
+              fh.write("   comment-stripped statement faces of the verified/route/\n")
+              fh.write("   modules; names are module-qualified so a duplicated\n")
+              fh.write("   theorem name across two modules audits the right\n")
+              fh.write("   constant. *)\n")
+              for m in order:
+                  fh.write("Require Import %s.\n" % m)
+              for m, t in uniq:
+                  fh.write("Print Assumptions %s.%s.\n" % (m, t))
+          with open("verify_state/route_pa_theorems.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join("%s.%s" % (m, t) for m, t in uniq) + "\n")
+          print("PA-DISCOVERED: %d route theorems (comment-stripped discovery)" % len(uniq))
+          PYEOF
+          opam exec -- bash -c '
+            set -e
+            if coqc -native-compiler no -q -Q verified/route "" verify_state/route_pa_driver.v > verify_state/route_pa_output.txt 2>&1; then :; else
+              echo "PA-RED: route pa_driver failed to compile - output follows"
+              cat verify_state/route_pa_output.txt
+              exit 1
+            fi
+            cat verify_state/route_pa_output.txt
+            COUNT=$(wc -l < verify_state/route_pa_theorems.txt)
+            CLOSED=$(grep -c "Closed under the global context" verify_state/route_pa_output.txt || true)
+            AX=$(grep -c "^Axioms:" verify_state/route_pa_output.txt || true)
+            echo "PA-READ: discovered=$COUNT closed=$CLOSED axioms-sections=$AX"
+            if [ "$CLOSED" -ne "$COUNT" ] || [ "$AX" -ne 0 ]; then
+              echo "PA-RED: not every route theorem is Closed under the global context"
+              exit 1
+            fi
+            echo "ROUTE-PROOF2B-GREEN: all $COUNT route theorems Closed under the global context"
+            printf "%s" "$COUNT" > verify_state/route_proof2_pa.txt
+          '
+
+      - name: Route proof 2c differential capture (decide x the frozen GRID27 table, cast to the bridge capture file)
+        run: |
+          python3 - <<'PYEOF'
+          import glob, os, re
+          def strip_coq_comments(s):
+              out = []
+              depth = 0
+              i = 0
+              n = len(s)
+              while i < n:
+                  if s.startswith("(*", i):
+                      depth += 1
+                      i += 2
+                  elif s.startswith("*)", i) and depth > 0:
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(s[i])
+                      elif s[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+          # The capture must exercise the landed decide (the route_of
+          # mirror, s09 P1-R0 mint face: verdict -> grade -> confidence ->
+          # route).  Discovery keeps this yml name-free about the carrier
+          # file: scan the comment-stripped faces for a top-level decide
+          # definition; absent = loud RED (the route model seat has not
+          # landed it yet), never a skip.  The 27-row table below mirrors
+          # the frozen GRID27 table (rocqwash tools/prm_route.py:265-294,
+          # first-hand read 2026-12-15; registry order MISMATCH x 9,
+          # INSUFFICIENT x 9, MATCH x 9); the differential bridge owns the
+          # golden values and its loud rows catch mirror drift, never
+          # silently.
+          files = sorted(glob.glob(os.path.join("verified", "route", "*.v")))
+          mods = [os.path.splitext(os.path.basename(p))[0] for p in files]
+          if "route_prelude" not in mods:
+              print("CAPTURE-RED: route_prelude.v absent (prelude seat has not landed it) - fail loud")
+              raise SystemExit(1)
+          carrier = None
+          for p in files:
+              st = strip_coq_comments(open(p, encoding="utf-8", errors="replace").read())
+              if re.search(r"^\s*(?:Definition|Fixpoint)\s+decide\b", st, re.M):
+                  carrier = os.path.splitext(os.path.basename(p))[0]
+                  break
+          if carrier is None:
+              print("CAPTURE-RED: no decide definition on the route statement faces (route model seat has not landed the route_of mirror) - fail loud")
+              raise SystemExit(1)
+          print("CAPTURE-CARRIER: decide found in %s" % carrier)
+          CELLS = [
+              ("MISMATCH-G1-HIGH", "MISMATCH", "G1", "HIGH"),
+              ("MISMATCH-G1-MED", "MISMATCH", "G1", "MED"),
+              ("MISMATCH-G1-LOW", "MISMATCH", "G1", "LOW"),
+              ("MISMATCH-G2-HIGH", "MISMATCH", "G2", "HIGH"),
+              ("MISMATCH-G2-MED", "MISMATCH", "G2", "MED"),
+              ("MISMATCH-G2-LOW", "MISMATCH", "G2", "LOW"),
+              ("MISMATCH-G3-HIGH", "MISMATCH", "G3", "HIGH"),
+              ("MISMATCH-G3-MED", "MISMATCH", "G3", "MED"),
+              ("MISMATCH-G3-LOW", "MISMATCH", "G3", "LOW"),
+              ("INSUFFICIENT-G1-HIGH", "INSUFFICIENT", "G1", "HIGH"),
+              ("INSUFFICIENT-G1-MED", "INSUFFICIENT", "G1", "MED"),
+              ("INSUFFICIENT-G1-LOW", "INSUFFICIENT", "G1", "LOW"),
+              ("INSUFFICIENT-G2-HIGH", "INSUFFICIENT", "G2", "HIGH"),
+              ("INSUFFICIENT-G2-MED", "INSUFFICIENT", "G2", "MED"),
+              ("INSUFFICIENT-G2-LOW", "INSUFFICIENT", "G2", "LOW"),
+              ("INSUFFICIENT-G3-HIGH", "INSUFFICIENT", "G3", "HIGH"),
+              ("INSUFFICIENT-G3-MED", "INSUFFICIENT", "G3", "MED"),
+              ("INSUFFICIENT-G3-LOW", "INSUFFICIENT", "G3", "LOW"),
+              ("MATCH-G1-HIGH", "MATCH", "G1", "HIGH"),
+              ("MATCH-G1-MED", "MATCH", "G1", "MED"),
+              ("MATCH-G1-LOW", "MATCH", "G1", "LOW"),
+              ("MATCH-G2-HIGH", "MATCH", "G2", "HIGH"),
+              ("MATCH-G2-MED", "MATCH", "G2", "MED"),
+              ("MATCH-G2-LOW", "MATCH", "G2", "LOW"),
+              ("MATCH-G3-HIGH", "MATCH", "G3", "HIGH"),
+              ("MATCH-G3-MED", "MATCH", "G3", "MED"),
+              ("MATCH-G3-LOW", "MATCH", "G3", "LOW"),
+          ]
+          if len(CELLS) != 27:
+              print("CAPTURE-RED: cell table is %d rows, expected the frozen 27" % len(CELLS))
+              raise SystemExit(1)
+          order = [l.strip() for l in open(os.path.join("verify_state", "route_compile_order.txt"), encoding="utf-8") if l.strip()]
+          if not order:
+              print("CAPTURE-RED: route compile order missing (compile step did not run green)")
+              raise SystemExit(1)
+          os.makedirs("verify_state", exist_ok=True)
+          lines = []
+          lines.append("(* route_face_driver.v - GENERATED by .github/workflows/coq-verify.yml")
+          lines.append("(route proof 2c step).  Do not edit by hand.")
+          lines.append("Computes the exact route face string of every frozen GRID27")
+          lines.append("cell id through the landed decide (the route_of mirror); the")
+          lines.append("'= <string>' stdout lines are cast one-to-one onto the id")
+          lines.append("list and the differential bridge re-validates grammar and")
+          lines.append("values (loud rows, never silent). *)")
+          lines.append("From Stdlib Require Import String List.")
+          lines.append("Import ListNotations.")
+          lines.append("Open Scope string_scope.")
+          for m in order:
+              lines.append("Require Import %s." % m)
+          lines.append("")
+          lines.append("Definition route_face (r : route) : string :=")
+          lines.append("  match r with")
+          lines.append('  | Release => "release"')
+          lines.append('  | Spot_check => "spot-check"')
+          lines.append('  | Full_audit => "full-audit"')
+          lines.append('  | Escalate => "escalate"')
+          lines.append("  end.")
+          lines.append("")
+          for vid, v, g, c in CELLS:
+              safe = vid.replace("-", "_")
+              lines.append("Definition v_%s : string := route_face (decide %s %s %s)." % (safe, v, g, c))
+              lines.append("Compute v_%s." % safe)
+          with open("verify_state/route_face_driver.v", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join(lines) + "\n")
+          with open("verify_state/route_face_ids.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join(v[0] for v in CELLS) + "\n")
+          print("FACE-DRIVER-EMITTED: %d compute rows (carrier %s)" % (len(CELLS), carrier))
+          PYEOF
+          opam exec -- bash -c '
+            set -e
+            if coqc -native-compiler no -q -Q verified/route "" verify_state/route_face_driver.v > verify_state/route_face_stdout.txt 2> verify_state/route_face_stderr.txt; then
+              echo "FACE-COMPILE-OK: route_face_driver.v rc=0"
+            else
+              echo "CAPTURE-RED: route_face_driver.v rc != 0 - stderr follows"
+              cat verify_state/route_face_stderr.txt
+              exit 1
+            fi
+          '
+          python3 - <<'PYEOF'
+          import re
+          ids = [l.strip() for l in open("verify_state/route_face_ids.txt", encoding="utf-8") if l.strip()]
+          out = open("verify_state/route_face_stdout.txt", encoding="utf-8", errors="replace").read()
+          vals = re.findall(r'=\s*"((?:[^"\\]|\\.)*)"\s*:\s*string', out, re.S)
+          if len(vals) != len(ids):
+              print("CAST-RED: %d string faces vs %d ids - one-to-one cast broken" % (len(vals), len(ids)))
+              raise SystemExit(1)
+          with open("verified/route/coq_compute_output.txt", "w", encoding="utf-8", newline="\n") as fh:
+              for i, v in zip(ids, vals):
+                  fh.write("%s = %s\n" % (i, v))
+          print("CAST-OK: %d faces -> verified/route/coq_compute_output.txt" % len(vals))
+          with open("verify_state/route_proof2_capture.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("%d" % len(vals))
+          PYEOF
+
+      - name: Route proof 3 coqchk (independent kernel re-verification of every route module)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            MODS=$(tr "\n" " " < verify_state/route_compile_order.txt)
+            if coqchk -o -Q verified/route "" $MODS > verify_state/route_proof3_coqchk.log 2>&1; then
+              echo "coqchk rc=0 (Rocq 9.3 artifacts: $MODS) - tail follows"
+              tail -25 verify_state/route_proof3_coqchk.log
+            else
+              echo "COQCHK-RED: rc != 0 - log follows"
+              cat verify_state/route_proof3_coqchk.log
+              exit 1
+            fi
+            AXL=$(grep -c "Axioms:" verify_state/route_proof3_coqchk.log || true)
+            if [ "$AXL" -eq 0 ]; then
+              echo "COQCHK-RED: no axioms section in -o output (log incomplete) - treat as red"
+              exit 1
+            fi
+            if grep "Axioms:" verify_state/route_proof3_coqchk.log | grep -qv "<none>"; then
+              echo "COQCHK-RED: axioms present - certification unique standard violated"
+              grep "Axioms:" verify_state/route_proof3_coqchk.log
+              exit 1
+            fi
+            if ! grep -q "Modules were successfully checked" verify_state/route_proof3_coqchk.log; then
+              echo "COQCHK-RED: success line missing from -o output (log incomplete) - treat as red"
+              exit 1
+            fi
+            echo "ROUTE-PROOF3-GREEN: coqchk independent re-verification green over: $MODS - Axioms <none>"
+            printf "OK" > verify_state/route_proof3_coqchk.txt
+          '
+
+      - name: Route proof 4 differential bridge (verified/route/diff_bridge.py, exact face)
+        run: |
+          set -e
+          if [ ! -f verified/route/diff_bridge.py ]; then
+            echo "ROUTE-BRIDGE-RED: verified/route/diff_bridge.py absent (bridge seat has not landed it) - fail loud"
+            exit 1
+          fi
+          if ! grep -q " = " verified/route/coq_compute_output.txt; then
+            echo "ROUTE-BRIDGE-RED: verified/route/coq_compute_output.txt carries no <id> = <face> lines - no Coq-side vectors to compare"
+            exit 1
+          fi
+          set +e
+          python3 verified/route/diff_bridge.py > verify_state/route_proof4_bridge.log 2>&1
+          RC=$?
+          set -e
+          cat verify_state/route_proof4_bridge.log
+          echo "route diff_bridge rc=$RC"
+          python3 - <<'PYEOF'
+          import json
+          line = None
+          for l in open("verify_state/route_proof4_bridge.log", encoding="utf-8", errors="replace"):
+              l = l.strip()
+              if l.startswith('{"vectors"'):
+                  line = l
+                  break
+          if line is None:
+              payload = {"vectors": None, "matched": None, "mismatches": [], "parse": "no verdict JSON line found"}
+          else:
+              payload = json.loads(line)
+          with open("verify_state/route_proof4_mismatches.json", "w", encoding="utf-8", newline="\n") as fh:
+              json.dump(payload, fh, ensure_ascii=False, indent=1)
+          print("BRIDGE-ROWS: matched=%s mismatches=%d" % (payload.get("matched"), len(payload.get("mismatches", []))))
+          PYEOF
+          if [ "$RC" -ne 0 ]; then
+            echo "ROUTE-BRIDGE-RED: differential bridge rc=$RC - the mismatch rows above are data (bridge-mode evidence), never downgraded"
+            exit 1
+          fi
+          if ! grep -q "bridge-mode" verify_state/route_proof4_bridge.log; then
+            echo "ROUTE-BRIDGE-RED: bridge output carries no bridge-mode label - differential runs must never masquerade as theorems (proof 4 dual-mode discipline)"
+            exit 1
+          fi
+          echo "ROUTE-PROOF4-GREEN: differential bridge zero divergent rows on the exact face (zero float compare)"
+          printf "0" > verify_state/route_proof4_bridge.txt
+
+      - name: Route single JSON verdict (route CiResult)
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          def rd(name):
+              p = os.path.join("verify_state", name)
+              if not os.path.isfile(p):
+                  return None
+              return open(p, encoding="utf-8", errors="replace").read().strip()
+          version = rd("proof_version.txt")
+          compile_ok = rd("route_proof1_compile.txt")
+          forbidden = rd("route_proof2_forbidden.txt")
+          pa = rd("route_proof2_pa.txt")
+          capture = rd("route_proof2_capture.txt")
+          coqchk = rd("route_proof3_coqchk.txt")
+          bridge = rd("route_proof4_bridge.txt")
+          order = rd("route_compile_order.txt")
+          modules = len([l for l in (order or "").splitlines() if l.strip()])
+          compile_leg = bool(compile_ok) and compile_ok == "OK"
+          pa_ok = bool(pa) and pa.isdigit() and int(pa) > 0
+          capture_ok = bool(capture) and capture.isdigit() and int(capture) == 27
+          bridge_mismatches = None
+          mp = os.path.join("verify_state", "route_proof4_mismatches.json")
+          if os.path.isfile(mp):
+              bridge_mismatches = json.load(open(mp, encoding="utf-8", errors="replace"))
+          def proof(ok, evidence):
+              return {"verdict": "GREEN" if ok else "RED", "evidence": evidence}
+          proofs = {
+              "route_proof1_clean_compile_and_magic": proof(compile_leg,
+                  compile_ok or "state file missing"),
+              "route_proof2a_forbidden_words": proof(forbidden == "0",
+                  forbidden or "state file missing"),
+              "route_proof2b_pa_closed": proof(pa_ok, pa or "state file missing"),
+              "route_proof2c_capture_27_cells": proof(capture_ok,
+                  capture or "state file missing (decide or capture leg pending)"),
+              "route_proof3_coqchk": proof(coqchk == "OK", coqchk or "state file missing"),
+              "route_proof4_bridge_differential": proof(bridge == "0",
+                  bridge or "state file missing"),
+          }
+          green = all(p["verdict"] == "GREEN" for p in proofs.values())
+          result = {
+              "typed": "CiResult",
+              "schema": "rocqwash-ci-route-verify/1",
+              "verdict": "GREEN" if green else "RED",
+              "recipeSource": "probe-ynodes-rocq93-hosted.yml",
+              "toolchain93": {
+                  "legShape": "ci-hosted-real-compile",
+                  "versionCmd": "opam exec -- coqc --version",
+                  "versionParsed": version or "missing (gate A state file absent)",
+                  "voMagicHex": "436f7121000160bc",
+              },
+              "routeFamily": {
+                  "modules": modules,
+                  "theorems": int(pa) if pa_ok else None,
+                  "captureCells": int(capture) if capture_ok else None,
+              },
+              "proofs": proofs,
+              "bridge": bridge_mismatches,
+              "notes": "route verdict is contract-level evidence, never a theorem-level claim; "
+                       "a route family member not landed yet is a loud RED naming the owning "
+                       "seat (prelude anchor / route model decide / theorem modules / "
+                       "diff_bridge.py), never a skip; bridge divergence rows are data "
+                       "(bridge-mode), never downgraded",
+          }
+          with open("coq-verify-route-verdict.json", "w", encoding="utf-8", newline="\n") as fh:
+              json.dump(result, fh, ensure_ascii=False, indent=1)
+          print(json.dumps(result, ensure_ascii=False, indent=1))
+          if not green:
+              raise SystemExit("ROUTE-VERDICT-RED: at least one route proof leg is not green - fail loud, no skip traded for green")
+          PYEOF
+
+      - name: Collect route verify_state evidence (route vo listing)
+        if: always()
+        run: |
+          mkdir -p verify_state
+          if ls verified/route/*.vo >/dev/null 2>&1; then
+            ls -la verified/route/*.vo > verify_state/route_vo_listing.txt
+          else
+            echo "NO-VO: zero .vo under verified/route/ at evidence collection" > verify_state/route_vo_listing.txt
+          fi
+          cat verify_state/route_vo_listing.txt
+
+      - name: Upload route verify_state evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: route-verify-state
+          if-no-files-found: warn
+          path: |
+            coq-verify-route-verdict.json
+            verified/route/coq_compute_output.txt
+            verify_state/
