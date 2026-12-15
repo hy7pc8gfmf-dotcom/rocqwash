@@ -135,7 +135,11 @@ jobs:
               if not os.path.isfile(p):
                   continue
               txt = open(p, encoding="utf-8", errors="replace").read()
-              # statement-face only: theorem-like declarations at line start
+              # statement-face only: strip comments first -- quoted ruling
+              # faces (e.g. the F-1 T6_nonneg verbatim statement inside the
+              # registration ruling) are documentation, not code.
+              txt = re.sub(r"\(\*.*?\*\)", "", txt, flags=re.S)
+              # theorem-like declarations at line start
               names += re.findall(r"^\s*(?:Theorem|Lemma|Corollary|Proposition)\s+([A-Za-z0-9_]+)", txt, re.M)
           names = sorted(set(names))
           if not names:
