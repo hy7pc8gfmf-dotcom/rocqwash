@@ -1,0 +1,305 @@
+DIGEST adaf286f08cfe1aae9d796fcecf39b72
+Fledger_theorems
+R2610:2620 Stdlib.QArith.QArith_base <> <> lib
+R2622:2625 Stdlib.Lists.List <> <> lib
+R2627:2632 Stdlib.Strings.String <> <> lib
+R2642:2654 Stdlib.Lists.List ListNotations <> mod
+R2698:2709 ledger_model <> <> lib
+prf 3251:3268 <> state_fold_app_neq
+R3286:3289 Corelib.Init.Datatypes <> list ind
+R3291:3300 ledger_model <> ledger_row rec
+binder 3282:3282 <> L:1
+R3308:3317 ledger_model <> ledger_row rec
+binder 3304:3304 <> r:2
+R3325:3327 Corelib.Init.Datatypes <> nat ind
+binder 3321:3321 <> y:3
+R3346:3351 Corelib.Init.Datatypes <> option ind
+R3353:3369 ledger_model <> admission_verdict ind
+binder 3340:3342 <> acc:4
+R3409:3416 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3401:3403 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3377:3383 Corelib.Init.Nat <> eqb def
+R3386:3395 ledger_model <> row_domain proj
+R3397:3397 ledger_theorems <> r:2 var
+R3400:3400 ledger_theorems <> y:3 var
+R3404:3408 Corelib.Init.Datatypes <> false constr
+R3456:3458 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3417:3425 Stdlib.Lists.List <> fold_left def
+R3453:3455 ledger_theorems <> acc:4 var
+R3444:3447 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3443:3443 ledger_theorems <> L:1 var
+R3448:3448 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R3450:3450 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R3449:3449 ledger_theorems <> r:2 var
+R3428:3437 ledger_model <> state_step def
+R3439:3439 ledger_theorems <> y:3 var
+R3459:3467 Stdlib.Lists.List <> fold_left def
+R3486:3488 ledger_theorems <> acc:4 var
+R3484:3484 ledger_theorems <> L:1 var
+R3470:3479 ledger_model <> state_step def
+R3481:3481 ledger_theorems <> y:3 var
+R3724:3726 Corelib.Init.Datatypes <> app def
+R3737:3746 ledger_model <> state_step def
+R3754:3762 Stdlib.Lists.List <> fold_left def
+R3950:3952 Corelib.Init.Datatypes <> app def
+R3954:3962 Stdlib.Lists.List <> fold_left def
+R4327:4344 ledger_theorems <> state_fold_app_neq thm
+prf 5041:5051 <> state_frame
+R5069:5072 Corelib.Init.Datatypes <> list ind
+R5074:5083 ledger_model <> ledger_row rec
+binder 5065:5065 <> L:5
+R5091:5100 ledger_model <> ledger_row rec
+binder 5087:5087 <> r:6
+R5108:5110 Corelib.Init.Datatypes <> nat ind
+binder 5104:5104 <> y:7
+R5150:5157 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5142:5144 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5118:5124 Corelib.Init.Nat <> eqb def
+R5127:5136 ledger_model <> row_domain proj
+R5138:5138 ledger_theorems <> r:6 var
+R5141:5141 ledger_theorems <> y:7 var
+R5145:5149 Corelib.Init.Datatypes <> false constr
+R5185:5187 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5158:5165 ledger_model <> state_of def
+R5167:5167 ledger_theorems <> y:7 var
+R5170:5179 ledger_model <> append_row def
+R5181:5181 ledger_theorems <> L:5 var
+R5183:5183 ledger_theorems <> r:6 var
+R5188:5195 ledger_model <> state_of def
+R5197:5197 ledger_theorems <> y:7 var
+R5199:5199 ledger_theorems <> L:5 var
+R5237:5244 ledger_model <> state_of def
+R5247:5256 ledger_model <> append_row def
+R5271:5281 ledger_model <> id_axis_hit def
+R5284:5289 ledger_model <> row_id proj
+R5404:5414 ledger_model <> fp_axis_hit def
+R5417:5422 ledger_model <> row_fp proj
+R5691:5708 ledger_theorems <> state_fold_app_neq thm
+R5716:5719 Corelib.Init.Datatypes <> None constr
+R6084:6094 ledger_theorems <> state_frame thm
+prf 6639:6658 <> seen_set_idempotence
+R6676:6679 Corelib.Init.Datatypes <> list ind
+R6681:6690 ledger_model <> ledger_row rec
+binder 6672:6672 <> L:8
+R6698:6707 ledger_model <> ledger_row rec
+binder 6694:6694 <> r:9
+R6746:6753 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6739:6741 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6715:6725 ledger_model <> fp_axis_hit def
+R6728:6733 ledger_model <> row_fp proj
+R6735:6735 ledger_theorems <> r:9 var
+R6738:6738 ledger_theorems <> L:8 var
+R6742:6745 Corelib.Init.Datatypes <> true constr
+R6768:6770 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6754:6763 ledger_model <> append_row def
+R6765:6765 ledger_theorems <> L:8 var
+R6767:6767 ledger_theorems <> r:9 var
+R6771:6771 ledger_theorems <> L:8 var
+R6806:6815 ledger_model <> append_row def
+R6830:6840 ledger_model <> id_axis_hit def
+R6843:6848 ledger_model <> row_id proj
+R7666:7685 ledger_theorems <> seen_set_idempotence thm
+prf 7849:7876 <> seen_set_idempotence_id_axis
+R7894:7897 Corelib.Init.Datatypes <> list ind
+R7899:7908 ledger_model <> ledger_row rec
+binder 7890:7890 <> L:10
+R7916:7925 ledger_model <> ledger_row rec
+binder 7912:7912 <> r:11
+R7964:7971 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7957:7959 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7933:7943 ledger_model <> id_axis_hit def
+R7946:7951 ledger_model <> row_id proj
+R7953:7953 ledger_theorems <> r:11 var
+R7956:7956 ledger_theorems <> L:10 var
+R7960:7963 Corelib.Init.Datatypes <> true constr
+R7986:7988 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7972:7981 ledger_model <> append_row def
+R7983:7983 ledger_theorems <> L:10 var
+R7985:7985 ledger_theorems <> r:11 var
+R7989:7989 ledger_theorems <> L:10 var
+R8024:8033 ledger_model <> append_row def
+R8394:8421 ledger_theorems <> seen_set_idempotence_id_axis thm
+prf 8585:8604 <> replay_zero_new_rows
+R8622:8625 Corelib.Init.Datatypes <> list ind
+R8627:8636 ledger_model <> ledger_row rec
+binder 8618:8618 <> L:12
+R8644:8653 ledger_model <> ledger_row rec
+binder 8640:8640 <> r:13
+R8692:8699 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8685:8687 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8661:8671 ledger_model <> fp_axis_hit def
+R8674:8679 ledger_model <> row_fp proj
+R8681:8681 ledger_theorems <> r:13 var
+R8684:8684 ledger_theorems <> L:12 var
+R8688:8691 Corelib.Init.Datatypes <> true constr
+R8728:8730 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8700:8710 Stdlib.Lists.List <> length abbrev
+R8713:8722 ledger_model <> append_row def
+R8724:8724 ledger_theorems <> L:12 var
+R8726:8726 ledger_theorems <> r:13 var
+R8731:8741 Stdlib.Lists.List <> length abbrev
+R8743:8743 ledger_theorems <> L:12 var
+R8780:8799 ledger_theorems <> seen_set_idempotence thm
+R9128:9147 ledger_theorems <> replay_zero_new_rows thm
+prf 9920:9936 <> rubric_ver_closed
+R9955:9964 ledger_model <> rubric_ver ind
+binder 9950:9951 <> rv:14
+R9984:9986 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9968:9980 ledger_model <> rubric_ver_in def
+R9982:9983 ledger_theorems <> rv:14 var
+R9987:9990 Corelib.Init.Datatypes <> true constr
+R10355:10371 ledger_theorems <> rubric_ver_closed thm
+prf 10611:10630 <> rubric_ver_all_nodup
+R10666:10668 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10634:10650 ledger_model <> rubric_ver_nodupb def
+R10652:10665 ledger_model <> rubric_ver_all def
+R10669:10672 Corelib.Init.Datatypes <> true constr
+R10920:10939 ledger_theorems <> rubric_ver_all_nodup thm
+prf 11179:11198 <> rubric_ver_roundtrip
+R11217:11226 ledger_model <> rubric_ver ind
+binder 11212:11213 <> rv:15
+R11253:11255 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11230:11239 ledger_model <> rv_of_name def
+R11242:11248 ledger_model <> rv_name def
+R11250:11251 ledger_theorems <> rv:15 var
+R11256:11259 Corelib.Init.Datatypes <> Some constr
+R11261:11262 ledger_theorems <> rv:15 var
+R11533:11552 ledger_theorems <> rubric_ver_roundtrip thm
+prf 11944:11971 <> rubric_ver_unknown_name_none
+R11997:11999 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11975:11984 ledger_model <> rv_of_name def
+R12000:12003 Corelib.Init.Datatypes <> None constr
+R12167:12194 ledger_theorems <> rubric_ver_unknown_name_none thm
+prf 12510:12536 <> row_rubric_ver_in_inventory
+R12554:12563 ledger_model <> ledger_row rec
+binder 12550:12550 <> r:16
+R12599:12601 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12567:12579 ledger_model <> rubric_ver_in def
+R12582:12595 ledger_model <> row_rubric_ver proj
+R12597:12597 ledger_theorems <> r:16 var
+R12602:12605 Corelib.Init.Datatypes <> true constr
+R12632:12648 ledger_theorems <> rubric_ver_closed thm
+R12651:12664 ledger_model <> row_rubric_ver proj
+R12921:12947 ledger_theorems <> row_rubric_ver_in_inventory thm
+def 13647:13658 <> frozen_row_a
+R13662:13671 ledger_model <> ledger_row rec
+R13678:13683 ledger_model <> Mk_row constr
+R13692:13697 ledger_model <> Rv_1_2 constr
+R13702:13702 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13719:13719 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13703:13703 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13709:13710 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13718:13718 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13713:13713 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R13721:13730 ledger_model <> Av_pending constr
+def 13752:13763 <> frozen_row_b
+R13767:13776 ledger_model <> ledger_row rec
+R13783:13788 ledger_model <> Mk_row constr
+R13797:13804 ledger_model <> Rv_1_4r1 constr
+R13809:13809 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13826:13826 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13810:13810 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13816:13817 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13825:13825 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13820:13820 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R13828:13838 ledger_model <> Av_admitted constr
+def 13860:13871 <> frozen_row_c
+R13875:13884 ledger_model <> ledger_row rec
+R13891:13896 ledger_model <> Mk_row constr
+R13905:13919 ledger_model <> Rv_1_3_20261212 constr
+R13924:13924 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13941:13941 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13925:13925 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13931:13932 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13940:13940 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13935:13935 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R13943:13953 ledger_model <> Av_admitted constr
+def 13975:13991 <> frozen_replay_row
+R13995:14004 ledger_model <> ledger_row rec
+R14011:14016 ledger_model <> Mk_row constr
+R14025:14030 ledger_model <> Rv_1_2 constr
+R14035:14035 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14052:14052 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14036:14036 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14042:14043 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14051:14051 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14046:14046 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R14054:14063 ledger_model <> Av_pending constr
+def 14085:14097 <> frozen_ledger
+R14101:14104 Corelib.Init.Datatypes <> list ind
+R14106:14115 ledger_model <> ledger_row rec
+R14122:14122 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14135:14136 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14149:14150 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14163:14163 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14123:14134 ledger_theorems <> frozen_row_a def
+R14137:14148 ledger_theorems <> frozen_row_b def
+R14151:14162 ledger_theorems <> frozen_row_c def
+prf 14289:14316 <> frozen_state_later_recording
+R14346:14348 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14322:14329 ledger_model <> state_of def
+R14333:14345 ledger_theorems <> frozen_ledger def
+R14349:14352 Corelib.Init.Datatypes <> Some constr
+R14354:14364 ledger_model <> Av_admitted constr
+R14550:14577 ledger_theorems <> frozen_state_later_recording thm
+prf 14741:14768 <> frozen_state_unrecorded_none
+R14798:14800 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14774:14781 ledger_model <> state_of def
+R14785:14797 ledger_theorems <> frozen_ledger def
+R14801:14804 Corelib.Init.Datatypes <> None constr
+R14990:15017 ledger_theorems <> frozen_state_unrecorded_none thm
+prf 15099:15119 <> frozen_replay_id_axis
+R15162:15164 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15125:15134 ledger_model <> append_row def
+R15136:15148 ledger_theorems <> frozen_ledger def
+R15150:15161 ledger_theorems <> frozen_row_a def
+R15165:15177 ledger_theorems <> frozen_ledger def
+R15359:15379 ledger_theorems <> frozen_replay_id_axis thm
+prf 15455:15475 <> frozen_replay_fp_axis
+R15523:15525 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15481:15490 ledger_model <> append_row def
+R15492:15504 ledger_theorems <> frozen_ledger def
+R15506:15522 ledger_theorems <> frozen_replay_row def
+R15526:15538 ledger_theorems <> frozen_ledger def
+R15720:15740 ledger_theorems <> frozen_replay_fp_axis thm
+def 15927:15946 <> frozen_state_matches
+R15950:15953 Corelib.Init.Datatypes <> bool ind
+R15966:15973 ledger_model <> state_of def
+R15977:15989 ledger_theorems <> frozen_ledger def
+R16000:16003 Corelib.Init.Datatypes <> Some constr
+R16010:16030 ledger_model <> admission_verdict_eqb def
+R16034:16044 ledger_model <> Av_admitted constr
+R16050:16053 Corelib.Init.Datatypes <> None constr
+R16058:16062 Corelib.Init.Datatypes <> false constr
+prf 16079:16103 <> frozen_state_matches_true
+R16127:16129 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16107:16126 ledger_theorems <> frozen_state_matches def
+R16130:16133 Corelib.Init.Datatypes <> true constr
+R16341:16365 ledger_theorems <> frozen_state_matches_true thm
+def 16583:16601 <> frozen_row_shape_ok
+R16605:16608 Corelib.Init.Datatypes <> bool ind
+R16615:16618 Corelib.Init.Datatypes <> andb def
+R16663:16666 Corelib.Init.Datatypes <> andb def
+R16708:16711 Corelib.Init.Datatypes <> andb def
+R16753:16756 Corelib.Init.Datatypes <> andb def
+R16804:16810 Corelib.Init.Nat <> eqb def
+R16813:16823 Stdlib.Lists.List <> length abbrev
+R16826:16836 ledger_model <> row_metrics proj
+R16838:16849 ledger_theorems <> frozen_row_b def
+R16759:16765 Corelib.Init.Nat <> eqb def
+R16768:16776 ledger_model <> row_actor proj
+R16778:16789 ledger_theorems <> frozen_row_a def
+R16714:16720 Corelib.Init.Nat <> eqb def
+R16723:16731 ledger_model <> row_batch proj
+R16733:16744 ledger_theorems <> frozen_row_c def
+R16669:16675 Corelib.Init.Nat <> eqb def
+R16678:16686 ledger_model <> row_round proj
+R16688:16699 ledger_theorems <> frozen_row_b def
+R16621:16627 Corelib.Init.Nat <> eqb def
+R16630:16640 ledger_model <> row_pilot_n proj
+R16642:16653 ledger_theorems <> frozen_row_a def
+prf 16868:16895 <> frozen_row_shape_certificate
+R16918:16920 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16899:16917 ledger_theorems <> frozen_row_shape_ok def
+R16921:16924 Corelib.Init.Datatypes <> true constr
+R17108:17135 ledger_theorems <> frozen_row_shape_certificate thm
