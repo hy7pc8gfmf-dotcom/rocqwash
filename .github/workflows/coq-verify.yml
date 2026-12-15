@@ -39,10 +39,13 @@
 #   theorem, the 27-cell face capture driver (decide x the frozen
 #   GRID27 table, cast to "<id> = <face>" lines in
 #   verified/route/coq_compute_output.txt), coqchk over every route
-#   module, and the differential bridge verified/route/diff_bridge.py
-#   (zero-arg, same conventions family as the backoff bridge).  A route
-#   family member not landed yet is a loud RED naming the owning seat,
-#   never a skip; the backoff legs and their verdict step above are
+#   module, and the differential bridge verified/route/route_diff_bridge.py
+#   (argparse CLI, self-probing: it compiles its own GRID27 literal probe
+#   under the opam 9.3 supply and emits a single-line JSON verdict; the
+#   capture leg above adds the complementary decide-face differential by
+#   comparing every decide output against prm_route.route_of directly).
+#   A route family member not landed yet is a loud RED naming the owning
+#   seat, never a skip; the backoff legs and their verdict step above are
 #   untouched by this extension.
 name: coq verify (Rocq 9.3)
 
@@ -815,9 +818,12 @@ jobs:
           # landed it yet), never a skip.  The 27-row table below mirrors
           # the frozen GRID27 table (rocqwash tools/prm_route.py:265-294,
           # first-hand read 2026-12-15; registry order MISMATCH x 9,
-          # INSUFFICIENT x 9, MATCH x 9); the differential bridge owns the
-          # golden values and its loud rows catch mirror drift, never
-          # silently.
+          # INSUFFICIENT x 9, MATCH x 9); the cast below compares every
+          # decide face against prm_route.route_of directly, so this leg
+          # is the model-face differential, complementary to the
+          # literal-table differential of the landed
+          # verified/route/route_diff_bridge.py (whose probe computes the
+          # frozen GRID27 vector and re-pins its own transcription).
           files = sorted(glob.glob(os.path.join("verified", "route", "*.v")))
           mods = [os.path.splitext(os.path.basename(p))[0] for p in files]
           if "route_prelude" not in mods:
@@ -876,8 +882,9 @@ jobs:
           lines.append("Computes the exact route face string of every frozen GRID27")
           lines.append("cell id through the landed decide (the route_of mirror); the")
           lines.append("'= <string>' stdout lines are cast one-to-one onto the id")
-          lines.append("list and the differential bridge re-validates grammar and")
-          lines.append("values (loud rows, never silent). *)")
+          lines.append("list and compared against prm_route.route_of cell by cell")
+          lines.append("(model-face differential evidence, complementary to the")
+          lines.append("literal-table differential of route_diff_bridge.py). *)")
           lines.append("From Stdlib Require Import String List.")
           lines.append("Import ListNotations.")
           lines.append("Open Scope string_scope.")
@@ -913,6 +920,8 @@ jobs:
             fi
           '
           python3 - <<'PYEOF'
+          import importlib.util
+          import os
           import re
           ids = [l.strip() for l in open("verify_state/route_face_ids.txt", encoding="utf-8") if l.strip()]
           out = open("verify_state/route_face_stdout.txt", encoding="utf-8", errors="replace").read()
@@ -924,6 +933,25 @@ jobs:
               for i, v in zip(ids, vals):
                   fh.write("%s = %s\n" % (i, v))
           print("CAST-OK: %d faces -> verified/route/coq_compute_output.txt" % len(vals))
+          # Model-face differential: every decide face must equal the
+          # direct prm_route.route_of golden (exact string, zero float
+          # compare) - the SHARED section 0 acceptance at the model face.
+          spec = importlib.util.spec_from_file_location(
+              "prm_route_under_test", os.path.join("tools", "prm_route.py"))
+          prm = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(prm)
+          bad = []
+          for i, v in zip(ids, vals):
+              verdict, grade, confidence = i.split("-")
+              golden = prm.route_of(verdict, grade, confidence)[0]
+              if golden != v:
+                  bad.append("%s: python %s vs coq decide %s" % (i, golden, v))
+          if bad:
+              print("DIFF-RED: %d decide-face cells diverge from prm_route.route_of:" % len(bad))
+              for row in bad:
+                  print(row)
+              raise SystemExit(1)
+          print("DIFF-GREEN: %d/%d decide faces == prm_route.route_of (exact string, zero float compare)" % (len(ids), len(ids)))
           with open("verify_state/route_proof2_capture.txt", "w", encoding="utf-8", newline="\n") as fh:
               fh.write("%d" % len(vals))
           PYEOF
@@ -959,48 +987,41 @@ jobs:
             printf "OK" > verify_state/route_proof3_coqchk.txt
           '
 
-      - name: Route proof 4 differential bridge (verified/route/diff_bridge.py, exact face)
+      - name: Route proof 4 differential bridge (verified/route/route_diff_bridge.py, exact face)
         run: |
           set -e
-          if [ ! -f verified/route/diff_bridge.py ]; then
-            echo "ROUTE-BRIDGE-RED: verified/route/diff_bridge.py absent (bridge seat has not landed it) - fail loud"
-            exit 1
-          fi
-          if ! grep -q " = " verified/route/coq_compute_output.txt; then
-            echo "ROUTE-BRIDGE-RED: verified/route/coq_compute_output.txt carries no <id> = <face> lines - no Coq-side vectors to compare"
+          if [ ! -f verified/route/route_diff_bridge.py ]; then
+            echo "ROUTE-BRIDGE-RED: verified/route/route_diff_bridge.py absent (bridge seat has not landed it) - fail loud"
             exit 1
           fi
           set +e
-          python3 verified/route/diff_bridge.py > verify_state/route_proof4_bridge.log 2>&1
+          opam exec -- python3 verified/route/route_diff_bridge.py --coqc coqc --workdir verify_state/route_bridge_probe --out verify_state/route_proof4_verdict.json > verify_state/route_proof4_bridge.log 2>&1
           RC=$?
           set -e
           cat verify_state/route_proof4_bridge.log
-          echo "route diff_bridge rc=$RC"
+          echo "route_diff_bridge rc=$RC (rc 1 = all_equal false or BridgeRed; the reasons line above is data, never downgraded)"
           python3 - <<'PYEOF'
-          import json
-          line = None
-          for l in open("verify_state/route_proof4_bridge.log", encoding="utf-8", errors="replace"):
-              l = l.strip()
-              if l.startswith('{"vectors"'):
-                  line = l
-                  break
-          if line is None:
-              payload = {"vectors": None, "matched": None, "mismatches": [], "parse": "no verdict JSON line found"}
+          import json, os
+          p = os.path.join("verify_state", "route_proof4_verdict.json")
+          if os.path.isfile(p):
+              payload = json.load(open(p, encoding="utf-8", errors="replace"))
           else:
-              payload = json.loads(line)
+              payload = {"schema": None, "verdict": None,
+                         "parse": "no verdict file written (the BridgeRed path prints its reasons JSON to the log only)"}
           with open("verify_state/route_proof4_mismatches.json", "w", encoding="utf-8", newline="\n") as fh:
               json.dump(payload, fh, ensure_ascii=False, indent=1)
-          print("BRIDGE-ROWS: matched=%s mismatches=%d" % (payload.get("matched"), len(payload.get("mismatches", []))))
+          print("BRIDGE-ROWS: cells_matched=%s cells_mismatched=%s verdict=%s" % (
+              payload.get("cells_matched"), payload.get("cells_mismatched"), payload.get("verdict")))
           PYEOF
           if [ "$RC" -ne 0 ]; then
-            echo "ROUTE-BRIDGE-RED: differential bridge rc=$RC - the mismatch rows above are data (bridge-mode evidence), never downgraded"
+            echo "ROUTE-BRIDGE-RED: differential bridge rc=$RC - the reasons above are data (bridge-mode evidence), never downgraded"
             exit 1
           fi
           if ! grep -q "bridge-mode" verify_state/route_proof4_bridge.log; then
             echo "ROUTE-BRIDGE-RED: bridge output carries no bridge-mode label - differential runs must never masquerade as theorems (proof 4 dual-mode discipline)"
             exit 1
           fi
-          echo "ROUTE-PROOF4-GREEN: differential bridge zero divergent rows on the exact face (zero float compare)"
+          echo "ROUTE-PROOF4-GREEN: differential bridge all 27 cells equal on the exact face (zero float compare)"
           printf "0" > verify_state/route_proof4_bridge.txt
 
       - name: Route single JSON verdict (route CiResult)
