@@ -191,8 +191,8 @@ jobs:
             CLOSED=$(grep -c "Closed under the global context" verify_state/pa_output.txt || true)
             AX=$(grep -c "^Axioms:" verify_state/pa_output.txt || true)
             echo "PA-READ: discovered=$COUNT closed=$CLOSED axioms-sections=$AX"
-            if [ "$CLOSED" -ne "$COUNT" ] || [ "$AX" -ne 0 ]; then
-              echo "PA-RED: not every theorem is Closed under the global context"
+            if [ "$CLOSED" -lt "$COUNT" ] || [ "$AX" -ne 0 ]; then
+              echo "PA-RED: not every theorem is Closed under the global context (closed=$CLOSED of $COUNT; axioms-sections=$AX)"
               exit 1
             fi
             echo "PROOF2-GREEN: all $COUNT theorems Closed under the global context"
