@@ -5,17 +5,19 @@
 
    Purpose.        SHARED theorem T3: route = release forces the one
                    judged cell (MATCH, G1, HIGH).  Cast on both
-                   faces: the function face (local mirror of the
-                   frozen six-branch mapping) and the rows face
-                   (frozen 27-row literal table).  Delivered: direct
-                   implication (conjunction + unique-cell forms),
-                   contrapositive (component + cell forms),
-                   constructive release decidability, release-row
-                   uniqueness over the frozen rows, release-count
-                   differential anchor, function-vs-table agreement,
-                   scrutiny corollary.
+                   faces: the function face (the family decide face
+                   consumed from route_model, not re-cast here) and
+                   the rows face (frozen 27-row literal table).
+                   Delivered: direct implication (conjunction +
+                   unique-cell forms), contrapositive (component +
+                   cell forms), constructive release decidability,
+                   release-row uniqueness over the frozen rows,
+                   release-count differential anchor,
+                   function-vs-table agreement, scrutiny corollary.
    Dependencies.   Rocq 9.3 stdlib List + sibling route_prelude.vo
-                   (four enums, cell, route_eqb, scrutiny_rank).
+                   (four enums, cell, route_eqb, scrutiny_rank) +
+                   sibling route_model.vo (decide / decide_cell, the
+                   committed family decision face).
    Benchmark.      tools/prm_route.py first-hand 2026-12-15:
                    route_of :313-325, GRID27 :275-303, GRID27_DIST
                    :304 (release: 1).  Same-day differential:
@@ -38,40 +40,24 @@ From Stdlib Require Import List.
 Import ListNotations.
 
 Require Import route_prelude.
+Require Import route_model.
 
 (* ------------------------------------------------------------------
-   1. Function face: local mirror of the frozen decision mapping.
-      Transcribed first-hand from tools/prm_route.py route_of
-      (def :313, branches :314-325): verdict first, then grade,
-      then confidence.  Scoped to this seat under a release-scoped
-      name; the family-wide decide cast is the route-subset
-      prelude seat's unit (s02 section 4.1), so sibling casts never
-      clash.  Set-carried, transparent.
+   1. Function face: consumed, not re-cast.  The committed family
+      decision face is decide / decide_cell in route_model.v
+      (:41-70, a full 27-row match pinned row-for-row to GRID27
+      :276-302, itself a mirror of tools/prm_route.py route_of
+      :313-325).  This seat casts no second copy of the mapping;
+      every theorem below quantifies over decide.  Set-carried,
+      transparent.
    ------------------------------------------------------------------ *)
-
-Definition route_of_cell (v : verdict) (g : grade) (c : confidence) : route :=
-  match v with
-  | MISMATCH => Escalate
-  | INSUFFICIENT => Full_audit
-  | MATCH =>
-      match g with
-      | G3 => Full_audit
-      | G2 => Spot_check
-      | G1 =>
-          match c with
-          | HIGH => Release
-          | MED => Spot_check
-          | LOW => Spot_check
-          end
-      end
-  end.
 
 (* The unique release cell, named once (single source of the
    judged-cell literal in this file). *)
 Definition release_cell : cell := (MATCH, (G1, HIGH)).
 
 (* Definitional pin: the unique cell routes to release. *)
-Theorem release_cell_maps_release : route_of_cell MATCH G1 HIGH = Release.
+Theorem release_cell_maps_release : decide MATCH G1 HIGH = Release.
 Proof. reflexivity. Qed.
 
 (* T3, direct implication, conjunction form.  27-case discriminative
@@ -79,7 +65,7 @@ Proof. reflexivity. Qed.
    die by discriminate; the survivor is the unique release cell. *)
 Theorem release_forces_conj :
   forall (v : verdict) (g : grade) (c : confidence),
-    route_of_cell v g c = Release -> v = MATCH /\ g = G1 /\ c = HIGH.
+    decide v g c = Release -> v = MATCH /\ g = G1 /\ c = HIGH.
 Proof.
   intros v g c H.
   destruct v; destruct g; destruct c; cbn in H;
@@ -89,7 +75,7 @@ Qed.
 (* T3, direct implication, unique-cell form. *)
 Theorem release_forces_cell :
   forall (v : verdict) (g : grade) (c : confidence),
-    route_of_cell v g c = Release -> (v, (g, c)) = release_cell.
+    decide v g c = Release -> (v, (g, c)) = release_cell.
 Proof.
   intros v g c H.
   destruct (release_forces_conj v g c H) as [Hv [Hg Hc]].
@@ -99,7 +85,7 @@ Qed.
 (* T3, contrapositive, component form. *)
 Theorem release_contrapositive :
   forall (v : verdict) (g : grade) (c : confidence),
-    v <> MATCH \/ g <> G1 \/ c <> HIGH -> route_of_cell v g c <> Release.
+    v <> MATCH \/ g <> G1 \/ c <> HIGH -> decide v g c <> Release.
 Proof.
   intros v g c Hne Hrel.
   destruct (release_forces_conj v g c Hrel) as [Hv [Hg Hc]].
@@ -113,7 +99,7 @@ Qed.
    unique-cell statement). *)
 Theorem release_contrapositive_cell :
   forall z : cell, z <> release_cell ->
-    route_of_cell (fst z) (fst (snd z)) (snd (snd z)) <> Release.
+    decide (fst z) (fst (snd z)) (snd (snd z)) <> Release.
 Proof.
   intros [v [g c]] Hne Hrel.
   apply Hne. exact (release_forces_cell v g c Hrel).
@@ -123,7 +109,7 @@ Qed.
    decided by enum destruct alone, no classical machinery. *)
 Theorem release_dec :
   forall (v : verdict) (g : grade) (c : confidence),
-    route_of_cell v g c = Release \/ route_of_cell v g c <> Release.
+    decide v g c = Release \/ decide v g c <> Release.
 Proof.
   intros v g c.
   destruct v; destruct g; destruct c; cbn;
@@ -148,7 +134,7 @@ Qed.
       source row order from tools/prm_route.py GRID27 (:275 opens
       the tuple, rows :276-302, :303 closes it; GRID27_DIST :304
       pins the distribution 1/5/12/9).  The table is a literal
-      vector, never derived from route_of_cell: a table computed
+      vector, never derived from decide: a table computed
       from the function it tests would assert nothing (the same
       discipline as the Python source comment at :262-264).  One
       row = judged cell + route.
@@ -219,7 +205,7 @@ Proof. reflexivity. Qed.
    function face reproduces the table column, computed row by row by
    the kernel. *)
 Definition row_function_route (z : rrow) : route :=
-  route_of_cell (fst (fst z)) (fst (snd (fst z))) (snd (snd (fst z))).
+  decide_cell (fst z).
 Definition row_table_route (z : rrow) : route := snd z.
 
 Theorem row27_agrees_function :
