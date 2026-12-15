@@ -1,0 +1,196 @@
+DIGEST e5b3e7e1d757793e82234dd698db9bfd
+Fscore_theorems
+R2359:2362 Stdlib.Lists.List <> <> lib
+R2392:2396 Stdlib.Arith.Arith <> <> lib
+R2406:2418 Stdlib.Lists.List ListNotations <> mod
+R2436:2446 score_model <> <> lib
+prf 3133:3150 <> row_partition_unit
+R3166:3172 score_model <> verdict ind
+binder 3162:3162 <> v:1
+R3180:3183 Corelib.Init.Datatypes <> bool ind
+binder 3176:3176 <> b:2
+R3356:3358 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3295:3300 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3355:3355 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3189:3189 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3237:3243 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3294:3294 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3193:3203 score_model <> row_decided def
+R3206:3217 score_model <> mk_score_row constr
+R3219:3219 score_theorems <> v:1 var
+R3221:3221 score_theorems <> b:2 var
+R3247:3260 score_model <> row_is_refusal def
+R3263:3274 score_model <> mk_score_row constr
+R3276:3276 score_theorems <> v:1 var
+R3278:3278 score_theorems <> b:2 var
+R3304:3321 score_model <> row_is_seat_failed def
+R3324:3335 score_model <> mk_score_row constr
+R3337:3337 score_theorems <> v:1 var
+R3339:3339 score_theorems <> b:2 var
+prf 4124:4152 <> T_S1_denominator_conservation
+R4170:4173 Corelib.Init.Datatypes <> list ind
+R4175:4183 score_model <> score_row rec
+binder 4163:4166 <> rows:3
+R4280:4284 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4243:4249 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R4214:4216 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R4188:4198 score_model <> cnt_decided proj
+R4201:4207 score_model <> metrics def
+R4209:4212 score_theorems <> rows:3 var
+R4217:4227 score_model <> cnt_refused proj
+R4230:4236 score_model <> metrics def
+R4238:4241 score_theorems <> rows:3 var
+R4250:4264 score_model <> cnt_seat_failed proj
+R4267:4273 score_model <> metrics def
+R4275:4278 score_theorems <> rows:3 var
+R4285:4292 score_model <> cnt_rows proj
+R4295:4301 score_model <> metrics def
+R4303:4306 score_theorems <> rows:3 var
+R4339:4345 score_model <> metrics def
+R4764:4777 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+R4886:4899 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+prf 5782:5812 <> T_S2_zero_tolerance_implication
+R5827:5838 score_model <> score_counts rec
+binder 5823:5823 <> c:4
+R5879:5884 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5872:5874 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5843:5849 Stdlib.Arith.PeanoNat Nat ltb def
+R5854:5868 score_model <> cnt_false_green proj
+R5870:5870 score_theorems <> c:4 var
+R5875:5878 Corelib.Init.Datatypes <> true constr
+R5904:5906 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5885:5901 score_model <> zero_tolerance_ok def
+R5903:5903 score_theorems <> c:4 var
+R5907:5911 Corelib.Init.Datatypes <> false constr
+R5945:5961 score_model <> zero_tolerance_ok def
+R5973:5977 Corelib.Init.Logic <> proj2 thm
+R5980:5990 Stdlib.Arith.PeanoNat Nat eqb_neq thm
+R5993:6007 score_model <> cnt_false_green proj
+R6040:6054 score_model <> cnt_false_green proj
+prf 6923:6949 <> count_rows_pred_label_split
+R6974:6977 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6965:6973 score_model <> score_row rec
+R6978:6981 Corelib.Init.Datatypes <> bool ind
+binder 6961:6961 <> f:5
+R6994:6997 Corelib.Init.Datatypes <> list ind
+R6999:7007 score_model <> score_row rec
+binder 6987:6990 <> rows:6
+R7133:7137 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7067:7071 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7013:7027 score_model <> count_rows_pred def
+R7029:7029 score_theorems <> f:5 var
+R7032:7037 Stdlib.Lists.List <> filter def
+R7062:7065 score_theorems <> rows:6 var
+binder 7044:7044 <> r:7
+R7049:7057 score_model <> row_label proj
+R7059:7059 score_theorems <> r:7 var
+R7072:7086 score_model <> count_rows_pred def
+R7088:7088 score_theorems <> f:5 var
+R7091:7096 Stdlib.Lists.List <> filter def
+R7128:7131 score_theorems <> rows:6 var
+binder 7103:7103 <> r:8
+R7108:7111 Corelib.Init.Datatypes <> negb def
+R7114:7122 score_model <> row_label proj
+R7124:7124 score_theorems <> r:8 var
+R7138:7152 score_model <> count_rows_pred def
+R7154:7154 score_theorems <> f:5 var
+R7156:7159 score_theorems <> rows:6 var
+R7336:7347 score_model <> mk_score_row constr
+R7351:7354 Corelib.Init.Datatypes <> true constr
+R7587:7598 score_model <> mk_score_row constr
+R7602:7606 Corelib.Init.Datatypes <> false constr
+R7707:7720 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+prf 8244:8261 <> length_label_split
+R8279:8282 Corelib.Init.Datatypes <> list ind
+R8284:8292 score_model <> score_row rec
+binder 8272:8275 <> rows:9
+R8395:8399 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8340:8344 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R8297:8302 Corelib.Init.Datatypes <> length def
+R8305:8310 Stdlib.Lists.List <> filter def
+R8335:8338 score_theorems <> rows:9 var
+binder 8317:8317 <> r:10
+R8322:8330 score_model <> row_label proj
+R8332:8332 score_theorems <> r:10 var
+R8345:8350 Corelib.Init.Datatypes <> length def
+R8353:8358 Stdlib.Lists.List <> filter def
+R8390:8393 score_theorems <> rows:9 var
+binder 8365:8365 <> r:11
+R8370:8373 Corelib.Init.Datatypes <> negb def
+R8376:8384 score_model <> row_label proj
+R8386:8386 score_theorems <> r:11 var
+R8400:8405 Corelib.Init.Datatypes <> length def
+R8407:8410 score_theorems <> rows:9 var
+R8727:8740 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+prf 9433:9450 <> T_S3_per_label_sum
+R9468:9471 Corelib.Init.Datatypes <> list ind
+R9473:9481 score_model <> score_row rec
+binder 9461:9464 <> rows:12
+R9589:9594 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9556:9562 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9519:9521 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R9486:9496 score_model <> cnt_decided proj
+R9499:9512 score_model <> per_label_true def
+R9514:9517 score_theorems <> rows:12 var
+R9522:9532 score_model <> cnt_decided proj
+R9535:9549 score_model <> per_label_false def
+R9551:9554 score_theorems <> rows:12 var
+R9563:9573 score_model <> cnt_decided proj
+R9576:9582 score_model <> metrics def
+R9584:9587 score_theorems <> rows:12 var
+R9659:9665 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9625:9627 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R9595:9602 score_model <> cnt_rows proj
+R9605:9618 score_model <> per_label_true def
+R9620:9623 score_theorems <> rows:12 var
+R9628:9635 score_model <> cnt_rows proj
+R9638:9652 score_model <> per_label_false def
+R9654:9657 score_theorems <> rows:12 var
+R9666:9673 score_model <> cnt_rows proj
+R9676:9682 score_model <> metrics def
+R9684:9687 score_theorems <> rows:12 var
+R9722:9735 score_model <> per_label_true def
+R9738:9752 score_model <> per_label_false def
+R9755:9761 score_model <> metrics def
+R9773:9787 score_model <> label_true_rows def
+R9790:9805 score_model <> label_false_rows def
+R9834:9860 score_theorems <> count_rows_pred_label_split thm
+R9873:9890 score_theorems <> length_label_split thm
+prf 11061:11077 <> T_S4_null_honesty
+R11095:11098 Corelib.Init.Datatypes <> list ind
+R11100:11108 score_model <> score_row rec
+binder 11088:11091 <> rows:13
+R11113:11113 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R11174:11181 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R11237:11237 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R11144:11147 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11140:11142 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11114:11124 score_model <> cnt_decided proj
+R11127:11133 score_model <> metrics def
+R11135:11138 score_theorems <> rows:13 var
+R11167:11169 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11148:11161 score_model <> agreement_rate def
+R11163:11166 score_theorems <> rows:13 var
+R11170:11173 Corelib.Init.Datatypes <> None constr
+R11209:11212 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11205:11207 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11182:11189 score_model <> cnt_rows proj
+R11192:11198 score_model <> metrics def
+R11200:11203 score_theorems <> rows:13 var
+R11230:11232 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11213:11224 score_model <> refusal_rate def
+R11226:11229 score_theorems <> rows:13 var
+R11233:11236 Corelib.Init.Datatypes <> None constr
+R11365:11378 score_model <> agreement_rate def
+R11395:11405 score_model <> cnt_decided proj
+R11408:11414 score_model <> metrics def
+R11697:11708 score_model <> refusal_rate def
+R11725:11732 score_model <> cnt_rows proj
+R11735:11741 score_model <> metrics def
+R12423:12440 score_theorems <> row_partition_unit thm
+R12461:12489 score_theorems <> T_S1_denominator_conservation thm
+R12510:12540 score_theorems <> T_S2_zero_tolerance_implication thm
+R12561:12587 score_theorems <> count_rows_pred_label_split thm
+R12608:12625 score_theorems <> length_label_split thm
+R12646:12663 score_theorems <> T_S3_per_label_sum thm
+R12684:12700 score_theorems <> T_S4_null_honesty thm

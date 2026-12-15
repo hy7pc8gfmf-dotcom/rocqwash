@@ -1,0 +1,255 @@
+DIGEST c654823c0c8a13e3e09959d92ebbfbc8
+Fscore_model
+R3905:3917 Stdlib.QArith.QArith <> <> lib
+R3947:3950 Stdlib.Lists.List <> <> lib
+R3980:3984 Stdlib.Arith.Arith <> <> lib
+R3994:4006 Stdlib.Lists.List ListNotations <> mod
+ind 4521:4527 <> verdict
+constr 4540:4544 <> MATCH
+constr 4548:4555 <> MISMATCH
+constr 4559:4565 <> REFUSAL
+constr 4569:4579 <> SEAT_FAILED
+scheme 4521:4527 <> verdict_rect
+scheme 4521:4527 <> verdict_ind
+scheme 4521:4527 <> verdict_rec
+scheme 4521:4527 <> verdict_sind
+rec 4777:4785 <> score_row
+proj 4813:4823 <> row_verdict
+proj 4838:4846 <> row_label
+R4827:4833 score_model <> verdict ind
+R4850:4853 Corelib.Init.Datatypes <> bool ind
+def 5216:5226 <> row_decided
+R5233:5241 score_model <> score_row rec
+binder 5229:5229 <> r:6
+R5246:5249 Corelib.Init.Datatypes <> bool ind
+R5262:5272 score_model <> row_verdict proj
+R5274:5274 score_model <> r:6 var
+R5285:5289 score_model <> MATCH constr
+R5294:5297 Corelib.Init.Datatypes <> true constr
+R5303:5310 score_model <> MISMATCH constr
+R5315:5318 Corelib.Init.Datatypes <> true constr
+R5324:5330 score_model <> REFUSAL constr
+R5335:5339 Corelib.Init.Datatypes <> false constr
+R5345:5355 score_model <> SEAT_FAILED constr
+R5360:5364 Corelib.Init.Datatypes <> false constr
+def 5529:5537 <> row_agree
+R5544:5552 score_model <> score_row rec
+binder 5540:5540 <> r:7
+R5557:5560 Corelib.Init.Datatypes <> bool ind
+R5567:5570 Corelib.Init.Datatypes <> andb def
+R5599:5609 score_model <> row_verdict proj
+R5611:5611 score_model <> r:7 var
+R5625:5629 score_model <> MATCH constr
+R5634:5642 score_model <> row_label proj
+R5644:5644 score_model <> r:7 var
+R5653:5660 score_model <> MISMATCH constr
+R5665:5668 Corelib.Init.Datatypes <> negb def
+R5671:5679 score_model <> row_label proj
+R5681:5681 score_model <> r:7 var
+R5691:5697 score_model <> REFUSAL constr
+R5702:5706 Corelib.Init.Datatypes <> false constr
+R5715:5725 score_model <> SEAT_FAILED constr
+R5730:5734 Corelib.Init.Datatypes <> false constr
+R5573:5583 score_model <> row_decided def
+R5585:5585 score_model <> r:7 var
+def 5828:5842 <> row_false_green
+R5849:5857 score_model <> score_row rec
+binder 5845:5845 <> r:8
+R5862:5865 Corelib.Init.Datatypes <> bool ind
+R5878:5888 score_model <> row_verdict proj
+R5890:5890 score_model <> r:8 var
+R5901:5905 score_model <> MATCH constr
+R5910:5913 Corelib.Init.Datatypes <> negb def
+R5916:5924 score_model <> row_label proj
+R5926:5926 score_model <> r:8 var
+R5933:5940 score_model <> MISMATCH constr
+R5945:5949 Corelib.Init.Datatypes <> false constr
+R5955:5961 score_model <> REFUSAL constr
+R5966:5970 Corelib.Init.Datatypes <> false constr
+R5976:5986 score_model <> SEAT_FAILED constr
+R5991:5995 Corelib.Init.Datatypes <> false constr
+def 6082:6094 <> row_false_cut
+R6101:6109 score_model <> score_row rec
+binder 6097:6097 <> r:9
+R6114:6117 Corelib.Init.Datatypes <> bool ind
+R6130:6140 score_model <> row_verdict proj
+R6142:6142 score_model <> r:9 var
+R6153:6157 score_model <> MATCH constr
+R6162:6166 Corelib.Init.Datatypes <> false constr
+R6172:6179 score_model <> MISMATCH constr
+R6184:6192 score_model <> row_label proj
+R6194:6194 score_model <> r:9 var
+R6200:6206 score_model <> REFUSAL constr
+R6211:6215 Corelib.Init.Datatypes <> false constr
+R6221:6231 score_model <> SEAT_FAILED constr
+R6236:6240 Corelib.Init.Datatypes <> false constr
+def 6517:6530 <> row_is_refusal
+R6537:6545 score_model <> score_row rec
+binder 6533:6533 <> r:10
+R6550:6553 Corelib.Init.Datatypes <> bool ind
+R6566:6576 score_model <> row_verdict proj
+R6578:6578 score_model <> r:10 var
+R6589:6595 score_model <> REFUSAL constr
+R6600:6603 Corelib.Init.Datatypes <> true constr
+R6614:6618 Corelib.Init.Datatypes <> false constr
+def 6639:6656 <> row_is_seat_failed
+R6663:6671 score_model <> score_row rec
+binder 6659:6659 <> r:11
+R6676:6679 Corelib.Init.Datatypes <> bool ind
+R6692:6702 score_model <> row_verdict proj
+R6704:6704 score_model <> r:11 var
+R6715:6725 score_model <> SEAT_FAILED constr
+R6730:6733 Corelib.Init.Datatypes <> true constr
+R6744:6748 Corelib.Init.Datatypes <> false constr
+def 7183:7197 <> count_rows_pred
+R7213:7216 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7204:7212 score_model <> score_row rec
+R7217:7220 Corelib.Init.Datatypes <> bool ind
+binder 7200:7200 <> f:12
+R7233:7236 Corelib.Init.Datatypes <> list ind
+R7238:7246 score_model <> score_row rec
+binder 7226:7229 <> rows:13
+R7251:7253 Corelib.Init.Datatypes <> nat ind
+R7260:7269 Stdlib.Lists.List <> fold_right def
+R7319:7322 score_model <> rows:13 var
+binder 7276:7276 <> r:14
+binder 7278:7280 <> acc:15
+R7288:7288 score_model <> f:12 var
+R7290:7290 score_model <> r:14 var
+R7308:7310 score_model <> acc:15 var
+R7297:7297 Corelib.Init.Datatypes <> S constr
+R7299:7301 score_model <> acc:15 var
+rec 7333:7344 <> score_counts
+proj 7375:7382 <> cnt_rows
+proj 7451:7461 <> cnt_decided
+proj 7527:7537 <> cnt_refused
+proj 7604:7618 <> cnt_seat_failed
+proj 7680:7688 <> cnt_agree
+proj 7756:7770 <> cnt_false_green
+proj 7832:7844 <> cnt_false_cut
+R7386:7388 Corelib.Init.Datatypes <> nat ind
+R7465:7467 Corelib.Init.Datatypes <> nat ind
+R7541:7543 Corelib.Init.Datatypes <> nat ind
+R7622:7624 Corelib.Init.Datatypes <> nat ind
+R7692:7694 Corelib.Init.Datatypes <> nat ind
+R7774:7776 Corelib.Init.Datatypes <> nat ind
+R7848:7850 Corelib.Init.Datatypes <> nat ind
+def 7921:7927 <> metrics
+R7937:7940 Corelib.Init.Datatypes <> list ind
+R7942:7950 score_model <> score_row rec
+binder 7930:7933 <> rows:24
+R7955:7966 score_model <> score_counts rec
+R7973:7987 score_model <> mk_score_counts constr
+R7994:7999 Corelib.Init.Datatypes <> length def
+R8001:8004 score_model <> rows:24 var
+R8048:8062 score_model <> count_rows_pred def
+R8064:8074 score_model <> row_decided def
+R8076:8079 score_model <> rows:24 var
+R8102:8116 score_model <> count_rows_pred def
+R8118:8131 score_model <> row_is_refusal def
+R8133:8136 score_model <> rows:24 var
+R8156:8170 score_model <> count_rows_pred def
+R8172:8189 score_model <> row_is_seat_failed def
+R8191:8194 score_model <> rows:24 var
+R8213:8227 score_model <> count_rows_pred def
+R8229:8237 score_model <> row_agree def
+R8239:8242 score_model <> rows:24 var
+R8267:8281 score_model <> count_rows_pred def
+R8283:8297 score_model <> row_false_green def
+R8299:8302 score_model <> rows:24 var
+R8321:8335 score_model <> count_rows_pred def
+R8337:8349 score_model <> row_false_cut def
+R8351:8354 score_model <> rows:24 var
+def 8924:8938 <> label_true_rows
+R8948:8951 Corelib.Init.Datatypes <> list ind
+R8953:8961 score_model <> score_row rec
+binder 8941:8944 <> rows:25
+R8966:8969 Corelib.Init.Datatypes <> list ind
+R8971:8979 score_model <> score_row rec
+R8986:8991 Stdlib.Lists.List <> filter def
+R9016:9019 score_model <> rows:25 var
+binder 8998:8998 <> r:26
+R9003:9011 score_model <> row_label proj
+R9013:9013 score_model <> r:26 var
+def 9034:9049 <> label_false_rows
+R9059:9062 Corelib.Init.Datatypes <> list ind
+R9064:9072 score_model <> score_row rec
+binder 9052:9055 <> rows:27
+R9077:9080 Corelib.Init.Datatypes <> list ind
+R9082:9090 score_model <> score_row rec
+R9097:9102 Stdlib.Lists.List <> filter def
+R9134:9137 score_model <> rows:27 var
+binder 9109:9109 <> r:28
+R9114:9117 Corelib.Init.Datatypes <> negb def
+R9120:9128 score_model <> row_label proj
+R9130:9130 score_model <> r:28 var
+def 9152:9165 <> per_label_true
+R9175:9178 Corelib.Init.Datatypes <> list ind
+R9180:9188 score_model <> score_row rec
+binder 9168:9171 <> rows:29
+R9193:9204 score_model <> score_counts rec
+R9211:9217 score_model <> metrics def
+R9220:9234 score_model <> label_true_rows def
+R9236:9239 score_model <> rows:29 var
+def 9255:9269 <> per_label_false
+R9279:9282 Corelib.Init.Datatypes <> list ind
+R9284:9292 score_model <> score_row rec
+binder 9272:9275 <> rows:30
+R9297:9308 score_model <> score_counts rec
+R9315:9321 score_model <> metrics def
+R9324:9339 score_model <> label_false_rows def
+R9341:9344 score_model <> rows:30 var
+def 9797:9813 <> zero_tolerance_ok
+R9820:9831 score_model <> score_counts rec
+binder 9816:9816 <> c:31
+R9836:9839 Corelib.Init.Datatypes <> bool ind
+R9846:9852 Stdlib.Arith.PeanoNat Nat eqb def
+R9855:9869 score_model <> cnt_false_green proj
+R9871:9871 score_model <> c:31 var
+def 10618:10631 <> agreement_rate
+R10641:10644 Corelib.Init.Datatypes <> list ind
+R10646:10654 score_model <> score_row rec
+binder 10634:10637 <> rows:32
+R10659:10664 Corelib.Init.Datatypes <> option ind
+R10666:10666 Stdlib.QArith.QArith_base <> Q rec
+R10679:10689 score_model <> cnt_decided proj
+R10692:10698 score_model <> metrics def
+R10700:10703 score_model <> rows:32 var
+R10715:10715 Corelib.Init.Datatypes <> O constr
+R10720:10723 Corelib.Init.Datatypes <> None constr
+R10729:10729 Corelib.Init.Datatypes <> S constr
+R10742:10745 Corelib.Init.Datatypes <> Some constr
+R10748:10752 Stdlib.QArith.QArith_base <> Qmake constr
+R10755:10762 Stdlib.ZArith.BinInt Z of_nat def
+R10765:10773 score_model <> cnt_agree proj
+R10776:10782 score_model <> metrics def
+R10784:10787 score_model <> rows:32 var
+R10812:10826 Stdlib.PArith.BinPos Pos of_succ_nat def
+def 10851:10862 <> refusal_rate
+R10872:10875 Corelib.Init.Datatypes <> list ind
+R10877:10885 score_model <> score_row rec
+binder 10865:10868 <> rows:33
+R10890:10895 Corelib.Init.Datatypes <> option ind
+R10897:10897 Stdlib.QArith.QArith_base <> Q rec
+R10910:10917 score_model <> cnt_rows proj
+R10920:10926 score_model <> metrics def
+R10928:10931 score_model <> rows:33 var
+R10943:10943 Corelib.Init.Datatypes <> O constr
+R10948:10951 Corelib.Init.Datatypes <> None constr
+R10957:10957 Corelib.Init.Datatypes <> S constr
+R10970:10973 Corelib.Init.Datatypes <> Some constr
+R10976:10980 Stdlib.QArith.QArith_base <> Qmake constr
+R10983:10990 Stdlib.ZArith.BinInt Z of_nat def
+R10993:11003 score_model <> cnt_refused proj
+R11006:11012 score_model <> metrics def
+R11014:11017 score_model <> rows:33 var
+R11042:11056 Stdlib.PArith.BinPos Pos of_succ_nat def
+def 11358:11363 <> row_of
+R11370:11376 score_model <> verdict ind
+binder 11366:11366 <> v:34
+R11386:11389 Corelib.Init.Datatypes <> bool ind
+binder 11380:11382 <> lab:35
+R11394:11402 score_model <> score_row rec
+R11409:11420 score_model <> mk_score_row constr
+R11422:11422 score_model <> v:34 var
+R11424:11426 score_model <> lab:35 var

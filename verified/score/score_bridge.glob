@@ -1,0 +1,156 @@
+DIGEST a4d4898f117ada7748722a48ae0ab504
+Fscore_bridge
+R2198:2210 Stdlib.QArith.QArith <> <> lib
+R2240:2243 Stdlib.Lists.List <> <> lib
+R2253:2265 Stdlib.Lists.List ListNotations <> mod
+R2283:2293 score_model <> <> lib
+R2311:2324 score_theorems <> <> lib
+def 2663:2677 <> frozen_rows_sb1
+R2681:2684 Corelib.Init.Datatypes <> list ind
+R2686:2694 score_model <> score_row rec
+R2701:2701 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2719:2720 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2742:2746 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2766:2767 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2791:2791 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2702:2707 score_model <> row_of def
+R2709:2713 score_model <> MATCH constr
+R2715:2718 Corelib.Init.Datatypes <> true constr
+R2721:2726 score_model <> row_of def
+R2728:2735 score_model <> MISMATCH constr
+R2737:2741 Corelib.Init.Datatypes <> false constr
+R2747:2752 score_model <> row_of def
+R2754:2760 score_model <> REFUSAL constr
+R2762:2765 Corelib.Init.Datatypes <> true constr
+R2768:2773 score_model <> row_of def
+R2775:2785 score_model <> SEAT_FAILED constr
+R2787:2790 Corelib.Init.Datatypes <> true constr
+def 2806:2820 <> frozen_rows_sb2
+R2824:2827 Corelib.Init.Datatypes <> list ind
+R2829:2837 score_model <> score_row rec
+R2844:2844 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2863:2864 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2885:2885 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2845:2850 score_model <> row_of def
+R2852:2856 score_model <> MATCH constr
+R2858:2862 Corelib.Init.Datatypes <> false constr
+R2865:2870 score_model <> row_of def
+R2872:2879 score_model <> MISMATCH constr
+R2881:2884 Corelib.Init.Datatypes <> true constr
+def 2900:2914 <> frozen_rows_sb3
+R2918:2921 Corelib.Init.Datatypes <> list ind
+R2923:2931 score_model <> score_row rec
+R2936:2938 Corelib.Init.Datatypes <> nil constr
+def 2953:2967 <> frozen_rows_sb4
+R2971:2974 Corelib.Init.Datatypes <> list ind
+R2976:2984 score_model <> score_row rec
+R2989:2989 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R3009:3009 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R2990:2995 score_model <> row_of def
+R2997:3003 score_model <> REFUSAL constr
+R3005:3008 Corelib.Init.Datatypes <> true constr
+prf 3349:3365 <> bridge_sb1_counts
+R3394:3396 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3371:3377 score_model <> metrics def
+R3379:3393 score_bridge <> frozen_rows_sb1 def
+R3397:3411 score_model <> mk_score_counts constr
+prf 3488:3507 <> bridge_sb1_per_label
+R3575:3580 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3543:3545 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3513:3526 score_model <> per_label_true def
+R3528:3542 score_bridge <> frozen_rows_sb1 def
+R3546:3560 score_model <> mk_score_counts constr
+R3612:3614 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3581:3595 score_model <> per_label_false def
+R3597:3611 score_bridge <> frozen_rows_sb1 def
+R3615:3629 score_model <> mk_score_counts constr
+prf 3713:3740 <> bridge_sb1_zero_tolerance_ok
+R3789:3791 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3746:3762 score_model <> zero_tolerance_ok def
+R3765:3771 score_model <> metrics def
+R3773:3787 score_bridge <> frozen_rows_sb1 def
+R3792:3795 Corelib.Init.Datatypes <> true constr
+prf 3858:3873 <> bridge_sb1_rates
+R3928:3933 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3909:3911 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3879:3892 score_model <> agreement_rate def
+R3894:3908 score_bridge <> frozen_rows_sb1 def
+R3912:3915 Corelib.Init.Datatypes <> Some constr
+R3918:3922 Stdlib.QArith.QArith_base <> Qmake constr
+R3962:3964 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3934:3945 score_model <> refusal_rate def
+R3947:3961 score_bridge <> frozen_rows_sb1 def
+R3965:3968 Corelib.Init.Datatypes <> Some constr
+R3971:3975 Stdlib.QArith.QArith_base <> Qmake constr
+prf 4421:4437 <> bridge_sb2_counts
+R4466:4468 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4443:4449 score_model <> metrics def
+R4451:4465 score_bridge <> frozen_rows_sb2 def
+R4469:4483 score_model <> mk_score_counts constr
+prf 4560:4590 <> bridge_sb2_zero_tolerance_trips
+R4639:4641 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4596:4612 score_model <> zero_tolerance_ok def
+R4615:4621 score_model <> metrics def
+R4623:4637 score_bridge <> frozen_rows_sb2 def
+R4642:4646 Corelib.Init.Datatypes <> false constr
+prf 4709:4724 <> bridge_sb2_rates
+R4779:4784 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4760:4762 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4730:4743 score_model <> agreement_rate def
+R4745:4759 score_bridge <> frozen_rows_sb2 def
+R4763:4766 Corelib.Init.Datatypes <> Some constr
+R4769:4773 Stdlib.QArith.QArith_base <> Qmake constr
+R4813:4815 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4785:4796 score_model <> refusal_rate def
+R4798:4812 score_bridge <> frozen_rows_sb2 def
+R4816:4819 Corelib.Init.Datatypes <> Some constr
+R4822:4826 Stdlib.QArith.QArith_base <> Qmake constr
+prf 5174:5190 <> bridge_sb3_counts
+R5219:5221 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5196:5202 score_model <> metrics def
+R5204:5218 score_bridge <> frozen_rows_sb3 def
+R5222:5236 score_model <> mk_score_counts constr
+prf 5313:5339 <> bridge_sb3_empty_batch_null
+R5382:5387 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5375:5377 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5345:5358 score_model <> agreement_rate def
+R5360:5374 score_bridge <> frozen_rows_sb3 def
+R5378:5381 Corelib.Init.Datatypes <> None constr
+R5416:5418 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5388:5399 score_model <> refusal_rate def
+R5401:5415 score_bridge <> frozen_rows_sb3 def
+R5419:5422 Corelib.Init.Datatypes <> None constr
+prf 5492:5519 <> bridge_sb3_zero_tolerance_ok
+R5568:5570 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5525:5541 score_model <> zero_tolerance_ok def
+R5544:5550 score_model <> metrics def
+R5552:5566 score_bridge <> frozen_rows_sb3 def
+R5571:5574 Corelib.Init.Datatypes <> true constr
+prf 5913:5929 <> bridge_sb4_counts
+R5958:5960 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5935:5941 score_model <> metrics def
+R5943:5957 score_bridge <> frozen_rows_sb4 def
+R5961:5975 score_model <> mk_score_counts constr
+prf 6052:6080 <> bridge_sb4_split_denominators
+R6123:6128 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6116:6118 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6086:6099 score_model <> agreement_rate def
+R6101:6115 score_bridge <> frozen_rows_sb4 def
+R6119:6122 Corelib.Init.Datatypes <> None constr
+R6157:6159 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6129:6140 score_model <> refusal_rate def
+R6142:6156 score_bridge <> frozen_rows_sb4 def
+R6160:6163 Corelib.Init.Datatypes <> Some constr
+R6166:6170 Stdlib.QArith.QArith_base <> Qmake constr
+R6500:6516 score_bridge <> bridge_sb1_counts thm
+R6537:6556 score_bridge <> bridge_sb1_per_label thm
+R6577:6604 score_bridge <> bridge_sb1_zero_tolerance_ok thm
+R6625:6640 score_bridge <> bridge_sb1_rates thm
+R6661:6677 score_bridge <> bridge_sb2_counts thm
+R6698:6728 score_bridge <> bridge_sb2_zero_tolerance_trips thm
+R6749:6764 score_bridge <> bridge_sb2_rates thm
+R6785:6801 score_bridge <> bridge_sb3_counts thm
+R6822:6848 score_bridge <> bridge_sb3_empty_batch_null thm
+R6869:6896 score_bridge <> bridge_sb3_zero_tolerance_ok thm
+R6917:6933 score_bridge <> bridge_sb4_counts thm
+R6954:6982 score_bridge <> bridge_sb4_split_denominators thm
