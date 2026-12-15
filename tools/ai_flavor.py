@@ -6,13 +6,14 @@ Purpose.  Scans a file or a directory tree for the 36 AI-flavor wording
   per-hit records with context windows; detection only, no rewriting,
   stdout reporting by default, zero files written unless --json is given.
 Interface.  --file PATH [--json OUT] | --tree DIR [--json OUT] |
-  --selftest, optional --word-map PATH (default: seeds/ai_flavor/
-  word-map.json resolved from the tree root).  Report schema
-  rocqwash.ai-flavor.report/1 with English keys {schema, file, batteries,
-  em_dash_count, hits}; hits carry {line, battery, face_id, before,
-  after}, each window at most 40 characters; tree mode adds {file} to
-  every hit.  Pure functions for import: detect_text(text, word_map) ->
-  report_dict and load_word_map(path) -> dict.
+  --validate | --selftest, optional --word-map PATH (default:
+  seeds/ai_flavor/word-map.json resolved from the tree root).  Report
+  schema rocqwash.ai-flavor.report/1 with English keys {schema, file,
+  batteries, em_dash_count, hits}; hits carry {line, battery, face_id,
+  before, after}, each window at most 40 characters; tree mode adds
+  {file} to every hit.  Pure functions for import: detect_text(text,
+  word_map) -> report_dict, load_word_map(path) -> dict, and
+  _validate_word_map(data, path) -> dict.
 Dependencies.  Python 3 standard library only (argparse, json, os, re,
   sys); the 36 face regexes are read verbatim from the word map, no face
   literal is embedded in this body; zero network.
@@ -76,6 +77,15 @@ def load_word_map(path):
             data = json.load(handle)
     except json.JSONDecodeError as exc:
         raise ValueError("invalid JSON in word map %s: %s" % (path, exc))
+    _validate_word_map(data, path)
+    return data
+
+
+def _validate_word_map(data, path):
+    """Structural validation core shared by load_word_map and --validate;
+    checks the parsed dict in place and returns it, raising ValueError on
+    the first violated invariant (error strings unchanged from the
+    original load_word_map body)."""
     if not isinstance(data, dict):
         raise ValueError("word map %s: top level is not a JSON object" % path)
     if data.get("schema") != MAP_SCHEMA:
@@ -419,6 +429,38 @@ def run_selftest(word_map_path, word_map):
            and verdict_of(polluted_report) == ("RED", EXIT_HITS)
            and verdict_of(em_report) == ("RED", EXIT_HITS))
 
+    # seed-guard refusal vectors: mutated copies of the live map must be
+    # refused by the load_word_map validation core (corrupt seed is a typed
+    # data error, exit 2 - never a silent or fallback continuation)
+    mutants = [
+        ("invalid_map_schema_refused",
+         lambda d: d.update(schema="rocqwash.seeds.ai-flavor.word-map/9.9")),
+        ("invalid_map_engine_refused",
+         lambda d: d.update(engine="other_engine")),
+        ("invalid_map_count_refused",
+         lambda d: d.update(face_count=len(d["faces"]) - 1)),
+        ("invalid_map_missing_key_refused",
+         lambda d: d["faces"][0].pop("battery")),
+        ("invalid_map_dup_id_refused",
+         lambda d: d["faces"][1].update(id=d["faces"][0]["id"])),
+        ("invalid_map_unknown_battery_refused",
+         lambda d: d["faces"][0].update(battery="NO_SUCH_BATTERY")),
+        ("invalid_map_branch_refused",
+         lambda d: d["faces"][0].update(
+             detector_regex_branch=d["faces"][0]["detector_regex_branch"] + "x")),
+        ("invalid_map_em_battery_refused",
+         lambda d: d["structural_battery_em_dash"].pop("excluded_from_face_count")),
+    ]
+    for name, mutator in mutants:
+        mutant = json.loads(json.dumps(word_map))
+        mutator(mutant)
+        refused = False
+        try:
+            _validate_word_map(mutant, "selftest-mutant")
+        except ValueError:
+            refused = True
+        record(name, refused, "mutated map refused by _validate_word_map")
+
     failed = [entry for entry in checks if not entry[1]]
     print("SELFTEST %d/%d checks passed" % (len(checks) - len(failed), len(checks)))
     if failed:
@@ -438,6 +480,8 @@ def build_parser():
                         help="scan a tree: .py .sh .md .json .ts .v, dot dirs skipped")
     action.add_argument("--selftest", action="store_true",
                         help="run built-in probe vectors")
+    action.add_argument("--validate", action="store_true",
+                        help="validate the word map only; no scanning")
     parser.add_argument("--json", metavar="OUT_PATH",
                         help="write the JSON report to OUT_PATH")
     parser.add_argument("--word-map", dest="word_map", metavar="PATH",
@@ -454,11 +498,22 @@ def main(argv=None):
     if namespace.selftest and namespace.json:
         fail("--json has no effect with --selftest (the selftest writes no "
              "report file)", EXIT_USAGE)
+    if namespace.validate and namespace.json:
+        fail("--json has no effect with --validate (validation prints a "
+             "verdict line)", EXIT_USAGE)
     map_path = namespace.word_map or default_word_map_path()
     try:
         word_map = load_word_map(map_path)
     except (OSError, ValueError) as exc:
         fail("word map load failed: %s (%s)" % (map_path, exc), EXIT_USAGE)
+    if namespace.validate:
+        battery_names = len(word_map["detection_reference"]["batteries"])
+        em_target = word_map["structural_battery_em_dash"].get("instrument_target")
+        print("VALID word map %s (schema %s face_count=%d batteries=%d "
+              "em_dash_target=%s)"
+              % (map_path, word_map["schema"], len(word_map["faces"]),
+                 battery_names, em_target))
+        return EXIT_CLEAN
     exempted = exemption_paths(map_path)
     if namespace.selftest:
         return run_selftest(map_path, word_map)
