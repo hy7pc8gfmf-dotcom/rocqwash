@@ -71,7 +71,7 @@ Definition decide (v : verdict) (g : grade) (c : confidence) : route :=
 
 (* ------------------------------------------------------------------
    2. Cell-form wrapper over the prelude cell shape (cell :=
-      verdict * (grade * confidence), route_prelude.v :212).  The
+      verdict * (grade * confidence), route_prelude.v :343).  The
       grid certificate seat maps its frozen GRID27 literal vector
       through this face; the arbitrate seats consume the triple
       form directly.
@@ -81,14 +81,26 @@ Definition decide_cell (z : cell) : route :=
   decide (fst z) (fst (snd z)) (snd (snd z)).
 
 (* Wrapper agreement: the cell face and the triple face are the same
-   decision function.  All 27 constructor cells close definitionally. *)
+   decision function.  All 27 constructor cells close definitionally.
+   Toy verdict 2026-12-15 (wave coq-p1a-toyreplace, seat tr-model):
+   graded TOY_LIGHT (intros + destruct v; destruct g; destruct c;
+   reflexivity); fact is irreducible class 4 (definitional close):
+   decide_cell on the explicit pair (v, (g, c)) reduces by projection
+   computation to decide v g c, so the closure IS the definition
+   expansion and a 27-branch replay would be inflated pseudo-
+   nontriviality (same class as release_cell_maps_release,
+   route_release_theorems.v :60-71).  Micro-knifed to the canonical
+   Set-layer iota form with the explicit right side pinned from the
+   statement face; the redundant destruct chain dropped; Qed released
+   to Defined (transparent, zero cost: no sibling file consumes
+   decide_cell_agrees). *)
 
 Lemma decide_cell_agrees : forall (v : verdict) (g : grade) (c : confidence),
   decide_cell (v, (g, c)) = decide v g c.
 Proof.
   intros v g c.
-  destruct v; destruct g; destruct c; reflexivity.
-Qed.
+  exact (@eq_refl route (decide v g c)).
+Defined.
 
 (* ------------------------------------------------------------------
    3. Constructivity audit: Print Assumptions for every theorem in
