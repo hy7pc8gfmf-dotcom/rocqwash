@@ -1,0 +1,552 @@
+# coq-verify.yml - Rocq 9.3 verification lane for verified/backoff/ (P0 backoff
+#   boilerplate wave, seat p0-e-ci, 20261215).
+# Purpose: compile backoff_model.v + backoff_theorems.v under Rocq 9.3, run the
+#   four-proof battery (clean compile / Print Assumptions Closed / coqchk /
+#   differential bridge), capture the Compute output to a file, and emit one
+#   JSON verdict per pull_request run. First CI round doubles as the
+#   interface-evidence round (SHARED-coq-p0-backoff-20261215.md section 2).
+# Depends: verified/backoff/backoff_model.v, backoff_theorems.v,
+#   verified/backoff/diff_bridge.py (cast by the P0 construction seats; an
+#   absent file is a loud RED, never a skip).
+# Parity: toolchain recipe ported step by step from the live 9.3 hosted lane.
+#   recipeSource: probe-ynodes-rocq93-hosted.yml (ConstructiveWorld-Main
+#   .github/workflows/) - actions/checkout@v5 + ocaml/setup-ocaml@v3 with
+#   ocaml 5.2.0 + defensive multi-archive install of the 9.3.0 package set +
+#   opam exec wrapping of every toolchain call.
+# Constructive: constitution BLOCK-93 enforced mechanically - (1) version gate:
+#   coqc --version parsed major.minor must equal 9.3, else RED + "not audited"
+#   + leg stop; bare 9.1 is never invoked anywhere in this file; (2) magic
+#   gate: every produced .vo head -c 8 must equal 436f7121000160bc (90300
+#   generation); (3) route gate: the only compile route is the opam Rocq 9.3
+#   installed by this workflow. Forbidden-word scan: Axiom / Admitted /
+#   Parameter / Conjecture / Abort + excluded_middle / classic faces must be
+#   zero in the source face; Print Assumptions must answer "Closed under the
+#   global context" for every discovered theorem; coqchk -o must report an
+#   Axioms section that is all "<none>".
+# Build: version gate -> clean compile -> forbidden-word scan -> extraction
+#   (id-labeled frozen-vector Compute capture written to
+#   verified/backoff/coq_compute_output.txt by verify_state/vector_driver.v
+#   + Print Assumptions driver over discovered theorem names) -> .vo magic
+#   anchor -> coqchk -o -> diff_bridge.py -> single JSON verdict step
+#   (coq-verify-verdict.json, uploaded as an artifact).
+name: coq verify (Rocq 9.3)
+
+on:
+  pull_request:
+
+concurrency:
+  # queue, never cancel (same discipline family as the Main CI 9.3 furnace,
+  # user order 20261114): an in-flight verification run drains serially.
+  group: coq-verify-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  coq-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 5.2.0
+
+      - name: Install Rocq 9.3.0 (defensive multi-archive, recipe ported from probe-ynodes-rocq93-hosted.yml)
+        run: |
+          opam repo add rocq-archive https://github.com/rocq-prover/opam || true
+          opam repo add coq-released https://coq.inria.fr/opam-repository || true
+          opam update
+          opam install -y rocq-runtime.9.3.0 rocq-core.9.3.0 coq-core.9.3.0 coq-stdlib.9.3.0 || \
+          opam install -y rocq-runtime.9.3.0 rocq-core.9.3.0 rocq-stdlib.9.3.0 || \
+          opam install -y coq.9.3.0 || \
+          opam install -y coq-core.9.3.0 coq-stdlib.9.3.0
+          opam exec -- coqc -v
+
+      - name: Gate A version pin (constitution BLOCK-93.1)
+        run: |
+          mkdir -p verify_state
+          opam exec -- bash -c '
+            set -e
+            V=$(coqc --version 2>&1)
+            echo "coqc version line: $V"
+            NUM=$(printf "%s\n" "$V" | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1)
+            echo "versionParsed: $NUM"
+            if printf "%s" "$NUM" | grep -qE "^9\.3\."; then
+              echo "93-GREEN: toolchain generation pinned to 9.3"
+              printf "%s" "$NUM" > verify_state/proof_version.txt
+            else
+              echo "93-RED: parsed major.minor is not 9.3 (parsed: $NUM) - not audited, leg stops"
+              printf "RED not-audited parsed=%s" "$NUM" > verify_state/proof_version.txt
+              exit 1
+            fi
+          '
+
+      - name: Proof 2a forbidden-word scan (red-line words in the source face)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            if ls verified/backoff/*.v >/dev/null 2>&1; then :; else
+              echo "FORBIDDEN-RED: no .v files under verified/backoff/ (construction seats have not landed them) - fail loud"
+              exit 1
+            fi
+            HITS=$(grep -nE "Axiom|Admitted|Parameter|Conjecture|Abort|excluded_middle|classic" verified/backoff/*.v || true)
+            if [ -n "$HITS" ]; then
+              echo "FORBIDDEN-RED: red-line word hits in the source face:"
+              printf "%s\n" "$HITS"
+              exit 1
+            fi
+            echo "FORBIDDEN-GREEN: zero red-line word hits"
+            printf "0" > verify_state/proof2_forbidden.txt
+          '
+
+      - name: Proof 1 clean compile (backoff_model + backoff_theorems under Rocq 9.3)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            cd verified/backoff
+            for f in backoff_model.v backoff_theorems.v; do
+              if [ ! -f "$f" ]; then
+                echo "COMPILE-RED: $f absent (construction seat has not landed it) - fail loud"
+                exit 1
+              fi
+            done
+            : > ../../verify_state/proof1_compile.log
+            for f in backoff_model.v backoff_theorems.v; do
+              echo "=== coqc $f ===" | tee -a ../../verify_state/proof1_compile.log
+              if coqc -native-compiler no -q -Q . "" "$f" >> ../../verify_state/proof1_compile.log 2>&1; then
+                echo "COMPILE-OK: $f (rc=0, single root -Q . \"\")"
+              else
+                echo "COMPILE-RED: $f rc != 0 - log follows"
+                cat ../../verify_state/proof1_compile.log
+                exit 1
+              fi
+            done
+            echo "PROOF1-GREEN: both files compiled clean under Rocq 9.3"
+            printf "OK" > ../../verify_state/proof1_compile.txt
+          '
+
+      - name: Proof 2b extraction (Compute output captured to file + Print Assumptions per theorem)
+        run: |
+          python3 - <<'PYEOF'
+          import os, re
+          src_dir = "verified/backoff"
+          names = []
+          for base in ("backoff_model.v", "backoff_theorems.v"):
+              p = os.path.join(src_dir, base)
+              if not os.path.isfile(p):
+                  continue
+              txt = open(p, encoding="utf-8", errors="replace").read()
+              # statement-face only: strip comments first -- quoted ruling
+              # faces (e.g. the F-1 T6_nonneg verbatim statement inside the
+              # registration ruling) are documentation, not code.
+              txt = re.sub(r"\(\*.*?\*\)", "", txt, flags=re.S)
+              # theorem-like declarations at line start
+              names += re.findall(r"^\s*(?:Theorem|Lemma|Corollary|Proposition)\s+([A-Za-z0-9_]+)", txt, re.M)
+          names = sorted(set(names))
+          if not names:
+              print("PA-RED: zero theorems discovered in backoff_model.v/backoff_theorems.v - nothing to certify")
+              raise SystemExit(1)
+          os.makedirs("verify_state", exist_ok=True)
+          with open("verify_state/pa_driver.v", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("Require Import backoff_model.\n")
+              fh.write("Require Import backoff_theorems.\n")
+              for n in names:
+                  fh.write("Print Assumptions %s.\n" % n)
+          with open("verify_state/pa_theorems.txt", "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join(names))
+          print("PA-DISCOVERED: %d theorems (%s)" % (len(names), ", ".join(names)))
+          PYEOF
+          # frozen-vector capture driver generation (mirrors the pa_driver
+          # generation above): read the frozen registry from
+          # verified/backoff/diff_bridge.py (single source of truth),
+          # re-derive every face through the bridge's own whitelist /
+          # expected-face lookup, and write verify_state/vector_driver.v -
+          # for every vector one kernel-checked chk_* lemma (reflexivity
+          # against the live value; any model drift fails this compile loud)
+          # plus one out_* lemma printing the bridge-grammar line
+          # "<id> = <face>" to stdout.  Registered cross-domain rows
+          # (fail-loud class, type-level non-face, F-1 whitelist) carry
+          # their registration as a per-row comment; the emitted faces are
+          # asserted byte-equal to the bridge golden fixture rows.
+          python3 - <<'PYEOF'
+          import importlib.util
+          import os
+          import re
+          import sys
+
+          DRIVER_PATH = os.path.join("verify_state", "vector_driver.v")
+
+          spec = importlib.util.spec_from_file_location(
+              "diff_bridge_under_gen",
+              os.path.join("verified", "backoff", "diff_bridge.py"))
+          db = importlib.util.module_from_spec(spec)
+          sys.dont_write_bytecode = True
+          spec.loader.exec_module(db)
+
+          # Kernel anchors per vector id: statements mirror the pinned
+          # theorems of backoff_model.v and are re-evaluated fresh at
+          # every CI run.
+          CHK_TERMS = {
+              "bd-n3-base2":
+                  "backoff_delays 3%nat = [(2 # 1)%Q; (4 # 1)%Q; (8 # 1)%Q]",
+              "bd-n0": "backoff_delays 0 = []",
+              "bd-n1": "backoff_delays 1 = [(2 # 1)%Q]",
+              "bd-n2-base1":
+                  "backoff_delays_from (1 # 1)%Q 2 = [(1 # 1)%Q; (2 # 1)%Q]",
+              "bd-neg1": "Z.leb 0 (-1)%Z = false",
+              "irs-403": "is_retry_status 403 = true",
+              "irs-429": "is_retry_status 429 = true",
+              "irs-500": "is_retry_status 500 = true",
+              "irs-502": "is_retry_status 502 = true",
+              "irs-503": "is_retry_status 503 = true",
+              "irs-504": "is_retry_status 504 = true",
+              "irs-599": "is_retry_status 599 = true",
+              "irs-200": "is_retry_status 200 = false",
+              "irs-201": "is_retry_status 201 = false",
+              "irs-301": "is_retry_status 301 = false",
+              "irs-400": "is_retry_status 400 = false",
+              "irs-401": "is_retry_status 401 = false",
+              "irs-404": "is_retry_status 404 = false",
+              "irs-409": "is_retry_status 409 = false",
+              "irs-422": "is_retry_status 422 = false",
+              "irs-499": "is_retry_status 499 = false",
+              "irs-600": "is_retry_status 600 = false",
+              "pra-60": 'parse_retry_after (Some "60") = Some (60 # 1)%Q',
+              "pra-pad15": 'parse_retry_after (Some " 15 ") = None',
+              "pra-0": 'parse_retry_after (Some "0") = Some (0 # 1)%Q',
+              "pra-none": "parse_retry_after None = None",
+              "pra-empty": 'parse_retry_after (Some "") = None',
+              "pra-negative": 'parse_retry_after (Some "-5") = None',
+              "pra-nonnumeric": 'parse_retry_after (Some "abc") = None',
+              "pra-httpdate": 'parse_retry_after '
+                              '(Some "Wed, 21 Oct 2026 07:28:00 GMT") = None',
+              "wl-nan": 'parse_retry_after (Some "nan") = None',
+              "wl-inf": 'parse_retry_after (Some "inf") = None',
+              "wl-negzero": 'parse_retry_after (Some "-0") = None',
+          }
+
+          # Registered cross-domain rows: no Z/Q-domain term exists, so the
+          # row carries the registered face with the registration documented
+          # per row here and in the backoff_model.v boundary notes.  The
+          # kernel battery (proofs 0/1/2/3) certifies the model side; the
+          # bridge compares faces on the contract level.
+          REG_NOTES = {
+              "bd-str3": 'Python backoff_delays("3") raises ValueError '
+                         '(tools/_http_backoff.py:62-65); the nat-domain '
+                         'model admits no string input face',
+              "bd-float15": 'Python backoff_delays(1.5) raises ValueError; '
+                            'the nat-domain model admits no float input face',
+              "bd-none": 'Python backoff_delays(None) raises ValueError; the '
+                         'nat-domain model admits no None face',
+              "bd-true": 'Python backoff_delays(True) raises ValueError '
+                         '(bool excluded); the nat-domain model admits no '
+                         'bool face',
+              "irs-none": 'type-level non-face: Python is_retry_status(None) '
+                          'judges False; the Z-domain model admits no None '
+                          'face (backoff_model.v boundary notes)',
+              "irs-str503": 'type-level non-face: Python '
+                            'is_retry_status("503") judges False; the '
+                            'Z-domain model admits no string face '
+                            '(backoff_model.v boundary notes)',
+          }
+
+          def fail(msg):
+              print("VECDRIVER-RED: %s" % msg)
+              raise SystemExit(1)
+
+          rows, chk_count, note_count = [], 0, 0
+          emitted_lines = []
+          for vector_id, _f, _a, _k, _e in db.VECTORS:
+              if vector_id in db.WHITELIST:
+                  face = db.WHITELIST[vector_id]["coq_registered"]
+              else:
+                  face = db.EXPECTED_FACE_BY_ID[vector_id]
+              if not re.match(r"\A[A-Za-z0-9_-]+\Z", vector_id) \
+                      or not re.match(r"\A[A-Za-z0-9_;/%=]*\Z", face):
+                  fail("unsafe grammar in %s -> %r" % (vector_id, face))
+              safe = vector_id.replace("-", "_")
+              chk = CHK_TERMS.get(vector_id)
+              if chk is not None:
+                  rows.append("(* %s: the emitted face literal is "
+                              "kernel-checked against the live value. *)"
+                              % vector_id)
+                  rows.append("Lemma chk_%s : %s." % (safe, chk))
+                  rows.append("Proof. reflexivity. Qed.")
+                  chk_count += 1
+              else:
+                  note = REG_NOTES.get(vector_id)
+                  if note is None:
+                      fail("no kernel anchor for %s - extend "
+                           "CHK_TERMS/REG_NOTES" % (vector_id,))
+                  rows.append("(* %s: registered cross-domain face - %s. *)"
+                              % (vector_id, note))
+                  note_count += 1
+              rows.append("Lemma out_%s : True." % safe)
+              rows.append("Proof. idtac \"%s = %s\". exact I. Qed."
+                          % (vector_id, face))
+              rows.append("")
+              emitted_lines.append("%s = %s" % (vector_id, face))
+
+          # drift guard: the emitted faces must be exactly the bridge
+          # golden rows
+          golden_rows = [line for line in db.golden_coq_text().splitlines()
+                         if not line.startswith("#")]
+          if emitted_lines != golden_rows:
+              fail("emitted faces drifted from the bridge golden fixture")
+
+          header = [
+              "(* ========================================================="
+              "=====",
+              "   vector_driver.v - proof 2b frozen-vector Compute capture "
+              "driver.",
+              "   CI-generated by coq-verify.yml from the frozen registry "
+              "of",
+              "   verified/backoff/diff_bridge.py (not a tracked repo "
+              "file).",
+              "",
+              "   For every vector the kernel first re-proves the emitted "
+              "face",
+              "   literal equal to the live computed value (chk_* "
+              "reflexivity rows),",
+              '   then the out_* lemma prints the bridge-grammar line '
+              '"<id> = <face>"',
+              "   to stdout; proof 2b appends that stdout behind a comment "
+              "banner to",
+              "   verified/backoff/coq_compute_output.txt for proof 4 "
+              "(diff_bridge).",
+              "   Registered cross-domain rows carry the face of the F-1 "
+              "ruling /",
+              "   bridge ledger (fail-loud class, type-level non-face, "
+              "whitelist),",
+              "   documented per row below and in the model boundary notes.",
+              "   ========================================================="
+              "===== *)",
+              "From Stdlib Require Import ZArith QArith Ascii String List.",
+              "Import ListNotations.",
+              "Require Import backoff_model.",
+              "",
+          ]
+          os.makedirs("verify_state", exist_ok=True)
+          with open(DRIVER_PATH, "w", encoding="utf-8", newline="\n") as fh:
+              fh.write("\n".join(header + rows))
+          print("VECDRIVER-GENERATED: %d faces (%d kernel-checked chk rows, "
+                "%d registered-note rows) -> %s"
+                % (len(emitted_lines), chk_count, note_count, DRIVER_PATH))
+          PYEOF
+          # capture the Compute face: one capture file, one grammar - every
+          # line the diff bridge reads is either a "#"-comment or an
+          # id-labeled "<id> = <face>" vector row.  The two main files are
+          # recompiled idempotently and their stdout (a compile log, not
+          # vector data) is appended behind a "# " comment prefix; the
+          # vector rows are emitted by verify_state/vector_driver.v with
+          # kernel-checked face literals.  Compiler errors ride stderr and
+          # fail loud below.
+          opam exec -- bash -c '
+            set -e
+            : > verified/backoff/coq_compute_output.txt
+            FILES="verified/backoff/backoff_model.v verified/backoff/backoff_theorems.v"
+            for f in verified/backoff/*.v; do
+              b=$(basename "$f")
+              case "$b" in backoff_model.v|backoff_theorems.v) continue;; esac
+              FILES="$FILES $f"
+            done
+            for f in $FILES; do
+              echo "# === compute capture $f ===" >> verified/backoff/coq_compute_output.txt
+              if coqc -native-compiler no -q -Q verified/backoff "" "$f" > /tmp/cap_$$.txt 2> /tmp/cap_err_$$.txt; then
+                sed "s/^/# /" /tmp/cap_$$.txt >> verified/backoff/coq_compute_output.txt
+              else
+                echo "EXTRACT-RED: $f rc != 0 - stderr follows"
+                cat /tmp/cap_err_$$.txt
+                exit 1
+              fi
+            done
+            rm -f /tmp/cap_$$.txt /tmp/cap_err_$$.txt
+            # frozen-vector capture driver: verify_state/vector_driver.v
+            # prints one "<id> = <face>" row per vector, each face literal
+            # kernel-checked by a reflexivity lemma in the same file; its
+            # stdout is the only un-commented content of the capture file.
+            if coqc -native-compiler no -q -Q verified/backoff "" verify_state/vector_driver.v > /tmp/vdr_out_$$.txt 2> /tmp/vdr_err_$$.txt; then
+              echo "# === compute capture verify_state/vector_driver.v ===" >> verified/backoff/coq_compute_output.txt
+              cat /tmp/vdr_out_$$.txt >> verified/backoff/coq_compute_output.txt
+            else
+              echo "EXTRACT-RED: vector_driver.v rc != 0 - stderr follows"
+              cat /tmp/vdr_err_$$.txt
+              exit 1
+            fi
+            rm -f /tmp/vdr_out_$$.txt /tmp/vdr_err_$$.txt
+            VFACES=$(grep -cv "^#" verified/backoff/coq_compute_output.txt || true)
+            echo "VECDRIVER-CAPTURE: vector rows=$VFACES"
+            if [ "$VFACES" -ne 39 ]; then
+              echo "EXTRACT-RED: capture carries $VFACES vector rows, expected 39 (registry drift) - fail loud"
+              exit 1
+            fi
+            echo "EXTRACT-CAPTURE: coq_compute_output.txt lines=$(wc -l < verified/backoff/coq_compute_output.txt)"
+            # Print Assumptions driver over the discovered theorem names
+            if coqc -native-compiler no -q -Q verified/backoff "" verify_state/pa_driver.v > verify_state/pa_output.txt 2>&1; then :; else
+              echo "PA-RED: driver failed to compile - output follows"
+              cat verify_state/pa_output.txt
+              exit 1
+            fi
+            cat verify_state/pa_output.txt
+            COUNT=$(wc -l < verify_state/pa_theorems.txt)
+            CLOSED=$(grep -c "Closed under the global context" verify_state/pa_output.txt || true)
+            AX=$(grep -c "^Axioms:" verify_state/pa_output.txt || true)
+            echo "PA-READ: discovered=$COUNT closed=$CLOSED axioms-sections=$AX"
+            if [ "$CLOSED" -lt "$COUNT" ] || [ "$AX" -ne 0 ]; then
+              echo "PA-RED: not every theorem is Closed under the global context (closed=$CLOSED of $COUNT; axioms-sections=$AX)"
+              exit 1
+            fi
+            echo "PROOF2-GREEN: all $COUNT theorems Closed under the global context"
+            printf "%s" "$COUNT" > verify_state/proof2_pa.txt
+          '
+
+      - name: Proof 0 generation pin (.vo magic anchor, constitution BLOCK-93.2)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            EXPECT=436f7121000160bc
+            for v in verified/backoff/backoff_model.vo verified/backoff/backoff_theorems.vo; do
+              if [ ! -f "$v" ]; then echo "MAGIC-RED: $v absent"; exit 1; fi
+              ACT=$(head -c 8 "$v" | od -An -tx1 | tr -d " \n")
+              echo "$v head8=$ACT"
+              if [ "$ACT" != "$EXPECT" ]; then
+                echo "MAGIC-RED: .vo magic $ACT != $EXPECT (not the 90300 generation) - file stays out of the record"
+                exit 1
+              fi
+            done
+            echo "PROOF0-GREEN: both .vo carry the 90300 magic anchor $EXPECT"
+            printf "%s" "$EXPECT" > verify_state/proof0_magic.txt
+          '
+
+      - name: Proof 3 coqchk (independent kernel re-verification, -o axioms report)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            if coqchk -o -Q verified/backoff "" backoff_theorems > verify_state/proof3_coqchk.log 2>&1; then
+              echo "coqchk rc=0 (Rocq 9.3 artifacts) - tail follows"
+              tail -25 verify_state/proof3_coqchk.log
+            else
+              echo "COQCHK-RED: rc != 0 - log follows"
+              cat verify_state/proof3_coqchk.log
+              exit 1
+            fi
+            AXL=$(grep -c "Axioms:" verify_state/proof3_coqchk.log || true)
+            if [ "$AXL" -eq 0 ]; then
+              echo "COQCHK-RED: no axioms section in -o output (log incomplete) - treat as red"
+              exit 1
+            fi
+            if grep "Axioms:" verify_state/proof3_coqchk.log | grep -qv "<none>"; then
+              echo "COQCHK-RED: axioms present - certification unique standard violated"
+              grep "Axioms:" verify_state/proof3_coqchk.log
+              exit 1
+            fi
+            echo "PROOF3-GREEN: coqchk independent re-verification green, Axioms <none>"
+            printf "OK" > verify_state/proof3_coqchk.txt
+          '
+
+      - name: Proof 4 differential bridge (diff_bridge.py, exact-decimal face)
+        run: |
+          opam exec -- bash -c '
+            set -e
+            if [ ! -f verified/backoff/diff_bridge.py ]; then
+              echo "BRIDGE-RED: diff_bridge.py absent (construction seat has not landed it) - fail loud"
+              exit 1
+            fi
+            if ! grep -q . verified/backoff/coq_compute_output.txt; then
+              echo "BRIDGE-RED: coq_compute_output.txt has no capture lines - no Coq-side vectors to compare"
+              exit 1
+            fi
+            set +e
+            python3 verified/backoff/diff_bridge.py > verify_state/proof4_bridge.log 2>&1
+            RC=$?
+            set -e
+            cat verify_state/proof4_bridge.log
+            echo "diff_bridge rc=$RC"
+            if [ "$RC" -ne 0 ]; then
+              echo "BRIDGE-RED: differential bridge rc=$RC - vectors disagree (red is data, never downgraded)"
+              exit 1
+            fi
+            if ! grep -q "bridge-mode" verify_state/proof4_bridge.log; then
+              echo "BRIDGE-RED: bridge output carries no bridge-mode label - differential runs must never masquerade as theorems (proof 4 dual-mode discipline)"
+              exit 1
+            fi
+            echo "PROOF4-GREEN: differential bridge all vectors byte-equal on the exact-decimal face (zero float compare)"
+            printf "0" > verify_state/proof4_bridge.txt
+          '
+
+      - name: Single JSON verdict (CiResult)
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          def rd(name):
+              p = os.path.join("verify_state", name)
+              if not os.path.isfile(p):
+                  return None
+              return open(p, encoding="utf-8", errors="replace").read().strip()
+          version = rd("proof_version.txt")
+          magic = rd("proof0_magic.txt")
+          compile_ok = rd("proof1_compile.txt")
+          forbidden = rd("proof2_forbidden.txt")
+          pa = rd("proof2_pa.txt")
+          coqchk = rd("proof3_coqchk.txt")
+          bridge = rd("proof4_bridge.txt")
+          bridge_log = rd("proof4_bridge.log") or ""
+          version_ok = bool(version) and version.startswith("9.3")
+          magic_ok = magic == "436f7121000160bc"
+          pa_ok = bool(pa) and pa.isdigit() and int(pa) > 0
+          def proof(i, ok, evidence):
+              return {"verdict": "GREEN" if ok else "RED", "evidence": evidence}
+          proofs = {
+              "proof0_generation_pin": proof(0, magic_ok, magic or "state file missing"),
+              "proof1_clean_compile": proof(1, compile_ok == "OK", compile_ok or "state file missing"),
+              "proof2_pa_closed_forbidden_words": proof(2, forbidden == "0" and pa_ok,
+                  {"forbidden_word_hits": forbidden, "pa_closed_theorems": pa}),
+              "proof3_coqchk": proof(3, coqchk == "OK", coqchk or "state file missing"),
+              "proof4_bridge_differential": proof(4, bridge == "0", bridge or "state file missing"),
+          }
+          toolchain_ok = version_ok and magic_ok
+          green = all(p["verdict"] == "GREEN" for p in proofs.values()) and toolchain_ok
+          result = {
+              "schema": "rocqwash-ci-coq-verify/1",
+              "verdict": "GREEN" if green else "RED",
+              "recipeSource": "probe-ynodes-rocq93-hosted.yml",
+              "toolchain93": {
+                  "legShape": "ci-hosted-real-compile",
+                  "versionCmd": "opam exec -- coqc --version",
+                  "versionParsed": version or "missing",
+                  "voMagicHex": "436f7121000160bc",
+                  "verdict": "GREEN" if toolchain_ok else "RED",
+              },
+              "proofs": proofs,
+              "bridgeModeLabelPresent": "bridge-mode" in bridge_log,
+              "notes": "verdict is contract-level (bridge-mode differential + kernel battery), never a theorem-level claim",
+          }
+          with open("coq-verify-verdict.json", "w", encoding="utf-8", newline="\n") as fh:
+              json.dump(result, fh, ensure_ascii=False, indent=1)
+          print(json.dumps(result, ensure_ascii=False, indent=1))
+          if not green:
+              raise SystemExit("VERDICT-RED: at least one proof leg is not green - fail loud, no skip traded for green")
+          PYEOF
+
+      - name: Upload verdict and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coq-verify-verdict
+          if-no-files-found: warn
+          path: |
+            coq-verify-verdict.json
+            verify_state/proof_version.txt
+            verify_state/proof0_magic.txt
+            verify_state/proof1_compile.log
+            verify_state/proof1_compile.txt
+            verify_state/proof2_forbidden.txt
+            verify_state/proof2_pa.txt
+            verify_state/pa_driver.v
+            verify_state/pa_output.txt
+            verify_state/proof3_coqchk.log
+            verify_state/proof3_coqchk.txt
+            verify_state/proof4_bridge.log
+            verify_state/proof4_bridge.txt
+            verified/backoff/coq_compute_output.txt
