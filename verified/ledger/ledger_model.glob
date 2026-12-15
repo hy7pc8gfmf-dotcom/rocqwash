@@ -1,0 +1,295 @@
+DIGEST 0b0dc10f1c21dae681f7bf11f7612113
+Fledger_model
+R4130:4140 Stdlib.QArith.QArith_base <> <> lib
+R4142:4145 Stdlib.Lists.List <> <> lib
+R4147:4152 Stdlib.Strings.String <> <> lib
+R4162:4174 Stdlib.Lists.List ListNotations <> mod
+ind 4514:4530 <> admission_verdict
+constr 4545:4555 <> Av_admitted
+constr 4561:4575 <> Av_not_admitted
+constr 4581:4590 <> Av_pending
+scheme 4514:4530 <> admission_verdict_rect
+scheme 4514:4530 <> admission_verdict_ind
+scheme 4514:4530 <> admission_verdict_rec
+scheme 4514:4530 <> admission_verdict_sind
+def 4670:4690 <> admission_verdict_eqb
+R4699:4715 ledger_model <> admission_verdict ind
+binder 4693:4693 <> a:3
+binder 4695:4695 <> b:4
+R4720:4723 Corelib.Init.Datatypes <> bool ind
+R4739:4739 ledger_model <> b:4 var
+R4736:4736 ledger_model <> a:3 var
+R4750:4760 ledger_model <> Av_admitted constr
+R4763:4773 ledger_model <> Av_admitted constr
+R4778:4781 Corelib.Init.Datatypes <> true constr
+R4787:4801 ledger_model <> Av_not_admitted constr
+R4804:4818 ledger_model <> Av_not_admitted constr
+R4823:4826 Corelib.Init.Datatypes <> true constr
+R4832:4841 ledger_model <> Av_pending constr
+R4844:4853 ledger_model <> Av_pending constr
+R4858:4861 Corelib.Init.Datatypes <> true constr
+R4875:4879 Corelib.Init.Datatypes <> false constr
+ind 5350:5359 <> rubric_ver
+constr 5374:5379 <> Rv_1_0
+constr 5432:5437 <> Rv_1_1
+constr 5490:5495 <> Rv_1_2
+constr 5548:5553 <> Rv_1_3
+constr 5606:5620 <> Rv_1_3_20261212
+constr 5664:5669 <> Rv_1_4
+constr 5722:5729 <> Rv_1_4r1
+constr 5780:5796 <> Rv_1_4r1_20261213
+scheme 5350:5359 <> rubric_ver_rect
+scheme 5350:5359 <> rubric_ver_ind
+scheme 5350:5359 <> rubric_ver_rec
+scheme 5350:5359 <> rubric_ver_sind
+def 5846:5859 <> rubric_ver_all
+R5863:5866 Corelib.Init.Datatypes <> list ind
+R5868:5877 ledger_model <> rubric_ver ind
+R5884:5884 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5891:5892 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5899:5900 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5907:5908 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5915:5916 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5932:5933 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5940:5941 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5950:5954 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5972:5972 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5885:5890 ledger_model <> Rv_1_0 constr
+R5893:5898 ledger_model <> Rv_1_1 constr
+R5901:5906 ledger_model <> Rv_1_2 constr
+R5909:5914 ledger_model <> Rv_1_3 constr
+R5917:5931 ledger_model <> Rv_1_3_20261212 constr
+R5934:5939 ledger_model <> Rv_1_4 constr
+R5942:5949 ledger_model <> Rv_1_4r1 constr
+R5955:5971 ledger_model <> Rv_1_4r1_20261213 constr
+def 5987:6000 <> rubric_ver_eqb
+R6009:6018 ledger_model <> rubric_ver ind
+binder 6003:6003 <> a:9
+binder 6005:6005 <> b:10
+R6023:6026 Corelib.Init.Datatypes <> bool ind
+R6042:6042 ledger_model <> b:10 var
+R6039:6039 ledger_model <> a:9 var
+R6053:6058 ledger_model <> Rv_1_0 constr
+R6061:6066 ledger_model <> Rv_1_0 constr
+R6071:6074 Corelib.Init.Datatypes <> true constr
+R6080:6085 ledger_model <> Rv_1_1 constr
+R6088:6093 ledger_model <> Rv_1_1 constr
+R6098:6101 Corelib.Init.Datatypes <> true constr
+R6107:6112 ledger_model <> Rv_1_2 constr
+R6115:6120 ledger_model <> Rv_1_2 constr
+R6125:6128 Corelib.Init.Datatypes <> true constr
+R6134:6139 ledger_model <> Rv_1_3 constr
+R6142:6147 ledger_model <> Rv_1_3 constr
+R6152:6155 Corelib.Init.Datatypes <> true constr
+R6161:6175 ledger_model <> Rv_1_3_20261212 constr
+R6178:6192 ledger_model <> Rv_1_3_20261212 constr
+R6197:6200 Corelib.Init.Datatypes <> true constr
+R6206:6211 ledger_model <> Rv_1_4 constr
+R6214:6219 ledger_model <> Rv_1_4 constr
+R6224:6227 Corelib.Init.Datatypes <> true constr
+R6233:6240 ledger_model <> Rv_1_4r1 constr
+R6243:6250 ledger_model <> Rv_1_4r1 constr
+R6255:6258 Corelib.Init.Datatypes <> true constr
+R6264:6280 ledger_model <> Rv_1_4r1_20261213 constr
+R6283:6299 ledger_model <> Rv_1_4r1_20261213 constr
+R6304:6307 Corelib.Init.Datatypes <> true constr
+R6321:6325 Corelib.Init.Datatypes <> false constr
+def 6416:6428 <> rubric_ver_in
+R6436:6445 ledger_model <> rubric_ver ind
+binder 6431:6432 <> rv:13
+R6450:6453 Corelib.Init.Datatypes <> bool ind
+R6460:6466 Stdlib.Lists.List <> existsb def
+R6499:6512 ledger_model <> rubric_ver_all def
+binder 6473:6473 <> v:14
+R6478:6491 ledger_model <> rubric_ver_eqb def
+R6493:6493 ledger_model <> v:14 var
+R6495:6496 ledger_model <> rv:13 var
+def 6675:6691 <> rubric_ver_nodupb
+R6698:6701 Corelib.Init.Datatypes <> list ind
+R6703:6712 ledger_model <> rubric_ver ind
+binder 6694:6694 <> l:15
+R6717:6720 Corelib.Init.Datatypes <> bool ind
+R6733:6733 ledger_model <> l:15 var
+R6744:6745 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R6750:6753 Corelib.Init.Datatypes <> true constr
+R6760:6763 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6823:6832 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6776:6779 Corelib.Init.Datatypes <> negb def
+R6782:6788 Stdlib.Lists.List <> existsb def
+binder 6795:6795 <> b:18
+R6800:6813 ledger_model <> rubric_ver_eqb def
+R6817:6817 ledger_model <> b:18 var
+R6833:6849 ledger_model <> rubric_ver_nodupb:16 def
+def 7023:7029 <> rv_name
+R7037:7046 ledger_model <> rubric_ver ind
+binder 7032:7033 <> rv:19
+R7051:7056 Stdlib.Strings.String <> string ind
+R7069:7070 ledger_model <> rv:19 var
+R7081:7086 ledger_model <> Rv_1_0 constr
+R7107:7112 ledger_model <> Rv_1_1 constr
+R7133:7138 ledger_model <> Rv_1_2 constr
+R7159:7164 ledger_model <> Rv_1_3 constr
+R7185:7199 ledger_model <> Rv_1_3_20261212 constr
+R7229:7234 ledger_model <> Rv_1_4 constr
+R7255:7262 ledger_model <> Rv_1_4r1 constr
+R7285:7301 ledger_model <> Rv_1_4r1_20261213 constr
+def 7723:7732 <> rv_of_name
+R7739:7744 Stdlib.Strings.String <> string ind
+binder 7735:7735 <> s:21
+R7749:7754 Corelib.Init.Datatypes <> option ind
+R7756:7765 ledger_model <> rubric_ver ind
+R7775:7784 Stdlib.Strings.String <> eqb def
+R7786:7786 ledger_model <> s:21 var
+R7789:7795 ledger_model <> rv_name def
+R7797:7802 ledger_model <> Rv_1_0 constr
+R7832:7841 Stdlib.Strings.String <> eqb def
+R7843:7843 ledger_model <> s:21 var
+R7846:7852 ledger_model <> rv_name def
+R7854:7859 ledger_model <> Rv_1_1 constr
+R7889:7898 Stdlib.Strings.String <> eqb def
+R7900:7900 ledger_model <> s:21 var
+R7903:7909 ledger_model <> rv_name def
+R7911:7916 ledger_model <> Rv_1_2 constr
+R7946:7955 Stdlib.Strings.String <> eqb def
+R7957:7957 ledger_model <> s:21 var
+R7960:7966 ledger_model <> rv_name def
+R7968:7973 ledger_model <> Rv_1_3 constr
+R8003:8012 Stdlib.Strings.String <> eqb def
+R8014:8014 ledger_model <> s:21 var
+R8017:8023 ledger_model <> rv_name def
+R8025:8039 ledger_model <> Rv_1_3_20261212 constr
+R8078:8087 Stdlib.Strings.String <> eqb def
+R8089:8089 ledger_model <> s:21 var
+R8092:8098 ledger_model <> rv_name def
+R8100:8105 ledger_model <> Rv_1_4 constr
+R8135:8144 Stdlib.Strings.String <> eqb def
+R8146:8146 ledger_model <> s:21 var
+R8149:8155 ledger_model <> rv_name def
+R8157:8164 ledger_model <> Rv_1_4r1 constr
+R8196:8205 Stdlib.Strings.String <> eqb def
+R8207:8207 ledger_model <> s:21 var
+R8210:8216 ledger_model <> rv_name def
+R8218:8234 ledger_model <> Rv_1_4r1_20261213 constr
+R8279:8282 Corelib.Init.Datatypes <> None constr
+R8249:8252 Corelib.Init.Datatypes <> Some constr
+R8254:8270 ledger_model <> Rv_1_4r1_20261213 constr
+R8172:8175 Corelib.Init.Datatypes <> Some constr
+R8177:8184 ledger_model <> Rv_1_4r1 constr
+R8113:8116 Corelib.Init.Datatypes <> Some constr
+R8118:8123 ledger_model <> Rv_1_4 constr
+R8047:8050 Corelib.Init.Datatypes <> Some constr
+R8052:8066 ledger_model <> Rv_1_3_20261212 constr
+R7981:7984 Corelib.Init.Datatypes <> Some constr
+R7986:7991 ledger_model <> Rv_1_3 constr
+R7924:7927 Corelib.Init.Datatypes <> Some constr
+R7929:7934 ledger_model <> Rv_1_2 constr
+R7867:7870 Corelib.Init.Datatypes <> Some constr
+R7872:7877 ledger_model <> Rv_1_1 constr
+R7810:7813 Corelib.Init.Datatypes <> Some constr
+R7815:7820 ledger_model <> Rv_1_0 constr
+rec 8744:8753 <> ledger_row
+proj 8775:8780 <> row_id
+proj 8848:8857 <> row_domain
+proj 8931:8939 <> row_round
+proj 8980:8993 <> row_rubric_ver
+proj 9054:9064 <> row_pilot_n
+proj 9128:9138 <> row_metrics
+proj 9196:9206 <> row_verdict
+proj 9257:9265 <> row_actor
+proj 9306:9314 <> row_batch
+proj 9371:9376 <> row_fp
+R8784:8786 Corelib.Init.Datatypes <> nat ind
+R8861:8863 Corelib.Init.Datatypes <> nat ind
+R8943:8945 Corelib.Init.Datatypes <> nat ind
+R8997:9006 ledger_model <> rubric_ver ind
+R9068:9070 Corelib.Init.Datatypes <> nat ind
+R9142:9145 Corelib.Init.Datatypes <> list ind
+R9151:9153 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9148:9150 Corelib.Init.Datatypes <> nat ind
+R9154:9154 Stdlib.QArith.QArith_base <> Q rec
+R9210:9226 ledger_model <> admission_verdict ind
+R9269:9271 Corelib.Init.Datatypes <> nat ind
+R9318:9320 Corelib.Init.Datatypes <> nat ind
+R9380:9382 Corelib.Init.Datatypes <> nat ind
+def 10057:10066 <> state_step
+R10073:10075 Corelib.Init.Datatypes <> nat ind
+binder 10069:10069 <> d:33
+R10085:10090 Corelib.Init.Datatypes <> option ind
+R10092:10108 ledger_model <> admission_verdict ind
+binder 10079:10081 <> acc:34
+R10120:10129 ledger_model <> ledger_row rec
+binder 10114:10116 <> row:35
+R10134:10139 Corelib.Init.Datatypes <> option ind
+R10141:10157 ledger_model <> admission_verdict ind
+R10167:10173 Corelib.Init.Nat <> eqb def
+R10176:10185 ledger_model <> row_domain proj
+R10187:10189 ledger_model <> row:35 var
+R10192:10192 ledger_model <> d:33 var
+R10227:10229 ledger_model <> acc:34 var
+R10199:10202 Corelib.Init.Datatypes <> Some constr
+R10205:10215 ledger_model <> row_verdict proj
+R10217:10219 ledger_model <> row:35 var
+def 10244:10251 <> state_of
+R10258:10260 Corelib.Init.Datatypes <> nat ind
+binder 10254:10254 <> d:36
+R10268:10271 Corelib.Init.Datatypes <> list ind
+R10273:10282 ledger_model <> ledger_row rec
+binder 10264:10264 <> L:37
+R10287:10292 Corelib.Init.Datatypes <> option ind
+R10294:10310 ledger_model <> admission_verdict ind
+R10317:10325 Stdlib.Lists.List <> fold_left def
+R10344:10347 Corelib.Init.Datatypes <> None constr
+R10342:10342 ledger_model <> L:37 var
+R10328:10337 ledger_model <> state_step def
+R10339:10339 ledger_model <> d:36 var
+def 11113:11123 <> id_axis_hit
+R11130:11132 Corelib.Init.Datatypes <> nat ind
+binder 11126:11126 <> i:38
+R11140:11143 Corelib.Init.Datatypes <> list ind
+R11145:11154 ledger_model <> ledger_row rec
+binder 11136:11136 <> L:39
+R11159:11162 Corelib.Init.Datatypes <> bool ind
+R11169:11175 Stdlib.Lists.List <> existsb def
+R11213:11213 ledger_model <> L:39 var
+binder 11182:11184 <> row:40
+R11189:11195 Corelib.Init.Nat <> eqb def
+R11198:11203 ledger_model <> row_id proj
+R11205:11207 ledger_model <> row:40 var
+R11210:11210 ledger_model <> i:38 var
+def 11228:11238 <> fp_axis_hit
+R11245:11247 Corelib.Init.Datatypes <> nat ind
+binder 11241:11241 <> k:41
+R11255:11258 Corelib.Init.Datatypes <> list ind
+R11260:11269 ledger_model <> ledger_row rec
+binder 11251:11251 <> L:42
+R11274:11277 Corelib.Init.Datatypes <> bool ind
+R11284:11290 Stdlib.Lists.List <> existsb def
+R11328:11328 ledger_model <> L:42 var
+binder 11297:11299 <> row:43
+R11304:11310 Corelib.Init.Nat <> eqb def
+R11313:11318 ledger_model <> row_fp proj
+R11320:11322 ledger_model <> row:43 var
+R11325:11325 ledger_model <> k:41 var
+def 11343:11352 <> append_row
+R11359:11362 Corelib.Init.Datatypes <> list ind
+R11364:11373 ledger_model <> ledger_row rec
+binder 11355:11355 <> L:44
+R11381:11390 ledger_model <> ledger_row rec
+binder 11377:11377 <> r:45
+R11395:11398 Corelib.Init.Datatypes <> list ind
+R11400:11409 ledger_model <> ledger_row rec
+R11419:11429 ledger_model <> id_axis_hit def
+R11432:11437 ledger_model <> row_id proj
+R11439:11439 ledger_model <> r:45 var
+R11442:11442 ledger_model <> L:44 var
+R11461:11471 ledger_model <> fp_axis_hit def
+R11474:11479 ledger_model <> row_fp proj
+R11481:11481 ledger_model <> r:45 var
+R11484:11484 ledger_model <> L:44 var
+R11501:11504 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R11500:11500 ledger_model <> L:44 var
+R11505:11505 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R11507:11507 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R11506:11506 ledger_model <> r:45 var
+R11491:11491 ledger_model <> L:44 var
+R11449:11449 ledger_model <> L:44 var
