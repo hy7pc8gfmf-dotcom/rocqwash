@@ -1,0 +1,45 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "doc-obs-历史噪声",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——本席照 bank1 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-001/noise-floor-observation",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "setci-rsi-noise-floor-observation",
+      "pilot_n": 8,
+      "metrics": {
+        "noise_floor_pct": 74.1,
+        "wall_full_burn_n": 8,
+        "wall_mean_min": 249.7,
+        "wall_range_min": 184.9,
+        "counts_face_within_generation_cv_pct": 0.0,
+        "counts_face_cross_generation_cv_pct": 1.0,
+        "success_only_subfloor_pct": 21.1,
+        "gate7_step_range_over_mean_pct": 32.8,
+        "gate7_step_cv_pct": 11.7,
+        "build_step_range_over_mean_pct": 109.6,
+        "build_step_cv_pct": 39.6,
+        "all_history_envelope_pct": 141.1,
+        "censored_cancelled_ge100min": 5,
+        "early_death_lt100min_excluded": 47,
+        "samples_with_furnace_run_id": 8,
+        "run77_terminal": "success",
+        "run77_wall_min": 330.6,
+        "run77_run_duration_ms": 19836000,
+        "logs_api_anonymous": "403 Must have admin rights (5 attempts registered fail-loud)",
+        "anonymous_api_gets": 18,
+        "mcp_faces_consumed": 6,
+        "self_set_judgement": 0
+      },
+      "verdict": "admitted",
+      "actor": "doc-obs-历史噪声",
+      "batch": "SETCI-RSI-OBS-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席观测环完成判定：噪声地板出自真实历史数据（runs API 77 炉全清单＋#65/#67/#76 落盘日志逐字解析＋#68/#69/#73/#77 jobs 分步面），observation samples 带 furnace run id 回写 noise.json（md5=690ac5e5a3a884677d8235dd30a5e675）且 doc-obs.md 落盘→观测环可收。非候选准入、非认证绿判、非 cand-002 判 keep/discard（对答案属波主；gate5 SELF-HIT/gate7 5/0 逐行读数因 logs 403 本席未直证，jobs 全步 success 仅旁证——零自设评判）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：纯观测席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（bank1 判例同形——检索-观测无评分对象）。tree_audit 不适用（零编译树面无新增）。net_diag/net_probe 不适用（全程网络零红；403 属权限面非网络红）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/doc-obs.md + D:/ComplexAnalysis/attn/_setci-rsi-20261216/noise.json (observation_wave)",
+  "exp_row": "EXP-20261216-0055 (exp_append batch=SETCI-RSI-OBS-001·ledger=D:/ComplexAnalysis/rocqwash/docs/exp-ledger.jsonl)",
+  "written_at": "2026-12-17T04:58+08:00"
+}

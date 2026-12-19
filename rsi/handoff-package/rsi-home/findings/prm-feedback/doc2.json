@@ -1,0 +1,53 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "doc2-安全并发N*实测席",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——CHARTER.md §依附PRM·反馈环 与 contract.json prm_dependency.feedback 之『PRM eight-field feedback』在本席可及仓内唯一逐字段定义（同 pin1 例件对表）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216/concurrency-nstar",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "doctor-concurrency-nstar-probe",
+      "pilot_n": 8,
+      "metrics": {
+        "shots_total": 8,
+        "shots_green": 6,
+        "shots_red_content": 2,
+        "shots_red_thermal": 0,
+        "k2_pass": 1,
+        "k4_pass": 1,
+        "n_star": 4,
+        "window_max_load_pct": 53,
+        "window_max_temp_c": 97.0,
+        "occupancy_cap_pct": 97,
+        "temp_line_c": 98,
+        "runtime_suspends_total": 0,
+        "polite_yields_before_rounds": 3,
+        "guard_wrap_calls": 8,
+        "bare_compile_calls": 0,
+        "vo_produced": 4,
+        "mcp_live_calls_ok": 9,
+        "mcp_live_calls_timeout": 2,
+        "mcp_non_applicable_registered": 3,
+        "exp_symptom_hits": 0,
+        "bound_shots_used": 8,
+        "bound_shots_max": 8
+      },
+      "verdict": "admitted",
+      "actor": "doc2-安全并发N*实测席",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席计量有据判定：n_star=4 实测成立（K=2/K=4 两轮 6 绿炮占用 ≤97% 帽全过·窗内 max load 53%·max temp 97C 未破 TL98=98 硬线·guard v3 正典形逐字包裹×8·零裸编译）。非候选准入、非波绿判（contract.json green_claim_law：四证只在 apply；本席零自设评判·依附 PRM 铁律）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属 oj1 收口席，本席只做 prm_ledger --read 只读活弹（rc0）未写校准账。prm_pack/prm_score/prm_route 不适用登记：CP①②④⑤ 链归 pack1/fcast1/oj1（WAVE-ORDER §2），doctor 计量 lane 无 pack spec 无被判行，空发即 rc2 usage，按三执行律·②登记不适用禁凑数。",
+  "typed_rejection_note": "mcp_live_calls_timeout=2＝net_probe 波前闸两发（默认参＋rounds=1）均 harness 30s 超时——NETRED 红如实登记，波前闸主责 net0 席，本席本地编译 lane 零网络依赖不受阻；mcp_non_applicable_registered=3＝prm_pack/prm_score/prm_route。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/noise.json",
+  "probe_log_face": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/noise.json n_star_probe_log（8 行全量炮账）",
+  "tree_audit_report": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/tree-audit-doc2.json",
+  "red_loud_register": [
+    "波令逐字探针 Definition probe_t := 1. 在 coqc 9.3.0 -noinit 下零编译（No interpretation for number \"1\"）——R1 双炮红，探针件卫生修复为 Definition probe_t := Set. 响亮登记，红炮计入 8/8 炮界",
+    "net_probe MCP 面两发 30s 超时（禁硬撞重发·NETRED 律）",
+    "idle 钳位实测 96-97C 贴住 97° 令线·距 TL98 硬线 1C 余量——终裁字段 thermal.temp_line_verdict 留 doc1，本席不越权"
+  ],
+  "exp_rows": ["EXP-20261216-0039"],
+  "written_at": "2026-12-17T00:05+08:00"
+}

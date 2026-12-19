@@ -1,0 +1,61 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "registry-int",
+  "leg": "new-class adjudication over inv119 E10-c/E11-c findings-only pre-registrations plus whole-sibling new-class candidate sweep; formal dated append to live errors/registry.json for real classes (case materialized + executable doctor signature), held verdicts stay in findings",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-001",
+  "base": "registry pre-append md5 d73f9a5633274fc121a4a8b0f22ac75f (4713B, re-measured 2026-12-19T04:53:42+08:00, identical across live home + handoff rsi-home + 4 sibling rsi-work copies); prereg source = _m2s317-inv119-prep-20261218/findings/rsi-doctor.md:20-21,96-97; case material = skirtprep born-leg logs and cand-skirt-201.json (snapshot timepoint 2026-12-19T04:53-04:56+08:00, siblings possibly in flight)",
+  "verdict": "E10-real-class-registered_E11-real-class-registered_4-forms-held-back",
+  "counts": {
+    "classes_registered": 2,
+    "classes_held_back": 4,
+    "registry_classes_after": 11,
+    "ids_after": "E1..E11 sequential, no renumber",
+    "pre_append_md5": "d73f9a5633274fc121a4a8b0f22ac75f",
+    "post_append_md5": "1d734062fed979f49beb5420d62783b6",
+    "post_append_bytes": 7373,
+    "append_only_prefix_proof_bytes": 4706,
+    "byte_prefix_proof": "reconstructed old bytes from new file (E9 status anchor cut) md5 = pre-append md5 exactly = True",
+    "parse_back_ok": true,
+    "case_evidence_files_verified": 7,
+    "verbatim_error_hits": "born-sk8.json 'illegal begin of vernac' x10 (b84 line25, b85-b88 line24); sk12 log 'Unable to locate library' + 'planb4_u4c3_freezewin_s2 (while searching for a .vos file).' line 33",
+    "duplicated_header_hits": "cwb_skirt_b84..b88 = 2 each, pool remainder 0-1 (report-cand201-pool-verify.json)",
+    "protected_face_writes_outside_authority": 0,
+    "existing_registry_rows_modified": 0,
+    "gh_api_calls": 0,
+    "compile_extract_attest_actions": 0
+  },
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_append", "usage_audit"],
+  "usage_audit": {"verdict": "CONSUMED", "faces_hit_count": 10, "red_rows": 0, "unknown_faces": 0, "stickiness": "p1-p4 all present", "scan": "findings/registry-int.md"},
+  "exp_ledger_id": "EXP-20261218-0119",
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "adjudication seat, no candidate claim of its own to pack (PRM five-point chain belongs to candidate/blind-judge/apply seats; class verdict rides the registry dated blocks, not a pack)", "substitute": "receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds fired by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no verdict x grade x confidence triple of this seat's own to route", "substitute": "same as above"},
+    {"face": "prm_ledger", "reason": "this seat's write face is errors/registry.json, not the PRM calibration ledger; no admission round of its own (wave still not-admitted via applygate rows)", "substitute": "admission bookkeeping stays with apply-seat prm_ledger appends"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed (adjudication objects are registry JSON and findings md; zero-CPU law)", "substitute": "per-home tree_audit receipts already on disk (e.g. _m2s317-inv119-prep-20261218/findings/treeaudit-stage119-r2.json)"},
+    {"face": "entry-skill three-reading selfcheck (mcp_server selftest / suite line / per-tool lines)", "reason": "zero-CPU seat law forbids CPU work beyond read/parse; not run, honestly registered (sibling seats same)", "substitute": "skill full text loaded via skills_get; live roster read via capability_index summary"}
+  ],
+  "cli_face_registrations": [
+    "python -I read-only parsing (registry md5 pre/post, JSON parse-back, classes/ids assertion, append-only byte-prefix proof via E9-status-anchor cut, ledger compact extraction, report-cand201-pool-verify.json key read) = CLI-face registered (parsing, not a rocqwash tool CLI live call)",
+    "grep/ls/cat/find/wc/md5sum = text and directory census (CLI-face registered); first-action glob '*rsi-work/findings/*.md' returned empty because sibling homes are _m2s317-*/rsi-work (one level deeper) - registered, deep scan done instead; gh api: zero calls"
+  ],
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: all three count=0 over the full 26-card exp_list index (absence confirmed per-card by the face itself; honest no-hit registration; no exp_get fired - nothing to read)",
+  "observations": [
+    "E10/E11 growth-law chain recorded: born-leg furnace reds materialized (rc=1/exit=1 logs) -> classification of record in cand-skirt-201.json (row2 missing-module / row1 content-syntax content-red; born-sk8.md:3 'E-class hits 0') -> formal registration by this seat under wave-order authority (WAVE-ORDER-INTEG-001 mission (1) 'E10-c/E11-c 审判后正式入册'); exp_card stays pending-link per registry convention (chain-to-exp-card belongs to doctor/main per contract memory_loop)",
+    "held back from registry: shard5 b49-b55 seven rc=1 reds with zero captured excerpts (born-sk5.rows.tsv has no excerpt column) = UNCLASSIFIED GAP-[SKIRTPREP]-17, fail-loud forbids classification without evidence (P2 re-fire with stderr tee first); five incomplete-leg pieces (no compile rows) are not injuries; W2 static grade-scale 128-row mismatch is annotation-face and already closed by relabel 128/128 mismatch=0 - no new class",
+    "ANCHOR CONSEQUENCE: live registry md5 changed d73f9a5633274fc121a4a8b0f22ac75f -> 1d734062fed979f49beb5420d62783b6; anchors refresh belongs to the wave owner (live anchors.json pins the old md5; next wave init gate will flag mismatch); handoff rsi-home/errors/registry.json and the 4 sibling rsi-work copies remain at the old md5 (snapshot discipline; handoff-v2 snapshot refresh is wave-owner mission (2))",
+    "gate blind-spot finding carried for E11 value: gate4ext passed 11/11 on shard 8 (born-sk8.md:40) while 5 pieces were compile-red - the header face the gates scan reads is not the face the compiler reads"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json (E10/E11 dated append, 9->11 classes, append-only)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/registry-int.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/registry-int.json"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/registry-int.json",
+    "count": 10
+  },
+  "updated": "2026-12-19"
+}

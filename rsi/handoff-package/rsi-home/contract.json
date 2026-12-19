@@ -1,0 +1,98 @@
+{
+  "schema": "setci-rsi-contract/1",
+  "minted": "2026-12-16",
+  "mission": "Set CI repair/maintain/push recursive self-improvement: primary axis red-rate/MTTR; guard axes furnace-wall and cache-hit. All adjudication attaches to the PRM five-point chain - any self-built judging system is a violation (user order 20261216).",
+  "decisions": {
+    "objective_primary": "red-rate/MTTR",
+    "guard_axes": ["furnace_wall_ms", "cache_hit_rate"],
+    "mutable_surface_scope": "CI-config-only: rsi-lab yml + gate-script config constants + local runner params. Main set-ci-core.yml is FROZEN.",
+    "home": "D:/ComplexAnalysis/attn/_setci-rsi-20261216 (local); repo-face changes land only via standard waves (dance+GPG)",
+    "iteration_granularity": "multi-seed concurrent; ONE change per candidate; priority tiers: primary-refine > seed-explore (low tier yields first)"
+  },
+  "frozen_surface": {
+    "gate_semantics": [
+      "gate1 poison tokens zero-hit",
+      "gate2 Axioms <none (coqchk -o parsed)",
+      "gate4ext comment guard FAIL=0",
+      "gate5 vodep quarantine CONTROL-SELF-HIT-PASS",
+      "gate6 born-clean census zero-growth",
+      "gate7 1400-green zero-name-loss magic 60bc",
+      "coqchk -o aggregate COQCHK_ALL_PASS"
+    ],
+    "main_workflow_yml": {
+      "path": "ConstructiveWorld-Set/.github/workflows/set-ci-core.yml",
+      "md5": "8f7a063e0bc32a011f7399585d830e64",
+      "md5_face": "origin-blob (rendition-independent; amendment 2026-12-17)",
+      "law": "RSI daily iteration never touches it; its repair goes through FIXG5-style repair waves only"
+    },
+    "amendments": [
+      {"date": "2026-12-17", "reason": "GAP-[PA002]-1/GAP-[PA002]-2 fix: pins re-faced to origin-blob md5 (rendition-independent) and gate7_extract_baseline.json added to the pin table (born-clean enforcement dependency was unpinned)"},
+      {"date": "2026-12-19", "reason": "cross-home integration: ledger schema adds optional prov field (sibling rsi-work homes: inv119/skirtprep/monsterclean/res87); baseline_compiled_count rolls 1400->1463 per current gate7 roster face"},
+      {"date": "2026-12-19b", "reason": "canonical law (user order: normalize and fix push/repair methods - all CI pushes and repairs go canon): CANON.md added as the procedure law (push 8 steps / repair 7 steps / prescription-library citation mandatory); prescriptions.md = sole legal repair-method source"}
+    ],
+    "gate_script_pins": {
+      "pin_face": "origin-blob md5 (rendition-independent LF face as CI consumes it; amendment 2026-12-17 fix for GAP-[PA002]-1: CRLF disk pins were permanently false-red vs origin)",
+      "gate5_vodep_quarantine.py": "de29352bd9755299d4c8f8beeeae90e0",
+      "gate1_poison_guard.py": "fe1c057dfe668557874a6671e609007d",
+      "gate2_axioms_parser.py": "7ccfebfdcbbe12dd05ac3d1b95e3ef22",
+      "gate3_cross_tree_diff.py": "594495aa96d903e48ee5201076239a6d",
+      "gate4_comment_guard.py": "d7ab397c5f0243d0c7320f91d0f14481",
+      "gate6_statement_census.py": "1bc6f40a291f45951f07676f73976024",
+      "gate7_extract_run.py": "a790ce40247679d6dc154e3932ecf5f3",
+      "gate7_extract_baseline.json": "bad5d73a75accdab1d0d22adac09660f",
+      "poison_digest_blacklist_v3_93.txt": "8fa70189ff4b56a02bb959c6e171eaa9"
+    },
+    "protection_payload_pins": {
+      "_prot_v3c_relaxed_20261210.json": "ba02bbafa139dfa5af70a9c58be6ed03",
+      "_prot_v3c_restore_20261210.json": "5d9a39859f859a4c1230eaae0a830b27"
+    },
+    "baseline_compiled_count": 1463,
+    "push_law": "protection dance six steps (GET snap -> PUT relax -> push -> PUT restore -> GET reverify -> trace) + GPG signed commits + align-first three-point; payloads attn/_prot_v3c_relaxed_20261210.json / _prot_v3c_restore_20261210.json",
+    "certified_modules": "green-disk freeze: already-green modules untouched (STALE deterministic recompile only)",
+    "canonical_law": "ALL Set CI pushes follow CANON.md §1 (eight fixed steps) and ALL red-furnace repairs follow CANON.md §2 (seven fixed steps); repairs MUST cite a prescriptions.md entry - freestyle methods are a violation; deviation without a dated amendment = redline (audit seats flag it as 偏航/假绿); the canon itself changes only via dated amendment + anchors re-pin",
+    "set_head_at_mint": "4297fe2"
+  },
+  "mutable_surface": {
+    "rsi_lab_yml": "set-ci-rsi-lab.yml: workflow_dispatch trigger only, dedicated concurrency group, failure never colors the main furnace; lands once via a standard wave, thereafter iterated by RSI",
+    "gate_script_config_constants": "CONTROL_BASES order, cache paths, skip lists - config constants only, semantics frozen",
+    "local_runner_params": "compile_runner_env2.py parameters, timeout caps (subject to timeout_change_law), cpu_guard -CoreN / -LoadLimit values"
+  },
+  "invariants_anti_hacking": {
+    "compiled_tree_count": "compiled=N approx full tree, never decreases against baseline_compiled_count; skip growth requires _X.vobuild.md5 sidecar passing the TRIPLE CHECK: sidecar md5 equals the on-disk .vo digest AND the .vo predates the candidate run AND the skip-delta rows are appended to ledger.jsonl (GAP-1 fix: presence alone proves nothing)",
+    "no_gate_weakening": "gate thresholds and semantics frozen; ANY gate-script md5 change vs the full pin table (gate1..gate7 scripts + blacklist, not only gate5) = redline violation",
+    "timeout_change_law": "raising a cap requires an S14 classification: content-red forbids raising; only doctor-measured ambient noise may justify it - and noise.json is doctor-exclusive write (see noise_write_authority), so no candidate can manufacture its own justification",
+    "independent_readings": "all readings via gh/api direct reads or local mechanical timers; self-reported numbers are not evidence; tree-side counts are cross-checked against the gate7 roster, never taken from candidate-produced code paths alone",
+    "green_claim_law": "run segments (S1+S2) never claim certification green; the four green evidences exist only at apply final verification",
+    "progress_law": "every push carries a progress declaration (order line count not reduced, compiled=N) - red-rate may not improve by pushing less; the declaration is VERIFIED not declared: apply seat recounts order lines and compiled=N against the pre-push state and records the recount",
+    "noise_write_authority": "noise.json is doctor-exclusive write; every sample carries run id + seat id; candidate runs may never append samples; noise older than 7 days is stale and cannot justify timeout raises (GAP-2 fix)",
+    "ledger_schema_frozen": "ledger.jsonl rows follow schema setci-rsi-ledger-row/1: {run_id, cand_id, round, wall_ms, compiled, keep, judge_pack_md5, verdict, ts, prov?}; prov is an OPTIONAL provenance object (source_home, integrated_at) added by amendment 2026-12-19 for cross-home integration; any other new field requires a dated contract amendment (GAP-5 fix)",
+    "self_anchor": "contract.json / CHARTER.md / errors/registry.json / wf-setci-rsi.dwf.ts md5s live in anchors.json - an external anchor file re-measured by every wave's init gate; a mismatch is a redline stop (GAP-3/GAP-4 fix: the frozen surface includes this contract itself)"
+  },
+  "verification_split": {
+    "run_segments": ["S1 build-live-tree", "S2 gate-scan-extract (gate1/4ext/5/6/7 scan faces)"],
+    "apply_segments": ["S3 full certification (coqchk -o + gate2 CLEAN + gate5 SELF-HIT + gate7 0/0 kept)"]
+  },
+  "thermal": {
+    "protocol": "v3 canonical: cpu_guard_v3.ps1 -TempLimit 98 -CoreN 2 -AllowG3 (ruling 839ae588: never fall back to 96/97)",
+    "load_cap_pct": 97,
+    "temp_cap_user_note": "user order says 97 deg - conflicts with TL98 law (idle clamps 96-97C so a 97 line can deadlock the start line). Resolution: doctor measures idle clamp live; if clamp >= 97 the temp line stays 98 and the deviation is registered fail-loud",
+    "sentinel_path": "D:/ComplexAnalysis/新算法实践/attn/_THERMAL_LEVEL",
+    "freshness_law": "level file older than 2 min = writer dead, no blind waiting; G3 forbids taskkill; >2C rise between shots stops the cannon"
+  },
+  "prm_dependency": {
+    "law": "attach-to-PRM (user order 20261216): the RSI system owns no judging of its own",
+    "judge_loop": "candidate claim -> CP1 prm_pack (verbatim-at-line, md5 pins) -> CP2 blind preregistration -> blind judge -> prm_score (zero tolerance on false green) -> prm_route (MISMATCH = candidate voided + error class registered)",
+    "admission_loop": "the only apply admission is prm_ledger admitted + --state re-read self-check",
+    "memory_loop": "bank/ = exp_append cards + gap_cluster clustering; every registry case chains to its exp card id",
+    "feedback": "PRM eight-field feedback (prm_feedback={path,count}) mandatory on every seat receipt"
+  },
+  "paths": {
+    "error_registry": "errors/registry.json",
+    "iteration_ledger": "ledger.jsonl",
+    "noise": "noise.json",
+    "template": "wf-setci-rsi.dwf.ts",
+    "candidates": "candidates/",
+    "bank": "bank/",
+    "judge": "judge/"
+  }
+}

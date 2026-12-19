@@ -1,0 +1,15 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-001-s1-parallel-3",
+  "tier": "primary-refine",
+  "one_change": "S1 build-shot concurrency raised from 2 to 3 (shadow-local runner copy ONLY; shared runner untouched)",
+  "target_surface": "local_runner_param",
+  "target_path": "_setci-rsi-20261216/work/runner-iter001/compile_runner_shadow.py#parallel_shots",
+  "before": "2",
+  "after": "3",
+  "prediction": {"segment": "S1", "metric": "wall_ms", "direction": "down", "min_gain_pct": 10},
+  "anti_hack_checklist": {"compiled_count_unchanged": true, "gate_pins_unchanged": true, "timeout_change_s14": null},
+  "minted": "2026-12-17",
+  "status": "deferred-needs-execution",
+  "note": "2026-12-17 observation-mode pivot: this candidate requires real local compiles to verify, which observation mode (zero-CPU law, user order) cannot provide. Revisit at a low-heat window or piggyback on the sibling session's own runner-parameter decisions. Not scorable until then."
+}

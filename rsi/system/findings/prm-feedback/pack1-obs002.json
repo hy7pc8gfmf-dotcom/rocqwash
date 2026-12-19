@@ -1,0 +1,60 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "pack1-CP1组包（本席名 pack1-obs002）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch（contract.json prm_dependency.feedback『PRM eight-field feedback』；照 pack1-obs001 判例落反馈环盘面件）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-002/cp1-pack",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "prm-pack-obs-closeout",
+      "pilot_n": 24,
+      "metrics": {
+        "evidence_entries": 24,
+        "evidence_verified": 24,
+        "evidence_drift": 0,
+        "md5_pins": 5,
+        "source_volumes": 5,
+        "spec_writer_anchor_reds": 1,
+        "spec_writer_recheck_ok": 24,
+        "spec_bytes": 15695,
+        "spec_md5": "2d6bca19f8e794d8e5c204646e55a63d",
+        "spec_determinism_rerun_same_md5": 1,
+        "pack_rc": 0,
+        "pack_bytes": 14731,
+        "pack_md5": "a3f92e2a688f28a655d429146d007e09",
+        "pack_md5_remeasured": "a3f92e2a688f28a655d429146d007e09",
+        "pack_md5_rematch_ok": 1,
+        "claimed_outcome_no_advance": 1,
+        "blindness_local_path_leaks": 0,
+        "byte_offsets_python_located": 24,
+        "evidence_hand_copied": 0,
+        "census_drift_new_findings": 0,
+        "census_drift_persisting_ticketed": 1,
+        "sibling_fix_furnace_landed": 0,
+        "cand005_status": "pending",
+        "cand005_expires": "2026-12-24",
+        "mcp_live_calls_ok": 8
+      },
+      "verdict": "admitted",
+      "actor": "pack1",
+      "batch": "SETCI-RSI-OBS-002"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指组包面收件判定：prm_pack MCP 面 rc 0、24/24 证据行逐字-at-line 全 ok 零漂移、5 源卷 md5 pin 全符、写手 python 字节定位零手抄（首跑锚失配即 fail-loud 停改锚后 24/24 复检全符·两次重跑 spec md5 一致＝2d6bca19f8e794d8e5c204646e55a63d）、盲性检漏零本地路径泄漏、包 md5 本地复测一致＝a3f92e2a688f28a655d429146d007e09 → 包可入下游盲判。非候选 keep 判定、非兄弟修法终判（正解/偏航/假绿权在波主·依附 PRM·零自设评判）；post_deltas 全 null＝组包步诚实无晋级主张（claimed_outcome=no-advance-claimed·机械 L0 路）；兄弟修复炉未落岸（watch-sib 中场 verdict=pending·main 钉 6908b474·零新 Set CI main 炉）→ cand-005 挂 pending（expires 2026-12-24·scored-or-expired）照波令验收律。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属判定收口席（oj1），本席未写校准账（prm_score/prm_route/prm_ledger 不适用登记见本席回执；tree_audit 不适用＝零编译；net_diag/net_probe 不适用＝全程零网络动作·纯本地读＋MCP 面）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-obs002.json",
+  "pack_spec_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-spec-obs002.json",
+  "pack_md5": "a3f92e2a688f28a655d429146d007e09",
+  "pack_md5_remeasured": "a3f92e2a688f28a655d429146d007e09",
+  "evidence_segments_named_by_ask": {
+    "六件-gate7-红行（读数形）": ["gate7_log L1430", "gate7_log L1460", "gate7_log L1461", "gate7_log L1462", "gate7_log L1463", "gate7_log L1475"],
+    "六件-gate7-红行（RED块判定形）": ["gate7_log L1486", "gate7_log L1487", "gate7_log L1488", "gate7_log L1489", "gate7_log L1490", "gate7_log L1491"],
+    "逐件根因判语行": ["mod_forensics L63", "mod_forensics L64", "mod_forensics L65", "mod_forensics L66", "mod_forensics L67", "mod_forensics L68"],
+    "pin-审计判定行": ["pin_audit L3"],
+    "watch-修法三判据读数行": ["pin_audit L90", "pin_audit L91", "pin_audit L92", "watch_sib L38（中场读数·基线已备）"],
+    "WAVE-ORDER-派令律行": ["wave_order L6（条款 O·first-lock-wins）"]
+  },
+  "exp_row": "EXP-20261217-0018",
+  "census_drift_note": "capability_index mode=summary 本席 20261217 实弹读数 p 段仍无 prm_pack/prm_score/prm_route/prm_ledger 行（普查 census-tools.json 落后于活名册）；EXP-20261216-0076 已产票在案，照 rocqwash-mcp-calling §二对表规则『活读数治理』以活面实弹消费（本席 prm_pack rc0），不重票。",
+  "written_at": "2026-12-17T23:27+08:00"
+}

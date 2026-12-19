@@ -1,0 +1,39 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "lit1-论文深读",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——同 bank1.json 仓内唯一逐字段定义（findings/prm-feedback/bank1.json fields_contract 节）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216/infrarsi-deep-read",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "literature-deep-read-infrarsi",
+      "pilot_n": 5,
+      "metrics": {
+        "deepread_chains_delivered": 5,
+        "five_stage_workflow_chain": 1,
+        "anti_reward_hacking_chain": 1,
+        "two_level_rsi_loop_chain": 1,
+        "censored_oom_chain": 1,
+        "netred_table_chain": 1,
+        "section_cited_claims": "全部条目带论文节号（§1-§8·Table 1-8·Appendix A）",
+        "fetch_attempts_total": 8,
+        "fetch_failures_registered": 4,
+        "fetch_successes": 4,
+        "html_bytes": 401556,
+        "html_md5": "54285d4ea1e05ef1972abab4d674bddf",
+        "readme_mirror_md5": "705b6215cdc70eafcd21fe0dd364d4c3",
+        "mcp_faces_consumed": 6,
+        "exp_list_symptom_strings": "RSI=0命中(absence confirmed)·thermal-guard=1·md5=1·全索引26卡",
+        "exp_ledger_row": "EXP-20261216-0041"
+      },
+      "verdict": "admitted",
+      "actor": "lit1-论文深读",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席深读-取件环完成判定：五件深读链（五步工作流/防reward-hacking/两级RSI环/OOM censored/NETRED 登记表）全部带论文节号落盘 bank/infrarsi-notes.md；8 次取件含 4 失败项如实登记（零静默）；引文指纹（HTML/README md5）实测在案。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属 oj1 收口席（prm_pack/prm_score/prm_route/prm_ledger 对 lit1 深读职责不适用：文献深读无评分与路由对象——不适用登记）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/bank/infrarsi-notes.md",
+  "exp_row": "EXP-20261216-0041",
+  "written_at": "2026-12-16T23:59+08:00"
+}

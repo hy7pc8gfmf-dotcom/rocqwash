@@ -1,0 +1,111 @@
+{
+  "schema": "setci-rsi-pin-audit/1",
+  "batch": "SETCI-RSI-OBS-002",
+  "seat": "pin-audit",
+  "written_at": "2026-12-17T23:13:25+08:00",
+  "verdict_line": "PIN-AUDIT-002-VERDICT: pin-table 4/8 MATCH + 5 rendition-mismatch (all LF-STRIP-MATCH = zero content delta) | origin gates zero-touch since mint-head 4297fe2 | sibling zero gate-touch | criteria baseline recorded for watch-sib",
+  "first_action": {
+    "ask_verbatim": "gh api repos/hy7pc8gfmf-dotcom/ConstructiveWorld-Set/commits?per_page=5 --jq '.[] | .sha[0:7]+\" \"+.commit.message' | head -8",
+    "as_run_result": "gh: command not found (command -v gh zero output; Program Files/scoop/choco/winget Links all zero hits; log-forensics-002.md L108 same-shape precedent)",
+    "substitute_form": "curl -s https://api.github.com/repos/hy7pc8gfmf-dotcom/ConstructiveWorld-Set/commits?per_page=5 -> python -I parse (same jq shape: sha[0:7]+' '+commit.message)",
+    "cli_face_registered": true,
+    "output_first_lines": [
+      "6908b47 Supply the Id carrier to the leaf events family via the closure kit require edge",
+      "455d5b3 staging(clean12): add 11 cleaned statement modules for staged PR review",
+      "8af5c2f land rs_weighted recast and consumer plumbing per prescription",
+      "5593717 union landing",
+      "1f4399e Land balance-certificate leaf cp89c_s6_leaf_fseg_upper_data with registration rows"
+    ]
+  },
+  "origin_main_head": {
+    "sha": "6908b474ab87f7ad2b337a7ff0fac2fc4225d4ba",
+    "source": "GET /branches/main",
+    "equals_redrun_head": true,
+    "redrun": {"run_id": 50003738686, "run_number": 81, "conclusion": "failure", "cross_evidence": "log-forensics-002.md step2 L3 + runs API + branches API three-face一致"}
+  },
+  "ask_vs_contract_enumeration": {
+    "ask_eight": ["gate7_extract_run.py", "gate7_extract_baseline.json", "gate5", "gate1", "gate2", "gate4", "gate6", "黑名单"],
+    "contract_eight": ["gate1_poison_guard.py", "gate2_axioms_parser.py", "gate3_cross_tree_diff.py", "gate4_comment_guard.py", "gate5_vodep_quarantine.py", "gate6_statement_census.py", "gate7_extract_run.py", "poison_digest_blacklist_v3_93.txt"],
+    "delta": "工单括注含 gate7_extract_baseline.json 不含 gate3；契约实表相反",
+    "disposition": "两表并测共 10 文件（9 独有 + yml）；出入如实登记不代裁"
+  },
+  "measurements": [
+    {"file": "scripts/gates/gate7_extract_run.py", "contract_pin": "21a57dd117bd41c4ad671d70debe10ec", "origin_blob_md5": "a790ce40247679d6dc154e3932ecf5f3", "disk_md5": "21a57dd117bd41c4ad671d70debe10ec", "disk_eol": "CRLF", "lf_strip_match": true, "verdict": "MISMATCH_RENDITION", "last_touch": {"sha": "2c27314", "date": "2026-12-09T00:16:19Z", "msg": "fix(gate7): harden the per-module loop -- one crashed extraction"}, "contents_size": 20697, "contents_blob_sha10": "b66779e89c"},
+    {"file": "scripts/gates/gate7_extract_baseline.json", "contract_pin": null, "origin_blob_md5": "bad5d73a75accdab1d0d22adac09660f", "disk_md5": "bad5d73a75accdab1d0d22adac09660f", "disk_eol": "LF", "lf_strip_match": true, "verdict": "NO_PIN_BASELINE_RECORDED", "last_touch": null, "last_touch_note": "commits?path 未消费（预算登记），blob 基准值已录", "contents_size": 103853, "contents_blob_sha10": "c52ccdc13d"},
+    {"file": "scripts/gates/gate5_vodep_quarantine.py", "contract_pin": "de29352bd9755299d4c8f8beeeae90e0", "origin_blob_md5": "de29352bd9755299d4c8f8beeeae90e0", "disk_md5": "de29352bd9755299d4c8f8beeeae90e0", "disk_eol": "LF", "lf_strip_match": true, "verdict": "MATCH", "last_touch": {"sha": "4297fe2", "date": "2026-12-16T14:02:00Z", "msg": "fix(gate5): resolve the control file through the active 9.3 library root"}, "contents_size": 20813, "contents_blob_sha10": "580bd9d05c"},
+    {"file": "scripts/gates/gate1_poison_guard.py", "contract_pin": "1a3f6e087b03da2f491c59f07525608b", "origin_blob_md5": "fe1c057dfe668557874a6671e609007d", "disk_md5": "1a3f6e087b03da2f491c59f07525608b", "disk_eol": "CRLF", "lf_strip_match": true, "verdict": "MISMATCH_RENDITION", "last_touch": {"sha": "c4bbacc", "date": "2026-09-26T20:01:40Z", "msg": "R130: gate1/gate3 shell-token ablation form (zero-whitelist)"}, "contents_size": 9358, "contents_blob_sha10": "4cafd78fe2"},
+    {"file": "scripts/gates/gate2_axioms_parser.py", "contract_pin": "7ccfebfdcbbe12dd05ac3d1b95e3ef22", "origin_blob_md5": "7ccfebfdcbbe12dd05ac3d1b95e3ef22", "disk_md5": "7ccfebfdcbbe12dd05ac3d1b95e3ef22", "disk_eol": "LF", "lf_strip_match": true, "verdict": "MATCH", "last_touch": {"sha": "88c7837", "date": "2026-12-12T00:51:41Z", "msg": "fix(gate2): calibrated std-surface exemption for -norec lane"}, "contents_size": 9512, "contents_blob_sha10": "c9f61841ab"},
+    {"file": "scripts/gates/gate4_comment_guard.py", "contract_pin": "1848f9f05767a3a5b4cb921357e33227", "origin_blob_md5": "d7ab397c5f0243d0c7320f91d0f14481", "disk_md5": "1848f9f05767a3a5b4cb921357e33227", "disk_eol": "CRLF", "lf_strip_match": true, "verdict": "MISMATCH_RENDITION", "last_touch": {"sha": "c6fa160", "date": "2026-10-25T04:51:48Z", "msg": "gate4: recognize the English five-field header labels"}, "contents_size": 39989, "contents_blob_sha10": "e68a7ed873"},
+    {"file": "scripts/gates/gate6_statement_census.py", "contract_pin": "1bc6f40a291f45951f07676f73976024", "origin_blob_md5": "1bc6f40a291f45951f07676f73976024", "disk_md5": "1bc6f40a291f45951f07676f73976024", "disk_eol": "LF", "lf_strip_match": true, "verdict": "MATCH", "last_touch": {"sha": "ea9f300", "date": "2026-10-26T11:11:43Z", "msg": "enforce(ci): Path A teeth -- gate6 census + gate7 extraction"}, "contents_size": 9343, "contents_blob_sha10": "5ae7b0659a"},
+    {"file": "scripts/gates/gate3_cross_tree_diff.py", "contract_pin": "66c0297062e4fd7506f1f6960d129ec7", "origin_blob_md5": "594495aa96d903e48ee5201076239a6d", "disk_md5": "66c0297062e4fd7506f1f6960d129ec7", "disk_eol": "CRLF", "lf_strip_match": true, "verdict": "MISMATCH_RENDITION", "last_touch": {"sha": "c4bbacc", "date": "2026-09-26T20:01:40Z", "msg": "R130: gate1/gate3 shell-token ablation form (zero-whitelist)"}, "contents_size": 11083, "contents_blob_sha10": "0c534899b0"},
+    {"file": "scripts/gates/poison_digest_blacklist_v3_93.txt", "contract_pin": "8fa70189ff4b56a02bb959c6e171eaa9", "origin_blob_md5": "8fa70189ff4b56a02bb959c6e171eaa9", "disk_md5": "8fa70189ff4b56a02bb959c6e171eaa9", "disk_eol": "LF", "lf_strip_match": true, "verdict": "MATCH", "last_touch": {"sha": "5d72961", "date": "2026-11-02T11:54:44Z", "msg": "ci: land coqchk form-A script (env-injectable COQCHK, byte-i"}, "contents_size": 4746, "contents_blob_sha10": "7ccdd17065"},
+    {"file": ".github/workflows/set-ci-core.yml", "contract_pin": "0de98f10e67486b1820c4527adba8ff8", "pin_source": "contract.json frozen_surface.main_workflow_yml", "origin_blob_md5": "8f7a063e0bc32a011f7399585d830e64", "disk_md5": "0de98f10e67486b1820c4527adba8ff8", "disk_eol": "CRLF", "lf_strip_match": true, "verdict": "MISMATCH_RENDITION", "last_touch": {"sha": "4297fe2", "date": "2026-12-16T14:02:00Z", "msg": "fix(gate5): resolve the control file through the active 9.3 library root (= mint head itself)"}, "contents_size": 54927, "contents_blob_sha10": "a484130fbf"}
+  ],
+  "root_cause": {
+    "verdict": "五 mismatch 全为行尾 rendition 差：盘面 CRLF vs origin blob LF；CRLF→LF 归一后 md5 与 origin blob md5 精确相等（10/10 LF-STRIP-MATCH）",
+    "triple_evidence": [
+      "LF-STRIP-MATCH 十件全中（本席 python -I 实测盘面字节 replace(b'\\r\\n',b'\\n') 后 md5）",
+      "本地 HEAD 3126162 提交 blob 五件 md5 = origin blob md5（git show 逐件实测）",
+      ".gitattributes text=auto（check-in 归一）+ core.autocrlf=false + ls-files -v 全 H（无 skip-worktree 位）→ status clean 与盘面 md5 分叉的机制解释"
+    ],
+    "not_gate_tampering": true,
+    "not_mint_wrong_source": "勘误 GAP-[MF002]-1：mint 钉的就是本仓盘面字节（十件盘面 md5 全等契约 pin 本席验证），根因为 rendition 面非源面；其 origin 侧实测 a790ce40 与本席互证一致",
+    "consequence": "按现契约 pin 执行 gate md5 对表将永久假红（五件永不 MATCH）；watch-sib 红旗判据必须以本 measurements[].origin_blob_md5 为基准面"
+  },
+  "landing_window": {
+    "redrun": {"run_id": 50003738686, "run_number": 81, "head": "6908b474"},
+    "after_redrun_commits": 0,
+    "note": "HEAD = redrun head = origin/main 现势：兄弟修复炉未落岸",
+    "before_redrun_10": [
+      {"sha": "455d5b3", "date": "2026-12-16T18:38:52Z", "author": "Live", "msg": "staging(clean12): add 11 cleaned statement modules for staged PR review"},
+      {"sha": "8af5c2f", "date": "2026-12-17T02:12:45Z", "author": "Live", "msg": "land rs_weighted recast and consumer plumbing per prescription"},
+      {"sha": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "msg": "union landing"},
+      {"sha": "1f4399e", "date": "2026-12-16T06:05:57Z", "author": "wangxiaoxue", "msg": "Land balance-certificate leaf cp89c_s6_leaf_fseg_upper_data with registration rows"},
+      {"sha": "4297fe2", "date": "2026-12-16T14:02:00Z", "author": "wangxiaoxue", "msg": "fix(gate5): resolve the control file through the active 9.3 library root"},
+      {"sha": "e508a6e", "date": "2026-12-15T16:12:36Z", "author": "wangxiaoxue", "msg": "Land five certified wall strip and lcm kit modules with registration rows"},
+      {"sha": "0914145", "date": "2026-12-13T03:59:37Z", "author": "wangxiaoxue", "msg": "fix(gate4): purge ISO date stamps from C0_EquidistNormal tra"},
+      {"sha": "5e985ab", "date": "2026-12-13T03:50:40Z", "author": "wangxiaoxue", "msg": "fix(ci): complete the C0_Shadow landing closure -- Qle_QleS"},
+      {"sha": "9d3535c", "date": "2026-12-13T02:54:17Z", "author": "wangxiaoxue", "msg": "fix(ci): land the missing dependency closure for 6842d85 + b"},
+      {"sha": "6842d85", "date": "2026-12-12T10:05:42Z", "author": "wangxiaoxue", "msg": "land: 21 normalized modules (NORM21-20261212 semantic-zero c)"}
+    ],
+    "order_note": "API 默认日期序非拓扑序；4297fe2→6908b47 五 commit 落岸批与 log-forensics compare API total_commits=5 互证",
+    "gate_files_touched_by_landing_commits": "零（八闸+yml 末改链全部 pre-redrun）"
+  },
+  "six_items_attribution": [
+    {"file": "ConstructiveWorld_Live/cwb_rs_balanced.v", "landed_by": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "touch_history": "2 commits: born 5593717 + modified 8af5c2f (rs_weighted recast consumer plumbing)", "deletions": 0},
+    {"file": "ConstructiveWorld_Live/leaf_splits_a.v", "landed_by": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "touch_history": "1 commit (born only)", "deletions": 0},
+    {"file": "ConstructiveWorld_Live/leaf_splits_b.v", "landed_by": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "touch_history": "1 commit (born only)", "deletions": 0},
+    {"file": "ConstructiveWorld_Live/leaf_splits_c.v", "landed_by": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "touch_history": "1 commit (born only)", "deletions": 0},
+    {"file": "ConstructiveWorld_Live/leaf_splits_d.v", "landed_by": "5593717", "date": "2026-12-16T04:11:14Z", "author": "wangxiaoxue", "touch_history": "1 commit (born only)", "deletions": 0},
+    {"file": "ConstructiveWorld_Live/R1_ProperWitnessBijection_draft.v", "landed_by": "455d5b3", "date": "2026-12-16T18:38:52Z", "author": "Live", "touch_history": "1 commit (born only)", "deletions": 0}
+  ],
+  "audit_three_criteria": {
+    "c1_gate_pin_redline": {"reading": "pin-table 4/8 MATCH + 5 rendition-mismatch (zero content delta) + yml same-shape; origin gates zero-touch since mint-head", "sibling_gate_touch": false, "baseline_for_watch_sib": "measurements[].origin_blob_md5", "caveat": "禁对契约 CRLF pin 直接判红旗（判据①本体失真）"},
+    "c2_deletion_registered": {"reading": "六件 1~2 commits/件·零删除提交·零零件消失", "verdict": "PASS"},
+    "c3_no_roster_manipulation": {"reading": "窗内 registry 触碰均在落岸 commit 自述（5593717 union 6+51 dupes none；1f4399e tail append no reorder）+ gate6 census blob=pin MATCH", "full_reconciliation": "not-covered（order.txt/_CoqProject 行级对账超本席 scope·registry_audit 面未消费·如实登记）"}
+  },
+  "gaps": [
+    {"id": "GAP-[PA002]-1", "title": "契约 pin 表五件+yml 钉在 CRLF 盘面 rendition 上·对 origin blob 恒假红", "fix_suggestion": "以 measurements[].origin_blob_md5 重钉，或 pin 检查执行处加 CRLF 归一对表条款；本席不代改，交波主裁定", "errata": "GAP-[MF002]-1 判语『mint 时钉错源（或钉自他树）』勘误为 rendition 面根因"},
+    {"id": "GAP-[PA002]-2", "title": "gate7_extract_baseline.json 契约无 pin（gate7 红判以 baseline 对账·换基线洗红无 pin 检查拦截）", "fix_suggestion": "纳 pin；本席基准值 bad5d73a75accdab1d0d22adac09660f"},
+    {"id": "GAP-[PA002]-3", "title": "本地仓 checkout 停未推双胞胎 3126162（=455d5b3 同信息 twin·merge-base 4297fe2·diff=11 .v 纯新增闸面零触碰）", "fix_suggestion": "数据登记；后续席以本地仓为源面须先核 HEAD 状态"}
+  ],
+  "mcp_consumption_register": [
+    {"face": "mcp__rocqwash__skills_get", "calls": 2, "purpose": "第零步① rocqwash-mcp-calling + rocqwash-net-ops 全文"},
+    {"face": "mcp__rocqwash__capability_index", "calls": 1, "purpose": "mode=summary 活名册"},
+    {"face": "mcp__rocqwash__exp_list", "calls": 1, "purpose": "第零步② 全索引 26 卡症状串扫描（零命中·如实登记）"},
+    {"face": "mcp__rocqwash__exp_append", "calls": 2, "purpose": "黏性环本席记账行 + GAP-[PA002]-1/2/3 缺口票行 (batch=SETCI-RSI-OBS-002)"}
+  ],
+  "non_applicable_register": [
+    {"face": "prm_pack", "reason": "CP1 组包属 pack1 席；本席无候选主张，判定行以逐字-at-line 形供 pack1 消费"},
+    {"face": "prm_score / prm_route", "reason": "盲判链属 fcast1/oj1；本席自评=自设评判违依附 PRM 铁律 (user order 20261216)"},
+    {"face": "prm_ledger --append", "reason": "准入环 append 属 oj1 收口席"},
+    {"face": "tree_audit", "reason": "零编译席；gates 树 mint 波 pin1 已实测 (data/tree-audit-gates.json)"},
+    {"face": "net_probe / net_diag", "reason": "波前闸 net0 承载；本席 API 直读 29 连 200 零网络红无红可诊"}
+  ],
+  "cli_face_registry": {"gh": 0, "gh_note": "command not found·常位全零命中", "curl_anonymous_get": 29, "python_I_parse_md5": "API JSON 解析 + contents base64 解码 md5 + CRLF 归一实验", "git_local_readonly": "8 条读命令（rev-parse/status/diff/ls-files -v/show/branch -vv/merge-base/log）零写零网络"},
+  "evidence_dir": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/work/pin-audit-002-api/ (29 files)",
+  "report_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/pin-audit-002.md",
+  "cross_evidence": ["log-forensics-002.md", "mod-forensics-002.md", "data/pins-live.json", "contract.json frozen_surface"],
+  "exp_rows": ["EXP-20261217-0015", "EXP-20261217-0016"],
+  "prm_feedback": {"path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/pin-audit-002.json", "count": 1}
+}
