@@ -99,7 +99,7 @@ def move(repo, token, ci_workflow):
         status, resp = _api(repo, "git/refs", token, method="POST",
                             body={"ref": "refs/{0}".format(STABLE_REF), "sha": sha})
     else:
-        status, resp = _api(repo, "git/refs/{0}".format(STABLE_REF), token, method="PATCH",
+        status, resp = _api(repo, "git/{0}".format(STABLE_REF), token, method="PATCH",
                             body={"sha": sha, "force": True})
     if status not in (200, 201):
         the_plan["action"] = "refused"
