@@ -1,0 +1,72 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-002",
+  "seat": "remint-外发包v3",
+  "leg": "handoff-package revision (ask named package v3; on-disk README was already v4 from the CANON-001 wave, so the version chain continued honestly to v5, v3 not fabricated, v4 preserved verbatim): snapshot rebuild from live home + anchor byte assertions + README revision block + QUICKSTART status header from anonymous-API reads + MANIFEST full recompute + this report",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-002",
+  "base": "package before this seat: README-HANDOFF.md v4 819a470fe0cc2a822a3cda9410d3c4a3 / MANIFEST v4 (175 files) / rsi-home snapshot 172 files at live-home state 16:2x; live home at refresh: anchors.json 891bc480420adc9cb74b0485bd9238c9 (8 pins, amendments through 2026-12-19f, re-anchored by the wave owner DURING this seat's session window - 7-pin drift state observed at first read, 8-pin green state at measure), ledger.jsonl da3c1a1dc2d8ecae919e978306566bf7 26 rows, noise.json acc1dac590269d52e1c85b0dd14925dd, errors/registry.json 494af4e9f06acc25f916ebeb4881dd0f",
+  "verdict": "package-v5-landed-snapshot-191-files-tree-equality-PASS-anchors-8of8-PASS-INTEG002-faces-in-package",
+  "counts": {
+    "snapshot_files": 191,
+    "manifest_files_listed": 194,
+    "anchor_assertions_pass": 8,
+    "anchor_assertions_total": 8,
+    "snapshot_vs_v4_added": 19,
+    "snapshot_vs_v4_removed": 0,
+    "snapshot_vs_v4_changed": 4,
+    "tree_md5_mismatches": 0,
+    "live_home_protected_faces_written": 0,
+    "findings_new_files": 2,
+    "first_action_verbatim": "SyntaxError (ask's own command text lacks comprehension parentheses; corrected rerun registered separately, count 191)"
+  },
+  "mcp_faces_consumed": [
+    "mcp__rocqwash__skills_get (rocqwash-mcp-calling full text, step-zero gate 1)",
+    "mcp__rocqwash__capability_index (mode=summary live roster, step-zero gate 1)",
+    "mcp__rocqwash__exp_list (full 26-row index, symptom strings 回流整合/cross-home/分家 zero hits, honest no-hit registration)",
+    "mcp__rocqwash__prm_ledger (--state --domain SETCI-RSI-INTEG-002, exit 9 typed: no rounds recorded, sixth same-reading seat of this wave)",
+    "mcp__rocqwash__exp_append (batch=SETCI-RSI-INTEG-002, actor=remint-外发包v3, dedup_tag miss then normal append, id=EXP-20261219-0045, rc=0)"
+  ],
+  "exp_ledger_id": "EXP-20261219-0045",
+  "prm_independent_read": {
+    "face": "mcp__rocqwash__prm_ledger --state --domain SETCI-RSI-INTEG-002",
+    "result": "exit 9, no rounds recorded for the domain at 2026-12-19 evening (typed data: INTEG-002 has no admission round; push-rsi domain admitted verdict cited from survey/cand-int seats' reads, not re-read)",
+    "not_applicable_reason": "this seat's write-authority face is the handoff package, not the calibration ledger; no admission loop of its own"
+  },
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "revision seat, no candidate claim to pack; PRM five-point chain belongs to candidate/judge/apply seats"},
+    {"face": "prm_score", "reason": "no blind-judged rows of this seat to score"},
+    {"face": "prm_route", "reason": "no verdict x grade x confidence triple produced by this seat"},
+    {"face": "prm_ledger --append", "reason": "write-authority face is the handoff package, not the calibration ledger; read face already exercised (exit 9 typed)"},
+    {"face": "tree_audit", "reason": "zero .v/.lean tree faces consumed (snapshot objects are md/json/jsonl/yml/doc faces; zero-CPU law); substitute form: sibling receipts on disk, e.g. _setci-uploadfix rsi-work/data/tree_audit-rsiwork-uploadfix-doctor.json exit 0"},
+    {"face": "usage_audit (sticky consumption verification)", "reason": "outside this ask's named five-face list; not run, honestly registered, not claimed as verified"}
+  ],
+  "cli_face_registrations": [
+    "python -I read-only parsing (anchors/ledger/noise/registry, whole-tree md5 census, anchor assertions) = parsing action, not a rocqwash tool CLI live call",
+    "python -I shutil rmtree+copytree snapshot rebuild + MANIFEST generation = package write face (ask-named write area)",
+    "curl anonymous GET api.github.com x3 (runs list per_page=15, branches/main, run 50466953645 jobs) = gh absent on this machine (command -v gh empty; doc-int-002 cmd /c where gh precedent), read-only, all HTTP 200",
+    "ls/head/tail/wc/grep directory and text census"
+  ],
+  "exp_search_result": "exp_list full 26-row index read against 回流整合/cross-home/分家: zero hits (honest no-hit registration; fifth consecutive seat registering no-hit this wave chain)",
+  "observations": [
+    "ask vs reality, registered fail-loud, two items: (1) the ask's verbatim first-action python one-liner is a SyntaxError as written (list comprehension missing parentheses around target); run verbatim as ordered, error recorded, corrected equivalent rerun clearly labeled separately (191), no fabricated count; (2) the ask's 'six anchor files'/'README v3' frame predates the v4 landing - live reading governs: 8 anchors measured, version chain continued v4->v5 with v3 never fabricated and v4 preserved byte-for-byte",
+    "live home is hot: anchors.json changed from 7 pins (registry drift state, first read at seat start) to 8 pins all-green (wave-owner amendments 2026-12-19d/e/f) between this seat's two reads; snapshot taken 17:16:38 from the re-anchored current state; snapshot-time discipline honestly registered",
+    "bridge verified at current time: 6684d20 two-fail-one-green holds (50459831085 + 50459831960 startup-death ghost furnaces + 50459945154 self-heal green); d9c39f1 green face reads wider than the ask's 'two green' - 50432869648 Set CI (main) #88 is a real furnace success plus three maintenance-family greens; reported as data",
+    "head has moved past 6684d20: 4e6900c paired startup-death (new form, observation only) -> 25f6d8c #92 cancelled -> cd47eac #93 in_progress; post-dupfix furnace #91 e7e6c9a now completed failure at step8 Build Live tree + step17 gate2 axioms sentinel (step-level jobs API read by this seat) - content-side red, adjudication rights belong to watch/wave-owner seats; QUICKSTART v5 header points new reds at CANON section 2",
+    "all v4-block wave-owner action items (registry re-anchor, prescriptions 8th anchor) are now closed by amendments 2026-12-19d/e/f; this wave has zero known anchor drift (8/8 PASS), unlike v4 which inherited one"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/rsi-home (rebuilt snapshot, 191 files, whole-tree md5 equality PASS)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/README-HANDOFF.md (v5 top block; v4/v2 blocks and provenance sections preserved verbatim)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/QUICKSTART-CI推送席.md (v5 status header; v4 canon line annotated, v2 header kept as case archive)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/MANIFEST.md (v5 recompute, 194 files listed)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/remint-002.md (this wave's changelog)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/remint-外发包v3.json (this file)"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/remint-外发包v3.json",
+    "count": 5,
+    "count_basis": "5 distinct MCP faces consumed in 5 calls (skills_get, capability_index, exp_list, prm_ledger, exp_append) - INTEG-002 receipt convention"
+  },
+  "updated": "2026-12-19"
+}

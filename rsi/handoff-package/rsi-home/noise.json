@@ -1,0 +1,976 @@
+{
+  "schema": "setci-rsi-noise/1",
+  "status": "awaiting-doctor",
+  "note": "doctor seat fills this file; fields stay null until measured. Append-only probe_log; corrections carry dated blocks.",
+  "segments": {
+    "S1_build": {
+      "baseline_ms": null,
+      "samples_ms": []
+    },
+    "S2_scan": {
+      "baseline_ms": null,
+      "samples_ms": []
+    },
+    "S3_certify": {
+      "baseline_ms": null,
+      "samples_ms": [],
+      "note": "measured only at apply final verification"
+    }
+  },
+  "n_star": 4,
+  "n_star_probe_log": [
+    {
+      "round": "r1-prescribed-content",
+      "k": 2,
+      "shot": 1,
+      "probe": "work/probe1.v",
+      "content": "Definition probe_t := 1. (wave-order verbatim first action)",
+      "exit": 1,
+      "wall_ms": 4179,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 26,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 43,
+      "window_max_temp_c": 97.0,
+      "k_pass": false,
+      "note": "RED loud: coqc 9.3.0 -noinit has no numeral interpretation (Error: No interpretation for number \"1\".) - content defect registered, not a concurrency failure; budget 2/8"
+    },
+    {
+      "round": "r1-prescribed-content",
+      "k": 2,
+      "shot": 2,
+      "probe": "work/probe2.v",
+      "content": "Definition probe_t := 1. (wave-order verbatim first action)",
+      "exit": 1,
+      "wall_ms": 4147,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 27,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 43,
+      "window_max_temp_c": 97.0,
+      "k_pass": false,
+      "note": "RED loud same defect; budget 2/8; guard chain live-verified (AllowG3 bypass logged, core-2 pin, pre-gate OK, exit passthrough)"
+    },
+    {
+      "round": "r2-k2",
+      "k": 2,
+      "shot": 1,
+      "probe": "work/probe1.v",
+      "content": "Definition probe_t := Set. (kernel-only fix, registered)",
+      "exit": 0,
+      "wall_ms": 4062,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 17,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 46,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe1.vo 591B; polite yield G3/high 3s before round"
+    },
+    {
+      "round": "r2-k2",
+      "k": 2,
+      "shot": 2,
+      "probe": "work/probe2.v",
+      "content": "Definition probe_t := Set. (kernel-only fix, registered)",
+      "exit": 0,
+      "wall_ms": 4133,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 16,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 46,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe2.vo 591B"
+    },
+    {
+      "round": "r3-k4",
+      "k": 4,
+      "shot": 1,
+      "probe": "work/probe1.v",
+      "content": "Definition probe_t := Set.",
+      "exit": 0,
+      "wall_ms": 4783,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 17,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 53,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe1.vo 591B; polite yield G3/high 3s before round"
+    },
+    {
+      "round": "r3-k4",
+      "k": 4,
+      "shot": 2,
+      "probe": "work/probe2.v",
+      "content": "Definition probe_t := Set.",
+      "exit": 0,
+      "wall_ms": 4641,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 16,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 53,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe2.vo 591B"
+    },
+    {
+      "round": "r3-k4",
+      "k": 4,
+      "shot": 3,
+      "probe": "work/probe3.v",
+      "content": "Definition probe_t := Set.",
+      "exit": 0,
+      "wall_ms": 4735,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 17,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 53,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe3.vo 591B"
+    },
+    {
+      "round": "r3-k4",
+      "k": 4,
+      "shot": 4,
+      "probe": "work/probe4.v",
+      "content": "Definition probe_t := Set.",
+      "exit": 0,
+      "wall_ms": 4637,
+      "gear_at_fire": "G3",
+      "gear_stale": false,
+      "pregate_load_pct": 16,
+      "pregate_temp_c": 97.0,
+      "runtime_suspends": 0,
+      "window_max_load_pct": 53,
+      "window_max_temp_c": 97.0,
+      "k_pass": true,
+      "note": "probe4.vo 591B"
+    }
+  ],
+  "noise_floor_pct": 74.1,
+  "thermal": {
+    "sentinel_path": "D:/ComplexAnalysis/新算法实践/attn/_THERMAL_LEVEL",
+    "idle_clamp_c": 97,
+    "temp_line_verdict": 98,
+    "deviation_note": "doc1 实测裁决 2026-12-16 23:44-23:45：idle 静置 3 读·间隔 20s·全数 G3 97C（win32-perf·哨兵钟 23:44:33/53·23:45:13·三读 age≈5.2-5.5s 写手鲜活；另 23:42:22 单读 96C——96↔97 系 1K 粒度闪变，哨兵手册 §五坑9·§七 idle 钳位台面 95-97C）→ 钳位 97C ≥ 97 触发 contract.json:54 规则：温度线取 98（TL98 律·839ae588 终裁禁回退 96/97），用户令 97° 之偏差于此 fail-loud 登记：97° 线与钳位台面相切＝「等降温」永假风险（run #32 96C 干磨同形，哨兵手册 §七）。实测件 work/doc1-idle-clamp.json·全录 findings/doc1.md。附环境态 fail-loud：_THERMAL_HARDFAULT 在挂（旗文 2026-12-16 20:49:05 G3持续120min 散热硬件退化·建议关机保养）→ G3 为持续真实档位非保守回退，波主与 doc2 容量探针须知情（guard 正典 -AllowG3 越闸·G3 禁 taskkill）。"
+  },
+  "n_star_note": "n_star=4 = max passing K within the bounded <=8-shot budget (shots 8/8 spent: 2 red prescribed-content + 2 green K=2 + 4 green K=4). Pass rule per wave-order: window occupancy <=97% cap AND temperature not breaching the TL98 line (98C). K=2 window max load 46% / max temp 97C; K=4 window max load 53% / max temp 97C. K=8 untested (bound), so 4 is a measured safe floor, not an untested upper bound. Measured by doc2 2026-12-16 23:45-23:48 +08:00; all compiles guard-wrapped cpu_guard_v3.ps1 -TempLimit 98 -CoreN 2 -AllowG3; gear at fire G3 fresh; thermal_client -Polite -Priority high yielded before every round.",
+  "noise_floor_definition": "doc-obs-历史噪声 2026-12-17 实测定案（SETCI-RSI-OBS-001·纯解析零编译）：噪声地板 pct＝可重复计数面波间离散（同树代内 CV=0.0%·见 counts face）＋墙钟波间极差比均值（现行炉形 #65-#77 同拓扑全烧波 n=8·completed 且 wall>=100min·r/m=74.1%）。子地板如实并列：success-only r/m=21.1%（n=4）；gate7 步 r/m=32.8%/CV=11.7%（n=7）；build 步 r/m=109.6%/CV=39.6%（n=7·#73 冷缓存离群 3781s）；全史 25 波包络 r/m=141.1%（含工作流演进漂移·非纯噪声·仅作上包络）。删失如实：5 波 cancelled>=100min 右删失不入地板（#50/#45/#43/#23/#11）；<100min 早亡 47 波属 supersede/快败族另行排除。",
+  "observation_wave": {
+    "schema": "setci-rsi-noise-observation/1",
+    "seat": "doc-obs-历史噪声",
+    "wave": "SETCI-RSI-OBS-001",
+    "source": "observation",
+    "measured_at_utc": "2026-12-16T20:55:00Z",
+    "zero_cpu_law": "零编译·零提取·零认证；gh api 只读（curl 匿名 GET）＋本地日志逐字解析＋md5",
+    "method_note": "#65/#67/#76=落盘日志逐字解析；#68/#69/#73/#77=jobs API 分步面（logs API 匿名 403 不可达＝fail-loud 登记）；#66=仅墙钟（logs 403 未取）",
+    "samples": [
+      {
+        "furnace_run_id": 48764743587,
+        "run_number": 65,
+        "head_sha7": "72d9c38",
+        "conclusion": "failure",
+        "wall_min": 166.2,
+        "v_count": 1376,
+        "gate7_modules": 1376,
+        "gate7_verdict": "GATE7-RED 8 regressions",
+        "gate5_verdict": "CLEAN exit0",
+        "red_exit_step": "gate7",
+        "build_compiled": 0,
+        "build_skipped": 1376,
+        "step_s": {
+          "gate7": 7091.0,
+          "build": 1737.7,
+          "seed_cache": 262.7,
+          "harvest": 593.0,
+          "gate5": 51.7
+        },
+        "data_source": "observation:local-log _furnace4_logs/gate7logs/"
+      },
+      {
+        "furnace_run_id": 48863484557,
+        "run_number": 67,
+        "head_sha7": "38b90d2",
+        "conclusion": "failure",
+        "wall_min": 289.9,
+        "v_count": 1376,
+        "gate7_modules": 1376,
+        "gate7_verdict": "GATE7-GREEN modules=1376",
+        "gate5_verdict": "CLEAN exit0",
+        "gate2_verdict": "GATE-BANNER-ABSENT(red 连带)",
+        "red_exit_step": "gate2",
+        "build_compiled": 0,
+        "build_skipped": 1376,
+        "step_s": {
+          "gate7": 6470.4,
+          "build": 2273.0,
+          "seed_cache": 732.6,
+          "coqchk": 6754.7,
+          "gate5": 50.2
+        },
+        "data_source": "observation:local-log _furnace7_logs/g7logs/"
+      },
+      {
+        "furnace_run_id": 48805461437,
+        "run_number": 66,
+        "head_sha7": "173bbcc",
+        "conclusion": "failure",
+        "wall_min": 176.2,
+        "red_exit_step": "unobserved(logs 403)",
+        "data_source": "observation:runs-api wall-only"
+      },
+      {
+        "furnace_run_id": 48909423361,
+        "run_number": 68,
+        "head_sha7": "88c7837",
+        "conclusion": "success",
+        "wall_min": 268.6,
+        "step_s": {
+          "gate7": 6950,
+          "build": 1626,
+          "seed_cache": 238,
+          "harvest": 539,
+          "coqchk": 6505,
+          "gate5": 54
+        },
+        "data_source": "observation:jobs-api"
+      },
+      {
+        "furnace_run_id": 48961190884,
+        "run_number": 69,
+        "head_sha7": "814349d",
+        "conclusion": "success",
+        "wall_min": 285.0,
+        "step_s": {
+          "gate7": 6232,
+          "build": 1751,
+          "seed_cache": 249,
+          "harvest": 494,
+          "coqchk": 7957,
+          "gate5": 48,
+          "quiescence": 127
+        },
+        "data_source": "observation:jobs-api"
+      },
+      {
+        "furnace_run_id": 49064485420,
+        "run_number": 73,
+        "head_sha7": "0914145",
+        "conclusion": "success",
+        "wall_min": 332.9,
+        "step_s": {
+          "gate7": 6325,
+          "build": 3781,
+          "seed_cache": 280,
+          "harvest": 603,
+          "coqchk": 8667,
+          "gate5": 52
+        },
+        "data_source": "observation:jobs-api"
+      },
+      {
+        "furnace_run_id": 49742630566,
+        "run_number": 76,
+        "head_sha7": "e508a6e",
+        "conclusion": "failure",
+        "wall_min": 148.0,
+        "v_count": 1400,
+        "gate7_modules": 1400,
+        "gate7_verdict": "GATE7-GREEN modules=1400 全行 rc=0 magic=0/0 missing=0",
+        "gate5_verdict": "CONTROL-ABSENT exit2(NOSCANNABLE 红·ClassicalDedekindReals.vo 未在 SELF-HIT 校准位)",
+        "gate2_verdict": "GATE-BANNER-ABSENT(上游连带)",
+        "gate4_verdict": "YELLOW(review-only 非红)",
+        "gate6_verdict": "GREEN files=1400",
+        "red_exit_step": "gate5",
+        "build_compiled": 3,
+        "build_skipped": 1397,
+        "step_s": {
+          "gate7": 6274.0,
+          "build": 1547.2,
+          "seed_cache": 281.0,
+          "harvest": 519.9,
+          "gate5": 0.2,
+          "fetch": 42.3
+        },
+        "anomaly_note": "fetch=tarball chain 精确落 e508a6e；tree-stats head_note=4d51176|2026-12-16 10:31:53+0800 与 run head 不一致＝观侧仅登记不诊断",
+        "data_source": "observation:local-log _furnace49742630566/ + jobs-api 交叉核对一致"
+      },
+      {
+        "furnace_run_id": 49815017981,
+        "run_number": 77,
+        "head_sha7": "4297fe2",
+        "conclusion": "success",
+        "wall_min": 330.6,
+        "run_duration_ms": 19836000,
+        "started_utc": "2026-12-16T14:04:55Z",
+        "ended_utc": "2026-12-16T19:35:31Z",
+        "step_s": {
+          "gate7": 8469,
+          "build": 1557,
+          "seed_cache": 220,
+          "harvest": 442,
+          "coqchk": 8188,
+          "gate5": 88,
+          "fetch": 652
+        },
+        "data_source": "observation:runs-api+timing+jobs-api"
+      }
+    ],
+    "components": {
+      "counts_face_within_generation_cv_pct": 0.0,
+      "counts_face_cross_generation_cv_pct": 1.0,
+      "counts_face_note": ".v 计数 1376/1376/1400——同代(65,67)零离散；65/67→76 的 24 件系 #76 落五模块真增长＝信号非噪声",
+      "wall_range_over_mean_pct": 74.1,
+      "wall_n": 8,
+      "wall_mean_min": 249.7,
+      "wall_range_min": 184.9,
+      "success_only_range_over_mean_pct": 21.1,
+      "gate7_step_range_over_mean_pct": 32.8,
+      "gate7_step_cv_pct": 11.7,
+      "build_step_range_over_mean_pct": 109.6,
+      "build_step_cv_pct": 39.6
+    },
+    "verdict_line": "判定：噪声地板=74.1%（现行炉形 8 全烧波墙钟 r/m 74.1%＋计数面代内离散 0.0%）；离散主源=红绿出口差（failure 148-290min vs success 269-333min）；RSI 预测可用子地板：success-only 21.1%·gate7 步 32.8%。"
+  },
+  "segments_note_obs": "segments.S1_build/S2_scan/S3_certify 属医生席本地探针面（build/scan/certify 段），本波零编译未触——保持 null 原样（append-only 纪律）",
+  "integ_wave_20261219": {
+    "schema": "setci-rsi-noise-integ/1",
+    "seat": "doc-int",
+    "wave": "SETCI-RSI-INTEG-001",
+    "source": "observation",
+    "measured_at_utc": "2026-12-18T20:59:26Z",
+    "zero_cpu_law": "零编译·零提取·零认证；runs/jobs API 只读（curl 匿名 GET·gh CLI 本机缺席＝CLI-face 登记）＋分家文件只读解析；上游 doc-obs 面与本块追加前字节未动（append-only）",
+    "append_only_note": "本块为 dated 追加块；noise_floor_pct=74.1 与上文全部原样保留；刷新读数以本块 floor_refresh 为当前读数（旧读数不被改写，按 'corrections carry dated blocks' 纪律并列）",
+    "furnace_window": [
+      {
+        "furnace_run_id": 50371398704,
+        "run_number": 249,
+        "workflow": "Set self-heal",
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "schedule",
+        "head_sha7": "51c0fce",
+        "status": "queued",
+        "conclusion": null,
+        "wall_min": null,
+        "in_flight": true,
+        "data_source": "observation:runs-api"
+      },
+      {
+        "furnace_run_id": 50368629723,
+        "run_number": 85,
+        "workflow": "Set CI (main)",
+        "workflow_path": ".github/workflows/set-ci-main.yml",
+        "event": "workflow_dispatch",
+        "head_sha7": "51c0fce",
+        "status": "in_progress",
+        "conclusion": null,
+        "wall_min": null,
+        "job_started_utc": "2026-12-18T19:11:47Z",
+        "in_flight": true,
+        "data_source": "observation:runs-api"
+      },
+      {
+        "furnace_run_id": 50357997385,
+        "run_number": 248,
+        "workflow": "Set self-heal",
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "workflow_run",
+        "head_sha7": "51c0fce",
+        "status": "completed",
+        "conclusion": "success",
+        "wall_min": 0.5,
+        "quick_pass_family": true,
+        "data_source": "observation:jobs-api (18:16:33→18:17:03Z)"
+      },
+      {
+        "furnace_run_id": 50340931307,
+        "run_number": 131,
+        "workflow": "rocqwash triage watch",
+        "workflow_path": ".github/workflows/rocqwash-triage.yml",
+        "event": "schedule",
+        "head_sha7": "51c0fce",
+        "status": "completed",
+        "conclusion": "success",
+        "wall_min": 2.3,
+        "quick_pass_family": true,
+        "data_source": "observation:jobs-api (18:13:19→18:15:37Z)"
+      },
+      {
+        "furnace_run_id": 50317290367,
+        "run_number": 247,
+        "workflow": "Set self-heal",
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "schedule",
+        "head_sha7": "51c0fce",
+        "status": "completed",
+        "conclusion": "success",
+        "wall_min": 0.6,
+        "quick_pass_family": true,
+        "data_source": "observation:jobs-api (18:15:52→18:16:29Z)"
+      },
+      {
+        "furnace_run_id": 50286088272,
+        "run_number": 84,
+        "workflow": "Set CI (main)",
+        "workflow_path": ".github/workflows/set-ci-main.yml",
+        "event": "push",
+        "head_sha7": "51c0fce",
+        "status": "completed",
+        "conclusion": "failure",
+        "wall_min": 403.2,
+        "step_s": {
+          "build": 5583.0,
+          "harvest": 655.0,
+          "gate7": 9801.0,
+          "gate5": 110.0,
+          "coqchk": 7557.0,
+          "gate2": 0.0
+        },
+        "gate7_verdict": "step10 gate7 extraction execution success 9801.0s（本窗最长 gate7 步）",
+        "red_exit_step": "upload_vo_trust_cache（step16 failure 64s；step18 upload coqchk logs failure 22s；gate7/coqchk/gate2/gate5 步全 success＝基础设施红非闸红）",
+        "data_source": "observation:jobs-api (job 155104319815 11:30:05→18:13:16Z)"
+      },
+      {
+        "furnace_run_id": 50281078600,
+        "run_number": 130,
+        "workflow": "rocqwash triage watch",
+        "workflow_path": ".github/workflows/rocqwash-triage.yml",
+        "event": "schedule",
+        "head_sha7": "15dc863",
+        "status": "completed",
+        "conclusion": "success",
+        "wall_min": 1.0,
+        "quick_pass_family": true,
+        "data_source": "observation:jobs-api (10:58:49→10:59:51Z)"
+      },
+      {
+        "furnace_run_id": 50260211892,
+        "run_number": 246,
+        "workflow": "Set self-heal",
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "workflow_run",
+        "head_sha7": "15dc863",
+        "status": "completed",
+        "conclusion": "success",
+        "wall_min": 0.3,
+        "quick_pass_family": true,
+        "data_source": "observation:jobs-api (08:49:43→08:50:01Z)"
+      }
+    ],
+    "sibling_home_noise_faces": [
+      {
+        "home": "_m2s317-inv119-prep-20261218",
+        "path": "_m2s317-inv119-prep-20261218/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "source": "sibling-home",
+        "delta_vs_home": "byte-identical (md5 同活家)",
+        "read_at_utc": "2026-12-18T20:59:26Z"
+      },
+      {
+        "home": "_m2s317-skirtprep-20261218",
+        "path": "_m2s317-skirtprep-20261218/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "source": "sibling-home",
+        "delta_vs_home": "byte-identical (md5 同活家)",
+        "read_at_utc": "2026-12-18T20:59:26Z"
+      },
+      {
+        "home": "_m2s317-monsterclean-20261219",
+        "path": "_m2s317-monsterclean-20261219/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "source": "sibling-home",
+        "delta_vs_home": "byte-identical (md5 同活家)",
+        "read_at_utc": "2026-12-18T20:59:26Z"
+      },
+      {
+        "home": "_m2s317-res87-data-20261219",
+        "path": "_m2s317-res87-data-20261219/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-19 03:38:45 +0800",
+        "source": "sibling-home",
+        "delta_vs_home": "byte-identical (md5 同活家·mtime 新系分家 fork 落盘时点非内容增量)",
+        "read_at_utc": "2026-12-18T20:59:26Z"
+      }
+    ],
+    "sibling_doctor_freshness_reading": {
+      "source": "sibling-home:_m2s317-inv119-prep-20261218/findings/prm-feedback/rsi-doctor.json:14 + findings/rsi-doctor.md:23,50",
+      "noise_floor_age_days_at_doctor_read": 1.24,
+      "doctor_read_utc": "2026-12-18T02:47:00Z",
+      "stale_after": "2026-12-23T20:55:00Z",
+      "adopted": true
+    },
+    "floor_refresh": {
+      "method": "doc-obs 同法定义复算（噪声地板＝现行炉形 completed 全烧波墙钟 r/m·wall>=100min；子地板 success-only r/m；gate7 步 r/m+CV）——方法校验：doc-obs n=8 复算 mean=249.7/r/m=74.1·gate7 n=7 复算 r/m=32.8 逐位吻合原值",
+      "all_furnace_wall": {
+        "n": 9,
+        "pool": "doc-obs #65-#77 n=8 全保留＋新员 50286088272",
+        "new_member_wall_min": 403.2,
+        "wall_min_min": 148.0,
+        "wall_min_max": 403.2,
+        "wall_mean_min": 266.733,
+        "range_over_mean_pct": 95.7
+      },
+      "success_only_wall": {
+        "n": 4,
+        "pool": "#68/#69/#73/#77 全保留",
+        "range_over_mean_pct": 21.1,
+        "note": "本窗无新成功炉员（#85 在飞未完成；窗口内 3 绿皆 self-heal/triage 维护快过族非炉烧，按 >=100min 全烧判据排除）"
+      },
+      "gate7_step": {
+        "n": 8,
+        "new_member_s": 9801.0,
+        "min_s": 6232.0,
+        "max_s": 9801.0,
+        "mean_s": 7201.55,
+        "range_over_mean_pct": 49.6,
+        "cv_pct": 16.7,
+        "note": "9801s 为史最长 gate7 步；#84 红口在上传步非 gate7，步数据全须有效"
+      },
+      "excluded_from_floor": {
+        "quick_pass_walls_min": [0.5, 2.3, 0.6, 1.0, 0.3],
+        "quick_pass_note": "维护族 5 波（self-heal×3＋triage×2）<100min 全烧判据排除（doc-obs 早亡族判例同形）",
+        "in_flight_right_censored": [50368629723, 50371398704],
+        "in_flight_note": "在飞两炉右删失如实登记（快照制·读窗 2026-12-18T20:59:26Z 时 #85 执行中/#249 排队）"
+      },
+      "freshness": {
+        "docobs_face_age_days": 2.0,
+        "docobs_stale_after": "2026-12-23T20:55:00Z",
+        "refreshed_pool_newest_underlying_utc": "2026-12-18T18:13:16Z",
+        "refreshed_age_days": 0.12,
+        "refreshed_stale_after": "2026-12-25T18:13:16Z",
+        "verdict": "双读均 <7d＝fresh（contract noise_write_authority 7d 陈旧线）"
+      }
+    },
+    "observations": [
+      "工作流路径面漂移登记：live API 面 .github/workflows/set-ci-main.yml vs contract.json:23 冻结钉面 set-ci-core.yml——观侧仅登记不诊断（本席零写权于 contract/registry）",
+      "红口形状新员登记：#84＝认证步（gate7 9801s/coqchk 7557s/gate2/gate5）全 success 后上传 vo trust cache 步红（基础设施红）——doc-obs 池内红口形状（gate7/gate2/gate5 闸红）之外的新形，属信号非噪声·入池如实",
+      "main 分支窗内三工作流族混窗（set-ci-main 炉/set-selfheal/rocqwash triage）——地板只取炉形族，维护族墙钟逐字登记不入池",
+      "v_count/gate7_modules 计数面本窗未取（jobs API 无 census 面）；名册面按 contract 2026-12-19 修正案=1463（信号面·本席未复测）",
+      "兄弟沙箱全程只读（快照制）：四分家 noise 面读窗 2026-12-18T20:59:26Z·逐字节同活家＝分叉时点副本·零分家本地噪声增量",
+      "gh CLI 本机缺席（PATH＋常见安装址全查无·无 GH_TOKEN）——按【CLI-face 登记】走 curl 匿名 GET api.github.com（runs/jobs 只读），与 noise.json 内 doc-obs 判例同形"
+    ],
+    "verdict_line": "判定：噪声地板刷新（SETCI-RSI-INTEG-001·doc-int·读窗 2026-12-18T20:59:26Z）——全炉墙钟 r/m=95.7%（n=9·新员 #84 403.2min 基础设施红）；成功炉 21.1%（n=4·本窗无新员·#85 在飞）；gate7 步 r/m=49.6%/CV=16.7%（n=8·新员 #84 9801s 史最长步）；分家四 noise 面＝逐字节同活家（md5 690ac5e5…）零增量·采信 doctor 席 fresh 1.24d 读数；新鲜度双读 2.0d/0.12d 均 <7d fresh（stale-after 2026-12-23T20:55Z／2026-12-25T18:13:16Z）。"
+  }
+,
+  "integ2_wave_20261219": {
+    "schema": "setci-rsi-noise-integ/1",
+    "seat": "doc-int",
+    "wave": "SETCI-RSI-INTEG-002",
+    "source": "observation+sibling-home",
+    "measured_at_utc": "2026-12-19T08:55:13Z",
+    "read_window_utc": "runs 列表读窗止于 2026-12-19T08:38:02Z（top row created）；九家 noise 面指纹读 ~08:43Z；#85 单炉面 ~08:47Z；修后炉复核 08:53Z——快照制·逐面时戳另录",
+    "zero_cpu_law": "零编译·零提取·零认证；runs/jobs API 只读（curl 匿名 GET 计 20 次·全 HTTP 200·零写）＋兄弟沙箱只读解析＋python -I 纯解析（floor 精算 statistics.pstdev）",
+    "cli_face_registration": "gh CLI 本机缺席（cmd where gh 无法找到文件＋常见安装址查无·无 GH_TOKEN/GITHUB_TOKEN env）→【CLI-face 登记】curl 匿名 GET api.github.com 同一端点逐字承载首动作（repos/.../actions/runs?branch=main&per_page=8）；INTEG-001 doc-int 判例同形",
+    "append_only_note": "本块为 dated 追加块；append 前 base md5 实测=ef0b34e31d16b24a56272dc79d894ced（=survey-integ-002 §五 v2 活家址现值）；前缀字节保全断言通过（原文至末键闭括号逐字节未动）；当前读数以本块 floor_refresh_integ2 为最新（corrections/refreshes carry dated blocks 并列纪律）；本席对 noise.json 独占写（contract noise_write_authority 面·本席为点名写席）",
+    "bridge_reading": {
+      "ask_bridge": "d9c39f1 两绿 50449823350/50459541279 → 6684d20 两败 50459831085/50459831960 ＋ 一绿 50459945154",
+      "verified": true,
+      "d9c39f1_two_green": {
+        "50449823350": "rocqwash triage watch #134·维护族·success（run wall 110.5min 排队主导·job wall 0.8min 07:26:58→07:27:46Z）",
+        "50459541279": "Set self-heal #255·维护族·success（run wall 4.3min·job wall 0.5min 07:27:49→07:28:18Z）"
+      },
+      "6684d20_two_failed": {
+        "50459831085": "set-ci-core.yml #1（首号 run）·炉形·failure·启动即死（jobs 空面 total_count=0·零步骤·started==updated==created 07:27:14Z·name=路径字面）",
+        "50459831960": "set-ci-main.yml #89·炉形·failure·启动即死（同形·07:27:15Z·与 #1 相差 1s 成对）"
+      },
+      "6684d20_one_green": {
+        "50459945154": "Set self-heal #256·维护族快过·success（run wall 0.4min·job wall 0.3min 07:28:39→07:28:57Z）"
+      },
+      "verdict": "桥面读数逐字核实；但三绿皆维护族（triage/self-heal）非炉烧绿——6684d20 炉形面=两败皆启动即死幽灵炉（零步骤·零编译）；主树链 d9c39f1→6684d20→4e6900c→e7e6c9a（转引 _m2s317-skirtland-rsi-20261219/findings/rsi-report-push.md:9）；读窗尚含 d9c39f1 维护红 #254（run wall 283.8min 排队主导·step04 Upload the pass log failure 75.0s＝上传红族·维护族）"
+    },
+    "failed_furnace_attribution": {
+      "source": "sibling-home（转引·归因判权属推送席/波主·本席呈数不诊断）",
+      "quoted": [
+        {
+          "where": "_m2s317-skirtland-rsi-20261219/findings/rsi-report-push.md:15",
+          "text": "修前：push-run 同秒瞬死·零 job·零 check-run·name fallback 文件路径（幽灵 run·自 6684d209 起 run_number #1-#2 全部如此）。"
+        },
+        {
+          "where": "_m2s317-skirtland-rsi-20261219/findings/rsi-report-push.md:18-23",
+          "text": "根因链：四层排除（ref/jobs/workflows/runner 全正常）→ workflow_dispatch POST 422 判词 (Line:514,Col:11) 'path' is already defined → coqchk-logs 步两个 path: 块（历史修订追加未删旧块）→ PyYAML 静默合并重复键＝本地全盲·GitHub startup 严格拒绝＝全场瞬死 → 修复=删旧块＋dated 注释。"
+        },
+        {
+          "where": "_m2s317-skirtland-rsi-20261219/findings/rsi-report-push.md:26",
+          "text": "6684d209 起的「上传 ETIMEDOUT/频繁上传缓存报错」判读全部修正：炉未启动（startup failure），非上传伤。#85 上传红属 51c0fce 旧炉实录。"
+        },
+        {
+          "where": "_m2s317-skirtland-rsi-20261219/scripts/push_yml_dupfix.py:18",
+          "text": "6684d209 (zero-job same-second failures) - the furnace never started."
+        },
+        {
+          "where": "_m2s317-skirtland-rsi-20261219/data/prot-push-align-snapshot.json:3",
+          "text": "origin_main_before = 6684d209149f7faf3a166caaf20cd7a3e5537155"
+        }
+      ],
+      "seat_corroboration": "本席 API 独立读数与转引逐项互证：四炉形 run jobs 面全空（total_count=0）×4·name=路径字面 ×4·started==updated==created（零时长）×4；修后炉 50466953645 name 正常面 'Set CI (main)'·head e7e6c9a·in_progress（created 08:45:48Z）＝「炉复活」独立复核成立",
+      "e12c_impact_note": "归因修正不撤 E12-c：#85（51c0fce 旧炉）上传 ETIMEDOUT×2 仍是唯一真炉上传红案例（转引 :26 明示）；6684d20/4e6900c 四败属 startup-death 新形（非 E12-c 面）"
+    },
+    "completed_furnace_sample_85": {
+      "furnace_run_id": 50368629723,
+      "run_number": 85,
+      "seat_id": "doc-int",
+      "workflow_path": ".github/workflows/set-ci-main.yml",
+      "event": "workflow_dispatch",
+      "head_sha7": "51c0fce",
+      "conclusion": "failure",
+      "wall_min": 328.1,
+      "wall_basis": "runs API run_started_at 2026-12-18T19:11:41Z → updated_at 2026-12-19T00:39:44Z（job 155389337224 19:11:46→00:39:43 = 327.9min·第二 job 155389340139 skipped 0.0）",
+      "step_s": {
+        "gate1": 27.0,
+        "gate4": 42.0,
+        "seed_cache": 217.0,
+        "build": 5094.0,
+        "harvest": 500.0,
+        "gate7": 6469.0,
+        "gate5": 46.0,
+        "coqchk": 7153.0
+      },
+      "red_exit_step": "step16 Upload vo trust cache failure 23s ＋ step18 Upload coqchk logs failure 22s；gate1/4/5/7/coqchk 认证步全 success＝基础设施上传红非闸红",
+      "sibling_home_crossref": "uploadfix v3 面 doctor_wave_20261219.sample（rsi-doctor-uf·02:05:44Z 读窗）与本席读数逐位同（wall 328.1/gate7 6469s/step16 23s·step18 22s）＝双源独立互证；E12-c 预注册指针 findings/rsi-doctor.md＋EXP-20261219-0006",
+      "data_source": "observation:runs-api+jobs-api（curl 匿名 GET HTTP 200×2）"
+    },
+    "window_runs": [
+      {
+        "furnace_run_id": 50466255024,
+        "run_number": 90,
+        "workflow_path": ".github/workflows/set-ci-main.yml",
+        "event": "push",
+        "head_sha7": "4e6900c",
+        "conclusion": "failure",
+        "created_utc": "2026-12-19T08:38:02Z",
+        "wall_min": 0.0,
+        "jobs_face": "total_count=0",
+        "name_face": "path-literal",
+        "family": "furnace",
+        "shape": "instant-death(startup)",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50466253894,
+        "run_number": 2,
+        "workflow_path": ".github/workflows/set-ci-core.yml",
+        "event": "push",
+        "head_sha7": "4e6900c",
+        "conclusion": "failure",
+        "created_utc": "2026-12-19T08:38:01Z",
+        "wall_min": 0.0,
+        "jobs_face": "total_count=0",
+        "name_face": "path-literal",
+        "family": "furnace",
+        "shape": "instant-death(startup)",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50459945154,
+        "run_number": 256,
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "schedule",
+        "head_sha7": "6684d20",
+        "conclusion": "success",
+        "created_utc": "2026-12-19T07:28:36Z",
+        "wall_min_run": 0.4,
+        "wall_min_job": 0.3,
+        "family": "maintenance",
+        "shape": "quick-pass",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50459831960,
+        "run_number": 89,
+        "workflow_path": ".github/workflows/set-ci-main.yml",
+        "event": "push",
+        "head_sha7": "6684d20",
+        "conclusion": "failure",
+        "created_utc": "2026-12-19T07:27:15Z",
+        "wall_min": 0.0,
+        "jobs_face": "total_count=0",
+        "name_face": "path-literal",
+        "family": "furnace",
+        "shape": "instant-death(startup)",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50459831085,
+        "run_number": 1,
+        "workflow_path": ".github/workflows/set-ci-core.yml",
+        "event": "push",
+        "head_sha7": "6684d20",
+        "conclusion": "failure",
+        "created_utc": "2026-12-19T07:27:14Z",
+        "wall_min": 0.0,
+        "jobs_face": "total_count=0",
+        "name_face": "path-literal",
+        "family": "furnace",
+        "shape": "instant-death(startup)",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50459541279,
+        "run_number": 255,
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "workflow_run",
+        "head_sha7": "d9c39f1",
+        "conclusion": "success",
+        "created_utc": "2026-12-19T07:23:57Z",
+        "wall_min_run": 4.3,
+        "wall_min_job": 0.5,
+        "family": "maintenance",
+        "shape": "quick-pass",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50449823350,
+        "run_number": 134,
+        "workflow_path": ".github/workflows/rocqwash-triage.yml",
+        "event": "schedule",
+        "head_sha7": "d9c39f1",
+        "conclusion": "success",
+        "created_utc": "2026-12-19T05:37:15Z",
+        "wall_min_run": 110.5,
+        "wall_min_job": 0.8,
+        "queue_note": "run wall 排队主导（job 07:26:58 才启动）",
+        "family": "maintenance",
+        "shape": "quick-pass",
+        "data_source": "observation:runs-api+jobs-api"
+      },
+      {
+        "furnace_run_id": 50433292344,
+        "run_number": 254,
+        "workflow_path": ".github/workflows/set-selfheal.yml",
+        "event": "workflow_run",
+        "head_sha7": "d9c39f1",
+        "conclusion": "failure",
+        "created_utc": "2026-12-19T02:43:10Z",
+        "wall_min_run": 283.8,
+        "wall_min_job": 2.9,
+        "red_exit_step": "step04 Upload the pass log failure 75.0s（上传红族·E12-c 邻形·维护族）",
+        "queue_note": "run wall 排队主导（job 07:23:59 才启动）",
+        "family": "maintenance",
+        "shape": "heal-red(upload)",
+        "data_source": "observation:runs-api+jobs-api"
+      }
+    ],
+    "sibling_noise_faces": [
+      {
+        "home": "_m2s317-inv119-prep-20261218",
+        "path": "_m2s317-inv119-prep-20261218/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "version": "v1(doc-obs 原版)",
+        "source": "sibling-home",
+        "delta_vs_home": "老面零刷新",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-skirtprep-20261218",
+        "path": "_m2s317-skirtprep-20261218/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "version": "v1(doc-obs 原版)",
+        "source": "sibling-home",
+        "delta_vs_home": "老面零刷新",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-monsterclean-20261219",
+        "path": "_m2s317-monsterclean-20261219/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-17 04:49:41 +0800",
+        "version": "v1(doc-obs 原版)",
+        "source": "sibling-home",
+        "delta_vs_home": "老面零刷新",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-res87-data-20261219",
+        "path": "_m2s317-res87-data-20261219/rsi-work/noise.json",
+        "md5": "690ac5e5a3a884677d8235dd30a5e675",
+        "bytes": 13723,
+        "mtime_local": "2026-12-19 03:38:45 +0800",
+        "version": "v1(doc-obs 原版)",
+        "source": "sibling-home",
+        "delta_vs_home": "老面零刷新（mtime 新系 fork 落盘时点非内容增量·INTEG-001 判例同形）",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-skirtland-20261219",
+        "path": "_m2s317-skirtland-20261219/rsi-work/noise.json",
+        "md5": "ef0b34e31d16b24a56272dc79d894ced",
+        "bytes": 24435,
+        "mtime_local": "2026-12-19 05:00:29 +0800",
+        "version": "v2(integ·同活家址基面)",
+        "source": "sibling-home",
+        "delta_vs_home": "与活家址 append 前基面逐字节同",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-skirtland-rsi-20261219",
+        "path": "_m2s317-skirtland-rsi-20261219/rsi-work/noise.json",
+        "md5": "ef0b34e31d16b24a56272dc79d894ced",
+        "bytes": 24435,
+        "mtime_local": "2026-12-19 15:36:05 +0800",
+        "version": "v2(integ·同活家址基面)",
+        "source": "sibling-home",
+        "delta_vs_home": "与活家址基面逐字节同（mtime 批内最新系拷贝时点非内容增量）",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_m2s317-uplpatch-20261219",
+        "path": "_m2s317-uplpatch-20261219/rsi-work/noise.json",
+        "md5": "ef0b34e31d16b24a56272dc79d894ced",
+        "bytes": 24435,
+        "mtime_local": "2026-12-19 05:00:29 +0800",
+        "version": "v2(integ·同活家址基面)",
+        "source": "sibling-home",
+        "delta_vs_home": "与活家址基面逐字节同",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_setci-push-rsi-20261219",
+        "path": "_setci-push-rsi-20261219/rsi-work/noise.json",
+        "md5": "ef0b34e31d16b24a56272dc79d894ced",
+        "bytes": 24435,
+        "mtime_local": "2026-12-19 05:00:29 +0800",
+        "version": "v2(integ·同活家址基面)",
+        "source": "sibling-home",
+        "delta_vs_home": "与活家址基面逐字节同",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      },
+      {
+        "home": "_setci-uploadfix-20261219",
+        "path": "_setci-uploadfix-20261219/rsi-work/noise.json",
+        "md5": "cbba73dac8ebbea30410d8b1158d4c2d",
+        "bytes": 29293,
+        "mtime_local": "2026-12-19 10:05:44 +0800",
+        "version": "v3(doctor 刷新面·独有)",
+        "source": "sibling-home",
+        "delta_vs_home": "v2 基面＋doctor_wave_20261219 块（+13 键行）＝6684d20 败炉刷新面·未上翻活家址（doctor-exclusive 副本面）",
+        "read_at_utc": "2026-12-19T08:55:13Z"
+      }
+    ],
+    "doctor_face_adoption": {
+      "face": "_setci-uploadfix-20261219/rsi-work/noise.json cbba73dac8ebbea30410d8b1158d4c2d（doctor seat rsi-doctor-uf·wave UPLOADFIX-20261219·measured 2026-12-19T02:05:44Z）",
+      "quoted_verdict_line": "转引：全炉墙钟 r/m=93.5%（n=10·新员 #85 328.1min）·成功炉 21.1%（n=4）·gate7 步 r/m=50.1%/CV(pop)=16.2%（n=9·新员 #85 6469s）·上传红窗 NOT-HEALED·dispatch 闸关·stale-after 2026-12-26T00:39:44Z",
+      "independent_verification": "本席以自有 API 读数独立复算（python -I statistics）：#85 wall 328.1/gate7 6469s 与 doctor sample 逐位同；floor 三层精算 93.5244/21.1322/50.1253/CV 16.2304 与 doctor 面报告精度（93.5/21.1/50.1/16.2）逐位吻合＝双源独立互证",
+      "adopted": true,
+      "boundary": "v3 为分家副本（doctor-exclusive write 在 uploadfix 家）·活家址当前读数以本块 floor_refresh_integ2 为准（同数不同源·并列登记）"
+    },
+    "floor_refresh_integ2": {
+      "method": "doc-obs 同法定义复算（噪声地板＝现行炉形 completed 全烧波墙钟 r/m·wall>=100min；子地板 success-only r/m；gate7 步 r/m+CV·population sd）——python -I statistics 精算·池规则承袭 doc-int n=9（INTEG-001）＋doctor n=10 判例（本波新增员=#85）",
+      "all_furnace_wall": {
+        "n": 10,
+        "pool": "doc-obs #65-#77 n=8 全保留＋#84 403.2（INTEG-001 新员）＋#85 328.1（本波新员·observation）",
+        "wall_min_min": 148.0,
+        "wall_min_max": 403.2,
+        "wall_mean_min": 272.87,
+        "range_min": 255.2,
+        "range_over_mean_pct": 93.5,
+        "exact": "sum=2728.7 mean=272.87000 r/m=93.5244%"
+      },
+      "success_only_wall": {
+        "n": 4,
+        "pool": "#68/#69/#73/#77 全保留（#85 failure 不入）",
+        "wall_mean_min": 304.275,
+        "range_over_mean_pct": 21.1,
+        "exact": "r/m=21.1322%",
+        "note": "本窗无新成功炉员（三绿+一绿皆维护族·修后炉 #91 在飞右删失）"
+      },
+      "gate7_step": {
+        "n": 9,
+        "pool": "doc-int n=8 全保留＋本波新员 #85 6469.0s（step10 success）",
+        "min_s": 6232.0,
+        "max_s": 9801.0,
+        "mean_s": 7120.16,
+        "range_over_mean_pct": 50.1,
+        "cv_pct_pop": 16.2,
+        "exact": "mean=7120.15556 r/m=50.1253% cv_pop=16.2304%",
+        "note": "#85 红口在上传步非 gate7·步数据全须有效（doc-int #84 判例同形）"
+      },
+      "cross_validation": "与 doctor v3 面 floor_refresh_doctor 逐位吻合（93.5/21.1/50.1/CV 16.2）＝本席 observation 与 sibling-home doctor 面独立同数"
+    },
+    "excluded_from_floor": {
+      "instant_death_furnace": {
+        "ids": [
+          50466255024,
+          50466253894,
+          50459831960,
+          50459831085
+        ],
+        "note": "四炉形 run 启动即死（jobs 空面 total_count=0·零步骤·wall≈0.0·name=路径字面）＝非全烧波·按 >=100min 判据排除；startup-death 红形属信号非噪声（归因转引见 failed_furnace_attribution）"
+      },
+      "maintenance_family": {
+        "run_walls_min": [
+          283.8,
+          110.5,
+          4.3,
+          0.4
+        ],
+        "job_walls_min": [
+          2.9,
+          0.8,
+          0.5,
+          0.3
+        ],
+        "ids": [
+          50433292344,
+          50449823350,
+          50459541279,
+          50459945154
+        ],
+        "note": "维护族四波（self-heal×3＋triage×1）逐字登记不入炉池（INTEG-001 维护族判例同形）"
+      },
+      "in_flight_right_censored": {
+        "ids": [
+          50466953645
+        ],
+        "note": "修后首炉 #91（head e7e6c9a·08:45:48Z created·in_progress·name 正常面）右删失——读窗后新员·本席 API 独立复核；50371398704（self-heal #249·维护族）本窗未复采（8 行窗外）"
+      }
+    },
+    "freshness": {
+      "docobs_face_age_days": 2.5,
+      "docobs_stale_after": "2026-12-23T20:55:00Z",
+      "doctor_v3_age_days": 0.28,
+      "doctor_v3_stale_after": "2026-12-26T00:39:44Z",
+      "this_refresh_age_days": 0.0,
+      "this_refresh_stale_after": "2026-12-26（measured+7d）",
+      "verdict": "三读均 <7d＝fresh（contract noise_write_authority 7d 陈旧线）"
+    },
+    "observations": [
+      "工作流族面新读数：6684d20 与 4e6900c 两树各见 main/core 成对 run（#89 07:27:15Z／#1 07:27:14Z 相差 1s；#90/#2 同形 08:38Z）＝set-ci-main.yml 与 set-ci-core.yml 双工作流同秒成对——INTEG-001 窗 API 面只见 set-ci-main；成对面为新读数·观侧登记不诊断（contract 冻结钉面仍 set-ci-core.yml:23）",
+      "startup-death 形（幽灵 run）×4 首次入册：jobs 空面＋零时长＋name=路径字面——与转引归因（yml dup path 键 GitHub startup 严拒）互证；红形属信号非噪声·按全烧判据不入池",
+      "归因判读修正转达（转引 skirtland-rsi rsi-report-push.md:26）：6684d20 起「上传 ETIMEDOUT」判读全部修正＝炉未启动；#85 上传红属 51c0fce 旧炉实录＝E12-c 唯一真炉上传红案例不变",
+      "noise 三版地形九窝面独立复读：v1×4（690ac5e5 零刷新）·v2×4（ef0b34e3 同活家址基面）·v3×1（cbba73da 独 uploadfix）——与 survey-integ-002 §五 一手点数逐位吻合",
+      "兄弟沙箱全程只读（快照制）：九面读窗 2026-12-19T~08:43Z·skirtland-rsi mtime 15:36:05+0800 批内最新而 md5 同 v2 系＝拷贝时点非内容增量（res87 判例同形）",
+      "活家址受护面零触碰：ledger.jsonl 26 行 md5 da3c1a1dc2d8ecae919e978306566bf7（ledger-int 回流 14 行已落＝较 survey 读窗 12 行 +14·本席零写）；errors/registry.json md5 494af4e9f06acc25f916ebeb4881dd0f（本席零写）；noise.json 为本席独占写面（本块为唯一写入）",
+      "v_count/gate7_modules 计数面本窗未取（jobs API 无 census 面·本窗零真烧炉无 build 日志面）；名册面按 contract 2026-12-19 修正案=1463（信号面·本席未复测）"
+    ],
+    "verdict_line": "判定：噪声地板刷新（SETCI-RSI-INTEG-002·doc-int·读窗 2026-12-19T08:38-08:53Z）——全炉墙钟 r/m=93.5%（n=10·新员 #85 328.1min 上传红·精算 93.5244）；成功炉 21.1%（n=4 不变·本窗无新成功炉员）；gate7 步 r/m=50.1%/CV(pop)=16.2%（n=9·新员 #85 6469s）；与 doctor v3 面（cbba73da 独面）三层逐位互证＝双源同数；6684d20 两败＝启动即死幽灵炉（零步骤·jobs 空面·归因转引 skirtland-rsi dup-path 修复链）＋一绿 50459945154 系维护族快过非炉烧绿——按全烧判据均不入池；九家 noise 面 v1×4/v2×4/v3×1 读毕并采（独立复读与 survey 点数吻合）；新鲜度三读 2.50/0.28/0.0d 均 <7d fresh（本块 stale-after 2026-12-26）。"
+  }
+}

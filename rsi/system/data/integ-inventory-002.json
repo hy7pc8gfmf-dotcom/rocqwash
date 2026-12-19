@@ -1,0 +1,3458 @@
+{
+ "schema": "setci-rsi-integ-inventory/1",
+ "wave": "SETCI-RSI-INTEG-002",
+ "seat": "survey-分家普查 (read-only census; zero compile/extract/attest/push)",
+ "generated_local": "2026-12-19 16:18:44",
+ "census_window_utc": "2026-12-19T08:12:05Z",
+ "snapshot_discipline": "all readings are snapshots of sibling sandboxes possibly in flight; per-home snapshot_utc recorded; reflow seat must re-read ledgers at integration time",
+ "scan_commands": [
+  "first action (verbatim per order): python -I -c \"import os;[print(p) for p in [os.path.join(r,'rsi-work') for r,d,f in os.walk(r'D:/ComplexAnalysis/attn') if 'rsi-work' in d][:8]]\" -> 8 lines ([:8] cap hit)",
+  "full uncapped rescan: same walk without cap -> exactly 9 rsi-work homes (9th = _setci-uploadfix-20261219; matches wave order known 9)",
+  "fingerprint gate: python -I script, fp9 = md5(json.dumps(row_minus_prov, sort_keys=True, separators=(',',':'), ensure_ascii=False)); fp8 = same minus ts (ts-shift detector); gate1 = fp9 against live 12-row set; gate2 = in-batch cross-home mutual check"
+ ],
+ "counts": {
+  "homes": 9,
+  "ledger_rows_raw": 92,
+  "gate1_hits_excluded": 78,
+  "gate1_live_clusters": 12,
+  "unique_after_both_gates_M": 14,
+  "rowsToIntegrate_Mp": 14,
+  "batch_cross_home_dups": 0,
+  "ts_shifted_copies_fp8": 0,
+  "schema_violations": 0,
+  "ledger_parse_errors": 0,
+  "newCands_files": 3,
+  "newCands_distinct_candidates": 2,
+  "cand_variant_stale": 1,
+  "newClassPreregistrations": 1,
+  "newClassPreregSites": 2,
+  "nonClassPrereg_new": 1,
+  "nonClassPrereg_carried_INTEG001": 2,
+  "newDistills": 0,
+  "noise_faces": 3,
+  "newNoiseFaces": 1,
+  "live_home_writes_by_this_seat": 3,
+  "live_home_protected_face_writes": 0
+ },
+ "homes": [
+  {
+   "name": "_m2s317-inv119-prep-20261218",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-inv119-prep-20261218",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-inv119-prep-20261218\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 6,
+    "bytes": 3965,
+    "mtime_utc": "2026-12-18T03:56:40Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "new_rows": [],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11015,
+     "md5": "eafa25c199c944449d4e14b7f2aab20d",
+     "class": "live-name-variant"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "d73f9a5633274fc121a4a8b0f22ac75f",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9"
+    ]
+   },
+   "bank_distills": {
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "690ac5e5a3a884677d8235dd30a5e675",
+    "bytes": 13723,
+    "mtime_utc": "2026-12-16T20:49:41Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "data/gate4-rsicand-verify.json",
+     "bytes": 64247,
+     "md5": "3845378c7e74c90b0ddb203d10c3c205",
+     "mtime_utc": "2026-12-18T03:20:35Z"
+    },
+    {
+     "file": "data/tree-audit-rsicand-verify.json",
+     "bytes": 17432,
+     "md5": "e6a478def045ba7b5407eb0ecd16f238",
+     "mtime_utc": "2026-12-18T03:20:34Z"
+    },
+    {
+     "file": "findings/prereg-fcast-inv120.json",
+     "bytes": 1593,
+     "md5": "b7c0808233b1c0a639f944b7733215f4",
+     "mtime_utc": "2026-12-18T09:11:18Z"
+    },
+    {
+     "file": "findings/rsi-doctor.md",
+     "bytes": 19379,
+     "md5": "5bd93f83c219b07695c229bae03e5cc3",
+     "mtime_utc": "2026-12-18T02:51:25Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER-INV120.md",
+     "bytes": 1870,
+     "md5": "2026fad9c5135bb56fb05b16439dc5a1",
+     "mtime_utc": "2026-12-18T08:54:30Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 2079,
+     "md5": "d377aa724834155526a6c577a57b20fa",
+     "mtime_utc": "2026-12-18T02:16:35Z"
+    },
+    {
+     "file": "findings/prm-feedback/rsi-doctor.json",
+     "bytes": 4861,
+     "md5": "965849e13ff51994a4bce3f48d4cf316",
+     "mtime_utc": "2026-12-18T02:51:25Z"
+    }
+   ],
+   "home_level_file_count_bulk": 3840,
+   "notes": [
+    "holds the STALE cand-101 variant (eafa25c1/11015B vs live 2f6c8f4c/11083B) and the largest prior-wave artifact face (vo-cache-83 zip+tree, staticgates/grade-scan JSONs) - bulk-counted, not itemized",
+    "INV120 wave faces (WAVE-ORDER-INV120.md, prereg-fcast-inv120.json, pack-inv120.json) remain home-level-only, carried from INTEG-001 O2"
+   ]
+  },
+  {
+   "name": "_m2s317-monsterclean-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-monsterclean-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-monsterclean-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 3,
+    "bytes": 753,
+    "mtime_utc": "2026-12-18T19:53:42Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3
+   ],
+   "new_rows": [],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "d73f9a5633274fc121a4a8b0f22ac75f",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9"
+    ]
+   },
+   "bank_distills": {
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "690ac5e5a3a884677d8235dd30a5e675",
+    "bytes": 13723,
+    "mtime_utc": "2026-12-16T20:49:41Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "findings/prereg-fcast-mclean.json",
+     "bytes": 4421,
+     "md5": "66e0cf7d755e35665b428fc647f8c3db",
+     "mtime_utc": "2026-12-18T20:16:21Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1840,
+     "md5": "691fa0ca54128f5a282c6a877a3e7b4a",
+     "mtime_utc": "2026-12-18T19:50:56Z"
+    }
+   ],
+   "home_level_file_count_bulk": 131,
+   "notes": []
+  },
+  {
+   "name": "_m2s317-res87-data-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-res87-data-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-res87-data-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 4,
+    "bytes": 1130,
+    "mtime_utc": "2026-12-18T21:01:19Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3
+   ],
+   "new_rows": [
+    {
+     "line": 4,
+     "fp9": "4f66ac7bf272fa5cc725fc9c6fdd23b2",
+     "run_id": "res87-data-report-20261219",
+     "cand_id": "cand-res87-301",
+     "ts": "2026-12-19T05:01:19+08:00",
+     "has_prov": false
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-res87-301.json",
+     "bytes": 9995,
+     "md5": "0767f170d0fd9f805d0b2e33309dbace",
+     "class": "NEW-not-in-live"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "d73f9a5633274fc121a4a8b0f22ac75f",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9"
+    ]
+   },
+   "bank_distills": {
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-18T19:38:46Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-18T19:38:46Z"
+    }
+   },
+   "noise": {
+    "md5": "690ac5e5a3a884677d8235dd30a5e675",
+    "bytes": 13723,
+    "mtime_utc": "2026-12-18T19:38:45Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "data/audit/res87-rsicand-registry-audit.json",
+     "bytes": 47477,
+     "md5": "52dab49f3e645665900e3089fb9b4e5b",
+     "mtime_utc": "2026-12-18T21:00:53Z"
+    },
+    {
+     "file": "data/audit/res87-rsicand-tree-audit.json",
+     "bytes": 8991,
+     "md5": "29cbafc6d6cf688f18fe0250bd28cc0b",
+     "mtime_utc": "2026-12-18T21:00:53Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 2304,
+     "md5": "3289cec780678fc52107c01c4c0e964f",
+     "mtime_utc": "2026-12-18T19:47:22Z"
+    }
+   ],
+   "home_level_file_count_bulk": 85,
+   "notes": []
+  },
+  {
+   "name": "_m2s317-skirtland-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-skirtland-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-skirtland-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 17,
+    "bytes": 17162,
+    "mtime_utc": "2026-12-19T06:30:23Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "new_rows": [
+    {
+     "line": 13,
+     "fp9": "2b4d744c37d93f97d52e57416bdd5b50",
+     "run_id": "skirtland-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T05:56:13+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 14,
+     "fp9": "f042238f84a783d082d8e9cc2b33da84",
+     "run_id": "skirtland-init2-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T06:04:35+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 15,
+     "fp9": "5848fd940451faa61af5c884ca52bb74",
+     "run_id": "skirtland-init3-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T08:20:30+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 16,
+     "fp9": "bf4fb02776da9ec12ea57c7d4774d45e",
+     "run_id": "skirtland-init4-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T11:25:35+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 17,
+     "fp9": "b60d4445d0a58c6190824bdbe6339ede",
+     "run_id": "skirtland-init5-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T14:36:00+08:00",
+     "has_prov": true
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11083,
+     "md5": "2f6c8f4c267713f35b406bd425245433",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "1d734062fed979f49beb5420d62783b6",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11"
+    ]
+   },
+   "bank_distills": {
+    "distill-integration-20261219.md": {
+     "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+     "bytes": 16159,
+     "mtime_utc": "2026-12-18T21:08:54Z"
+    },
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "ef0b34e31d16b24a56272dc79d894ced",
+    "bytes": 24435,
+    "mtime_utc": "2026-12-18T21:00:29Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1743,
+     "md5": "dce6b5b59fc0306e8c3ab20ede09a1a9",
+     "mtime_utc": "2026-12-18T21:49:39Z"
+    }
+   ],
+   "home_level_file_count_bulk": 22,
+   "notes": [
+    "ledger L13-L17 = init rounds 1-5 incl. two re-entry verify rounds and the ledger-face drift observation (init4 LEDGER-FACE-NOTE)"
+   ]
+  },
+  {
+   "name": "_m2s317-skirtland-rsi-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-skirtland-rsi-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-skirtland-rsi-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 13,
+    "bytes": 6909,
+    "mtime_utc": "2026-12-19T07:40:32Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "new_rows": [
+    {
+     "line": 13,
+     "fp9": "42643f1afe8bae38a672385a1e8f85fc",
+     "run_id": "skirtland-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T15:40:32+08:00",
+     "has_prov": true
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11083,
+     "md5": "2f6c8f4c267713f35b406bd425245433",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "1d734062fed979f49beb5420d62783b6",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11"
+    ]
+   },
+   "bank_distills": {
+    "distill-integration-20261219.md": {
+     "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+     "bytes": 16159,
+     "mtime_utc": "2026-12-19T07:36:06Z"
+    },
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-19T07:36:06Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-19T07:36:06Z"
+    }
+   },
+   "noise": {
+    "md5": "ef0b34e31d16b24a56272dc79d894ced",
+    "bytes": 24435,
+    "mtime_utc": "2026-12-19T07:36:05Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "findings/rsi-doctor-push.md",
+     "bytes": 1580,
+     "md5": "6d41ebeb078c3bd3c59702f3be8c5839",
+     "mtime_utc": "2026-12-19T07:57:27Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1004,
+     "md5": "7be4ae8afe38fb13192a650dde7f32e4",
+     "mtime_utc": "2026-12-19T07:31:56Z"
+    }
+   ],
+   "home_level_file_count_bulk": 8,
+   "notes": [
+    "AGGREGATION NEST confirmed: 12/13 ledger rows are fingerprint-identical copies of live rows 1-12 (ts zero-drift); only L13 is its own init row (round SKIRTLAND-RSI-20261219)"
+   ]
+  },
+  {
+   "name": "_m2s317-skirtprep-20261218",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-skirtprep-20261218",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-skirtprep-20261218\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 7,
+    "bytes": 1838,
+    "mtime_utc": "2026-12-18T23:02:02Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "new_rows": [
+    {
+     "line": 7,
+     "fp9": "bb18178dfa0c89d05fb0bf76f0404001",
+     "run_id": "skirtfix2-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T07:20:00+08:00",
+     "has_prov": false
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "d73f9a5633274fc121a4a8b0f22ac75f",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9"
+    ]
+   },
+   "bank_distills": {
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "690ac5e5a3a884677d8235dd30a5e675",
+    "bytes": 13723,
+    "mtime_utc": "2026-12-16T20:49:41Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "data/gate4ext-rsicand-b84b88.json",
+     "bytes": 2862,
+     "md5": "ac39bad5f1b487b6d1cf44b57d2f1a8a",
+     "mtime_utc": "2026-12-18T20:05:13Z"
+    },
+    {
+     "file": "findings/rsi-doctor.md",
+     "bytes": 18859,
+     "md5": "81961f2d1c39ea94a7188cc892f53a6b",
+     "mtime_utc": "2026-12-18T11:23:33Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER-FIX.md",
+     "bytes": 1163,
+     "md5": "2304d1824a69b4b6702185dccd223087",
+     "mtime_utc": "2026-12-18T20:23:22Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER-FIX2.md",
+     "bytes": 1530,
+     "md5": "45ad42c62633ab4088541fb0b0da5622",
+     "mtime_utc": "2026-12-18T22:59:30Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1540,
+     "md5": "68b799436c079ecbcd0e1f8f73b13548",
+     "mtime_utc": "2026-12-18T09:54:32Z"
+    },
+    {
+     "file": "findings/prm-feedback/rsi-doctor.json",
+     "bytes": 2736,
+     "md5": "011cc58893277668db098547db8c95fb",
+     "mtime_utc": "2026-12-18T11:23:33Z"
+    }
+   ],
+   "home_level_file_count_bulk": 6812,
+   "notes": []
+  },
+  {
+   "name": "_m2s317-uplpatch-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_m2s317-uplpatch-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_m2s317-uplpatch-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 13,
+    "bytes": 7899,
+    "mtime_utc": "2026-12-19T01:56:53Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "new_rows": [
+    {
+     "line": 13,
+     "fp9": "85f4e7a36b152388d5f88e46e14c6208",
+     "run_id": "uplpatch-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T09:56:53+08:00",
+     "has_prov": true
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11083,
+     "md5": "2f6c8f4c267713f35b406bd425245433",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "1d734062fed979f49beb5420d62783b6",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11"
+    ]
+   },
+   "bank_distills": {
+    "distill-integration-20261219.md": {
+     "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+     "bytes": 16159,
+     "mtime_utc": "2026-12-18T21:08:54Z"
+    },
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "ef0b34e31d16b24a56272dc79d894ced",
+    "bytes": 24435,
+    "mtime_utc": "2026-12-18T21:00:29Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1067,
+     "md5": "0224eaeec09d5e2129d2b5e1b9bb96ef",
+     "mtime_utc": "2026-12-19T02:09:56Z"
+    }
+   ],
+   "home_level_file_count_bulk": 1759,
+   "notes": []
+  },
+  {
+   "name": "_setci-push-rsi-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_setci-push-rsi-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_setci-push-rsi-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 15,
+    "bytes": 11266,
+    "mtime_utc": "2026-12-19T03:11:46Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "new_rows": [
+    {
+     "line": 13,
+     "fp9": "7a89400e85152a4878d620bb1458b315",
+     "run_id": "pushrsi-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T10:20:40+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 14,
+     "fp9": "86b5aba714248c69fb016b387f53d7e8",
+     "run_id": "pushrsi-doctor-20261219",
+     "cand_id": "doctor",
+     "ts": "2026-12-19T10:34:58+08:00",
+     "has_prov": false
+    },
+    {
+     "line": 15,
+     "fp9": "1b85da4f97606b156ef6753928178489",
+     "run_id": "pushrsi-oj-20261219",
+     "cand_id": "oj",
+     "ts": "2026-12-19T11:25:00+08:00",
+     "has_prov": false
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11083,
+     "md5": "2f6c8f4c267713f35b406bd425245433",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-prsi-401.json",
+     "bytes": 9570,
+     "md5": "42b8af05ff995f5b7c464440cf929c60",
+     "class": "NEW-not-in-live"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "1d734062fed979f49beb5420d62783b6",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11"
+    ]
+   },
+   "bank_distills": {
+    "distill-integration-20261219.md": {
+     "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+     "bytes": 16159,
+     "mtime_utc": "2026-12-18T21:08:54Z"
+    },
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-16T21:33:40Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-17T15:50:58Z"
+    }
+   },
+   "noise": {
+    "md5": "ef0b34e31d16b24a56272dc79d894ced",
+    "bytes": 24435,
+    "mtime_utc": "2026-12-18T21:00:29Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "data/cand-prsi-draft.json",
+     "bytes": 6093,
+     "md5": "be9ce9ea986a878ca87a56a2a162a9cc",
+     "mtime_utc": "2026-12-19T02:42:42Z"
+    },
+    {
+     "file": "findings/prereg-fcast-prsi.json",
+     "bytes": 1849,
+     "md5": "2b78ab4c5e28163d54cf028b97d79b55",
+     "mtime_utc": "2026-12-19T02:46:06Z"
+    },
+    {
+     "file": "findings/rsi-doctor.md",
+     "bytes": 20545,
+     "md5": "522ea99d69b4f8ba7b0b47f64fc97703",
+     "mtime_utc": "2026-12-19T02:34:46Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1430,
+     "md5": "51dfd7e045b852e36db0ec174e4c24de",
+     "mtime_utc": "2026-12-19T02:14:44Z"
+    },
+    {
+     "file": "findings/prm-feedback/rsi-doctor.json",
+     "bytes": 3044,
+     "md5": "ac50447e967530ea90473aa2f578011a",
+     "mtime_utc": "2026-12-19T02:34:46Z"
+    }
+   ],
+   "home_level_file_count_bulk": 40,
+   "notes": [
+    "PRSI wave face at home level: data/cand-prsi-draft.json + findings/_wave-prsi.md + findings/prereg-fcast-prsi.json + findings/prm-feedback/packcaster-prsi.json; rsi-work holds finalized cand-prsi-401.json"
+   ]
+  },
+  {
+   "name": "_setci-uploadfix-20261219",
+   "home": "D:/ComplexAnalysis/attn\\_setci-uploadfix-20261219",
+   "rsi_work": "D:/ComplexAnalysis/attn\\_setci-uploadfix-20261219\\rsi-work",
+   "snapshot_utc": "2026-12-19T08:12:06Z",
+   "ledger": {
+    "rows": 14,
+    "bytes": 9130,
+    "mtime_utc": "2026-12-19T02:05:44Z",
+    "parse_errors": []
+   },
+   "gate1_hit_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "new_rows": [
+    {
+     "line": 13,
+     "fp9": "390fd8f2dd9c3289f3a61dc84f1c68fb",
+     "run_id": "uploadfix-init-20261219",
+     "cand_id": "init",
+     "ts": "2026-12-19T09:50:04+08:00",
+     "has_prov": true
+    },
+    {
+     "line": 14,
+     "fp9": "faa0ead73ec5108be7c9a59bcab1e616",
+     "run_id": "uploadfix-doctor-20261219",
+     "cand_id": "doctor",
+     "ts": "2026-12-19T10:05:44+08:00",
+     "has_prov": false
+    }
+   ],
+   "candidates": [
+    {
+     "file": "cand-001-s1-parallel-3.json",
+     "bytes": 972,
+     "md5": "ef1cbf2459da64cf35774704c56d29cc",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-002-gate5-selfhit-77.json",
+     "bytes": 1102,
+     "md5": "ad11b281e142b7d79e61ce6c9eb76bb5",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-003-cache-skip-78.json",
+     "bytes": 879,
+     "md5": "dce71679d8e850211c456b7bbfcbf121",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-004-gate7-timeout-track.json",
+     "bytes": 1182,
+     "md5": "75ce06510554128a81347a268ad23b6d",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-005-sibling-fix-shape.json",
+     "bytes": 1354,
+     "md5": "5c6490a45c655793d579d803a4808d88",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-101-inv119-wound-prescriptions.json",
+     "bytes": 11083,
+     "md5": "2f6c8f4c267713f35b406bd425245433",
+     "class": "live-identical"
+    },
+    {
+     "file": "cand-skirt-201.json",
+     "bytes": 9561,
+     "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+     "class": "live-identical"
+    }
+   ],
+   "findings_new_vs_live": [
+    "prm-feedback/rsi-doctor.json"
+   ],
+   "prereg": {
+    "prereg-mint.json": {
+     "md5": "cb0be0d155744e745dc6d16767c3394a",
+     "bytes": 619
+    },
+    "prereg-mint.route.json": {
+     "md5": "e4ed0b54201ff0653ba71eef37b09787",
+     "bytes": 322
+    },
+    "prereg-obs001.json": {
+     "md5": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+     "bytes": 409
+    },
+    "prereg-obs002.json": {
+     "md5": "3a368eda60e8c819752ecee53a10348d",
+     "bytes": 557
+    }
+   },
+   "registry": {
+    "md5": "1d734062fed979f49beb5420d62783b6",
+    "class_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10",
+     "E11"
+    ]
+   },
+   "bank_distills": {
+    "distill-integration-20261219.md": {
+     "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+     "bytes": 16159,
+     "mtime_utc": "2026-12-19T01:47:48Z"
+    },
+    "distill-obs001.md": {
+     "md5": "8d5efeddee0e788d652dac1eb127f803",
+     "bytes": 6293,
+     "mtime_utc": "2026-12-19T01:47:48Z"
+    },
+    "distill-obs002.md": {
+     "md5": "e61ef86ebca02f500b1477b7d82b4c50",
+     "bytes": 7988,
+     "mtime_utc": "2026-12-19T01:47:48Z"
+    }
+   },
+   "noise": {
+    "md5": "cbba73dac8ebbea30410d8b1158d4c2d",
+    "bytes": 29293,
+    "mtime_utc": "2026-12-19T02:05:44Z",
+    "shape": "dict"
+   },
+   "home_level_faces": [
+    {
+     "file": "findings/rsi-doctor.md",
+     "bytes": 22726,
+     "md5": "98424273c323de42583071691516ab9b",
+     "mtime_utc": "2026-12-19T02:08:14Z"
+    },
+    {
+     "file": "findings/WAVE-ORDER.md",
+     "bytes": 1510,
+     "md5": "fef4a3ad6594f0e2a0674ba5d3b3cb11",
+     "mtime_utc": "2026-12-19T01:46:41Z"
+    }
+   ],
+   "home_level_file_count_bulk": 9,
+   "notes": [
+    "only home with noise v3 (doctor_wave_20261219, +13 block rows = 6684d20 failed-furnace refresh face)"
+   ]
+  }
+ ],
+ "live_baseline": {
+  "home": "D:/ComplexAnalysis/attn\\_setci-rsi-20261216",
+  "rsi_work_dir_present": false,
+  "ledger": {
+   "rows": 12,
+   "bytes": 6537,
+   "md5": "9ddbcd04a1c28047a229cbf98b4c17be",
+   "mtime_utc": "2026-12-18T20:39Z-equivalent: see fp9 index",
+   "fp9_index": {
+    "79d3a3027c3d688c32537ac72e442e06": [
+     1
+    ],
+    "561075918b2297d9b670c3c373c80a47": [
+     2
+    ],
+    "e50fd72031e0bc6f64fed6899fec0f55": [
+     3
+    ],
+    "39cc2cefc3c3acca1c37e9c6de43eb40": [
+     4
+    ],
+    "61e405997b7eacef499f1c0411a96e71": [
+     5
+    ],
+    "ee90c4a6e4665f7dbff536771e68e179": [
+     6
+    ],
+    "4ee83e067031e76c50a3530c85bdc7c3": [
+     7
+    ],
+    "f91cd687e606222e091f9bc5a23b34e4": [
+     8
+    ],
+    "9f28be1c41672cd267def9abc1019e4a": [
+     9
+    ],
+    "fcad20444aaeccd942bfbea15d07608a": [
+     10
+    ],
+    "46e230a5e50006a0418289477cb684e8": [
+     11
+    ],
+    "02a1e546842780cbe03d6690ced6cd41": [
+     12
+    ]
+   }
+  },
+  "candidates_md5": {
+   "cand-001-s1-parallel-3.json": "ef1cbf2459da64cf35774704c56d29cc",
+   "cand-002-gate5-selfhit-77.json": "ad11b281e142b7d79e61ce6c9eb76bb5",
+   "cand-003-cache-skip-78.json": "dce71679d8e850211c456b7bbfcbf121",
+   "cand-004-gate7-timeout-track.json": "75ce06510554128a81347a268ad23b6d",
+   "cand-005-sibling-fix-shape.json": "5c6490a45c655793d579d803a4808d88",
+   "cand-101-inv119-wound-prescriptions.json": "2f6c8f4c267713f35b406bd425245433",
+   "cand-skirt-201.json": "0b05ad5e1548c5ab746ca1a37eddfc30"
+  },
+  "registry": {
+   "md5": "1d734062fed979f49beb5420d62783b6",
+   "bytes": 7373,
+   "class_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11"
+   ]
+  },
+  "noise": {
+   "md5": "ef0b34e31d16b24a56272dc79d894ced",
+   "bytes": 24435
+  },
+  "prereg": {
+   "prereg-integ001.json": "716cadd5bef99f27c0709cafab54d9e4",
+   "prereg-mint.json": "cb0be0d155744e745dc6d16767c3394a",
+   "prereg-mint.route.json": "e4ed0b54201ff0653ba71eef37b09787",
+   "prereg-obs001.json": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+   "prereg-obs002.json": "3a368eda60e8c819752ecee53a10348d"
+  },
+  "bank_distills": {
+   "distill-integration-20261219.md": "5fea8284b3d547f5cd5b1b1f43e73640",
+   "distill-obs001.md": "8d5efedd..",
+   "distill-obs002.md": "e61ef86e.."
+  },
+  "contract_md5": "97091ac57c9cf2d7d328488838169fac",
+  "anchors_md5": "6b4b04cf818f6a1e5408d95227a9aef4",
+  "charter_md5": "20dd6ee613e0e412b8249b7169d3e538"
+ },
+ "reconciliation": {
+  "method": "row fingerprint = md5 of normalized JSON of the nine schema fields (prov stripped; keys sorted, compact separators) - contract setci-rsi-ledger-row/1 fields {run_id,cand_id,round,wall_ms,compiled,keep,judge_pack_md5,verdict,ts,prov?}; gate1 = live-home 12-row set; gate2 = in-batch cross-home mutual check; fp8 (ts-stripped) computed as auxiliary ts-shift detector",
+  "raw_N": 92,
+  "gate1_excluded": 78,
+  "gate1_clusters": 12,
+  "gate1_pass": 14,
+  "unique_M": 14,
+  "backflow_Mp": 14,
+  "batch_cross_home_dups": 0,
+  "fp8_ts_shift_hits": 0,
+  "gate1_cluster_table": [
+   {
+    "fp9": "79d3a3027c3d688c32537ac72e442e06",
+    "live_lines": [
+     1
+    ],
+    "ts": [
+     "2026-12-17T05:40:00+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      1
+     ],
+     "_m2s317-monsterclean-20261219": [
+      1
+     ],
+     "_m2s317-res87-data-20261219": [
+      1
+     ],
+     "_m2s317-skirtland-20261219": [
+      1
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      1
+     ],
+     "_m2s317-skirtprep-20261218": [
+      1
+     ],
+     "_m2s317-uplpatch-20261219": [
+      1
+     ],
+     "_setci-push-rsi-20261219": [
+      1
+     ],
+     "_setci-uploadfix-20261219": [
+      1
+     ]
+    },
+    "copy_count": 9,
+    "carrier_home_count": 9
+   },
+   {
+    "fp9": "561075918b2297d9b670c3c373c80a47",
+    "live_lines": [
+     2
+    ],
+    "ts": [
+     "2026-12-17T23:50:00+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      2
+     ],
+     "_m2s317-monsterclean-20261219": [
+      2
+     ],
+     "_m2s317-res87-data-20261219": [
+      2
+     ],
+     "_m2s317-skirtland-20261219": [
+      2
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      2
+     ],
+     "_m2s317-skirtprep-20261218": [
+      2
+     ],
+     "_m2s317-uplpatch-20261219": [
+      2
+     ],
+     "_setci-push-rsi-20261219": [
+      2
+     ],
+     "_setci-uploadfix-20261219": [
+      2
+     ]
+    },
+    "copy_count": 9,
+    "carrier_home_count": 9
+   },
+   {
+    "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+    "live_lines": [
+     3
+    ],
+    "ts": [
+     "2026-12-18T10:32:30+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      3
+     ],
+     "_m2s317-skirtland-20261219": [
+      3
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      3
+     ],
+     "_m2s317-uplpatch-20261219": [
+      3
+     ],
+     "_setci-push-rsi-20261219": [
+      3
+     ],
+     "_setci-uploadfix-20261219": [
+      3
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+    "live_lines": [
+     4
+    ],
+    "ts": [
+     "2026-12-18T10:51:24+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      4
+     ],
+     "_m2s317-skirtland-20261219": [
+      4
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      4
+     ],
+     "_m2s317-uplpatch-20261219": [
+      4
+     ],
+     "_setci-push-rsi-20261219": [
+      4
+     ],
+     "_setci-uploadfix-20261219": [
+      4
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "61e405997b7eacef499f1c0411a96e71",
+    "live_lines": [
+     5
+    ],
+    "ts": [
+     "2026-12-18T11:27:42+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      5
+     ],
+     "_m2s317-skirtland-20261219": [
+      5
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      5
+     ],
+     "_m2s317-uplpatch-20261219": [
+      5
+     ],
+     "_setci-push-rsi-20261219": [
+      5
+     ],
+     "_setci-uploadfix-20261219": [
+      5
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+    "live_lines": [
+     6
+    ],
+    "ts": [
+     "2026-12-18T11:56:40+08:00"
+    ],
+    "carriers": {
+     "_m2s317-inv119-prep-20261218": [
+      6
+     ],
+     "_m2s317-skirtland-20261219": [
+      6
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      6
+     ],
+     "_m2s317-uplpatch-20261219": [
+      6
+     ],
+     "_setci-push-rsi-20261219": [
+      6
+     ],
+     "_setci-uploadfix-20261219": [
+      6
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+    "live_lines": [
+     7
+    ],
+    "ts": [
+     "2026-12-18T18:36:07+08:00"
+    ],
+    "carriers": {
+     "_m2s317-skirtland-20261219": [
+      7
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      7
+     ],
+     "_m2s317-skirtprep-20261218": [
+      3
+     ],
+     "_m2s317-uplpatch-20261219": [
+      7
+     ],
+     "_setci-push-rsi-20261219": [
+      7
+     ],
+     "_setci-uploadfix-20261219": [
+      7
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+    "live_lines": [
+     8
+    ],
+    "ts": [
+     "2026-12-18T19:23:43+08:00"
+    ],
+    "carriers": {
+     "_m2s317-skirtland-20261219": [
+      8
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      8
+     ],
+     "_m2s317-skirtprep-20261218": [
+      4
+     ],
+     "_m2s317-uplpatch-20261219": [
+      8
+     ],
+     "_setci-push-rsi-20261219": [
+      8
+     ],
+     "_setci-uploadfix-20261219": [
+      8
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "9f28be1c41672cd267def9abc1019e4a",
+    "live_lines": [
+     9
+    ],
+    "ts": [
+     "2026-12-19T04:07:12+08:00"
+    ],
+    "carriers": {
+     "_m2s317-skirtland-20261219": [
+      9
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      9
+     ],
+     "_m2s317-skirtprep-20261218": [
+      5
+     ],
+     "_m2s317-uplpatch-20261219": [
+      9
+     ],
+     "_setci-push-rsi-20261219": [
+      9
+     ],
+     "_setci-uploadfix-20261219": [
+      9
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "fcad20444aaeccd942bfbea15d07608a",
+    "live_lines": [
+     10
+    ],
+    "ts": [
+     "2026-12-19T04:28:38+08:00"
+    ],
+    "carriers": {
+     "_m2s317-skirtland-20261219": [
+      10
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      10
+     ],
+     "_m2s317-skirtprep-20261218": [
+      6
+     ],
+     "_m2s317-uplpatch-20261219": [
+      10
+     ],
+     "_setci-push-rsi-20261219": [
+      10
+     ],
+     "_setci-uploadfix-20261219": [
+      10
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "46e230a5e50006a0418289477cb684e8",
+    "live_lines": [
+     11
+    ],
+    "ts": [
+     "2026-12-19T03:53:42+08:00"
+    ],
+    "carriers": {
+     "_m2s317-monsterclean-20261219": [
+      3
+     ],
+     "_m2s317-skirtland-20261219": [
+      11
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      11
+     ],
+     "_m2s317-uplpatch-20261219": [
+      11
+     ],
+     "_setci-push-rsi-20261219": [
+      11
+     ],
+     "_setci-uploadfix-20261219": [
+      11
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   },
+   {
+    "fp9": "02a1e546842780cbe03d6690ced6cd41",
+    "live_lines": [
+     12
+    ],
+    "ts": [
+     "2026-12-19T03:41:10+08:00"
+    ],
+    "carriers": {
+     "_m2s317-res87-data-20261219": [
+      3
+     ],
+     "_m2s317-skirtland-20261219": [
+      12
+     ],
+     "_m2s317-skirtland-rsi-20261219": [
+      12
+     ],
+     "_m2s317-uplpatch-20261219": [
+      12
+     ],
+     "_setci-push-rsi-20261219": [
+      12
+     ],
+     "_setci-uploadfix-20261219": [
+      12
+     ]
+    },
+    "copy_count": 6,
+    "carrier_home_count": 6
+   }
+  ],
+  "reconciliation_line": "92 -> (gate1: -78, 12 clusters) -> 14 -> (gate2: -0) -> M=14 -> backflow M'=14"
+ },
+ "excluded_duplicate_rows": [
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_m2s317-inv119-prep-20261218",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_m2s317-monsterclean-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-monsterclean-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-monsterclean-20261219",
+   "line": 3,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_m2s317-res87-data-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-res87-data-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-res87-data-20261219",
+   "line": 3,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 7,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 8,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 9,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 10,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 11,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-20261219",
+   "line": 12,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 7,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 8,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 9,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 10,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 11,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_m2s317-skirtland-rsi-20261219",
+   "line": 12,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 3,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 4,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 5,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_m2s317-skirtprep-20261218",
+   "line": 6,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 7,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 8,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 9,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 10,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 11,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_m2s317-uplpatch-20261219",
+   "line": 12,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 7,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 8,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 9,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 10,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 11,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_setci-push-rsi-20261219",
+   "line": 12,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 1,
+   "run_id": "furnace-49815017981",
+   "cand_id": "cand-002",
+   "ts": "2026-12-17T05:40:00+08:00",
+   "fp9": "79d3a3027c3d688c32537ac72e442e06",
+   "live_lines": [
+    1
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 2,
+   "run_id": "furnace-50003738686",
+   "cand_id": "cand-005",
+   "ts": "2026-12-17T23:50:00+08:00",
+   "fp9": "561075918b2297d9b670c3c373c80a47",
+   "live_lines": [
+    2
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 3,
+   "run_id": "rsi-init-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:32:30+08:00",
+   "fp9": "e50fd72031e0bc6f64fed6899fec0f55",
+   "live_lines": [
+    3
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 4,
+   "run_id": "rsi-doctor-local-20261218",
+   "cand_id": null,
+   "ts": "2026-12-18T10:51:24+08:00",
+   "fp9": "39cc2cefc3c3acca1c37e9c6de43eb40",
+   "live_lines": [
+    4
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 5,
+   "run_id": "rsi-cand-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:27:42+08:00",
+   "fp9": "61e405997b7eacef499f1c0411a96e71",
+   "live_lines": [
+    5
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 6,
+   "run_id": "rsi-applygate-local-20261218",
+   "cand_id": "cand-101",
+   "ts": "2026-12-18T11:56:40+08:00",
+   "fp9": "ee90c4a6e4665f7dbff536771e68e179",
+   "live_lines": [
+    6
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 7,
+   "run_id": "skirtprep-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-18T18:36:07+08:00",
+   "fp9": "4ee83e067031e76c50a3530c85bdc7c3",
+   "live_lines": [
+    7
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 8,
+   "run_id": "skirtprep-doctor-20261218",
+   "cand_id": "doctor",
+   "ts": "2026-12-18T19:23:43+08:00",
+   "fp9": "f91cd687e606222e091f9bc5a23b34e4",
+   "live_lines": [
+    8
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 9,
+   "run_id": "skirtprep-report-20261219",
+   "cand_id": "cand-skirt-201",
+   "ts": "2026-12-19T04:07:12+08:00",
+   "fp9": "9f28be1c41672cd267def9abc1019e4a",
+   "live_lines": [
+    9
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 10,
+   "run_id": "skirtfix-init-20261218",
+   "cand_id": "init",
+   "ts": "2026-12-19T04:28:38+08:00",
+   "fp9": "fcad20444aaeccd942bfbea15d07608a",
+   "live_lines": [
+    10
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 11,
+   "run_id": "mclean-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:53:42+08:00",
+   "fp9": "46e230a5e50006a0418289477cb684e8",
+   "live_lines": [
+    11
+   ]
+  },
+  {
+   "home": "_setci-uploadfix-20261219",
+   "line": 12,
+   "run_id": "res87-data-init-20261219",
+   "cand_id": "init",
+   "ts": "2026-12-19T03:41:10+08:00",
+   "fp9": "02a1e546842780cbe03d6690ced6cd41",
+   "live_lines": [
+    12
+   ]
+  }
+ ],
+ "rows_to_integrate": [
+  {
+   "fp9": "4f66ac7bf272fa5cc725fc9c6fdd23b2",
+   "source_home": "_m2s317-res87-data-20261219",
+   "first_line": 4,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-res87-data-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T05:01:19+08:00"
+   ],
+   "has_prov": false,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "res87-data-report-20261219",
+    "cand_id": "cand-res87-301",
+    "round": "RES87-DATA-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": "9a84bb0a6054d669b454f33446c3f356",
+    "verdict": "report-317ledger-57-122-137-1-monster-proposal-2case-devtree-precedent-no-advance-claimed",
+    "ts": "2026-12-19T05:01:19+08:00"
+   }
+  },
+  {
+   "fp9": "2b4d744c37d93f97d52e57416bdd5b50",
+   "source_home": "_m2s317-skirtland-20261219",
+   "first_line": 13,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T05:56:13+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-ANCHOR-5of6-RED-registry-pin-stale (errors/registry.json measured 1d734062fed979f49beb5420d62783b6 vs pin d73f9a5633274fc121a4a8b0f22ac75f; delta forensics vs skirtprep rsi-work copy = exactly 16 diff lines = E10+E11 lawful dated appends of 2026-12-19 registry-int seat batch SETCI-RSI-INTEG-001, zero other drift; anchors.json amendment 2026-12-19 lists ledger prov + baseline roll only, registry pin not refreshed; GAP-[SKIRTLAND]-1 open, wave owner rules) + copy integrity 134 files md5-all-match vs handoff source (zero write-back) + alignment snapshot origin/main 51c0fce632d3aeef2c76358e88fe7861b7b3421c (fetch rc=0 first shot, local HEAD concur, commit 2026-12-18T19:27:51+08:00 run #83 settled green) + tree_audit rsi-work zero .v/.lean (documents-config face) + registry_audit ref=origin/main pair ConstructiveWorld_Live/order.txt+_CoqProject: order=1464 keyed=1463, coqproject=1558 module=1380, findings 194 (duplicates 93 / anchors 18 / orphans 83) data-not-gate exit 0",
+    "ts": "2026-12-19T05:56:13+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-20261219",
+     "integrated_at": "2026-12-19T05:56:13+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "f042238f84a783d082d8e9cc2b33da84",
+   "source_home": "_m2s317-skirtland-20261219",
+   "first_line": 14,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T06:04:35+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init2-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init2-anchor-REMINT-6of6-GREEN (GAP-[SKIRTLAND]-1 closed: errors/registry.json pin refreshed d73f9a5633274fc121a4a8b0f22ac75f -> 1d734062fed979f49beb5420d62783b6 via anchors.json dated amendment #4 on this copy face only; delta forensics re-proven this round: diff vs skirtprep rsi-work pre-append face (md5 equals the old pin d73f9a56...) = exactly 16 added lines closing the E9 object + the E10/E11 class objects, zero other drift = lawful dated appends of registry-int seat batch SETCI-RSI-INTEG-001, pre-registered E10-c/E11-c at inv119 findings/rsi-doctor.md:20-21; post re-mint recheck python anchor verify rc=0 6of6 GREEN; source handoff home untouched, old pin still on the source face, zero write-back) + copy integrity re-verified this round: 134 files per side, 133/134 byte-equal, sole delta ledger.jsonl = prior init row 13 append + tree_audit rsi-work exit 0 all-zero (0 .v/.lean, green-disk freeze) + registry_audit ref=origin/main exit 0 findings 194 (duplicates 93 / anchors 18 / orphans 83) order=1464 keyed=1463 data-not-gate, byte-consistent with the 05:54 prior round + alignment snapshot origin/main 51c0fce632d3aeef2c76358e88fe7861b7b3421c (local HEAD concurs; fetch-verified rc=0 05:56 by row 13; this round refresh NETRED rc=128 x3 rounds 06:02:15/06:03:02/06:03:48 ~21s connect timeouts, 25s x3 retry loop spent, no repin without net_diag diagnose, GAP-[SKIRTLAND]-2 open: run/apply seats re-fetch per align-first before any push) + exp rows EXP-20261218-0141/-0142 appended (batch filter reading count=0 total=26 quoted - known ledger/index desync family)",
+    "ts": "2026-12-19T06:04:35+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-20261219",
+     "integrated_at": "2026-12-19T06:04:35+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "5848fd940451faa61af5c884ca52bb74",
+   "source_home": "_m2s317-skirtland-20261219",
+   "first_line": 15,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T08:20:30+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init3-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init3-reentry-VERIFY-6of6-GREEN (workflow relaunch 08:13 re-asked step 1; prior rounds 1-2 artifacts preserved; this round re-measured everything live, wrote nothing on faces that already passed: anchors 6/6 re-measured rc=0 python recheck incl amendment#4 2026-12-19 remint note; copy integrity re-verified 134 files/side strict path+hash, deltas exactly anchors.json remint + ledger.jsonl init rows, zero other drift; source home zero-write re-proven: content face byte-equal to pre-work manifest 05:55 incl 6 runtime .zcode dwfrun files unchanged since Dec 16-19 04:22 mtimes; self-inflicted cp artifact fully remediated this round: relaunch cp -r with dst pre-existing nested src mirror into rsi-work/rsi-home, artifact removed whole-tree 08:16, r3 manifests 134/134 top-level only) + alignment refresh FETCH rc=0 FIRST SHOT 08:18:58 origin/main=51c0fce632d3aeef2c76358e88fe7861b7b3421c local HEAD concurs (NETRED window of 06:02-06:04 cleared; GAP-[SKIRTLAND]-2 refresh action fulfilled and closed; align-first three-point law still binds run/apply seats at their own push time) + tree_audit rsi-work exit 0 all-zero 0 .v/.lean green-disk freeze + registry_audit ref=origin/main exit 0 findings 194 (duplicates 93 / anchors 18 / orphans 83) order=1464 keyed=1463 byte-consistent with rounds 1-2 (data-not-gate) + this cp round nested-artifact event recorded as process lesson (re-copy law: seed-copy detection before cp -r; rm only own artifact, .zcode runtime files untouched)",
+    "ts": "2026-12-19T08:20:30+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-20261219",
+     "integrated_at": "2026-12-19T08:20:30+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "bf4fb02776da9ec12ea57c7d4774d45e",
+   "source_home": "_m2s317-skirtland-20261219",
+   "first_line": 16,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T11:25:35+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init4-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init4-reentry-VERIFY-6of6-GREEN (workflow re-asked step 1 verbatim, round 4; disposition per this seat's round-3 re-entry precedent: re-measure everything live, re-write nothing that already passed; no re-mint needed - anchors.json amendment #4 2026-12-19 stands) + anchors 6/6 re-measured rc=0 python recheck (errors/registry.json pin 1d734062fed979f49beb5420d62783b6 = measured; amendment-entries=4) + copy integrity re-verified: fresh manifests manifest-src-r4/manifest-dst-r4.txt 134 files per side, strict path+hash diff exactly 2 lawful deltas (anchors.json ec674b47->1bceb457 remint face; ledger.jsonl append-only rows 12->15), zero other drift on 132 paths; no nested rsi-home tree (round-3 cp incident not repeated); source home zero-write re-proven 3rd time (fresh src manifest byte-equal to pre-work manifest-src.txt 05:55; source anchors still carries only the old pin d73f9a56) + LEDGER-FACE-NOTE fail-loud data: dst ledger md5 at manifest time 3cd86ee299e2d84072ad4a8d89fdde9b vs the round-3 report's recorded 5e494e5e... while row count stays 15 - byte-face drift of the append-only ledger between the r3 manifest and this round; all 15 rows JSON-parse clean, keys subset-of-schema, row15 exact; manifest r3-vs-r4 diff confirms the ledger line is the sole dst change; registered as observation, disposition with wave judging seat (r3 append-script incident on record at r3 report R7) + alignment snapshot: fetch rc=128 x3 rounds 11:22:32/11:23:17/11:24:02 (~21s connect timeouts + one empty reply; NETRED window re-entered after the 08:18:58 green; 3-round retry loop spent with 24s backoff, harness-capped substitute for the 25s precedent; fetch-side reds only, no push, no naked push) + TREE ADVANCED + LOCAL DIVERGENCE (new material fact vs round 3): local origin/main ref = 57cf9add6014002b34f691d20f27251f88c4032c (commit 2026-12-19T10:21:02+08:00 ci(setci-core) re-face step16 upload to one-file tar + 5x180s retry window [UPLPATCH-20261219]; +1 advance over the 51c0fce round-3 snapshot; ref face only, NOT fetch-verified by this seat), local main HEAD = 8df01312723cc722b02b03f9b35701b34884d65b (2026-12-19T10:18:52+08:00 ci: mark upload steps continue-on-error infra non-blocking) - origin/main ref and local main DIVERGED 1/1, neither is descendant of the other; GAP-[SKIRTLAND]-3 registered: run/apply seats re-fetch per align-first at their own push window and resolve the 1/1 divergence before any push, E7 blind-push-non-fast-forward law binds; this seat pushes nothing + tree_audit rsi-work r4 exit 0 all-zero (0 .v/.lean, 0 decls, 0 unsound-feature hits; green-disk freeze holds, 137 cleaned pieces untouched) + registry_audit ref=origin/main r4 exit 0: order=1464 keyed=1463 = contract baseline_compiled_count, coqproject=1558 module=1380 flag_filtered=178, findings 194 (duplicates 93 / anchors 18 / orphans 83) byte-consistent with rounds 1-3, data-not-gate + exp_list readings both count=0/total=26 (batch SKIRTLAND-20261219 and SETCI-RSI-INTEG-001) quoted - known ledger/index desync family GAP-[SKIRTPREP]-3 lineage",
+    "ts": "2026-12-19T11:25:35+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-20261219",
+     "integrated_at": "2026-12-19T11:25:35+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "b60d4445d0a58c6190824bdbe6339ede",
+   "source_home": "_m2s317-skirtland-20261219",
+   "first_line": 17,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T14:36:00+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init5-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init5-reentry-VERIFY-6of6-GREEN (workflow re-asked step 1 verbatim, round 5; round-3/4 re-entry precedent: re-measure everything live, re-write nothing that already passed; no re-mint needed - anchors.json amendment #4 2026-12-19 stands, USAGE §5 dated-amendment form re-confirmed as governing law) + anchors 6/6 re-measured rc=0 python recheck (amendment-entries=4) + copy integrity re-verified: fresh manifests manifest-src-r5/manifest-dst-r5.txt 134 files per side, strict path+hash diff exactly 2 lawful deltas (anchors.json ec674b47->1bceb457 remint face; ledger.jsonl append-only rows 12->16), no nested rsi-home tree (round-3 incident not repeated), source home zero-write re-proven 4th time (src manifest byte-equal to pre-work manifest-src.txt; source anchors still old pin d73f9a56 only, new pin 0 hits) + alignment refresh FETCH rc=0 FIRST SHOT 14:29:52 origin/main=d9c39f16b32bb9e1801ee1f3dd98ce94eb8411b4 (2026-12-19T10:38:54+08:00 ci: convert upload steps to run-form tolerant retry 5x180s deep-window + 3x60s coqchk logs; +2 over the round-3 snapshot 51c0fce; NETRED window of 11:22-11:24 cleared), local main HEAD 8df01312723cc722b02b03f9b35701b34884d65b unchanged, rev-list left-right 2/1 DIVERGENCE CONFIRMED FETCH-VERIFIED - GAP-[SKIRTLAND]-3 fact update (was 1/1 ref-face-only in round 4), stays OPEN, rebase/merge + push resolution is run/apply-seat authority, E7 blind-push law binds, this seat pushes nothing + tree_audit r5 exit 0 all-zero (0 .v/.lean, green-disk freeze holds, 137 cleaned pieces untouched) + registry_audit ref=origin/main r5 exit 0 on the fresh d9c39f1 face: order=1464 keyed=1463 = contract baseline_compiled_count, coqproject=1558 module=1380 flag_filtered=178, findings 194 (duplicates 93 / anchors 18 / orphans 83) byte-consistent with rounds 1-4 (data-not-gate) + exp row EXP-20261219-0023 appended (post-append batch filter count=0/total=26 quoted - known ledger/index desync family GAP-[SKIRTPREP]-3 lineage)",
+    "ts": "2026-12-19T14:36:00+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-20261219",
+     "integrated_at": "2026-12-19T14:36:00+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "42643f1afe8bae38a672385a1e8f85fc",
+   "source_home": "_m2s317-skirtland-rsi-20261219",
+   "first_line": 13,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtland-rsi-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T15:40:32+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtland-init-20261219",
+    "cand_id": "init",
+    "round": "SKIRTLAND-RSI-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-pass-anchors-6of6-registry-anchor-recast-E10E11",
+    "ts": "2026-12-19T15:40:32+08:00",
+    "prov": {
+     "source_home": "_m2s317-skirtland-rsi-20261219",
+     "integrated_at": "2026-12-19T15:40:32+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "bb18178dfa0c89d05fb0bf76f0404001",
+   "source_home": "_m2s317-skirtprep-20261218",
+   "first_line": 7,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-skirtprep-20261218"
+   ],
+   "ts_values": [
+    "2026-12-19T07:20:00+08:00"
+   ],
+   "has_prov": false,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "skirtfix2-init-20261219",
+    "cand_id": "init",
+    "round": "SKIRTFIX2-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-pass-anchors-6of6-rs-copy-reuse",
+    "ts": "2026-12-19T07:20:00+08:00"
+   }
+  },
+  {
+   "fp9": "85f4e7a36b152388d5f88e46e14c6208",
+   "source_home": "_m2s317-uplpatch-20261219",
+   "first_line": 13,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_m2s317-uplpatch-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T09:56:53+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "uplpatch-init-20261219",
+    "cand_id": "init",
+    "round": "UPLPATCH-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-REMINT-6of6-GREEN (errors/registry.json measured 1d734062fed979f49beb5420d62783b6 vs stale handoff pin d73f9a5633274fc121a4a8b0f22ac75f; adjudicated lawful growth not unknown drift: pre-append face skirtprep rsi-work copy md5=old pin, diff = exactly 16 added lines one hunk 76a77,92 = E9 object close + E10/E11 lawful dated appends of 2026-12-19 registry-int seat batch SETCI-RSI-INTEG-001, citation chain re-verified E10-c/E11-c pre-registered at inv119 findings/rsi-doctor.md:20-21; pin refreshed via anchors.json dated amendment #4 on this copy face only, recheck rc=0 6of6 GREEN, handoff source home zero write-back re-proven post-edit) + copy integrity 134 files md5-all-match cp -a with source before/after manifests identical + tree_audit rsi-work exit 0 all-zero 0 .v/.lean green-disk freeze + exp_list symptom searches upload-retry/artifact-compression count=0 total=26 absence-confirmed + PRM calibration ledger domain UPLPATCH-20261219 0/270 rows new-domain + discipline: zero .v touched / no extract / no certify / no push by this seat",
+    "ts": "2026-12-19T09:56:53+08:00",
+    "prov": {
+     "source_home": "_m2s317-uplpatch-20261219",
+     "integrated_at": "2026-12-19T09:56:53+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "7a89400e85152a4878d620bb1458b315",
+   "source_home": "_setci-push-rsi-20261219",
+   "first_line": 13,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_setci-push-rsi-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T10:20:40+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "pushrsi-init-20261219",
+    "cand_id": "init",
+    "round": "SETCI-PUSH-RSI-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-pass-anchors-5of6-registry-growth-amended-6of6-e10e11",
+    "ts": "2026-12-19T10:20:40+08:00",
+    "prov": {
+     "source_home": "_setci-rsi-handoff-20261218/rsi-home",
+     "integrated_at": "2026-12-19T10:16:50+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "86b5aba714248c69fb016b387f53d7e8",
+   "source_home": "_setci-push-rsi-20261219",
+   "first_line": 14,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_setci-push-rsi-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T10:34:58+08:00"
+   ],
+   "has_prov": false,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "pushrsi-doctor-20261219",
+    "cand_id": "doctor",
+    "round": "SETCI-PUSH-RSI-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "doctor: anchors 6/6 md5-match; patrol E1/E6 PASS (control vo both layouts live 105484B), E2 PASS content face (8 export pairs cover build/gate7/gate5/coqchk x win+mac, step-coverage scan mechanical) with md5-face RED-note (mint blob 4297fe2 = pin 8f7a063e exact; main blob 4df8fbf2 after 8df0131 UPLPATCH +2 lines continue-on-error on upload steps 16/18; dated contract amendment pending = GAP-[PUSHRSI]-6), E3 parse PASS x3 + ARITY RED x2 (wave-script probe blocks call probe(url) 1 arg vs def probe(url, timeout) 2 args, AST-verified; window-probe leg dies on first poll so the dispatch leg is structurally blocked in script form = GAP-[PUSHRSI]-5), E4 not-runnable registered (no node on PATH; template pin green), E5 PASS (job cap 720min only, no gate-cap raise, diff 8df0131 = continue-on-error only), E7 vacuous-pass (zero git push/fetch in furnace faces), E8 RED (WAVE-ORDER lacks prereg-binding line = GAP-[PUSHRSI]-3, recidivism per bank/distill-integration-20261219.md:21-27), E9 OBS001-gate PASS (try/except utf-8-sig at wf-setci-rsi-obs-001.dwf.ts:50-56) + template bare-read residual registered (wf-setci-rsi.dwf.ts:88-92, frozen surface), E10/E11 N/A (no staged .v pool, zero-compile wave); E12-c upload-channel-etimedout pre-registered findings-only (case = #84 50286088272 + #85 50368629723 both red at steps16/18 upload-artifact with gate7/gate5/coqchk all success; jobs API read live); NETRED cross-table: net_diag diagnose verdict bridge-hijacked (3 insteadOf rows + curloptresolve github.com:443 140.82.114.20) with api lane hot 02:21Z -> cold 02:28Z = deep-window flip stacking on the bridge; 25s-budget curls attempt-1 OK x3 right after 2s sub-budget probes all cold; noise recompute n=10 (new member #85 wall 328.05min gate7 6469s from API): all-furnace r/m 93.5% vs canon 74.1 refresh 95.7 / success-only 21.1% unchanged n=4 / gate7 50.1% CV16.2% n=9; #86 in-flight right-censored; registry_audit rc9 registered face reproduced; verify_vo selftest 13 judgments PASS; tree_audit gates root zero .v/.lean honest negative; three forbiddens in force: no-extract/no-certify/no-push; findings = findings/rsi-doctor.md",
+    "ts": "2026-12-19T10:34:58+08:00"
+   }
+  },
+  {
+   "fp9": "1b85da4f97606b156ef6753928178489",
+   "source_home": "_setci-push-rsi-20261219",
+   "first_line": 15,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_setci-push-rsi-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T11:25:00+08:00"
+   ],
+   "has_prov": false,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "pushrsi-oj-20261219",
+    "cand_id": "oj",
+    "round": "SETCI-PUSH-RSI-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": "d74a076341ffeea868b60333558c1eec",
+    "verdict": "judge (CP4/CP5): pack reuse verified byte-deterministic (rerun md5 == mint d74a0763..., first rerun without rubric flag emitted R-PRM-1.2 bytes and was discarded, caller-side flag omission registered); anchors 6/6 md5-match re-measured this session; label mechanical rule = four certificates AND step16 SUCCESS AND noise contrast -> label false (four-cert and step16 inputs do not exist yet: run 88 in flight at step 8 build, remedy face verified landed upstream d9c39f1, step 16/18 tolerant-retry names read from jobs API 02:56Z); verdict INSUFFICIENT grade G1 (prereg-consistent facet split), zero false green (score refusal_rate 1.0, zero_tolerance_ok true); route full-audit (refusal: human reads) with envelope chain/step5/pack-md5; prm_ledger append admitted id PRM-SETCI-PUSH-RSI-20261219-SETCI-PUSH-RSI-2-7653addc; --state replay {admission_state admitted, domain SETCI-PUSH-RSI-20261219, last_round SETCI-PUSH-RSI-20261219-oj-prsi-cp4cp5}; net_diag fourth consecutive bridge-hijacked 03:05:12Z not degraded with api 4/4 candidates HTTP 200 (window open on api face, git face rides file:// bridge, operator surgery GAP-1 stands); tree_audit gates root zero .v/.lean honest negative; registry_audit rc 9 third reproduction (no order.txt/_CoqProject on main); verify_vo selftest thirteen judgments PASS; candidate finalized rsi-work/candidates/cand-prsi-401.json (seven-field chain chainType SOURCE); GAP final review: GAP-1..6 confirmed standing (GAP-4 narrowed: remedy landed, residual folded into GAP-7), GAP-7 new (furnace terminal face: four certs + step16 UPLOAD-SUCCESS verbatim + noise recompute with 88 as new member, owner watch terminal pass); three forbiddens in force: no-extract/no-certify/no-push; findings = findings/_wave-prsi.md",
+    "ts": "2026-12-19T11:25:00+08:00"
+   }
+  },
+  {
+   "fp9": "390fd8f2dd9c3289f3a61dc84f1c68fb",
+   "source_home": "_setci-uploadfix-20261219",
+   "first_line": 13,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_setci-uploadfix-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T09:50:04+08:00"
+   ],
+   "has_prov": true,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "uploadfix-init-20261219",
+    "cand_id": "init",
+    "round": "UPLOADFIX-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "init-pass-anchors-5of6-arrival-registry-recast-d73f9a56-to-1d734062-E10E11-legitimate-dated-growth-then-6of6",
+    "ts": "2026-12-19T09:50:04+08:00",
+    "prov": {
+     "source_home": "_setci-rsi-handoff-20261218/rsi-home",
+     "integrated_at": "2026-12-19T09:47+08:00"
+    }
+   }
+  },
+  {
+   "fp9": "faa0ead73ec5108be7c9a59bcab1e616",
+   "source_home": "_setci-uploadfix-20261219",
+   "first_line": 14,
+   "cross_home_count": 1,
+   "homes_carrying": [
+    "_setci-uploadfix-20261219"
+   ],
+   "ts_values": [
+    "2026-12-19T10:05:44+08:00"
+   ],
+   "has_prov": false,
+   "schema_9field_ok": true,
+   "row": {
+    "run_id": "uploadfix-doctor-20261219",
+    "cand_id": "doctor",
+    "round": "UPLOADFIX-20261219",
+    "wall_ms": null,
+    "compiled": null,
+    "keep": null,
+    "judge_pack_md5": null,
+    "verdict": "doctor: anchors 6of6 re-measured match (contract 97091ac5/CHARTER 20dd6ee6/registry 1d734062/dwf 13875139/README a2a7dcf9/template 1e817b0e); noise floor doctor-refresh n=10 wall r/m=93.5pct (new member #85 328.1min completed failure upload-red) success-only 21.1pct n=4 gate7 50.1pct/CVpop16.2pct n=9, fresh 0.06d<7d stale-after 2026-12-26T00:39:44Z; #85 independent re-verify runs+jobs API http200x2: steps16/18 upload failure (23s/22s) with gate7/coqchk/gate5/gate2 all success = WAVE-ORDER four-evidences-green claim confirmed; window-flip evidence step12 upload tree-stats success 2h before step16 red; E12-c upload-channel-etimedout pre-registered findings-only (E10-c/E11-c precedent form; registry untouched md5 1d734062; exp card EXP-20261219-0006); channel probe 3-lane partial verdict: api.github.com 200x2 / github.com 443 split (urllib timeout x2, PowerShell 200, IP pool half-hot) / artifacts.github.com getaddrinfo-failed x2 -> upload red window NOT-HEALED, dispatch gated per CI-operation timing law (window-heal loop mission 2 belongs to wave owner); net_diag diagnose verdict bridge-hijacked but hijack rows scoped to rocqwash/rocq-pi-leibniz feed mirrors (standing infrastructure per net-ops section5, NOT the furnace repo ConstructiveWorld-Set), prescription remove-bridge NOT executed (operator action, registered loud); MCP live fires: net_probe x2 (call1 harness-30s-cap timeout registered as GAP-[UPLOADFIX]-3, call2 rc0) + net_diag x1 diagnose + tree_audit x1 exit0 all-zero (json_out data/tree_audit-rsiwork-uploadfix-doctor.json) + exp_append x3 (EXP-20261219-0006/0007/0008, batch UPLOADFIX-20261219) + exp_list x4 (two tag searches count0 absence-confirmed + batch filter count0 = GAP-2 desync reproduced, append-ids and filter readings both cited); three forbiddens in force: no-extract/no-certify/no-push; zero git push; zero tree write outside this rs copy (noise.json dated block + ledger row + data/* + findings/* only)",
+    "ts": "2026-12-19T10:05:44+08:00"
+   }
+  }
+ ],
+ "new_candidates": [
+  {
+   "file": "cand-prsi-401.json",
+   "home": "_setci-push-rsi-20261219",
+   "rel": "rsi-work/candidates/cand-prsi-401.json",
+   "bytes": 9570,
+   "md5": "42b8af05ff995f5b7c464440cf929c60",
+   "class": "NEW-not-in-live",
+   "schema": "setci-rsi-candidate/1",
+   "status": "finalized (judge seat oj-prsi 2026-12-19)",
+   "note": "known new face of the wave order; finalizes the packcaster draft byte-spine unchanged"
+  },
+  {
+   "file": "cand-prsi-draft.json",
+   "home": "_setci-push-rsi-20261219",
+   "rel": "data/cand-prsi-draft.json (home-level data face, OUTSIDE rsi-work)",
+   "bytes": 6093,
+   "md5": "be9ce9ea986a878ca87a56a2a162a9cc",
+   "class": "NEW-not-in-live (draft precursor face)",
+   "schema": "setci-rsi-candidate/1",
+   "status": "draft (wave data face; finalization into rsi-work/candidates/cand-prsi-401.json belongs to the oj seat)",
+   "note": "same candidate as cand-prsi-401 in draft form (status fields cross-reference); admission face = the finalized 401"
+  },
+  {
+   "file": "cand-res87-301.json",
+   "home": "_m2s317-res87-data-20261219",
+   "rel": "rsi-work/candidates/cand-res87-301.json",
+   "bytes": 9995,
+   "md5": "0767f170d0fd9f805d0b2e33309dbace",
+   "class": "NEW-not-in-live",
+   "schema": "setci-rsi-candidate/1",
+   "status": "report candidate (final_accounting_317 / monster_disposal_proposal / devtree_precedent; ledger row L4 verdict = no-advance-claimed, judge_pack_md5 9a84bb0a6054d669b454f33446c3f356)",
+   "note": "res87 data-report candidate; new since INTEG-001 census"
+  }
+ ],
+ "cand_variant_notes": [
+  {
+   "file": "cand-101-inv119-wound-prescriptions.json",
+   "home": "_m2s317-inv119-prep-20261218",
+   "rel": "rsi-work/candidates/",
+   "bytes": 11015,
+   "md5": "eafa25c199c944449d4e14b7f2aab20d",
+   "live_md5": "2f6c8f4c267713f35b406bd425245433",
+   "live_bytes": 11083,
+   "class": "live-name-variant (STALE copy)",
+   "note": "inv119 rsi-work holds the pre-finalization face; live home + skirtland family (5 homes) carry the 11083B finalized face. Not a new candidate (name exists in live); reflow uses the live face."
+  }
+ ],
+ "new_class_preregistrations": [
+  {
+   "id": "E12-c",
+   "name": "upload-channel-etimedout",
+   "sites": [
+    {
+     "home": "_setci-push-rsi-20261219",
+     "file": "findings/rsi-doctor.md (home level)",
+     "lines": [
+      4,
+      31,
+      77,
+      101,
+      110,
+      115
+     ],
+     "form": "findings-only pre-registration + ledger row pushrsi-doctor-20261219 L14 verdict embeds E12-c",
+     "case": "furnace runs #84 50286088272 + #85 50368629723 both red at steps 16/18 upload-artifact with gate7/gate5/coqchk all success"
+    },
+    {
+     "home": "_setci-uploadfix-20261219",
+     "file": "findings/rsi-doctor.md (home level)",
+     "lines": [
+      70,
+      76,
+      87,
+      121,
+      160,
+      176
+     ],
+     "form": "structured pre-registration JSON block (id \"E12-c\") + ledger row uploadfix-doctor-20261219 L14 verdict embeds E12-c; exp card EXP-20261219-0006 cited by doctor seat",
+     "case": "same two runs; three-lane channel probe: api 200x2 / github.com:443 split / artifacts.github.com getaddrinfo-failed x2"
+    }
+   ],
+   "registry_state": "both homes errors/registry.json md5 1d734062fed979f49beb5420d62783b6 == live (E1..E11, 7373B) = registry untouched; E12 is NOT yet registered anywhere",
+   "adjudication": "belongs to doctor/registry-int seats per growth law (born-compile S14); census seat registers the preregistration only, never self-registers"
+  }
+ ],
+ "prereg_artifacts_non_class": [
+  {
+   "file": "findings/prereg-fcast-prsi.json",
+   "home": "_setci-push-rsi-20261219",
+   "bytes": 1849,
+   "md5_head": "2b78ab4c",
+   "schema": "fcast-prsi-prereg/1",
+   "state": "NEW this wave (judged_at 2026-12-19T02:45:20Z, pack d74a076341ffeea868b60333558c1eec, grade G1 facet-split)",
+   "note": "CP2 PRM preregistration (non-E-class), new face"
+  },
+  {
+   "file": "findings/prereg-fcast-inv120.json",
+   "home": "_m2s317-inv119-prep-20261218",
+   "state": "carried over: already registered by INTEG-001 survey (fc-prereg/1 HOLD)",
+   "note": "not new this wave"
+  },
+  {
+   "file": "findings/prereg-fcast-mclean.json",
+   "home": "_m2s317-monsterclean-20261219",
+   "state": "carried over: already registered by INTEG-001 survey (rocqwash-prereg-fcast/1 pending)",
+   "note": "not new this wave"
+  }
+ ],
+ "distills": {
+  "new": 0,
+  "shared_face": {
+   "file": "bank/distill-integration-20261219.md",
+   "md5": "5fea8284b3d547f5cd5b1b1f43e73640",
+   "bytes": 16159,
+   "present_in": [
+    "LIVE",
+    "_m2s317-skirtland-20261219",
+    "_m2s317-skirtland-rsi-20261219",
+    "_m2s317-uplpatch-20261219",
+    "_setci-push-rsi-20261219",
+    "_setci-uploadfix-20261219"
+   ],
+   "absent_in": [
+    "_m2s317-inv119-prep-20261218",
+    "_m2s317-monsterclean-20261219",
+    "_m2s317-res87-data-20261219",
+    "_m2s317-skirtprep-20261218"
+   ],
+   "verdict": "byte-identical to the live bank face = INTEG-001 distill already landed; zero new distill artifacts this wave"
+  },
+  "distill-obs001/obs002": "present byte-identical in all 9 homes + live (INTEG-001 survey already registered)"
+ },
+ "noise": {
+  "faces": [
+   {
+    "version": "v1-pre-integ",
+    "md5": "690ac5e5a3a884677d8235dd30a5e675",
+    "bytes": 13723,
+    "blocks": {
+     "segments": 3,
+     "observation_wave": 10
+    },
+    "homes": [
+     "_m2s317-inv119-prep-20261218",
+     "_m2s317-monsterclean-20261219",
+     "_m2s317-res87-data-20261219",
+     "_m2s317-skirtprep-20261218"
+    ],
+    "note": "four old homes zero refresh since 2026-12-16T20:49:41Z (res87 mtime 2026-12-18T19:38:45Z but bytes identical)"
+   },
+   {
+    "version": "v2-integ",
+    "md5": "ef0b34e31d16b24a56272dc79d894ced",
+    "bytes": 24435,
+    "blocks": {
+     "segments": 3,
+     "observation_wave": 10,
+     "integ_wave_20261219": 13
+    },
+    "homes": [
+     "_setci-rsi-20261216 (LIVE)",
+     "_m2s317-skirtland-20261219",
+     "_m2s317-skirtland-rsi-20261219",
+     "_m2s317-uplpatch-20261219",
+     "_setci-push-rsi-20261219"
+    ],
+    "note": "live home current face (INTEG-001 doc-int refresh)"
+   },
+   {
+    "version": "v3-doctor",
+    "md5": "cbba73dac8ebbea30410d8b1158d4c2d",
+    "bytes": 29293,
+    "blocks": {
+     "segments": 3,
+     "observation_wave": 10,
+     "integ_wave_20261219": 13,
+     "doctor_wave_20261219": 13
+    },
+    "homes": [
+     "_setci-uploadfix-20261219"
+    ],
+    "note": "unique face = the 6684d20 failed-furnace sample refresh (doctor receipt: floor recompute n=10 wall 93.5% / success-only 21.1% / gate7 50.1% CV16.2, fresh 0.06d, stale-after 2026-12-26); noise write is doctor-exclusive (contract noise_write_authority) - reflow must NOT refresh live noise from this branch copy"
+   }
+  ],
+  "law": "noise.json is doctor-exclusive write (contract noise_write_authority); branch noise faces are inventory evidence only, never a reflow source"
+ },
+ "prm_independent_read": {
+  "face": "mcp__rocqwash__prm_ledger --read --domain SETCI-PUSH-RSI-20261219",
+  "result": "1/274 entries matched: id=PRM-SETCI-PUSH-RSI-20261219-SETCI-PUSH-RSI-2-7653addc, verdict=admitted, ts=2026-12-19T03:07:09Z, actor=oj-prsi",
+  "cross_check": "independently confirms the admitted claim embedded in push-rsi ledger row L15 (pushrsi-oj-20261219)",
+  "wave_domain_state": "--state --domain SETCI-RSI-INTEG-002 -> exit 9 (no rounds recorded): INTEG-002 has no admission round yet (typed data, honestly registered)"
+ },
+ "exp_ledger_id": "EXP-20261219-0028",
+ "exp_search": "symptom strings 回流整合/cross-home/分家 via exp_list full 26-row index: zero hits (honest no-hit registration, second consecutive wave)",
+ "cli_face_registrations": [
+  "python -I (isolated mode) parsing of ledger.jsonl/noise.json/registry.json/prereg files, md5 fingerprints, mtime snapshots = parsing face, not a rocqwash tool CLI live call",
+  "find/grep/ls/wc directory census and word-face search = CLI-face registered; gh api: zero calls"
+ ],
+ "mcp_faces": {
+  "consumed": {
+   "mcp__rocqwash__skills_get": "rocqwash-mcp-calling full text (zero-step gate 1)",
+   "mcp__rocqwash__capability_index": "mode=summary (zero-step gate 1)",
+   "mcp__rocqwash__exp_list": "full 26-row index, symptom search zero hits (zero-step gate 2)",
+   "mcp__rocqwash__prm_ledger": "x2 reads (domain read + wave-domain state, exit 9 typed) - independent PRM cross-check",
+   "mcp__rocqwash__exp_append": "batch=SETCI-RSI-INTEG-002, id=EXP-20261219-0028"
+  },
+  "not_applicable": [
+   {
+    "face": "prm_pack",
+    "reason": "read-only census seat, no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)"
+   },
+   {
+    "face": "prm_score",
+    "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)"
+   },
+   {
+    "face": "prm_route",
+    "reason": "no judge verdict x grade x confidence triple to route (the only judged row this wave is push-rsi oj, already routed full-audit by its own seat)"
+   },
+   {
+    "face": "prm_ledger --append",
+    "reason": "census seat is not an admission face; read faces consumed instead"
+   },
+   {
+    "face": "tree_audit",
+    "reason": "zero .v/.lean tree face consumed by this census (objects are ledger/candidates/findings/bank/noise metadata; zero-CPU law); per-home tree_audit receipts already on disk (uploadfix data/tree_audit-rsiwork-uploadfix-doctor.json exit 0 all-zero etc.)"
+   }
+  ]
+ },
+ "observations": [
+  "O1 snapshot discipline: skirtland-rsi ledger carries the newest row of the batch (L13 15:40:32+08 = 07:40:32Z mtime); all counts are snapshot values, integration seat must re-read",
+  "O2 cross-home copy topology: live rows 1-2 are carried by 9/9 homes, rows 3-12 by 6 homes each; all 78 copies are byte-faithful (single ts per cluster, fp8==fp9 grouping, zero field drift) = copies, not variants",
+  "O3 skirtland-rsi aggregation nest confirmed (12/13 rows verbatim copies); its unique row L13 (skirtland-init, round SKIRTLAND-RSI-20261219) IS in the reflow list",
+  "O4 prov coverage of the 14 reflow rows: 9 have prov, 5 lack it (res87 L4, skirtprep L7, push-rsi L14/L15, uploadfix L14) - prov is optional per contract amendment 2026-12-19; ledger-int adds source_home=first-seen home + integrated_at at append time",
+  "O5 E12-c pre-registered at two homes independently (push-rsi + uploadfix, same case #84/#85, steps16/18 upload red with all gates success); no registry contains E12 (max=E11 everywhere, md5 uniform 1d734062 == live)",
+  "O6 cand-101 stale variant retained in inv119 rsi-work (11015B) vs live/skirtland-family finalized face (11083B) - pre-dates INTEG-001 cand-int finalization or missed sync; live face governs",
+  "O7 cand-prsi-draft (home-level data face) = cand-prsi-401 draft precursor (status fields cross-reference); one candidate, two faces; admission face = finalized 401",
+  "O8 uploadfix noise v3 is the only new noise face (doctor_wave_20261219, +13 rows); live stays at v2; refresh authority is doctor-exclusive",
+  "O9 zero new distills: distill-integration-20261219.md (5fea8284) identical across live + 5 homes; 4 old homes never received it (carried-over asymmetry, registered)",
+  "O10 skirtland init4 row reports an append-only ledger byte-face drift observation (LEDGER-FACE-NOTE, md5 changed between r3/r4 manifests while row count stayed 15) - disposition belongs to the wave judging seat, quoted as-is"
+ ],
+ "deliverables": [
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/integ-inventory-002.json",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/survey-integ-002.md",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/survey-分家普查-integ002.json"
+ ],
+ "prm_feedback": {
+  "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/survey-分家普查-integ002.json",
+  "count": 5,
+  "count_basis": "5 distinct MCP faces consumed in 6 calls (skills_get, capability_index, exp_list, prm_ledger x2, exp_append) - INTEG-001 receipt convention"
+ },
+ "updated": "2026-12-19"
+}

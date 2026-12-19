@@ -1,0 +1,22 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-002-gate5-selfhit-77",
+  "type": "observation",
+  "tier": "primary-refine",
+  "one_change": "already-landed: gate5 CONTROL_BASES 9.3-root fix (commit 4297fe2) - this candidate validates the fix by observation, zero new execution",
+  "prediction": {
+    "segment": "S3-scan-face",
+    "target": "furnace 49815017981 (Set CI #77, head 4297fe2)",
+    "observable": "gate5 step reports CONTROL-SELF-HIT-PASS (no CONTROL-ABSENT) and run conclusion success; gate7 keeps our 5 modules 0/0",
+    "check_signature": "gh api read-only: run conclusion + gate5 job log line + gate7 roster reading",
+    "expires": "2026-12-24"
+  },
+  "advisory_if_kept": "fix 4297fe2 confirmed by furnace evidence - attach to FIXG5 closeout",
+  "minted": "2026-12-17",
+  "note": "first observation-mode candidate: the sibling session's furnace IS the test bench; we only read",
+  "ruling": {
+    "verdict": "keep",
+    "ruled_by": "wave-owner 2026-12-17",
+    "basis": "PRM admitted id ...80afa87b; advisory-obs001 §1 (4/4 signatures); E8 blind-pass"
+  }
+}

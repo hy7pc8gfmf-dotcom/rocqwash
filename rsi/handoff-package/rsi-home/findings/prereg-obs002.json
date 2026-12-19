@@ -1,0 +1,13 @@
+{
+  "schema": "setci-rsi-prereg/1",
+  "wave": "SETCI-RSI-OBS-002",
+  "seat": "fcast1",
+  "pack": "data/pack-obs002.json",
+  "pack_md5": "a3f92e2a688f28a655d429146d007e09",
+  "judged_at": "2026-12-17T23:31:18+08:00",
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "ground_truth": null,
+  "rationale": "六红行与六判语逐件锚合·magic 六数一致；splits 精确对账，balanced 残位点与判据③全量对账如实缺；处方 born-clean 4a＋PRB3 闭链；三判据读数齐。兄弟炉未终态故 G2：MATCH·G2·MED。"
+}

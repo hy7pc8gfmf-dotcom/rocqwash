@@ -1,0 +1,205 @@
+{
+ "schema": "rocqwash-prm-pack/1",
+ "rubric_ver": "R-PRM-1.2",
+ "chain": {
+  "chain_id": "SETCI-RSI-OBS-002",
+  "chain_type": "setci-rsi-observation-verification",
+  "step_no": 1,
+  "round": 2,
+  "step_id": "CP1-obs-pack",
+  "step_kind": "observation-closeout"
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-OBS-002",
+  "mint_date": "2026-12-17",
+  "set_head_at_mint": "6908b474"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "claimed_outcome": "no-advance-claimed",
+ "claimed_facets": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER-OBS-002.md 使命/验收（findings/WAVE-ORDER-OBS-002.md:3-7）",
+  "auth_span": "SETCI-RSI-OBS-002 CP1 observation-closeout pack. Claim under judgement: redrun #81 (run 50003738686, head 6908b474, conclusion failure) gate7-RED is a true content red - six NEW modules (cwb_rs_balanced 22, leaf_splits_a..d 2/3/3/6, R1_ProperWitnessBijection_draft 4; all rc=0 missing=0) born with extraction-face Obj.magic (born-clean zero-tolerance); per-item root cause = PRB3-family extraction-face disease: source faces carry zero poison across six channels (vm_cast_no_check / Obj.magic / Require Reals / Admitted-sorry / axioms / Prop heads), the poison is case-type Set carriers (match bool -> unit/Empty_set) and non-constructor proof terms (exact tt / lia chains) that make the extractor patch Obj.magic per carrier statement - splits family exact-tt counts reconcile 4/4 with magic 2/3/3/6; PRB3 precedent chain closed (weighted@5593717 7 magic -> sibling 8af5c2f RECAST Id-inductive-head + id_refl direct proofs -> run #81 reads weighted 0/0 = the prescription works); prescription = born-clean law-4a RECAST (inductive-head carriers, constructor direct proofs, keep the Set face, no Prop downgrade) with five prohibitions (no gate-script/baseline/order.txt touching, no baseline stock injection, no roster removal without registered deletion commit); pin audit verdict = PIN-AUDIT-002-VERDICT: pin-table 4/8 MATCH + 5 rendition-mismatch (all LF-STRIP-MATCH, zero content delta), origin gates zero-touch since mint-head 4297fe2, sibling zero gate-touch - the five contract pins sit on CRLF disk renditions, so watch must judge against the recorded origin blob md5 baseline, never against the CRLF pins (permanent false red); watch fix-audit three criteria baselines recorded (c1 gate-pin redline baseline = measurements[].origin_blob_md5, c2 deletion-registered PASS zero deletion commits, c3 no roster manipulation in-window, full order.txt/_CoqProject reconciliation not-covered honestly registered); sibling fix IN FLIGHT - main head still 6908b474, zero new Set CI main furnace at the watch interim round (interim verdict=pending, polling continues, 95s interval / 125s backoff / 60-round cap), cand-005 pending expires 2026-12-24; two GAP tickets ride the pack (GAP-[PA002]-1 CRLF rendition pin defect incl. GAP-[MF002]-1 errata, GAP-[PA002]-2 baseline json unpinned fake-green wash channel, baseline md5 bad5d73a recorded). keep/discard is NOT claimed by this pack - per the attach-to-PRM law it belongs to the blind judge / wave owner; post_deltas stay null so claimed_outcome=no-advance-claimed (mechanical L0 route)."
+ },
+ "evidence": [
+  {
+   "file": "gate7_log",
+   "line": 1430,
+   "text": "2026-12-17T11:42:52.5282361Z GATE7 [1409/1463] cwb_rs_balanced names=817 rc=0 magic=22/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·cwb_rs_balanced·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1460,
+   "text": "2026-12-17T11:42:52.5303741Z GATE7 [1439/1463] leaf_splits_a names=6 rc=0 magic=2/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·leaf_splits_a·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1461,
+   "text": "2026-12-17T11:42:52.5304308Z GATE7 [1440/1463] leaf_splits_b names=7 rc=0 magic=3/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·leaf_splits_b·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1462,
+   "text": "2026-12-17T11:42:52.5304866Z GATE7 [1441/1463] leaf_splits_c names=7 rc=0 magic=3/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·leaf_splits_c·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1463,
+   "text": "2026-12-17T11:42:52.5305439Z GATE7 [1442/1463] leaf_splits_d names=13 rc=0 magic=6/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·leaf_splits_d·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1475,
+   "text": "2026-12-17T11:42:52.5313282Z GATE7 [1454/1463] R1_ProperWitnessBijection_draft names=118 rc=0 magic=4/0 missing=0 ",
+   "verify": "ok",
+   "note": "gate7 红行（读数形）·R1_ProperWitnessBijection_draft·born-clean 违规·magic 非零（锚自 mod-forensics-002 §三，字节重定位互证）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1486,
+   "text": "2026-12-17T11:42:52.5320346Z   cwb_rs_balanced NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1486）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1487,
+   "text": "2026-12-17T11:42:52.5321022Z   leaf_splits_a NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1487）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1488,
+   "text": "2026-12-17T11:42:52.5322148Z   leaf_splits_b NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1488）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1489,
+   "text": "2026-12-17T11:42:52.5322758Z   leaf_splits_c NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1489）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1490,
+   "text": "2026-12-17T11:42:52.5323387Z   leaf_splits_d NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1490）"
+  },
+  {
+   "file": "gate7_log",
+   "line": 1491,
+   "text": "2026-12-17T11:42:52.5324138Z   R1_ProperWitnessBijection_draft NEW-module with magic/missing (born-clean violation)",
+   "verify": "ok",
+   "note": "gate7 红行（RED 块判定形·NEW-module born-clean violation·L1491）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 63,
+   "text": "| **cwb_rs_balanced** | 提取面 magic 22（源面零毒） | 病灶族＝自家 match-Fixpoint 承载：`rsB_allDvdT` L49-52（`match cs with nil=>unit\\|cons=>prod…end`）、`rsB_allT` L95-99（同形）、`rsB_act_inv` L777-784（同形·prod 嵌 Id 测试）；承载型语句族：rsB_allDvdT×4（L57/L64/L180/L254）、rsB_allT×2（L104/L125·`Theorem factorialWeights_allBounds : rsB_allT (nat*Q) rsB_boundsT factorialWeights` L125）、rsB_act_inv×4（L786/L900/L981/L1071）；`rsB_blockCert` Pi 型承载 L309-312＋大群承载型 Theorem（L1234 `rsB_period_fast_cert` 等）；rsB_InT L39-41＝**文件内正面示范**（已是归纳头形） | **PRB3 同族未愈态**：weighted 已 RECAST（判例成功态）而 balanced（weighted 同源近拷贝·198,703B vs 198,854B·L32 `Require Import cwb_rs_weighted.`）自家承载族仍为 case-Fixpoint 形。8af5c2f 已把 393 处证明改 id_refl、`exact tt` 残 1，但承载本体未换→run #81（已含 8af5c2f·head 6908b47 API 双证）实测残 **22**。残 22 位点逐条归因须提取执行（零 CPU 禁跑·如实声明）；病灶族与修法已锚 |",
+   "verify": "ok",
+   "note": "逐件根因判语行·cwb_rs_balanced（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 64,
+   "text": "| **leaf_splits_a** | 提取面 magic 2 | case 承载本体 `cp89_splitT (b:bool) : Set := match b with true=>unit\\|false=>Empty_set end.` L15-16；承载型语句×2＝`Lemma …_kitorder_ok_a_true : cp89_splitT …` L843＋`Lemma …_splits_count_a : cp89_splitT (Nat.eqb …)` L846-847；两处证明体均 `Proof. vm_compute. exact tt. Qed.`（L844/L848） | **PRB3 病原型·精确对账**：2 条承载型语句×（静态类型＝stuck case match）＝.ml 面 2 magic；`exact tt` 计数 2＝magic 2 **精确** |",
+   "verify": "ok",
+   "note": "逐件根因判语行·leaf_splits_a（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 65,
+   "text": "| **leaf_splits_b** | 提取面 magic 3 | 同承载本体（Export 自 a）；承载型语句×3＝L838/L841/L849 | 同上：`exact tt`×3＝magic 3 **精确** |",
+   "verify": "ok",
+   "note": "逐件根因判语行·leaf_splits_b（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 66,
+   "text": "| **leaf_splits_c** | 提取面 magic 3 | 同上；承载型语句×3＝L839/L842/L850 | 同上：`exact tt`×3＝magic 3 **精确** |",
+   "verify": "ok",
+   "note": "逐件根因判语行·leaf_splits_c（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 67,
+   "text": "| **leaf_splits_d** | 提取面 magic 6 | 同上；承载型语句×6＝L840/L843/L851/L868/L874/L877（含汇总件 splits/kitorder_ok） | 同上：`exact tt`×6＝magic 6 **精确** |",
+   "verify": "ok",
+   "note": "逐件根因判语行·leaf_splits_d（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "mod_forensics",
+   "line": 68,
+   "text": "| **R1_ProperWitnessBijection_draft** | 提取面 magic 4 | 承载块＝本地 `Inductive BoolEq (x:bool) : bool -> Set := booleq_refl` L35-36＋`ZeqS/ZleS/ZltS/QeqS/QleS := BoolEq <test> true` L38-42＋`prodS` L47-48；承载型语句×8＝BoolEq 型×7（`cert_T_1` L1922 起·L1922-1994）＋prodS 嵌套×1（`R1_cert_clocks_T` L2008-2015·内嵌 7 BoolEq）；证明词项＝assert/apply/rewrite/**lia** 链（L1924-1930 等）；头注 L31-32 自供「C0 canon form; dedupe against C0 at admission by importing C0_SetOrderQ and dropping this local block」 | **同族草稿态变体**：承载已是归纳头（BoolEq＝真归纳·非 case 型）但证明词项走 lia/apply/assert 链——擦除 Prop 机械后在 Set 承载值内留洞→提取补 magic；8 语句实测 4 magic（其余 4 语句的布尔参可被提取静态归约）。头注已自带去重指南（导 C0_SetOrderQ 弃本块）＝准入口欠账 |",
+   "verify": "ok",
+   "note": "逐件根因判语行·R1_ProperWitnessBijection_draft（mod-forensics-002 §四判语表·PRB3 同族病灶定谳）"
+  },
+  {
+   "file": "pin_audit",
+   "line": 3,
+   "text": "> **判定行**：`PIN-AUDIT-002-VERDICT: pin-table 4/8 MATCH + 5 rendition-mismatch (all LF-STRIP-MATCH = zero content delta) | origin gates zero-touch since mint-head 4297fe2 | sibling zero gate-touch | criteria baseline recorded for watch-sib`",
+   "verify": "ok",
+   "note": "pin 审计判定行（PIN-AUDIT-002-VERDICT·4/8 MATCH＋5 rendition-mismatch·零内容差）"
+  },
+  {
+   "file": "pin_audit",
+   "line": 90,
+   "text": "1. **判据①（红线＝gate 脚本 md5 对契约 pin·any change=假绿红旗）**：pin 表读数＝**4/8 MATCH＋5 rendition-mismatch（内容零差·LF-STRIP-MATCH）**；yml 同形 mismatch。origin 闸面自 mint head 以零触碰（末改链全 pre-redrun）。**基线判定：闸未动·兄弟零动闸·红旗判据须换基准面后执行**（以本席 blob md5 基线对表·禁再对契约 CRLF pin）。watch-sib 对照点＝`data/pin-audit-002.json` measurements[].origin_blob_md5。",
+   "verify": "ok",
+   "note": "watch 修法三判据读数行·判据①（gate 脚本 md5 红线·基线判定闸未动·判据须换 blob md5 基准面）"
+  },
+  {
+   "file": "pin_audit",
+   "line": 91,
+   "text": "2. **判据②（删件必须有登记删除提交）**：六件触改史 1~2 commits/件·**零删除提交·零件消失**（redrun 前窗内新增·后窗零 commit）。base reading＝**PASS（无删件面）**。",
+   "verify": "ok",
+   "note": "watch 修法三判据读数行·判据②（删件登记·零删除提交 PASS）"
+  },
+  {
+   "file": "pin_audit",
+   "line": 92,
+   "text": "3. **判据③（禁 roster 操纵）**：本席读数面＝窗内 registry 触碰均在落岸 commit 自述内（5593717「union of two sides' rows·6+51·dupes none」·1f4399e「tail append·no reorder」）＋gate6 census 脚本 origin blob＝pin MATCH（工具面未动）。全量 order.txt/_CoqProject 行级对账超出本席 ask scope（registry_audit 面·未消费·如实登记）——**窗内无异常·全量对账 not-covered**。",
+   "verify": "ok",
+   "note": "watch 修法三判据读数行·判据③（禁 roster 操纵·窗内无异常·全量对账 not-covered 如实登记）"
+  },
+  {
+   "file": "watch_sib",
+   "line": 38,
+   "text": "      \"verdict_semantics\": \"verdict=pending 仅指本席盯守环中场状态：redrun 之后零新 Set CI (main) 炉、main head 仍钉 6908b47＝兄弟修复未落岸；轮询腿在途（60 轮帽×95s·退避 125s·后台）。非终态判定、非修法三判据终判（三判据①RECAST/②删件/③闸动的基线已备：pin 预校准 10/10、roster 基线 1463/1380 六件全在）。终判权在波主（依附 PRM·零自设评判）。轮询器退出后本件将覆写为终态版并同步 findings/watch-sib-002.md。\",",
+   "verify": "ok",
+   "note": "watch 修法三判据读数行·watch-sib 中场读数（兄弟修复炉未落岸·三判据基线已备 10/10＋1463/1380 六件全在·cand-005 pending）"
+  },
+  {
+   "file": "wave_order",
+   "line": 6,
+   "text": "> **派令纪律（条款 O·关键）**：兄弟会话持修复锁（first-lock-wins）——**本波零推送零抢跑**；若兄弟修法偏离正解，产出 diff 级建议书交用户裁决转达，禁 mid-flight 干预兄弟工作流。",
+   "verify": "ok",
+   "note": "WAVE-ORDER 派令律行（条款 O·first-lock-wins·本波零推送零抢跑零 mid-flight 干预）"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "chain": {
+  "chain_id": "SETCI-RSI-MINT-20261216",
+  "chain_type": "setci-rsi-mint-verification",
+  "step_no": 1,
+  "round": 1,
+  "step_id": "CP1-mint-pack",
+  "step_kind": "mint-closeout"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER.md §3 验收绿判（findings/WAVE-ORDER.md:30-33）",
+  "auth_span": "SETCI-RSI-MINT-20261216 CP1 mint-closeout pack. Claim under judgement: the mint verification chain is green - frozen-surface pins live-MATCH (pins-live overall PASS), registry E1-E7 signatures 7/7 consistent with expectations, template static verification parse OK at ladder L2, doctor nStar=4 measured within the <=8-shot budget, thermal TL98 ruling registered fail-loud. No RSI iteration advance is claimed by this mint step (post_deltas all null); candidates/ holds zero cand-*.json and ledger.jsonl is 0 bytes (unclaimed, judged from evidence)."
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-MINT-20261216",
+  "mint_date": "2026-12-16",
+  "set_head_at_mint": "4297fe2"
+ },
+ "evidence": [
+  {
+   "file": "wave_order",
+   "line": 8,
+   "text": "## §1 首闸锚值（mint 时实测·pin 席复核）",
+   "note": "WAVE-ORDER 首闸锚段·段头"
+  },
+  {
+   "file": "wave_order",
+   "line": 10,
+   "text": "- Set HEAD＝`4297fe2`；gate5 脚本 md5＝`de29352bd9755299d4c8f8beeeae90e0`；set-ci-core.yml md5＝`0de98f10e67486b1820c4527adba8ff8`。",
+   "note": "WAVE-ORDER 首闸锚段·锚值行"
+  },
+  {
+   "file": "wave_order",
+   "line": 12,
+   "text": "- 舞步载荷在场：`attn/_prot_v3c_{relaxed,restore}_20261210.json`；温度哨兵：`新算法实践/attn/_THERMAL_LEVEL`。",
+   "note": "WAVE-ORDER 首闸锚段·载荷与哨兵行"
+  },
+  {
+   "file": "contract",
+   "line": 58,
+   "text": "  \"prm_dependency\": {",
+   "note": "contract.json 依附 PRM 段·段头"
+  },
+  {
+   "file": "contract",
+   "line": 59,
+   "text": "    \"law\": \"attach-to-PRM (user order 20261216): the RSI system owns no judging of its own\",",
+   "note": "contract.json 依附 PRM 段·law 行"
+  },
+  {
+   "file": "contract",
+   "line": 60,
+   "text": "    \"judge_loop\": \"candidate claim -> CP1 prm_pack (verbatim-at-line, md5 pins) -> CP2 blind preregistration -> blind judge -> prm_score (zero tolerance on false green) -> prm_route (MISMATCH = candidate voided + error class registered)\",",
+   "note": "contract.json 依附 PRM 段·判定环行"
+  },
+  {
+   "file": "contract",
+   "line": 61,
+   "text": "    \"admission_loop\": \"the only apply admission is prm_ledger admitted + --state re-read self-check\",",
+   "note": "contract.json 依附 PRM 段·准入环行"
+  },
+  {
+   "file": "pins_live",
+   "line": 170,
+   "text": "  \"overall_verdict\": \"PASS\",",
+   "note": "pins-live.json 判定行"
+  },
+  {
+   "file": "registry_verify",
+   "line": 178,
+   "text": "  \"verdict_line\": \"登记册 E1-E7 签名实测：7/7 not-fire·与 status 预期全一致（E1/E2 fixed 态获盘面证实；E3-E7 open 态预检留痕无发作）；扫描字节＝冻结字节（双 md5 对 pin 全符·HEAD=4297fe2）。\",",
+   "note": "registry-verify.json 判定行"
+  },
+  {
+   "file": "template_verify",
+   "line": 28,
+   "text": "      \"result\": \"PARSE-OK\",",
+   "note": "template-verify.json 解析判定行"
+  },
+  {
+   "file": "template_verify",
+   "line": 90,
+   "text": "    \"declaration\": \"停在 L2（可用级·桩面）——§〇·九阶梯如实申报\",",
+   "note": "template-verify.json 阶梯判定行"
+  },
+  {
+   "file": "noise",
+   "line": 170,
+   "text": "    \"idle_clamp_c\": 97,",
+   "note": "noise.json thermal 段·钳位实测行"
+  },
+  {
+   "file": "noise",
+   "line": 171,
+   "text": "    \"temp_line_verdict\": 98,",
+   "note": "noise.json thermal 段·温度线裁决行"
+  },
+  {
+   "file": "noise",
+   "line": 172,
+   "text": "    \"deviation_note\": \"doc1 实测裁决 2026-12-16 23:44-23:45：idle 静置 3 读·间隔 20s·全数 G3 97C（win32-perf·哨兵钟 23:44:33/53·23:45:13·三读 age≈5.2-5.5s 写手鲜活；另 23:42:22 单读 96C——96↔97 系 1K 粒度闪变，哨兵手册 §五坑9·§七 idle 钳位台面 95-97C）→ 钳位 97C ≥ 97 触发 contract.json:54 规则：温度线取 98（TL98 律·839ae588 终裁禁回退 96/97），用户令 97° 之偏差于此 fail-loud 登记：97° 线与钳位台面相切＝「等降温」永假风险（run #32 96C 干磨同形，哨兵手册 §七）。实测件 work/doc1-idle-clamp.json·全录 findings/doc1.md。附环境态 fail-loud：_THERMAL_HARDFAULT 在挂（旗文 2026-12-16 20:49:05 G3持续120min 散热硬件退化·建议关机保养）→ G3 为持续真实档位非保守回退，波主与 doc2 容量探针须知情（guard 正典 -AllowG3 越闸·G3 禁 taskkill）。\"",
+   "note": "noise.json thermal 段·fail-loud 裁决注记行"
+  },
+  {
+   "file": "tmpl2_findings",
+   "line": 40,
+   "text": "**M1〔碎·实况已触发〕候选文件缺席＝波静默绿。** `:104` `files.glob(\"_setci-rsi-20261216/candidates/cand-*.json\")` 为零时，`:109` `if (batch.length === 0) break;` 直接跳过 run 全链——无 return、无红。零 keep→packer/fcast/oj 空转仍可各自 ok=true→`:166` `ok: oj.ok && agentsOk >= 4` 为真→波绿收口，且 `:161` 把 0 字节 ledger.jsonl（ls 实测 0 字节）发布为 primary artifact。init/doctor 两闸都有硬 return（`:77-79`、`:99-101`），run 步独缺同形闸。实况：candidates/ 本席 ls 实测仅 README.md，零 cand-*.json——本波若按此模板跑即静默绿。glob 相对路径还隐含 cwd=attn 假设（RSI 常量 `:3` 是绝对路径，glob 却相对）。",
+   "note": "tmpl2 毛病条 M1"
+  },
+  {
+   "file": "contract_critique",
+   "line": 12,
+   "text": "### K1（高）skip 侧车可伪造——「缩树冒充加速」反制只查在场不查真",
+   "note": "contract-critique 首条 K1"
+  }
+ ],
+ "evidence_md5": [
+  {
+   "file": "wave_order",
+   "md5": "d5f0228303028bf04a1d5454b271a341"
+  },
+  {
+   "file": "contract",
+   "md5": "82fde3785e70be921c35b7ffd97a455a"
+  },
+  {
+   "file": "pins_live",
+   "md5": "ab01d3a633089221d0b4bbe4b1a901f9"
+  },
+  {
+   "file": "registry_verify",
+   "md5": "64c7cd4e60476c243844e4e665b162dd"
+  },
+  {
+   "file": "template_verify",
+   "md5": "f44786a31c9f0ee249a5f4bdae294adc"
+  },
+  {
+   "file": "noise",
+   "md5": "aadb1bc0a94fbee06ae8dd71747cbcda"
+  },
+  {
+   "file": "tmpl2_findings",
+   "md5": "f4f342820db2be4b7bd23390d22254f6"
+  },
+  {
+   "file": "contract_critique",
+   "md5": "03a8e8ee60e4d97a9cca5f0f2ab79c1b"
+  }
+ ],
+ "resolve": {
+  "wave_order": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/WAVE-ORDER.md",
+  "contract": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/contract.json",
+  "pins_live": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pins-live.json",
+  "registry_verify": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/registry-verify.json",
+  "template_verify": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/template-verify.json",
+  "noise": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/noise.json",
+  "tmpl2_findings": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/tmpl2.md",
+  "contract_critique": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/contract-critique.md"
+ }
+}

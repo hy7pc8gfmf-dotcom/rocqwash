@@ -1,0 +1,48 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "pin-audit",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——CHARTER.md §依附PRM·反馈环 与 contract.json prm_dependency.feedback 在本席可及仓内唯一逐字段定义",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-002/pin-audit",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "gate-pin-audit-baseline",
+      "pilot_n": 10,
+      "metrics": {
+        "files_measured_contents_api": 10,
+        "contract_byte_pins": 8,
+        "byte_pin_matches": 4,
+        "rendition_mismatches": 5,
+        "unpinned_files": 1,
+        "lf_strip_matches": 10,
+        "content_deltas": 0,
+        "main_workflow_yml_mismatches": 1,
+        "origin_gate_touches_since_mint_head": 0,
+        "sibling_gate_touch": false,
+        "six_items_landing_commits": 2,
+        "six_item_deletion_commits": 0,
+        "api_anonymous_get_calls": 29,
+        "api_errors": 0,
+        "mcp_live_calls": 6,
+        "mcp_typed_rejections": 0,
+        "cli_gh_calls": 0,
+        "gh_present": false,
+        "compiles": 0,
+        "extractions": 0,
+        "certifications": 0,
+        "pushes": 0
+      },
+      "verdict": "admitted",
+      "actor": "pin-audit",
+      "batch": "SETCI-RSI-OBS-002"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席 pin 审计环机械完成：十件十读数（contents API base64→md5·ref=main HEAD 6908b474）＋三判据三读数＋29 证据文件全留痕·读数可复核。非候选准入、非认证绿判。审计发现如实附记：契约 pin 表 5 件 rendition mismatch＋yml（零内容差·LF-STRIP-MATCH 10/10）＝数据非故障·交 oj1 盲判与波主裁定（GAP-[PA002]-1/2/3·EXP-20261217-0016）；watch-sib 红旗判据须以 data/pin-audit-002.json measurements[].origin_blob_md5 为基准面·对契约 CRLF pin 恒假红。",
+  "not_a_ledger_append": "本件＝反馈环落盘件，非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属 oj1 收口席。prm_pack/prm_score/prm_route/prm_ledger 不适用登记见 data/pin-audit-002.json non_applicable_register 与 findings/pin-audit-002.md §七（CP1 组包属 pack1·盲判链属 fcast1/oj1·本席自评＝自设评判违依附 PRM 铁律）",
+  "typed_rejection_note": "mcp_typed_rejections=0：本席活弹面（skills_get×2/capability_index/exp_list/exp_append×2）全在册全 rc0",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pin-audit-002.json",
+  "report_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/pin-audit-002.md",
+  "api_evidence_dir": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/work/pin-audit-002-api/ (29 files)",
+  "exp_rows": ["EXP-20261217-0015", "EXP-20261217-0016"],
+  "written_at": "2026-12-17T23:13:25+08:00"
+}

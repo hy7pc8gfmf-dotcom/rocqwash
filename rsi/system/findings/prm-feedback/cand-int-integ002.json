@@ -1,0 +1,71 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-002",
+  "seat": "cand-int",
+  "leg": "cross-home candidate backflow (add-only): inventory new-candidate list (cand-prsi-401/cand-prsi-draft + scanned-others-not-in-live) re-scanned at integration time, md5-dedup against live home, landed byte-verbatim; source-home field conflict per GAP-[INTEG001]-[2] precedent",
+  "round": "r2",
+  "batch": "SETCI-RSI-INTEG-002",
+  "base": "live candidates/ pre-state README + 7 cand files (md5s re-measured == inventory live_baseline.candidates_md5 verbatim); 9 sibling homes re-scanned 2026-12-19 16:24-16:29+08 (inventory census window 08:12:05Z re-verified per its in-flight note O1); origin md5s re-measured before copy = zero drift vs inventory pins",
+  "verdict": "reflow-3-candidates-landed-source-field-blocked-recurrence",
+  "counts": {
+    "homes_reread": 9,
+    "cross_home_files_md5_compared": 60,
+    "identical_copies_deduped_out": 56,
+    "same_name_diff_md5_stale_variant_excluded": 1,
+    "new_candidates_found": 3,
+    "new_candidates_vs_inventory_list": "3 == inventory new_candidates (no extras, no misses)",
+    "candidates_integrated": 3,
+    "source_field_added": 0,
+    "origin_fields_modified": 0,
+    "existing_live_files_modified": 0,
+    "byte_verbatim_proof": "landed md5 == origin md5 == inventory pin: cand-prsi-401 42b8af05ff995f5b7c464440cf929c60 / cand-prsi-draft be9ce9ea986a878ca87a56a2a162a9cc / cand-res87-301 0767f170d0fd9f805d0b2e33309dbace; landed bytes binary-copied via python -I (no text transform); JSON parse ok x3",
+    "live_candidates_files_after": "README + 10 cand (7 pre + 3 new)",
+    "protected_face_writes": 0
+  },
+  "source_home_map": {
+    "cand-prsi-401.json": {"source_home": "D:/ComplexAnalysis/attn/_setci-push-rsi-20261219", "origin_rel": "rsi-work/candidates/cand-prsi-401.json", "status": "finalized (oj-prsi 2026-12-19) = wave-known new face; admission face"},
+    "cand-prsi-draft.json": {"source_home": "D:/ComplexAnalysis/attn/_setci-push-rsi-20261219", "origin_rel": "data/cand-prsi-draft.json (home-level data face OUTSIDE rsi-work)", "status": "draft precursor of 401 (same id cand-prsi-401-upload-channel-retry; status fields cross-reference); admission face = finalized 401"},
+    "cand-res87-301.json": {"source_home": "D:/ComplexAnalysis/attn/_m2s317-res87-data-20261219", "origin_rel": "rsi-work/candidates/cand-res87-301.json", "status": "report candidate (final_accounting_317 / monster_disposal_proposal / devtree_precedent; L4 row verdict = no-advance-claimed, judge_pack_md5 9a84bb0a...)"}
+  },
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_get x2", "exp_append (id=EXP-20261219-0031)", "prm_ledger (read face x2)", "usage_audit"],
+  "usage_audit": {"verdict": "CONSUMED", "faces_hit_count": 7, "wordface_hits_total": 7, "red_rows": 0, "unknown_faces": 0, "stickiness": "p1-p4 all present", "scan": "findings/cand-int-002.md"},
+  "prm_ledger_reads": {
+    "SETCI-PUSH-RSI-20261219": "admission_state=admitted, last_round=SETCI-PUSH-RSI-20261219-oj-prsi-cp4cp5 (independent re-read: cand-prsi-401 upstream chain admitted)",
+    "SETCI-RSI-INTEG-002": "exit 9 = no rounds recorded for this wave domain (typed data, honest registration)"
+  },
+  "exp_ledger_id": "EXP-20261219-0031",
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: zero hits over the full 26-row exp_list index (honest no-hit registration, third consecutive seat-level zero-hit); two adjacent cards consumed in full: ENG-certificate-inheritance-on-byte-identity (dedup-by-md5 discipline) + ENG-verify-fingerprint-before-citing-canonical (origin md5 re-measured before copy, zero drift)",
+  "blockers": [
+    "source-home field 0/3 inserted: all three origin files already carry a top-level step-provenance 'source' key (cand-prsi-401.json:81 / cand-prsi-draft.json:61 / cand-res87-301.json:95); adding source=<home address> requires overwriting that field (violates keep-rest-verbatim) or emitting a duplicate JSON key (malformed); alias key (source_home) has no dated wave-owner authorization (contract amendments 2026-12-17/2026-12-19/2026-12-19b cover ledger prov only; INTEG-002 wave order silent). GAP-[INTEG001]-[2] recurrence: affected set grows 1 -> 4 files. Treatment per _oj-integ001.md ruling ('fail-loud no-data-destruction treatment correct, pending wave-owner choice (a) keep as-is / (b) dated order to rename or authorize alias key'): landed byte-verbatim; home provenance carried by this file source_home_map + findings/cand-int-002.md section 2/5 + ledger-int seat prov rows."
+  ],
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "integration seat, no candidate claim of its own to pack (PRM five-point chain belongs to candidate/judge/apply steps); embedded PRM faces in reflowed candidates carried byte-verbatim", "substitute": "receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same as above"},
+    {"face": "prm_ledger --append", "reason": "this seat's write face is candidates/ add-only files, not the PRM calibration ledger; read face live-fired x2 instead", "substitute": "admission bookkeeping stays with judge/apply-seat prm_ledger appends"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed (backflow objects are candidates JSON metadata files; zero-CPU law: no compile/extract/attest)", "substitute": "per-home tree_audit receipts already on disk in sibling homes (e.g. _setci-push-rsi-20261219 data/tree-audit-packcaster-prsi.json, data/judge-tree-audit-prsi.json)"}
+  ],
+  "cli_face_registrations": [
+    "python -I: inventory JSON parse, 60-file cross-home md5 table, binary copy x3 + four-way verification (md5==origin==pin, len match, JSON parse, pre-files untouched) = parsing/copy face (not a rocqwash tool CLI live call)",
+    "ls/md5sum/stat/grep = directory census, fingerprint and key-conflict measurement (CLI-face registered); gh api: zero calls (no network need this seat)"
+  ],
+  "observations": [
+    "in-flight discipline: full 9-home re-scan at integration time matched the inventory census exactly on candidate faces (zero drift, zero new files beyond the 3); one pre/post count scare (pre=8) resolved on the spot as README.md inclusion in an unfiltered list comprehension - no concurrent write",
+    "cand-prsi-draft (6093B) and cand-prsi-401 (9570B) landed as same-id two-face set per wave ask naming both; consumers must treat finalized 401 as the admission face (survey-integ-002.md section 3 + inventory note)",
+    "keep/discard of all three reflowed candidates belongs to blind judge / wave owner per attach-to-PRM law - this seat integrates, never judges",
+    "protected live faces (ledger.jsonl / errors/noise / pre-existing candidates) zero write, zero touch: add-only discipline held (md5 pre/post identical on all 8 pre files)"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/candidates/cand-prsi-401.json (new, byte-verbatim, md5 42b8af05ff995f5b7c464440cf929c60)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/candidates/cand-prsi-draft.json (new, byte-verbatim, md5 be9ce9ea986a878ca87a56a2a162a9cc)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/candidates/cand-res87-301.json (new, byte-verbatim, md5 0767f170d0fd9f805d0b2e33309dbace)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/cand-int-002.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/cand-int-integ002.json (new file; INTEG-001 cand-int.json on file, append-only, not overwritten)"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/cand-int-integ002.json",
+    "count": 7,
+    "count_basis": "7 distinct MCP faces consumed (skills_get, capability_index, exp_list, exp_get, exp_append, prm_ledger, usage_audit) - INTEG-001 receipt convention (distinct faces; exp_get x2 and prm_ledger x2 counted once)"
+  },
+  "updated": "2026-12-19"
+}

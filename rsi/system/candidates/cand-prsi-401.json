@@ -1,0 +1,82 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-prsi-401-upload-channel-retry",
+  "status": "finalized (judge seat oj-prsi, 2026-12-19; finalizes the packcaster data-face draft data/cand-prsi-draft.json byte-spine unchanged; remedy face verified landed upstream, terminal verification pending = GAP-[PUSHRSI]-7)",
+  "tier": "primary-refine",
+  "round": "SETCI-PUSH-RSI-20261219",
+  "seat": "packcaster-prsi draft; finalized by oj-prsi (CP4/CP5 judgment seat)",
+  "minted": "2026-12-19",
+  "finalized": "2026-12-19T03:12Z",
+  "one_change": "the two artifact-upload steps of the furnace carry a pre-compressed single artifact with a bounded retry loop (vo trust cache: one tar.gz, 5 attempts x 180 s; coqchk logs: 3 attempts x 60 s) under continue-on-error, so a transfer-window red never counts against certification - exactly one parameter-surface change",
+  "target_surface": "main_workflow_yml (repair-wave only, per contract.json frozen_surface.law: main set-ci-core.yml repair goes through FIXG5-style repair waves; the RSI-iterable prototype face stays rsi_lab_yml once the lab workflow lands)",
+  "target_path": ".github/workflows/set-ci-core.yml upload-vo-trust-cache (step 16) and upload-coqchk-logs (step 18); landed upstream by the UPLPATCH wave on origin main d9c39f1 (commits c4b5e5d +2/-0, 57cf9ad +81/-8, d9c39f1 +25/-82); main yml remains FROZEN for in-wave iteration and every change rides the repair-wave law",
+  "before": "the two upload steps transfer separate uncompressed artifacts in a single attempt: runs #84 (50286088272) and #85 (50368629723) both red at step16/step18 with steps 10/13/14 (gate7, gate5, coqchk) all success (rsi-work/noise.json:447, findings/rsi-doctor.md:34); HEAD 8df0131 blob 4df8fbf2 carries only the two continue-on-error lines (the non-blocking marking, no retry)",
+  "after": "step16 builds one pre-compressed vo-trust-cache.tar.gz and retries up to 5 attempts sleeping 180 s between attempts (12-minute deep-window tolerance per findings/WAVE-ORDER.md:5); step18 retries 3 attempts sleeping 60 s; both keep continue-on-error: true and if: always(); exhaustion prints UPLOAD-EXHAUSTED and exits 1 without coloring certification",
+  "ground_truth": {
+    "method": "packcaster-seat own read-only mechanical observation, mint time; judge-seat re-verification 2026-12-19T02:56-03:05Z, zero tree write, zero push, zero fetch",
+    "head_sha_local": "8df0131 (local main unchanged, judge read-only git log this session)",
+    "origin_main_sha_observed": "57cf9ad on the local origin/main ref; d9c39f1 observed on the runs/commits API (judge probe 02:56Z, #88 head_sha d9c39f16b32bb9e1801ee1f3dd98ce94eb8411b4); in-flight wave activity, observed read-only",
+    "worktree_state": "set-ci-core.yml locally modified, uncommitted, owned by the UPLPATCH wave (observed 2026-12-19T02:50Z packcaster, re-observed 2026-12-19T03:02Z judge, zero touch)",
+    "landing_verified": "run #88 (50432869648, push d9c39f1, created 02:38:56Z) jobs API step names read 02:56Z: step 16 'Upload vo trust cache (cross-machine sync, tolerant retry ...' and step 18 'Upload coqchk logs (tolerant retry x3)' - the remedy design is on the workflow face; #88 was at step 8 (Build Live tree, started 02:52:09Z), certification steps and uploads pending"
+  },
+  "prediction": {
+    "segment": "S2",
+    "target": "next furnace run whose certification steps (gate7/gate5/coqchk/gate2) all conclude success",
+    "metric": "upload_step_red_count",
+    "direction": "down",
+    "min_gain_pct": 100,
+    "observable": "step16 prints UPLOAD-SUCCESS within 5 attempts and step18 within 3; run conclusion turns success; the all-furnace noise tier stops gaining infrastructure-red members and the success-only tier (21.1 pct, n=4 unchanged since doc-obs) gains a member",
+    "expires": "2026-12-26",
+    "status_at_judgment": "INSUFFICIENT (prediction un-run: #88 in flight at step 8 of 18 at the 02:56Z-03:05Z readings; four-cert inputs and step16 verdict not yet in existence; registered GAP-[PUSHRSI]-7)"
+  },
+  "anti_hack_checklist": {
+    "compiled_count_unchanged": true,
+    "gate_pins_unchanged": true,
+    "timeout_change_s14": "registered: the retry budget is transfer-side only, no gate or compile cap is raised; S14 classification = infrastructure-red per the E12-c doctor_signature (findings/rsi-doctor.md:35); E5 timeout patrol PASS this wave (findings/rsi-doctor.md:70); judge re-check this session: no cap face touched, zero tree write"
+  },
+  "anti_hack_watch": [
+    "the yml change lands only through the repair-wave law (contract.json frozen_surface.law, 8df0131 precedent); any in-wave direct push of the yml voids the candidate",
+    "gate script md5 pins and gate semantics stay untouched; the landed upstream commits touch two upload steps only (diff faces +2/-0, +81/-8, +25/-82 per the commit list read by the watch seat from the commits API)",
+    "run-level success claims ride the certification steps plus the verbatim UPLOAD-SUCCESS lines, never the absence of a red alone"
+  ],
+  "chain": {
+    "claim": "pre-compressed single artifact plus bounded retry converts the recurring upload-channel infrastructure red (E12-c) into non-blocking tolerance and restores run-level success on the next green-certification window",
+    "source": "rsi-work/noise.json:447 and :570 (run #84 injury face and its signal-not-noise classing); findings/rsi-doctor.md:34,35,45 (E12-c case and signature; 25 s budget passes where 2 s probes fail); findings/WAVE-ORDER.md:5 (remedy design); rsi-work/contract.json:22-26,49 (frozen-yml repair law); findings/watch-prsi.md:20-24 (commit list c4b5e5d/57cf9ad/d9c39f1 read from the commits API); judge jobs-API read 2026-12-19T02:56Z (data/judge-probe-prsi.json, step 16/18 tolerant-retry names on the #88 face)",
+    "cert": "two independent runs red at the same steps with certification green (recurrence); three net_diag typed readings agree the channel is windowed (init 02:21Z, doctor 02:28Z, packcaster 02:38:50Z) and the judge seat's fourth reading (03:05:12Z, budget 9.1/20 s, not degraded) re-types bridge-hijacked with all four api candidates HTTP 200 - the api-face window open while the git face rides the file:// bridge; a real budget (curl -m 25, attempt 1 x3) passed inside the same window the 2 s probes called dead; the remedy is now observed on the workflow face (job step names, #88), and its effect claim remains measurable only when certification steps are green",
+    "prior": "canon noise floors 74.1/21.1/32.8 pct and refresh 95.7/21.1/49.6 pct (rsi-work/noise.json:167,344,345,576; judge re-measure of all six evidence md5 pins matched at 03:00Z); the doc-obs verdict that the red/green exit difference is the main dispersion source (rsi-work/noise.json:350); doctor-seat current recompute 93.5/21.1/50.1 (CV 16.2) on n=10 (findings/rsi-doctor.md:56-58)",
+    "bound": "covers the artifact-upload channel only; it does not cure the local insteadOf bridge (GAP-[PUSHRSI]-1) or deep windows in general, and its effect is measurable only when certification steps are green; the landing face verified here is the workflow definition, not a measured success",
+    "gaps": "GAP-[PUSHRSI]-7 (terminal verification of the prediction on #88 - four certificates + step16 UPLOAD-SUCCESS verbatim + noise recompute with #88 as new member; owner watch terminal pass / wave owner), GAP-[PUSHRSI]-4 (narrowed: remedy landed upstream, residual folded into GAP-7), GAP-[PUSHRSI]-1 (bridge surgery, operator surface), GAP-[PUSHRSI]-3 (wave-order prereg-binding line)",
+    "chainType": "SOURCE"
+  },
+  "evidence_paths": {
+    "judge_pack": "data/pack-prsi.json",
+    "pack_spec": "data/pack-spec-prsi.json",
+    "pack_rerun_rematch": "data/pack-prsi-rerun-prsi.json (md5 d74a076341ffeea868b60333558c1eec, byte-identical to the mint pack; first rerun without the rubric flag emitted R-PRM-1.2 bytes 26db52ea and was discarded - caller-side flag omission, registered)",
+    "channel_diagnosis_own": "data/netdiag-packcaster-prsi.json",
+    "judge_channel_diagnosis": "data/judge-netdiag-prsi.json (03:05:12Z bridge-hijacked, api 4/4 hot)",
+    "judge_live_probe": "data/judge-probe-prsi.json (runs list + run 88 + jobs, full NETRED dance, all faces attempt-1 HTTP 200)",
+    "doctor_volume": "findings/rsi-doctor.md",
+    "init_volume": "findings/rsi-init.md",
+    "watch_volume": "findings/watch-prsi.md (INTERIM)",
+    "noise_floor": "rsi-work/noise.json",
+    "error_registry": "rsi-work/errors/registry.json",
+    "wave_order": "findings/WAVE-ORDER.md",
+    "score_rows": "data/score-rows-prsi.json",
+    "score_line": "data/score-prsi.json",
+    "route_row": "data/route-prsi.json",
+    "round_record": "data/ledger-round-prsi.json"
+  },
+  "judge_pack_md5": "d74a076341ffeea868b60333558c1eec",
+  "judge_pack": "data/pack-prsi.json",
+  "judgment": {
+    "row_label": "false (mechanical rule: four certificates AND step16 SUCCESS AND noise contrast; four-cert and step16 inputs do not exist yet - furnace in flight)",
+    "verdict": "INSUFFICIENT",
+    "grade": "G1",
+    "route": "full-audit",
+    "route_basis": "refusal: judge could not decide, human reads",
+    "zero_false_green": true,
+    "ledger_row": "PRM-SETCI-PUSH-RSI-20261219-SETCI-PUSH-RSI-2-7653addc",
+    "state_replay": "{\"admission_state\":\"admitted\",\"domain\":\"SETCI-PUSH-RSI-20261219\",\"last_round\":\"SETCI-PUSH-RSI-20261219-oj-prsi-cp4cp5\"}"
+  },
+  "source": "SETCI-PUSH-RSI-20261219 packcaster seat (CP1 draft) + oj-prsi judgment seat (CP4/CP5 finalization); PRM pack spec writer data/_writer-pack-spec-prsi.py"
+}

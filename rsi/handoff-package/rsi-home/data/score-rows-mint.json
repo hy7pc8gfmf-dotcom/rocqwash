@@ -1,0 +1,9 @@
+[
+  {
+    "verdict": "MATCH",
+    "grade": "G1",
+    "confidence": "HIGH",
+    "label": true,
+    "route": "seat-path"
+  }
+]

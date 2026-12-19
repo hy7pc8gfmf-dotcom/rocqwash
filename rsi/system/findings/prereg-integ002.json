@@ -1,0 +1,9 @@
+{
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "pack_md5": "c55fa76989960d594a062152b6ccf042",
+  "judged_at": "2026-12-19T17:36:19+08:00",
+  "ground_truth": null,
+  "rationale": "13 证据全 verify=ok：92→78(12簇)→0→M=14→M'=14、ledger 26 行 append-only·全量回流成立；v3 三件未落盘（v4→v5 如实越序）＋prov 9/14 非全带→G2 部分达成·非虚记无藏匿。"
+}

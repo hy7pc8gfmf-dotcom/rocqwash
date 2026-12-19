@@ -1,0 +1,17 @@
+{
+  "schema": "setci-rsi-prereg/1",
+  "seat": "fcast1",
+  "batch": "SETCI-RSI-INTEG-001",
+  "chain_id": "SETCI-RSI-INTEG-001",
+  "step_no": 1,
+  "claim": "回流环补全成立：分家数据全量回流＋外发包 v2 三件齐",
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "pack_md5": "70db234c5a577aa462a0c087220339db",
+  "pack_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-integ001.json",
+  "judged_at": "2026-12-19T05:35:34+08:00",
+  "ground_truth": null,
+  "rationale": "13引文铸时逐行核验全过；inventory/回流12=2原+10prov全带/候选/E10E11/noise/distill/v2三件均有包内实证；漂移fail-loud在册、全量限快照制。判MATCH·G2·MED（字节核仅间接证）。",
+  "rubric_note": "波令指定 R-PRM-1.4 判读；pack 实铸 rubric_ver=R-PRM-1.2——pack-only 席无从读 1.4 增量，按波令面执行并将版本差异如实登记"
+}

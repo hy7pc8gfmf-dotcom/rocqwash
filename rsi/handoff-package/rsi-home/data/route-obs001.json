@@ -1,0 +1,1 @@
+{"schema": "rocqwash-prm-route/1", "verdict": "MATCH", "grade": "G2", "confidence": "MED", "ref": {"chain_id": "SETCI-RSI-OBS-001", "step_no": "4", "pack_md5": "14305479da94d0eaf950c79272d795a6", "pack_ref": "data/pack-obs001.json"}, "route": "spot-check", "basis": "partial achievement or in-scope carried: one look"}

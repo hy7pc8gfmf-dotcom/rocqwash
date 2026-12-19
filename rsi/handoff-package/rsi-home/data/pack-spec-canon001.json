@@ -1,0 +1,139 @@
+{
+ "chain": {
+  "chain_id": "SETCI-RSI-CANON-001",
+  "chain_type": "setci-rsi-canon-closeout",
+  "step_no": 1,
+  "round": 1,
+  "step_id": "CP1-canon-pack",
+  "step_kind": "canon-closeout"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER-CANON-001.md 使命/验收（findings/WAVE-ORDER-CANON-001.md:3/:6）",
+  "auth_span": "SETCI-RSI-CANON-001 CP1 canon-closeout pack. Claim under judgement: the canon wave landed its four deliverables per the wave-order acceptance line - (1) CANON.md v1 minted (push canon 8 steps P1-P8 / repair canon 7 steps R1-R7 / prescription library section / deviation handling; arbitration order redline-whitepaper > contract.json > CANON > wave-order > seat ask) and pinned as the 7th anchor (anchors.json amendment 2026-12-19c; measured md5 4d85003901ba4e86a3b2241e5f98c798 matches the anchor pin); (2) prescriptions.md v1 minted by rx-librarian: 10 full-chain prescriptions RX-01..RX-10 each carrying the precedent three-stage chain (lesion state -> prescription state -> verification state) + applicable signature + prohibition list + source anchors (furnace-verified RX-01/02/03/07; removal-re-red RX-05/10; PROVISIONAL RX-04/06/08/09 explicitly barred from push-surface use pending furnace evidence) plus a 4-class candidate area (E3/E4/E7/E9 with chain-promotion conditions); measured md5 3966fce938f7624b58e6ece65e16c4eb; (3) adversarial canon review by canon-reviewer (fresh eyes, zero file modification held): verdict = CANON v1 skeleton valid (push/repair/library/deviation four pieces present) but literal execution exposes 31 findings - 6 bypassable / 9 ambiguous / 9 conflicting / 7 missing - all anchored file:line; headline conflicts: CONF-1 whitepaper records no-direct-push-to-main (side branch + PR) vs CANON P4 relax-dance direct push with the whitepaper family itself two-sided; CONF-2 first-new-disease repair deadlock (R4 mint-prescription-then-repair vs the admission law requiring verification evidence vs the provisional push-surface ban - first new disease unfixable as written); CONF-9 prescriptions.md not yet in anchors.json while contract canonical_law names it the sole legal repair-method source; all closures route to dated amendments or wave-owner ruling (CANON.md:39 no in-seat self-interpretation); (4) handoff package v4: snapshot refresh INTEGRITY PASS 172=172 (0 mismatch / 0 residual, work/__pycache__ excluded, CANON.md + prescriptions.md both in package), README-HANDOFF v4 canon revision block (canon-law three sentences + arbitration order), QUICKSTART v4 canon line (repair canon R1-R7 + RX-01 born-clean RECAST citation), MANIFEST v4 full recompute 175 files (independent md5sum second-channel spot-check 6/6 byte-identical). Known drifts ride the pack fail-loud, no fixes by this seat: (a) errors/registry.json measures 494af4e9f06acc25f916ebeb4881dd0f vs the anchors pin 1d734062fed979f49beb5420d62783b6 - the E12 dated append (upload-channel-etimedout, 16:37) postdates the 2026-12-19c re-anchor (16:20); wave-owner dated re-anchor required before the next wave init gate; (b) prescriptions.md is the designated 8th anchor per anchors.json amendment 2026-12-19c (pinned post-CANON001 wave by the wave owner) - not yet pinned (CONF-9/MISS-4); (c) the INTEG-002 v3 package pieces never landed (no remint-002.md; README/MANIFEST/QUICKSTART stayed v2) - this v4 lands the v3 package face with the version honestly stepping v3->v4 (no fictitious v3 recorded); (d) noise.json INTEG-002 refresh not landed (still the 05:00 floor_refresh; E12 furnace sample unregistered); (e) USAGE.md kept at v1 text (the wave order did not authorize a revision; README v4 notes the supersession). keep/discard is NOT claimed by this pack - per the attach-to-PRM law it belongs to the blind judge / wave owner; post_deltas stay null so claimed_outcome=no-advance-claimed (mechanical L0 route)."
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-CANON-001",
+  "mint_date": "2026-12-19",
+  "set_head_at_mint": "4297fe2"
+ },
+ "evidence": [
+  {
+   "file": "canon",
+   "line": 3,
+   "text": "> **正典律**：一切 Set CI 推送走 §一；一切爆红修复走 §二。**偏离正典＝违规**——未经 dated 修正案登记的偏离，观测哨/审计席判 偏航/假绿。修法必须引用 prescriptions.md 处方；**禁自由发挥**。正典自身修订只走 dated 修正案＋anchors 重算。",
+   "byte_offset": 78,
+   "note": "CANON 正典律总行（CANON.md:3·一切推送走 §一／修复走 §二·偏离＝违规·修法必引 prescriptions.md·禁自由发挥·正典修订只走 dated 修正案）"
+  },
+  {
+   "file": "canon",
+   "line": 26,
+   "text": "| **R4 处方引用** | 修法必须引用 prescriptions.md 现有处方；库无此病→先成新处方（dated 入库）再修。**禁自由发挥** | 处方引用号 |",
+   "byte_offset": 2298,
+   "note": "CANON §二 R4 处方引用行（CANON.md:26·修法必须引用 prescriptions.md 现有处方·库无此病先成新处方 dated 入库再修·禁自由发挥）"
+  },
+  {
+   "file": "canon",
+   "line": 34,
+   "text": "- 新处方准入＝真病案＋验证实证（炉对账或移除即复红）。未验证处方标 `provisional` 禁直接推送面使用。",
+   "byte_offset": 3124,
+   "note": "CANON §三准入律行（CANON.md:34·新处方准入＝真病案＋验证实证·未验证标 provisional 禁直接推送面使用）"
+  },
+  {
+   "file": "prescriptions",
+   "line": 31,
+   "text": "## RX-01 · born-clean RECAST 判例形（承载归纳头化＋构造子直证·五条）",
+   "byte_offset": 3418,
+   "note": "处方库判例链首条·链头行（prescriptions.md:31·RX-01 born-clean RECAST 判例形·判例三段链首条目）"
+  },
+  {
+   "file": "prescriptions",
+   "line": 37,
+   "text": "- run#81（50003738686·head 6908b47）gate7-RED：**六件 NEW-module born-clean 违规**——cwb_rs_balanced magic **22/0**、leaf_splits_a/b/c/d **2/3/3/6**、R1_ProperWitnessBijection_draft **4/0**（.mli 全 0）；源面零毒六通道（vm_cast_no_check/Obj.magic 源面/Require Reals/Admitted·sorry/公理/显式 ：Prop）逐件全 0，毒全在**提取 .ml 面**〔mod-forensics-002.md:33-47 三通道表·:44 日志行族锚〕。",
+   "byte_offset": 3657,
+   "note": "处方库判例链首条·病灶态行（prescriptions.md:37·run#81 gate7-RED 六件 NEW-module born-clean 违规·magic 22/0·2/3/3/6·4/0·毒全在提取 .ml 面）"
+  },
+  {
+   "file": "prescriptions",
+   "line": 54,
+   "text": "- **判例全链炉证**：8af5c2f（2026-12-17T02:12Z·parent 5593717·「land rs_weighted recast and consumer plumbing per prescription」·+307/-74·仅 6 个 .v·闸/baseline/order.txt 零触碰）→ run#81 job log `10_gate7…txt` **L1428-1429**：`[1407] cwb_rs_weighted_support names=75 rc=0 magic=0/0`＋`[1408] cwb_rs_weighted names=305 rc=0 magic=0/0 missing=0`（转引 mod-forensics-002.md:55/:44·advisory-obs002.md:38——本席零 CPU 未直读日志原件，锚以两席独立读数互证）。处方态词汇：`exact tt` 7→0·`id_refl` 27〔advisory-obs002.md:37〕。",
+   "byte_offset": 8174,
+   "note": "处方库判例链首条·验证态行（prescriptions.md:54·8af5c2f→run#81 job log L1428-1429 cwb_rs_weighted magic=0/0 missing=0·两席独立读数互证·零 CPU 未直读日志原件如实注明）"
+  },
+  {
+   "file": "canon_critique",
+   "line": 8,
+   "text": "**判定：CANON v1 骨架成立（八步/七步/处方库/偏离处置四件齐），但按字面执行暴露 31 处对抗审发现——可绕 6 · 歧义 9 · 冲突 9 · 缺失 7，全带 file:line/条款锚；收口全部走 dated 修正案或波主裁决（CANON.md:39 禁席内自释），无一处由本席动文件。**",
+   "byte_offset": 802,
+   "note": "对抗审判定行（canon-critique.md:8·骨架成立四件齐＋31 处发现＝可绕 6·歧义 9·冲突 9·缺失 7·全带 file:line/条款锚·收口走 dated 修正案或波主裁决·无一处由审席动文件）"
+  },
+  {
+   "file": "manifest_v4",
+   "line": 3,
+   "text": "> Full md5 table, package integrity credential, 175 files (v2: 137; v1: 119). MANIFEST.md itself is not listed (self-reference; v1 convention). Verify any file against this table to detect a corrupted handoff. v4 recompute covers the refreshed rsi-home snapshot (172 files, live-home current state 2026-12-19 including the two new canon faces CANON.md + prescriptions.md, work/__pycache__ excluded) plus the v4-rewritten README-HANDOFF.md and the QUICKSTART canon-line header; USAGE.md unchanged from v1. INTEG-002 reflow data (ledger rows 13-26, cand-prsi-401/-draft/res87-301, E12) rides inside the snapshot. Known inherited drift (fail-loud): rsi-home/errors/registry.json measures 494af4e9f06acc25f916ebeb4881dd0f vs the anchors.json pin 1d734062fed979f49beb5420d62783b6 - wave-owner dated re-anchor required; the manifest records the measured live-home bytes, it does not fix them.",
+   "byte_offset": 56,
+   "note": "包 v4 MANIFEST 计数行（MANIFEST.md:3·175 files 全量 md5＝rsi-home 172 件快照含 CANON/prescriptions 两新面＋README/QUICKSTART/USAGE 三件·v2 137/v1 119·自身不列·继承漂移 fail-loud 注记在行）"
+  },
+  {
+   "file": "contract",
+   "line": 52,
+   "text": "    \"canonical_law\": \"ALL Set CI pushes follow CANON.md §1 (eight fixed steps) and ALL red-furnace repairs follow CANON.md §2 (seven fixed steps); repairs MUST cite a prescriptions.md entry - freestyle methods are a violation; deviation without a dated amendment = redline (audit seats flag it as 偏航/假绿); the canon itself changes only via dated amendment + anchors re-pin\",",
+   "byte_offset": 3839,
+   "note": "contract canonical_law 行（contract.json:52·一切 Set CI 推送走 CANON §1 八步／修复走 §2 七步·修法必引 prescriptions.md 条目·freestyle＝违规·无 dated 修正案的偏离＝redline·正典自改只走 dated amendment＋anchors 重算）"
+  },
+  {
+   "file": "contract",
+   "line": 31,
+   "text": "      {\"date\": \"2026-12-19b\", \"reason\": \"canonical law (user order: normalize and fix push/repair methods - all CI pushes and repairs go canon): CANON.md added as the procedure law (push 8 steps / repair 7 steps / prescription-library citation mandatory); prescriptions.md = sole legal repair-method source\"}",
+   "byte_offset": 2082,
+   "note": "contract 正典化修正案行（contract.json:31·amendment 2026-12-19b·CANON.md added as the procedure law·prescriptions.md = sole legal repair-method source）"
+  },
+  {
+   "file": "wave_order",
+   "line": 6,
+   "text": "> **验收**：prescriptions.md 处方≥6 条全带判例链（weighted RECAST／gate5 control-vo／env 注入／超时 S14／prereg binding／侧车三查——以实勘为准）＋对抗审 findings＋包 v4 三件齐＋PRM admitted（或如实）。",
+   "byte_offset": 1045,
+   "note": "WAVE-ORDER 验收行（WAVE-ORDER-CANON-001.md:6·处方≥6 条全带判例链＋对抗审 findings＋包 v4 三件齐＋PRM admitted（或如实）＝本包授权锚）"
+  }
+ ],
+ "evidence_md5": [
+  {
+   "file": "canon",
+   "md5": "4d85003901ba4e86a3b2241e5f98c798"
+  },
+  {
+   "file": "prescriptions",
+   "md5": "3966fce938f7624b58e6ece65e16c4eb"
+  },
+  {
+   "file": "canon_critique",
+   "md5": "54921c3b5c3247711c8eba72da535d76"
+  },
+  {
+   "file": "manifest_v4",
+   "md5": "b8eede6e12d76e001999d69d9d0618ef"
+  },
+  {
+   "file": "contract",
+   "md5": "62c4b8d754fff0927cee7acabdd9d444"
+  },
+  {
+   "file": "wave_order",
+   "md5": "d529f36f6251d69feaaef697d5d49b0b"
+  }
+ ],
+ "resolve": {
+  "canon": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/CANON.md",
+  "prescriptions": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/prescriptions.md",
+  "canon_critique": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/canon-critique.md",
+  "manifest_v4": "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/MANIFEST.md",
+  "contract": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/contract.json",
+  "wave_order": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/WAVE-ORDER-CANON-001.md"
+ }
+}

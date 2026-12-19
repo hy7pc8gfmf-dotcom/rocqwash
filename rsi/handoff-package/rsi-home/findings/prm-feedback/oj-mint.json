@@ -1,0 +1,51 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "oj-mint（CP④⑤判定收口席·工作流席名 oj-rsi）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——与 net0.json/pack1.json 同形",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216-ojmint-cp4cp5",
+      "rubric_ver": "R-PRM-1.0",
+      "domain": "SETCI-RSI-MINT-20261216",
+      "pilot_n": 13,
+      "metrics": {
+        "rows_total": 1,
+        "rows_decided": 1,
+        "agreement": 1.0,
+        "false_green": 0,
+        "false_cut": 0,
+        "refusal_rate": 0.0,
+        "zero_tolerance_ok": 1,
+        "route_release": 1,
+        "prereg_forecast_agree": 1,
+        "prereg_grade_divergence": 1,
+        "prereg_route_divergence": 1,
+        "prereg_ts_after_measured_red": 1,
+        "pack_evidence_items": 16,
+        "pack_evidence_verify_ok": 16,
+        "pins_remeasured_ok": 9,
+        "gap_registered_total": 40
+      },
+      "verdict": "admitted",
+      "actor": "oj-mint",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted＝校准准入环按 prm_score 如实：单行盲判 rows（verdict=MATCH·grade=G1·confidence=HIGH·label=true·route=seat-path，rows=data/score-rows-mint.json；label 机械裁定＝四实测件全过，本席逐项独立复核）→ prm_score rc 0（agreement=1.0·false_green=0·zero_tolerance_ok=true·metric_rubric=R-PRM-1.0）→ prm_route rc 0 release（MATCH+G1+HIGH·四信封 stamp）→ prm_ledger --append rc 0 id=PRM-SETCI-RSI-MINT-20261216-SETCI-RSI-MINT-2-9300bf92 → --state 复读 admission_state=admitted。admitted 指本波收口校准轮准入，非候选认证绿判（green_claim_law：四证只在 apply；本波零候选零 apply，candidates/ 零 cand-*.json 本席 ls 实证）。",
+  "score_rows_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/score-rows-mint.json",
+  "score_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/score-mint.json",
+  "route_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/route-mint.json",
+  "ledger_round_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/ledger-round-mint.json",
+  "ledger_append_id": "PRM-SETCI-RSI-MINT-20261216-SETCI-RSI-MINT-2-9300bf92",
+  "ledger_path": "D:/ComplexAnalysis/rocqwash/docs/prm-calibration-ledger.jsonl",
+  "state_reread": {"admission_state": "admitted", "domain": "SETCI-RSI-MINT-20261216", "last_round": "SETCI-RSI-MINT-20261216-ojmint-cp4cp5"},
+  "prereg_divergences": {
+    "prereg_file": "findings/prereg-mint.json（FC-FORECAST·judged_at=2026-12-17T00:06:11+08:00）",
+    "forecast_agrees": "MATCH＝本席盲判 MATCH 一致",
+    "grade_divergence": "预注册 G2/MED vs 盲判 G1/HIGH——分歧行如实入 metrics（prereg_grade_divergence=1），校准数据不作掩盖",
+    "route_divergence": "预测 spot-check vs 实际 release（G2/MED 与 G1/HIGH 的机械映射差）",
+    "timestamp_red": "工单定义核验『时戳先于各实测件 mtime』＝红：prereg judged_at 00:06:11 与文件 mtime 00:10:18（12-17）均晚于五实测件 mtime（net-probe 23:19:53／pins-live 23:28:41／registry-verify 23:35:06／noise 23:49:11／template-verify 23:53:07，均 12-16 +0800，本席 stat 实测）——对实测件盲性已失，对 ground-truth label 盲性保留（label 由本席裁定，晚于 prereg）→ GAP-[RSI-MINT]-[37]"
+  },
+  "gap_account": "GAP-[RSI-MINT]-[1..40] 全表见 findings/_wave-mint.md §4",
+  "written_at": "2026-12-17T00:25+08:00"
+}

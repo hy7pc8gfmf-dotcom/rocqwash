@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "rubric_ver": "R-PRM-1.4",
+  "domain": "SETCI-RSI-CANON-001",
+  "pilot_n": 1,
+  "metrics": {
+    "evidence_quotes_total": 12,
+    "evidence_quotes_verified_ok": 12,
+    "facets_claimed": 3,
+    "facets_pack_supported": 3,
+    "prescriptions_claimed": 10,
+    "prescriptions_verified_class": 6,
+    "prescriptions_provisional": 4,
+    "prescription_chains_fully_quoted_in_pack": 1,
+    "adversarial_findings": 31,
+    "manifest_v4_files": 175,
+    "ledger_rows_domain": 0
+  },
+  "verdict": "pending",
+  "actor": "fcast1-canon001",
+  "batch": "SETCI-RSI-CANON-001"
+}

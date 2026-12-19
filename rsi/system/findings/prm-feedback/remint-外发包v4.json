@@ -1,0 +1,46 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "remint-外发包v4",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 bank1.json fields_contract 与前任 remint-外发包v2.json 同构",
+  "rows": [
+    {
+      "round": "SETCI-RSI-CANON-001/remint-handoff-v4",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "SETCI-RSI-CANON-001-remint-handoff-v4",
+      "pilot_n": 7,
+      "metrics": {
+        "anchors_total": 7,
+        "anchors_match": 6,
+        "anchor_drift": 1,
+        "anchor_drift_file": "errors/registry.json",
+        "anchor_drift_detail": "measured 494af4e9f06acc25f916ebeb4881dd0f vs pinned 1d734062fed979f49beb5420d62783b6 (E12 upload-channel-etimedout dated append 2026-12-19T16:37 postdates the 2026-12-19c anchors re-pin at 16:20; registry-int-002 verdict line requires wave-owner dated re-anchor before next init gate)",
+        "snapshot_files": 172,
+        "snapshot_files_previous": 134,
+        "snapshot_md5_mismatch": 0,
+        "snapshot_leftover_dirs": 0,
+        "snapshot_integrity": "PASS",
+        "new_faces_in_snapshot": ["CANON.md 4d85003901ba4e86a3b2241e5f98c798", "prescriptions.md 3966fce938f7624b58e6ece65e16c4eb"],
+        "integ002_reflow_ridden": "ledger rows 13-26 (14 rows, prov complete, integrated_at 2026-12-19T16:23:53+08:00); candidates cand-prsi-401/cand-prsi-draft/cand-res87-301; registry E12; templates integ-002+canon-001",
+        "manifest_files_listed": 175,
+        "manifest_spotcheck_pass": 6,
+        "manifest_spotcheck_total": 6,
+        "manifest_spotcheck_channel": "md5sum CLI independent second channel",
+        "readme_version": "v4 (v3->v4 canonization revision block: canon law three sentences push-S1/repair-S2/cite-prescriptions; v2 block preserved as history chain; v3 package non-landing registered fail-loud)",
+        "quickstart_canon_line_added": "RX-01 born-clean RECAST citation + CANON S2 R1-R7 + push S1 P1-P8",
+        "gh_api_read_only_calls": 0,
+        "cpu_law_violations": 0,
+        "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_append"],
+        "non_applicable_registered": ["prm_pack", "prm_score", "prm_route", "prm_ledger", "tree_audit"],
+        "exp_ledger_row": "EXP-20261219-0037 (rocqwash docs/exp-ledger.jsonl, batch=SETCI-RSI-CANON-001, actor=remint-外发包v4)"
+      },
+      "verdict": "admitted",
+      "actor": "remint-外发包v4",
+      "batch": "SETCI-RSI-CANON-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席 v4 修订环完成判定：快照重灌完整性核 PASS（172=172·0 失配·剔 work/__pycache__·CANON.md＋prescriptions.md 两新面在包）＋七锚件断言 6/7（registry 锚漂移 fail-loud 继承登记·不代修·波主 dated 重锚待做）＋README v4/QUICKSTART 正典行/MANIFEST v4 三件落盘＋MANIFEST 抽检 6/6 PASS。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）——本席零候选零判定对象，PRM 五点链按不适用登记（见 findings/remint-canon.md §七）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；本席无校准账可写（prm_pack/prm_score/prm_route/prm_ledger 对快照/文档修订职责不适用——不适用登记·findings/remint-canon.md §七）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/MANIFEST.md",
+  "exp_row": "EXP-20261219-0037",
+  "written_at": "2026-12-19T16:51:15+08:00"
+}
