@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.6, UPG-21 pointer + cross-copy guard merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.7, U2-2 rubric_ver admission guard merged onto the UPG-21 pointer + cross-copy guard) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -9,6 +9,11 @@ Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   and claimed_facets from post_deltas (R-PRM-1.2 schema v2.1), and emit the
   pack JSON plus its md5.  LLM-zero-touch by construction: the pack is the
   judge's sole permitted input, and nothing unverifiable ever reaches one.
+  U2-2 rubric_ver admission guard (proposal sec.2.1.1): a DRAFT-marked
+  rubric_ver is refused as pack consumption - fail loud, never a silent
+  stamp; and an implicit run that omits --rubric-ver names the built-in
+  default it is about to stamp on stderr before stamping it (the corpus
+  caught packs silently carrying the default while the wave pin differed).
 
 Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`,
   or the batch form `--spec-dir DIR`: every top-level `*.json` in DIR is
@@ -52,11 +57,13 @@ Evidence.  --selftest on temporary fixtures: happy-path advance-claimed pack
   naming the field (v1.4 T10), resolve-map red wording for a path separator
   in an unresolved logical name (v1.4 T10, genuine missing-target reds keep
   their original wording byte for byte), batch dir happy and one-red partial
-  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), the self-describing evidence-file pointer with its leak-free control and the cross-copy divergence warning both ways (v1.6 UPG-21 V15/V16), usage face.
+  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), the self-describing evidence-file pointer with its leak-free control and the cross-copy divergence warning both ways (v1.6 UPG-21 V15/V16), the DRAFT-rubric_ver refusal with its ASCII and CJK markers and the non-draft negative control, and the implicit-default stderr naming with its pack-bytes byte-identity control (v1.7 U2-2 V17), usage face.
 
 Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
   verification red - every red quote or pin is named on stderr and no out is
-  written (fail loud, never a partial pack); in --spec-dir form a red pack
+  written (fail loud, never a partial pack); a DRAFT-marked rubric_ver is
+  verification red 1 (U2-2: refused before any pin or quote check, the
+  offending ver named); in --spec-dir form a red pack
   fails alone (its pack is not written, the others continue) and exit 0
   requires every pack green; 2 usage error.
 """
@@ -130,6 +137,12 @@ import tempfile
 
 SCHEMA = "rocqwash-prm-pack/1"
 DEFAULT_RUBRIC_VER = "R-PRM-1.2"
+# U2-2 (proposal sec.2.1.1): a DRAFT rubric generation is refused as pack
+# consumption.  The marker test is shape-only (ASCII draft, CJK 草案,
+# case-insensitive) - it is mechanically decidable at pack time; the full
+# "admitted generation" lookup belongs to the rubric half's sec.C.4
+# machine-check block plus the calibration-ledger promotion line, not here.
+DRAFT_MARKER_RE = re.compile(r"draft|草案", re.IGNORECASE)
 DRIFT_WINDOW = 3
 FACET_FIELDS = ("wound_closed", "gates_delta", "ledger_delta", "artifact_delta")
 SPEC_TOP_KEYS = (
@@ -339,8 +352,33 @@ def _validate_spec_top(spec):
     return reds
 
 
+def rubric_ver_reds(rubric_ver):
+    """U2-2 rubric_ver admission guard (proposal sec.2.1.1): reds when the
+    ver carries a DRAFT marker.
+
+    DRAFT 禁消费: a pack stamped with a DRAFT rubric generation cites a
+    promotion-pending rubric as if it were consumable - exactly the misuse
+    the proposal's acceptance names ("a misused draft answers RED").  The
+    refusal is verification red 1, named, before any pin or quote check.
+    Non-DRAFT vers (including the built-in default) pass unchanged; their
+    admitted-state question stays with the rubric half and the calibration
+    ledger promotion row, never guessed here.
+    """
+    text = "" if rubric_ver is None else str(rubric_ver)
+    if DRAFT_MARKER_RE.search(text):
+        return [
+            "rubric_ver %r carries a DRAFT marker: DRAFT rubric generations "
+            "are refused as pack rubric_ver consumption (proposal sec.2.1.1 / "
+            "U2-2); stamp the admitted generation instead" % text,
+        ]
+    return []
+
+
 def build_pack(spec, rubric_ver):
     """Verify the spec and return (pack_dict, stats) or raise PackRed(messages)."""
+    ver_reds = rubric_ver_reds(rubric_ver)
+    if ver_reds:
+        raise PackRed(ver_reds)
     key_reds = _validate_spec_top(spec)
     if key_reds:
         raise PackRed(key_reds)
@@ -987,18 +1025,80 @@ def _selftest():
         err16b.strip().splitlines()[:1],
     )
 
+    # V17 (v1.7 U2-2): a DRAFT-marked rubric_ver is refused as pack
+    # consumption (fail loud before any pin or quote check, no out
+    # written); the non-draft negative control stays rc 0; the implicit
+    # --rubric-ver CLI path names the built-in default on stderr while the
+    # pack bytes stay identical to the explicit-default run.
+    cap_spec17 = os.path.join(work, "_cap_spec17.json")
+    json.dump(spec, open(cap_spec17, "w", encoding="utf-8"))
+    for marker in ("R-PRM-1.4-draft", "R-PRM-1.4-r2-DRAFT", "R-PRM-1.4-草案"):
+        out17 = os.path.join(work, "pack17_%d.json" % len(marker))
+        buf_err17 = io.StringIO()
+        old_err17 = sys.stderr
+        sys.stderr = buf_err17
+        try:
+            rc17 = run(cap_spec17, out17, marker)
+        finally:
+            sys.stderr = old_err17
+        check(
+            "V17 DRAFT refused %s" % marker,
+            rc17 == 1 and not os.path.isfile(out17)
+            and "DRAFT marker" in buf_err17.getvalue()
+            and marker in buf_err17.getvalue(),
+            "rc=%s err=%r" % (rc17, buf_err17.getvalue().strip().splitlines()[:1]),
+        )
+    out17neg = os.path.join(work, "pack17_neg.json")
+    rc17neg = run(cap_spec17, out17neg, "R-PRM-1.4")
+    check(
+        "V17 non-draft negative control",
+        rc17neg == 0 and os.path.isfile(out17neg),
+        "rc=%s" % rc17neg,
+    )
+    out17_exp = os.path.join(work, "pack17_explicit_default.json")
+    rc17exp = run(cap_spec17, out17_exp, DEFAULT_RUBRIC_VER)
+    check(
+        "V17 explicit-default control green",
+        rc17exp == 0 and os.path.isfile(out17_exp),
+        "rc=%s" % rc17exp,
+    )
+    pack17_exp_bytes = open(out17_exp, "rb").read()
+    out17_def = os.path.join(work, "pack17_def.json")
+    buf_out17 = io.StringIO()
+    buf_err17 = io.StringIO()
+    old_out17, old_err17 = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = buf_out17, buf_err17
+    try:
+        rc17def = main(["--spec", cap_spec17, "--out", out17_def])
+    finally:
+        sys.stdout, sys.stderr = old_out17, old_err17
+    check(
+        "V17 implicit default named on stderr",
+        rc17def == 0
+        and "PACK-WARN: --rubric-ver not given" in buf_err17.getvalue()
+        and DEFAULT_RUBRIC_VER in buf_err17.getvalue(),
+        "rc=%s err=%r" % (rc17def, buf_err17.getvalue().strip().splitlines()[:1]),
+    )
+    check(
+        "V17 implicit default pack bytes identical",
+        open(out17_def, "rb").read() == pack17_exp_bytes,
+    )
+
     print("prm_pack selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
 
 
 def main(argv=None):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError):
+            pass   # in-process capture streams carry no reconfigure
     parser = argparse.ArgumentParser(description="PRM evidence-pack packer face")
     parser.add_argument("--spec", help="pack spec json (required unless --spec-dir/--selftest)")
     parser.add_argument("--spec-dir", help="batch form: pack every top-level *.json in this dir")
     parser.add_argument("--out", help="emit the pack json to this path (single-spec form only)")
-    parser.add_argument("--rubric-ver", default=DEFAULT_RUBRIC_VER, help="rubric version stamped into the pack")
+    parser.add_argument("--rubric-ver", default=None, help="rubric version stamped into the pack (default: the built-in %s; an implicit run names the default on stderr before stamping it)" % DEFAULT_RUBRIC_VER)
     parser.add_argument("--selftest", action="store_true", help="run the frozen fixture group in-process and exit")
     args = parser.parse_args(argv)
     if args.selftest:
@@ -1007,9 +1107,20 @@ def main(argv=None):
         parser.error("--spec and --spec-dir are mutually exclusive")
     if not args.spec and not args.spec_dir:
         parser.error("--spec or --spec-dir is required unless --selftest")
+    rubric_ver = args.rubric_ver
+    if rubric_ver is None:
+        # U2-2: the corpus caught packs silently carrying the built-in
+        # default while the wave pin differed - the implicit stamp is now
+        # named loudly on stderr before it happens (pack bytes unchanged).
+        rubric_ver = DEFAULT_RUBRIC_VER
+        sys.stderr.write(
+            "PACK-WARN: --rubric-ver not given; stamping the built-in "
+            "default %s (pass --rubric-ver explicitly to pin the "
+            "generation)\n" % DEFAULT_RUBRIC_VER
+        )
     if args.spec_dir:
-        return run_dir(args.spec_dir, args.rubric_ver)
-    return run(args.spec, args.out, args.rubric_ver)
+        return run_dir(args.spec_dir, rubric_ver)
+    return run(args.spec, args.out, rubric_ver)
 
 
 if __name__ == "__main__":

@@ -15,10 +15,22 @@ Purpose.  Single append/read port of the PRM calibration-round ledger (one
   where each domain carries its admission_state/last_round (the state
   face's law, per domain), its verdict tallies, and its first/last row
   ordinals: the one-call answer to where every domain stands.
+  --stale-pending is the queue-governance query face (proposal sec.2.1.3,
+  U2-4): domains whose current admission_state is still pending past a
+  stated age threshold are listed explicitly in one machine-readable
+  canonical line, so a stale pending can no longer silently read as
+  admitted downstream.  The threshold is a caller flag (--threshold-days,
+  default 14 - this face's own registered default; the proposal pins no
+  number); age is whole days between the row's append ts and the query
+  reference time (--now pins the reference, ISO date or full UTC stamp;
+  default wall-clock UTC with no clock value embedded in the payload), so
+  the stale rule is exactly re-computable and repeat runs are
+  byte-identical for identical ledger bytes.
 
 Interface.  `prm_ledger.py --append P | --read [--domain D] | --state
-  --domain D [--ledger P] | --stats [--domain D] | --selftest`.  Exactly
-  one action flag per run.
+  --domain D [--ledger P] | --stats [--domain D] | --stale-pending
+  [--threshold-days N] [--now STAMP] [--domain D] [--ledger P] |
+  --selftest`.  Exactly one action flag per run.
 
 Dependencies.  Python 3 standard library only; zero network; zero subprocess;
   plain JSONL with one-process-at-a-time discipline; the fingerprint helper
@@ -38,15 +50,27 @@ Evidence.  --selftest on temporary fixtures: happy-path append carrying the
   with zero-match rc 9, one canonical sorted-key line with ledger byte-hold,
   rerun determinism, a corrupt verdict anywhere in the counted rows rc 9,
   usage conflicts, empty-ledger empty map and absent-ledger rc 9.  The
+  stale-pending face: a pinned-now happy path with exact ages (stale vs
+  fresh pending vs admitted named), the >= boundary (age exactly at the
+  threshold is stale), --domain narrowing and the zero-pending empty map,
+  byte-determinism across reruns (pinned and wall-clock bases), the
+  wall-clock payload carrying no clock value, the red faces (absent
+  ledger, corrupt verdict, a counted pending row without a usable ts -
+  each rc 9, fail loud, never a silent skip), and the usage conflicts
+  (other actions, negative threshold, malformed --now, --selftest).
+  The
   C22 trailing-newline guard: appending onto a valid ledger whose tail
   byte is not \\n (missing newline, lone \\r) inserts the separator, the
   pre-existing bytes hold verbatim, rows stay parseable, and
   read/state/stats stay rc 0; a genuinely corrupt ledger still rc 9.
 
-Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
-  (matches are data; an existing-but-empty ledger stats to the empty map);
-  1 selftest red; 2 usage error; 9 missing or corrupt input (including a
-  counted row whose verdict sits outside the vocabulary).
+Exit-codes.  0 appended / duplicate-skip / read, state, stats, or
+  stale-pending answered (matches are data; an existing-but-empty ledger
+  stats to the empty map; stale findings ride the payload, the query face
+  itself stays rc 0); 1 selftest red; 2 usage error (including a negative
+  --threshold-days and a malformed --now); 9 missing or corrupt input
+  (including a counted row whose verdict sits outside the vocabulary and
+  a counted pending row whose ts is missing or unparseable).
 """
 # Design notes (kept outside the five-field block: annotation-standard
 # budget discipline):
@@ -89,6 +113,26 @@ Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
 #   <repo>/docs/prm-calibration-ledger.jsonl (this file lives in tools/).
 #   An append creates the parent directories; a read or state on an absent
 #   ledger exits 9 (loud, no silent empty).
+#
+# Stale-pending is a read-only query, not a verdict (U2-4)
+#   Proposal sec.2.1.3: pending populations were large and nothing flagged
+#   stale pendings, so pending quietly read as admitted downstream.  The
+#   face applies the state face's law (last matching row in file order
+#   wins) and reports only domains whose CURRENT admission_state is
+#   pending; a domain that already reached admitted/not-admitted is history,
+#   not queue.  Age is whole days (integer floor of the second delta over
+#   86400 - zero float arithmetic) between the last pending row's append ts
+#   and the reference time; the >= boundary makes a domain exactly at the
+#   threshold stale.  The default threshold (14 days) is this face's own
+#   registered decision - the proposal pins no number; a two-week review
+#   cadence is the admission round rhythm.  Byte-determinism law: the
+#   payload never embeds the wall-clock value (ages are whole days, so
+#   immediate reruns cannot drift); --now pins the reference making every
+#   past/future recomputation byte-identical for the same ledger bytes.  A
+#   counted pending row without a usable ts cannot be age-dated and exits 9
+#   naming the ordinal - never a silent unclassified bucket.  The face is
+#   read-only and rc 0 even when stale domains exist: the query reports,
+#   the caller's gate decides.
 
 import argparse
 import datetime
@@ -102,11 +146,14 @@ import tempfile
 
 TOOL = "prm_ledger"
 SCHEMA = "rocqwash-prm-ledger/1"
+STALE_SCHEMA = "rocqwash-prm-ledger-stale/1"
 LEDGER_NAME = "prm-calibration-ledger.jsonl"
 SELFTEST_MARK = "PRM-LEDGER-SELFTEST PASS"
 SEP = "\x1f"
 
 VERDICTS = ("admitted", "not-admitted", "pending")
+DEFAULT_STALE_THRESHOLD_DAYS = 14   # this face's own registered default
+                                    # (U2-4; the proposal pins no number)
 RECORD_FIELDS = ("round", "rubric_ver", "domain", "pilot_n", "metrics",
                  "verdict", "actor", "batch")
 CARRIER_FIELDS = ("round", "rubric_ver", "domain", "pilot_n", "metrics",
@@ -479,6 +526,112 @@ def stats_face(ledger_path, domain, out):
     return EXIT_OK
 
 
+def parse_ts(value):
+    """Parse an append-record ts or a --now stamp into an aware UTC datetime.
+
+    Exactly the two shapes this face produces or consumes:
+    YYYY-MM-DDTHH:MM:SSZ (the append ts form) and YYYY-MM-DD (the --now
+    date shorthand).  Anything else returns None; the callers fail loud on
+    None (a usage error via the parser for --now, CorruptLedger for a
+    ledger ts).
+    """
+    if not isinstance(value, str):
+        return None
+    for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(value.strip(), fmt).replace(
+                tzinfo=datetime.timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def stale_face(ledger_path, threshold_days, now_raw, domain, out):
+    """Fold the ledger into the stale-pending queue-governance line (U2-4).
+
+    Domains whose current admission_state (the verdict of the last matching
+    row in file order, the state face's law) is still pending are
+    age-dated against their last pending row's append ts; a domain at or
+    past threshold_days whole days is stale.  The answer is one
+    machine-readable canon() line; the wall-clock basis embeds no clock
+    value (ages are whole days), so repeat runs over identical ledger
+    bytes are byte-identical, and a pinned --now makes every recomputation
+    byte-identical forever.  Read-only; rc 0 even when stale domains exist
+    - the query reports, the caller's gate decides.  A counted row with a
+    verdict outside the vocabulary, a counted row without a usable domain,
+    or a counted pending row whose ts is missing or unparseable exits 9
+    naming the ordinal (fail loud, never a silent bucket).
+    """
+    entries = read_ledger(ledger_path)
+    if entries is None:
+        raise InputError("ledger not found: %s" % os.path.abspath(ledger_path))
+    if now_raw:
+        now_dt = parse_ts(now_raw)
+        if now_dt is None:
+            raise InputError("--now must be YYYY-MM-DD or "
+                             "YYYY-MM-DDTHH:MM:SSZ (UTC): %r" % now_raw)
+        now_basis = "pinned"
+    else:
+        now_dt = utcnow()
+        now_basis = "wall-clock"
+    current = {}
+    last_pending = {}
+    rows = 0
+    for ordinal, entry in enumerate(entries, 1):
+        if domain and entry.get("domain") != domain:
+            continue
+        verdict = entry.get("verdict")
+        if verdict not in VERDICTS:
+            raise CorruptLedger(
+                "ledger entry %d carries verdict %r outside %s"
+                % (ordinal, verdict, "|".join(VERDICTS)))
+        name = entry.get("domain")
+        if not isinstance(name, str) or not name.strip():
+            raise CorruptLedger(
+                "ledger entry %d carries domain %r outside the record shape"
+                % (ordinal, name))
+        rows += 1
+        current[name] = verdict
+        if verdict == "pending":
+            ts_raw = entry.get("ts")
+            ts_dt = parse_ts(ts_raw)
+            if ts_dt is None:
+                raise CorruptLedger(
+                    "ledger entry %d carries a pending row without a usable "
+                    "ts (need YYYY-MM-DDTHH:MM:SSZ): %r" % (ordinal, ts_raw))
+            last_pending[name] = {
+                "age_days": (now_dt - ts_dt).days,
+                "last_pending_row": ordinal,
+                "last_pending_round": entry.get("round"),
+                "last_pending_ts": ts_raw,
+            }
+    domains = {}
+    for name in sorted(n for n, v in current.items() if v == "pending"):
+        rec = dict(last_pending[name])
+        rec["stale"] = rec["age_days"] >= threshold_days
+        domains[name] = rec
+    stale_list = sorted(n for n, r in domains.items() if r["stale"])
+    payload = {
+        "schema": STALE_SCHEMA,
+        "threshold_days": threshold_days,
+        "now": now_raw if now_raw else None,
+        "now_basis": now_basis,
+        "domains": domains,
+        "stale_domains": stale_list,
+        "stale_count": len(stale_list),
+        "pending_total": len(domains),
+        "rows": rows,
+        "total_rows": len(entries),
+    }
+    out.write(canon(payload) + "\n")
+    out.stderr.write("stale-pending: %d of %d pending domain(s) stale at "
+                     "threshold=%dd%s (ledger=%s)\n"
+                     % (len(stale_list), len(domains), threshold_days,
+                        " domain=%s" % domain if domain else "",
+                        ledger_path))
+    return EXIT_OK
+
+
 def run(args, out):
     """Command body split out for the selftest's in-process vectors."""
     ledger_path = resolve_ledger(args.ledger)
@@ -489,6 +642,9 @@ def run(args, out):
         return read_face(ledger_path, args.domain, out)
     if args.stats:
         return stats_face(ledger_path, args.domain, out)
+    if args.stale_pending:
+        return stale_face(ledger_path, args.threshold_days, args.now,
+                          args.domain, out)
     return state_face(ledger_path, args.domain, out)
 
 
@@ -1058,6 +1214,210 @@ def selftest():
         if open(cr_ledger, "rb").read().count(b"\n") != 2:
             fails.append("X2 tail must earn the separator plus the new "
                          "row's own newline")
+
+        # ---- stale-pending vectors (V22-V26, U2-4 --stale-pending) ----
+        sp_ledger = os.path.join(work, "stale-pending.jsonl")
+        with open(sp_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"schema": SCHEMA, "id": "Y-1",
+                                "domain": "alpha", "round": "R1",
+                                "verdict": "pending",
+                                "ts": "2026-11-21T00:00:00Z"}) + "\n")
+            handle.write(canon({"schema": SCHEMA, "id": "Y-2",
+                                "domain": "beta", "round": "R1",
+                                "verdict": "pending",
+                                "ts": "2026-12-19T00:00:00Z"}) + "\n")
+            handle.write(canon({"schema": SCHEMA, "id": "Y-3",
+                                "domain": "beta", "round": "R2",
+                                "verdict": "pending",
+                                "ts": "2026-12-20T00:00:00Z"}) + "\n")
+            handle.write(canon({"schema": SCHEMA, "id": "Y-4",
+                                "domain": "gamma", "round": "R1",
+                                "verdict": "admitted",
+                                "ts": "2026-12-20T00:00:00Z"}) + "\n")
+            handle.write(canon({"schema": SCHEMA, "id": "Y-5",
+                                "domain": "delta", "round": "R1",
+                                "verdict": "pending",
+                                "ts": "2026-12-07T00:00:00Z"}) + "\n")
+
+        # V22 pinned-now happy path: exact ages, last-pending-row-wins
+        # (beta ages from R2, not R1), admitted history never listed,
+        # sorted stale set.
+        rc, out, err = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             sp_ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face is None:
+            fails.append("V22 stale-pending should rc=0 with one json line "
+                         "(rc=%d out=%r)" % (rc, out))
+        else:
+            if face.get("schema") != STALE_SCHEMA or \
+                    face.get("threshold_days") != 14 or \
+                    face.get("now") != "2026-12-21" or \
+                    face.get("now_basis") != "pinned":
+                fails.append("V22 header wrong: %r" % face)
+            if face.get("stale_domains") != ["alpha", "delta"] or \
+                    face.get("stale_count") != 2 or \
+                    face.get("pending_total") != 3 or \
+                    face.get("rows") != 5 or face.get("total_rows") != 5:
+                fails.append("V22 roll-up wrong: %r" % face)
+            doms = face.get("domains") or {}
+            if doms.get("alpha", {}).get("age_days") != 30 or \
+                    not doms.get("alpha", {}).get("stale") or \
+                    doms.get("delta", {}).get("age_days") != 14 or \
+                    not doms.get("delta", {}).get("stale"):
+                fails.append("V22 stale ages wrong: %r" % doms)
+            if doms.get("beta", {}).get("age_days") != 1 or \
+                    doms.get("beta", {}).get("stale") or \
+                    doms.get("beta", {}).get("last_pending_round") != "R2" or \
+                    doms.get("beta", {}).get("last_pending_row") != 3:
+                fails.append("V22 fresh pending must age from its LAST "
+                             "pending row: %r" % doms)
+            if "gamma" in doms:
+                fails.append("V22 admitted domain must not be listed: %r"
+                             % doms)
+            if "2 of 3 pending" not in err:
+                fails.append("V22 stderr summary wrong: %r" % err)
+
+        # V23 determinism: pinned rerun byte-identical; wall-clock payload
+        # carries no clock value and reruns byte-identical over old stamps
+        # (ages stable to the decade).
+        rc23a, out23a, _ = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             sp_ledger])
+        rc23b, out23b, _ = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             sp_ledger])
+        if rc23a != 0 or out23a != out23b:
+            fails.append("V23 pinned rerun must be byte-identical "
+                         "(rc=%d)" % rc23a)
+        wall_ledger = os.path.join(work, "stale-wall.jsonl")
+        with open(wall_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"schema": SCHEMA, "id": "Y-W1",
+                                "domain": "old", "round": "R1",
+                                "verdict": "pending",
+                                "ts": "2020-01-01T00:00:00Z"}) + "\n")
+        rc23c, out23c, _ = _selftest_vector(
+            ["--stale-pending", "--ledger", wall_ledger])
+        rc23d, out23d, _ = _selftest_vector(
+            ["--stale-pending", "--ledger", wall_ledger])
+        wall = None
+        try:
+            wall = json.loads(out23c)
+        except ValueError:
+            pass
+        if rc23c != 0 or wall is None or wall.get("now") is not None or \
+                wall.get("now_basis") != "wall-clock":
+            fails.append("V23 wall-clock payload must carry no clock value "
+                         "(rc=%d out=%r)" % (rc23c, out23c))
+        if rc23d != 0 or out23c != out23d:
+            fails.append("V23 wall-clock rerun must be byte-identical "
+                         "(rc=%d)" % rc23d)
+        if (wall or {}).get("domains", {}).get("old", {}).get("stale") \
+                is not True:
+            fails.append("V23 a 2020 stamp must be stale against any "
+                         "present-day clock: %r" % wall)
+
+        # V24 threshold boundary (age == threshold is stale), --domain
+        # narrowing, and the --domain zero-pending empty map (rc 0 - "no
+        # pending" is a real queue state, unlike stats' unrecorded-domain
+        # question).
+        rc, out, _ = _selftest_vector(
+            ["--stale-pending", "--threshold-days", "30", "--now",
+             "2026-12-21", "--ledger", sp_ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face is None or face.get("threshold_days") != 30 or \
+                face.get("stale_domains") != ["alpha"] or \
+                (face.get("domains") or {}).get("beta", {}).get("stale") \
+                is not False or \
+                (face.get("domains") or {}).get("delta", {}).get("stale") \
+                is not False:
+            fails.append("V24 threshold-30 must stale only alpha "
+                         "(rc=%d out=%r)" % (rc, out))
+        rc, out, _ = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--domain", "alpha",
+             "--ledger", sp_ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face is None or face.get("rows") != 1 or \
+                face.get("stale_domains") != ["alpha"]:
+            fails.append("V24 --domain alpha should fold one row "
+                         "(rc=%d out=%r)" % (rc, out))
+        rc, out, _ = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--domain", "gamma",
+             "--ledger", sp_ledger])
+        face = None
+        try:
+            face = json.loads(out)
+        except ValueError:
+            pass
+        if rc != 0 or face is None or face.get("domains") != {} or \
+                face.get("pending_total") != 0 or \
+                face.get("stale_count") != 0:
+            fails.append("V24 zero-pending domain should answer the empty "
+                         "map rc 0 (rc=%d out=%r)" % (rc, out))
+
+        # V25 red faces: absent ledger rc 9; a corrupt verdict rc 9 naming
+        # the ordinal; a pending row without a usable ts rc 9 (fail loud,
+        # never a silent unclassified bucket).
+        rc, _, err = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             os.path.join(work, "stale-absent.jsonl")])
+        if rc != EXIT_INPUT:
+            fails.append("V25 absent ledger should rc=9 (rc=%d)" % rc)
+        bad_verdict = os.path.join(work, "stale-bad-verdict.jsonl")
+        with open(bad_verdict, "w", encoding="utf-8") as handle:
+            handle.write(canon({"id": "Y-B1", "domain": "alpha",
+                                "verdict": "maybe",
+                                "ts": "2026-12-01T00:00:00Z"}) + "\n")
+        rc, _, err = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             bad_verdict])
+        if rc != EXIT_INPUT or "entry 1" not in err or "maybe" not in err:
+            fails.append("V25 corrupt verdict should rc=9 naming entry 1 "
+                         "(rc=%d err=%r)" % (rc, err))
+        nots_ledger = os.path.join(work, "stale-no-ts.jsonl")
+        with open(nots_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"id": "Y-N1", "domain": "alpha",
+                                "verdict": "pending"}) + "\n")
+        rc, _, err = _selftest_vector(
+            ["--stale-pending", "--now", "2026-12-21", "--ledger",
+             nots_ledger])
+        if rc != EXIT_INPUT or "without a usable ts" not in err:
+            fails.append("V25 ts-less pending row should rc=9 naming the "
+                         "ordinal (rc=%d err=%r)" % (rc, err))
+
+        # V26 usage: action conflicts, --selftest mix-in, negative
+        # threshold, malformed --now - all rc 2.
+        rc, _, _ = _selftest_vector(
+            ["--stale-pending", "--read", "--ledger", sp_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V26 --stale-pending --read should rc=2 (rc=%d)"
+                         % rc)
+        rc, _, _ = _selftest_vector(["--selftest", "--stale-pending"])
+        if rc != EXIT_USAGE:
+            fails.append("V26 --selftest --stale-pending should rc=2 "
+                         "(rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--stale-pending", "--threshold-days", "-1", "--now",
+             "2026-12-21", "--ledger", sp_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V26 negative threshold should rc=2 (rc=%d)" % rc)
+        rc, _, _ = _selftest_vector(
+            ["--stale-pending", "--now", "not-a-date", "--ledger",
+             sp_ledger])
+        if rc != EXIT_USAGE:
+            fails.append("V26 malformed --now should rc=2 (rc=%d)" % rc)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1065,16 +1425,16 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return EXIT_SELFTEST
-    sys.stdout.write("%s (21 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (26 vectors)\n" % SELFTEST_MARK)
     return EXIT_OK
 
 
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="prm_ledger.py",
-        description="PRM calibration ledger: append/read/state/stats "
-                    "docs/prm-calibration-ledger.jsonl (schema "
-                    "rocqwash-prm-ledger/1, idempotent seen set, "
+        description="PRM calibration ledger: append/read/state/stats/"
+                    "stale-pending docs/prm-calibration-ledger.jsonl "
+                    "(schema rocqwash-prm-ledger/1, idempotent seen set, "
                     "append-only).")
     parser.add_argument("--append", default="",
                         help="round record json to append (round, rubric_ver, "
@@ -1089,9 +1449,26 @@ def build_parser():
                         help="fold the ledger into one aggregate line "
                              "{domains, rows, total_domains} (optional "
                              "--domain narrows; zero match exits 9)")
+    parser.add_argument("--stale-pending", action="store_true",
+                        help="queue-governance query (U2-4): one "
+                             "machine-readable line listing domains whose "
+                             "current admission_state is still pending at or "
+                             "past --threshold-days whole days (read-only; "
+                             "rc 0 even when stale domains exist)")
+    parser.add_argument("--threshold-days", type=int,
+                        default=DEFAULT_STALE_THRESHOLD_DAYS,
+                        help="stale-pending age threshold in whole days "
+                             "(default %d, this face's registered default; "
+                             "age exactly at the threshold is stale)"
+                             % DEFAULT_STALE_THRESHOLD_DAYS)
+    parser.add_argument("--now", default="",
+                        help="stale-pending reference time pin, YYYY-MM-DD "
+                             "or YYYY-MM-DDTHH:MM:SSZ (UTC); default "
+                             "wall-clock with no clock value embedded in "
+                             "the payload")
     parser.add_argument("--domain", default="",
-                        help="read/state/stats: exact domain filter "
-                             "(--state requires it)")
+                        help="read/state/stats/stale-pending: exact domain "
+                             "filter (--state requires it)")
     parser.add_argument("--ledger", default="", help="ledger path override")
     parser.add_argument("--selftest", action="store_true",
                         help="run the temporary-fixture vector group")
@@ -1108,15 +1485,23 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.selftest:
         if (args.append or args.read or args.state or args.stats
-                or args.domain):
+                or args.stale_pending or args.domain or args.now):
             parser.error("--selftest takes no run flags")
         return selftest()
-    actions = [bool(args.append), args.read, args.state, args.stats]
+    actions = [bool(args.append), args.read, args.state, args.stats,
+               args.stale_pending]
     if sum(actions) != 1:
         parser.error("exactly one of --append P | --read [--domain D] | "
-                     "--state --domain D | --stats [--domain D] is required")
+                     "--state --domain D | --stats [--domain D] | "
+                     "--stale-pending [--threshold-days N] is required")
     if args.state and not args.domain:
         parser.error("--state needs --domain D")
+    if args.stale_pending:
+        if args.threshold_days < 0:
+            parser.error("--threshold-days must be >= 0")
+        if args.now and parse_ts(args.now) is None:
+            parser.error("--now must be YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ "
+                         "(UTC): %r" % args.now)
     try:
         return run(args, Streams())
     except (InputError, CorruptLedger) as exc:

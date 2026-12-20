@@ -1,0 +1,16 @@
+# norm-lint package-context CJK whitelist (U2-21 part 3, PRM-FBUP2-20261221)
+#
+# Consumed via the existing --cjk-whitelist parameter (tree-relative paths,
+# one per line, '#' comments).  Canon faces whose prose is legitimately
+# CJK-bearing stay out of the CJK ratio gate when a package-context run
+# passes this file.  The two artifacts of this pair list each other so a
+# package run carrying both is self-clean.  Add wave-local canon filenames
+# per wave (verbatim, tree-relative) - never a pattern, the loader is a
+# literal path set.
+#
+# The package-context jargon map itself (ASCII, but listed for the pair law):
+tools/norm-lint-package-context-jargon-map.json
+# This file:
+tools/norm-lint-package-context-cjk-whitelist.txt
+# Standing canon faces with legitimate CJK prose (in-repo copy of record):
+rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md

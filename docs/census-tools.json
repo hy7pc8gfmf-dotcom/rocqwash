@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-20T14:21:19Z",
+  "generated_at_utc": "2026-12-20T18:38:42Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
   "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
   "git_head_recorded": "01290de4f4c2be0da4a8b6859b5118126e4e919e",
@@ -37,25 +37,32 @@
    "syntax_errors": 0
   },
   "rescan_generation": {
-   "added_this_generation": [
-    "ci_knowledge_validate.py",
-    "manifest_repin.py",
-    "mcp_shadow_client.py",
-    "prm_ci_knowledge.py",
-    "prm_gt_backfill.py",
-    "prm_ledger.py",
-    "prm_mirror_census.py",
-    "prm_pack.py",
-    "prm_route.py",
-    "prm_score.py",
-    "prm_vocab_bridge.py",
-    "skill_mirror_sync.py",
-    "skill_query.py",
-    "statement_coq_gate.py",
-    "verify_prm_install.py"
-   ],
+   "added_this_generation": [],
    "generator": "tools/census_rescan.py v1",
-   "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
+   "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules",
+   "history": [
+    {
+     "added_this_generation": [
+      "ci_knowledge_validate.py",
+      "manifest_repin.py",
+      "mcp_shadow_client.py",
+      "prm_ci_knowledge.py",
+      "prm_gt_backfill.py",
+      "prm_ledger.py",
+      "prm_mirror_census.py",
+      "prm_pack.py",
+      "prm_route.py",
+      "prm_score.py",
+      "prm_vocab_bridge.py",
+      "skill_mirror_sync.py",
+      "skill_query.py",
+      "statement_coq_gate.py",
+      "verify_prm_install.py"
+     ],
+     "generator": "tools/census_rescan.py v1",
+     "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
+    }
+   ]
   }
  },
  "files": [
