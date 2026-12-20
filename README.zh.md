@@ -5,10 +5,10 @@
 
 [![CI](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml) [![macOS advisory](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml) [![certification](https://img.shields.io/badge/certification-machine--checked-brightgreen)](docs/ci-whitepaper-recursive-era-v1-20261116.md) [![Rocq](https://img.shields.io/badge/Rocq-9.3.0-blue)](https://rocq-prover.org) [![tag](https://img.shields.io/badge/tag-rw--v0.1.1--20261117-blue)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/tree/rw-v0.1.1-20261117)
 
-**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: every diagnostic is a type-theoretic structural property, every fix is idempotent and replayable, every verification is independently reproducible.
+**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: every diagnostic is a mechanical application of type-theoretic structural criteria (verdict scope bounded by the honest-boundaries register in README_EN.md), every fix is idempotent and replayable, every verification is independently reproducible.
 
-> **Core Principle**: 凡可用类型论结构性判据机检的，一律不交给概率模型猜。
-> (What can be mechanically verified via type-theoretic structural criteria shall never be delegated to probabilistic models.)
+> **Core Principle**: 仓库内凡可由类型论结构性机械判据机检的，一律不交给概率模型猜；判据判定范围以 [README_EN.md](README_EN.md) 的 honest-boundaries 节为界。
+> (Within this repository, what can be mechanically verified via the in-repo type-theoretic structural criteria shall never be delegated to probabilistic models; the verdict scope of those criteria is bounded by the honest-boundaries register in [README_EN.md](README_EN.md).)
 
 > **服务层总览**: [docs/service-layer-overview-v1.0-20261111.md](docs/service-layer-overview-v1.0-20261111.md)（三链一图全景＋器面索引）· [docs/rocqwash-service-campaign-total-v1.0-20261111.md](docs/rocqwash-service-campaign-total-v1.0-20261111.md)（v35-v41 七波累账总报告）· [docs/ops-live-run-log-20261111.md](docs/ops-live-run-log-20261111.md)（conclude / close三闸实录）· [docs/roadmap-v43-plus-20261111.md](docs/roadmap-v43-plus-20261111.md)（v43+ 候选池·决策料非排程令：①②④⑦ 已执行--④ 见下方 v47 增补、①②⑦ 见下方 v48 增补；③⑤⑥⑧ 待指派）· [docs/ops-sentinel-长驻手册-v1.0-20261112.md](docs/ops-sentinel-长驻手册-v1.0-20261112.md)（哨长驻运维手册 v1.0·部署/使用/轮转恢复）· [docs/勘形-multi-repo-Main仓适配-20261112.md](docs/勘形-multi-repo-Main仓适配-20261112.md)（路线图⑦ Main repository CI 形制勘察·适配分级即用 4／小改 3／中改 2）
 
@@ -506,7 +506,7 @@ git clone --depth 1 --branch rw-v0.1.1-20261117 https://github.com/hy7pc8gfmf-do
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
 3. **Canonical face-mapping wash** (Qlt→QltT / Qle→QleT' / ==→QeqT / bare=→Id+id_cong / nat≤→NatLe)
-4. **Compile verification** (RC=0 / magic `436f7121000160bc`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none)
+4. **Compile verification** (RC=0 / magic `436f7121000160bc`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none；PA Closed 与 coqchk Axioms:none 的当前证据范围仅限本仓 `verified/` 叶族，不自动泛化到任意 `--v`/`--vo` 输入)
 5. **R4 three-source conjunction** (bare full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0)
 6. **gate7 English化 adaptation** (CJK→0 + five-field header 30-line cap)
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
@@ -547,7 +547,7 @@ verifies and certifies.
 | N=N name-table | LLM may miscount | `mac_stmt_names.py` ordinal full-equality assertion = mechanical |
 | UNION world integrity | LLM may skip dependency copies | Per-piece md5 manifest = mechanical leak-proof |
 
-**Core barrier**: These capabilities are not "better prompts" - they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
+**Core barrier**: These capabilities are not "better prompts" - they are mechanical checks run inside this repository, with verdict scope bounded by the honest-boundaries register in [README_EN.md](README_EN.md). QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion, stated for the canonical wash forms of this repository. No prompt engineering can override those in-repo mechanical criteria.
 
 ## License
 
