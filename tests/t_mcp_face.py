@@ -361,6 +361,9 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      everything on temporary fixtures and a pinned temporary
      ROCWASH_EXPERIENCE_DIR ledger dir, zero network, zero writes to the
      real docs/ tree): 20-a the UPG-1/2/3/4/6/8/10/14 spec-text vectors
+     (plus 20-d, the PRM-FBUP2-20261221 wave: the U2-8 live digit-limit
+     probe, the U2-18 familyId round-trip and exp_get ledger readback,
+     and the wave-2 spec-text pins),
      (numeric_probe ledger_out property + count-free selftest wording +
      the op-domain/key-contract sentence; statement_probes out property
      + caller-duty + Lean-only/Coq routing; repo_sync_status json type
@@ -4720,6 +4723,86 @@ def main():
                 fails.append("probe20 exp_list store=ledger with a tag "
                              "filter must land the typed cards-store-only "
                              "refusal (UPG-3 negative vector)\n%s" % text_tag)
+
+        # 20-d: the PRM-FBUP2-20261221 wave vectors (U2-8 live digit-limit,
+        # U2-18 familyId + exp_get ledger readback, spec-text pins).
+        big20 = "9" * 5000
+        claim20d = os.path.join(wave_tmp, "claim20d.json")
+        with open(claim20d, "w", encoding="utf-8") as handle:
+            json.dump([{"id": "d8", "kind": "rational-bound",
+                        "left": "%s/7" % big20, "op": "<",
+                        "right": "1"}], handle)
+        _, linesD, _ = _wave_session(_child_env(), [
+            ("numeric_probe", {"claim": claim20d}),
+        ])
+        r_d = _by_id(linesD, 2)
+        text_d = _result_text(r_d)
+        # the face answers rc1 (isError) BY DESIGN here: the oversized
+        # literal is an honest typed UNPARSED row riding the full report,
+        # never a traceback and never a silent skip
+        if not r_d or not r_d.get("result", {}).get("isError") \
+                or "digit limit" not in text_d \
+                or "int_max_str_digits" not in text_d \
+                or "5000 digit(s)" not in text_d:
+            fails.append("probe20d numeric_probe oversized literal must "
+                         "answer the typed digit-limit UNPARSED basis at "
+                         "rc1 (U2-8 live vector)\n%s" % text_d[:300])
+        _, linesF, _ = _wave_session(exp_env20, [
+            ("exp_append", {"tool": "wave20family", "points": "family",
+                            "batch": "wave20", "family_id": "CL-23"}),
+            ("exp_get", {"id": minted}) if minted else
+            ("exp_list", {"store": "ledger"}),
+        ])
+        r_f = _by_id(linesF, 2)
+        text_f = _result_text(r_f)
+        if not r_f or r_f.get("result", {}).get("isError") \
+                or "appended id=EXP-" not in text_f:
+            fails.append("probe20d exp_append family_id should append\n%s"
+                         % text_f)
+        else:
+            fid20 = text_f.split("appended id=", 1)[1].split()[0]
+            _, linesF2, _ = _wave_session(exp_env20, [
+                ("exp_list", {"store": "ledger", "id": fid20}),
+                ("exp_get", {"id": fid20}),
+            ])
+            r_fam = _by_id(linesF2, 2)
+            text_fam = _result_text(r_fam)
+            if not r_fam or r_fam.get("result", {}).get("isError") \
+                    or '"familyId": "CL-23"' not in text_fam:
+                fails.append("probe20d the family row must carry "
+                             "familyId=CL-23 on readback\n%s" % text_fam[:300])
+            r_get = _by_id(linesF2, 3)
+            text_get = _result_text(r_get)
+            if not r_get or r_get.get("result", {}).get("isError") \
+                    or '"tool": "wave20family"' not in text_get:
+                fails.append("probe20d exp_get must resolve EXP-* ledger "
+                             "rows by id (U2-18 readback leg)\n%s"
+                             % text_get[:300])
+        np_text20d = json.dumps(by_name.get("numeric_probe") or {})
+        for token in ("gcd-eq", "non-integer", "N = ceil(x)",
+                      "server process CWD", "digit limit",
+                      "red row <ordinal>/<total>"):
+            if token not in np_text20d:
+                fails.append("probe20d numeric_probe spec text should "
+                             "declare the U2-6/U2-9/U2-10/U2-11 token %s"
+                             % token)
+        cg_text20d = json.dumps(by_name.get("chain_graph") or {})
+        for token in ("records shell", "OBJECT keyed by record"):
+            if token not in cg_text20d:
+                fails.append("probe20d chain_graph spec text should declare "
+                             "the U2-12 token %s" % token)
+        ea_spec20d = by_name.get("exp_append") or {}
+        ea_props20d = list((ea_spec20d.get("inputSchema") or {})
+                           .get("properties") or {})
+        if "family_id" not in ea_props20d:
+            fails.append("probe20d exp_append schema must carry the "
+                         "U2-18 family_id property\n%s" % ea_props20d)
+        ps_text20d = json.dumps(by_name.get("prm_score") or {})
+        for token in ("--anchor-required", "rc5"):
+            if token not in ps_text20d:
+                fails.append("probe20d prm_score spec text should state "
+                             "the U2-3 audit-mode token %s (CLI-side "
+                             "status, never taught by refusal)" % token)
     finally:
         shutil.rmtree(wave_tmp, ignore_errors=True)
 
@@ -4728,8 +4811,8 @@ def main():
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
     sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (20 probe groups, "
-                     "%d capabilities, 57 live-call spot checks)\n"
-                     % len(EXPECTED_TOOLS))
+                     "%d capabilities, 60 live-call spot checks)\n"
+                     % len(EXPECTED_TOOLS))   # 57 -> 60 at PRM-FBUP2-20261221: +3 for the probe20d live spots (digit-limit probe, family_id append+readback, exp_get ledger readback)
     return 0
 
 

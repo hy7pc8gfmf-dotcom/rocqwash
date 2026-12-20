@@ -7,7 +7,10 @@ Purpose.  Reads a claim file (JSON array; rows carry id, kind, statement,
   source_anchor plus the kind's discriminating fields: rational-bound
   carries left/right/op; interval-containment carries interval, an
   object with exactly the keys x/lo/hi; transcendental-plan carries
-  target) and mechanically re-verifies each claim with Fraction exact
+  target; gcd-eq carries left (a p/q fraction string naming the exact
+  written integer pair) and right (the claimed gcd as an exact integer
+  point); non-integer carries value (one entry)) and mechanically
+  re-verifies each claim with Fraction exact
   arithmetic: rational-bound executes A < B / A <= B / A = B / A > B /
   A >= B under the declared operator table (<, <=, =, >, >=; word
   aliases lt, le, eq, gt, ge, ==; > and >= are the direct spellings of
@@ -15,11 +18,21 @@ Purpose.  Reads a claim file (JSON array; rows carry id, kind, statement,
   swapped); interval-containment executes x in [lo, hi];
   transcendental-plan (zeta/theta/psi/ln) emits a bound-discipline
   verification plan and returns PLANNED (the honest plan-only face,
-  never a fabricated numeric verdict).  Entries parse to closed rational
+  never a fabricated numeric verdict); gcd-eq executes
+  gcd(|p|, |q|) == n on the WRITTEN pair (a normalized fraction would
+  erase the pair, so the left side must be a p/q string and the right
+  side an exact integer point, never a band); non-integer executes
+  "the exact written value is not an integer" on the recovered value
+  ((lo+hi)/2, exact Fraction arithmetic).  The ceil/floor bracket
+  idiom: N = ceil(x) casts as the two-row pair (N-1 < x, x < N).
+  Entries parse to closed rational
   intervals: "p/q" an exact point; a decimal with d written fraction
   digits carries value +/- 10^-d/2 (explicit precision k overrides d; a
   bare integer is exact).  Numbers that fail to parse land honest
-  UNPARSED rows.  Verdicts PASS / FAIL / PLANNED / UNPARSED; one JSON
+  UNPARSED rows, including an integer literal over the interpreter
+  digit limit (CPython int_max_str_digits, 4300 by default): the typed
+  row names the limit and the measured digit counts instead of a raw
+  traceback.  Verdicts PASS / FAIL / PLANNED / UNPARSED; one JSON
   report line, every top-level key but schema and scan_face wrapped
   {"value", "basis"}, scan_face stating coverage and blind spots (the
   tree_audit shape).  --ledger-out PATH additionally writes the report
@@ -32,9 +45,12 @@ Purpose.  Reads a claim file (JSON array; rows carry id, kind, statement,
   the empty string).
 Interface.  python -I tools/numeric_probe.py --claim CLAIMS.json [--out
   OUT.json] [--ledger-out LEDGER.json] | --selftest.  rc 0 iff no FAIL
-  and no UNPARSED row; rc 1 names every red row id on stderr (fail
-  loud) and also covers an --out/--ledger-out write failure; rc 2 usage
-  (missing --claim, flag conflicts, unreadable path).
+  and no UNPARSED row; rc 1 names every red row on stderr as
+  "red row <ordinal>/<total>: id=<id> kind=<kind>" BEFORE the report
+  dump, so a multi-row caller localizes each red without re-parsing the
+  report (fail loud) and rc 1 also covers an --out/--ledger-out write
+  failure; rc 2 usage (missing --claim, flag conflicts, unreadable
+  path).
 Dependencies.  Python 3 stdlib only (argparse, fractions, io, json, os,
   re, shutil, sys, tempfile); zero floats, zero subprocess, zero
   network; zero writes beyond the caller-named --out/--ledger-out.
@@ -48,6 +64,7 @@ Exit-codes.  0 green; 1 red (selftest red, FAIL/UNPARSED rows, --out or --ledger
 import argparse
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -65,12 +82,42 @@ V_UNPARSED = "UNPARSED"
 K_RB = "rational-bound"
 K_IC = "interval-containment"
 K_TP = "transcendental-plan"
+K_GCD = "gcd-eq"
+K_NI = "non-integer"
 # The frozen selftest vector count (the CP1989 exact-gate precedent: the
 # count itself is a frozen vector; drift in either direction turns the
 # selftest red).  53 -> 57 at PRM-FBUP-20261220: +3 for the UPG-9 group
 # (ne operator, denominator echo, mis-shape lock) and +1 for the UPG-11
-# band-recast hint vector.
-SELFTEST_VECTOR_COUNT = 57
+# band-recast hint vector.  57 -> 70 at PRM-FBUP2-20261221: +3 for the
+# U2-8 digit-limit group (typed p/q guard, typed decimal guard, small
+# literal control), +7 for the U2-9 kind group (gcd pass/fail/two
+# UNPARSED shapes, non-integer pass/fail, unknown-kind vocabulary line),
+# +2 for the U2-10 rc1 stderr group (ordinal+kind localization line, both
+# reds named on a two-red file), +1 for the ceil-bracket idiom line on
+# the face description.
+SELFTEST_VECTOR_COUNT = 70
+
+
+def _digit_limit_reason(exc, *digit_groups):
+    """Typed parse-fail reason for an int() conversion over the
+    interpreter's digit limit (U2-8).
+
+    CPython 3.11+ caps int(string) at int_max_str_digits (4300 by
+    default) with a ValueError; the raw traceback taught nothing at the
+    face boundary (ZB53:20/ZB60:12/ZB57:19).  The typed reason names the
+    cause and every operand's measured digit count.  Raising the global
+    limit is deliberately NOT done (unbounded memory exposure, rejected
+    by the cluster seat)."""
+    try:
+        cap = sys.get_int_max_str_digits()
+    except AttributeError:
+        cap = 4300
+    counts = ", ".join("%d digit(s)" % len(g) for g in digit_groups)
+    return (
+        "integer literal over the interpreter digit limit "
+        "(CPython int_max_str_digits, %d by default): %s (%s); split or "
+        "pre-reduce the literal to ingest" % (cap, exc, counts)
+    )
 
 # Accepted operator spellings, mapped onto the executed comparison keys.
 # ">" and ">=" are the direct spellings of the reversed comparison (the
@@ -212,8 +259,15 @@ def parse_entry(entry):
 
     m = FRAC_RE.match(text)
     if m:
-        num = int(m.group(1))
-        den = int(m.group(2))
+        try:
+            num = int(m.group(1))
+            den = int(m.group(2))
+        except ValueError as exc:
+            # U2-8: the oversized exact p/q entry lands a typed UNPARSED
+            # row naming the digit-limit cause and the measured digit
+            # counts, never a raw traceback at the face boundary.
+            return None, None, None, _digit_limit_reason(exc, m.group(1),
+                                                         m.group(2))
         if den == 0:
             return None, None, None, "fraction denominator is zero: '%s'" % text
         point = Fraction(num, den)  # normalized face of the same rational
@@ -225,7 +279,12 @@ def parse_entry(entry):
         sign = -1 if m.group(1) == "-" else 1
         int_part = m.group(2)
         frac = m.group(3) or ""
-        value_frac = Fraction(sign * int(int_part + frac), 10 ** len(frac))
+        try:
+            digits_value = int(int_part + frac)
+        except ValueError as exc:
+            return None, None, None, _digit_limit_reason(
+                exc, int_part, frac)
+        value_frac = Fraction(sign * digits_value, 10 ** len(frac))
         declared = len(frac) if precision is None else precision
         if declared > 0:
             half = Fraction(1, 2 * 10 ** declared)
@@ -491,9 +550,84 @@ def probe_row(index, item):
             "source_anchor": anchor,
         }
 
+    if kind == K_GCD:
+        # U2-9 (zt118:1 field contract: left,right - the written integer
+        # pair and its claimed gcd): the gcd of the WRITTEN p and q is the
+        # subject, so the left side must be a p/q fraction string (a
+        # normalized Fraction would erase the written pair); the right
+        # side must be an exact integer point (no band may claim a gcd).
+        for field in ("left", "right"):
+            if field not in item:
+                return _unparsed(rid, kind, statement, anchor,
+                                 "missing field '%s'" % field)
+        left_raw = item["left"]
+        m = FRAC_RE.match(left_raw.strip()) \
+            if isinstance(left_raw, str) else None
+        if not m:
+            return _unparsed(rid, kind, statement, anchor,
+                             "gcd-eq left must be a p/q fraction string "
+                             "naming the exact integer pair: %r"
+                             % (left_raw,))
+        try:
+            num = int(m.group(1))
+            den = int(m.group(2))
+        except ValueError as exc:
+            return _unparsed(rid, kind, statement, anchor,
+                             "left: %s" % _digit_limit_reason(
+                                 exc, m.group(1), m.group(2)))
+        if den == 0:
+            return _unparsed(rid, kind, statement, anchor,
+                             "fraction denominator is zero: '%s'"
+                             % left_raw.strip())
+        rlo, rhi, r_basis, r_err = parse_entry(item["right"])
+        if r_err:
+            return _unparsed(rid, kind, statement, anchor,
+                             "right: %s" % r_err)
+        if rlo != rhi or rlo.denominator != 1:
+            return _unparsed(rid, kind, statement, anchor,
+                             "gcd-eq right must be an exact integer point "
+                             "(a banded decimal cannot claim a gcd): %s"
+                             % r_basis)
+        g = math.gcd(abs(num), abs(den))
+        ok = (g == rlo)
+        basis = ("executed gcd(|%s|, |%s|) = %s == %s -> %s"
+                 % (m.group(1), m.group(2), g, rlo, str(ok).lower()))
+        return {
+            "id": rid, "kind": kind, "statement": statement,
+            "verdict": (V_PASS if ok else V_FAIL),
+            "basis": basis,
+            "source_anchor": anchor,
+        }
+
+    if kind == K_NI:
+        # U2-9 (zt118:1 field contract: single entry): the claim is that
+        # the entry's exact written value is not an integer.  The value
+        # is recovered exactly from the parsed walls ((lo+hi)/2, exact
+        # Fraction arithmetic - the walls of a banded decimal are
+        # symmetric around the written value), zero floats.
+        if "value" not in item:
+            return _unparsed(rid, kind, statement, anchor,
+                             "missing field 'value'")
+        lo, hi, basis, err = parse_entry(item["value"])
+        if err:
+            return _unparsed(rid, kind, statement, anchor,
+                             "value: %s" % err)
+        value = (lo + hi) / 2
+        ok = value.denominator != 1
+        check_basis = ("executed non-integer check: exact written value "
+                       "%s carries denominator %d -> %s"
+                       % (value, value.denominator,
+                          "non-integer" if ok else "integer"))
+        return {
+            "id": rid, "kind": kind, "statement": statement,
+            "verdict": (V_PASS if ok else V_FAIL),
+            "basis": "%s (%s)" % (check_basis, basis),
+            "source_anchor": anchor,
+        }
+
     return _unparsed(rid, kind, statement, anchor,
-                     "unknown kind %r (expected %s | %s | %s)"
-                     % (kind, K_RB, K_IC, K_TP))
+                     "unknown kind %r (expected %s | %s | %s | %s | %s)"
+                     % (kind, K_RB, K_IC, K_TP, K_GCD, K_NI))
 
 
 def probe_body(claims):
@@ -511,7 +645,9 @@ SCAN_FACE = {
         "file order; entries parsed to exact Fractions (p/q points or "
         "declared-precision decimal bands); rational-bound and "
         "interval-containment verdicts executed by exact rational "
-        "comparison (zero floats); transcendental-plan targets token-"
+        "comparison (zero floats); gcd-eq executed on the written integer "
+        "pair; non-integer executed on the exact written value; "
+        "transcendental-plan targets token-"
         "scanned into a bound-discipline verification plan"),
     "not_scanned": (
         "numeric truth beyond the parsed entries: no approved "
@@ -535,10 +671,12 @@ SCAN_FACE = {
 
 
 def run_probe(claim_path):
-    """Probe one claim file; returns (report, rc, red_ids).
+    """Probe one claim file; returns (report, rc, red_rows).
 
-    rc is 0 iff no FAIL and no UNPARSED row; 1 otherwise, with red_ids
-    listing every red row id for the stderr red list; 2 for an unreadable
+    rc is 0 iff no FAIL and no UNPARSED row; 1 otherwise, with red_rows
+    listing every red row as its (1-based ordinal, id, kind) for the
+    stderr red list (U2-10: the ordinal and kind localize a red in a
+    multi-row file without re-parsing the report); 2 for an unreadable
     claim path (a usage error).
     """
     try:
@@ -558,7 +696,9 @@ def run_probe(claim_path):
         "planned": sum(1 for r in rows if r["verdict"] == V_PLAN),
         "unparsed": sum(1 for r in rows if r["verdict"] == V_UNPARSED),
     }
-    red_ids = [r["id"] for r in rows if r["verdict"] in (V_FAIL, V_UNPARSED)]
+    red_rows = [(i, r["id"], r.get("kind"))
+                for i, r in enumerate(rows, 1)
+                if r["verdict"] in (V_FAIL, V_UNPARSED)]
     report = {
         "schema": REPORT_SCHEMA,
         "claim_file": {
@@ -580,7 +720,7 @@ def run_probe(claim_path):
         "scan_face": dict(SCAN_FACE),
     }
     rc = 0 if (counts["fail"] == 0 and counts["unparsed"] == 0) else 1
-    return report, rc, red_ids
+    return report, rc, red_rows
 
 
 MISSING_FIELD_RE = re.compile(r"missing field '([^']+)'")
@@ -650,7 +790,7 @@ def _emit_json(payload):
 # --------------------------------------------------------------- selftest
 
 def _selftest():
-    """Run the frozen 57-vector group in-process; return 0 green or 1 red.
+    """Run the frozen 70-vector group in-process; return 0 green or 1 red.
 
     Zero network, zero subprocess, zero repository writes: the vectors run
     against synthetic claim files in a system temporary directory and
@@ -725,7 +865,7 @@ def _selftest():
         report, rc, red = run_probe(path)
         row = report["claims"]["value"][0]
         check("R3 lt-fail-decimal-band",
-              rc == 1 and red == ["rb2"] and row["verdict"] == V_FAIL
+              rc == 1 and [r[1] for r in red] == ["rb2"] and row["verdict"] == V_FAIL
               and "executed hi(A)=3/4 < lo(B)=2/3 -> false" in row["basis"])
         path = write_claims("rb3.json", [
             {"id": "rb3", "kind": K_RB, "left": "3.14", "op": "<",
@@ -745,7 +885,7 @@ def _selftest():
         rows = report["claims"]["value"]
         check("R5 le-pass-and-fail",
               rows[0]["verdict"] == V_PASS and rows[1]["verdict"] == V_FAIL
-              and red == ["rb5"])
+              and [r[1] for r in red] == ["rb5"])
         path = write_claims("rb67.json", [
             {"id": "rb6", "kind": K_RB, "left": "3/4", "op": "=",
              "right": "6/8"},
@@ -787,7 +927,7 @@ def _selftest():
         report, rc, red = run_probe(path)
         rows = report["claims"]["value"]
         check("R10 gt-fail-touch-and-band",
-              rc == 1 and red == ["rb10", "rb11"]
+              rc == 1 and [r[1] for r in red] == ["rb10", "rb11"]
               and rows[0]["verdict"] == V_FAIL
               and "executed lo(A)=1/2 > hi(B)=1/2 -> false"
                   in rows[0]["basis"]
@@ -802,7 +942,7 @@ def _selftest():
         report, rc, red = run_probe(path)
         rows = report["claims"]["value"]
         check("R11 ge-pass-and-fail",
-              rc == 1 and red == ["rb13"]
+              rc == 1 and [r[1] for r in red] == ["rb13"]
               and rows[0]["verdict"] == V_PASS
               and "executed lo(A)=1/2 >= hi(B)=1/2 -> true"
                   in rows[0]["basis"]
@@ -841,7 +981,7 @@ def _selftest():
         check("I1 point-inside-pass",
               rows[0]["verdict"] == V_PASS
               and "executed 0 <= 1/2 and 1/2 <= 1 -> true" in rows[0]["basis"]
-              and rc == 1 and red == ["iv3", "iv5"])
+              and rc == 1 and [r[1] for r in red] == ["iv3", "iv5"])
         check("I2 banded-x-inside-pass",
               rows[1]["verdict"] == V_PASS
               and "executed 97/200 <= 99/200 and 101/200 <= 103/200 -> true"
@@ -965,7 +1105,7 @@ def _selftest():
             {"id": "e4", "kind": K_RB, "left": "3/0", "op": "<",
              "right": "1"}])
         report, rc, red = run_probe(path)
-        check("E2 rc-red-lists-ids", rc == 1 and red == ["e3", "e4"])
+        check("E2 rc-red-lists-ids", rc == 1 and [r[1] for r in red] == ["e3", "e4"])
         check("E3 usage-faces",
               main(["--claim", os.path.join(tmp, "missing.json")]) == 2
               and main(["--selftest", "--claim", path]) == 2)
@@ -1051,7 +1191,7 @@ def _selftest():
         report, rc, red = run_probe(path)
         rows = report["claims"]["value"]
         check("N1 ne-disjunction-pass-touch-fail-alias",
-              rc == 1 and red == ["n2"]
+              rc == 1 and [r[1] for r in red] == ["n2"]
               and rows[0]["verdict"] == V_PASS
               and "executed disjoint-band inequality hi(A)=1/3 < lo(B)=1/2 "
                   "or lo(A)=1/3 > hi(B)=1/2 -> true" in rows[0]["basis"]
@@ -1090,10 +1230,135 @@ def _selftest():
         report, rc, red = run_probe(misshaped)
         row = report["claims"]["value"][0]
         check("N4 array-form-entry-instant-unparsed",
-              rc == 1 and red == ["n6"]
+              rc == 1 and [r[1] for r in red] == ["n6"]
               and row["verdict"] == V_UNPARSED
               and "entry is neither a string nor a {value, precision} "
                   "object" in row["basis"])
+
+        # ---- group D8: digit-limit typed guard (U2-8, 3 vectors) -------
+        big = "9" * 5000
+        path = write_claims("bigfrac.json", [
+            {"id": "d8a", "kind": K_RB, "left": "%s/7" % big, "op": "<",
+             "right": "1"}])
+        report, rc, red = run_probe(path)
+        row = report["claims"]["value"][0]
+        check("D8a p-q-digit-limit-typed-unparsed",
+              rc == 1 and [r[1] for r in red] == ["d8a"]
+              and row["verdict"] == V_UNPARSED
+              and "digit limit" in row["basis"]
+              and "int_max_str_digits" in row["basis"]
+              and "5000 digit(s)" in row["basis"]
+              and "1 digit(s)" in row["basis"])
+        path = write_claims("bigdec.json", [
+            {"id": "d8b", "kind": K_RB, "left": big + ".5", "op": "<",
+             "right": "1"}])
+        report, rc, red = run_probe(path)
+        row = report["claims"]["value"][0]
+        check("D8b decimal-digit-limit-typed-unparsed",
+              rc == 1 and [r[1] for r in red] == ["d8b"]
+              and row["verdict"] == V_UNPARSED
+              and "digit limit" in row["basis"]
+              and "left: " in row["basis"])
+        path = write_claims("smallctl.json", [
+            {"id": "d8c", "kind": K_RB, "left": "123/7", "op": "<",
+             "right": "18"}])
+        report, rc, red = run_probe(path)
+        row = report["claims"]["value"][0]
+        check("D8c small-literal-control-unchanged",
+              rc == 0 and red == [] and row["verdict"] == V_PASS
+              and "exact rational point" in row["basis"])
+
+        # ---- group K2: gcd-eq / non-integer kinds (U2-9, 7 vectors) ----
+        path = write_claims("kinds.json", [
+            {"id": "k1", "kind": K_GCD, "left": "6/8", "right": "2"},
+            {"id": "k2", "kind": K_GCD, "left": "6/8", "right": "1"},
+            {"id": "k3", "kind": K_GCD, "left": "0.5", "right": "1"},
+            {"id": "k4", "kind": K_GCD, "left": "6/8", "right": "0.5"},
+            {"id": "k5", "kind": K_NI, "value": "22/7"},
+            {"id": "k6", "kind": K_NI, "value": "4/2"},
+            {"id": "k7", "kind": "no-such-kind"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("K2a gcd-pass-on-written-pair",
+              rows[0]["verdict"] == V_PASS
+              and "executed gcd(|6|, |8|) = 2 == 2 -> true" in rows[0]["basis"])
+        check("K2b gcd-fail-named-exactly",
+              rows[1]["verdict"] == V_FAIL
+              and "executed gcd(|6|, |8|) = 2 == 1 -> false" in rows[1]["basis"])
+        check("K2c gcd-left-decimal-unparsed",
+              rows[2]["verdict"] == V_UNPARSED
+              and "p/q fraction string" in rows[2]["basis"])
+        check("K2d gcd-right-band-unparsed",
+              rows[3]["verdict"] == V_UNPARSED
+              and "exact integer point" in rows[3]["basis"]
+              and "banded decimal cannot claim a gcd" in rows[3]["basis"])
+        check("K2e non-integer-pass",
+              rows[4]["verdict"] == V_PASS
+              and "22/7 carries denominator 7 -> non-integer"
+              in rows[4]["basis"])
+        check("K2f non-integer-fail-on-integer",
+              rows[5]["verdict"] == V_FAIL
+              and "carries denominator 1 -> integer" in rows[5]["basis"])
+        check("K2g unknown-kind-names-new-vocabulary",
+              rows[6]["verdict"] == V_UNPARSED
+              and "gcd-eq" in rows[6]["basis"]
+              and "non-integer" in rows[6]["basis"])
+
+        # ---- group S9: rc1 stderr localization + face line (U2-10 +
+        # ceil idiom description, 3 vectors) ----
+        path = write_claims("s9red.json", [
+            {"id": "s9-ok", "kind": K_RB, "left": "1/3", "op": "<",
+             "right": "1/2"},
+            {"id": "s9-bad", "kind": K_RB, "left": "1/2", "op": "<",
+             "right": "1/3"}])
+        sink9 = io.StringIO()   # one shared sink: true write order
+
+        class _TextSink9:
+            def write(self, text):
+                return sink9.write(text)
+
+        class _ByteSink9:
+            def write(self, data):
+                return sink9.write(data.decode("utf-8"))
+
+            def flush(self):
+                pass
+
+        cap9 = _TextSink9()
+        cap9.buffer = _ByteSink9()
+        old_out9, old_err9 = sys.stdout, sys.stderr
+        sys.stdout = sys.stderr = cap9
+        try:
+            rc9 = main(["--claim", path])
+        finally:
+            sys.stdout, sys.stderr = old_out9, old_err9
+        both9 = sink9.getvalue()
+        check("S9a red-line-ordinal-id-kind-before-report",
+              rc9 == 1 and "red row 2/2: id=s9-bad kind=rational-bound"
+              in both9
+              and both9.index("red row 2/2")
+              < both9.index('"schema"'))
+        path = write_claims("s9red2.json", [
+            {"id": "s9-x", "kind": K_RB, "left": "1/2", "op": "<",
+             "right": "1/3"},
+            {"id": "s9-y", "kind": K_IC, "interval": {"x": "0.5", "lo": "0",
+                                                      "hi": "1/5"}},
+            {"id": "s9-z", "kind": K_NI, "value": "4/2"}])
+        captured = io.StringIO()
+        sys.stderr = captured
+        try:
+            rc9b = main(["--claim", path])
+        finally:
+            sys.stderr = old_err9
+        err9b = captured.getvalue()
+        check("S9b both-reds-named-with-kinds",
+              rc9b == 1
+              and "red row 1/3: id=s9-x kind=rational-bound" in err9b
+              and "red row 2/3: id=s9-y kind=interval-containment" in err9b
+              and "red row 3/3: id=s9-z kind=non-integer" in err9b)
+        check("S9c ceil-idiom-line-on-face-doc",
+              "N = ceil(x) casts as the two-row pair (N-1 < x, x < N)"
+              in (__doc__ or ""))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1123,7 +1388,12 @@ def main(argv=None):
                     "<, <=, =, >, >= with word aliases lt, le, eq, gt, ge, "
                     "==); interval-containment (interval, an object with "
                     "exactly the keys x/lo/hi); transcendental-plan "
-                    "(target) emits a plan and returns PLANNED.")
+                    "(target) emits a plan and returns PLANNED; gcd-eq "
+                    "(left as a p/q fraction string naming the exact "
+                    "written integer pair, right as the claimed gcd as an "
+                    "exact integer point); non-integer (value, one entry). "
+                    "Ceil/floor bracket idiom: N = ceil(x) casts as the "
+                    "two-row pair (N-1 < x, x < N).")
     parser.add_argument("--claim", default=None,
                         help="claim file: a JSON array of claim objects "
                              "(id, kind, statement, source_anchor, plus "
@@ -1157,10 +1427,19 @@ def main(argv=None):
             "(or --selftest)\n" % TOOL)
         return 2
 
-    report, rc, red_ids = run_probe(args.claim)
+    report, rc, red_rows = run_probe(args.claim)
     if rc == 2:
-        sys.stderr.write("%s: %s\n" % (TOOL, red_ids[0]))
+        sys.stderr.write("%s: %s\n" % (TOOL, red_rows[0]))
         return 2
+    if rc == 1:
+        # U2-10: the red localization lands BEFORE the full report dump,
+        # so a multi-row caller reads ordinal+id+kind straight from
+        # stderr and the claim rows stop burying the verdicts under the
+        # input echo.
+        total = report["counts"]["value"]["total"]
+        for ordinal, rid, rkind in red_rows:
+            sys.stderr.write("%s: red row %d/%d: id=%s kind=%s\n"
+                             % (TOOL, ordinal, total, rid, rkind))
     _emit_json(report)
     if args.out:
         try:
@@ -1181,9 +1460,6 @@ def main(argv=None):
             sys.stderr.write("%s: --ledger-out write failed: %s\n"
                              % (TOOL, exc))
             return 1
-    if rc == 1:
-        for rid in red_ids:
-            sys.stderr.write("%s: red row: %s\n" % (TOOL, rid))
     return rc
 
 
