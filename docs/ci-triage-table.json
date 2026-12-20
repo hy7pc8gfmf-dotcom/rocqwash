@@ -1,7 +1,7 @@
 {
   "schema": "rocqwash.ci-triage-table/1",
-  "version": "1.9",
-  "updated": "2026-11-23",
+  "version": "1.10",
+  "updated": "2026-12-21",
   "whitepaper": "docs/ci-whitepaper-recursive-era-v1-20261116.md",
   "consumer_contract": "Match the failing job's step log against markers (first match by precedence order); apply prescription; respect auto_repairable and escalation; record outcome (repaired/escalated/watch-only-guard-correct) in the repair ledger.",
   "classes": [
@@ -368,6 +368,20 @@
       "prescription": "Split the expectation into an engine-independent REQUIRED core plus a declared OPTIONAL extra surface (WANT_CENSUS_OPTIONAL pattern, tests/t_axiom_audit.py): the check becomes required-present AND extras-limited-to-declared-optional, never exact-equality across engines. Evidence: the LIVE-ROCQWASH runner census carries the Parameter ax_audit_param as an axiom row (run 45039174608 job 137259541458) while dev-shell engines fold it away; anchoring the expectation to either single face re-reds the other (both directions measured 20261122). Update the contract with the CI-evidence citation in an English comment; never delete the vector, never skip.",
       "guard": "tests/t_axiom_audit.py census-sets-contract + grades-contract (core/optional split)",
       "escalation": "engine-resolution divergence itself (which rocq answers the probe per context) is version-pin governance owned by the audit line"
+    },
+    {
+      "id": "R25",
+      "title": "selftest vector-count canary desync (a face legitimately grows vectors; the t_* suite canary still pins the old PASS-line count)",
+      "markers": [
+        "should exit 0 with",
+        "PASS check lines (got rc=0, PASS="
+      ],
+      "precedence": 25,
+      "family": "structural",
+      "auto_repairable": false,
+      "prescription": "The tool side is healthy (rc=0); the suite canary pins a hardcoded PASS-line count that a feedback-driven FACE-FIX outgrew. Cure: verify the new vectors are feedback-driven and meaningful (never padding), then update the canary count with a dated comment citing the vector additions (20261221 case: norm_lint 12->16, four U2-21 vectors, PR #252 merge head 39aca819, run 50667896669). Prevention: a wave that touches a face must run that face suite test, not only the face --selftest - battery scope (ten PRM faces) does not cover t_* canaries; the fbup2 wave battery passed while test_norm_lint red. Escalate only if the new vectors fail the meaningfulness check (then revert the vectors, not the canary).",
+      "guard": "tests/test_norm_lint.py check1 count canary (sixteen, dated 20261221)",
+      "escalation": "vector-meaningfulness adjudication belongs to the upgrade-line dispatcher (wave owner), not the CI seat"
     }
   ]
 }
