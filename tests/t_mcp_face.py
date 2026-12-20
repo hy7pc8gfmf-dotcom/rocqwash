@@ -609,6 +609,11 @@ EXPECTED_TOOLS = [
     # network, zero writes, ungated; every payload passing the serve-time
     # credential scan; registration order as listed)
     "skill_query",
+    # RQW-PRM batch 3 (20261220 remediation-wave registration increment:
+    # the four PRM capability-layer faces landed by #244 registered over
+    # their tools/ bodies, registration order as listed)
+    "prm_gt_backfill", "prm_vocab_bridge", "prm_mirror_census",
+    "statement_coq_gate",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of

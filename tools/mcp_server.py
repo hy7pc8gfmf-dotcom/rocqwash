@@ -287,7 +287,7 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # change_card_gen, the zero-network CHANGE card generator and
 # VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 79
+SELFTEST_ROSTER_COUNT = 83
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -5458,6 +5458,155 @@ TOOL_SPECS = [
             "USAGE-FAULT).  Zero network, zero writes, ungated; the "
             "payload passes the serve-time credential scan (a hit is the "
             "typed CREDENTIAL-SCAN-REFUSAL error result)."
+        ),
+    },
+    # ---- the PRM remediation-wave registration increment (20261220, four
+    # kind "cli" faces over the PRM capability-layer tools landed by
+    # #244: the gt-backfill byte-surgical prereg filler, the
+    # route-to-ledger vocabulary bridge, the mirror-face pre-flight
+    # census, and the Coq statement-face grammar gate; each
+    # --selftest-proven offline before registration, zero network, no
+    # writes outside the caller-named --out; registration order as
+    # listed, appended at the TOOL_SPECS tail, mirrored by
+    # EXPECTED_TOOLS in tests/t_mcp_face.py)
+    {
+        "name": "prm_gt_backfill",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_gt_backfill.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("prereg", "--prereg"),
+            ("gt", "--gt"),
+            ("out", "--out"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "prereg": {"type": "string", "description": "prereg json file carrying the single \"ground_truth\": null token (tool-required unless selftest); CLI flag --prereg"},
+                "gt": {"type": "string", "description": "GT object: path to a json file (a missing file is parsed as an inline json string); CLI flag --gt"},
+                "out": {"type": "string", "description": "write the backfilled prereg to this caller-named path (prefix/suffix bytes and the forecast subtree hold verbatim); CLI flag --out"},
+                "selftest": {"type": "boolean", "description": "run the three frozen vectors (empty, multi-key, embedded-position GT) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM ground-truth backfill face (tools/prm_gt_backfill.py): "
+            "standardized byte-surgical replacement of the single token "
+            "\"ground_truth\": null inside a PRM prereg json with a typed "
+            "GT object - single-token byte surgery guarantees prefix/"
+            "suffix equality and forecast-subtree zero-touch, and the "
+            "json round-trip is verified before the output is written.  "
+            "Replaces the ad-hoc per-wave hand-written backfill scripts "
+            "(three prior cases ZT41 5d20934f, ZT38 ad200b43, ZU16-"
+            "summary 18f6c2ab, all independently verified).  rc 0 surgery "
+            "done, one OK line carrying old_md5/new_md5; rc 1 named FAIL "
+            "(ground_truth null token not found, GT still null after "
+            "surgery, json round-trip broken) with no out written; rc 2 "
+            "usage.  --selftest runs the three frozen vectors offline "
+            "in-process."
+        ),
+    },
+    {
+        "name": "prm_vocab_bridge",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_vocab_bridge.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("route", "--route"),
+            ("grade", "--grade"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "route": {"type": "string", "description": "route verdict to translate: MATCH, MISMATCH, or INSUFFICIENT (prm_route.py vocabulary); CLI flag --route"},
+                "grade": {"type": "string", "description": "judge grade G1|G2|G3 riding the translation (default G2, the documented default); CLI flag --grade"},
+                "selftest": {"type": "boolean", "description": "run the frozen vector group (route x grade table) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM route-to-ledger vocabulary bridge (tools/"
+            "prm_vocab_bridge.py): translates the prm_route.py route "
+            "vocabulary into the prm_ledger.py admission vocabulary over "
+            "the frozen table (MATCH -> admitted at every grade, "
+            "MISMATCH -> not-admitted, INSUFFICIENT -> pending; the "
+            "grade reflects quality, never admission).  Cures the "
+            "first-shot rc9 vocabulary refusals documented in ZT38 and "
+            "ZT22 with zero silent rewording: the mapping is logged in "
+            "the output line route=<rv> -> ledger=<lv>, and an unknown "
+            "route verdict passes through untranslated (data, never a "
+            "crash).  Pure function; no network, no state.  rc 0 with "
+            "the translation line; rc 2 usage.  --selftest walks the "
+            "frozen route x grade vector group in-process."
+        ),
+    },
+    {
+        "name": "prm_mirror_census",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_mirror_census.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("dir", "--dir"),
+            ("verbose", "--verbose"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "dir": {"type": "string", "description": "faces directory to census (tool-required unless selftest, must be a directory); CLI flag --dir"},
+                "verbose": {"type": "boolean", "description": "additionally print the per-face detail census (bytes and md5 per present face); CLI flag --verbose"},
+                "selftest": {"type": "boolean", "description": "run the three frozen vectors (empty, partial, full dir) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM mirror-face census face (tools/prm_mirror_census.py): "
+            "pre-flight device check over the frozen eight-face PRM "
+            "roster (_http_backoff.py, chain_graph.py, numeric_probe.py, "
+            "prm_ledger.py, prm_pack.py, prm_route.py, prm_score.py, "
+            "verify_prm_install.py) in a caller-named directory, so "
+            "mirror-face absence is known before wave start instead of "
+            "being discovered mid-wave by seats (the ZT31-36 darwin "
+            "line, ZT37, ZT40, ZB31-laursrc friction cases).  Health "
+            "verdict: GREEN all expected faces present, YELLOW at least "
+            "half present, RED below half.  rc 0 GREEN; rc 1 YELLOW or "
+            "RED with the absent list named (a shortfall is data, never "
+            "a crash); rc 2 usage.  --selftest runs the three frozen "
+            "vectors offline in-process."
+        ),
+    },
+    {
+        "name": "statement_coq_gate",
+        "kind": "cli",
+        "cli": os.path.join("tools", "statement_coq_gate.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("file", "--file"),
+            ("verbose", "--verbose"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "file": {"type": "string", "description": ".v source file to scan (tool-required unless selftest, must exist); CLI flag --file"},
+                "verbose": {"type": "boolean", "description": "verbosity detail flag over the scanned statement census; CLI flag --verbose"},
+                "selftest": {"type": "boolean", "description": "run the frozen .v fixture vector (Theorem/Lemma/Definition/Corollary extraction, 4/4 names, statements non-empty) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "Coq/Rocq statement-face grammar gate (tools/"
+            "statement_coq_gate.py): extracts the statement faces "
+            "(Theorem/Lemma/Corollary/Proposition/Definition/Fixpoint/"
+            "Inductive/Example/Remark/Fact/Instance heads with name, "
+            "1-based line, keyword, statement body, has_proof) from a .v "
+            "file so PRM chains can judge statement faces that "
+            "statement_probes (vacgen) cannot parse (12/12 UNPARSEABLE "
+            "from ZB31); also scans the Proof bodies for toy-level "
+            "patterns (reflexivity/lia/omega/Lqa one-liners, the TG3/TG4 "
+            "grading-whitepaper face).  Zero compilation: the gate reads "
+            "source text only.  rc 0 with one statements count line plus "
+            "the per-statement census lines (and the toy-proof count "
+            "when any); rc 2 usage.  --selftest runs the frozen .v "
+            "fixture vector offline in-process."
         ),
     },
 
