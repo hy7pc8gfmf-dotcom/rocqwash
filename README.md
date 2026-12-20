@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（94 例）/ CI 工作流占位 - test suite (94 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（95 例）/ CI 工作流占位 - test suite (95 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -321,7 +321,7 @@ tree, repairs its own failing cases, and verifies its own verifiers.
 - **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) - the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
 - **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 - the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
 - **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) - one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
-- **MCP stdio server**: `tools/mcp_server.py` - newline-delimited JSON-RPC 2.0 over stdio, three methods, a 79-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 79`); protocol and security face in [docs/mcp.md](docs/mcp.md); the client wiring walkthrough in [docs/mcp-clients.md](docs/mcp-clients.md).
+- **MCP stdio server**: `tools/mcp_server.py` - newline-delimited JSON-RPC 2.0 over stdio, three methods, a 83-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 83`); protocol and security face in [docs/mcp.md](docs/mcp.md); the client wiring walkthrough in [docs/mcp-clients.md](docs/mcp-clients.md).
 
 ## Quick Start
 

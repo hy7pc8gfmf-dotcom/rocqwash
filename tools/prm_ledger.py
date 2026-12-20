@@ -37,7 +37,11 @@ Evidence.  --selftest on temporary fixtures: happy-path append carrying the
   pin (every stats domain equals its --state answer), --domain narrowing
   with zero-match rc 9, one canonical sorted-key line with ledger byte-hold,
   rerun determinism, a corrupt verdict anywhere in the counted rows rc 9,
-  usage conflicts, empty-ledger empty map and absent-ledger rc 9.
+  usage conflicts, empty-ledger empty map and absent-ledger rc 9.  The
+  C22 trailing-newline guard: appending onto a valid ledger whose tail
+  byte is not \\n (missing newline, lone \\r) inserts the separator, the
+  pre-existing bytes hold verbatim, rows stay parseable, and
+  read/state/stats stay rc 0; a genuinely corrupt ledger still rc 9.
 
 Exit-codes.  0 appended / duplicate-skip / read, state, or stats answered
   (matches are data; an existing-but-empty ledger stats to the empty map);
@@ -278,12 +282,37 @@ def utcnow():
     return datetime.datetime.now(datetime.timezone.utc)
 
 
+def _last_byte(path):
+    """The file's final byte, or b"" for an absent or empty file.
+
+    Read-side errors (an existing file that cannot be stat'ed or opened)
+    raise just like read_ledger does: never silently downgraded to "".
+    """
+    if not os.path.isfile(path):
+        return b""
+    size = os.path.getsize(path)
+    if not size:
+        return b""
+    with open(path, "rb") as handle:
+        handle.seek(size - 1)
+        return handle.read(1)
+
+
 def append_record(ledger_path, rec, out):
     """Append one row for the round record, seen-set idempotent.
 
     The whole ledger is parsed before any write, so a damaged line exits 9
     with nothing appended (fail loud, never a partial append).  Writes go
     through open(..., "a") only: existing lines are never rewritten.
+
+    C22 cure: read_ledger accepts a ledger whose final row omits the
+    trailing newline (rc 0 across read/state/stats), so such a file is
+    valid data -- but appending canon(entry) + "\\n" onto it would fuse
+    two JSON objects onto one line and corrupt the ledger permanently.
+    Before the append the file's last byte is checked; anything other
+    than b"\\n" (or an absent/empty file) earns one separator "\\n" ahead
+    of the new row, so the pre-existing bytes hold verbatim and every
+    row stays parseable.  The duplicate-skip axes stay zero-write.
     """
     existing = read_ledger(ledger_path) or []
     seen_ids = {}
@@ -325,8 +354,11 @@ def append_record(ledger_path, rec, out):
         parent = os.path.dirname(os.path.abspath(ledger_path))
         if parent and not os.path.isdir(parent):
             os.makedirs(parent, exist_ok=True)
+        # C22 cure: separate the new row from a non-newline-terminated
+        # tail byte (b"\r" fuses rows exactly like a missing b"\n" would).
+        sep = "\n" if _last_byte(ledger_path) not in (b"", b"\n") else ""
         with open(ledger_path, "a", encoding="utf-8", newline="\n") as handle:
-            handle.write(canon(entry) + "\n")
+            handle.write(sep + canon(entry) + "\n")
         out.write("appended id=%s ledger=%s\n" % (eid, ledger_path))
         appended = 1
     out.write("[PRM-LEDGER] domain=%s round=%s verdict=%s actor=%s "
@@ -965,6 +997,67 @@ def selftest():
             ["--stats", "--ledger", os.path.join(work, "stats-absent.jsonl")])
         if rc != EXIT_INPUT:
             fails.append("W8 absent-ledger stats should rc=9 (rc=%d)" % rc)
+
+        # X1 (V20) C22 cure: appending to a valid ledger whose last row
+        # lacks the trailing newline must not fuse rows -- the separator
+        # is inserted, the pre-existing bytes hold verbatim, and
+        # read/state/stats stay rc 0 (the defect turned them all rc 9).
+        nl_ledger = os.path.join(work, "no-trailing-nl.jsonl")
+        with open(nl_ledger, "w", encoding="utf-8") as handle:
+            handle.write(canon({"schema": SCHEMA, "id": "X-PRE",
+                                "domain": "repair", "round": "R0",
+                                "verdict": "pending"}))
+        rc, _, _ = _selftest_vector(["--read", "--ledger", nl_ledger])
+        if rc != 0:
+            fails.append("X1 read of no-trailing-newline ledger should "
+                         "rc=0 (rc=%d)" % rc)
+        nl_before = open(nl_ledger, "rb").read()
+        rc, out, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", nl_ledger])
+        if rc != 0 or out.count("appended id=") != 1:
+            fails.append("X1 append to no-trailing-newline ledger should "
+                         "rc=0 (rc=%d out=%r)" % (rc, out))
+        grown = open(nl_ledger, "rb").read()
+        if not grown.startswith(nl_before):
+            fails.append("X1 pre-existing bytes must hold verbatim")
+        if not grown.endswith(b"\n") or grown.count(b"\n") != 2:
+            fails.append("X1 separator must leave 2 newline-terminated "
+                         "rows (bytes=%r)" % grown[-80:])
+        for action in (["--read", "--ledger", nl_ledger],
+                       ["--state", "--domain", "repair", "--ledger",
+                        nl_ledger],
+                       ["--stats", "--ledger", nl_ledger]):
+            rc_a, _, _ = _selftest_vector(action)
+            if rc_a != 0:
+                fails.append("X1 %s after no-newline append should rc=0 "
+                             "(rc=%d)" % (action[0], rc_a))
+        rows_x = [json.loads(line) for line in
+                  open(nl_ledger, encoding="utf-8") if line.strip()]
+        if len(rows_x) != 2:
+            fails.append("X1 ledger should hold 2 parsed rows, has %d"
+                         % len(rows_x))
+
+        # X2 (V21) C22 edge: a lone-carriage-return tail fuses rows the
+        # same way, so it earns the separator too; bytes stay parseable.
+        cr_ledger = os.path.join(work, "cr-tail.jsonl")
+        with open(cr_ledger, "wb") as handle:
+            handle.write(canon({"schema": SCHEMA, "id": "X-CR",
+                                "domain": "repair", "round": "R0",
+                                "verdict": "pending"}).encode("utf-8")
+                         + b"\r")
+        rc, _, _ = _selftest_vector(
+            ["--append", rec_path, "--ledger", cr_ledger])
+        if rc != 0:
+            fails.append("X2 append to \\r-terminated ledger should rc=0 "
+                         "(rc=%d)" % rc)
+        cr_rows = [json.loads(line) for line in
+                   open(cr_ledger, encoding="utf-8") if line.strip()]
+        if len(cr_rows) != 2:
+            fails.append("X2 ledger should hold 2 parsed rows, has %d"
+                         % len(cr_rows))
+        if open(cr_ledger, "rb").read().count(b"\n") != 2:
+            fails.append("X2 tail must earn the separator plus the new "
+                         "row's own newline")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -972,7 +1065,7 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return EXIT_SELFTEST
-    sys.stdout.write("%s (19 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (21 vectors)\n" % SELFTEST_MARK)
     return EXIT_OK
 
 

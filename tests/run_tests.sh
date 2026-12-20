@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 94-case suite one case at a time with a
+# Purpose.  Run the statically rostered 95-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (94
+# Evidence.  One case per t_* function below; the per-case contract tables (95
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -230,7 +230,8 @@ t_dual_scan \
  t_anchor_guard_shape \
  t_lean_parity \
  t_detached_safe_derive \
- t_rwf_battery"
+ t_rwf_battery \
+ t_rsi_anchors"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1343,6 +1344,26 @@ t_rwf_battery() {
   # fallback chain resolves.  Zero network, zero compile, zero repository
   # writes; battery changes append a row to engine/VERSIONING.md.
   "$PY" -B "$REPO/engine/selftest/battery.py"
+}
+
+t_rsi_anchors() {
+  # 20261220 remediation-wave hookup (PRM-REM-20261220, audit gap family
+  # "RSI 未接线"): the SETCI-RSI eight-anchor smoke case.  The SETCI-RSI
+  # system (rsi/system/, canon-recursive self-improvement, PR #245) pins
+  # its external anchor file rsi/system/anchors.json (schema
+  # setci-rsi-anchors/1) by the K4 law - "every wave init gate re-measures
+  # these md5s; mismatch = redline stop" - but before this case no
+  # standing suite face re-measured them, so anchor drift showed only at
+  # wave init.  The smoke re-measures the md5 of every pinned anchor path
+  # under rsi/system/ (the frozen eight: contract.json, CHARTER.md,
+  # errors/registry.json, wf-setci-rsi.dwf.ts, candidates/README.md,
+  # judge/pack-spec-template.json, CANON.md, prescriptions.md), asserts
+  # the anchors file itself parses to schema setci-rsi-anchors/1 with
+  # exactly 8 anchors, and reds loudly on any mismatch, naming every
+  # drifted anchor path (a redline stop is data, never a silent pass).
+  # Zero network, zero writes, zero compile (byte-level md5 only); rc 0 =
+  # 8/8 anchors verified; rc 1 = any red.
+  "$PY" -B "$REPO/tests/t_rsi_anchors.py"
 }
 
 # ---------- summary execution ----------
