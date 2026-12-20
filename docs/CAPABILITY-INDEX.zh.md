@@ -627,3 +627,15 @@ Cycle-3 entry, kept as written: the version anchor then at the top (5829f6d) lag
 - Committed tool count at HEAD is 28 `.py` files under `tools/` (`git ls-tree HEAD tools/`), one above the census count 27 recorded in section 1: `tools/mcp_server.py` was added after the census snapshot. Its contract face is reachable directly (`python -I tools/mcp_server.py --help`; the capability mapping is documented in `docs/mcp.md`). A census-grade entry awaits the census lane's own re-run; this register deliberately does not hand-write one.
 - Two further tools sit on disk untracked: `tools/exp_port.py` (experience-bus port, schema rocqwash-exp/1, `append`/`query` faces plus `--selftest`) and `tools/periscope.py` (collection legs; operation manual at `docs/periscope_sop.md`). They join the index only once their own commits exist on the tracked face.
 - Consequence for callers: entries in section 2 stay valid for the 27 censused tools at their recorded faces; for the three faces above, invoke from each tool's own `--help` word face and record the HEAD used, exactly as the caller duty requires.
+
+---
+
+## 勘误登记，2026-12-20（波 PRM-FBUP-20261220·append-only dated 块·镜像块）
+
+> 范围：仅 ops 簇失配表命中行（`mined/dispositions/fb-cluster-ops.json` 的 T1-R3 与 T1-R2）。本面（.zh 镜像面）不含 .md 正本 §1 的四数对照表（写前复核 grep 零命中），故本面原行零改动；本块为 .md 面勘误块的内容镜像（双语正本纪律·词面事实以 .md 面为准）。T1-R1/T1-R4 为 FEEDBACK-NOTE 判读（无需勘误）；T1-R5 之治走 UPG-5 option A（FACE-FIX），option B 勘误措辞保留不发。
+
+**(a) census-scope 对照行（T1-R3）**：§1 读 `70`@`80bde8a`（2026-11-23）之行所指的提交态普查产物已前进一个世代——本会话实测 `py_files_censused` = 88、`git_head_recorded` = `01290de4f4c2be0da4a8b6859b5118126e4e919e`、`generated_at_utc` = 2026-11-29T22:36:04Z、落岸 `e51dfff`（2026-11-30）；`docs/census-tools.json` 最近一次 git 触碰实测 `e51dfff0c5af8f1347faf3fc63546287f85dbb5e`。读数进位 **70 → 88**@`01290de`/`e51dfff`。其余三项现值本会话复测均为 verified-current、零触碰：INDEX 条目 84、树面 `.py` 103、MCP 名册 83（`python -I tools/mcp_server.py --selftest` 词面读 roster 83 specs）。
+
+**(b) census-absent-but-live 判别（T1-R2）**：普查结构性不能列出 in-server 面（其行为 py 文件普查；builtin/task/file 类名册面无 py 行可入），且滞后于树面：波 HEAD `1f0f179` 盘面 103 件 `.py` 对 88 行普查世代，盘减普查差集 15 件（本会话实测）＝`ci_knowledge_validate.py`、`manifest_repin.py`、`mcp_shadow_client.py`、`prm_ci_knowledge.py`、`prm_gt_backfill.py`、`prm_ledger.py`、`prm_mirror_census.py`、`prm_pack.py`、`prm_route.py`、`prm_score.py`、`prm_vocab_bridge.py`、`skill_mirror_sync.py`、`skill_query.py`、`statement_coq_gate.py`、`verify_prm_install.py`——8 件 `prm_*.py` 全在其中，普查零 `prm_*` 条目。**普查缺席≠服务缺席**：不在 `census-tools.json` 的面仍可是在册活面；循黏性律「名册在册才消费」的消费者按名册（或活 `tools/list`）判类、不按普查判类；law-2 不适用登记只对真未注册面成立。治道：普查回填＝UPG-12（`census_rescan --merge`·GAP-[PRMFBUP]-[1] 收口步）；本块＝UPG-13 的 CAPABILITY-INDEX 半边；`tool=` 过滤器的 census-only 范围＝UPG-5（option A FACE-FIX；option B 勘误措辞保留）。
+
+来源锚同 .md 面块：ops T1-R2/T1-R3·反馈行 zt105:1/zt109:2/zt114:21/zt114:26/zb63:4·ledger UPG-5/UPG-12/UPG-13·gaps.md GAP-[PRMFBUP]-[1]/[12]。铸块 2026-12-20·impl-docs-repo·分支 `feat/prm-fbup-20261220`·测量全部本会话一手。*append-only——下一世代读数落新 dated 块，禁改本块。*

@@ -272,6 +272,9 @@ def cmd_query(args):
         if args.batch and args.batch.lower() not in \
                 str(entry.get("batch", "")).lower():
             continue
+        if getattr(args, "actor", "") and args.actor.lower() not in \
+                str(entry.get("actor", "")).lower():
+            continue
         picked.append(entry)
     if args.limit is not None and args.limit >= 0:
         picked = picked[:args.limit]
@@ -414,6 +417,16 @@ def selftest():
             entry = _last_entry(ledger)
             if entry.get("actor") != "seat-A":
                 fails.append("V10 actor not carried verbatim: %r" % entry)
+        # V10 (actor query, PRM-FBUP-20261220 UPG-3 data half): the query
+        # actor leg resolves the rows the append actor leg wrote, and a
+        # no-hit actor stays exit 0 with an empty answer.
+        rc, out = _run(["query", "--actor", "seat-A", "--ledger", ledger])
+        if rc != 0 or "actorTool" not in out:
+            fails.append("V10 query --actor failed (rc=%d out=%r)" % (rc, out))
+        rc, out = _run(["query", "--actor", "no-such-actor", "--ledger", ledger])
+        if rc != 0 or "actorTool" in out:
+            fails.append("V10 actor zero-match should stay exit 0 and empty "
+                         "(rc=%d out=%r)" % (rc, out))
         before_v10 = _bytes(ledger)
         rc, out = _run(["append", "--tool", "actorTool", "--points", "ap",
                         "--actor", "seat-B", "--ledger", ledger])
@@ -498,7 +511,8 @@ def build_parser():
                         help="append: optional actor (seat or operator name) "
                              "carried verbatim as the actor field (schema "
                              "increment, not part of the fingerprint seen "
-                             "set)")
+                             "set); query: case-insensitive actor substring "
+                             "filter")
     parser.add_argument("--id", default="",
                         help="append: carry an explicit entry id; query: exact entry id")
     parser.add_argument("--ts", default="",
