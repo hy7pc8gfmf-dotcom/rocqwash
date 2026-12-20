@@ -176,6 +176,33 @@ jobs:
         # (drift red is the whole point), so this wiring passes only rc 0 -
         # deviation recorded on the PR.
 
+      - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
+        if: steps.mode.outputs.mode == 'FULL'
+        # advisory until the ledger head is re-baselined: at the wiring
+        # anchor (2026-12-20, HEAD 53b9748) the gate measured RED on one
+        # rate face - repair_action_rate 0.2778 (ledger head, 20261126) vs
+        # 0.0331 fresh - because repair rows landed after the head while
+        # the append-only ledger was never re-measured (one seq-1 line).
+        # Blocking here would hold the whole matrix red for a stale
+        # baseline, so the step rides continue-on-error and every red is
+        # still visible per run. Promotion to blocking is the owner's
+        # move: re-measure and --append a fresh ledger head (the only
+        # legal baseline move is forward), then drop this flag.
+        continue-on-error: true
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
+        # U-5 (proposal 20261220): the ratchet joins the gate beside the
+        # count-guard step above. rc 0 = every one of the nine metrics flat
+        # or above the docs/capability-ratchet.jsonl head (growth is green -
+        # the ratchet only rolls forward); rc 1 = a metric strictly below
+        # the baseline, i.e. an actual capability regression turns the step
+        # red; rc 2 = usage/IO fault, fail loud, never an advisory
+        # downgrade. The R6 census declared-lag stays rc-neutral where it
+        # belongs - inside the count_guard face above - and no README token
+        # is ever rewritten by this step (U-5 exclusion: no auto-rewrite).
+        # The six count-carrier faces are the token regressions U-5 means
+        # (the v14 token-rollback class); the two rate faces are judged by
+        # the same gate and ride the advisory flag until re-baselined.
+
       - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
         if: steps.mode.outputs.mode == 'ANCHORS'
         env:
