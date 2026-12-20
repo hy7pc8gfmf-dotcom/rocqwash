@@ -41,6 +41,14 @@ Exit-codes.  0 green (a render completed or the selftest is green); 1
 #   (chain_graph or chain_graph.py) and may not be combined with --mode
 #   summary.  --selftest runs the fixture vectors and the real-master
 #   vectors and prints one [PASS]/[FAIL] line per vector.
+# tool= resolution order (UPG-5, option A, 2026-12-20): the census first,
+#   then the TOOL_SPECS roster the face description already promises - a
+#   census-absent registered tool renders one record from on-disk facts
+#   (byte/line/sha256, AST docstring head) with an invocation basis that
+#   names the roster-fallback, so the block never reads as a census
+#   product; the typed rc2 refusal keeps only for names absent from both
+#   masters.  Option B (an errata wording declaring tool= census-scoped)
+#   stays reserved for the census owner's objection lane.
 # Known master drift, carried not hidden: docs/flag-shape.json lags
 #   docs/census-tools.json by seven files (the claim_watch,
 #   lean_axiom_sweep, numeric_probe, release_chain, source_fetch,
@@ -64,10 +72,12 @@ Exit-codes.  0 green (a render completed or the selftest is green); 1
 #   missing or unparseable - the message names the path and points at
 #   docs/census.md section 1; 2 usage covers a bad --mode value,
 #   --selftest combined with render flags, --tool combined with --mode
-#   summary, or --tool naming a tool absent from the census.
+#   summary, or --tool naming a tool absent from both the census and the
+#   TOOL_SPECS roster.
 
 import argparse
 import ast
+import hashlib
 import json
 import os
 import re
@@ -432,6 +442,56 @@ def normalize_tool_name(raw):
     return text
 
 
+def _resolve_branch(census_names, roster, name):
+    """The pure tool= resolution order (PRM-FBUP-20261220 UPG-5, option A):
+    the census first, then the TOOL_SPECS roster, then None.  Returns
+    "census", "roster", or None; the caller renders or refuses on it."""
+    if name in census_names:
+        return "census"
+    if name in roster:
+        return "roster"
+    return None
+
+
+def synthesize_roster_record(root, py_name):
+    """One census-shaped record for a census-absent roster tool, read
+    from disk (read-only, deterministic per tree state): real byte/line/
+    sha256 facts, the AST module-docstring head, and an invocation basis
+    that names the fallback so the rendered block never reads as a full
+    census product."""
+    path = os.path.join(root, "tools", py_name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, "rb") as handle:
+        data = handle.read()
+    digest = hashlib.sha256(data).hexdigest()
+    lines = data.decode("utf-8", errors="replace").count("\n") + 1
+    head = ""
+    try:
+        tree = ast.parse(data.decode("utf-8", errors="replace"),
+                         filename=path)
+    except (SyntaxError, ValueError):
+        tree = None
+    if tree is not None:
+        doc = ast.get_docstring(tree)
+        if isinstance(doc, str):
+            head = doc
+    return {
+        "name": py_name,
+        "docstring": {"head": head},
+        "bytes": len(data),
+        "lines": lines,
+        "sha256": digest,
+        "invocation": {
+            "form": "python tools/{0} (--help for the live flag face)".format(
+                py_name),
+            "basis": "roster-fallback (census-absent tool; on-disk facts "
+                     "plus the AST docstring head at render time, not a "
+                     "census generation)",
+        },
+    }
+
+
 def entry_block(full_text, name):
     """The one '### tools/<name>' block from a full render (for --tool)."""
     marker = "### tools/{0}\n".format(name)
@@ -589,6 +649,43 @@ def run_selftest(root):
     _check(fails, "real-full-entry-count",
            len(entry_markers) == tool_count,
            "got %d entries for %d tools" % (len(entry_markers), tool_count))
+
+    # ---- tool= resolution-order vectors (UPG-5, option A): census first,
+    # the TOOL_SPECS roster second, typed refusal for names absent from
+    # both.
+    _check(fails, "tool-branch-census-first",
+           _resolve_branch({"alpha_probe.py"},
+                           {"alpha_probe.py": ["alpha"],
+                            "beta_tool.py": ["beta"]},
+                           "alpha_probe.py") == "census",
+           "a census name must resolve on the census branch")
+    _check(fails, "tool-branch-roster-fallback",
+           _resolve_branch({"alpha_probe.py"},
+                           {"alpha_probe.py": ["alpha"],
+                            "beta_tool.py": ["beta"]},
+                           "beta_tool.py") == "roster",
+           "a census-absent registered tool must resolve on the roster "
+           "branch")
+    _check(fails, "tool-branch-unknown-refused",
+           _resolve_branch({"alpha_probe.py"},
+                           {"alpha_probe.py": ["alpha"]},
+                           "gamma_tool.py") is None,
+           "a name absent from both masters must hit the refusal branch")
+    fallback = synthesize_roster_record(root, "capability_index.py")
+    if fallback is None:
+        fails.append("real-roster-fallback-record: the tool's own file was "
+                     "not found on disk")
+    else:
+        rendered = render_record(fallback, {}, roster)
+        _check(fails, "real-roster-fallback-renders",
+               rendered.startswith("### tools/capability_index.py")
+               and "roster-fallback" in rendered
+               and "basis: roster-fallback" in rendered,
+               "the synthesized record must render as its own block and "
+               "name the fallback basis")
+    _check(fails, "real-roster-fallback-absent-file",
+           synthesize_roster_record(root, "no_such_tool_file.py") is None,
+           "a roster name with no file on disk must synthesize nothing")
     return 0 if not fails else 1
 
 
@@ -632,15 +729,24 @@ def main(argv=None):
         return 1
     if args.tool:
         name = normalize_tool_name(args.tool)
+        census_names = {candidate.get("name") for candidate in files}
+        branch = _resolve_branch(census_names, roster, name)
         record = None
-        for candidate in files:
-            if candidate.get("name") == name:
-                record = candidate
-                break
+        if branch == "census":
+            for candidate in files:
+                if candidate.get("name") == name:
+                    record = candidate
+                    break
+        elif branch == "roster":
+            # UPG-5 option A: the roster is the TOOL_SPECS union the face
+            # description already promises; a census-absent registered tool
+            # renders from on-disk facts instead of a typed refusal.
+            record = synthesize_roster_record(root, name)
         if record is None:
             parser.error(
-                "--tool: no census entry for {0!r} ({1} tools in {2}; pass "
-                "the census name)".format(args.tool, len(files), census_path)
+                "--tool: no census entry and no TOOL_SPECS roster entry for "
+                "{0!r} ({1} census tools in {2}; pass a census or registered "
+                "tool name)".format(args.tool, len(files), census_path)
             )
         text = render_record(record, flag_shape, roster)
     elif args.mode == "summary":

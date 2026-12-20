@@ -38,10 +38,10 @@ Interface.  python -I tools/numeric_probe.py --claim CLAIMS.json [--out
 Dependencies.  Python 3 stdlib only (argparse, fractions, io, json, os,
   re, shutil, sys, tempfile); zero floats, zero subprocess, zero
   network; zero writes beyond the caller-named --out/--ledger-out.
-Evidence.  --selftest runs the frozen 53-vector group in-process on
+Evidence.  --selftest runs the frozen vector group in-process on
   synthetic claim files (parse, executed comparison, interval, plan,
   UNPARSED, ledger-shell, shape and rc faces) and prints "[SELFTEST]
-  numeric_probe green: 53 vector(s), 0 fail".
+  numeric_probe green: <frozen count> vector(s), 0 fail".
 Exit-codes.  0 green; 1 red (selftest red, FAIL/UNPARSED rows, --out or --ledger-out write failure); 2 usage.
 """
 
@@ -67,17 +67,23 @@ K_IC = "interval-containment"
 K_TP = "transcendental-plan"
 # The frozen selftest vector count (the CP1989 exact-gate precedent: the
 # count itself is a frozen vector; drift in either direction turns the
-# selftest red).
-SELFTEST_VECTOR_COUNT = 53
+# selftest red).  53 -> 57 at PRM-FBUP-20261220: +3 for the UPG-9 group
+# (ne operator, denominator echo, mis-shape lock) and +1 for the UPG-11
+# band-recast hint vector.
+SELFTEST_VECTOR_COUNT = 57
 
 # Accepted operator spellings, mapped onto the executed comparison keys.
 # ">" and ">=" are the direct spellings of the reversed comparison (the
 # z1 precedent wrote that comparison as <= with the sides swapped; that
-# flipped-argument form keeps parsing unchanged).  Anything outside this
+# flipped-argument form keeps parsing unchanged).  "ne" (spellings !=,
+# <>, ne) certifies inequality only when the two bands are disjoint,
+# executed as the exact disjunction lt OR gt; touching or overlapping
+# bands cannot certify difference and stay red.  Anything outside this
 # table is an UNPARSED row, never a guess.
 OPS = {"<": "lt", "lt": "lt", "<=": "le", "le": "le",
        ">": "gt", "gt": "gt", ">=": "ge", "ge": "ge",
-       "=": "eq", "==": "eq", "eq": "eq"}
+       "=": "eq", "==": "eq", "eq": "eq",
+       "!=": "ne", "<>": "ne", "ne": "ne"}
 
 # Entry grammar (declared face): a fraction "p/q" (denominator nonzero) is
 # an exact point; a decimal with an integer part and d written fraction
@@ -242,7 +248,10 @@ def execute_cmp(lo_a, hi_a, lo_b, hi_b, op_key):
     gt/ge mirror lt/le with the band roles kept in place: a strict > is
     certified only when lo(A) clears hi(B) with a positive gap (touching
     bands stay red, exactly as strict < refuses them), and >= accepts
-    the touching case exactly as <= does.
+    the touching case exactly as <= does.  ne is the exact rational
+    disjunction lt OR gt: difference is certified only when the bands
+    are disjoint (A entirely below B or A entirely above B); touching
+    bands cannot certify difference and stay red.
     """
     if op_key == "lt":
         ok = hi_a < lo_b
@@ -260,6 +269,13 @@ def execute_cmp(lo_a, hi_a, lo_b, hi_b, op_key):
         ok = lo_a >= hi_b
         cmp_basis = "executed lo(A)=%s >= hi(B)=%s -> %s" % (lo_a, hi_b,
                                                              str(ok).lower())
+    elif op_key == "ne":
+        below = hi_a < lo_b
+        above = lo_a > hi_b
+        ok = below or above
+        cmp_basis = ("executed disjoint-band inequality hi(A)=%s < lo(B)=%s "
+                     "or lo(A)=%s > hi(B)=%s -> %s"
+                     % (hi_a, lo_b, lo_a, hi_b, str(ok).lower()))
     else:  # eq: exact-point equality only; banded entries cannot certify it
         ok = (lo_a == hi_a == lo_b == hi_b)
         cmp_basis = ("executed exact-point equality A=[%s, %s] B=[%s, %s] "
@@ -328,6 +344,61 @@ def _unparsed(rid, kind, statement, anchor, reason):
     }
 
 
+def _denominator_note(entry):
+    """Echo-only basis note naming the parsed power-of-ten denominator.
+
+    When a rational-bound entry's written denominator is a pure power of
+    ten (a p/q fraction like x/10^n, or a decimal with d fraction digits,
+    written denominator 10^d), the note names the parsed exponent so a
+    hand-typed zero-run scale is a one-look check instead of a digit
+    count.  Pure integer arithmetic (the power-of-ten test strips
+    trailing zeros); zero effect on any verdict.
+    """
+    if isinstance(entry, dict):
+        entry = entry.get("value")
+    if not isinstance(entry, str):
+        return ""
+    m = FRAC_RE.match(entry.strip())
+    if m:
+        den = int(m.group(2))
+        if den <= 1:
+            return ""
+        exponent = 0
+        while den % 10 == 0:
+            den //= 10
+            exponent += 1
+        if den != 1:
+            return ""
+        return " (denominator 10^%d, exponent %d)" % (exponent, exponent)
+    m = DEC_RE.match(entry.strip())
+    if m:
+        digits = len(m.group(3) or "")
+        if digits > 0:
+            return " (denominator 10^%d, exponent %d)" % (digits, digits)
+    return ""
+
+
+def _band_recast_hint(entry):
+    """Echo-only FAIL-basis hint for a decimal-spelled bound (UPG-11).
+
+    A decimal entry with d written fraction digits carries the
+    +/- 10^-d/2 band exactly as documented, and a strict comparison
+    against an exact point can then FAIL as a casting lesson.  The hint
+    names the recast (p/q exact point when the bound is exact) so the
+    caller saves the round trip.  Zero verdict change; band semantics
+    stay untouched.
+    """
+    if isinstance(entry, dict):
+        entry = entry.get("value")
+    if isinstance(entry, str) and DEC_RE.match(entry.strip()):
+        digits = len(DEC_RE.match(entry.strip()).group(3) or "")
+        if digits > 0:
+            return ("; recast hint: the decimal-spelled bound carried the "
+                    "+/- 10^-%d/2 band; recast the bound as a p/q exact "
+                    "point if the bound is exact" % digits)
+    return ""
+
+
 def probe_row(index, item):
     """Probe one claim object; returns one report row."""
     if not isinstance(item, dict):
@@ -350,7 +421,8 @@ def probe_row(index, item):
         if not isinstance(op_raw, str) or op_raw not in OPS:
             return _unparsed(rid, kind, statement, anchor,
                              "operator not in the declared table "
-                             "(<, <=, =, >, >=, lt, le, eq, gt, ge, ==): %r"
+                             "(<, <=, =, >, >=, lt, le, eq, gt, ge, ==, "
+                             "!=, <>, ne): %r"
                              % (op_raw,))
         lo_a, hi_a, basis_a, err = parse_entry(item["left"])
         if err:
@@ -359,10 +431,16 @@ def probe_row(index, item):
         if err:
             return _unparsed(rid, kind, statement, anchor, "right: %s" % err)
         verdict, cmp_basis = execute_cmp(lo_a, hi_a, lo_b, hi_b, OPS[op_raw])
+        basis = "%s; A: %s%s; B: %s%s" % (
+            cmp_basis, basis_a, _denominator_note(item["left"]),
+            basis_b, _denominator_note(item["right"]))
+        if verdict == V_FAIL:
+            basis += _band_recast_hint(item["left"]) \
+                + _band_recast_hint(item["right"])
         return {
             "id": rid, "kind": kind, "statement": statement,
             "verdict": verdict,
-            "basis": "%s; A: %s; B: %s" % (cmp_basis, basis_a, basis_b),
+            "basis": basis,
             "source_anchor": anchor,
         }
 
@@ -451,7 +529,7 @@ SCAN_FACE = {
         "a re-run over the same claim file is field-for-field equal "
         "(deterministic exact arithmetic); a same-claims cross-check by "
         "any independent exact-rational comparator must agree row for row; "
-        "the --selftest frozen vector group (53 vectors) is the offline "
+        "the --selftest frozen vector group is the offline "
         "behavioral witness"),
 }
 
@@ -572,7 +650,7 @@ def _emit_json(payload):
 # --------------------------------------------------------------- selftest
 
 def _selftest():
-    """Run the frozen 53-vector group in-process; return 0 green or 1 red.
+    """Run the frozen 57-vector group in-process; return 0 green or 1 red.
 
     Zero network, zero subprocess, zero repository writes: the vectors run
     against synthetic claim files in a system temporary directory and
@@ -684,7 +762,9 @@ def _selftest():
               and "executed exact-point equality A=[627/200, 629/200] "
                   "B=[627/200, 629/200] -> false" in rows[1]["basis"])
         path = write_claims("rb8.json", [
-            {"id": "rb8", "kind": K_RB, "left": "1", "op": "<>",
+            # (UPG-9: "<>" joined the table as an ne spelling, so the
+            # unknown-op vector moved to a spelling still outside it)
+            {"id": "rb8", "kind": K_RB, "left": "1", "op": "=<",
              "right": "0"}])
         report, rc, red = run_probe(path)
         row = report["claims"]["value"][0]
@@ -958,10 +1038,66 @@ def _selftest():
             sys.stderr = old_err
         check("L7 ledger-write-fail-loud",
               rc7 == 1 and "--ledger-out write failed" in captured.getvalue())
+
+        # ---- group N: ne operator, denominator echo, mis-shape lock,
+        # band-recast hint (UPG-9 + UPG-11, PRM-FBUP-20261220, 4 vectors) --
+        path = write_claims("ne.json", [
+            {"id": "n1", "kind": K_RB, "left": "1/3", "op": "!=",
+             "right": "1/2"},
+            {"id": "n2", "kind": K_RB, "left": "1/2", "op": "ne",
+             "right": "1/2"},
+            {"id": "n3", "kind": K_RB, "left": "2/3", "op": "<>",
+             "right": "1/2"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("N1 ne-disjunction-pass-touch-fail-alias",
+              rc == 1 and red == ["n2"]
+              and rows[0]["verdict"] == V_PASS
+              and "executed disjoint-band inequality hi(A)=1/3 < lo(B)=1/2 "
+                  "or lo(A)=1/3 > hi(B)=1/2 -> true" in rows[0]["basis"]
+              and rows[1]["verdict"] == V_FAIL
+              and "or lo(A)=1/2 > hi(B)=1/2 -> false" in rows[1]["basis"]
+              and rows[2]["verdict"] == V_PASS
+              and "executed disjoint-band inequality" in rows[2]["basis"])
+        path = write_claims("echo.json", [
+            {"id": "n4", "kind": K_RB, "left": "1/1000", "op": "<",
+             "right": "1/2"},
+            {"id": "n5", "kind": K_RB, "left": "0.7", "op": "<",
+             "right": "2/3"}])
+        report, rc, red = run_probe(path)
+        rows = report["claims"]["value"]
+        check("N2 echo-and-band-hint-fail-only",
+              rows[0]["verdict"] == V_PASS
+              and "(denominator 10^3, exponent 3)" in rows[0]["basis"]
+              and "recast hint" not in rows[0]["basis"]
+              and rows[1]["verdict"] == V_FAIL
+              and "(denominator 10^1, exponent 1)" in rows[1]["basis"]
+              and "recast hint: the decimal-spelled bound carried the "
+                  "+/- 10^-1/2 band" in rows[1]["basis"])
+        canon = write_claims("canon.json", [
+            {"id": "c1", "kind": K_RB, "left": "1/3", "op": "<",
+             "right": "1/2"},
+            {"id": "c2", "kind": K_RB, "left": "2/3", "op": ">",
+             "right": "1/2"}])
+        report, rc, red = run_probe(canon)
+        check("N3 mis-shape-prevalidation-lock",
+              rc == 0 and red == []
+              and [r["verdict"] for r in report["claims"]["value"]]
+              == [V_PASS, V_PASS])
+        misshaped = write_claims("misshape.json", [
+            {"id": "n6", "kind": K_RB, "left": [1, 2], "op": "<",
+             "right": "1"}])
+        report, rc, red = run_probe(misshaped)
+        row = report["claims"]["value"][0]
+        check("N4 array-form-entry-instant-unparsed",
+              rc == 1 and red == ["n6"]
+              and row["verdict"] == V_UNPARSED
+              and "entry is neither a string nor a {value, precision} "
+                  "object" in row["basis"])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # Frozen vector-count envelope: the group above must hold exactly 53.
+    # Frozen vector-count envelope: the group above must hold exactly 57.
     if len(passed) + len(failures) != SELFTEST_VECTOR_COUNT:
         failures.append("vector-count-freeze: %d vectors ran, the frozen "
                         "vector is %d"
@@ -1003,7 +1139,7 @@ def main(argv=None):
                              "chain_graph records shape) to this "
                              "caller-named path")
     parser.add_argument("--selftest", action="store_true",
-                        help="run the frozen 53-vector group in-process and "
+                        help="run the frozen vector group in-process and "
                              "exit; takes no other flag")
     args = parser.parse_args(argv)
 

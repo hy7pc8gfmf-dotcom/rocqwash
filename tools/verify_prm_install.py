@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify_prm_install.py (v1.0) - one-shot install verifier for the PRM faces.
+"""verify_prm_install.py (v1.1) - one-shot install verifier for the PRM faces.
 
 Purpose.  One command answers "is this PRM kit complete, working, and the
   bytes I think they are?" on any machine: run --selftest on the four faces
   (prm_pack / prm_route / prm_score / prm_ledger), md5 every face, compare
   against a MANIFEST when one is available, and print one JSON verdict plus
-  a per-face table.  Phase-2 component of the task-coordination system
+  a per-face table.  v1.1 adds the reverse manifest leg: every *.py file
+  on disk in the faces dir (helpers included - _http_backoff.py is
+  imported at runtime by prm_score) must carry a MANIFEST row, so a
+  manifest-driven re-pack cannot silently drop a runtime dependency.
+  Phase-2 component of the task-coordination system
   (download != installed; this face closes the install-verification gap).
 
 Interface.  `python -I verify_prm_install.py [--faces-dir DIR]
@@ -20,19 +24,22 @@ Interface.  `python -I verify_prm_install.py [--faces-dir DIR]
   manifest was used); 1 DRIFT or FAIL (every problem named on stderr; an
   explicit manifest that is empty, unreadable, or parses to no usable entry
   is itself a DRIFT - every face is reported absent, never a silent
-  skip-of-all-md5-checks); 2 usage error.
+  skip-of-all-md5-checks; the same bite covers a disk .py with no manifest
+  row, named file by file); 2 usage error.
 
 Dependencies.  Python 3 standard library only; zero network; zero
   subprocess-spawning of anything outside this kit (face selftests run via
   sys.executable -I in-process subprocess, which is the verification job).
 
-Evidence.  --selftest builds a temporary stub kit and proves seven scenarios:
+Evidence.  --selftest builds a temporary stub kit and proves nine scenarios:
   four green faces without manifest (VERIFIED), four green faces with a
   matching manifest (VERIFIED + manifest bites counted), one face with a red
   selftest (FAIL named), a manifest md5 mismatch (DRIFT named), a missing
   face (FAIL named), an explicit empty manifest (DRIFT, every face absent),
-  and an uppercase MANIFEST.JSON with all-zero digests (DRIFT, every face
-  MISMATCH).
+  an uppercase MANIFEST.JSON with all-zero digests (DRIFT, every face
+  MISMATCH), and the v1.1 reverse-leg pair: a disk file missing from the
+  manifest (DRIFT, the file named) and a fully listed disk (VERIFIED,
+  reverse leg silent).
 """
 
 import argparse
@@ -162,6 +169,27 @@ def verify(faces_dir, manifest_path):
             )
         face_results[name] = entry
 
+    # Reverse manifest leg (v1.1, PRM-FBUP-20261220 UPG-7): when a manifest
+    # is in play, every *.py on disk in the faces dir must carry a manifest
+    # row - the zt107/zt110 packages shipped 29-row manifests with zero
+    # _http_backoff.py hits while prm_score imports it at runtime, so a
+    # manifest-driven re-pack would silently drop the dependency.  Fail
+    # loud naming each unlisted disk file; byte-listed kits stay silent.
+    if manifest_used:
+        for name in sorted(os.listdir(faces_dir)):
+            if not name.endswith(".py"):
+                continue
+            if not os.path.isfile(os.path.join(faces_dir, name)):
+                continue
+            hit = manifest_table.get(name) or next(
+                (v for k, v in manifest_table.items() if k.endswith(name)),
+                None,
+            )
+            if hit is None:
+                problems.append(
+                    "manifest has no row for disk file: %s" % name
+                )
+
     exit_code = 0
     verdict = "VERIFIED"
     selftest_reds = [n for n, v in face_results.items() if v["rc"] != 0]
@@ -290,6 +318,49 @@ def _selftest():
         "S8 mismatch named",
         sum(1 for p in problems8 if "md5 mismatch" in p) == 4,
         problems8[:2],
+    )
+
+    # S9 (v1.1 reverse manifest leg, UPG-7): a disk .py missing from the
+    # manifest must DRIFT rc1 naming the file - the zt107/zt110 shipped
+    # manifests omitted the runtime-imported _http_backoff.py while it sat
+    # on disk, and this leg is the class lock.
+    kit9 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s9_")), [stub_ok] * 4)
+    open(os.path.join(kit9, "_http_backoff.py"), "w", encoding="utf-8").write(
+        stub_ok
+    )
+    rows9 = [(_md5_file(os.path.join(kit9, n)), "kit/%s" % n) for n in FACES]
+    kit9 = build_kit(kit9, [stub_ok] * 4, rows9)
+    rc9, data9, problems9 = verify(kit9, os.path.join(kit9, "MANIFEST.txt"))
+    check("S9 rc", rc9 == 1, "rc=%s" % rc9)
+    check("S9 verdict DRIFT", data9["verdict"] == "DRIFT", data9["verdict"])
+    check(
+        "S9 unlisted disk file named",
+        any(
+            "manifest has no row for disk file: _http_backoff.py" in p
+            for p in problems9
+        ),
+        problems9[:2],
+    )
+
+    # S10 (v1.1 reverse-leg negative control): the same kit with the helper
+    # row present must verify clean - the reverse leg stays silent on a
+    # fully listed disk.
+    kit10 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s10_")), [stub_ok] * 4)
+    open(os.path.join(kit10, "_http_backoff.py"), "w", encoding="utf-8").write(
+        stub_ok
+    )
+    rows10 = [
+        (_md5_file(os.path.join(kit10, n)), "kit/%s" % n)
+        for n in FACES + ("_http_backoff.py",)
+    ]
+    kit10 = build_kit(kit10, [stub_ok] * 4, rows10)
+    rc10, data10, problems10 = verify(kit10, os.path.join(kit10, "MANIFEST.txt"))
+    check("S10 rc", rc10 == 0, "rc=%s" % rc10)
+    check("S10 verdict VERIFIED", data10["verdict"] == "VERIFIED", data10["verdict"])
+    check(
+        "S10 reverse leg silent",
+        not any("no row for disk file" in p for p in problems10),
+        problems10[:2],
     )
 
     print("verify_prm_install selftest:", "PASS" if ok else "RED")

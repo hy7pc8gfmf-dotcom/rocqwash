@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.5, C01 falsy-scalar cure merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.6, UPG-21 pointer + cross-copy guard merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -52,7 +52,7 @@ Evidence.  --selftest on temporary fixtures: happy-path advance-claimed pack
   naming the field (v1.4 T10), resolve-map red wording for a path separator
   in an unresolved logical name (v1.4 T10, genuine missing-target reds keep
   their original wording byte for byte), batch dir happy and one-red partial
-  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), usage face.
+  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), the self-describing evidence-file pointer with its leak-free control and the cross-copy divergence warning both ways (v1.6 UPG-21 V15/V16), usage face.
 
 Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
   verification red - every red quote or pin is named on stderr and no out is
@@ -79,8 +79,11 @@ Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
 #   of silently packing an empty-evidence pack - also when the caller left
 #   an empty top-level copy in place next to the real evidence stashed in
 #   post_deltas (the machine-gate vector of 2026-12-12).  Regression pins:
-#   V1 happy pack md5 64020ba2e1ae33a93a9b02feec07cb2e and drift pack md5
-#   5a2733841655284c2614533c34014c9b are byte-unchanged (evidence_md5 never
+#   V1 happy pack md5 4996ab69456c2b114a3a8c2b8bdfdf5d and drift pack md5
+#   7ed20fa8584a610cd9d26e8a8c26bed7 are the current content keys (the
+#   v1.2-wave note read 64020ba2.../5a273384...; re-derived at v1.6 when
+#   evidence_file_resolution entered the pack body - see UPG-21 below)
+#   (evidence_md5 never
 #   enters the pack dict, so keeping the V1 pin on the V3/V4/V6 fixtures
 #   after making it a required key leaves their packs byte-identical; the
 #   three pop("evidence_md5") lines were removed solely so those vectors
@@ -107,8 +110,8 @@ Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
 #   is removed when its spec now reds, and the removal is named on the
 #   summary line.
 #
-# Regression pins.  V1 happy pack md5 64020ba2e1ae33a93a9b02feec07cb2e and
-#   drift pack md5 5a2733841655284c2614533c34014c9b stay byte-identical;
+# Regression pins.  V1 happy pack md5 4996ab69456c2b114a3a8c2b8bdfdf5d and
+#   drift pack md5 7ed20fa8584a610cd9d26e8a8c26bed7 stay byte-identical;
 #   both are asserted in the selftest.
 #
 # T10-R vector numbering.  V1-V10 keep the v1.2 canonical names (V9 =
@@ -144,6 +147,22 @@ MISPLACED_EVIDENCE_MSG = "misplaced evidence: evidence/evidence_md5 must be spec
 EMPTY_EVIDENCE_MSG = "empty evidence pack"
 RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑名位·见病理库案三)"
 
+# Self-describing evidence-file pointer (PRM-FBUP-20261220 UPG-21, r1
+# D.1 residual): a pack consumer can map evidence[].file back to its
+# logical source without out-of-band knowledge of the builder, because
+# the pack body now states the naming contract itself.  The wording
+# deliberately avoids the substring "resolve" (the blindness-leak
+# self-check greps the serialized pack for it) and carries no path
+# values - only the contract.
+EVIDENCE_FILE_RESOLUTION = (
+    "evidence[].file carries the emitted name: the emit_paths value for "
+    "the logical source name when the spec maps one, else the logical "
+    "source name verbatim; the on-disk path never ships (blindness "
+    "contract). A consumer holding the builder's name maps joins a file "
+    "back to its logical source by inverting emit_paths, then to the "
+    "on-disk source through the builder's private logical-to-path map."
+)
+
 # C01 cure (2026-12-15, v1.5).  Falsy scalars and wrong-shape values used to
 #   ride the v1.2 required-key gate: _is_empty treated only None and
 #   zero-length containers as empty, so evidence:false packed an empty
@@ -158,10 +177,26 @@ RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑
 #   empty wording byte for byte for the correct-shape empty forms.  The
 #   spec.get(...) or [] coercions at the pin and evidence loops are now
 #   unreachable for the required keys (the gate above guarantees type and
-#   content before build_pack iterates).  Regression pins: V1
-#   64020ba2e1ae33a93a9b02feec07cb2e and drift
-#   5a2733841655284c2614533c34014c9b stay byte-identical; V14 pins the
+#   content before build_pack iterates).  Regression pins: V1 and drift
+#   kept their v1.5 values 64020ba2e1ae33a93a9b02feec07cb2e /
+#   5a2733841655284c2614533c34014c9b at that increment; V14 pins the
 #   falsy grid and the shape reds.
+#
+# UPG-21 (PRM-FBUP-20261220, v1.6).  Two increments.  (a) The pack body
+#   now self-describes the evidence-file naming contract
+#   (evidence_file_resolution, a constant string; no path values, no
+#   builder-local facts) so a receipt consumer maps evidence[].file back
+#   through the emit_paths map without out-of-band knowledge; the
+#   wording avoids the literal substring the blindness self-check greps
+#   for.  This changes pack bytes by design, so the frozen md5
+#   regression pins were re-derived at this increment (V1 and drift
+#   values updated below; the pin mechanics unchanged - same fixtures,
+#   same assertion, new content key).  (b) cross_copy_warnings: a spec
+#   under <root>/scripts/ with a divergent same-named twin at the work
+#   root prints one PACK-WARN line naming both copies and rides the run
+#   summary as "warnings" (key absent when empty); byte-identical
+#   agreement stays silent.  V15 pins (a) with its leak-free negative
+#   control; V16 pins (b) both ways.
 
 
 def _fail(messages):
@@ -364,6 +399,10 @@ def build_pack(spec, rubric_ver):
         "claimed_facets": claimed_facets,
         "action": spec.get("action", {}),
         "evidence": evidence_out,
+        # UPG-21: the pack describes its own evidence-file naming
+        # contract, so a receipt consumer resolves without out-of-band
+        # knowledge (r1 section D.1 residual).
+        "evidence_file_resolution": EVIDENCE_FILE_RESOLUTION,
     }
     stats = {
         "evidence_verified": sum(1 for e in evidence_out if e["verify"] == "ok"),
@@ -377,6 +416,40 @@ class PackRed(Exception):
     def __init__(self, messages):
         super().__init__("; ".join(messages))
         self.messages = messages
+
+
+def cross_copy_warnings(spec_path):
+    """Typed cross-copy guard (PRM-FBUP-20261220 UPG-21 / CL-10): when the
+    spec path sits under <root>/scripts/ and a same-named spec exists at
+    the work root with different bytes, the divergence is named (both
+    copies).  Byte-identical agreement stays silent; the guard is a
+    warning family, never a red - the packed bytes stay the caller's
+    chosen path."""
+    warnings = []
+    path = os.path.abspath(spec_path)
+    parent = os.path.dirname(path)
+    if os.path.basename(parent) != "scripts":
+        return warnings
+    twin = os.path.join(os.path.dirname(parent), os.path.basename(path))
+    if not os.path.isfile(twin):
+        return warnings
+    with open(path, "rb") as handle:
+        here_bytes = handle.read()
+    with open(twin, "rb") as handle:
+        twin_bytes = handle.read()
+    if here_bytes == twin_bytes:
+        return warnings
+    warnings.append(
+        "cross-copy spec divergence: %s and %s carry different bytes; "
+        "reconcile before consumption" % (path, twin))
+    return warnings
+
+
+def _emit_warnings(warnings):
+    """One PACK-WARN stderr line per warning; returns them for the summary."""
+    for message in warnings:
+        sys.stderr.write("PACK-WARN: %s\n" % message)
+    return warnings
 
 
 def _write_json(path, payload):
@@ -394,6 +467,7 @@ def run(spec_path, out_path, rubric_ver):
     except (OSError, ValueError) as exc:
         sys.stderr.write("spec unreadable: %s\n" % exc)
         return 9
+    warnings = _emit_warnings(cross_copy_warnings(spec_path))
     try:
         pack, stats = build_pack(spec, rubric_ver)
     except PackRed as red:
@@ -402,16 +476,19 @@ def run(spec_path, out_path, rubric_ver):
     digest = hashlib.md5(payload.encode("utf-8")).hexdigest()
     if out_path:
         _write_json(out_path, pack)
+    summary = {
+        "pack_md5": digest,
+        "pack": out_path or "",
+        "claimed_outcome": pack["claimed_outcome"],
+        "evidence_verified": stats["evidence_verified"],
+        "evidence_drift": stats["evidence_drift"],
+        "md5_pins": stats["md5_pins"],
+    }
+    if warnings:
+        summary["warnings"] = warnings
     print(
         json.dumps(
-            {
-                "pack_md5": digest,
-                "pack": out_path or "",
-                "claimed_outcome": pack["claimed_outcome"],
-                "evidence_verified": stats["evidence_verified"],
-                "evidence_drift": stats["evidence_drift"],
-                "md5_pins": stats["md5_pins"],
-            },
+            summary,
             ensure_ascii=False,
         )
     )
@@ -447,6 +524,7 @@ def run_dir(dir_path, rubric_ver):
             )
             all_green = False
             continue
+        warnings = _emit_warnings(cross_copy_warnings(spec_path))
         try:
             pack, stats = build_pack(spec, rubric_ver)
         except PackRed as red:
@@ -461,18 +539,21 @@ def run_dir(dir_path, rubric_ver):
             all_green = False
             continue
         _write_json(out_path, pack)
+        summary = {
+            "spec": name,
+            "rc": 0,
+            "pack": out_path,
+            "pack_md5": _pack_digest(pack),
+            "claimed_outcome": pack["claimed_outcome"],
+            "evidence_verified": stats["evidence_verified"],
+            "evidence_drift": stats["evidence_drift"],
+            "md5_pins": stats["md5_pins"],
+        }
+        if warnings:
+            summary["warnings"] = warnings
         print(
             json.dumps(
-                {
-                    "spec": name,
-                    "rc": 0,
-                    "pack": out_path,
-                    "pack_md5": _pack_digest(pack),
-                    "claimed_outcome": pack["claimed_outcome"],
-                    "evidence_verified": stats["evidence_verified"],
-                    "evidence_drift": stats["evidence_drift"],
-                    "md5_pins": stats["md5_pins"],
-                },
+                summary,
                 ensure_ascii=False,
             )
         )
@@ -559,7 +640,7 @@ def _selftest():
     pack_md5_1 = _pack_digest(pack)
     check(
         "V1 pack md5 regression pin",
-        pack_md5_1 == "64020ba2e1ae33a93a9b02feec07cb2e",
+        pack_md5_1 == "4996ab69456c2b114a3a8c2b8bdfdf5d",
         pack_md5_1,
     )
 
@@ -623,7 +704,7 @@ def _selftest():
     pack_md5_6 = _pack_digest(pack6)
     check(
         "drift pack md5 regression pin",
-        pack_md5_6 == "5a2733841655284c2614533c34014c9b",
+        pack_md5_6 == "7ed20fa8584a610cd9d26e8a8c26bed7",
         pack_md5_6,
     )
 
@@ -781,7 +862,7 @@ def _selftest():
     check("V13 line rcs", [l["rc"] for l in lines13] == [0, 1], str([l.get("rc") for l in lines13]))
     check(
         "V13 batch md5 equals single-form pin",
-        lines13[0].get("pack_md5") == "64020ba2e1ae33a93a9b02feec07cb2e",
+        lines13[0].get("pack_md5") == "4996ab69456c2b114a3a8c2b8bdfdf5d",
         str(lines13[0].get("pack_md5")),
     )
     batch2 = os.path.join(work, "batch2")
@@ -839,6 +920,72 @@ def _selftest():
             rc14c == 1 and want in err14c,
             err14c.strip().splitlines()[:1],
         )
+
+    # V15 (v1.6 UPG-21a): the pack body self-describes the evidence-file
+    # naming contract, and the pointer carries no leak - no resolve-key
+    # value, no on-disk path (negative control rides the same pack).
+    check(
+        "V15 evidence-file pointer present",
+        pack.get("evidence_file_resolution") == EVIDENCE_FILE_RESOLUTION
+        and "emit_paths" in pack["evidence_file_resolution"],
+        str(pack.get("evidence_file_resolution"))[:80],
+    )
+    pack15_text = json.dumps(pack, ensure_ascii=False)
+    check(
+        "V15 pointer leak-free negative control",
+        "resolve" not in pack15_text
+        and src not in pack15_text
+        and probe not in pack15_text
+        and work not in pack15_text,
+        [t for t in (src, probe, work) if t in pack15_text],
+    )
+
+    # V16 (v1.6 UPG-21b): a scripts/ spec with a divergent same-named
+    # twin at the work root warns naming both copies; a byte-identical
+    # twin stays silent (negative control).
+    def run_capture16(spec_path, out_path):
+        buf_out = io.StringIO()
+        buf_err = io.StringIO()
+        old_out, old_err = sys.stdout, sys.stderr
+        sys.stdout, sys.stderr = buf_out, buf_err
+        try:
+            rc = run(spec_path, out_path, DEFAULT_RUBRIC_VER)
+        finally:
+            sys.stdout, sys.stderr = old_out, old_err
+        return rc, buf_out.getvalue(), buf_err.getvalue()
+
+    scripts_dir = os.path.join(work, "scripts")
+    os.makedirs(scripts_dir)
+    spec_scripts = os.path.join(scripts_dir, "twin.json")
+    json.dump(spec, open(spec_scripts, "w", encoding="utf-8"))
+    spec_twin_same = os.path.join(work, "twin.json")
+    json.dump(spec, open(spec_twin_same, "w", encoding="utf-8"))
+    rc16a, out16a, err16a = run_capture16(spec_scripts,
+                                          os.path.join(work, "pack16a.json"))
+    summary16a = [json.loads(l) for l in out16a.splitlines() if l.strip()]
+    check(
+        "V16 identical twin silent",
+        rc16a == 0 and "PACK-WARN" not in err16a
+        and "warnings" not in summary16a[0],
+        err16a.strip().splitlines()[:1],
+    )
+    divergent = dict(spec)
+    divergent["post_deltas"] = {"wound_closed": False, "gates_delta": 1,
+                                "ledger_delta": None, "artifact_delta": None}
+    json.dump(divergent, open(spec_twin_same, "w", encoding="utf-8"))
+    rc16b, out16b, err16b = run_capture16(spec_scripts,
+                                          os.path.join(work, "pack16b.json"))
+    summary16b = [json.loads(l) for l in out16b.splitlines() if l.strip()]
+    check(
+        "V16 divergent twin warns both copies",
+        rc16b == 0
+        and "PACK-WARN: cross-copy spec divergence" in err16b
+        and os.path.abspath(spec_scripts) in err16b
+        and os.path.abspath(spec_twin_same) in err16b
+        and bool(summary16b[0].get("warnings"))
+        and "cross-copy spec divergence" in summary16b[0]["warnings"][0],
+        err16b.strip().splitlines()[:1],
+    )
 
     print("prm_pack selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
