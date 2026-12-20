@@ -11,7 +11,7 @@ Purpose.  The meta-verification layer for the tools/ selftest face: enumerate
 Interface.  python3 tests/test_tool_selftests.py [--repo DIR] [--timeout N]
   [--selftest] | [--prove]; suite entries via run_tests.sh t_tool_selftests
   and t_tool_probes.  --repo defaults to the repo root (tests/' parent);
-  --timeout is the per-attempt cap seconds (default 120); one cap overrun
+  --timeout is the per-attempt cap seconds (default 300); one cap overrun
   grants one retry; an exempted tool never runs; --selftest runs the vector
   face; --prove runs the planted-fault probe proof face over PROBE_ROSTER.
 Dependencies.  Python 3 standard library only; one subprocess per declared
@@ -86,7 +86,14 @@ PROBE_ABSENT_RC = 2
 # overrun under machine load does not decide the outcome.
 MAX_TIMEOUT_ATTEMPTS = 2
 
-DEFAULT_TIMEOUT = 120
+# 20261220 remediation-wave bump (PRM-REM-20261220, audit gap family
+# "evolve.py 超时边际"): the audited唯一败因 of this suite item was the 120 s
+# per-tool cap - tools/evolve.py --selftest runs rc 0 in ~94 s direct and
+# overruns under suite machine load (one measured CI face), which reds a
+# green tool.  The cap is an environment margin, never a quality gate, so
+# it rolls to the audit-verified 300 s; the retry-on-overrun contract and
+# every rc semantics stay untouched.
+DEFAULT_TIMEOUT = 300
 EXCERPT_LINES = 3
 EXCERPT_WIDTH = 160
 

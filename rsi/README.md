@@ -32,6 +32,8 @@ rsi/
 | INTEG-001/002 | 九家分家指纹去重回流（92→78→14·账 26 行 prov 全带）·消费环补全 |
 | CANON-001 | 处方库 10 条判例链＋31 条对抗审→CANON v1.1·外发包 v4 |
 
+> **账面注记（2026-12-20·PRM-REM-20261220 remit-branch 席）**：SETCI-RSI／PRM-RELPKG 域校准行已真实落岸——本地账 `docs/prm-calibration-ledger.jsonl` 中 domain 前缀命中 17 行（12 域·MINT/OBS-001/OBS-002/INTEG-001×2/CANON-001/INTEG-002/PRM-RELPKG-20261219/FIXUPLOAD-001/QUEUE-001/SEEDX-001/MACOFF-001/DOCREV-001×5）逐字 append-only 回流至分支 `fix/remediation-20261220`（基点 origin/main 4d9149b）同名文件；域外行（小写 setci-rsi-* 变体／FIXG5-20261216／SETCI-PUSH-*）按 SHARED-BRIEF §三禁代回流未动。落岸后 `prm_ledger --read` rc 0 全账可解析。rsi/system/README.md 无存，本注记落 rsi 树 README 面；八锚 md5 钉不受扰（tests/t_rsi_anchors.py 例 #95 已入套件）。
+
 ## 防 reward hacking 四反制（InfraRSI arXiv:2611.11558 同构落地）
 
 1. 闸语义冻结＋闸脚本 origin-blob md5 pin（含 gate7_extract_baseline.json）
