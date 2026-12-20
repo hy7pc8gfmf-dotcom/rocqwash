@@ -120,6 +120,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          # E13 (20261220): the local face starts instantly at merge time, so the
+          # default checkout fetches the run SHA by id and races the server-side
+          # replication window ("not our ref", runs 50478393365/50601985420).
+          # Pin the branch ref instead - always materialized, lag-safe.
+          ref: refs/heads/main
           # full history: the frozen8 check's git-anchor assertion (HEAD must
           # be a descendant of the freeze commit) needs the freeze commit
           # object; the default depth-1 fetch re-shallows the cached runner
