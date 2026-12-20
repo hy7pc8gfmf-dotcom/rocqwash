@@ -1,0 +1,118 @@
+name: RSI anchors gate
+
+# U-2① (proposal 20261220): the SETCI-RSI wave init gate wired as an
+# independent workflow (ci.yml stays the suite face; this one owns the
+# anchors only). tests/t_rsi_anchors.py re-measures the md5 of every
+# pinned anchor under rsi/system/ against the frozen pins in
+# rsi/system/anchors.json (schema setci-rsi-anchors/1, exactly eight
+# anchors) and fails loudly on any mismatch - zero network, zero writes,
+# zero compilation. K4 external-anchor law: anchor drift is a redline
+# stop; re-pinning goes through a dated amendment only, never in place.
+# Triggers: push to main (the rsi/ face is main-resident) and manual
+# workflow_dispatch, so a clean HEAD can be gated on demand. When the
+# rsi/ face is absent on the checked-out ref the gate is a no-op green
+# with a notice - an absent face is reported, not guessed into a red.
+# Evidence: every run that has the face uploads a structured verdict
+# artifact (rsi-anchors-verdict/1) plus the raw re-measure log, so an
+# external reviewer can audit the eight per-anchor PASS lines without
+# re-running anything.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  anchors:
+    name: Eight-anchor md5 re-measure (rsi/system/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        # the anchors file and the eight pinned paths are all in-tree
+        # files; the default shallow checkout carries everything the
+        # byte-level md5 face reads
+
+      - name: Presence gate (the face runs only where rsi/ is on the ref)
+        id: presence
+        run: |
+          if [ -f rsi/system/anchors.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::rsi/system/anchors.json absent on this ref - the eight-anchor gate is a no-op here"
+          fi
+
+      - name: Re-measure the eight anchors (the face rc is the only verdict)
+        id: retest
+        if: steps.presence.outputs.present == 'true'
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          # pipefail keeps the exit code with the python face - the tee
+          # log rider must never own the rc (the piped-$? false-green
+          # precedent is a standing probe law)
+          set -o pipefail
+          python3 -I -X utf8 tests/t_rsi_anchors.py 2>&1 | tee rsi-anchors-run.txt
+
+      - name: Structured verdict (rsi-anchors-verdict/1 JSON)
+        if: always() && steps.presence.outputs.present == 'true'
+        env:
+          RETEST_OUTCOME: ${{ steps.retest.outcome }}
+        run: |
+          python3 -I -X utf8 - <<'PY'
+          import json
+          import os
+          with open("rsi-anchors-run.txt", encoding="utf-8") as handle:
+              log = handle.read()
+          lines = log.splitlines()
+          fails = [line for line in lines if line.startswith("FAIL")]
+          green = (
+              os.environ["RETEST_OUTCOME"] == "success"
+              and "8/8 anchors verified" in log
+              and not fails
+          )
+          doc = {
+              "schema": "rsi-anchors-verdict/1",
+              "gate": "rsi-anchors-gate",
+              "verdict": "GREEN" if green else "RED",
+              "anchors_expected": 8,
+              "anchor_passes": sum(1 for line in lines if line.startswith("PASS:")),
+              "reds": fails,
+              "retest_outcome": os.environ["RETEST_OUTCOME"],
+              "event": os.environ.get("GITHUB_EVENT_NAME", ""),
+              "ref": os.environ.get("GITHUB_REF", ""),
+              "sha": os.environ.get("GITHUB_SHA", ""),
+              "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+          }
+          with open("rsi-anchors-verdict.json", "w", encoding="utf-8") as handle:
+              json.dump(doc, handle, indent=2)
+              handle.write("\n")
+          print(json.dumps(doc, indent=2))
+          PY
+
+      - name: Upload verdict artifact
+        if: always() && steps.presence.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsi-anchors-verdict
+          path: |
+            rsi-anchors-verdict.json
+            rsi-anchors-run.txt
+          if-no-files-found: warn
+
+      - name: Gate verdict
+        if: always()
+        run: |
+          if [ "${{ steps.presence.outputs.present }}" != "true" ]; then
+            echo "RSI-ANCHORS-GATE-SKIP (rsi/system/anchors.json absent on this ref; nothing under guard here)"
+          elif [ "${{ steps.retest.outcome }}" = "success" ]; then
+            echo "RSI-ANCHORS-GATE-GREEN (8/8 anchor md5s re-measured and matched; verdict artifact uploaded)"
+          else
+            echo "::error::RSI-ANCHORS-GATE-RED - anchor drift is a redline stop (re-pin through a dated amendment only); see the re-measure log above"
+          fi
