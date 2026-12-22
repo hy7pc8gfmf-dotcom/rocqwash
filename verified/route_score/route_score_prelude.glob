@@ -1,0 +1,172 @@
+DIGEST f39126fb984663cf6f240b5cdfd6ee6f
+Froute_score_prelude
+R2342:2354 route_prelude <> <> lib
+R2365:2375 score_model <> <> lib
+ind 2930:2943 <> shared_verdict
+constr 2956:2963 <> SV_MATCH
+constr 2984:2994 <> SV_MISMATCH
+constr 3015:3029 <> SV_INSUFFICIENT
+constr 3050:3063 <> SV_SEAT_FAILED
+R2967:2980 route_score_prelude <> shared_verdict:1 ind
+R2998:3011 route_score_prelude <> shared_verdict:1 ind
+R3033:3046 route_score_prelude <> shared_verdict:1 ind
+R3067:3080 route_score_prelude <> shared_verdict:1 ind
+scheme 2930:2943 <> shared_verdict_rect
+scheme 2930:2943 <> shared_verdict_ind
+scheme 2930:2943 <> shared_verdict_rec
+scheme 2930:2943 <> shared_verdict_sind
+def 3616:3631 <> to_route_verdict
+R3638:3651 route_score_prelude <> shared_verdict ind
+binder 3634:3634 <> v:3
+R3658:3663 Corelib.Init.Datatypes <> option ind
+R3665:3685 route_prelude <> verdict ind
+R3698:3698 route_score_prelude <> v:3 var
+R3709:3716 route_score_prelude <> SV_MATCH constr
+R3728:3731 Corelib.Init.Datatypes <> Some constr
+R3733:3751 route_prelude <> MATCH constr
+R3757:3767 route_score_prelude <> SV_MISMATCH constr
+R3776:3779 Corelib.Init.Datatypes <> Some constr
+R3781:3802 route_prelude <> MISMATCH constr
+R3808:3822 route_score_prelude <> SV_INSUFFICIENT constr
+R3827:3830 Corelib.Init.Datatypes <> Some constr
+R3832:3857 route_prelude <> INSUFFICIENT constr
+R3863:3876 route_score_prelude <> SV_SEAT_FAILED constr
+R3882:3885 Corelib.Init.Datatypes <> None constr
+def 4393:4408 <> to_score_verdict
+R4415:4428 route_score_prelude <> shared_verdict ind
+binder 4411:4411 <> v:5
+R4433:4451 score_model <> verdict ind
+R4464:4464 route_score_prelude <> v:5 var
+R4475:4482 route_score_prelude <> SV_MATCH constr
+R4494:4510 score_model <> MATCH constr
+R4516:4526 route_score_prelude <> SV_MISMATCH constr
+R4535:4554 score_model <> MISMATCH constr
+R4560:4574 route_score_prelude <> SV_INSUFFICIENT constr
+R4579:4597 score_model <> REFUSAL constr
+R4603:4616 route_score_prelude <> SV_SEAT_FAILED constr
+R4622:4644 score_model <> SEAT_FAILED constr
+def 4665:4680 <> of_score_verdict
+R4687:4705 score_model <> verdict ind
+binder 4683:4683 <> v:7
+R4710:4723 route_score_prelude <> shared_verdict ind
+R4736:4736 route_score_prelude <> v:7 var
+R4747:4763 score_model <> MATCH constr
+R4774:4781 route_score_prelude <> SV_MATCH constr
+R4787:4806 score_model <> MISMATCH constr
+R4814:4824 route_score_prelude <> SV_MISMATCH constr
+R4830:4848 score_model <> REFUSAL constr
+R4857:4871 route_score_prelude <> SV_INSUFFICIENT constr
+R4877:4899 score_model <> SEAT_FAILED constr
+R4904:4917 route_score_prelude <> SV_SEAT_FAILED constr
+prf 5540:5560 <> T_F1_bridge_roundtrip
+R5577:5590 route_score_prelude <> shared_verdict ind
+binder 5573:5573 <> v:9
+R5630:5632 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5593:5608 route_score_prelude <> of_score_verdict def
+R5611:5626 route_score_prelude <> to_score_verdict def
+R5628:5628 route_score_prelude <> v:9 var
+R5633:5633 route_score_prelude <> v:9 var
+R5860:5866 Corelib.Init.Logic <> eq_refl constr
+R5868:5881 route_score_prelude <> shared_verdict ind
+R5883:5890 route_score_prelude <> SV_MATCH constr
+R5956:5962 Corelib.Init.Logic <> eq_refl constr
+R5964:5977 route_score_prelude <> shared_verdict ind
+R5979:5989 route_score_prelude <> SV_MISMATCH constr
+R6062:6068 Corelib.Init.Logic <> eq_refl constr
+R6070:6083 route_score_prelude <> shared_verdict ind
+R6085:6099 route_score_prelude <> SV_INSUFFICIENT constr
+R6174:6180 Corelib.Init.Logic <> eq_refl constr
+R6182:6195 route_score_prelude <> shared_verdict ind
+R6197:6210 route_score_prelude <> SV_SEAT_FAILED constr
+prf 6306:6330 <> T_F1_route_side_injective
+R6349:6362 route_score_prelude <> shared_verdict ind
+binder 6343:6343 <> v:10
+binder 6345:6345 <> w:11
+R6408:6415 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6387:6389 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6369:6384 route_score_prelude <> to_route_verdict def
+R6386:6386 route_score_prelude <> v:10 var
+R6390:6405 route_score_prelude <> to_route_verdict def
+R6407:6407 route_score_prelude <> w:11 var
+R6421:6425 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6466:6466 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6417:6419 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6416:6416 route_score_prelude <> v:10 var
+R6420:6420 route_score_prelude <> w:11 var
+R6444:6447 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6427:6429 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6426:6426 route_score_prelude <> v:10 var
+R6430:6443 route_score_prelude <> SV_SEAT_FAILED constr
+R6449:6451 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6448:6448 route_score_prelude <> w:11 var
+R6452:6465 route_score_prelude <> SV_SEAT_FAILED constr
+R6961:6967 Corelib.Init.Logic <> eq_refl constr
+prf 7112:7131 <> T_F1_class_preserved
+R7148:7161 route_score_prelude <> shared_verdict ind
+binder 7144:7144 <> v:12
+R7168:7168 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7223:7231 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7181:7184 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7170:7172 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7169:7169 route_score_prelude <> v:12 var
+R7173:7180 route_score_prelude <> SV_MATCH constr
+R7203:7205 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7185:7200 route_score_prelude <> to_score_verdict def
+R7202:7202 route_score_prelude <> v:12 var
+R7206:7222 score_model <> MATCH constr
+R7232:7232 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7293:7301 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7248:7251 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7234:7236 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7233:7233 route_score_prelude <> v:12 var
+R7237:7247 route_score_prelude <> SV_MISMATCH constr
+R7270:7272 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7252:7267 route_score_prelude <> to_score_verdict def
+R7269:7269 route_score_prelude <> v:12 var
+R7273:7292 score_model <> MISMATCH constr
+R7302:7302 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7366:7375 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7442:7442 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7322:7325 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7304:7306 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7303:7303 route_score_prelude <> v:12 var
+R7307:7321 route_score_prelude <> SV_INSUFFICIENT constr
+R7344:7346 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7326:7341 route_score_prelude <> to_score_verdict def
+R7343:7343 route_score_prelude <> v:12 var
+R7347:7365 score_model <> REFUSAL constr
+R7394:7397 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7377:7379 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7376:7376 route_score_prelude <> v:12 var
+R7380:7393 route_score_prelude <> SV_SEAT_FAILED constr
+R7416:7418 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7398:7413 route_score_prelude <> to_score_verdict def
+R7415:7415 route_score_prelude <> v:12 var
+R7419:7441 score_model <> SEAT_FAILED constr
+R7679:7685 Corelib.Init.Logic <> eq_refl constr
+R7687:7700 route_score_prelude <> shared_verdict ind
+R7702:7709 route_score_prelude <> SV_MATCH constr
+R7727:7733 Corelib.Init.Logic <> eq_refl constr
+R7735:7753 score_model <> verdict ind
+R7755:7771 score_model <> MATCH constr
+R7853:7859 Corelib.Init.Logic <> eq_refl constr
+R7861:7874 route_score_prelude <> shared_verdict ind
+R7876:7886 route_score_prelude <> SV_MISMATCH constr
+R7904:7910 Corelib.Init.Logic <> eq_refl constr
+R7912:7930 score_model <> verdict ind
+R7932:7951 score_model <> MISMATCH constr
+R8068:8074 Corelib.Init.Logic <> eq_refl constr
+R8076:8089 route_score_prelude <> shared_verdict ind
+R8091:8105 route_score_prelude <> SV_INSUFFICIENT constr
+R8123:8129 Corelib.Init.Logic <> eq_refl constr
+R8131:8149 score_model <> verdict ind
+R8151:8169 score_model <> REFUSAL constr
+R8262:8268 Corelib.Init.Logic <> eq_refl constr
+R8270:8283 route_score_prelude <> shared_verdict ind
+R8285:8298 route_score_prelude <> SV_SEAT_FAILED constr
+R8316:8322 Corelib.Init.Logic <> eq_refl constr
+R8324:8342 score_model <> verdict ind
+R8344:8366 score_model <> SEAT_FAILED constr
+R8828:8848 route_score_prelude <> T_F1_bridge_roundtrip thm
+R8869:8893 route_score_prelude <> T_F1_route_side_injective thm
+R8914:8933 route_score_prelude <> T_F1_class_preserved thm

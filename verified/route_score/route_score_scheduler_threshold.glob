@@ -1,0 +1,445 @@
+DIGEST a9c4791a388c553867ebb04f8b17137f
+Froute_score_scheduler_threshold
+R2877:2880 Stdlib.Bool.Bool <> <> lib
+R2882:2889 Stdlib.Arith.PeanoNat <> <> lib
+R2891:2894 Stdlib.Lists.List <> <> lib
+R2904:2916 Stdlib.Lists.List ListNotations <> mod
+R2935:2961 route_score_scheduler_model <> <> lib
+prf 3315:3345 <> triggered_antitone_in_threshold
+R3363:3371 route_score_scheduler_model <> GapSignal rec
+binder 3359:3359 <> g:1
+R3385:3387 Corelib.Init.Datatypes <> nat ind
+binder 3375:3377 <> th1:2
+binder 3379:3381 <> th2:3
+R3405:3408 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3398:3401 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R3395:3397 route_score_scheduler_threshold <> th1:2 var
+R3402:3404 route_score_scheduler_threshold <> th2:3 var
+R3431:3434 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3424:3426 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3409:3417 route_score_scheduler_model <> triggered def
+R3419:3421 route_score_scheduler_threshold <> th2:3 var
+R3423:3423 route_score_scheduler_threshold <> g:1 var
+R3427:3430 Corelib.Init.Datatypes <> true constr
+R3450:3452 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3435:3443 route_score_scheduler_model <> triggered def
+R3445:3447 route_score_scheduler_threshold <> th1:2 var
+R3449:3449 route_score_scheduler_threshold <> g:1 var
+R3453:3456 Corelib.Init.Datatypes <> true constr
+R3500:3508 route_score_scheduler_model <> triggered def
+R3531:3535 Corelib.Init.Logic <> proj2 thm
+R3538:3547 Stdlib.Arith.PeanoNat Nat leb_le thm
+R3554:3566 route_score_scheduler_model <> todoSeatTotal def
+R3583:3594 Stdlib.Arith.PeanoNat Nat le_trans thm
+R3623:3627 Corelib.Init.Logic <> proj1 thm
+R3630:3639 Stdlib.Arith.PeanoNat Nat leb_le thm
+R3646:3658 route_score_scheduler_model <> todoSeatTotal def
+R3762:3792 route_score_scheduler_threshold <> triggered_antitone_in_threshold thm
+prf 4032:4053 <> triggered_false_upward
+R4071:4079 route_score_scheduler_model <> GapSignal rec
+binder 4067:4067 <> g:4
+R4093:4095 Corelib.Init.Datatypes <> nat ind
+binder 4083:4085 <> th1:5
+binder 4087:4089 <> th2:6
+R4113:4116 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4106:4109 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R4103:4105 route_score_scheduler_threshold <> th1:5 var
+R4110:4112 route_score_scheduler_threshold <> th2:6 var
+R4140:4143 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4132:4134 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4117:4125 route_score_scheduler_model <> triggered def
+R4127:4129 route_score_scheduler_threshold <> th1:5 var
+R4131:4131 route_score_scheduler_threshold <> g:4 var
+R4135:4139 Corelib.Init.Datatypes <> false constr
+R4159:4161 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4144:4152 route_score_scheduler_model <> triggered def
+R4154:4156 route_score_scheduler_threshold <> th2:6 var
+R4158:4158 route_score_scheduler_threshold <> g:4 var
+R4162:4166 Corelib.Init.Datatypes <> false constr
+R4215:4223 route_score_scheduler_model <> triggered def
+R4252:4282 route_score_scheduler_threshold <> triggered_antitone_in_threshold thm
+R4439:4460 route_score_scheduler_threshold <> triggered_false_upward thm
+prf 4731:4744 <> triggered_zero
+R4761:4769 route_score_scheduler_model <> GapSignal rec
+binder 4757:4757 <> g:7
+R4785:4787 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4772:4780 route_score_scheduler_model <> triggered def
+R4784:4784 route_score_scheduler_threshold <> g:7 var
+R4788:4791 Corelib.Init.Datatypes <> true constr
+R4962:4975 route_score_scheduler_threshold <> triggered_zero thm
+prf 5242:5260 <> verdict_exactly_one
+R5277:5283 route_score_scheduler_model <> Verdict ind
+binder 5273:5273 <> v:8
+R5372:5374 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5334:5343 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5312:5314 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5291:5299 route_score_scheduler_model <> natOfBool def
+R5302:5308 route_score_scheduler_model <> isQuiet def
+R5310:5310 route_score_scheduler_threshold <> v:8 var
+R5315:5323 route_score_scheduler_model <> natOfBool def
+R5326:5330 route_score_scheduler_model <> isDue def
+R5332:5332 route_score_scheduler_threshold <> v:8 var
+R5344:5352 route_score_scheduler_model <> natOfBool def
+R5355:5363 route_score_scheduler_model <> isBlocked def
+R5365:5365 route_score_scheduler_threshold <> v:8 var
+R5565:5583 route_score_scheduler_threshold <> verdict_exactly_one thm
+prf 5774:5797 <> verdict_quiet_reflection
+R5815:5823 route_score_scheduler_model <> GapSignal rec
+binder 5811:5811 <> g:9
+R5833:5835 Corelib.Init.Datatypes <> nat ind
+binder 5827:5829 <> thr:10
+R5853:5856 Corelib.Init.Datatypes <> bool ind
+binder 5839:5840 <> ga:11
+binder 5842:5843 <> ge:12
+binder 5845:5846 <> ca:13
+binder 5848:5849 <> cd:14
+R5908:5910 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5864:5870 route_score_scheduler_model <> isQuiet def
+R5873:5888 route_score_scheduler_model <> buildPlanVerdict def
+R5890:5892 route_score_scheduler_threshold <> thr:10 var
+R5894:5894 route_score_scheduler_threshold <> g:9 var
+R5896:5897 route_score_scheduler_threshold <> ga:11 var
+R5899:5900 route_score_scheduler_threshold <> ge:12 var
+R5902:5903 route_score_scheduler_threshold <> ca:13 var
+R5905:5906 route_score_scheduler_threshold <> cd:14 var
+R5911:5914 Corelib.Init.Datatypes <> negb def
+R5917:5925 route_score_scheduler_model <> triggered def
+R5927:5929 route_score_scheduler_threshold <> thr:10 var
+R5931:5931 route_score_scheduler_threshold <> g:9 var
+R5977:5992 route_score_scheduler_model <> buildPlanVerdict def
+R6007:6015 route_score_scheduler_model <> triggered def
+R6254:6277 route_score_scheduler_threshold <> verdict_quiet_reflection thm
+prf 6416:6442 <> verdict_triggered_not_quiet
+R6460:6468 route_score_scheduler_model <> GapSignal rec
+binder 6456:6456 <> g:15
+R6478:6480 Corelib.Init.Datatypes <> nat ind
+binder 6472:6474 <> thr:16
+R6498:6501 Corelib.Init.Datatypes <> bool ind
+binder 6484:6485 <> ga:17
+binder 6487:6488 <> ge:18
+binder 6490:6491 <> ca:19
+binder 6493:6494 <> cd:20
+R6531:6538 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6524:6526 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6509:6517 route_score_scheduler_model <> triggered def
+R6519:6521 route_score_scheduler_threshold <> thr:16 var
+R6523:6523 route_score_scheduler_threshold <> g:15 var
+R6527:6530 Corelib.Init.Datatypes <> true constr
+R6583:6585 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6539:6545 route_score_scheduler_model <> isQuiet def
+R6548:6563 route_score_scheduler_model <> buildPlanVerdict def
+R6565:6567 route_score_scheduler_threshold <> thr:16 var
+R6569:6569 route_score_scheduler_threshold <> g:15 var
+R6571:6572 route_score_scheduler_threshold <> ga:17 var
+R6574:6575 route_score_scheduler_threshold <> ge:18 var
+R6577:6578 route_score_scheduler_threshold <> ca:19 var
+R6580:6581 route_score_scheduler_threshold <> cd:20 var
+R6586:6590 Corelib.Init.Datatypes <> false constr
+R6641:6664 route_score_scheduler_threshold <> verdict_quiet_reflection thm
+R6777:6803 route_score_scheduler_threshold <> verdict_triggered_not_quiet thm
+prf 6945:6968 <> verdict_due_iff_all_open
+R6986:6994 route_score_scheduler_model <> GapSignal rec
+binder 6982:6982 <> g:21
+R7004:7006 Corelib.Init.Datatypes <> nat ind
+binder 6998:7000 <> thr:22
+R7024:7027 Corelib.Init.Datatypes <> bool ind
+binder 7010:7011 <> ga:23
+binder 7013:7014 <> ge:24
+binder 7016:7017 <> ca:25
+binder 7019:7020 <> cd:26
+R7057:7064 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7050:7052 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7035:7043 route_score_scheduler_model <> triggered def
+R7045:7047 route_score_scheduler_threshold <> thr:22 var
+R7049:7049 route_score_scheduler_threshold <> g:21 var
+R7053:7056 Corelib.Init.Datatypes <> true constr
+R7107:7109 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7065:7069 route_score_scheduler_model <> isDue def
+R7072:7087 route_score_scheduler_model <> buildPlanVerdict def
+R7089:7091 route_score_scheduler_threshold <> thr:22 var
+R7093:7093 route_score_scheduler_threshold <> g:21 var
+R7095:7096 route_score_scheduler_threshold <> ga:23 var
+R7098:7099 route_score_scheduler_threshold <> ge:24 var
+R7101:7102 route_score_scheduler_threshold <> ca:25 var
+R7104:7105 route_score_scheduler_threshold <> cd:26 var
+R7125:7128 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7119:7122 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7113:7116 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7111:7112 route_score_scheduler_threshold <> ga:23 var
+R7117:7118 route_score_scheduler_threshold <> ge:24 var
+R7123:7124 route_score_scheduler_threshold <> ca:25 var
+R7129:7130 route_score_scheduler_threshold <> cd:26 var
+R7186:7201 route_score_scheduler_model <> buildPlanVerdict def
+R7426:7449 route_score_scheduler_threshold <> verdict_due_iff_all_open thm
+prf 7595:7626 <> verdict_blocked_iff_not_all_open
+R7644:7652 route_score_scheduler_model <> GapSignal rec
+binder 7640:7640 <> g:27
+R7662:7664 Corelib.Init.Datatypes <> nat ind
+binder 7656:7658 <> thr:28
+R7682:7685 Corelib.Init.Datatypes <> bool ind
+binder 7668:7669 <> ga:29
+binder 7671:7672 <> ge:30
+binder 7674:7675 <> ca:31
+binder 7677:7678 <> cd:32
+R7715:7722 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7708:7710 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7693:7701 route_score_scheduler_model <> triggered def
+R7703:7705 route_score_scheduler_threshold <> thr:28 var
+R7707:7707 route_score_scheduler_threshold <> g:27 var
+R7711:7714 Corelib.Init.Datatypes <> true constr
+R7769:7777 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7723:7731 route_score_scheduler_model <> isBlocked def
+R7734:7749 route_score_scheduler_model <> buildPlanVerdict def
+R7751:7753 route_score_scheduler_threshold <> thr:28 var
+R7755:7755 route_score_scheduler_threshold <> g:27 var
+R7757:7758 route_score_scheduler_threshold <> ga:29 var
+R7760:7761 route_score_scheduler_threshold <> ge:30 var
+R7763:7764 route_score_scheduler_threshold <> ca:31 var
+R7766:7767 route_score_scheduler_threshold <> cd:32 var
+R7778:7781 Corelib.Init.Datatypes <> negb def
+R7798:7801 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7792:7795 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7786:7789 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7784:7785 route_score_scheduler_threshold <> ga:29 var
+R7790:7791 route_score_scheduler_threshold <> ge:30 var
+R7796:7797 route_score_scheduler_threshold <> ca:31 var
+R7802:7803 route_score_scheduler_threshold <> cd:32 var
+R7854:7869 route_score_scheduler_model <> buildPlanVerdict def
+R8094:8125 route_score_scheduler_threshold <> verdict_blocked_iff_not_all_open thm
+prf 8206:8225 <> fireReady_reflection
+R8243:8251 route_score_scheduler_model <> GapSignal rec
+binder 8239:8239 <> g:33
+R8261:8263 Corelib.Init.Datatypes <> nat ind
+binder 8255:8257 <> thr:34
+R8281:8284 Corelib.Init.Datatypes <> bool ind
+binder 8267:8268 <> ga:35
+binder 8270:8271 <> ge:36
+binder 8273:8274 <> ca:37
+binder 8276:8277 <> cd:38
+R8319:8321 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8292:8300 route_score_scheduler_model <> fireReady def
+R8302:8304 route_score_scheduler_threshold <> thr:34 var
+R8306:8306 route_score_scheduler_threshold <> g:33 var
+R8308:8309 route_score_scheduler_threshold <> ga:35 var
+R8311:8312 route_score_scheduler_threshold <> ge:36 var
+R8314:8315 route_score_scheduler_threshold <> ca:37 var
+R8317:8318 route_score_scheduler_threshold <> cd:38 var
+R8322:8326 route_score_scheduler_model <> isDue def
+R8329:8344 route_score_scheduler_model <> buildPlanVerdict def
+R8346:8348 route_score_scheduler_threshold <> thr:34 var
+R8350:8350 route_score_scheduler_threshold <> g:33 var
+R8352:8353 route_score_scheduler_threshold <> ga:35 var
+R8355:8356 route_score_scheduler_threshold <> ge:36 var
+R8358:8359 route_score_scheduler_threshold <> ca:37 var
+R8361:8362 route_score_scheduler_threshold <> cd:38 var
+R8408:8416 route_score_scheduler_model <> fireReady def
+R8419:8423 route_score_scheduler_model <> isDue def
+R8438:8453 route_score_scheduler_model <> buildPlanVerdict def
+R8629:8648 route_score_scheduler_threshold <> fireReady_reflection thm
+prf 8810:8840 <> plan_reasons_empty_iff_all_open
+R8867:8870 Corelib.Init.Datatypes <> bool ind
+binder 8853:8854 <> ga:39
+binder 8856:8857 <> ge:40
+binder 8859:8860 <> ca:41
+binder 8862:8863 <> cd:42
+R8919:8927 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8877:8892 route_score_scheduler_model <> listReasonsEmpty def
+R8895:8905 route_score_scheduler_model <> planReasons def
+R8907:8908 route_score_scheduler_threshold <> ga:39 var
+R8910:8911 route_score_scheduler_threshold <> ge:40 var
+R8913:8914 route_score_scheduler_threshold <> ca:41 var
+R8916:8917 route_score_scheduler_threshold <> cd:42 var
+R8943:8946 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8937:8940 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8931:8934 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8929:8930 route_score_scheduler_threshold <> ga:39 var
+R8935:8936 route_score_scheduler_threshold <> ge:40 var
+R8941:8942 route_score_scheduler_threshold <> ca:41 var
+R8947:8948 route_score_scheduler_threshold <> cd:42 var
+R9196:9226 route_score_scheduler_threshold <> plan_reasons_empty_iff_all_open thm
+prf 9623:9648 <> verdict_not_quiet_antitone
+R9666:9674 route_score_scheduler_model <> GapSignal rec
+binder 9662:9662 <> g:43
+R9688:9690 Corelib.Init.Datatypes <> nat ind
+binder 9678:9680 <> th1:44
+binder 9682:9684 <> th2:45
+R9708:9711 Corelib.Init.Datatypes <> bool ind
+binder 9694:9695 <> ga:46
+binder 9697:9698 <> ge:47
+binder 9700:9701 <> ca:48
+binder 9703:9704 <> cd:49
+R9729:9736 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9722:9725 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R9719:9721 route_score_scheduler_threshold <> th1:44 var
+R9726:9728 route_score_scheduler_threshold <> th2:45 var
+R9789:9796 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9781:9783 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9737:9743 route_score_scheduler_model <> isQuiet def
+R9746:9761 route_score_scheduler_model <> buildPlanVerdict def
+R9763:9765 route_score_scheduler_threshold <> th2:45 var
+R9767:9767 route_score_scheduler_threshold <> g:43 var
+R9769:9770 route_score_scheduler_threshold <> ga:46 var
+R9772:9773 route_score_scheduler_threshold <> ge:47 var
+R9775:9776 route_score_scheduler_threshold <> ca:48 var
+R9778:9779 route_score_scheduler_threshold <> cd:49 var
+R9784:9788 Corelib.Init.Datatypes <> false constr
+R9841:9843 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9797:9803 route_score_scheduler_model <> isQuiet def
+R9806:9821 route_score_scheduler_model <> buildPlanVerdict def
+R9823:9825 route_score_scheduler_threshold <> th1:44 var
+R9827:9827 route_score_scheduler_threshold <> g:43 var
+R9829:9830 route_score_scheduler_threshold <> ga:46 var
+R9832:9833 route_score_scheduler_threshold <> ge:47 var
+R9835:9836 route_score_scheduler_threshold <> ca:48 var
+R9838:9839 route_score_scheduler_threshold <> cd:49 var
+R9844:9848 Corelib.Init.Datatypes <> false constr
+R9907:9930 route_score_scheduler_threshold <> verdict_quiet_reflection thm
+R9949:9972 route_score_scheduler_threshold <> verdict_quiet_reflection thm
+R9987:9995 route_score_scheduler_model <> triggered def
+R10024:10054 route_score_scheduler_threshold <> triggered_antitone_in_threshold thm
+R10214:10239 route_score_scheduler_threshold <> verdict_not_quiet_antitone thm
+prf 10809:10834 <> diff_triggered_total0_thr0
+R10869:10871 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10840:10848 route_score_scheduler_model <> triggered def
+R10853:10863 route_score_scheduler_model <> MkGapSignal constr
+R10872:10875 Corelib.Init.Datatypes <> true constr
+R11001:11026 route_score_scheduler_threshold <> diff_triggered_total0_thr0 thm
+prf 11038:11063 <> diff_triggered_total0_thr1
+R11098:11100 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11069:11077 route_score_scheduler_model <> triggered def
+R11082:11092 route_score_scheduler_model <> MkGapSignal constr
+R11101:11105 Corelib.Init.Datatypes <> false constr
+R11231:11256 route_score_scheduler_threshold <> diff_triggered_total0_thr1 thm
+prf 11268:11293 <> diff_triggered_total7_thr7
+R11328:11330 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11299:11307 route_score_scheduler_model <> triggered def
+R11312:11322 route_score_scheduler_model <> MkGapSignal constr
+R11331:11334 Corelib.Init.Datatypes <> true constr
+R11460:11485 route_score_scheduler_threshold <> diff_triggered_total7_thr7 thm
+prf 11497:11522 <> diff_triggered_total7_thr8
+R11557:11559 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11528:11536 route_score_scheduler_model <> triggered def
+R11541:11551 route_score_scheduler_model <> MkGapSignal constr
+R11560:11564 Corelib.Init.Datatypes <> false constr
+R11690:11715 route_score_scheduler_threshold <> diff_triggered_total7_thr8 thm
+prf 11727:11754 <> diff_triggered_total12_thr12
+R11791:11793 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11760:11768 route_score_scheduler_model <> triggered def
+R11774:11784 route_score_scheduler_model <> MkGapSignal constr
+R11794:11797 Corelib.Init.Datatypes <> true constr
+R11923:11950 route_score_scheduler_threshold <> diff_triggered_total12_thr12 thm
+prf 11962:11989 <> diff_triggered_total12_thr13
+R12026:12028 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11995:12003 route_score_scheduler_model <> triggered def
+R12009:12019 route_score_scheduler_model <> MkGapSignal constr
+R12029:12033 Corelib.Init.Datatypes <> false constr
+R12159:12186 route_score_scheduler_threshold <> diff_triggered_total12_thr13 thm
+prf 12198:12223 <> diff_triggered_total7_thr6
+R12258:12260 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12229:12237 route_score_scheduler_model <> triggered def
+R12242:12252 route_score_scheduler_model <> MkGapSignal constr
+R12261:12264 Corelib.Init.Datatypes <> true constr
+R12390:12415 route_score_scheduler_threshold <> diff_triggered_total7_thr6 thm
+prf 12427:12452 <> diff_triggered_total6_thr7
+R12487:12489 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12458:12466 route_score_scheduler_model <> triggered def
+R12471:12481 route_score_scheduler_model <> MkGapSignal constr
+R12490:12494 Corelib.Init.Datatypes <> false constr
+R12620:12645 route_score_scheduler_threshold <> diff_triggered_total6_thr7 thm
+prf 12657:12681 <> diff_verdict_due_all_open
+R12743:12745 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12687:12702 route_score_scheduler_model <> buildPlanVerdict def
+R12707:12717 route_score_scheduler_model <> MkGapSignal constr
+R12724:12727 Corelib.Init.Datatypes <> true constr
+R12729:12732 Corelib.Init.Datatypes <> true constr
+R12734:12737 Corelib.Init.Datatypes <> true constr
+R12739:12742 Corelib.Init.Datatypes <> true constr
+R12746:12749 route_score_scheduler_model <> VDue constr
+R12875:12899 route_score_scheduler_threshold <> diff_verdict_due_all_open thm
+prf 12911:12937 <> diff_verdict_blocked_efgate
+R13000:13002 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12943:12958 route_score_scheduler_model <> buildPlanVerdict def
+R12963:12973 route_score_scheduler_model <> MkGapSignal constr
+R12980:12984 Corelib.Init.Datatypes <> false constr
+R12986:12989 Corelib.Init.Datatypes <> true constr
+R12991:12994 Corelib.Init.Datatypes <> true constr
+R12996:12999 Corelib.Init.Datatypes <> true constr
+R13003:13010 route_score_scheduler_model <> VBlocked constr
+R13136:13162 route_score_scheduler_threshold <> diff_verdict_blocked_efgate thm
+prf 13174:13203 <> diff_verdict_quiet_untriggered
+R13265:13267 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13209:13224 route_score_scheduler_model <> buildPlanVerdict def
+R13229:13239 route_score_scheduler_model <> MkGapSignal constr
+R13246:13249 Corelib.Init.Datatypes <> true constr
+R13251:13254 Corelib.Init.Datatypes <> true constr
+R13256:13259 Corelib.Init.Datatypes <> true constr
+R13261:13264 Corelib.Init.Datatypes <> true constr
+R13268:13273 route_score_scheduler_model <> VQuiet constr
+R13399:13428 route_score_scheduler_threshold <> diff_verdict_quiet_untriggered thm
+prf 13440:13470 <> diff_verdict_blocked_all_closed
+R13536:13538 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13476:13491 route_score_scheduler_model <> buildPlanVerdict def
+R13496:13506 route_score_scheduler_model <> MkGapSignal constr
+R13513:13517 Corelib.Init.Datatypes <> false constr
+R13519:13523 Corelib.Init.Datatypes <> false constr
+R13525:13529 Corelib.Init.Datatypes <> false constr
+R13531:13535 Corelib.Init.Datatypes <> false constr
+R13539:13546 route_score_scheduler_model <> VBlocked constr
+R13672:13702 route_score_scheduler_threshold <> diff_verdict_blocked_all_closed thm
+prf 13714:13742 <> diff_reasons_all_closed_order
+R13783:13789 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13748:13758 route_score_scheduler_model <> planReasons def
+R13760:13764 Corelib.Init.Datatypes <> false constr
+R13766:13770 Corelib.Init.Datatypes <> false constr
+R13772:13776 Corelib.Init.Datatypes <> false constr
+R13778:13782 Corelib.Init.Datatypes <> false constr
+R13790:13790 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13804:13805 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13820:13821 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13839:13840 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13855:13855 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13791:13803 route_score_scheduler_model <> REfGateClosed constr
+R13806:13819 route_score_scheduler_model <> RAutonomyGated constr
+R13822:13838 route_score_scheduler_model <> RClassNotAdmitted constr
+R13841:13854 route_score_scheduler_model <> RCadenceNotDue constr
+R13981:14009 route_score_scheduler_threshold <> diff_reasons_all_closed_order thm
+prf 14021:14050 <> diff_build_reasons_quiet_empty
+R14112:14114 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14056:14071 route_score_scheduler_model <> buildPlanReasons def
+R14076:14086 route_score_scheduler_model <> MkGapSignal constr
+R14093:14096 Corelib.Init.Datatypes <> true constr
+R14098:14101 Corelib.Init.Datatypes <> true constr
+R14103:14106 Corelib.Init.Datatypes <> true constr
+R14108:14111 Corelib.Init.Datatypes <> true constr
+R14115:14116 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14242:14271 route_score_scheduler_threshold <> diff_build_reasons_quiet_empty thm
+prf 14283:14305 <> diff_fire_ready_due_row
+R14360:14362 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14311:14319 route_score_scheduler_model <> fireReady def
+R14324:14334 route_score_scheduler_model <> MkGapSignal constr
+R14341:14344 Corelib.Init.Datatypes <> true constr
+R14346:14349 Corelib.Init.Datatypes <> true constr
+R14351:14354 Corelib.Init.Datatypes <> true constr
+R14356:14359 Corelib.Init.Datatypes <> true constr
+R14363:14366 Corelib.Init.Datatypes <> true constr
+R14492:14514 route_score_scheduler_threshold <> diff_fire_ready_due_row thm
+prf 14526:14550 <> diff_fire_ready_quiet_row
+R14605:14607 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14556:14564 route_score_scheduler_model <> fireReady def
+R14569:14579 route_score_scheduler_model <> MkGapSignal constr
+R14586:14589 Corelib.Init.Datatypes <> true constr
+R14591:14594 Corelib.Init.Datatypes <> true constr
+R14596:14599 Corelib.Init.Datatypes <> true constr
+R14601:14604 Corelib.Init.Datatypes <> true constr
+R14608:14612 Corelib.Init.Datatypes <> false constr
+R14738:14762 route_score_scheduler_threshold <> diff_fire_ready_quiet_row thm
+prf 14774:14800 <> diff_fire_ready_blocked_row
+R14856:14858 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14806:14814 route_score_scheduler_model <> fireReady def
+R14819:14829 route_score_scheduler_model <> MkGapSignal constr
+R14836:14840 Corelib.Init.Datatypes <> false constr
+R14842:14845 Corelib.Init.Datatypes <> true constr
+R14847:14850 Corelib.Init.Datatypes <> true constr
+R14852:14855 Corelib.Init.Datatypes <> true constr
+R14859:14863 Corelib.Init.Datatypes <> false constr
+R14989:15015 route_score_scheduler_threshold <> diff_fire_ready_blocked_row thm

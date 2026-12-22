@@ -1,0 +1,615 @@
+DIGEST 255a746f1ff20d1e1afa9bde1be93d85
+Froute_score_rt_l_monotone
+R2306:2316 Stdlib.QArith.QArith_base <> <> lib
+R2318:2321 Stdlib.Lists.List <> <> lib
+R2323:2328 Stdlib.Strings.String <> <> lib
+R2338:2350 Stdlib.Lists.List ListNotations <> mod
+R2369:2380 ledger_model <> <> lib
+def 2852:2858 <> rv_rank
+R2866:2875 ledger_model <> rubric_ver ind
+binder 2861:2862 <> rv:1
+R2880:2882 Corelib.Init.Datatypes <> nat ind
+R2895:2896 route_score_rt_l_monotone <> rv:1 var
+R2907:2912 ledger_model <> Rv_1_0 constr
+R2921:2926 ledger_model <> Rv_1_1 constr
+R2935:2940 ledger_model <> Rv_1_2 constr
+R2951:2956 ledger_model <> Rv_1_3 constr
+R2965:2979 ledger_model <> Rv_1_3_20261212 constr
+R2990:2995 ledger_model <> Rv_1_4 constr
+R3004:3011 ledger_model <> Rv_1_4r1 constr
+R3020:3036 ledger_model <> Rv_1_4r1_20261213 constr
+def 3287:3293 <> pair_ok
+R3302:3311 ledger_model <> ledger_row rec
+binder 3296:3296 <> a:3
+binder 3298:3298 <> b:4
+R3316:3319 Corelib.Init.Datatypes <> bool ind
+R3370:3375 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R3326:3329 Corelib.Init.Datatypes <> negb def
+R3332:3338 Corelib.Init.Nat <> eqb def
+R3341:3350 ledger_model <> row_domain proj
+R3352:3352 route_score_rt_l_monotone <> a:3 var
+R3356:3365 ledger_model <> row_domain proj
+R3367:3367 route_score_rt_l_monotone <> b:4 var
+R3376:3382 Corelib.Init.Nat <> leb def
+R3385:3391 route_score_rt_l_monotone <> rv_rank def
+R3394:3407 ledger_model <> row_rubric_ver proj
+R3409:3409 route_score_rt_l_monotone <> a:3 var
+R3414:3420 route_score_rt_l_monotone <> rv_rank def
+R3423:3436 ledger_model <> row_rubric_ver proj
+R3438:3438 route_score_rt_l_monotone <> b:4 var
+def 3978:3992 <> domain_monotone
+R3999:4002 Corelib.Init.Datatypes <> list ind
+R4004:4013 ledger_model <> ledger_row rec
+binder 3995:3995 <> L:5
+R4018:4021 Corelib.Init.Datatypes <> bool ind
+R4034:4034 route_score_rt_l_monotone <> L:5 var
+R4045:4046 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R4051:4054 Corelib.Init.Datatypes <> true constr
+R4061:4064 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R4104:4107 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R4071:4077 Stdlib.Lists.List <> forallb def
+binder 4084:4084 <> b:8
+R4089:4095 route_score_rt_l_monotone <> pair_ok def
+R4099:4099 route_score_rt_l_monotone <> b:8 var
+R4108:4122 route_score_rt_l_monotone <> domain_monotone:6 def
+def 4294:4304 <> last_dom_rv
+R4311:4313 Corelib.Init.Datatypes <> nat ind
+binder 4307:4307 <> d:9
+R4321:4324 Corelib.Init.Datatypes <> list ind
+R4326:4335 ledger_model <> ledger_row rec
+binder 4317:4317 <> L:10
+R4340:4345 Corelib.Init.Datatypes <> option ind
+R4347:4356 ledger_model <> rubric_ver ind
+R4369:4369 route_score_rt_l_monotone <> L:10 var
+R4380:4381 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R4386:4389 Corelib.Init.Datatypes <> None constr
+R4396:4399 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R4418:4428 route_score_rt_l_monotone <> last_dom_rv:11 def
+R4430:4430 route_score_rt_l_monotone <> d:9 var
+R4448:4451 Corelib.Init.Datatypes <> Some constr
+R4459:4462 Corelib.Init.Datatypes <> Some constr
+R4475:4478 Corelib.Init.Datatypes <> None constr
+R4486:4492 Corelib.Init.Nat <> eqb def
+R4495:4504 ledger_model <> row_domain proj
+R4509:4509 route_score_rt_l_monotone <> d:9 var
+R4561:4564 Corelib.Init.Datatypes <> None constr
+R4532:4535 Corelib.Init.Datatypes <> Some constr
+R4538:4551 ledger_model <> row_rubric_ver proj
+def 4745:4758 <> monotone_guard
+R4765:4768 Corelib.Init.Datatypes <> list ind
+R4770:4779 ledger_model <> ledger_row rec
+binder 4761:4761 <> L:13
+R4787:4796 ledger_model <> ledger_row rec
+binder 4783:4783 <> r:14
+R4801:4804 Corelib.Init.Datatypes <> bool ind
+R4817:4827 route_score_rt_l_monotone <> last_dom_rv def
+R4830:4839 ledger_model <> row_domain proj
+R4841:4841 route_score_rt_l_monotone <> r:14 var
+R4844:4844 route_score_rt_l_monotone <> L:13 var
+R4855:4858 Corelib.Init.Datatypes <> None constr
+R4863:4866 Corelib.Init.Datatypes <> true constr
+R4872:4875 Corelib.Init.Datatypes <> Some constr
+R4883:4889 Corelib.Init.Nat <> leb def
+R4892:4898 route_score_rt_l_monotone <> rv_rank def
+R4905:4911 route_score_rt_l_monotone <> rv_rank def
+R4914:4927 ledger_model <> row_rubric_ver proj
+R4929:4929 route_score_rt_l_monotone <> r:14 var
+prf 5024:5033 <> leb_refl_b
+R5048:5050 Corelib.Init.Datatypes <> nat ind
+binder 5044:5044 <> n:15
+R5064:5066 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5053:5059 Corelib.Init.Nat <> leb def
+R5061:5061 route_score_rt_l_monotone <> n:15 var
+R5063:5063 route_score_rt_l_monotone <> n:15 var
+R5067:5070 Corelib.Init.Datatypes <> true constr
+R5369:5378 route_score_rt_l_monotone <> leb_refl_b thm
+prf 5388:5398 <> leb_trans_b
+R5419:5421 Corelib.Init.Datatypes <> nat ind
+binder 5411:5411 <> n:16
+binder 5413:5413 <> m:17
+binder 5415:5415 <> p:18
+R5446:5449 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5439:5441 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5428:5434 Corelib.Init.Nat <> leb def
+R5436:5436 route_score_rt_l_monotone <> n:16 var
+R5438:5438 route_score_rt_l_monotone <> m:17 var
+R5442:5445 Corelib.Init.Datatypes <> true constr
+R5468:5471 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5461:5463 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5450:5456 Corelib.Init.Nat <> leb def
+R5458:5458 route_score_rt_l_monotone <> m:17 var
+R5460:5460 route_score_rt_l_monotone <> p:18 var
+R5464:5467 Corelib.Init.Datatypes <> true constr
+R5483:5485 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5472:5478 Corelib.Init.Nat <> leb def
+R5480:5480 route_score_rt_l_monotone <> n:16 var
+R5482:5482 route_score_rt_l_monotone <> p:18 var
+R5486:5489 Corelib.Init.Datatypes <> true constr
+R5975:5985 route_score_rt_l_monotone <> leb_trans_b thm
+prf 5995:6003 <> eqb_third
+R6024:6026 Corelib.Init.Datatypes <> nat ind
+binder 6016:6016 <> n:19
+binder 6018:6018 <> m:20
+binder 6020:6020 <> k:21
+R6051:6054 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6044:6046 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6033:6039 Corelib.Init.Nat <> eqb def
+R6041:6041 route_score_rt_l_monotone <> n:19 var
+R6043:6043 route_score_rt_l_monotone <> k:21 var
+R6047:6050 Corelib.Init.Datatypes <> true constr
+R6073:6076 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6066:6068 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6055:6061 Corelib.Init.Nat <> eqb def
+R6063:6063 route_score_rt_l_monotone <> m:20 var
+R6065:6065 route_score_rt_l_monotone <> k:21 var
+R6069:6072 Corelib.Init.Datatypes <> true constr
+R6088:6090 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6077:6083 Corelib.Init.Nat <> eqb def
+R6085:6085 route_score_rt_l_monotone <> n:19 var
+R6087:6087 route_score_rt_l_monotone <> m:20 var
+R6091:6094 Corelib.Init.Datatypes <> true constr
+R6709:6717 route_score_rt_l_monotone <> eqb_third thm
+prf 6727:6738 <> andb_assoc_b
+R6759:6762 Corelib.Init.Datatypes <> bool ind
+binder 6751:6751 <> x:22
+binder 6753:6753 <> y:23
+binder 6755:6755 <> z:24
+R6782:6784 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6765:6768 Corelib.Init.Datatypes <> andb def
+R6773:6776 Corelib.Init.Datatypes <> andb def
+R6780:6780 route_score_rt_l_monotone <> z:24 var
+R6778:6778 route_score_rt_l_monotone <> y:23 var
+R6770:6770 route_score_rt_l_monotone <> x:22 var
+R6785:6788 Corelib.Init.Datatypes <> andb def
+R6801:6801 route_score_rt_l_monotone <> z:24 var
+R6791:6794 Corelib.Init.Datatypes <> andb def
+R6798:6798 route_score_rt_l_monotone <> y:23 var
+R6796:6796 route_score_rt_l_monotone <> x:22 var
+R7067:7078 route_score_rt_l_monotone <> andb_assoc_b thm
+prf 7088:7100 <> andb_true_r_b
+R7115:7118 Corelib.Init.Datatypes <> bool ind
+binder 7111:7111 <> b:25
+R7132:7134 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7121:7124 Corelib.Init.Datatypes <> andb def
+R7128:7131 Corelib.Init.Datatypes <> true constr
+R7126:7126 route_score_rt_l_monotone <> b:25 var
+R7135:7135 route_score_rt_l_monotone <> b:25 var
+R7397:7409 route_score_rt_l_monotone <> andb_true_r_b thm
+prf 7496:7508 <> forallb_intro
+R7536:7539 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7526:7535 ledger_model <> ledger_row rec
+R7540:7543 Corelib.Init.Datatypes <> bool ind
+binder 7522:7522 <> f:26
+R7551:7554 Corelib.Init.Datatypes <> list ind
+R7556:7565 ledger_model <> ledger_row rec
+binder 7547:7547 <> L:27
+R7573:7573 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7604:7612 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 7581:7581 <> a:28
+R7590:7593 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7584:7585 Stdlib.Lists.List <> In def
+R7589:7589 route_score_rt_l_monotone <> L:27 var
+R7587:7587 route_score_rt_l_monotone <> a:28 var
+R7597:7599 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7594:7594 route_score_rt_l_monotone <> f:26 var
+R7596:7596 route_score_rt_l_monotone <> a:28 var
+R7600:7603 Corelib.Init.Datatypes <> true constr
+R7624:7626 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7613:7619 Stdlib.Lists.List <> forallb def
+R7623:7623 route_score_rt_l_monotone <> L:27 var
+R7621:7621 route_score_rt_l_monotone <> f:26 var
+R7627:7630 Corelib.Init.Datatypes <> true constr
+R7732:7740 Corelib.Init.Logic <> or_introl constr
+R7742:7748 Corelib.Init.Logic <> eq_refl constr
+R7758:7761 Corelib.Init.Datatypes <> andb def
+R7808:7814 Stdlib.Lists.List <> in_cons thm
+R8129:8141 route_score_rt_l_monotone <> forallb_intro thm
+prf 8151:8165 <> forallb_in_true
+R8193:8196 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8183:8192 ledger_model <> ledger_row rec
+R8197:8200 Corelib.Init.Datatypes <> bool ind
+binder 8179:8179 <> f:29
+R8208:8211 Corelib.Init.Datatypes <> list ind
+R8213:8222 ledger_model <> ledger_row rec
+binder 8204:8204 <> L:30
+R8248:8255 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8241:8243 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8230:8236 Stdlib.Lists.List <> forallb def
+R8240:8240 route_score_rt_l_monotone <> L:30 var
+R8238:8238 route_score_rt_l_monotone <> f:29 var
+R8244:8247 Corelib.Init.Datatypes <> true constr
+binder 8263:8263 <> x:31
+R8272:8275 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8266:8267 Stdlib.Lists.List <> In def
+R8271:8271 route_score_rt_l_monotone <> L:30 var
+R8269:8269 route_score_rt_l_monotone <> x:31 var
+R8279:8281 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8276:8276 route_score_rt_l_monotone <> f:29 var
+R8278:8278 route_score_rt_l_monotone <> x:31 var
+R8282:8285 Corelib.Init.Datatypes <> true constr
+R8935:8949 route_score_rt_l_monotone <> forallb_in_true thm
+prf 8959:8971 <> forallb_app_b
+R8999:9002 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8989:8998 ledger_model <> ledger_row rec
+R9003:9006 Corelib.Init.Datatypes <> bool ind
+binder 8985:8985 <> f:32
+R9018:9021 Corelib.Init.Datatypes <> list ind
+R9023:9032 ledger_model <> ledger_row rec
+binder 9010:9011 <> l1:33
+binder 9013:9014 <> l2:34
+R9060:9062 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9040:9046 Stdlib.Lists.List <> forallb def
+R9053:9056 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R9051:9052 route_score_rt_l_monotone <> l1:33 var
+R9057:9058 route_score_rt_l_monotone <> l2:34 var
+R9048:9048 route_score_rt_l_monotone <> f:32 var
+R9075:9078 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9063:9069 Stdlib.Lists.List <> forallb def
+R9073:9074 route_score_rt_l_monotone <> l1:33 var
+R9071:9071 route_score_rt_l_monotone <> f:32 var
+R9079:9085 Stdlib.Lists.List <> forallb def
+R9089:9090 route_score_rt_l_monotone <> l2:34 var
+R9087:9087 route_score_rt_l_monotone <> f:32 var
+R9182:9184 Corelib.Init.Datatypes <> app def
+R9186:9192 Stdlib.Lists.List <> forallb def
+R9216:9227 route_score_rt_l_monotone <> andb_assoc_b thm
+R9469:9481 route_score_rt_l_monotone <> forallb_app_b thm
+prf 9634:9647 <> last_dom_rv_in
+R9665:9668 Corelib.Init.Datatypes <> list ind
+R9670:9679 ledger_model <> ledger_row rec
+binder 9661:9661 <> L:35
+R9687:9689 Corelib.Init.Datatypes <> nat ind
+binder 9683:9683 <> d:36
+R9698:9707 ledger_model <> rubric_ver ind
+binder 9693:9694 <> rv:37
+R9740:9747 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9730:9732 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9715:9725 route_score_rt_l_monotone <> last_dom_rv def
+R9727:9727 route_score_rt_l_monotone <> d:36 var
+R9729:9729 route_score_rt_l_monotone <> L:35 var
+R9733:9736 Corelib.Init.Datatypes <> Some constr
+R9738:9739 route_score_rt_l_monotone <> rv:37 var
+R9748:9754 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9756:9757 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9755:9755 <> x:38
+R9764:9767 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9758:9759 Stdlib.Lists.List <> In def
+R9763:9763 route_score_rt_l_monotone <> L:35 var
+R9761:9761 route_score_rt_l_monotone <> x:38 var
+R9799:9816 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9792:9794 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9768:9774 Corelib.Init.Nat <> eqb def
+R9777:9786 ledger_model <> row_domain proj
+R9788:9788 route_score_rt_l_monotone <> x:38 var
+R9791:9791 route_score_rt_l_monotone <> d:36 var
+R9795:9798 Corelib.Init.Datatypes <> true constr
+R9833:9835 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9817:9830 ledger_model <> row_rubric_ver proj
+R9832:9832 route_score_rt_l_monotone <> x:38 var
+R9836:9837 route_score_rt_l_monotone <> rv:37 var
+R9972:9982 route_score_rt_l_monotone <> last_dom_rv def
+R10116:10122 Corelib.Init.Logic <> eq_refl constr
+R10180:10186 Stdlib.Lists.List <> in_cons thm
+R10264:10270 Corelib.Init.Nat <> eqb def
+R10273:10282 ledger_model <> row_domain proj
+R10413:10417 Stdlib.Lists.List <> in_eq thm
+R10817:10830 route_score_rt_l_monotone <> last_dom_rv_in thm
+prf 10901:10922 <> last_dom_rv_some_of_in
+R10940:10943 Corelib.Init.Datatypes <> list ind
+R10945:10954 ledger_model <> ledger_row rec
+binder 10936:10936 <> L:39
+R10962:10964 Corelib.Init.Datatypes <> nat ind
+binder 10958:10958 <> d:40
+R10972:10981 ledger_model <> ledger_row rec
+binder 10968:10968 <> x:41
+R10995:10998 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10989:10990 Stdlib.Lists.List <> In def
+R10994:10994 route_score_rt_l_monotone <> L:39 var
+R10992:10992 route_score_rt_l_monotone <> x:41 var
+R11030:11037 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11023:11025 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10999:11005 Corelib.Init.Nat <> eqb def
+R11008:11017 ledger_model <> row_domain proj
+R11019:11019 route_score_rt_l_monotone <> x:41 var
+R11022:11022 route_score_rt_l_monotone <> d:40 var
+R11026:11029 Corelib.Init.Datatypes <> true constr
+R11038:11044 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R11047:11048 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 11045:11046 <> rv:42
+R11064:11066 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11049:11059 route_score_rt_l_monotone <> last_dom_rv def
+R11061:11061 route_score_rt_l_monotone <> d:40 var
+R11063:11063 route_score_rt_l_monotone <> L:39 var
+R11067:11070 Corelib.Init.Datatypes <> Some constr
+R11072:11073 route_score_rt_l_monotone <> rv:42 var
+R11250:11260 route_score_rt_l_monotone <> last_dom_rv def
+R11354:11367 ledger_model <> row_rubric_ver proj
+R11820:11841 route_score_rt_l_monotone <> last_dom_rv_some_of_in thm
+prf 11851:11870 <> last_dom_none_no_row
+R11888:11891 Corelib.Init.Datatypes <> list ind
+R11893:11902 ledger_model <> ledger_row rec
+binder 11884:11884 <> L:43
+R11910:11912 Corelib.Init.Datatypes <> nat ind
+binder 11906:11906 <> d:44
+R11920:11929 ledger_model <> ledger_row rec
+binder 11916:11916 <> x:45
+R11959:11966 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11952:11954 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11937:11947 route_score_rt_l_monotone <> last_dom_rv def
+R11949:11949 route_score_rt_l_monotone <> d:44 var
+R11951:11951 route_score_rt_l_monotone <> L:43 var
+R11955:11958 Corelib.Init.Datatypes <> None constr
+R11973:11980 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11967:11968 Stdlib.Lists.List <> In def
+R11972:11972 route_score_rt_l_monotone <> L:43 var
+R11970:11970 route_score_rt_l_monotone <> x:45 var
+R12012:12019 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12005:12007 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11981:11987 Corelib.Init.Nat <> eqb def
+R11990:11999 ledger_model <> row_domain proj
+R12001:12001 route_score_rt_l_monotone <> x:45 var
+R12004:12004 route_score_rt_l_monotone <> d:44 var
+R12008:12011 Corelib.Init.Datatypes <> true constr
+R12020:12024 Corelib.Init.Logic <> False ind
+R12075:12096 route_score_rt_l_monotone <> last_dom_rv_some_of_in thm
+R12393:12412 route_score_rt_l_monotone <> last_dom_none_no_row thm
+prf 12612:12627 <> monotone_le_last
+R12645:12648 Corelib.Init.Datatypes <> list ind
+R12650:12659 ledger_model <> ledger_row rec
+binder 12641:12641 <> L:46
+R12667:12676 ledger_model <> ledger_row rec
+binder 12663:12663 <> a:47
+R12684:12686 Corelib.Init.Datatypes <> nat ind
+binder 12680:12680 <> d:48
+R12695:12704 ledger_model <> rubric_ver ind
+binder 12690:12691 <> rv:49
+R12736:12743 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12729:12731 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12712:12726 route_score_rt_l_monotone <> domain_monotone def
+R12728:12728 route_score_rt_l_monotone <> L:46 var
+R12732:12735 Corelib.Init.Datatypes <> true constr
+R12750:12757 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12744:12745 Stdlib.Lists.List <> In def
+R12749:12749 route_score_rt_l_monotone <> L:46 var
+R12747:12747 route_score_rt_l_monotone <> a:47 var
+R12789:12796 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12782:12784 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12758:12764 Corelib.Init.Nat <> eqb def
+R12767:12776 ledger_model <> row_domain proj
+R12778:12778 route_score_rt_l_monotone <> a:47 var
+R12781:12781 route_score_rt_l_monotone <> d:48 var
+R12785:12788 Corelib.Init.Datatypes <> true constr
+R12822:12829 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12812:12814 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12797:12807 route_score_rt_l_monotone <> last_dom_rv def
+R12809:12809 route_score_rt_l_monotone <> d:48 var
+R12811:12811 route_score_rt_l_monotone <> L:46 var
+R12815:12818 Corelib.Init.Datatypes <> Some constr
+R12820:12821 route_score_rt_l_monotone <> rv:49 var
+R12879:12881 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12830:12836 Corelib.Init.Nat <> leb def
+R12839:12845 route_score_rt_l_monotone <> rv_rank def
+R12848:12861 ledger_model <> row_rubric_ver proj
+R12863:12863 route_score_rt_l_monotone <> a:47 var
+R12868:12874 route_score_rt_l_monotone <> rv_rank def
+R12876:12877 route_score_rt_l_monotone <> rv:49 var
+R12882:12885 Corelib.Init.Datatypes <> true constr
+R13125:13135 route_score_rt_l_monotone <> last_dom_rv def
+R13222:13235 route_score_rt_l_monotone <> last_dom_rv_in thm
+R13294:13300 Stdlib.Lists.List <> forallb def
+binder 13307:13308 <> b0:50
+R13313:13319 route_score_rt_l_monotone <> pair_ok def
+R13323:13324 route_score_rt_l_monotone <> b0:50 var
+binder 13307:13308 <> b0:51
+R13323:13324 route_score_rt_l_monotone <> b0:51 var
+R13384:13398 route_score_rt_l_monotone <> forallb_in_true thm
+binder 13405:13406 <> b0:52
+R13411:13417 route_score_rt_l_monotone <> pair_ok def
+R13421:13422 route_score_rt_l_monotone <> b0:52 var
+binder 13405:13406 <> b0:53
+R13421:13422 route_score_rt_l_monotone <> b0:53 var
+R13490:13496 route_score_rt_l_monotone <> pair_ok def
+R13526:13534 route_score_rt_l_monotone <> eqb_third thm
+R13537:13546 ledger_model <> row_domain proj
+R13552:13561 ledger_model <> row_domain proj
+R13600:13603 Corelib.Init.Datatypes <> negb def
+R13605:13607 Corelib.Init.Datatypes <> orb def
+R13779:13788 route_score_rt_l_monotone <> leb_refl_b thm
+R13867:13877 route_score_rt_l_monotone <> last_dom_rv def
+R13964:13970 Stdlib.Lists.List <> forallb def
+binder 13977:13978 <> b0:54
+R13983:13989 route_score_rt_l_monotone <> pair_ok def
+R13993:13994 route_score_rt_l_monotone <> b0:54 var
+binder 13977:13978 <> b0:55
+R13993:13994 route_score_rt_l_monotone <> b0:55 var
+R14134:14140 Corelib.Init.Nat <> eqb def
+R14143:14152 ledger_model <> row_domain proj
+R14343:14364 route_score_rt_l_monotone <> last_dom_rv_some_of_in thm
+R14869:14884 route_score_rt_l_monotone <> monotone_le_last thm
+prf 15036:15059 <> domain_monotone_app_true
+R15077:15080 Corelib.Init.Datatypes <> list ind
+R15082:15091 ledger_model <> ledger_row rec
+binder 15073:15073 <> L:56
+R15099:15108 ledger_model <> ledger_row rec
+binder 15095:15095 <> r:57
+R15140:15147 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15133:15135 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15116:15130 route_score_rt_l_monotone <> domain_monotone def
+R15132:15132 route_score_rt_l_monotone <> L:56 var
+R15136:15139 Corelib.Init.Datatypes <> true constr
+R15187:15194 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15180:15182 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15148:15154 Stdlib.Lists.List <> forallb def
+R15179:15179 route_score_rt_l_monotone <> L:56 var
+binder 15161:15161 <> a:58
+R15166:15172 route_score_rt_l_monotone <> pair_ok def
+R15174:15174 route_score_rt_l_monotone <> a:58 var
+R15176:15176 route_score_rt_l_monotone <> r:57 var
+R15183:15186 Corelib.Init.Datatypes <> true constr
+R15221:15223 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15195:15209 route_score_rt_l_monotone <> domain_monotone def
+R15213:15216 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R15212:15212 route_score_rt_l_monotone <> L:56 var
+R15217:15217 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R15219:15219 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R15218:15218 route_score_rt_l_monotone <> r:57 var
+R15224:15227 Corelib.Init.Datatypes <> true constr
+R15319:15321 Corelib.Init.Datatypes <> app def
+R15330:15344 route_score_rt_l_monotone <> domain_monotone def
+R15360:15372 route_score_rt_l_monotone <> forallb_app_b thm
+R15380:15386 Stdlib.Lists.List <> forallb def
+R15403:15415 route_score_rt_l_monotone <> andb_true_r_b thm
+R15418:15424 route_score_rt_l_monotone <> pair_ok def
+R15458:15464 Stdlib.Lists.List <> forallb def
+binder 15471:15472 <> b0:59
+R15477:15483 route_score_rt_l_monotone <> pair_ok def
+R15487:15488 route_score_rt_l_monotone <> b0:59 var
+binder 15471:15472 <> b0:60
+R15487:15488 route_score_rt_l_monotone <> b0:60 var
+R15547:15553 route_score_rt_l_monotone <> pair_ok def
+R15594:15597 Corelib.Init.Datatypes <> andb def
+R16077:16100 route_score_rt_l_monotone <> domain_monotone_app_true thm
+prf 16492:16523 <> append_preserves_domain_monotone
+R16541:16544 Corelib.Init.Datatypes <> list ind
+R16546:16555 ledger_model <> ledger_row rec
+binder 16537:16537 <> L:61
+R16563:16572 ledger_model <> ledger_row rec
+binder 16559:16559 <> r:62
+R16604:16611 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16597:16599 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16580:16594 route_score_rt_l_monotone <> domain_monotone def
+R16596:16596 route_score_rt_l_monotone <> L:61 var
+R16600:16603 Corelib.Init.Datatypes <> true constr
+R16637:16644 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16630:16632 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16612:16625 route_score_rt_l_monotone <> monotone_guard def
+R16627:16627 route_score_rt_l_monotone <> L:61 var
+R16629:16629 route_score_rt_l_monotone <> r:62 var
+R16633:16636 Corelib.Init.Datatypes <> true constr
+R16677:16679 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16645:16659 route_score_rt_l_monotone <> domain_monotone def
+R16662:16671 ledger_model <> append_row def
+R16673:16673 route_score_rt_l_monotone <> L:61 var
+R16675:16675 route_score_rt_l_monotone <> r:62 var
+R16680:16683 Corelib.Init.Datatypes <> true constr
+R16720:16729 ledger_model <> append_row def
+R16744:16754 ledger_model <> id_axis_hit def
+R16757:16762 ledger_model <> row_id proj
+R16874:16884 ledger_model <> fp_axis_hit def
+R16887:16892 ledger_model <> row_fp proj
+R17064:17087 route_score_rt_l_monotone <> domain_monotone_app_true thm
+R17123:17136 route_score_rt_l_monotone <> monotone_guard def
+R17163:17173 route_score_rt_l_monotone <> last_dom_rv def
+R17176:17185 ledger_model <> row_domain proj
+R17455:17467 route_score_rt_l_monotone <> forallb_intro thm
+R17491:17497 route_score_rt_l_monotone <> pair_ok def
+R17521:17527 Corelib.Init.Nat <> eqb def
+R17530:17539 ledger_model <> row_domain proj
+R17545:17554 ledger_model <> row_domain proj
+R17586:17589 Corelib.Init.Datatypes <> negb def
+R17612:17614 Corelib.Init.Datatypes <> orb def
+R17639:17649 route_score_rt_l_monotone <> leb_trans_b thm
+R17675:17681 route_score_rt_l_monotone <> rv_rank def
+R17684:17697 ledger_model <> row_rubric_ver proj
+R17704:17710 route_score_rt_l_monotone <> rv_rank def
+R17740:17746 route_score_rt_l_monotone <> rv_rank def
+R17749:17762 ledger_model <> row_rubric_ver proj
+R17792:17807 route_score_rt_l_monotone <> monotone_le_last thm
+R17814:17823 ledger_model <> row_domain proj
+R17995:18007 route_score_rt_l_monotone <> forallb_intro thm
+R18031:18037 route_score_rt_l_monotone <> pair_ok def
+R18061:18067 Corelib.Init.Nat <> eqb def
+R18070:18079 ledger_model <> row_domain proj
+R18085:18094 ledger_model <> row_domain proj
+R18126:18129 Corelib.Init.Datatypes <> negb def
+R18157:18176 route_score_rt_l_monotone <> last_dom_none_no_row thm
+R18181:18190 ledger_model <> row_domain proj
+R18617:18648 route_score_rt_l_monotone <> append_preserves_domain_monotone thm
+prf 18812:18831 <> frozen_rv_rank_alias
+R18860:18862 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18837:18843 route_score_rt_l_monotone <> rv_rank def
+R18845:18859 ledger_model <> Rv_1_3_20261212 constr
+R18863:18869 route_score_rt_l_monotone <> rv_rank def
+R18871:18876 ledger_model <> Rv_1_3 constr
+R19062:19081 route_score_rt_l_monotone <> frozen_rv_rank_alias thm
+def 19321:19337 <> frozen_mono_row_a
+R19341:19350 ledger_model <> ledger_row rec
+R19357:19362 ledger_model <> Mk_row constr
+R19371:19376 ledger_model <> Rv_1_3 constr
+R19381:19382 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R19384:19394 ledger_model <> Av_admitted constr
+def 19416:19432 <> frozen_mono_row_b
+R19436:19445 ledger_model <> ledger_row rec
+R19452:19457 ledger_model <> Mk_row constr
+R19466:19480 ledger_model <> Rv_1_3_20261212 constr
+R19485:19486 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R19488:19498 ledger_model <> Av_admitted constr
+def 19520:19536 <> frozen_mono_row_c
+R19540:19549 ledger_model <> ledger_row rec
+R19556:19561 ledger_model <> Mk_row constr
+R19570:19577 ledger_model <> Rv_1_4r1 constr
+R19582:19583 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R19585:19595 ledger_model <> Av_admitted constr
+def 19617:19634 <> frozen_mono_ledger
+R19638:19641 Corelib.Init.Datatypes <> list ind
+R19643:19652 ledger_model <> ledger_row rec
+R19659:19659 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19677:19678 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19696:19697 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19715:19715 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19660:19676 route_score_rt_l_monotone <> frozen_mono_row_a def
+R19679:19695 route_score_rt_l_monotone <> frozen_mono_row_b def
+R19698:19714 route_score_rt_l_monotone <> frozen_mono_row_c def
+prf 19726:19758 <> frozen_domain_monotone_alias_step
+R19798:19800 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19764:19778 route_score_rt_l_monotone <> domain_monotone def
+R19780:19797 route_score_rt_l_monotone <> frozen_mono_ledger def
+R19801:19804 Corelib.Init.Datatypes <> true constr
+R20065:20097 route_score_rt_l_monotone <> frozen_domain_monotone_alias_step thm
+def 20179:20199 <> frozen_mono_degrading
+R20203:20212 ledger_model <> ledger_row rec
+R20219:20224 ledger_model <> Mk_row constr
+R20233:20238 ledger_model <> Rv_1_2 constr
+R20243:20244 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R20246:20256 ledger_model <> Av_admitted constr
+prf 20275:20308 <> frozen_domain_monotone_degradation
+R20372:20374 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20314:20328 route_score_rt_l_monotone <> domain_monotone def
+R20330:20330 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20348:20349 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20371:20371 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20331:20347 route_score_rt_l_monotone <> frozen_mono_row_b def
+R20350:20370 route_score_rt_l_monotone <> frozen_mono_degrading def
+R20375:20379 Corelib.Init.Datatypes <> false constr
+R20566:20599 route_score_rt_l_monotone <> frozen_domain_monotone_degradation thm
+prf 20761:20795 <> frozen_domain_monotone_cross_domain
+R20855:20857 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20801:20815 route_score_rt_l_monotone <> domain_monotone def
+R20817:20817 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20835:20836 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20854:20854 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R20818:20834 route_score_rt_l_monotone <> frozen_mono_row_c def
+R20837:20853 route_score_rt_l_monotone <> frozen_mono_row_a def
+R20858:20861 Corelib.Init.Datatypes <> true constr
+R21047:21081 route_score_rt_l_monotone <> frozen_domain_monotone_cross_domain thm
+def 21246:21267 <> frozen_mono_append_row
+R21271:21280 ledger_model <> ledger_row rec
+R21287:21292 ledger_model <> Mk_row constr
+R21301:21308 ledger_model <> Rv_1_4r1 constr
+R21313:21314 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21316:21326 ledger_model <> Av_admitted constr
+prf 21345:21374 <> frozen_monotone_guard_instance
+R21436:21438 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21380:21393 route_score_rt_l_monotone <> monotone_guard def
+R21395:21412 route_score_rt_l_monotone <> frozen_mono_ledger def
+R21414:21435 route_score_rt_l_monotone <> frozen_mono_append_row def
+R21439:21442 Corelib.Init.Datatypes <> true constr
+R21628:21657 route_score_rt_l_monotone <> frozen_monotone_guard_instance thm
+prf 21819:21859 <> frozen_append_preserves_monotone_instance
+R21935:21937 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21865:21879 route_score_rt_l_monotone <> domain_monotone def
+R21882:21891 ledger_model <> append_row def
+R21893:21910 route_score_rt_l_monotone <> frozen_mono_ledger def
+R21912:21933 route_score_rt_l_monotone <> frozen_mono_append_row def
+R21938:21941 Corelib.Init.Datatypes <> true constr
+R22127:22167 route_score_rt_l_monotone <> frozen_append_preserves_monotone_instance thm

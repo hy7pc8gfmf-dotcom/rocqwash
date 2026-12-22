@@ -19,8 +19,8 @@
 (*   construction) and is_digit / all_digits (digit-run classifier).     *)
 (* Dependencies.  Stdlib (ZArith QArith_base Ascii String List Bool Lia) *)
 (*   + sibling backoff_model.vo.  Constructive: zero named assumptions,  *)
-(*   zero nonconstructive machinery, zero Unset Checking; all proofs     *)
-(*   end in Defined (transparent); GRADE T x 3 / M x 14 / C x 10 over 27 *)
+(*   zero classical machinery, zero Unset Checking; all proofs end in    *)
+(*   Defined (transparent); GRADE T x 3 / M x 14 / C x 10 over 27        *)
 (*   named constants (T-grade rows tagged inline), no inflation.         *)
 (* Evidence.  Local Rocq 9.3.0 leg, explicit opam-root coqc.exe (bare    *)
 (*   coqc = 9.1 era, banned).  Every named constant carries a Print      *)
@@ -470,12 +470,12 @@ Print Assumptions is_retry_complete.
    - command: coqc.exe backoff_theorems.v  (cwd verified/backoff;
      D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/)
    - exit code 0; 27 x "Closed under the global context" (one per named
-     constant above); zero axiom/assumption lines; zero Qed (all
+     constant above); zero Axioms/Assumptions lines; zero Qed (all
      Defined); five forbidden-word commands (assumption declares,
      admits, aborts, parameter-style declares, Unset Checking) zero.
    - .vo magic anchor 436f7121 000160bc (= 90300, Rocq 9.3), .vo 50 KB.
    - coqchk (same root) backoff_model backoff_theorems: rc 0,
-     axioms section: <none>; type-in-type <none>; unsafe (co)fixpoints none,
+     "Axioms: <none>", type-in-type <none>, unsafe (co)fixpoints <none>,
      assumed positivity <none>.
    - independent-session PA (require the born .vo, fresh coqc): 8/8
      key theorems "Closed under the global context" (card

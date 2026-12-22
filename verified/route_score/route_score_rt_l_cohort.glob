@@ -1,0 +1,225 @@
+DIGEST 45fb9c5f7f0c3cd1c48221f37e2d9489
+Froute_score_rt_l_cohort
+R2002:2012 Stdlib.QArith.QArith_base <> <> lib
+R2014:2017 Stdlib.Lists.List <> <> lib
+R2019:2024 Stdlib.Strings.String <> <> lib
+R2034:2046 Stdlib.Lists.List ListNotations <> mod
+R2065:2076 ledger_model <> <> lib
+def 2394:2405 <> valid_cohort
+R2412:2421 ledger_model <> ledger_row rec
+binder 2408:2408 <> r:1
+R2426:2429 Corelib.Init.Datatypes <> bool ind
+R2442:2452 ledger_model <> row_verdict proj
+R2454:2454 route_score_rt_l_cohort <> r:1 var
+R2465:2474 ledger_model <> Av_pending constr
+R2479:2482 Corelib.Init.Datatypes <> true constr
+R2493:2496 Corelib.Init.Datatypes <> negb def
+R2499:2505 Corelib.Init.Nat <> eqb def
+R2508:2518 ledger_model <> row_pilot_n proj
+R2520:2520 route_score_rt_l_cohort <> r:1 var
+prf 2997:3015 <> fold_state_some_row
+R3033:3035 Corelib.Init.Datatypes <> nat ind
+binder 3029:3029 <> d:2
+R3044:3047 Corelib.Init.Datatypes <> list ind
+R3049:3058 ledger_model <> ledger_row rec
+binder 3039:3040 <> L0:3
+R3066:3069 Corelib.Init.Datatypes <> list ind
+R3071:3080 ledger_model <> ledger_row rec
+binder 3062:3062 <> L:4
+R3088:3088 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3116:3124 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 3096:3096 <> r:5
+R3105:3108 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3099:3100 Stdlib.Lists.List <> In def
+R3104:3104 route_score_rt_l_cohort <> L:4 var
+R3102:3102 route_score_rt_l_cohort <> r:5 var
+R3109:3110 Stdlib.Lists.List <> In def
+R3114:3115 route_score_rt_l_cohort <> L0:3 var
+R3112:3112 route_score_rt_l_cohort <> r:5 var
+R3138:3143 Corelib.Init.Datatypes <> option ind
+R3145:3161 ledger_model <> admission_verdict ind
+binder 3132:3134 <> acc:6
+R3170:3170 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3339:3350 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3546:3546 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3177:3179 route_score_rt_l_cohort <> acc:6 var
+R3195:3198 Corelib.Init.Datatypes <> None constr
+R3203:3206 Corelib.Init.Logic <> True ind
+R3217:3220 Corelib.Init.Datatypes <> Some constr
+R3227:3233 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R3235:3236 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 3234:3234 <> r:8
+R3244:3247 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3237:3238 Stdlib.Lists.List <> In def
+R3242:3243 route_score_rt_l_cohort <> L0:3 var
+R3240:3240 route_score_rt_l_cohort <> r:8 var
+R3279:3310 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3272:3274 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3248:3254 Corelib.Init.Nat <> eqb def
+R3257:3266 ledger_model <> row_domain proj
+R3268:3268 route_score_rt_l_cohort <> r:8 var
+R3271:3271 route_score_rt_l_cohort <> d:2 var
+R3275:3278 Corelib.Init.Datatypes <> true constr
+R3324:3326 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3311:3321 ledger_model <> row_verdict proj
+R3323:3323 route_score_rt_l_cohort <> r:8 var
+R3357:3365 Stdlib.Lists.List <> fold_left def
+R3384:3386 route_score_rt_l_cohort <> acc:6 var
+R3382:3382 route_score_rt_l_cohort <> L:4 var
+R3368:3377 ledger_model <> state_step def
+R3379:3379 route_score_rt_l_cohort <> d:2 var
+R3402:3405 Corelib.Init.Datatypes <> None constr
+R3410:3413 Corelib.Init.Logic <> True ind
+R3424:3427 Corelib.Init.Datatypes <> Some constr
+R3434:3440 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R3442:3443 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 3441:3441 <> r:9
+R3451:3454 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3444:3445 Stdlib.Lists.List <> In def
+R3449:3450 route_score_rt_l_cohort <> L0:3 var
+R3447:3447 route_score_rt_l_cohort <> r:9 var
+R3486:3517 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3479:3481 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3455:3461 Corelib.Init.Nat <> eqb def
+R3464:3473 ledger_model <> row_domain proj
+R3475:3475 route_score_rt_l_cohort <> r:9 var
+R3478:3478 route_score_rt_l_cohort <> d:2 var
+R3482:3485 Corelib.Init.Datatypes <> true constr
+R3531:3533 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3518:3528 ledger_model <> row_verdict proj
+R3530:3530 route_score_rt_l_cohort <> r:9 var
+R3729:3737 Stdlib.Lists.List <> fold_left def
+R3939:3945 Stdlib.Lists.List <> in_cons thm
+R3972:3981 ledger_model <> state_step def
+R3994:4000 Corelib.Init.Nat <> eqb def
+R4003:4012 ledger_model <> row_domain proj
+R4143:4147 Stdlib.Lists.List <> in_eq thm
+R4582:4600 route_score_rt_l_cohort <> fold_state_some_row thm
+prf 4917:4950 <> admitted_state_has_nonempty_cohort
+R4968:4971 Corelib.Init.Datatypes <> list ind
+R4973:4982 ledger_model <> ledger_row rec
+binder 4964:4964 <> L:10
+R4990:4992 Corelib.Init.Datatypes <> nat ind
+binder 4986:4986 <> d:11
+R5000:5016 ledger_model <> admission_verdict ind
+binder 4996:4996 <> v:12
+R5024:5024 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5066:5074 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 5032:5032 <> r:13
+R5041:5044 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5035:5036 Stdlib.Lists.List <> In def
+R5040:5040 route_score_rt_l_cohort <> L:10 var
+R5038:5038 route_score_rt_l_cohort <> r:13 var
+R5059:5061 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5045:5056 route_score_rt_l_cohort <> valid_cohort def
+R5058:5058 route_score_rt_l_cohort <> r:13 var
+R5062:5065 Corelib.Init.Datatypes <> true constr
+R5096:5103 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5087:5089 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5075:5082 ledger_model <> state_of def
+R5084:5084 route_score_rt_l_cohort <> d:11 var
+R5086:5086 route_score_rt_l_cohort <> L:10 var
+R5090:5093 Corelib.Init.Datatypes <> Some constr
+R5095:5095 route_score_rt_l_cohort <> v:12 var
+R5118:5126 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R5272:5272 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R5105:5107 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5104:5104 route_score_rt_l_cohort <> v:12 var
+R5108:5117 ledger_model <> Av_pending constr
+R5127:5133 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5135:5136 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5134:5134 <> r:14
+R5143:5146 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5137:5138 Stdlib.Lists.List <> In def
+R5142:5142 route_score_rt_l_cohort <> L:10 var
+R5140:5140 route_score_rt_l_cohort <> r:14 var
+R5178:5196 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5171:5173 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5147:5153 Corelib.Init.Nat <> eqb def
+R5156:5165 ledger_model <> row_domain proj
+R5167:5167 route_score_rt_l_cohort <> r:14 var
+R5170:5170 route_score_rt_l_cohort <> d:11 var
+R5174:5177 Corelib.Init.Datatypes <> true constr
+R5214:5232 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5210:5212 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5197:5207 ledger_model <> row_verdict proj
+R5209:5209 route_score_rt_l_cohort <> r:14 var
+R5213:5213 route_score_rt_l_cohort <> v:12 var
+R5265:5267 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5233:5236 Corelib.Init.Datatypes <> negb def
+R5239:5245 Corelib.Init.Nat <> eqb def
+R5248:5258 ledger_model <> row_pilot_n proj
+R5260:5260 route_score_rt_l_cohort <> r:14 var
+R5268:5271 Corelib.Init.Datatypes <> true constr
+R5319:5326 ledger_model <> state_of def
+R5353:5371 route_score_rt_l_cohort <> fold_state_some_row thm
+binder 5384:5384 <> r:15
+binder 5386:5388 <> Hin:16
+R5393:5395 route_score_rt_l_cohort <> Hin:16 var
+R5398:5401 Corelib.Init.Datatypes <> None constr
+R5403:5403 Corelib.Init.Logic <> I constr
+binder 5384:5384 <> r:17
+binder 5386:5388 <> Hin:18
+R5393:5395 route_score_rt_l_cohort <> Hin:18 var
+R5524:5535 route_score_rt_l_cohort <> valid_cohort def
+R5864:5874 ledger_model <> row_verdict proj
+R6043:6050 Corelib.Init.Logic <> eq_trans thm
+R6223:6230 Corelib.Init.Logic <> eq_trans thm
+R6341:6346 Corelib.Init.Logic <> eq_sym scheme
+R6731:6764 route_score_rt_l_cohort <> admitted_state_has_nonempty_cohort thm
+def 7006:7030 <> frozen_cohort_row_pending
+R7034:7043 ledger_model <> ledger_row rec
+R7050:7055 ledger_model <> Mk_row constr
+R7064:7069 ledger_model <> Rv_1_2 constr
+R7073:7074 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7076:7085 ledger_model <> Av_pending constr
+prf 7104:7135 <> frozen_cohort_zero_pilot_pending
+R7179:7181 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7141:7152 route_score_rt_l_cohort <> valid_cohort def
+R7154:7178 route_score_rt_l_cohort <> frozen_cohort_row_pending def
+R7182:7185 Corelib.Init.Datatypes <> true constr
+R7372:7403 route_score_rt_l_cohort <> frozen_cohort_zero_pilot_pending thm
+def 7568:7593 <> frozen_cohort_row_admitted
+R7597:7606 ledger_model <> ledger_row rec
+R7613:7618 ledger_model <> Mk_row constr
+R7627:7632 ledger_model <> Rv_1_2 constr
+R7636:7637 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7639:7649 ledger_model <> Av_admitted constr
+prf 7668:7707 <> frozen_cohort_zero_pilot_admitted_reject
+R7752:7754 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7713:7724 route_score_rt_l_cohort <> valid_cohort def
+R7726:7751 route_score_rt_l_cohort <> frozen_cohort_row_admitted def
+R7755:7759 Corelib.Init.Datatypes <> false constr
+R7945:7984 route_score_rt_l_cohort <> frozen_cohort_zero_pilot_admitted_reject thm
+def 8074:8102 <> frozen_cohort_row_admitted_ok
+R8106:8115 ledger_model <> ledger_row rec
+R8122:8127 ledger_model <> Mk_row constr
+R8136:8143 ledger_model <> Rv_1_4r1 constr
+R8148:8149 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8151:8161 ledger_model <> Av_admitted constr
+prf 8180:8215 <> frozen_cohort_nonzero_pilot_admitted
+R8263:8265 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8221:8232 route_score_rt_l_cohort <> valid_cohort def
+R8234:8262 route_score_rt_l_cohort <> frozen_cohort_row_admitted_ok def
+R8266:8269 Corelib.Init.Datatypes <> true constr
+R8455:8490 route_score_rt_l_cohort <> frozen_cohort_nonzero_pilot_admitted thm
+def 8655:8674 <> frozen_cohort_ledger
+R8678:8681 Corelib.Init.Datatypes <> list ind
+R8683:8692 ledger_model <> ledger_row rec
+R8699:8699 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8725:8726 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8756:8760 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8805:8805 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8700:8724 route_score_rt_l_cohort <> frozen_cohort_row_pending def
+R8727:8755 route_score_rt_l_cohort <> frozen_cohort_row_admitted_ok def
+R8761:8766 ledger_model <> Mk_row constr
+R8775:8780 ledger_model <> Rv_1_2 constr
+R8784:8785 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8787:8796 ledger_model <> Av_pending constr
+prf 8816:8845 <> frozen_cohort_ledger_all_valid
+R8892:8894 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8851:8857 Stdlib.Lists.List <> forallb def
+R8872:8891 route_score_rt_l_cohort <> frozen_cohort_ledger def
+R8859:8870 route_score_rt_l_cohort <> valid_cohort def
+R8895:8898 Corelib.Init.Datatypes <> true constr
+R9084:9113 route_score_rt_l_cohort <> frozen_cohort_ledger_all_valid thm

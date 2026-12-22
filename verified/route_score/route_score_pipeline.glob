@@ -1,0 +1,1037 @@
+DIGEST 6e322de72da59cf70aab67e1f6fc1f2c
+Froute_score_pipeline
+R2862:2865 Stdlib.Lists.List <> <> lib
+R2867:2870 Stdlib.Bool.Bool <> <> lib
+R2872:2876 Stdlib.Arith.Arith <> <> lib
+R2886:2898 Stdlib.Lists.List ListNotations <> mod
+ind 3241:3244 <> step
+constr 3257:3265 <> Step_plan
+constr 3276:3287 <> Step_cluster
+constr 3298:3313 <> Step_render_gaps
+constr 3324:3332 <> Step_emit
+constr 3343:3353 <> Step_ingest
+R3269:3272 route_score_pipeline <> step:1 ind
+R3291:3294 route_score_pipeline <> step:1 ind
+R3317:3320 route_score_pipeline <> step:1 ind
+R3336:3339 route_score_pipeline <> step:1 ind
+R3357:3360 route_score_pipeline <> step:1 ind
+scheme 3241:3244 <> step_rect
+scheme 3241:3244 <> step_ind
+scheme 3241:3244 <> step_rec
+scheme 3241:3244 <> step_sind
+def 3375:3389 <> canonical_steps
+R3393:3396 Corelib.Init.Datatypes <> list ind
+R3398:3401 route_score_pipeline <> step ind
+R3408:3408 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3418:3419 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3432:3433 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3450:3451 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3461:3462 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3474:3474 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R3409:3417 route_score_pipeline <> Step_plan constr
+R3420:3431 route_score_pipeline <> Step_cluster constr
+R3434:3449 route_score_pipeline <> Step_render_gaps constr
+R3452:3460 route_score_pipeline <> Step_emit constr
+R3463:3473 route_score_pipeline <> Step_ingest constr
+def 3489:3496 <> step_eqb
+R3505:3508 route_score_pipeline <> step ind
+binder 3499:3499 <> x:3
+binder 3501:3501 <> y:4
+R3513:3516 Corelib.Init.Datatypes <> bool ind
+R3532:3532 route_score_pipeline <> y:4 var
+R3529:3529 route_score_pipeline <> x:3 var
+R3543:3551 route_score_pipeline <> Step_plan constr
+R3554:3562 route_score_pipeline <> Step_plan constr
+R3567:3570 Corelib.Init.Datatypes <> true constr
+R3576:3587 route_score_pipeline <> Step_cluster constr
+R3590:3601 route_score_pipeline <> Step_cluster constr
+R3606:3609 Corelib.Init.Datatypes <> true constr
+R3615:3630 route_score_pipeline <> Step_render_gaps constr
+R3633:3648 route_score_pipeline <> Step_render_gaps constr
+R3653:3656 Corelib.Init.Datatypes <> true constr
+R3662:3670 route_score_pipeline <> Step_emit constr
+R3673:3681 route_score_pipeline <> Step_emit constr
+R3686:3689 Corelib.Init.Datatypes <> true constr
+R3695:3705 route_score_pipeline <> Step_ingest constr
+R3708:3718 route_score_pipeline <> Step_ingest constr
+R3723:3726 Corelib.Init.Datatypes <> true constr
+R3740:3744 Corelib.Init.Datatypes <> false constr
+prf 3827:3839 <> step_eqb_true
+R3856:3859 route_score_pipeline <> step ind
+binder 3850:3850 <> x:7
+binder 3852:3852 <> y:8
+R3881:3884 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3874:3876 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3862:3869 route_score_pipeline <> step_eqb def
+R3871:3871 route_score_pipeline <> x:7 var
+R3873:3873 route_score_pipeline <> y:8 var
+R3877:3880 Corelib.Init.Datatypes <> true constr
+R3886:3888 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3885:3885 route_score_pipeline <> x:7 var
+R3889:3889 route_score_pipeline <> y:8 var
+R4064:4076 route_score_pipeline <> step_eqb_true thm
+def 4346:4351 <> mem_by
+binder 4354:4354 <> A:9
+R4371:4374 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4370:4370 route_score_pipeline <> A:9 var
+R4376:4379 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4375:4375 route_score_pipeline <> A:9 var
+R4380:4383 Corelib.Init.Datatypes <> bool ind
+binder 4364:4366 <> eqb:10
+R4391:4391 route_score_pipeline <> A:9 var
+binder 4387:4387 <> x:11
+R4416:4419 Corelib.Init.Datatypes <> list ind
+R4421:4421 route_score_pipeline <> A:9 var
+binder 4411:4412 <> xs:12
+R4438:4441 Corelib.Init.Datatypes <> bool ind
+R4454:4455 route_score_pipeline <> xs:12 var
+R4466:4467 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R4472:4476 Corelib.Init.Datatypes <> false constr
+R4483:4486 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R4493:4495 Corelib.Init.Datatypes <> orb def
+R4508:4513 route_score_pipeline <> mem_by:13 def
+R4521:4521 route_score_pipeline <> x:11 var
+R4517:4519 route_score_pipeline <> eqb:10 var
+R4515:4515 route_score_pipeline <> A:9 var
+R4498:4500 route_score_pipeline <> eqb:10 var
+R4502:4502 route_score_pipeline <> x:11 var
+def 4546:4553 <> mem_step
+R4560:4563 route_score_pipeline <> step ind
+binder 4556:4556 <> x:15
+R4572:4575 Corelib.Init.Datatypes <> list ind
+R4577:4580 route_score_pipeline <> step ind
+binder 4567:4568 <> xs:16
+R4585:4588 Corelib.Init.Datatypes <> bool ind
+R4595:4600 route_score_pipeline <> mem_by def
+R4602:4605 route_score_pipeline <> step ind
+R4607:4614 route_score_pipeline <> step_eqb def
+R4616:4616 route_score_pipeline <> x:15 var
+R4618:4619 route_score_pipeline <> xs:16 var
+prf 4689:4702 <> andb_true_both
+R4719:4722 Corelib.Init.Datatypes <> bool ind
+binder 4713:4713 <> a:17
+binder 4715:4715 <> b:18
+R4742:4745 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4735:4737 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4727:4730 Corelib.Init.Datatypes <> andb def
+R4734:4734 route_score_pipeline <> b:18 var
+R4732:4732 route_score_pipeline <> a:17 var
+R4738:4741 Corelib.Init.Datatypes <> true constr
+R4754:4757 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4747:4749 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4746:4746 route_score_pipeline <> a:17 var
+R4750:4753 Corelib.Init.Datatypes <> true constr
+R4759:4761 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4758:4758 route_score_pipeline <> b:18 var
+R4762:4765 Corelib.Init.Datatypes <> true constr
+R4959:4972 route_score_pipeline <> andb_true_both thm
+prf 5042:5052 <> mem_by_cons
+binder 5064:5064 <> A:19
+R5081:5084 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5080:5080 route_score_pipeline <> A:19 var
+R5086:5089 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5085:5085 route_score_pipeline <> A:19 var
+R5090:5093 Corelib.Init.Datatypes <> bool ind
+binder 5074:5076 <> eqb:20
+R5130:5130 route_score_pipeline <> A:19 var
+binder 5124:5124 <> x:21
+binder 5126:5126 <> y:22
+R5139:5142 Corelib.Init.Datatypes <> list ind
+R5144:5144 route_score_pipeline <> A:19 var
+binder 5134:5135 <> ys:23
+R5181:5186 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5174:5176 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5150:5155 route_score_pipeline <> mem_by def
+R5157:5157 route_score_pipeline <> A:19 var
+R5159:5161 route_score_pipeline <> eqb:20 var
+R5163:5163 route_score_pipeline <> x:21 var
+R5167:5170 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5166:5166 route_score_pipeline <> y:22 var
+R5171:5172 route_score_pipeline <> ys:23 var
+R5177:5180 Corelib.Init.Datatypes <> true constr
+R5201:5204 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R5194:5196 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5187:5189 route_score_pipeline <> eqb:20 var
+R5193:5193 route_score_pipeline <> y:22 var
+R5191:5191 route_score_pipeline <> x:21 var
+R5197:5200 Corelib.Init.Datatypes <> true constr
+R5222:5224 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5205:5210 route_score_pipeline <> mem_by def
+R5212:5212 route_score_pipeline <> A:19 var
+R5214:5216 route_score_pipeline <> eqb:20 var
+R5218:5218 route_score_pipeline <> x:21 var
+R5220:5221 route_score_pipeline <> ys:23 var
+R5225:5228 Corelib.Init.Datatypes <> true constr
+R5416:5426 route_score_pipeline <> mem_by_cons thm
+prf 5506:5525 <> mem_by_firstn_subset
+binder 5537:5537 <> A:24
+R5554:5557 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5553:5553 route_score_pipeline <> A:24 var
+R5559:5562 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5558:5558 route_score_pipeline <> A:24 var
+R5563:5566 Corelib.Init.Datatypes <> bool ind
+binder 5547:5549 <> eqb:25
+R5610:5612 Corelib.Init.Datatypes <> nat ind
+binder 5606:5606 <> n:26
+R5620:5620 route_score_pipeline <> A:24 var
+binder 5616:5616 <> x:27
+R5628:5631 Corelib.Init.Datatypes <> list ind
+R5633:5633 route_score_pipeline <> A:24 var
+binder 5624:5624 <> l:28
+R5673:5676 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5666:5668 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5639:5644 route_score_pipeline <> mem_by def
+R5646:5646 route_score_pipeline <> A:24 var
+R5648:5650 route_score_pipeline <> eqb:25 var
+R5652:5652 route_score_pipeline <> x:27 var
+R5655:5660 Corelib.Lists.ListDef <> firstn def
+R5664:5664 route_score_pipeline <> l:28 var
+R5662:5662 route_score_pipeline <> n:26 var
+R5669:5672 Corelib.Init.Datatypes <> true constr
+R5693:5695 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5677:5682 route_score_pipeline <> mem_by def
+R5684:5684 route_score_pipeline <> A:24 var
+R5686:5688 route_score_pipeline <> eqb:25 var
+R5690:5690 route_score_pipeline <> x:27 var
+R5692:5692 route_score_pipeline <> l:28 var
+R5696:5699 Corelib.Init.Datatypes <> true constr
+R6142:6161 route_score_pipeline <> mem_by_firstn_subset thm
+ind 6583:6594 <> plan_verdict
+constr 6607:6619 <> Verdict_quiet
+constr 6638:6648 <> Verdict_due
+constr 6667:6681 <> Verdict_blocked
+R6623:6634 route_score_pipeline <> plan_verdict:29 ind
+R6652:6663 route_score_pipeline <> plan_verdict:29 ind
+R6685:6696 route_score_pipeline <> plan_verdict:29 ind
+scheme 6583:6594 <> plan_verdict_rect
+scheme 6583:6594 <> plan_verdict_ind
+scheme 6583:6594 <> plan_verdict_rec
+scheme 6583:6594 <> plan_verdict_sind
+ind 6810:6819 <> gap_totals
+constr 6832:6840 <> Gaps_zero
+constr 6857:6869 <> Gaps_positive
+R6844:6853 route_score_pipeline <> gap_totals:31 ind
+R6873:6882 route_score_pipeline <> gap_totals:31 ind
+scheme 6810:6819 <> gap_totals_rect
+scheme 6810:6819 <> gap_totals_ind
+scheme 6810:6819 <> gap_totals_rec
+scheme 6810:6819 <> gap_totals_sind
+ind 6959:6967 <> stop_mode
+constr 6980:6988 <> Stop_data
+constr 7004:7013 <> Stop_human
+R6992:7000 route_score_pipeline <> stop_mode:33 ind
+R7017:7025 route_score_pipeline <> stop_mode:33 ind
+scheme 6959:6967 <> stop_mode_rect
+scheme 6959:6967 <> stop_mode_ind
+scheme 6959:6967 <> stop_mode_rec
+scheme 6959:6967 <> stop_mode_sind
+ind 7304:7317 <> backfill_state
+constr 7330:7344 <> Backfill_absent
+constr 7365:7380 <> Backfill_present
+R7348:7361 route_score_pipeline <> backfill_state:35 ind
+R7384:7397 route_score_pipeline <> backfill_state:35 ind
+scheme 7304:7317 <> backfill_state_rect
+scheme 7304:7317 <> backfill_state_ind
+scheme 7304:7317 <> backfill_state_rec
+scheme 7304:7317 <> backfill_state_sind
+ind 7411:7415 <> phase
+constr 7428:7435 <> Ph_entry
+constr 7447:7459 <> Ph_after_plan
+constr 7487:7502 <> Ph_after_cluster
+constr 7528:7542 <> Ph_after_render
+constr 7554:7566 <> Ph_after_emit
+constr 7609:7623 <> Ph_after_ingest
+R7439:7443 route_score_pipeline <> phase:37 ind
+R7475:7478 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7463:7474 route_score_pipeline <> plan_verdict ind
+R7479:7483 route_score_pipeline <> phase:37 ind
+R7516:7519 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7506:7515 route_score_pipeline <> gap_totals ind
+R7520:7524 route_score_pipeline <> phase:37 ind
+R7546:7550 route_score_pipeline <> phase:37 ind
+R7579:7582 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7570:7578 route_score_pipeline <> stop_mode ind
+R7597:7600 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7583:7596 route_score_pipeline <> backfill_state ind
+R7601:7605 route_score_pipeline <> phase:37 ind
+R7627:7631 route_score_pipeline <> phase:37 ind
+scheme 7411:7415 <> phase_rect
+scheme 7411:7415 <> phase_ind
+scheme 7411:7415 <> phase_rec
+scheme 7411:7415 <> phase_sind
+def 7754:7768 <> advance_cluster
+R7775:7786 route_score_pipeline <> plan_verdict ind
+binder 7771:7771 <> v:39
+R7794:7803 route_score_pipeline <> gap_totals ind
+binder 7790:7790 <> g:40
+R7810:7815 Corelib.Init.Datatypes <> option ind
+R7822:7824 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R7818:7821 route_score_pipeline <> step ind
+R7825:7829 route_score_pipeline <> phase ind
+R7843:7843 route_score_pipeline <> v:39 var
+R7854:7864 route_score_pipeline <> Verdict_due constr
+R7869:7872 Corelib.Init.Datatypes <> Some constr
+R7874:7874 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R7887:7888 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R7907:7907 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R7875:7886 route_score_pipeline <> Step_cluster constr
+R7889:7904 route_score_pipeline <> Ph_after_cluster constr
+R7906:7906 route_score_pipeline <> g:40 var
+R7913:7925 route_score_pipeline <> Verdict_quiet constr
+R7930:7933 Corelib.Init.Datatypes <> None constr
+R7939:7953 route_score_pipeline <> Verdict_blocked constr
+R7958:7961 Corelib.Init.Datatypes <> None constr
+def 8065:8078 <> advance_render
+R8085:8094 route_score_pipeline <> gap_totals ind
+binder 8081:8081 <> g:42
+R8099:8104 Corelib.Init.Datatypes <> option ind
+R8111:8113 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R8107:8110 route_score_pipeline <> step ind
+R8114:8118 route_score_pipeline <> phase ind
+R8132:8132 route_score_pipeline <> g:42 var
+R8143:8155 route_score_pipeline <> Gaps_positive constr
+R8160:8163 Corelib.Init.Datatypes <> Some constr
+R8165:8165 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8182:8183 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8199:8199 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8166:8181 route_score_pipeline <> Step_render_gaps constr
+R8184:8198 route_score_pipeline <> Ph_after_render constr
+R8205:8213 route_score_pipeline <> Gaps_zero constr
+R8218:8221 Corelib.Init.Datatypes <> None constr
+def 8427:8440 <> advance_ingest
+R8447:8455 route_score_pipeline <> stop_mode ind
+binder 8443:8443 <> s:44
+R8463:8476 route_score_pipeline <> backfill_state ind
+binder 8459:8459 <> b:45
+R8483:8488 Corelib.Init.Datatypes <> option ind
+R8495:8497 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R8491:8494 route_score_pipeline <> step ind
+R8498:8502 route_score_pipeline <> phase ind
+R8516:8516 route_score_pipeline <> s:44 var
+R8527:8535 route_score_pipeline <> Stop_data constr
+R8540:8543 Corelib.Init.Datatypes <> None constr
+R8549:8558 route_score_pipeline <> Stop_human constr
+R8575:8575 route_score_pipeline <> b:45 var
+R8590:8604 route_score_pipeline <> Backfill_absent constr
+R8609:8612 Corelib.Init.Datatypes <> None constr
+R8622:8637 route_score_pipeline <> Backfill_present constr
+R8642:8645 Corelib.Init.Datatypes <> Some constr
+R8647:8647 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8659:8660 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8676:8676 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8648:8658 route_score_pipeline <> Step_ingest constr
+R8661:8675 route_score_pipeline <> Ph_after_ingest constr
+def 8961:8967 <> advance
+R8974:8978 route_score_pipeline <> phase ind
+binder 8970:8970 <> p:48
+R8986:8997 route_score_pipeline <> plan_verdict ind
+binder 8982:8982 <> v:49
+R9005:9014 route_score_pipeline <> gap_totals ind
+binder 9001:9001 <> g:50
+R9041:9049 route_score_pipeline <> stop_mode ind
+binder 9037:9037 <> s:51
+R9057:9070 route_score_pipeline <> backfill_state ind
+binder 9053:9053 <> b:52
+R9077:9082 Corelib.Init.Datatypes <> option ind
+R9089:9091 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9085:9088 route_score_pipeline <> step ind
+R9092:9096 route_score_pipeline <> phase ind
+R9110:9110 route_score_pipeline <> p:48 var
+R9121:9128 route_score_pipeline <> Ph_entry constr
+R9133:9136 Corelib.Init.Datatypes <> Some constr
+R9138:9138 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9148:9149 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9165:9165 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9139:9147 route_score_pipeline <> Step_plan constr
+R9150:9162 route_score_pipeline <> Ph_after_plan constr
+R9164:9164 route_score_pipeline <> v:49 var
+R9171:9183 route_score_pipeline <> Ph_after_plan constr
+R9191:9205 route_score_pipeline <> advance_cluster def
+R9210:9210 route_score_pipeline <> g:50 var
+R9216:9231 route_score_pipeline <> Ph_after_cluster constr
+R9239:9252 route_score_pipeline <> advance_render def
+R9261:9275 route_score_pipeline <> Ph_after_render constr
+R9280:9283 Corelib.Init.Datatypes <> Some constr
+R9285:9285 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9295:9296 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9314:9314 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9286:9294 route_score_pipeline <> Step_emit constr
+R9297:9309 route_score_pipeline <> Ph_after_emit constr
+R9311:9311 route_score_pipeline <> s:51 var
+R9313:9313 route_score_pipeline <> b:52 var
+R9320:9332 route_score_pipeline <> Ph_after_emit constr
+R9343:9356 route_score_pipeline <> advance_ingest def
+R9368:9382 route_score_pipeline <> Ph_after_ingest constr
+R9387:9390 Corelib.Init.Datatypes <> None constr
+def 9567:9572 <> pos_of
+R9579:9583 route_score_pipeline <> phase ind
+binder 9575:9575 <> p:54
+R9588:9590 Corelib.Init.Datatypes <> nat ind
+R9603:9603 route_score_pipeline <> p:54 var
+R9614:9621 route_score_pipeline <> Ph_entry constr
+R9632:9644 route_score_pipeline <> Ph_after_plan constr
+R9657:9672 route_score_pipeline <> Ph_after_cluster constr
+R9685:9699 route_score_pipeline <> Ph_after_render constr
+R9710:9722 route_score_pipeline <> Ph_after_emit constr
+R9737:9751 route_score_pipeline <> Ph_after_ingest constr
+def 10103:10111 <> run_trace
+R10121:10123 Corelib.Init.Datatypes <> nat ind
+binder 10114:10117 <> fuel:56
+R10131:10135 route_score_pipeline <> phase ind
+binder 10127:10127 <> p:57
+R10143:10154 route_score_pipeline <> plan_verdict ind
+binder 10139:10139 <> v:58
+R10181:10190 route_score_pipeline <> gap_totals ind
+binder 10177:10177 <> g:59
+R10198:10206 route_score_pipeline <> stop_mode ind
+binder 10194:10194 <> s:60
+R10233:10246 route_score_pipeline <> backfill_state ind
+binder 10229:10229 <> b:61
+R10265:10268 Corelib.Init.Datatypes <> list ind
+R10270:10273 route_score_pipeline <> step ind
+R10286:10289 route_score_pipeline <> fuel:56 var
+R10300:10300 Corelib.Init.Datatypes <> O constr
+R10305:10306 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R10312:10312 Corelib.Init.Datatypes <> S constr
+R10331:10337 route_score_pipeline <> advance def
+R10339:10339 route_score_pipeline <> p:57 var
+R10341:10341 route_score_pipeline <> v:58 var
+R10343:10343 route_score_pipeline <> g:59 var
+R10345:10345 route_score_pipeline <> s:60 var
+R10347:10347 route_score_pipeline <> b:61 var
+R10362:10365 Corelib.Init.Datatypes <> None constr
+R10370:10371 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R10381:10384 Corelib.Init.Datatypes <> Some constr
+R10386:10386 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10389:10390 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10397:10397 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10404:10407 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R10408:10416 route_score_pipeline <> run_trace:62 def
+R10433:10433 route_score_pipeline <> b:61 var
+R10431:10431 route_score_pipeline <> s:60 var
+R10429:10429 route_score_pipeline <> g:59 var
+R10427:10427 route_score_pipeline <> v:58 var
+def 10554:10567 <> run_face_steps
+R10574:10585 route_score_pipeline <> plan_verdict ind
+binder 10570:10570 <> v:64
+R10593:10602 route_score_pipeline <> gap_totals ind
+binder 10589:10589 <> g:65
+R10636:10644 route_score_pipeline <> stop_mode ind
+binder 10632:10632 <> s:66
+R10652:10665 route_score_pipeline <> backfill_state ind
+binder 10648:10648 <> b:67
+R10670:10673 Corelib.Init.Datatypes <> list ind
+R10675:10678 route_score_pipeline <> step ind
+R10685:10693 route_score_pipeline <> run_trace def
+R10697:10704 route_score_pipeline <> Ph_entry constr
+R10706:10706 route_score_pipeline <> v:64 var
+R10708:10708 route_score_pipeline <> g:65 var
+R10710:10710 route_score_pipeline <> s:66 var
+R10712:10712 route_score_pipeline <> b:67 var
+ind 11512:11521 <> face_token
+constr 11534:11555 <> Tk_tool_scheduler_lite
+constr 11572:11590 <> Tk_tool_gap_cluster
+constr 11607:11627 <> Tk_tool_pipeline_lite
+constr 11644:11666 <> Tk_tool_row_render_emit
+constr 11683:11707 <> Tk_tool_row_render_ingest
+constr 11724:11754 <> Tk_clf_row_render_emit_tenpoint
+constr 11771:11803 <> Tk_clf_row_render_ingest_tenpoint
+constr 11820:11850 <> Tk_clf_taxonomy_row_integration
+constr 11867:11883 <> Tk_clf_apply_pass
+constr 11900:11931 <> Tk_clf_auto_round_commit_approve
+R11559:11568 route_score_pipeline <> face_token:68 ind
+R11594:11603 route_score_pipeline <> face_token:68 ind
+R11631:11640 route_score_pipeline <> face_token:68 ind
+R11670:11679 route_score_pipeline <> face_token:68 ind
+R11711:11720 route_score_pipeline <> face_token:68 ind
+R11758:11767 route_score_pipeline <> face_token:68 ind
+R11807:11816 route_score_pipeline <> face_token:68 ind
+R11854:11863 route_score_pipeline <> face_token:68 ind
+R11887:11896 route_score_pipeline <> face_token:68 ind
+R11935:11944 route_score_pipeline <> face_token:68 ind
+scheme 11512:11521 <> face_token_rect
+scheme 11512:11521 <> face_token_ind
+scheme 11512:11521 <> face_token_rec
+scheme 11512:11521 <> face_token_sind
+def 11959:11973 <> composed_tokens
+R11977:11980 Corelib.Init.Datatypes <> list ind
+R11982:11991 route_score_pipeline <> face_token ind
+R11998:11998 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12021:12022 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12042:12043 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12065:12069 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12093:12094 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12120:12120 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11999:12020 route_score_pipeline <> Tk_tool_scheduler_lite constr
+R12023:12041 route_score_pipeline <> Tk_tool_gap_cluster constr
+R12044:12064 route_score_pipeline <> Tk_tool_pipeline_lite constr
+R12070:12092 route_score_pipeline <> Tk_tool_row_render_emit constr
+R12095:12119 route_score_pipeline <> Tk_tool_row_render_ingest constr
+def 12135:12151 <> code_layer_tokens
+R12155:12158 Corelib.Init.Datatypes <> list ind
+R12160:12169 route_score_pipeline <> face_token ind
+R12176:12176 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12208:12209 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12243:12247 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12279:12280 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12298:12302 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12335:12335 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12177:12207 route_score_pipeline <> Tk_clf_row_render_emit_tenpoint constr
+R12210:12242 route_score_pipeline <> Tk_clf_row_render_ingest_tenpoint constr
+R12248:12278 route_score_pipeline <> Tk_clf_taxonomy_row_integration constr
+R12281:12297 route_score_pipeline <> Tk_clf_apply_pass constr
+R12303:12334 route_score_pipeline <> Tk_clf_auto_round_commit_approve constr
+def 12350:12358 <> token_eqb
+R12367:12376 route_score_pipeline <> face_token ind
+binder 12361:12361 <> x:70
+binder 12363:12363 <> y:71
+R12381:12384 Corelib.Init.Datatypes <> bool ind
+R12400:12400 route_score_pipeline <> y:71 var
+R12397:12397 route_score_pipeline <> x:70 var
+R12411:12432 route_score_pipeline <> Tk_tool_scheduler_lite constr
+R12435:12456 route_score_pipeline <> Tk_tool_scheduler_lite constr
+R12461:12464 Corelib.Init.Datatypes <> true constr
+R12470:12488 route_score_pipeline <> Tk_tool_gap_cluster constr
+R12491:12509 route_score_pipeline <> Tk_tool_gap_cluster constr
+R12514:12517 Corelib.Init.Datatypes <> true constr
+R12523:12543 route_score_pipeline <> Tk_tool_pipeline_lite constr
+R12546:12566 route_score_pipeline <> Tk_tool_pipeline_lite constr
+R12571:12574 Corelib.Init.Datatypes <> true constr
+R12580:12602 route_score_pipeline <> Tk_tool_row_render_emit constr
+R12605:12627 route_score_pipeline <> Tk_tool_row_render_emit constr
+R12632:12635 Corelib.Init.Datatypes <> true constr
+R12641:12665 route_score_pipeline <> Tk_tool_row_render_ingest constr
+R12668:12692 route_score_pipeline <> Tk_tool_row_render_ingest constr
+R12697:12700 Corelib.Init.Datatypes <> true constr
+R12706:12736 route_score_pipeline <> Tk_clf_row_render_emit_tenpoint constr
+R12739:12769 route_score_pipeline <> Tk_clf_row_render_emit_tenpoint constr
+R12774:12777 Corelib.Init.Datatypes <> true constr
+R12783:12815 route_score_pipeline <> Tk_clf_row_render_ingest_tenpoint constr
+R12822:12854 route_score_pipeline <> Tk_clf_row_render_ingest_tenpoint constr
+R12859:12862 Corelib.Init.Datatypes <> true constr
+R12868:12898 route_score_pipeline <> Tk_clf_taxonomy_row_integration constr
+R12905:12935 route_score_pipeline <> Tk_clf_taxonomy_row_integration constr
+R12940:12943 Corelib.Init.Datatypes <> true constr
+R12949:12965 route_score_pipeline <> Tk_clf_apply_pass constr
+R12968:12984 route_score_pipeline <> Tk_clf_apply_pass constr
+R12989:12992 Corelib.Init.Datatypes <> true constr
+R12998:13029 route_score_pipeline <> Tk_clf_auto_round_commit_approve constr
+R13036:13067 route_score_pipeline <> Tk_clf_auto_round_commit_approve constr
+R13072:13075 Corelib.Init.Datatypes <> true constr
+R13089:13093 Corelib.Init.Datatypes <> false constr
+def 13114:13122 <> mem_token
+R13129:13138 route_score_pipeline <> face_token ind
+binder 13125:13125 <> x:74
+R13147:13150 Corelib.Init.Datatypes <> list ind
+R13152:13161 route_score_pipeline <> face_token ind
+binder 13142:13143 <> xs:75
+R13166:13169 Corelib.Init.Datatypes <> bool ind
+R13176:13181 route_score_pipeline <> mem_by def
+R13183:13192 route_score_pipeline <> face_token ind
+R13194:13202 route_score_pipeline <> token_eqb def
+R13204:13204 route_score_pipeline <> x:74 var
+R13206:13207 route_score_pipeline <> xs:75 var
+def 13222:13233 <> tool_of_step
+R13241:13244 route_score_pipeline <> step ind
+binder 13236:13237 <> st:76
+R13249:13258 route_score_pipeline <> face_token ind
+R13271:13272 route_score_pipeline <> st:76 var
+R13283:13291 route_score_pipeline <> Step_plan constr
+R13296:13317 route_score_pipeline <> Tk_tool_scheduler_lite constr
+R13323:13334 route_score_pipeline <> Step_cluster constr
+R13339:13357 route_score_pipeline <> Tk_tool_gap_cluster constr
+R13363:13378 route_score_pipeline <> Step_render_gaps constr
+R13383:13403 route_score_pipeline <> Tk_tool_pipeline_lite constr
+R13409:13417 route_score_pipeline <> Step_emit constr
+R13422:13444 route_score_pipeline <> Tk_tool_row_render_emit constr
+R13450:13460 route_score_pipeline <> Step_ingest constr
+R13465:13489 route_score_pipeline <> Tk_tool_row_render_ingest constr
+prf 13653:13667 <> tokens_disjoint
+R13682:13691 route_score_pipeline <> face_token ind
+binder 13678:13678 <> x:78
+R13730:13735 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13723:13725 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13696:13704 route_score_pipeline <> mem_token def
+R13706:13706 route_score_pipeline <> x:78 var
+R13708:13722 route_score_pipeline <> composed_tokens def
+R13726:13729 Corelib.Init.Datatypes <> true constr
+R13765:13767 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13736:13744 route_score_pipeline <> mem_token def
+R13746:13746 route_score_pipeline <> x:78 var
+R13748:13764 route_score_pipeline <> code_layer_tokens def
+R13768:13772 Corelib.Init.Datatypes <> false constr
+R13940:13954 route_score_pipeline <> tokens_disjoint thm
+def 14139:14150 <> is_prefix_of
+R14164:14167 Corelib.Init.Datatypes <> list ind
+R14169:14172 route_score_pipeline <> step ind
+binder 14153:14154 <> ts:79
+binder 14156:14160 <> canon:80
+R14189:14192 Corelib.Init.Datatypes <> bool ind
+R14205:14206 route_score_pipeline <> ts:79 var
+R14217:14218 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14223:14226 Corelib.Init.Datatypes <> true constr
+R14233:14236 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14255:14259 route_score_pipeline <> canon:80 var
+R14274:14275 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14280:14284 Corelib.Init.Datatypes <> false constr
+R14295:14298 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14305:14308 Corelib.Init.Datatypes <> andb def
+R14326:14337 route_score_pipeline <> is_prefix_of:81 def
+R14311:14318 route_score_pipeline <> step_eqb def
+prf 14442:14457 <> length_canonical
+R14483:14485 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14461:14466 Corelib.Init.Datatypes <> length def
+R14468:14482 route_score_pipeline <> canonical_steps def
+R14585:14600 route_score_pipeline <> length_canonical thm
+prf 14699:14711 <> firstn_ge_all
+R14727:14730 Corelib.Init.Datatypes <> list ind
+R14732:14735 route_score_pipeline <> step ind
+binder 14723:14723 <> l:84
+R14743:14745 Corelib.Init.Datatypes <> nat ind
+binder 14739:14739 <> n:85
+R14770:14773 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14760:14763 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R14752:14757 Corelib.Init.Datatypes <> length def
+R14759:14759 route_score_pipeline <> l:84 var
+R14764:14764 route_score_pipeline <> n:85 var
+R14784:14786 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14774:14779 Corelib.Lists.ListDef <> firstn def
+R14783:14783 route_score_pipeline <> l:84 var
+R14781:14781 route_score_pipeline <> n:85 var
+R14787:14787 route_score_pipeline <> l:84 var
+R14953:14958 Corelib.Init.Peano <> le_S_n thm
+R15089:15101 route_score_pipeline <> firstn_ge_all thm
+prf 15174:15194 <> prefix_firstn_extract
+R15217:15220 Corelib.Init.Datatypes <> list ind
+R15222:15225 route_score_pipeline <> step ind
+binder 15206:15207 <> ts:86
+binder 15209:15213 <> canon:87
+R15259:15262 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15252:15254 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15231:15242 route_score_pipeline <> is_prefix_of def
+R15244:15245 route_score_pipeline <> ts:86 var
+R15247:15251 route_score_pipeline <> canon:87 var
+R15255:15258 Corelib.Init.Datatypes <> true constr
+R15263:15269 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R15277:15278 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R15274:15276 Corelib.Init.Datatypes <> nat ind
+binder 15270:15270 <> n:88
+R15281:15283 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15279:15280 route_score_pipeline <> ts:86 var
+R15284:15289 Corelib.Lists.ListDef <> firstn def
+R15293:15297 route_score_pipeline <> canon:87 var
+R15291:15291 route_score_pipeline <> n:88 var
+R15471:15484 route_score_pipeline <> andb_true_both thm
+R15537:15549 route_score_pipeline <> step_eqb_true thm
+R15632:15632 Corelib.Init.Datatypes <> S constr
+R15734:15754 route_score_pipeline <> prefix_firstn_extract thm
+prf 16515:16533 <> run_trace_prefix_at
+binder 16544:16547 <> fuel:89
+binder 16549:16549 <> p:90
+binder 16551:16551 <> v:91
+binder 16553:16553 <> g:92
+binder 16555:16555 <> s:93
+binder 16557:16557 <> b:94
+R16651:16653 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16562:16573 route_score_pipeline <> is_prefix_of def
+R16576:16584 route_score_pipeline <> run_trace def
+R16586:16589 route_score_pipeline <> fuel:89 var
+R16591:16591 route_score_pipeline <> p:90 var
+R16593:16593 route_score_pipeline <> v:91 var
+R16595:16595 route_score_pipeline <> g:92 var
+R16597:16597 route_score_pipeline <> s:93 var
+R16599:16599 route_score_pipeline <> b:94 var
+R16618:16622 Corelib.Lists.ListDef <> skipn def
+R16635:16649 route_score_pipeline <> canonical_steps def
+R16625:16630 route_score_pipeline <> pos_of def
+R16632:16632 route_score_pipeline <> p:90 var
+R16654:16657 Corelib.Init.Datatypes <> true constr
+R16864:16876 route_score_pipeline <> Ph_after_plan constr
+R17038:17053 route_score_pipeline <> Ph_after_cluster constr
+R17259:17273 route_score_pipeline <> Ph_after_render constr
+R17376:17388 route_score_pipeline <> Ph_after_emit constr
+R17650:17664 route_score_pipeline <> Ph_after_ingest constr
+R17828:17846 route_score_pipeline <> run_trace_prefix_at thm
+prf 18247:18269 <> pipeline_prefix_no_skip
+binder 18280:18283 <> fuel:95
+binder 18285:18285 <> v:96
+binder 18287:18287 <> g:97
+binder 18289:18289 <> s:98
+binder 18291:18291 <> b:99
+R18358:18360 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18296:18307 route_score_pipeline <> is_prefix_of def
+R18310:18318 route_score_pipeline <> run_trace def
+R18320:18323 route_score_pipeline <> fuel:95 var
+R18325:18332 route_score_pipeline <> Ph_entry constr
+R18334:18334 route_score_pipeline <> v:96 var
+R18336:18336 route_score_pipeline <> g:97 var
+R18338:18338 route_score_pipeline <> s:98 var
+R18340:18340 route_score_pipeline <> b:99 var
+R18343:18357 route_score_pipeline <> canonical_steps def
+R18361:18364 Corelib.Init.Datatypes <> true constr
+R18406:18424 route_score_pipeline <> run_trace_prefix_at thm
+R18431:18438 route_score_pipeline <> Ph_entry constr
+R18526:18548 route_score_pipeline <> pipeline_prefix_no_skip thm
+prf 19105:19130 <> advance_render_never_stops
+binder 19141:19141 <> v:100
+binder 19143:19143 <> g:101
+binder 19145:19145 <> s:102
+binder 19147:19147 <> b:103
+R19183:19186 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R19152:19158 route_score_pipeline <> advance def
+R19160:19174 route_score_pipeline <> Ph_after_render constr
+R19176:19176 route_score_pipeline <> v:100 var
+R19178:19178 route_score_pipeline <> g:101 var
+R19180:19180 route_score_pipeline <> s:102 var
+R19182:19182 route_score_pipeline <> b:103 var
+R19187:19190 Corelib.Init.Datatypes <> None constr
+R19315:19340 route_score_pipeline <> advance_render_never_stops thm
+prf 19556:19576 <> run_length_classified
+binder 19587:19587 <> v:104
+binder 19589:19589 <> g:105
+binder 19591:19591 <> s:106
+binder 19593:19593 <> b:107
+R19633:19636 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R19629:19631 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19598:19603 Corelib.Init.Datatypes <> length def
+R19606:19619 route_score_pipeline <> run_face_steps def
+R19621:19621 route_score_pipeline <> v:104 var
+R19623:19623 route_score_pipeline <> g:105 var
+R19625:19625 route_score_pipeline <> s:106 var
+R19627:19627 route_score_pipeline <> b:107 var
+R19672:19677 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R19668:19670 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19637:19642 Corelib.Init.Datatypes <> length def
+R19645:19658 route_score_pipeline <> run_face_steps def
+R19660:19660 route_score_pipeline <> v:104 var
+R19662:19662 route_score_pipeline <> g:105 var
+R19664:19664 route_score_pipeline <> s:106 var
+R19666:19666 route_score_pipeline <> b:107 var
+R19713:19716 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R19709:19711 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19678:19683 Corelib.Init.Datatypes <> length def
+R19686:19699 route_score_pipeline <> run_face_steps def
+R19701:19701 route_score_pipeline <> v:104 var
+R19703:19703 route_score_pipeline <> g:105 var
+R19705:19705 route_score_pipeline <> s:106 var
+R19707:19707 route_score_pipeline <> b:107 var
+R19748:19750 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19717:19722 Corelib.Init.Datatypes <> length def
+R19725:19738 route_score_pipeline <> run_face_steps def
+R19740:19740 route_score_pipeline <> v:104 var
+R19742:19742 route_score_pipeline <> g:105 var
+R19744:19744 route_score_pipeline <> s:106 var
+R19746:19746 route_score_pipeline <> b:107 var
+R19786:19799 route_score_pipeline <> run_face_steps def
+R20154:20174 route_score_pipeline <> run_length_classified thm
+prf 20532:20550 <> run_length_no_three
+binder 20561:20561 <> v:108
+binder 20563:20563 <> g:109
+binder 20565:20565 <> s:110
+binder 20567:20567 <> b:111
+R20603:20606 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R20572:20577 Corelib.Init.Datatypes <> length def
+R20580:20593 route_score_pipeline <> run_face_steps def
+R20595:20595 route_score_pipeline <> v:108 var
+R20597:20597 route_score_pipeline <> g:109 var
+R20599:20599 route_score_pipeline <> s:110 var
+R20601:20601 route_score_pipeline <> b:111 var
+R20649:20669 route_score_pipeline <> run_length_classified thm
+R20932:20950 route_score_pipeline <> run_length_no_three thm
+prf 21303:21317 <> quiet_run_shape
+binder 21328:21328 <> g:112
+binder 21330:21330 <> s:113
+binder 21332:21332 <> b:114
+R21371:21373 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21337:21350 route_score_pipeline <> run_face_steps def
+R21352:21364 route_score_pipeline <> Verdict_quiet constr
+R21366:21366 route_score_pipeline <> g:112 var
+R21368:21368 route_score_pipeline <> s:113 var
+R21370:21370 route_score_pipeline <> b:114 var
+R21374:21374 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21384:21384 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21375:21383 route_score_pipeline <> Step_plan constr
+R21497:21511 route_score_pipeline <> quiet_run_shape thm
+prf 21592:21608 <> blocked_run_shape
+binder 21619:21619 <> g:115
+binder 21621:21621 <> s:116
+binder 21623:21623 <> b:117
+R21664:21666 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21628:21641 route_score_pipeline <> run_face_steps def
+R21643:21657 route_score_pipeline <> Verdict_blocked constr
+R21659:21659 route_score_pipeline <> g:115 var
+R21661:21661 route_score_pipeline <> s:116 var
+R21663:21663 route_score_pipeline <> b:117 var
+R21667:21667 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21677:21677 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21668:21676 route_score_pipeline <> Step_plan constr
+R21790:21806 route_score_pipeline <> blocked_run_shape thm
+prf 21892:21909 <> zero_gap_run_shape
+binder 21920:21920 <> s:118
+binder 21922:21922 <> b:119
+R21967:21969 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21927:21940 route_score_pipeline <> run_face_steps def
+R21942:21952 route_score_pipeline <> Verdict_due constr
+R21954:21962 route_score_pipeline <> Gaps_zero constr
+R21964:21964 route_score_pipeline <> s:118 var
+R21966:21966 route_score_pipeline <> b:119 var
+R21970:21970 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R21980:21981 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R21994:21994 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R21971:21979 route_score_pipeline <> Step_plan constr
+R21982:21993 route_score_pipeline <> Step_cluster constr
+R22105:22122 route_score_pipeline <> zero_gap_run_shape thm
+prf 22267:22280 <> full_run_shape
+binder 22291:22291 <> v:120
+binder 22293:22293 <> g:121
+binder 22295:22295 <> s:122
+binder 22297:22297 <> b:123
+R22317:22320 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22303:22305 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22302:22302 route_score_pipeline <> v:120 var
+R22306:22316 route_score_pipeline <> Verdict_due constr
+R22338:22341 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22322:22324 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22321:22321 route_score_pipeline <> g:121 var
+R22325:22337 route_score_pipeline <> Gaps_positive constr
+R22356:22361 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22343:22345 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22342:22342 route_score_pipeline <> s:122 var
+R22346:22355 route_score_pipeline <> Stop_human constr
+R22382:22387 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22363:22365 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22362:22362 route_score_pipeline <> b:123 var
+R22366:22381 route_score_pipeline <> Backfill_present constr
+R22410:22412 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22388:22401 route_score_pipeline <> run_face_steps def
+R22403:22403 route_score_pipeline <> v:120 var
+R22405:22405 route_score_pipeline <> g:121 var
+R22407:22407 route_score_pipeline <> s:122 var
+R22409:22409 route_score_pipeline <> b:123 var
+R22413:22427 route_score_pipeline <> canonical_steps def
+R22563:22576 route_score_pipeline <> full_run_shape thm
+prf 22888:22905 <> render_emit_atomic
+binder 22916:22916 <> v:124
+binder 22918:22918 <> g:125
+binder 22920:22920 <> s:126
+binder 22922:22922 <> b:127
+R22984:22989 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22977:22979 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22927:22934 route_score_pipeline <> mem_step def
+R22936:22951 route_score_pipeline <> Step_render_gaps constr
+R22954:22967 route_score_pipeline <> run_face_steps def
+R22969:22969 route_score_pipeline <> v:124 var
+R22971:22971 route_score_pipeline <> g:125 var
+R22973:22973 route_score_pipeline <> s:126 var
+R22975:22975 route_score_pipeline <> b:127 var
+R22980:22983 Corelib.Init.Datatypes <> true constr
+R23033:23035 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22990:22997 route_score_pipeline <> mem_step def
+R22999:23007 route_score_pipeline <> Step_emit constr
+R23010:23023 route_score_pipeline <> run_face_steps def
+R23025:23025 route_score_pipeline <> v:124 var
+R23027:23027 route_score_pipeline <> g:125 var
+R23029:23029 route_score_pipeline <> s:126 var
+R23031:23031 route_score_pipeline <> b:127 var
+R23036:23039 Corelib.Init.Datatypes <> true constr
+R23076:23089 route_score_pipeline <> run_face_steps def
+R23327:23344 route_score_pipeline <> render_emit_atomic thm
+prf 23806:23826 <> mem_ingest_firstn_ge5
+R23841:23843 Corelib.Init.Datatypes <> nat ind
+binder 23837:23837 <> n:128
+R23902:23905 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23895:23897 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23848:23855 route_score_pipeline <> mem_step def
+R23857:23867 route_score_pipeline <> Step_ingest constr
+R23870:23875 Corelib.Lists.ListDef <> firstn def
+R23879:23893 route_score_pipeline <> canonical_steps def
+R23877:23877 route_score_pipeline <> n:128 var
+R23898:23901 Corelib.Init.Datatypes <> true constr
+R23908:23911 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R23912:23912 route_score_pipeline <> n:128 var
+R24144:24149 Corelib.Init.Peano <> le_n_S thm
+R24158:24163 Corelib.Init.Peano <> le_n_S thm
+R24172:24177 Corelib.Init.Peano <> le_n_S thm
+R24186:24191 Corelib.Init.Peano <> le_n_S thm
+R24204:24209 Corelib.Init.Peano <> le_n_S thm
+R24218:24223 Corelib.Init.Peano <> le_0_n thm
+R24302:24322 route_score_pipeline <> mem_ingest_firstn_ge5 thm
+prf 24764:24785 <> gap_to_admission_chain
+binder 24796:24799 <> fuel:129
+binder 24801:24801 <> v:130
+binder 24803:24803 <> g:131
+binder 24805:24805 <> s:132
+binder 24807:24807 <> b:133
+R24873:24878 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24866:24868 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24812:24819 route_score_pipeline <> mem_step def
+R24821:24831 route_score_pipeline <> Step_ingest constr
+R24834:24842 route_score_pipeline <> run_trace def
+R24844:24847 route_score_pipeline <> fuel:129 var
+R24849:24856 route_score_pipeline <> Ph_entry constr
+R24858:24858 route_score_pipeline <> v:130 var
+R24860:24860 route_score_pipeline <> g:131 var
+R24862:24862 route_score_pipeline <> s:132 var
+R24864:24864 route_score_pipeline <> b:133 var
+R24869:24872 Corelib.Init.Datatypes <> true constr
+R24938:24943 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R24931:24933 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24879:24886 route_score_pipeline <> mem_step def
+R24888:24896 route_score_pipeline <> Step_plan constr
+R24899:24907 route_score_pipeline <> run_trace def
+R24909:24912 route_score_pipeline <> fuel:129 var
+R24914:24921 route_score_pipeline <> Ph_entry constr
+R24923:24923 route_score_pipeline <> v:130 var
+R24925:24925 route_score_pipeline <> g:131 var
+R24927:24927 route_score_pipeline <> s:132 var
+R24929:24929 route_score_pipeline <> b:133 var
+R24934:24937 Corelib.Init.Datatypes <> true constr
+R25006:25011 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R24999:25001 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24944:24951 route_score_pipeline <> mem_step def
+R24953:24964 route_score_pipeline <> Step_cluster constr
+R24967:24975 route_score_pipeline <> run_trace def
+R24977:24980 route_score_pipeline <> fuel:129 var
+R24982:24989 route_score_pipeline <> Ph_entry constr
+R24991:24991 route_score_pipeline <> v:130 var
+R24993:24993 route_score_pipeline <> g:131 var
+R24995:24995 route_score_pipeline <> s:132 var
+R24997:24997 route_score_pipeline <> b:133 var
+R25002:25005 Corelib.Init.Datatypes <> true constr
+R25071:25073 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25012:25019 route_score_pipeline <> mem_step def
+R25021:25036 route_score_pipeline <> Step_render_gaps constr
+R25039:25047 route_score_pipeline <> run_trace def
+R25049:25052 route_score_pipeline <> fuel:129 var
+R25054:25061 route_score_pipeline <> Ph_entry constr
+R25063:25063 route_score_pipeline <> v:130 var
+R25065:25065 route_score_pipeline <> g:131 var
+R25067:25067 route_score_pipeline <> s:132 var
+R25069:25069 route_score_pipeline <> b:133 var
+R25074:25077 Corelib.Init.Datatypes <> true constr
+R25127:25147 route_score_pipeline <> prefix_firstn_extract thm
+R25150:25158 route_score_pipeline <> run_trace def
+R25165:25172 route_score_pipeline <> Ph_entry constr
+R25195:25209 route_score_pipeline <> canonical_steps def
+R25212:25234 route_score_pipeline <> pipeline_prefix_no_skip thm
+R25296:25316 route_score_pipeline <> mem_ingest_firstn_ge5 thm
+R25367:25370 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R25345:25350 Corelib.Init.Datatypes <> length def
+R25352:25366 route_score_pipeline <> canonical_steps def
+R25395:25410 route_score_pipeline <> length_canonical thm
+R25437:25449 route_score_pipeline <> firstn_ge_all thm
+R25451:25465 route_score_pipeline <> canonical_steps def
+R25599:25620 route_score_pipeline <> gap_to_admission_chain thm
+prf 26255:26272 <> ingest_is_terminal
+binder 26283:26286 <> fuel:134
+binder 26288:26288 <> v:135
+binder 26290:26290 <> g:136
+binder 26292:26292 <> s:137
+binder 26294:26294 <> b:138
+R26360:26365 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R26353:26355 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26299:26306 route_score_pipeline <> mem_step def
+R26308:26318 route_score_pipeline <> Step_ingest constr
+R26321:26329 route_score_pipeline <> run_trace def
+R26331:26334 route_score_pipeline <> fuel:134 var
+R26336:26343 route_score_pipeline <> Ph_entry constr
+R26345:26345 route_score_pipeline <> v:135 var
+R26347:26347 route_score_pipeline <> g:136 var
+R26349:26349 route_score_pipeline <> s:137 var
+R26351:26351 route_score_pipeline <> b:138 var
+R26356:26359 Corelib.Init.Datatypes <> true constr
+R26415:26420 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R26397:26399 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26366:26374 route_score_pipeline <> run_trace def
+R26376:26379 route_score_pipeline <> fuel:134 var
+R26381:26388 route_score_pipeline <> Ph_entry constr
+R26390:26390 route_score_pipeline <> v:135 var
+R26392:26392 route_score_pipeline <> g:136 var
+R26394:26394 route_score_pipeline <> s:137 var
+R26396:26396 route_score_pipeline <> b:138 var
+R26400:26414 route_score_pipeline <> canonical_steps def
+R26452:26454 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26421:26427 route_score_pipeline <> advance def
+R26429:26443 route_score_pipeline <> Ph_after_ingest constr
+R26445:26445 route_score_pipeline <> v:135 var
+R26447:26447 route_score_pipeline <> g:136 var
+R26449:26449 route_score_pipeline <> s:137 var
+R26451:26451 route_score_pipeline <> b:138 var
+R26455:26458 Corelib.Init.Datatypes <> None constr
+R26508:26528 route_score_pipeline <> prefix_firstn_extract thm
+R26531:26539 route_score_pipeline <> run_trace def
+R26546:26553 route_score_pipeline <> Ph_entry constr
+R26576:26590 route_score_pipeline <> canonical_steps def
+R26593:26615 route_score_pipeline <> pipeline_prefix_no_skip thm
+R26677:26697 route_score_pipeline <> mem_ingest_firstn_ge5 thm
+R26748:26751 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R26726:26731 Corelib.Init.Datatypes <> length def
+R26733:26747 route_score_pipeline <> canonical_steps def
+R26776:26791 route_score_pipeline <> length_canonical thm
+R26818:26830 route_score_pipeline <> firstn_ge_all thm
+R26832:26846 route_score_pipeline <> canonical_steps def
+R26979:26996 route_score_pipeline <> ingest_is_terminal thm
+prf 27352:27374 <> gate_boundary_data_only
+binder 27385:27388 <> fuel:139
+binder 27390:27390 <> v:140
+binder 27392:27392 <> g:141
+binder 27394:27394 <> s:142
+binder 27396:27396 <> b:143
+binder 27398:27398 <> x:144
+R27454:27459 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R27447:27449 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27403:27410 route_score_pipeline <> mem_step def
+R27412:27412 route_score_pipeline <> x:144 var
+R27415:27423 route_score_pipeline <> run_trace def
+R27425:27428 route_score_pipeline <> fuel:139 var
+R27430:27437 route_score_pipeline <> Ph_entry constr
+R27439:27439 route_score_pipeline <> v:140 var
+R27441:27441 route_score_pipeline <> g:141 var
+R27443:27443 route_score_pipeline <> s:142 var
+R27445:27445 route_score_pipeline <> b:143 var
+R27450:27453 Corelib.Init.Datatypes <> true constr
+R27502:27504 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27460:27468 route_score_pipeline <> mem_token def
+R27471:27482 route_score_pipeline <> tool_of_step def
+R27484:27484 route_score_pipeline <> x:144 var
+R27487:27501 route_score_pipeline <> composed_tokens def
+R27505:27508 Corelib.Init.Datatypes <> true constr
+R27557:27577 route_score_pipeline <> prefix_firstn_extract thm
+R27580:27588 route_score_pipeline <> run_trace def
+R27595:27602 route_score_pipeline <> Ph_entry constr
+R27625:27639 route_score_pipeline <> canonical_steps def
+R27642:27664 route_score_pipeline <> pipeline_prefix_no_skip thm
+R27724:27743 route_score_pipeline <> mem_by_firstn_subset thm
+R27745:27748 route_score_pipeline <> step ind
+R27750:27757 route_score_pipeline <> step_eqb def
+R27763:27777 route_score_pipeline <> canonical_steps def
+R27908:27930 route_score_pipeline <> gate_boundary_data_only thm
+prf 28563:28591 <> run_never_composes_code_layer
+binder 28602:28605 <> fuel:145
+binder 28607:28607 <> v:146
+binder 28609:28609 <> g:147
+binder 28611:28611 <> s:148
+binder 28613:28613 <> b:149
+binder 28615:28615 <> x:150
+R28671:28676 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R28664:28666 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28620:28627 route_score_pipeline <> mem_step def
+R28629:28629 route_score_pipeline <> x:150 var
+R28632:28640 route_score_pipeline <> run_trace def
+R28642:28645 route_score_pipeline <> fuel:145 var
+R28647:28654 route_score_pipeline <> Ph_entry constr
+R28656:28656 route_score_pipeline <> v:146 var
+R28658:28658 route_score_pipeline <> g:147 var
+R28660:28660 route_score_pipeline <> s:148 var
+R28662:28662 route_score_pipeline <> b:149 var
+R28667:28670 Corelib.Init.Datatypes <> true constr
+R28721:28723 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28677:28685 route_score_pipeline <> mem_token def
+R28688:28699 route_score_pipeline <> tool_of_step def
+R28701:28701 route_score_pipeline <> x:150 var
+R28704:28720 route_score_pipeline <> code_layer_tokens def
+R28724:28728 Corelib.Init.Datatypes <> false constr
+R28774:28788 route_score_pipeline <> tokens_disjoint thm
+R28791:28802 route_score_pipeline <> tool_of_step def
+R28818:28840 route_score_pipeline <> gate_boundary_data_only thm
+R28946:28974 route_score_pipeline <> run_never_composes_code_layer thm

@@ -1,0 +1,294 @@
+DIGEST 0eb9e557add2cd8fd24a089508243114
+Froute_score_rt_l_denom
+R2230:2240 Stdlib.QArith.QArith_base <> <> lib
+R2242:2245 Stdlib.Lists.List <> <> lib
+R2247:2252 Stdlib.Strings.String <> <> lib
+R2262:2274 Stdlib.Lists.List ListNotations <> mod
+R2293:2304 ledger_model <> <> lib
+def 2700:2710 <> decided_key
+R2714:2716 Corelib.Init.Datatypes <> nat ind
+def 2888:2901 <> metric_decided
+R2908:2917 ledger_model <> ledger_row rec
+binder 2904:2904 <> r:1
+R2922:2927 Corelib.Init.Datatypes <> option ind
+R2929:2929 Stdlib.QArith.QArith_base <> Q rec
+R2942:2945 Stdlib.Lists.List <> find def
+R2987:2997 ledger_model <> row_metrics proj
+R2999:2999 route_score_rt_l_denom <> r:1 var
+binder 2952:2952 <> p:2
+R2957:2963 Corelib.Init.Nat <> eqb def
+R2966:2968 Corelib.Init.Datatypes <> fst def
+R2970:2970 route_score_rt_l_denom <> p:2 var
+R2973:2983 route_score_rt_l_denom <> decided_key def
+R3011:3014 Corelib.Init.Datatypes <> Some constr
+R3021:3024 Corelib.Init.Datatypes <> Some constr
+R3027:3029 Corelib.Init.Datatypes <> snd def
+R3038:3041 Corelib.Init.Datatypes <> None constr
+R3046:3049 Corelib.Init.Datatypes <> None constr
+def 3374:3379 <> Qofnat
+R3386:3388 Corelib.Init.Datatypes <> nat ind
+binder 3382:3382 <> n:3
+R3393:3393 Stdlib.QArith.QArith_base <> Q rec
+R3398:3405 Stdlib.QArith.QArith_base <> inject_Z def
+R3408:3415 Stdlib.ZArith.BinInt Z of_nat def
+R3417:3417 route_score_rt_l_denom <> n:3 var
+def 3884:3902 <> valid_decided_bound
+R3909:3918 ledger_model <> ledger_row rec
+binder 3905:3905 <> r:4
+R3923:3926 Corelib.Init.Datatypes <> bool ind
+R3939:3952 route_score_rt_l_denom <> metric_decided def
+R3954:3954 route_score_rt_l_denom <> r:4 var
+R3965:3968 Corelib.Init.Datatypes <> Some constr
+R3975:3982 Stdlib.QArith.QArith_base <> Qle_bool def
+R3987:3992 route_score_rt_l_denom <> Qofnat def
+R3995:4005 ledger_model <> row_pilot_n proj
+R4007:4007 route_score_rt_l_denom <> r:4 var
+R4015:4018 Corelib.Init.Datatypes <> None constr
+R4023:4026 Corelib.Init.Datatypes <> true constr
+prf 4273:4290 <> decided_le_pilot_n
+R4308:4317 ledger_model <> ledger_row rec
+binder 4304:4304 <> r:5
+R4325:4325 Stdlib.QArith.QArith_base <> Q rec
+binder 4321:4321 <> q:6
+R4358:4365 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4349:4351 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4333:4346 route_score_rt_l_denom <> metric_decided def
+R4348:4348 route_score_rt_l_denom <> r:5 var
+R4352:4355 Corelib.Init.Datatypes <> Some constr
+R4357:4357 route_score_rt_l_denom <> q:6 var
+R4394:4401 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4387:4389 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4366:4384 route_score_rt_l_denom <> valid_decided_bound def
+R4386:4386 route_score_rt_l_denom <> r:5 var
+R4390:4393 Corelib.Init.Datatypes <> true constr
+R4437:4439 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4402:4409 Stdlib.QArith.QArith_base <> Qle_bool def
+R4411:4411 route_score_rt_l_denom <> q:6 var
+R4414:4419 route_score_rt_l_denom <> Qofnat def
+R4422:4432 ledger_model <> row_pilot_n proj
+R4434:4434 route_score_rt_l_denom <> r:5 var
+R4440:4443 Corelib.Init.Datatypes <> true constr
+R4480:4498 route_score_rt_l_denom <> valid_decided_bound def
+R4999:5016 route_score_rt_l_denom <> decided_le_pilot_n thm
+prf 5331:5349 <> fold_state_some_row
+R5367:5369 Corelib.Init.Datatypes <> nat ind
+binder 5363:5363 <> d:7
+R5378:5381 Corelib.Init.Datatypes <> list ind
+R5383:5392 ledger_model <> ledger_row rec
+binder 5373:5374 <> L0:8
+R5400:5403 Corelib.Init.Datatypes <> list ind
+R5405:5414 ledger_model <> ledger_row rec
+binder 5396:5396 <> L:9
+R5422:5422 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5450:5458 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 5430:5430 <> r:10
+R5439:5442 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5433:5434 Stdlib.Lists.List <> In def
+R5438:5438 route_score_rt_l_denom <> L:9 var
+R5436:5436 route_score_rt_l_denom <> r:10 var
+R5443:5444 Stdlib.Lists.List <> In def
+R5448:5449 route_score_rt_l_denom <> L0:8 var
+R5446:5446 route_score_rt_l_denom <> r:10 var
+R5472:5477 Corelib.Init.Datatypes <> option ind
+R5479:5495 ledger_model <> admission_verdict ind
+binder 5466:5468 <> acc:11
+R5504:5504 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5673:5684 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5880:5880 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5511:5513 route_score_rt_l_denom <> acc:11 var
+R5529:5532 Corelib.Init.Datatypes <> None constr
+R5537:5540 Corelib.Init.Logic <> True ind
+R5551:5554 Corelib.Init.Datatypes <> Some constr
+R5561:5567 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5569:5570 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5568:5568 <> r:13
+R5578:5581 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5571:5572 Stdlib.Lists.List <> In def
+R5576:5577 route_score_rt_l_denom <> L0:8 var
+R5574:5574 route_score_rt_l_denom <> r:13 var
+R5613:5644 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5606:5608 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5582:5588 Corelib.Init.Nat <> eqb def
+R5591:5600 ledger_model <> row_domain proj
+R5602:5602 route_score_rt_l_denom <> r:13 var
+R5605:5605 route_score_rt_l_denom <> d:7 var
+R5609:5612 Corelib.Init.Datatypes <> true constr
+R5658:5660 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5645:5655 ledger_model <> row_verdict proj
+R5657:5657 route_score_rt_l_denom <> r:13 var
+R5691:5699 Stdlib.Lists.List <> fold_left def
+R5718:5720 route_score_rt_l_denom <> acc:11 var
+R5716:5716 route_score_rt_l_denom <> L:9 var
+R5702:5711 ledger_model <> state_step def
+R5713:5713 route_score_rt_l_denom <> d:7 var
+R5736:5739 Corelib.Init.Datatypes <> None constr
+R5744:5747 Corelib.Init.Logic <> True ind
+R5758:5761 Corelib.Init.Datatypes <> Some constr
+R5768:5774 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5776:5777 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5775:5775 <> r:14
+R5785:5788 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5778:5779 Stdlib.Lists.List <> In def
+R5783:5784 route_score_rt_l_denom <> L0:8 var
+R5781:5781 route_score_rt_l_denom <> r:14 var
+R5820:5851 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5813:5815 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5789:5795 Corelib.Init.Nat <> eqb def
+R5798:5807 ledger_model <> row_domain proj
+R5809:5809 route_score_rt_l_denom <> r:14 var
+R5812:5812 route_score_rt_l_denom <> d:7 var
+R5816:5819 Corelib.Init.Datatypes <> true constr
+R5865:5867 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5852:5862 ledger_model <> row_verdict proj
+R5864:5864 route_score_rt_l_denom <> r:14 var
+R5967:5975 Stdlib.Lists.List <> fold_left def
+R6046:6052 Stdlib.Lists.List <> in_cons thm
+R6079:6088 ledger_model <> state_step def
+R6101:6107 Corelib.Init.Nat <> eqb def
+R6110:6119 ledger_model <> row_domain proj
+R6182:6186 Stdlib.Lists.List <> in_eq thm
+R6489:6507 route_score_rt_l_denom <> fold_state_some_row thm
+prf 6898:6921 <> state_decided_le_pilot_n
+R6939:6942 Corelib.Init.Datatypes <> list ind
+R6944:6953 ledger_model <> ledger_row rec
+binder 6935:6935 <> L:15
+R6961:6963 Corelib.Init.Datatypes <> nat ind
+binder 6957:6957 <> d:16
+R6971:6987 ledger_model <> admission_verdict ind
+binder 6967:6967 <> v:17
+R6995:6995 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7044:7052 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 7003:7003 <> r:18
+R7012:7015 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7006:7007 Stdlib.Lists.List <> In def
+R7011:7011 route_score_rt_l_denom <> L:15 var
+R7009:7009 route_score_rt_l_denom <> r:18 var
+R7037:7039 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7016:7034 route_score_rt_l_denom <> valid_decided_bound def
+R7036:7036 route_score_rt_l_denom <> r:18 var
+R7040:7043 Corelib.Init.Datatypes <> true constr
+R7074:7081 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7065:7067 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7053:7060 ledger_model <> state_of def
+R7062:7062 route_score_rt_l_denom <> d:16 var
+R7064:7064 route_score_rt_l_denom <> L:15 var
+R7068:7071 Corelib.Init.Datatypes <> Some constr
+R7073:7073 route_score_rt_l_denom <> v:17 var
+R7082:7088 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R7090:7091 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 7089:7089 <> r:19
+R7098:7101 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7092:7093 Stdlib.Lists.List <> In def
+R7097:7097 route_score_rt_l_denom <> L:15 var
+R7095:7095 route_score_rt_l_denom <> r:19 var
+R7133:7136 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7126:7128 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7102:7108 Corelib.Init.Nat <> eqb def
+R7111:7120 ledger_model <> row_domain proj
+R7122:7122 route_score_rt_l_denom <> r:19 var
+R7125:7125 route_score_rt_l_denom <> d:16 var
+R7129:7132 Corelib.Init.Datatypes <> true constr
+R7154:7171 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7150:7152 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7137:7147 ledger_model <> row_verdict proj
+R7149:7149 route_score_rt_l_denom <> r:19 var
+R7153:7153 route_score_rt_l_denom <> v:17 var
+R7178:7191 route_score_rt_l_denom <> metric_decided def
+R7193:7193 route_score_rt_l_denom <> r:19 var
+R7219:7222 Corelib.Init.Datatypes <> None constr
+R7227:7230 Corelib.Init.Logic <> True ind
+R7251:7254 Corelib.Init.Datatypes <> Some constr
+R7296:7298 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7261:7268 Stdlib.QArith.QArith_base <> Qle_bool def
+R7273:7278 route_score_rt_l_denom <> Qofnat def
+R7281:7291 ledger_model <> row_pilot_n proj
+R7293:7293 route_score_rt_l_denom <> r:19 var
+R7299:7302 Corelib.Init.Datatypes <> true constr
+R7370:7377 ledger_model <> state_of def
+R7404:7422 route_score_rt_l_denom <> fold_state_some_row thm
+binder 7435:7435 <> r:20
+binder 7437:7439 <> Hin:21
+R7444:7446 route_score_rt_l_denom <> Hin:21 var
+R7449:7452 Corelib.Init.Datatypes <> None constr
+R7454:7454 Corelib.Init.Logic <> I constr
+binder 7435:7435 <> r:22
+binder 7437:7439 <> Hin:23
+R7444:7446 route_score_rt_l_denom <> Hin:23 var
+R7650:7668 route_score_rt_l_denom <> valid_decided_bound def
+R7695:7708 route_score_rt_l_denom <> metric_decided def
+R7753:7753 Corelib.Init.Logic <> I constr
+R8132:8155 route_score_rt_l_denom <> state_decided_le_pilot_n thm
+prf 8319:8338 <> frozen_Qofnat_anchor
+R8351:8353 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8342:8347 route_score_rt_l_denom <> Qofnat def
+R8357:8357 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R8547:8566 route_score_rt_l_denom <> frozen_Qofnat_anchor thm
+def 8731:8749 <> frozen_denom_row_eq
+R8753:8762 ledger_model <> ledger_row rec
+R8769:8774 ledger_model <> Mk_row constr
+R8783:8788 ledger_model <> Rv_1_2 constr
+R8792:8792 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R8809:8809 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R8793:8793 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8799:8800 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8808:8808 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8803:8803 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R8811:8821 ledger_model <> Av_admitted constr
+prf 8840:8866 <> frozen_decided_bound_eq_row
+R8911:8913 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8872:8890 route_score_rt_l_denom <> valid_decided_bound def
+R8892:8910 route_score_rt_l_denom <> frozen_denom_row_eq def
+R8914:8917 Corelib.Init.Datatypes <> true constr
+R9103:9129 route_score_rt_l_denom <> frozen_decided_bound_eq_row thm
+def 9294:9315 <> frozen_denom_row_multi
+R9319:9328 ledger_model <> ledger_row rec
+R9335:9340 ledger_model <> Mk_row constr
+R9349:9356 ledger_model <> Rv_1_4r1 constr
+R9365:9365 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9382:9383 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9400:9400 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R9366:9366 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9372:9373 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9381:9381 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9376:9376 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R9384:9384 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9390:9391 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9399:9399 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9394:9394 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R9402:9412 ledger_model <> Av_admitted constr
+prf 9431:9463 <> frozen_metric_decided_first_match
+R9506:9508 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9469:9482 route_score_rt_l_denom <> metric_decided def
+R9484:9505 route_score_rt_l_denom <> frozen_denom_row_multi def
+R9509:9512 Corelib.Init.Datatypes <> Some constr
+R9516:9516 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R9706:9738 route_score_rt_l_denom <> frozen_metric_decided_first_match thm
+def 9828:9848 <> frozen_denom_row_over
+R9852:9861 ledger_model <> ledger_row rec
+R9868:9873 ledger_model <> Mk_row constr
+R9882:9887 ledger_model <> Rv_1_2 constr
+R9892:9892 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9910:9910 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9893:9893 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9899:9900 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9909:9909 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R9904:9904 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R9912:9922 ledger_model <> Av_admitted constr
+prf 9941:9972 <> frozen_decided_bound_over_reject
+R10019:10021 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9978:9996 route_score_rt_l_denom <> valid_decided_bound def
+R9998:10018 route_score_rt_l_denom <> frozen_denom_row_over def
+R10022:10026 Corelib.Init.Datatypes <> false constr
+R10212:10243 route_score_rt_l_denom <> frozen_decided_bound_over_reject thm
+def 10333:10353 <> frozen_denom_row_none
+R10357:10366 ledger_model <> ledger_row rec
+R10373:10378 ledger_model <> Mk_row constr
+R10387:10392 ledger_model <> Rv_1_2 constr
+R10396:10397 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R10399:10408 ledger_model <> Av_pending constr
+prf 10427:10452 <> frozen_metric_decided_none
+R10494:10496 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10458:10471 route_score_rt_l_denom <> metric_decided def
+R10473:10493 route_score_rt_l_denom <> frozen_denom_row_none def
+R10497:10500 Corelib.Init.Datatypes <> None constr
+R10686:10711 route_score_rt_l_denom <> frozen_metric_decided_none thm

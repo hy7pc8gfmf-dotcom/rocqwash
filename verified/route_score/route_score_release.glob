@@ -1,0 +1,94 @@
+DIGEST 02467f241ff15bf5f669bd56beeef94b
+Froute_score_release
+R2446:2464 route_score_prelude <> <> lib
+R2482:2504 route_score_seat_failed <> <> lib
+R2522:2532 score_model <> <> lib
+prf 3015:3051 <> T_F5_release_row_score_classification
+R3069:3092 route_prelude <> confidence ind
+binder 3065:3065 <> c:1
+R3102:3105 Corelib.Init.Datatypes <> bool ind
+binder 3096:3098 <> lab:2
+R3156:3163 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3149:3151 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3113:3123 score_model <> row_decided def
+R3126:3137 score_model <> mk_score_row constr
+R3139:3143 score_model <> MATCH constr
+R3145:3147 route_score_release <> lab:2 var
+R3152:3155 Corelib.Init.Datatypes <> true constr
+R3204:3211 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3198:3200 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3164:3172 score_model <> row_agree def
+R3175:3186 score_model <> mk_score_row constr
+R3188:3192 score_model <> MATCH constr
+R3194:3196 route_score_release <> lab:2 var
+R3201:3203 route_score_release <> lab:2 var
+R3263:3270 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R3252:3254 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3212:3226 score_model <> row_false_green def
+R3229:3240 score_model <> mk_score_row constr
+R3242:3246 score_model <> MATCH constr
+R3248:3250 route_score_release <> lab:2 var
+R3255:3258 Corelib.Init.Datatypes <> negb def
+R3260:3262 route_score_release <> lab:2 var
+R3309:3311 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3271:3283 score_model <> row_false_cut def
+R3286:3297 score_model <> mk_score_row constr
+R3299:3303 score_model <> MATCH constr
+R3305:3307 route_score_release <> lab:2 var
+R3312:3316 Corelib.Init.Datatypes <> false constr
+R3427:3433 Corelib.Init.Logic <> eq_refl constr
+R3435:3438 Corelib.Init.Datatypes <> bool ind
+R3440:3443 Corelib.Init.Datatypes <> true constr
+R3476:3482 Corelib.Init.Logic <> eq_refl constr
+R3484:3487 Corelib.Init.Datatypes <> bool ind
+R3489:3492 Corelib.Init.Datatypes <> true constr
+R3534:3540 Corelib.Init.Logic <> eq_refl constr
+R3542:3545 Corelib.Init.Datatypes <> bool ind
+R3547:3551 Corelib.Init.Datatypes <> false constr
+R3593:3599 Corelib.Init.Logic <> eq_refl constr
+R3601:3604 Corelib.Init.Datatypes <> bool ind
+R3606:3610 Corelib.Init.Datatypes <> false constr
+R3696:3702 Corelib.Init.Logic <> eq_refl constr
+R3704:3707 Corelib.Init.Datatypes <> bool ind
+R3709:3712 Corelib.Init.Datatypes <> true constr
+R3745:3751 Corelib.Init.Logic <> eq_refl constr
+R3753:3756 Corelib.Init.Datatypes <> bool ind
+R3758:3762 Corelib.Init.Datatypes <> false constr
+R3804:3810 Corelib.Init.Logic <> eq_refl constr
+R3812:3815 Corelib.Init.Datatypes <> bool ind
+R3817:3820 Corelib.Init.Datatypes <> true constr
+R3862:3868 Corelib.Init.Logic <> eq_refl constr
+R3870:3873 Corelib.Init.Datatypes <> bool ind
+R3875:3879 Corelib.Init.Datatypes <> false constr
+prf 4558:4590 <> T_F5_release_sound_iff_label_true
+R4608:4631 route_prelude <> confidence ind
+binder 4604:4604 <> c:3
+R4641:4644 Corelib.Init.Datatypes <> bool ind
+binder 4635:4637 <> lab:4
+R4717:4725 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4809:4809 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4693:4695 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4652:4664 route_score_seat_failed <> route_decide4 def
+R4666:4673 route_score_prelude <> SV_MATCH constr
+R4675:4690 route_prelude <> G1 constr
+R4692:4692 route_score_release <> c:3 var
+R4696:4716 route_prelude <> Release constr
+R4789:4798 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R4782:4784 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4726:4734 score_model <> row_agree def
+R4737:4748 score_model <> mk_score_row constr
+R4751:4766 route_score_prelude <> to_score_verdict def
+R4768:4775 route_score_prelude <> SV_MATCH constr
+R4778:4780 route_score_release <> lab:4 var
+R4785:4788 Corelib.Init.Datatypes <> true constr
+R4802:4804 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4799:4801 route_score_release <> lab:4 var
+R4805:4808 Corelib.Init.Datatypes <> true constr
+R5028:5034 Corelib.Init.Logic <> eq_refl constr
+R5036:5039 Corelib.Init.Datatypes <> bool ind
+R5041:5044 Corelib.Init.Datatypes <> true constr
+R5195:5201 Corelib.Init.Logic <> eq_refl constr
+R5203:5206 Corelib.Init.Datatypes <> bool ind
+R5208:5211 Corelib.Init.Datatypes <> true constr
+R5878:5914 route_score_release <> T_F5_release_row_score_classification thm
+R5935:5967 route_score_release <> T_F5_release_sound_iff_label_true thm
