@@ -17,8 +17,8 @@ name: rocqwash CI
 #                   the platform-sensitive roster on Linux and Windows:
 #                   green candidates run blocking-for-the-lane, known-red
 #                   items run in their own observation lane (expected red
-#                   on Windows-hosted, run #100 scoreboard). The lane goes
-#                   red only on a green-candidate regression; a known-red
+#                   on Windows-hosted, run #100 scoreboard). The lane itself
+#                   stays green (job-level continue-on-error); a known-red
 #                   item turning green is the two-green evidence for
 #                   roster removal (failure-rate target < 5%).
 # Roster provenance (space-separated case names, kept in one place per
@@ -90,6 +90,9 @@ concurrency:
 defaults:
   run:
     shell: bash
+
+permissions:
+  contents: read
 
 jobs:
   selftest:
@@ -252,31 +255,21 @@ jobs:
             echo "::error::self-test suite red on ${{ matrix.label }} — see the failed step log above"
           fi
 
-  # Local self-hosted lane (runner LIVE-ROCQWASH, D:\actions-runner-rocqwash):
-  # the same stable roster executed on this machine instead of a cloud
-  # runner, so a long suite is not bound by the hosted runner's job
-  # duration wall and a flaky hosted runner cannot block the signal.
-  # Main-line evidence only: the local face's bridge-resolved checkout
-  # cannot serve PR or branch refs (R6(c) class), so this face runs on
-  # main refs exclusively. PR content is tested by the hosted faces
-  # above, which since RED-CI-01 (20261223) check out per-event refs
-  # (pull_request: refs/pull/<n>/merge; workflow_dispatch: the dispatched
-  # ref; push@main: refs/heads/main). A PR whose diff touches only
-  # fingerprint-excluded prose shares main's verdict-cache key and may
-  # take the ANCHORS skip - that is counted-tree equivalence by design,
-  # not a skip of PR content. Kept as its own job (not a matrix
-  # entry) because GitHub job-level `if` does not accept the matrix
-  # context (20261117 run 118: jobs=0 parse death).
-  selftest-local:
-    name: Self-test suite (Windows (local self-hosted))
+  # Mirror-wait lane (E13 mirror-lag cure, split out of selftest-local by
+  # RW-PERF-01 on 2026-12-23): a mirror-lag failure is an environment red and
+  # surfaces in this job, a suite failure is a code red and surfaces in the
+  # dependent selftest-local job; neither job carries continue-on-error, so
+  # neither signal can swallow the other. No checkout step: the wait logic
+  # references only ${GITHUB_SHA} and absolute runner-host paths. Timeout
+  # 15min = 900s over the worst-case wait (600s first poll + one in-place
+  # feed + 120s second poll = ~720s). The moved step comment predates the
+  # split - "the checkout below" now refers to the checkout in the dependent
+  # selftest-local job.
+  mirror-wait:
+    name: Mirror carry wait (E13, Windows (local self-hosted))
     runs-on: [self-hosted, Windows, X64]
-    timeout-minutes: 20
+    timeout-minutes: 15
     if: github.ref == 'refs/heads/main'
-    env:
-      ROCWASH_PY: python
-      ROCWASH_TESTS_EXCLUDE: "t_retrofit_dryrun t_verify_vo t_push_gate t_cpu_guard_direct_smoke t_cpu_guard_direct_rc t_verify_fresh t_extract_magic t_probe_engine t_cw_entry t_registry_union t_toolchain_dyld_doctor t_contrib_intake"
-      PYTHONIOENCODING: utf-8
-      PYTHONUTF8: "1"
     steps:
       # E13 mirror-lag cure (20261222): the checkout below fetches the run
       # SHA through the file:// mirror; after an automerge the mirror can
@@ -308,6 +301,51 @@ jobs:
           echo "::error::mirror still lacks ${GITHUB_SHA} after in-place feed + 2 min - aborting before the doomed checkout (feed manually: python -I -X utf8 D:/ComplexAnalysis/attn/_feed_mirror_rocqwash.py)"
           exit 1
 
+  # Local self-hosted lane (runner LIVE-ROCQWASH, D:\actions-runner-rocqwash):
+  # the same stable roster executed on this machine instead of a cloud
+  # runner, so a long suite is not bound by the hosted runner's job
+  # duration wall and a flaky hosted runner cannot block the signal.
+  # Main-line evidence only: the local face's bridge-resolved checkout
+  # cannot serve PR or branch refs (R6(c) class), so this face runs on
+  # main refs exclusively. PR content is tested by the hosted faces
+  # above, which since RED-CI-01 (20261223) check out per-event refs
+  # (pull_request: refs/pull/<n>/merge; workflow_dispatch: the dispatched
+  # ref; push@main: refs/heads/main). A PR whose diff touches only
+  # fingerprint-excluded prose shares main's verdict-cache key and may
+  # take the ANCHORS skip - that is counted-tree equivalence by design,
+  # not a skip of PR content. Kept as its own job (not a matrix
+  # entry) because GitHub job-level `if` does not accept the matrix
+  # context (20261117 run 118: jobs=0 parse death).
+  selftest-local:
+    name: Self-test suite (Windows (local self-hosted))
+    # RW-PERF-01 (2026-12-23) budget re-measure, dated per the timeline-misreport
+    # law. Same-host 87-case segment samples: 987s and 1822s (audit 20261222,
+    # run history; the 1822s reading under extreme load), 674s (recon
+    # rec4-wiring, 2026-12-23, wave load), 842s (impl4-batchD-perf
+    # measurement run, 2026-12-23, concurrent seat landings mid-run;
+    # integer-epoch per-line log in the seat receipt RW-UPG4-20261223),
+    # 713s (impl4-batchC measurement run, 2026-12-23, the 91-case segment
+    # after the four RT-01-rostered faces joined the roster, epochs
+    # 1797963081->1797963794, concurrent seat landings mid-run; one
+    # misaligned-read artifact from the mid-run edit, case verdicts
+    # unaffected; integer-epoch log in the seat receipt impl4-batchC).
+    # Decision rule (audit disposition: set the number
+    # after measurement): timeout >= 1.2 x (worst segment + checkout bound +
+    # step overhead) = 1.2 x (1822 + 60 + 60) = 2330s floor. The 20min budget
+    # (blame 10da5cba, 2026-11-22) fails the rule outright (1822s > 1200s),
+    # and the 30min letter value fails it too (1800s < 1822s), so the landed
+    # value is 40min = 2400s. The in-job mirror wait moved to the mirror-wait
+    # job above, so this job no longer pays the ~720s worst-case wait.
+    needs: [mirror-wait]
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 40
+    if: github.ref == 'refs/heads/main'
+    env:
+      ROCWASH_PY: python
+      ROCWASH_TESTS_EXCLUDE: "t_retrofit_dryrun t_verify_vo t_push_gate t_cpu_guard_direct_smoke t_cpu_guard_direct_rc t_verify_fresh t_extract_magic t_probe_engine t_cw_entry t_registry_union t_toolchain_dyld_doctor t_contrib_intake"
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
       - uses: actions/checkout@v5
         with:
           # full history: the frozen8 check's git-anchor assertion (HEAD must
@@ -371,7 +409,7 @@ jobs:
           # local self-hosted face (20261116 red evidence)
           fetch-depth: 0
 
-      - name: Run green candidates (regressions here fail the lane)
+      - name: Run green candidates (a regression surfaces as the watch-verdict warning)
         id: candidates
         run: bash tests/run_tests.sh
 
@@ -422,7 +460,7 @@ jobs:
           echo "known-red observation lane: $k"
           echo "advisory-quarantine observation lane: $a"
           if [ "$c" != "success" ]; then
-            echo "::warning::green-candidate regression on ${{ matrix.label }} (blocking for this watch lane)"
+            echo "::warning::green-candidate regression on ${{ matrix.label }} (advisory lane: the lane conclusion stays green; this warning is the regression signal)"
           fi
           if [ "$k" = "success" ]; then
             echo "NOTE: known-red item(s) went GREEN on ${{ matrix.label }} — two-green evidence, roster-removal candidate"

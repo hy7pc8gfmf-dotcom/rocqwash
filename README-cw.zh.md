@@ -1,11 +1,11 @@
 <!-- README-cw.zh.md — 中文原版留档（bilingual transition archive · 20261113）-->
 <!-- English-first 正版：[README-cw.md](README-cw.md)（双语过渡期以英文主版为正；工具名/旗标/路径/退出码语义两版一致）-->
-<!-- 计数行 re-sync 20261121（随正本 96aa710/3f781a1/2220dca 三波推进补账）：64 路由 / 62 工具·MCP 42 能力·锚 tag rw-v0.1.1-20261117·表补 tag 后 22 路由；其余正文仍为 20261113 转档原文（corpus）-->
+<!-- 计数行 re-sync 20261223（RED-DOCS-2·随正本 README-cw.md:1 对齐；RSI 路由登记增量二随 107/108）：107 路由 / 108 工具，标题行已同步；正文 64/62 系 20261113 转档语料存档（corpus），以英文正本为活权威-->
 
 > **English-first version:** see [README-cw.md](README-cw.md) — 本文件为 `cw.sh` 速查文档的原中文全文留档
 > （翻译替换波 20261113·双语过渡期·内容与英文主版互引；术语以黑话→标准表述对照表为准）。
 
-# cw.sh — 统一入口速查（正式名 rocqos·链接名 rocqwash·64 路由 / 62 工具）/ Unified entry quick reference
+# cw.sh — 统一入口速查（正式名 rocqos·链接名 rocqwash·107 路由 / 108 工具）/ Unified entry quick reference
 
 `cw.sh` 是 rocqwash v29-v32 七工具＋20261111 五工具＋v37 三器＋v38 一器＋v39 三器（doc-lint/netname-normalize/select-audit）＋v40 一器＋v45 一器＋v46 两器（route/audit）＋v47 一器（registry-fix）＋norm-lint 一器（批注面规范化 linter·共二十五个）的**一键调用入口**（repo 根；此枚举为 25 器，其中 22 器载于主表、netname-normalize／select-audit／render-events 三器载于下方第二表；入口现势合计 64 路由 / 62 工具）：
 

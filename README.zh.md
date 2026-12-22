@@ -95,12 +95,12 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（93 例）/ CI 工作流占位 - test suite (93 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（例数以 tests/README.md 为正）/ CI 工作流占位 - test suite (case count: tests/README.md is the live authority) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
 > 状态快照 2026-11-01（巡检打磨席 rqsup4）：`scan/`、`names/`、`tools/cpu_guard.sh`、
-> `cli/`、`examples/`、`docs/`、`tests/`（34 例自测套件）已实现并实测；`wash/`
+> `cli/`、`examples/`、`docs/`、`tests/`（34 例自测套件，快照时点值；现势例数以 tests/README.md 为正）已实现并实测；`wash/`
 > （`wash_engine.py` 基于 ledger 的洗引擎＋`_abl1_wash.py` 战役件＋`world_hook.py` 世界基校验钩子）、
 > `verify/`（`verify_vo.py` four-point pass criterion＋战役工装＋`verify_gate6.py` gate6 薄包装）、
 > `seam/`（`seam_probe.py` W13 四机制指纹probe (tool citation) / check (generic sense)）、`certify/`（`freeze_manifest.py`
@@ -555,4 +555,4 @@ verifies and certifies.
 - **Audit documents:** `docs/audits/**` and release assets of tags `f1p-audit-*` are CC-BY-4.0, free to reuse with attribution.
 - Zenodo record (audit package): DOI 10.5281/zenodo.24238998
 - Zenodo (tool release v0.1.0): DOI 10.5281/zenodo.24225678
-- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L500]
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L509]

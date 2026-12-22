@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（95 例）/ CI 工作流占位 - test suite (95 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（103 例）/ CI 工作流占位 - test suite (103 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -317,7 +317,7 @@ Since November 19, 2026 the toolchain closes its own loop: it audits its own
 tree, repairs its own failing cases, and verifies its own verifiers.
 
 - **Recursive tool family** (`tools/`): `tree_audit.py` (read-only tree health census over `.v`/`.lean` sources), `axiom_guard.py` (repo-wide axiom guard, one `Print Assumptions` verdict per theorem), `auto_round.py` (round admission, commit, ledger, rollback), `scheduler_lite.py` (TODO-SEAT threshold trigger), `repair_scope.py` (shared exclusion roster for the repair faces), `repair_weekly.py` (repair-outcome weekly distribution), `selfevolve_round.py` (one deterministic mechanical round: census → apply → verify → commit → push → CI judge).
-- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 100 non-underscore-prefixed `tools/*.py` (103 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
+- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 102 non-underscore-prefixed `tools/*.py` (105 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
 - **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) - the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
 - **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 - the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
 - **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) - one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
@@ -577,4 +577,4 @@ verifies and certifies.
 - **Audit documents:** `docs/audits/**` and release assets of tags `f1p-audit-*` are CC-BY-4.0, free to reuse with attribution.
 - Zenodo record (audit package): DOI 10.5281/zenodo.24238998
 - Zenodo (tool release v0.1.0): DOI 10.5281/zenodo.24225678
-- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L522]
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L531]

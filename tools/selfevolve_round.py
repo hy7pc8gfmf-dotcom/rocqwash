@@ -30,7 +30,9 @@ Dependencies.  Stdlib only; subprocess faces: scheduler_lite.py (plan face,
   py_compile / bash -n, the lints, git (census probe/archive, push), and
   one network face - the REST pulls/actions POST for the PR exit and CI
   judge routing (gh_dispatch/open_pr; GITHUB_TOKEN or netrc credentials;
-  offline rounds fail loud only at that face); ledger env
+  default-deny gated by ROCWASH_SELFEVOLVE_ALLOW_NET=1 (red-sec-001):
+  closed unless the environment opts in, the hosted cron opts in its env
+  block); ledger env
   ROCQWASH_REPAIR_PLAN_LEDGER (default docs/repair-plan-ledger.jsonl).
 Evidence.  Vectors: zero-drift skip; hosted-blind row; refusal
   fail-loud; cadence fixtures; verdict-gate fixtures (quiet skip,
@@ -80,6 +82,14 @@ CI_WORKFLOW = "ci.yml"
 ROUND_BRANCH_PREFIX = "selfevolve/round-"
 NETRC_MACHINES = ("github.com", "api.github.com")
 DIRTY_SAMPLE_CAP = 20   # disclosure cap on dirty-path names (tree face)
+# default-deny network gate (red-sec-001; the ai_flavor_apply ENV_GATE
+# shape): every network station of this tool (the two git pushes, the
+# POST /pulls PR open, the workflow dispatch POST) executes only when this
+# environment variable is exactly "1"; any other value, including absent,
+# keeps the stations closed. The hosted cron opts in explicitly in its env
+# block (the registered unattended-station authorization); a local or
+# otherwise unregistered run stays offline by default.
+ENV_NET_GATE = "ROCWASH_SELFEVOLVE_ALLOW_NET"
 
 
 def run(cmd, timeout=300):
@@ -141,6 +151,33 @@ def netrc_credentials(path):
         if entry and entry[2]:
             return entry[0], entry[2]
     return None
+
+
+def net_gate_missing():
+    """Default-deny network gate evaluation (red-sec-001; the
+    ai_flavor_apply.py net_gate_missing mirror block): the missing
+    environment list that keeps the network stations closed. The list is
+    empty exactly when ENV_NET_GATE is "1" (a value-based gate, not a
+    presence gate - any other value stays denied)."""
+    if os.environ.get(ENV_NET_GATE) != "1":
+        return [ENV_NET_GATE + " (must be 1)"]
+    return []
+
+
+def net_gate_refusal(station):
+    """One network station's gate verdict (red-sec-001): True = the station
+    must not touch the network; the refusal is printed as a typed
+    NET-GATE-REFUSED line (fail-loud, the refusal is data, never a silent
+    skip). Callers turn the verdict into their own refusal shape (a loud
+    fail-loud red in the exit face; a loud skip note in the judge
+    dispatch)."""
+    missing = net_gate_missing()
+    if missing:
+        print("NET-GATE-REFUSED %s: default-deny network gate closed "
+              "(missing environment: %s); no network attempted"
+              % (station, ", ".join(missing)))
+        return True
+    return False
 
 
 def gh_dispatch(auth, repo, workflow, ref):
@@ -283,7 +320,12 @@ def shutdown_tree(path):
 def dispatch_judge(ref):
     """Route the CI judge (R13 sub-face 4): a GITHUB_TOKEN push or PR
     open does not trigger workflows, so the round dispatches ci.yml at
-    its own ref; a failed dispatch stays loud data (desk watch covers)."""
+    its own ref; a failed dispatch stays loud data (desk watch covers).
+    Behind the default-deny network gate (red-sec-001): with the gate
+    closed the dispatch is refused loudly before any credential or
+    request work (desk watch covers)."""
+    if net_gate_refusal("CI judge dispatch"):
+        return
     auth = api_auth()
     if auth is None:
         print("no credential face: CI judge dispatch skipped (desk watch "
@@ -301,7 +343,16 @@ def exit_face(files, tree, overlap, direct_main):
     """Land the committed round: the PR exit by default (走pr 令 20261213),
     a direct main push only behind the explicit --direct-main flag, and
     even then recorded as a ledger row (the exemption never rides
-    silently). Returns the round exit code."""
+    silently). Every station here touches the network (the git push, the
+    POST /pulls PR open, the judge dispatch), so the default-deny network
+    gate (red-sec-001) closes the whole face when the opt-in environment
+    is absent: the refusal is a loud fail-loud red (rc 2) and the round
+    commit stays local. Returns the round exit code."""
+    if net_gate_refusal("round exit (git push / PR open / judge dispatch)"):
+        print("FAIL-LOUD: the round commit stays local (no push, no PR, "
+              "no judge dispatch); set %s=1 to authorize the network "
+              "stations" % ENV_NET_GATE)
+        return 2
     if direct_main:
         ledger_append({"schema": LEDGER_SCHEMA, "ts": utc_ts(),
                        "run": "round", "class": "exit",
@@ -878,6 +929,28 @@ def selftest():
                 os.environ.pop("NETRC", None)
             else:
                 os.environ["NETRC"] = saved_netrc
+        # default-deny network gate (red-sec-001): the pure evaluation face
+        # only (the stations themselves stay offline-untested here, same
+        # discipline as the REST POSTs above)
+        saved_gate = os.environ.get(ENV_NET_GATE)
+        try:
+            os.environ.pop(ENV_NET_GATE, None)
+            vec("net-gate-default-deny",
+                net_gate_missing() == [ENV_NET_GATE + " (must be 1)"],
+                "absent opt-in environment = the gate names the missing face")
+            os.environ[ENV_NET_GATE] = "1"
+            vec("net-gate-opt-in-empty-missing",
+                net_gate_missing() == [],
+                "the explicit 1 opt-in empties the missing list")
+            os.environ[ENV_NET_GATE] = "0"
+            vec("net-gate-other-value-still-denied",
+                net_gate_missing() != [],
+                "a value other than 1 stays denied (value gate, not presence)")
+        finally:
+            if saved_gate is None:
+                os.environ.pop(ENV_NET_GATE, None)
+            else:
+                os.environ[ENV_NET_GATE] = saved_gate
         body = pr_body(["a.md"], {"branch": "selfevolve/round-b",
                                   "head": "h", "mode": "clean-head",
                                   "dirty_entries": 4}, ["a.md"])
@@ -1109,6 +1182,18 @@ def main(argv=None):
     if args.selftest:
         return selftest()
     dry = args.dry_run
+    if not dry:
+        # the one round-start gate reading (red-sec-001): the verdict is
+        # disclosed once, loudly, before any work; the enforcement sits at
+        # the network stations themselves (a no-fix round must stay able to
+        # exit clean with the gate closed)
+        gate = net_gate_missing()
+        if gate:
+            print("net gate: DENIED (default-deny; missing: %s) - the "
+                  "push/PR/dispatch legs will refuse loudly"
+                  % ", ".join(gate))
+        else:
+            print("net gate: ALLOWED (%s=1)" % ENV_NET_GATE)
     if args.pin_repair:
         try:
             pin_repair_leg(dry, args.seed)

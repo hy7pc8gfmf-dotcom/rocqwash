@@ -4,6 +4,8 @@
 > 系统零自设评判：判定环＝prm_pack→盲预注册→prm_score→prm_route→prm_ledger（--state 自证）；
 > 记忆环＝exp 卡＋gap_cluster；反馈环＝八字段 prm_feedback。全部判定读数来自本仓 MCP 面工具。
 
+> **废立指针（2026-12-23·RW-UPG4-20261223 波·AUDIT-MASTER-20261222.md §三-7 单树单门裁定）**：本目录下 `system/` 与 `handoff-package/` 为 E12 世代冻结的出处快照（其 errors/registry.json 止于 E12），已由仓内 `RSI-SetCI/`（活正本·E21/RX-21/RSIREV 世代）收敛取代；八锚门（`.github/workflows/rsi-anchors-gate.yml`＋`tests/t_rsi_anchors.py`）自本裁定起只测 `RSI-SetCI/system-core/`。两快照按「留 pointer 不删树」处置，保留 #246 世代 provenance；修正案正本＝`RSI-SetCI/system-core/anchors.json` 2026-12-23 修正案条目。
+
 ## 目录
 
 ```

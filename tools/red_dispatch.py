@@ -21,10 +21,11 @@
       caller-designated `--json` / `--state-file` paths plus auto-tier command side
       effects; the selftest writes only mkdtemp directories. Auto execution is local;
       compilation thermal control stays inside the routed cw.sh tools.
-    Evidence.  `--selftest`: 12 offline vectors on mkdtemp fixtures with a fake cw.sh
+    Evidence.  `--selftest`: 13 offline vectors on mkdtemp fixtures with a fake cw.sh
       marker file (route families, placeholders, auto execution, state dedup, cooldown,
       report-only zero execution, stdin multi-event, fail-loud faces, rc recording, fix
-      list, determinism, single-object fallback); suite member tests/test_red_dispatch.py.
+      list, determinism, single-object fallback, shared shell gate); suite member
+      tests/test_red_dispatch.py.
     Exit-codes.  0 = processed (rc, timeout, and skip facts recorded; exit unchanged);
       2 = usage error (--param guard, --dry-run tier mismatch, negative --cooldown,
       selftest assertion); 9 = missing input (absent file, missing fields, unsolvable
@@ -59,7 +60,7 @@ PUSHCI_FAMILIES = ("B-netred", "E-coqchk-skipped")
 WORLD_REL = "ConstructiveWorld_Live"   # relative-name anchor (REGISTRY_REL at cw_doctor.py:102)
 DEFAULT_MAX_HEAL = "3"                 # same value as the --max-heal default 3 at pushci.py:2018
 DEFAULT_COOLDOWN = 600
-EXEC_TIMEOUT = 60                      # same cap as ON_RED_TIMEOUT at cw_sentinel.py:229
+EXEC_TIMEOUT = 60                      # same cap as ON_RED_TIMEOUT at cw_sentinel.py:402
 OUTPUT_CLIP = 400                      # same cap as clip(out, 400) at cw_sentinel.py:843
 FIX_CLIP = 200
 STATE_CMD_CLIP = 200
@@ -70,14 +71,12 @@ PARAM_KEYS = ("repo_path", "branch", "max_heal", "src", "world", "file", "apply"
 APPLY_TRUTHY = ("1", "true", "yes", "on")
 
 V_FILE_RE = re.compile(r"[A-Za-z0-9_./][A-Za-z0-9_./-]*\.v\b")  # word boundary; .vo is not swallowed
-# shell metacharacters; a value containing any of these is refused at command
-# construction. The set covers both executor shells the tool can land on:
-# the POSIX sh specials (first half) and the cmd.exe-active specials `%`
-# (variable expansion) and `^` (escape): subprocess shell=True runs cmd.exe
-# on Windows, so a value carrying % or ^ would execute differently per
-# platform (same input, different command), which the determinism contract
-# forbids (T0-5 platform-defect family).
-_SHELL_UNSAFE = set('; & | < > ( ) $ ` " \' \t \r \n \\ % ^')
+# the shell-metacharacter gate face is shared (RT-TOOLS-001): the frozen
+# metacharacter set and the two guards (shell_unsafe refusal + cmd_path
+# separator canonicalization) live in tools/shell_gate.py and are imported
+# below. This module keeps its historical attribute names (shell_unsafe,
+# cmd_path) so the route-parameter guards, the selftest vectors, and the
+# audit reproduction (rd.shell_unsafe('...%PATH%...') is True) stay stable.
 
 
 class DispatchError(Exception):
@@ -95,26 +94,18 @@ def clip(s, cap=OUTPUT_CLIP):
     return s if len(s) <= cap else s[:cap] + "...[clip]"
 
 
-def shell_unsafe(v):
-    """metacharacter guard on the command-construction face (injection defense; a value
-    containing a metacharacter is refused)."""
-    return any(c in _SHELL_UNSAFE for c in str(v))
+# shared gate import (RT-TOOLS-001; the decision on record: sibling import,
+# NO silent local mirror fallback - a missing shell_gate.py is a loud import
+# failure, so the gate cannot fork into two drifting copies). tools/ has no
+# package layout, so the module directory joins sys.path first (script runs
+# already lead with it; module consumers resolve the same face).
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import shell_gate
 
-
-def cmd_path(v):
-    """command-construction path canonicalization (T0-5 platform-defect fix at
-    the _SHELL_UNSAFE gate): on Windows the native separator (os.sep,
-    backslash) is refused by shell_unsafe (it is an escape character under
-    sh), so path-shaped parameter values are rewritten to forward slashes,
-    which both executor shells (sh, cmd.exe) and every routed tool accept.
-    No-op where os.sep is already "/"; a literal backslash inside a value on
-    POSIX stays refused (fail-loud preserved, no silent rewrite). Apply this
-    to path-shaped parameter values before shell_unsafe, never to branch
-    names or free-text values."""
-    v = str(v)
-    if os.sep != "/":
-        v = v.replace(os.sep, "/")
-    return v
+shell_unsafe = shell_gate.shell_unsafe
+cmd_path = shell_gate.cmd_path
 
 
 # ---- input parsing --------------------------------------------------------------
@@ -390,7 +381,7 @@ def write_json(path, obj):
 
 def run_dispatch_cmd(cmd):
     """command executor (same shape as the cw_sentinel fire_on_red executor,
-    py:831-842; 60s cap) → (rc|None, output). rc=None means timeout (the cap prevents
+    py:1148-1185; 60s cap) → (rc|None, output). rc=None means timeout (the cap prevents
     hangs; it does not guarantee completion)."""
     try:
         p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
@@ -916,6 +907,25 @@ def selftest():
         pretty = json.dumps(EV_B, indent=1, sort_keys=True)
         check("v12 pretty single-object fallback", len(parse_events(pretty, "t")) == 1)
         check("v12 JSONL three lines", len(parse_events(jsonl3, "t")) == 3)
+
+        # vector 13: the shared shell-gate face (RT-TOOLS-001) - the bound
+        # names are the shared module's own objects (the flip, not a copy),
+        # the audit reproduction value refuses and names its metachar, and
+        # the Windows path shape passes only via cmd_path canonicalization
+        check("v13 shared-gate identity",
+              shell_unsafe is shell_gate.shell_unsafe
+              and cmd_path is shell_gate.cmd_path)
+        poison = "ORG/R&echo INJECTED"
+        check("v13 injection-value refusal",
+              shell_unsafe(poison) and shell_gate.unsafe_reason(poison) == "'&'",
+              "reason=%s" % shell_gate.unsafe_reason(poison))
+        winpath = "D:" + os.sep + "repo" + os.sep + "world"
+        if os.sep != "/":
+            check("v13 cmd_path canonical face",
+                  cmd_path(winpath) == "D:/repo/world"
+                  and not shell_unsafe(cmd_path(winpath)))
+        else:
+            check("v13 posix backslash stays refused", shell_unsafe(winpath))
     finally:
         os.chdir(oldcwd)
         if old_log is None:
@@ -929,10 +939,11 @@ def selftest():
         sys.stdout.write("RED-DISPATCH-SELFTEST FAIL: %d failed check(s): %s\n"
                          % (len(failures), ",".join(failures)))
         return 2
-    sys.stdout.write("RED-DISPATCH-SELFTEST PASS: all 12 vectors passed (route "
+    sys.stdout.write("RED-DISPATCH-SELFTEST PASS: all 13 vectors passed (route "
                      "families/placeholders/auto execution/state dedup/cooldown/"
                      "report-only zero execution/stdin multi-event/fail-loud/non-zero "
-                     "rc recorded/fix list/determinism/single-object fallback)\n")
+                     "rc recorded/fix list/determinism/single-object fallback/"
+                     "shared shell gate)\n")
     return 0
 
 
