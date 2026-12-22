@@ -269,6 +269,14 @@ jobs:
     name: Mirror carry wait (E13, Windows (local self-hosted))
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 15
+    # N-2 (20261223): two decidable shapes of this check. (a) skipped on a
+    # pull_request cycle is the designed main-only face - the guard below;
+    # the bridge-resolved checkout cannot serve PR refs (R6(c) class, see
+    # the job comment above). (b) a mid-cycle conclusion null is a
+    # transient local-runner claim stall (runner offline or busy; the job
+    # bounds at timeout-minutes: 15 once claimed, and the stall always
+    # ends in an explicit conclusion or a rerun) - judge this check only
+    # at cycle completion, never rerun from a null snapshot alone.
     if: github.ref == 'refs/heads/main'
     steps:
       # E13 mirror-lag cure (20261222): the checkout below fetches the run

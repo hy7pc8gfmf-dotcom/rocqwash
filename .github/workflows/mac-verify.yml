@@ -38,7 +38,17 @@ jobs:
   macsuite:
     name: Self-test suite (macOS advisory)
     runs-on: macos-15
-    timeout-minutes: 15
+    # N-2 (20261223): this timeout bounds the queue wait, not the suite.
+    # Measured cancel shape (ci_triage family D-queue-wall): the macos-15
+    # hosted queue starves and the unclaimed job is cancelled at the
+    # 15-minute mark - run 234 job 157818514790 (2026-12-22 16:18:21Z ->
+    # 16:33:22Z) and run 235 job 157923129248 (18:32:39Z -> 18:47:40Z),
+    # runner_name empty and zero steps both times. 45 gives the queue
+    # three budget windows before age-out. continue-on-error below stays:
+    # this lane stays advisory and never blocking. The self-heal queue
+    # governor covers ci.yml runs only (WF_FILE='ci.yml'), so this
+    # job-level timeout is the lane's only bound.
+    timeout-minutes: 45
     continue-on-error: true
     env:
       ROCWASH_PY: python3

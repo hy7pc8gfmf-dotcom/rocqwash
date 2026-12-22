@@ -69,7 +69,8 @@ Derivation Chain (input → wash → verify → land → certify → push)
         done     done     done    (guard)     done*        done*     done     done
 
   done* = first generic per-file piece landed (wash: ledger executor · verify: four-pack ·
-          seam: fingerprint probe; the full R4 three-source conjunction remains TODO)
+          seam: fingerprint probe; R4 three-source gate resident (verify/r4_conjunction.py):
+          fixture scope reads PASS; the repo-scoped run reads PARTIAL)
 
   Unified entry: cli/rocqwash (subcommands scan / names / wash / verify / seam / certify / watch)
 ```
@@ -81,7 +82,7 @@ Derivation Chain (input → wash → verify → land → certify → push)
 | names | one or two `.v` | ordered statement-name list + N=N ordered-equality assertion | implemented |
 | wash | single `.v` + ledger JSON | washed `.v` (exact-string + count, idempotent) | implemented (`wash_engine.py`, ledger must be explicit); effort / work stream batch tool also landed |
 | compile | `.v` | `.vo` (magic `436f7121000160bc` check) | via cpu_guard |
-| verify(R4) | `.v`+`.vo` pair (± rc/log evidence) | green-verdict four-pack per-piece ledger + verdict | implemented (`verify_vo.py`); full R4 three-source unified entry is TODO (see §4 note) |
+| verify(R4) | `.v`+`.vo` pair (± rc/log evidence) | green-verdict four-pack per-piece ledger + verdict | implemented (`verify_vo.py` four-pack); the R4 three-source gate is resident (`verify/r4_conjunction.py`): the fixture scope reads PASS and the repo-scoped run reads PARTIAL (see §4 note ②) |
 | seam | single `.v` | W13 four-mechanism fingerprint candidate list + prescription mapping | implemented (`seam_probe.py`, candidates not verdicts) |
 | certify | dir / multi-world + manifest | two-tier freeze manifest freeze/check + push-window four-criteria + UNION v2 + frozen-eight registry check | implemented (`freeze_manifest.py` + `push_gate.py` + `frozen8.py`, see note ③) |
 | watch | runs evidence / remote | CI in-flight monitoring + pin-IP push (dry-run default) + ls-remote confirmation | implemented (`watch.py`, zero-route by construction) |
@@ -139,10 +140,16 @@ NOT auto-run by the unified entry (invoke directly with `python3`).
 >
 > Note ②: the extraction side of the full R4 three-source conjunction (bare
 > full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0) depends on
-> the `_abl1_4b_compile.py` ocamlc linker path (hardcoded opam paths); generalizing it
-> is over the scope of this round and is **honestly logged as TODO**; `verify_vo.py`
-> currently covers the four-pack segment (compiled-artifact side); the extraction-side
-> three-source conjunction awaits a later work stream.
+> the `_abl1_4b_compile.py` ocamlc linker path (hardcoded opam paths) to produce its bare
+> and probe extraction products. The gate itself is resident as `verify/r4_conjunction.py`
+> with suite cases `t_r4_conjunction_selftest` and `t_r4_conjunction_live` in
+> tests/run_tests.sh: the bundled fixture scope (`verify/fixtures/r4_live_pass`) reads
+> VERDICT: PASS (exit 0), while the repo-scoped run over `verified/` reads PARTIAL
+> (exit 3) - the extraction products are absent repo-wide (the ocamlc linker dependency
+> above names the producer), and the five-pattern net holds 2 adjudication stations:
+> `verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`
+> (P5 implicit-binder shape; the RoundSupport station is the one GAP-[RWUPG3]-[8]
+> registers). `verify_vo.py` covers the four-pack segment (compiled-artifact side).
 >
 > Note ③: `certify/` now holds three generic pieces: `freeze_manifest.py` (frozen),
 > `push_gate.py` (landed October 31, 2026 by the rqwash2 agent) and `frozen8.py` (the frozen-eight

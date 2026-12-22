@@ -61,7 +61,7 @@ definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 - **probe** - a trial compile: candidate files are compiled with `rocq c` inside a world and triaged by exit code into washable / born-clean / red-cause classes.
 - **gate4 / gate6 / gate7** - numbered checkpoints on the canonical path: gate4 = comment hygiene; gate6 = census wrapper (`verify/verify_gate6.py`); gate7 = English adaptation (CJK→0 plus the five-field header cap).
 - **W13** - the generation-gap seam probe (`seam/seam_probe.py`): classifies why a washed statement still fails, by four mechanism fingerprints, each mapped to a prescription.
-- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean (the extraction side is currently partial - see the honest-boundaries register in README_EN.md).
+- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean; the gate is resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest` and `t_r4_conjunction_live` in `tests/run_tests.sh`: the bundled fixture scope `verify/fixtures/r4_live_pass` reads VERDICT: PASS (exit 0), while the repo-scoped run over the `verified/` tree reads PARTIAL (exit 3) because the bare full-extraction and probe extraction products are absent repo-wide and the five-pattern net holds 2 adjudication stations (`verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`, P5 implicit-binder shape) - see the honest-boundaries register in README_EN.md.
 - **N=N** - the name-table assertion: the extractor reads N statement names before the wash and asserts the washed file declares exactly those N names in the same order (exit 2 on mismatch).
 - **world** - a self-contained copy of a source tree with its own dependency closure; probes compile against a world, and multi-world (UNION v2) manifests freeze per-world md5 trees.
 
@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（103 例）/ CI 工作流占位 - test suite (103 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（104 例）/ CI 工作流占位 - test suite (104 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -310,6 +310,14 @@ rocqwash/
 > Component-level details in [docs/zh/architecture.md](docs/zh/architecture.md) /
 > [docs/en/architecture.md](docs/en/architecture.md); contributing workflow in
 > [CONTRIBUTING.md](CONTRIBUTING.md).
+> U-3b-doc addendum (December 23, 2026, the RW-UPG5-20261223 doc-sync round): the R4
+> coverage word-faces synced to the tool-run verdict - the three-source gate is resident
+> (`verify/r4_conjunction.py`, suite cases `t_r4_conjunction_selftest` +
+> `t_r4_conjunction_live`); the bundled fixture scope reads VERDICT: PASS (exit 0) and the
+> repo-scoped run over `verified/` reads PARTIAL (exit 3: bare and probe extraction
+> products absent repo-wide, two five-pattern stations `verified/cure/cure_invariants.v:91`
+> and `verified/protocol/RoundSupport.v:33` standing); the suite roster in the Repository
+> Layout now reads 100 cases.
 
 ## Recursive Evolution Layer: Self-Verification, MCP, and the Capability Index
 

@@ -239,7 +239,8 @@ t_dual_scan \
  t_prm_faces_regression \
  t_exp_list_antiloop \
  t_exp_list_batch_filter \
- t_repair_pin"
+ t_repair_pin \
+ t_rubric_c4_selftest"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1432,6 +1433,24 @@ t_r4_conjunction_live() {
   rc=$?
   [ "$rc" -eq 1 ] || { echo "dirty fixture should read RED exit 1, got $rc"; printf '%s\n' "$out"; return 1; }
   printf '%s' "$out" | grep -q 'VERDICT: RED' || { echo "dirty fixture output is missing the VERDICT: RED line"; printf '%s\n' "$out"; return 1; }
+}
+
+t_rubric_c4_selftest() {
+  # 20261223 RW-UPG5-20261223 wave hookup (N-4b): the rubric C4 machine check
+  # (verify/rubric_c4_machine_check.py) joins the gate as a resident suite
+  # case in standalone form.  This row is the GAP-[RWUPG4]-[26] cure by that
+  # gap's own promotion path (the UPg4 riding stanza inside
+  # t_r4_conjunction_selftest becomes its own roster row, restoring
+  # one-face-per-case failure attribution).  The frozen 29-vector selftest
+  # covers criteria 1-5 green/red/no-data paths, typed refusals, the sec.S.2
+  # ban, and the prm_pack face-guard crosscheck; a DRAFT name misused as a
+  # pack rubric_ver stays RED on the checker face (promotion_gate
+  # redname=DRAFT_MARKER, exit 1).  The live-ledger judgment stays out of
+  # the suite by the item's own Direction: while the rubric is DRAFT and
+  # calibration is pending the honest live reading is RED/NOT-GREEN, so a
+  # permanent-green live assertion is impossible by design.  Zero network,
+  # zero compile, temp-only writes (the checker's own temp discipline).
+  "$PY" -I -B "$REPO/verify/rubric_c4_machine_check.py" --selftest
 }
 
 t_net_diag_selftest() {
