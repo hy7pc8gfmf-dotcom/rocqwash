@@ -1,0 +1,314 @@
+{
+  "skill_id": "cw-dispatch-protocol",
+  "file": "docs/skill-sources/cw-dispatch-protocol/SKILL.md",
+  "bytes": 78890,
+  "md5": "c32a1a7813533c764e1db71531287819",
+  "header_lines": [1, 14],
+  "casting": "curated-complete",
+  "behavioral_lines": [
+    {"line": 6, "text": "  ConstructiveWorld 多席位派发协议 v2.10——并发墙对策全套条款（A-Q/R'/P2/U 索引见正文条款总目）。凡派发任何席位、写任何任务书、发任何派发广播之前加载本技能，把条款 A-Q/R'/P2/U 与两组纪律（红线律 v2.0 六条＋经验卡双目录）默认内嵌进任务书与广播。触发词：派发/席位/任务书/广播/并发墙/温控包裹 cpu_guard v3/席位帽/第 0 步加载/单写者锁/切片预算/冻结交棒/fail-loud/公理卫生/注释卫生/硬闸红/三面掘进/双翼对进/并发额度/免费套餐/裁体会话。条款细则（含积压策略/ResumeWorkflowRun/四步节奏/裁体会话判例）全在正文条款总目与分条款节。"},
+    {"line": 13, "text": "（**版本沿革全史指针**：题行 v2.1→v2.18 版本链长注＋条款 E/K/N 内嵌沿革碎注＋条款总目迁入注已逐字整卷迁出至 `references/version-lineage.md`——沿革全史·按需读〔考证立法时序/版本增量边界/反向修订覆盖链/判例源流时读〕；现行执法一律以本正文条款为准。）"},
+    {"line": 65, "text": "- **执行： fail loud, no silent degradation——失败要响，不许静悄悄降级。**"},
+    {"line": 72, "text": "- **新件/换体 Require 面禁带公理壳线**：黑名单 token `Lra/Psatz/Reals/ClassicalDedekindReals/FunctionalExtensionality/Micromega`（传播链：Lra→Rdefinitions→ClassicalDedekindReals 三公理同车；Psatz→RMicromega→Raxioms 同链）。**回潮三连判例**：W1-W3（0921）清零后 R109/R116b/commit 乙三连带回——根因=「身换壳留」（替换件旧 require 行残留）＋新件出生自带（ToyR_SupplyAssembly/PA_ToyR 判例）。"},
+    {"line": 91, "text": "- **CI 哨兵硬闸（gate1-gate4）exit1 咬合期禁降级**：禁改 continue-on-error/黄档警告/warning-only 换表面绿——动闸换绿=组织级假绿（假绿族谱第七变体）。"},
+    {"line": 109, "text": "- **锁纪律五弧（v2.4 20261003 成文——全程弧序不可缺段）**：①**noclobber 独占创建**（`set -C` 禁覆盖写，已存在即让位退出留痕）→②**读回自署名**（读回验 seat==self）→③**窗内周期抽读**（持锁期定期回读锁面验 self 仍在——LOCK-PERIODICREREAD，锁窗内静默消失判例）→④**失锁自让**（抽读发现锁面易主或消失——立即停止一切写权面作业并响亮留痕申报，禁借旧锁凭据续写）→⑤**收口改名留痕**（作业完成后锁面**改名**为 `CLOSED-<席号>-<日期>` 形留痕，禁静默删除——删除=审计链断，判例卡 LOCK-PERIODICREREAD 族）。"},
+    {"line": 118, "text": "- **冻结交棒四件套（v2.4 20261003 成文体例——741→800 接力链九棒验证）**：①**正本 md5**（staged 块逐件）＋②**进度账**（精确到行号/发数）＋③**入口指针**（下一发预置修复/续席取件入口，turnkey 可续）＋④**遗物清单**（沙箱件/锚/旗标逐件列名并注明处置态）；附**回执**（总判定段/检索台账/计划vs实绩）为随行第五件；续席「遗产续作」以冻结件为唯一起点，零重做。"},
+    {"line": 121, "text": "- **反陈旧锚**：一切引用以开工时盘面实测为准（md5/行数三读稳态）；派令账与盘面不符时以盘面为准并响亮登记（BASELINEDRIFT），禁按令账字面寻件。"},
+    {"line": 124, "text": "- **每席开工第 0 步＝经 Skill 工具加载对应技能全文＋grep 检索台账**：席位开工必先经 Skill 工具加载其任务对应技能（涉 .v 施工/编译=cw-ci-sop；涉派发/任务书=本协议；涉论文=cw-paper-sop；**涉深度探索/深度挖掘/前沿攻坚=cw-deep-mining〔v2.5.2 增补·20261007 用户令〕**），并 grep `ConstructiveWorld\\演变\\经验\\检索索引.md` 任务关键词定位判例卡——**经验卡是修订/施工素材的正式载体**，判例引用以卡号为准；禁凭记忆或会话转述替代技能全文（转述丢条款=约束力流失源）。凡立「墙候选/真墙/开放前沿」判定＝必附复审触发条件（cw-deep-mining §1.2·无复审条件的墙判定不予收口）。"},
+    {"line": 129, "text": "- **first-lock-wins**：同主件双席对撞时，**先合法立锁并读回 self 者全权续作**，后至席即让位退出留痕（ARB724 判例）——禁后至席以「任务书在先」主张覆夺（覆夺=LOCK-BATCHREESTABLISH-OVERTAKE 同构病）。"},
+    {"line": 133, "text": "- **mid-flight 改令即达**：作业中途改令（改目标/改预算/改落位）必须以 SendMessage 直达在飞席，并经其**显式让位或承接响应**方生效（763R/765 两例：改向即时送达=零废工）；改令未达=原令继续有效，禁主会话按新令对原领地另派（与上一条联动防双主）。"},
+    {"line": 138, "text": "- 产出文书（执行记录/总单/审计书/交棒账）的**落位路径必须在派令中显式指定、在产出文书中显式申报**（绝对路径）——路径差≠未作业（三案主会话按令勘验约定位扑空，误判「文书未产」实系落工作区根）。"},
+    {"line": 156, "text": "- **v4.1 派发即广播律（20261011 用户令「固定模式·不用每次都说」·同日二次令「工单直接嵌入·含技能装载·免广播」）**：温控 v4 包裹、注释规范、红线律、技能装载令**一律不再逐席广播**——**每份工单提示词直接嵌入 v4 标准块全集**（①温控两形块＋②共同尾行技能装载令＋③编译席形④注释规范＋⑤红线律——派发方写任务书时按席型原样附入＝履约·缺块＝派发方违规 fail-loud 补发），对在飞席的广播仅用于追加令/排程变更。席回执须登记「已载」（第 0 步装载项）。**v4 标准块模板（两形＋共同尾行）**："},
+    {"line": 159, "text": "  - **共同尾行（技能装载令）**：Read 直读对应技能全文并回执登记「已载」——编译/CI 席＝`C:/Users/Live/.zcode/skills/cw-ci-sop/SKILL.md`＋`cw-dispatch-protocol`；摸底/深挖席＝`cw-deep-mining`；论文席＝`cw-paper-sop`；子代理 Skill 面缺载时直读等效（v2.5.1 双轨解）·任务书统一带绝对路径禁席寻路。"},
+    {"line": 219, "text": "**凡审计/铸造/盯防/记账/勘形类工作流（无论目标仓），席位与脚本必须优先加载并调用 rocqwash MCP 工具链/审计链**（会话 MCP 注册表 mcp__rocqwash__* 全量·席内 `LocalToolSearch select:mcp__rocqwash__<tool>` 加载后 DeferredToolCall 调用）："},
+    {"line": 230, "text": "**三条执行律**：①**席内实弹必走 MCP 面**——`world.run` 直跑 tools/*.py 审计工具=违律；②**不适用须如实登记**——三种不适用形（MCP 服务 down〔断连台账判例〕/30 秒响应帽对重型件不适用〔候异步票据面〕/目标面无对应工具）均须在脚本注释+回执【不适用登记】节写明理由与替代形·禁默不作声；③**开发自检面豁免**——`--selftest`/meta 元验证属仓内测试契约（工具文档自述 selftest 停 CLI 侧）·照常 CLI 跑·不属违律。"},
+    {"line": 235, "text": "凡任务书含「编译/验证/修复循环」的席位，派令四件硬保护：①**首动作＝确定性命令**——ask 首行给精确命令（逐字），席位第一动作只能跑它（覆盖规划冲动）；②**有界读**——只准 ±30 行报错上下文，禁长读长规划；③**静默违规线**——规划型沉默超 10 分钟＝违规，值守可杀席重派；④**根治＝首编译做进 world.run 席前机械步**——脚本形状允许时首编译/首验证排在席位 ask 之前，席位只接编译输出进入「修一处→再编→逐轮记录」循环。铸造侧正本=cw-wf-dispatch §〇·八；卡=exp/seat-first-action-zero-compile-20261128（EXP-20261128-0002）。"},
+    {"line": 239, "text": "1. **构造性律**：语义四禁之零（全局假设/证明放弃/检查弱化〔Unset Guard/Positivity Checking·Obligation 未清〕/经典与选择〔Classical/EM/FE/PI/经典实数〕）——兜底判据＝gate2 内核裁决 `Closed`（词面仅预筛）。例外册：lia/lra 存量冻结不追溯；lra-R/Lra/Reals Require 绝对禁。"},
+    {"line": 240, "text": "2. **Set 承载律（路径 A 全 Set 化·v2.4）**：律二＝路径 A——一切具名构造 Set 承载·谓词位 QltT/QeqT·内嵌位零 Prop 组件·Prop 语句零新铸·登记册冻结存量日落强制·提取四证 4a-4d 随附。〔v2.0-v2.3 细则存照＝白皮书 v2.4 §三律二（born-clean 档／Qlt-in-sigT 存量托管／泄露三通道）——v2.4 起以路径 A 为唯一约束·卡 E-STAGING-LAWA-路径A立为唯一约束登记册冻结-20261024〕"},
+    {"line": 241, "text": "3. **实质律**：使命语句证明体实质推导链（单发空壳违规）·**定义与构造性非平凡定理一律 Defined 透明（能用透明的不用 Qed.——透明化令·用户令 20261112：Qed 保留面＝纯 Prop 证明桥／透明化有实证代价且显式申报·禁默认 Qed 惰性）**·定义 Defined 透明·辅助件豁免·平凡显式申报。"},
+    {"line": 242, "text": "4. **提取执行律**：4a 可提取（差分零失名＋Obj.magic=0）｜4b 可执行（旗舰 RunAlive·concfin 活体堵漏）｜4c 能用（见证内容产出且可独立核验·输出与文档契约逐项咬合·禁 exit 0 充当能用料证·v2.2）｜4d 好用（性能合格线入模块文档·**实测超线＝不合格**·响亮申明仅构成例外登记册受理要件〔申明＋理由＋改进路径＋日落复审四件〕·**无登记之超线不达标＝违规**·v2.3；**`vm_compute` 映射内重算子必以 `let` 单次共享绑定＋纯 conversion 桥接，重复重算属结构性 4d 违规不可豁免·v2.13**）。"},
+    {"line": 243, "text": "5. **诚实接口律**：非可判定前提消解或显式披露（Set 形）·不可证主张 rLPO 归约形登记。"},
+    {"line": 244, "text": "6. **签名稳定律**：改导出签名必出迁移账——下游级联先查账后考古。"},
+    {"line": 250, "text": "- **先检索后动手**：遇编译错误/签名不匹配/证明卡点，先 grep `D:\\ComplexAnalysis\\ConstructiveWorld\\演变\\经验\\检索索引.md` 症状表定位卡号，再读卡全文；同时扫 `D:\\ComplexAnalysis\\新算法实践\\attn\\cards\\` 的 E-STAGING 系（同名主题可能双目录都有）。"},
+    {"line": 251, "text": "- **后沉淀回填**：索引中没有的新问题立即沉淀新卡（格式照 E000-模板：编号/标题/类别/关键词/报错症状/卡点现象/根因/突破解法/适用场景/关联卡），并发期用 `E-STAGING-WangWW-<slug>` 防撞号，**新卡必须回填检索索引**。"}
+  ],
+  "query_examples": [
+    {"q": "任务书模板在哪 派发要内嵌哪些条款 红线律怎么嵌", "expect": ["cw-dispatch-protocol::s30"], "note": "copy-paste embedded template is the dispatch-time core lookup; vocabulary mirrors s30 symptoms/keywords"},
+    {"q": "编译又慢又撞帽 一次能开几个席 cpu_guard 包裹了吗", "expect": ["cw-dispatch-protocol::s02", "cw-dispatch-protocol::s12"], "note": "clause A compile throttle + clause K quota; overlap on 编译帽/并发/温控包裹 vocabulary"},
+    {"q": "两个席抢同一个文件 锁怎么立 撞了听谁的", "expect": ["cw-dispatch-protocol::s13", "cw-dispatch-protocol::s16"], "note": "single-writer lock (L) + first-lock-wins collision discipline (O)"}
+  ],
+  "sections": [
+    {
+      "section_id": "cw-dispatch-protocol::s01",
+      "title": "锚引索引（检索导航·非新增法条——只索引既有条款现行文）",
+      "lines": [15, 32],
+      "symptoms": ["这个关键词归哪条条款", "thermal 温控在哪条", "curloptresolve 钉 IP 在哪条", "cancel-in-progress 在哪条", "单飞是哪条", "舞步是哪条", "DNS 劫持哪条管"],
+      "keywords": ["锚引索引", "检索导航", "thermal", "curloptresolve", "cancel-in-progress", "单飞", "舞步"],
+      "summary": "关键词→条款映射的检索导航索引（thermal=A/R、curloptresolve=K、单飞=B/M、舞步=S#8），非新增法条。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s02",
+      "title": "条款 A · 编译节流与温控包裹（v2.5 增补铁律）",
+      "lines": [33, 38],
+      "symptoms": ["编译要不要包 cpu_guard", "能不能裸调编译", "同时开几个编译", "编译前查几道 coqc", "TempLimit 设多少", "一轮编几个文件", "巨件并发几道安全", "编译道数上限"],
+      "keywords": ["cpu_guard", "温控包裹", "编译节流", "三档分级", "TL98", "tasklist查道", "裸调禁令"],
+      "summary": "一切编译必经 cpu_guard v3 包裹禁裸调；并发三档（巨件≤2/常规≤3/小叶8）；一轮一件·TL98 现役（TL96 修订已被反向修订勘误覆盖）。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s03",
+      "title": "条款 B · 网络节流（单飞+间隔+退避）",
+      "lines": [39, 43],
+      "symptoms": ["网络请求能并发几个", "两次网络调用隔多久", "失败能不能连发重试", "超时 429 403 怎么办", "单飞是什么意思"],
+      "keywords": ["单飞", "30秒间隔", "退避120s", "429", "网络节流"],
+      "summary": "网络单飞：本席任一时刻 ≤1 个在途请求；相邻调用 ≥30s；失败退避 sleep 120s 禁连发重试。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s04",
+      "title": "条款 C · 请求合并（一次请求多步）",
+      "lines": [44, 49],
+      "symptoms": ["一次请求干多步行不行", "碎 grep 调用太多", "独立小伤怎么批量修", "怎么少发请求省预算", "锚点验证怎么合一"],
+      "keywords": ["请求合并", "复合命令", "批量修", "脚本化", "碎调用禁令"],
+      "summary": "复合命令一次多步、独立机械伤一轮批量修、N 锚点验证=1 脚本，禁「一次一 grep」碎调用模式。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s05",
+      "title": "条款 D · 全局节流旗标",
+      "lines": [50, 54],
+      "symptoms": ["撞了 1302 怎么办", "撞了 429 怎么办", "节流旗标怎么写", "_RATE_THROTTLE 在盘什么意思", "旗标多久过期"],
+      "keywords": ["_RATE_THROTTLE", "1302", "429", "节流旗标", "30分钟过期"],
+      "summary": "遇 1302/429 立写 attn/_RATE_THROTTLE 旗标，全体每批调用前查旗标 sleep 120s；30 分钟自动过期，主会话核查清除。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s06",
+      "title": "条款 E · 相位错峰（v2.4 20261003 用户令修订——间隔 20 秒）",
+      "lines": [55, 58],
+      "symptoms": ["派席间隔多少秒", "两席同时高频修复行吗", "相位要不要标注", "错峰间隔能豁免网络节流吗"],
+      "keywords": ["相位错峰", "20秒间隔", "修复高频", "相位标注", "共振禁令"],
+      "summary": "派席间隔 20 秒错峰并标注相位类型（编译重/修复高频/分析轻），禁两席同入修复高频相位；B/A 节流照旧叠加。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s07",
+      "title": "条款 F · 窗限试探",
+      "lines": [59, 63],
+      "symptoms": ["这个窗能开几席", "触发限流怎么补位", "用户定额和实测谁说了算", "窗限序列怎么浮动"],
+      "keywords": ["窗限试探", "满编", "排队候补", "用户定额覆盖"],
+      "summary": "每窗先以 1 席试探实测并发值再满编；限流触发则排队候空递补禁硬派；有用户定额时定额覆盖试探值禁降额。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s08",
+      "title": "条款 G · fail-loud（响亮执行，20260924 增补）",
+      "lines": [64, 70],
+      "symptoms": ["失败能不能静默降级", "计划数和实绩数不符怎么办", "编译失败要不要报原文", "旧判词被证伪怎么办", "降级怎么登记"],
+      "keywords": ["fail-loud", "静默降级", "升级方向", "计划实绩对照", "勘误升格"],
+      "summary": "失败要响禁静默降级：降级显式＋升级方向、计划实绩响亮对照、编译失败报错原文、证伪判词升格响亮登记。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s09",
+      "title": "条款 H · 公理卫生（20260925 增补——R130 零公理微波＋R131 CI 硬闸判例沉淀）",
+      "lines": [71, 80],
+      "symptoms": ["新件能带 Lra/Reals 吗", "公理黑名单 token 有哪些", "gate1 守卫什么时候跑", "环境级第五证怎么判", "播种 vo 会不会带毒", "SW2 全字面是什么", "拆分波合流要什么前置"],
+      "keywords": ["公理卫生", "gate1", "gate2", "黑名单token", "第五证", "SW2", "digest检疫"],
+      "summary": "新件/换体 Require 面禁带公理黑名单（Lra/Psatz/Reals 系），gate1 守卫强制，波收口过 coqchk -o 第五证，播种按 digest 检疫。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s10",
+      "title": "条款 I · 注释卫生（20260925 增补——国际标准库目标·主支注释纪律；v1.1 清洗规则扩展）",
+      "lines": [81, 89],
+      "symptoms": ["注释能写战役流水吗", "头注五字段是什么", "62 禁词清单在哪", "工程黑话哪些词禁用", "注释清洗怎么走", "交付方要预清洗吗", "注释唯一受众是谁"],
+      "keywords": ["注释卫生", "五字段", "62禁词", "黑话族谱", "清洗波", "预清洗义务"],
+      "summary": "注释三域全量卫生：头注五字段＋62 禁词零＋工程黑话族谱零＋主支三类禁写；唯一受众＝无项目内部上下文的国际读者。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s11",
+      "title": "条款 J · 硬闸红保持（20260925 用户令立律——R135/R134 gate4 存量红判例沉淀）",
+      "lines": [90, 95],
+      "symptoms": ["CI 硬闸红能不能改黄档放行", "continue-on-error 换绿行不行", "存量红和新伤红怎么分", "什么时候能买到绿", "前置闸夭折连带红算谁的"],
+      "keywords": ["硬闸红保持", "黄档禁降级", "存量红", "新伤红", "父run对照"],
+      "summary": "CI 哨兵硬闸 exit1 咬合期禁降级换表面绿；判红先辨存量/新伤（父 run 同位同因对照）；绿唯一来源＝存量清偿后闸自然翻绿。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s12",
+      "title": "条款 K · 席位定额与满载轮补（20260928 用户令增补；20260929 用户令上调 6 席，v2.2）",
+      "lines": [96, 106],
+      "symptoms": ["一次最多派几席", "编译席上限几个", "任务切片能超一小时吗", "完席后要不要补派", "凌晨窗能多开几席", "席位要后台跑吗", "网络断了任务书要写什么"],
+      "keywords": ["席位定额", "三档制", "编译帽≤3", "满载轮补", "切片1小时", "NET-HEAL", "后台运行"],
+      "summary": "会话席三档（默认≤5/凌晨≤6/频繁编译窗≤7）＋编译帽≤3 恒硬双轨；切片≤1h；满载轮补后台零阻塞；NET-HEAL 块必内嵌任务书。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s13",
+      "title": "条款 L · 单写者锁协议（20261001 增补——LW M0 终装面判例沉淀；v2.4 20261003 五弧/三证/R 版恢复制成文）",
+      "lines": [107, 115],
+      "symptoms": ["两个席要改同一文件怎么办", "锁怎么立怎么验", "锁不见了怎么办", "他席的锁能不能碰", "席位坠毁后怎么恢复", "领地要不要申报", "孤儿锁僵尸锁谁仲裁"],
+      "keywords": ["单写者锁", "noclobber", "五弧", "判死三证", "僵尸锁", "R版恢复", "领地申报"],
+      "summary": "共享主件写权走锁五弧（noclobber 独占→读回 self→周期抽读→失锁自让→收口改名留痕）；他席活锁零触碰；恢复以 R 版为单位。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s14",
+      "title": "条款 M · 切片预算与冻结交棒（20261001 增补——LW M0 终装面判例沉淀）",
+      "lines": [116, 122],
+      "symptoms": ["发数预算用完了怎么办", "交棒要带哪四件", "任务量级超预算怎么办", "台账和盘面不一致听谁的", "同一块能两席同时写吗"],
+      "keywords": ["发数预算", "冻结交棒", "四件套", "拆片重派", "反陈旧锚", "单写者纪律"],
+      "summary": "编译席必带全程发数预算恰尽即冻结；交棒四件套（md5/进度账/入口指针/遗物清单）；量级超限拆片重派；一切以盘面实测为准。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s15",
+      "title": "条款 N · 第 0 步加载与读单预算（v2.4 20261003 新立——用户令；sess_a1752f28 38 席全量执行验证）",
+      "lines": [123, 127],
+      "symptoms": ["席位开工第一步做什么", "技能加载失败怎么办", "子代理载不了技能怎么办", "经验卡怎么检索", "前置读单太多读不动怎么办"],
+      "keywords": ["第0步", "Skill装载", "缺载兜底", "绝对路径直读", "读单预算", "检索索引"],
+      "summary": "第 0 步＝Skill 加载对应技能全文＋grep 检索索引定位判例卡；缺载走任务书内嵌＋绝对路径直读双轨；读单配预算超量拆预备席。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s16",
+      "title": "条款 O · 派令纪律与对撞防再犯（v2.4 20261003 新立——ARB724/724R/739/763R/765 判例族成文）",
+      "lines": [128, 136],
+      "symptoms": ["双席对撞听谁的", "同一派令能再派变体吗", "中途改令怎么送达", "锚值要几位", "怎么判断是不是他机在写", "派发前要查什么唯一性"],
+      "keywords": ["first-lock-wins", "变体禁重派", "唯一性自查", "mid-flight改令", "锚值六位", "provenance三证"],
+      "summary": "first-lock-wins 先合法立锁者续作；同令禁重派变体；mid-flight 改令直达待显式承接；锚值六位；扫验他机在写必带 provenance 三证。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s17",
+      "title": "条款 P · 文书落位路径差申报（v2.4 20261003 新立——753/758/763 三案文书落工作区根非 attn/ 约定位·主会话勘验扑空误判）",
+      "lines": [137, 141],
+      "symptoms": ["产出文书放哪要不要申报", "落位失败能改道吗", "任务书里能写相对路径吗", "技能多版本读哪份", "勘验扑空算不算未作业"],
+      "keywords": ["落位申报", "绝对路径律", "路径差", "双位查", "版本点名"],
+      "summary": "文书落位路径派令显式指定＋产出显式申报；改落位首行申报实际路径＋原因；一切输入输出技能路径走绝对路径禁相对。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s18",
+      "title": "条款 Q · 提交面用语映射义务（v2.4 20261003 新立——用户令「审稿人视角＋主流库规范」最高裁决尺；术语表 §4.5 两级规则〔不存在豁免〕同步）",
+      "lines": [142, 146],
+      "symptoms": ["内部术语能进论文吗", "落刀回执这些词提交面怎么写", "判例卡号怎么引用", "新约束的裁决尺是什么", "两级规则是什么"],
+      "keywords": ["用语映射", "术语表4.5", "提交面", "审稿人裁决尺", "双语纪律"],
+      "summary": "产出物流入提交面必须按术语表 §4.5 映射改写（落刀→修改/回执→执行记录）；判例引用规范形＋卡号双层；裁决尺＝mathlib/CPP 评审观感。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s19",
+      "title": "条款 R · 温控联动铁律（v2.5 20261006 新立——用户令「全席全脚本包裹·防热过载宕机·凡智能体启动即遵循」）",
+      "lines": [147, 164],
+      "symptoms": ["长循环要不要让渡档位", "_THERMAL_LEVEL 怎么读才算新鲜", "G3 能不能杀编译", "温升多少要停炮", "哨兵死了怎么办", "工单里温控块怎么写", "双车道双槽位怎么配", "编译权怎么交接"],
+      "keywords": ["温控联动", "thermal_client", "TL98", "fresh断言", "G3禁taskkill", "v4机械闸", "派发即广播", "双车道"],
+      "summary": "三件套温控联动＋TL98＋fresh 断言（＞2min 禁盲等）＋G3 禁 taskkill＋v4 三机械闸；v4.1 派发即广播＝工单直嵌标准块免逐席广播。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s20",
+      "title": "条款 R' · 三面掘进阵型（v2.6 20261023 新立——S11/S12 用户令三面同掘实证·大模块消解/洗波战役标准阵型；S10 单席→S11 三面→S12 五席阵演进定谳）",
+      "lines": [165, 185],
+      "symptoms": ["大模块消解用什么阵型", "头部面中间席尾翼席怎么分工", "交割账什么格式", "两席编辑区怎么隔离", "写权矩阵要不要下发", "接任席开工先做什么", "CI 操作什么时机能做"],
+      "keywords": ["三面掘进", "头部面", "交割账", "边界硬隔离", "写权矩阵", "预勘炮证", "CI操作时机"],
+      "summary": "大模块洗波默认三面阵型（头部唯一编译线＋中尾零编译交割账＋增援探针预铺接力）；编辑区硬隔离·写权矩阵显式·预勘-炮证收束。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s21",
+      "title": "条款 S · runner 生命周期与跨机 CI 协作律（v2.8 20261026 新立——set-runner DPAPI 断线 9 天根因定谳＋tau CI 沉没/Rerun 全链判例）",
+      "lines": [186, 199],
+      "symptoms": ["runner 掉线怎么拉起", "runner 断线九天什么病", "多个 runner 怎么区分身份", "main 和 PR 并发策略怎么设", "run 卡 queued 怎么办", "CI 构建循环怎么防空磨", "保护分支推送失败怎么重试"],
+      "keywords": ["runner生命周期", "WMI拉起", "DPAPI残标", "并发不对称", "cancel-in-progress", "早停", "保护舞步"],
+      "summary": "runner 判活双证＋WMI 跨会话拉起＋DPAPI 残标判据树；main=false/PR=true 并发不对称；构建循环首错早停＋显式超时帽；保护舞步整舞重试。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s22",
+      "title": "条款 T · 工作流脚本铸模律（v2.9 20261029 新立——CreateWorkflow 编译诊断三例同坑·卡 E-STAGING-KB55-DWF-CHAIN-AWAIT-USE-SITE-REJECT-20261029）",
+      "lines": [200, 207],
+      "symptoms": ["workflow 脚本报 Node<T> 错", "ask 不 await 会怎样", "草稿脚本改完怎么重交", "在飞 run 能改模型吗", "任务默认走工作流还是 Agent", "completed 能 resume 吗"],
+      "keywords": ["铸模律", "await ask", "Node句柄", "workflow-drafts", "supersede", "运行期判决"],
+      "summary": "agent 句柄与 await ask 拆两行（链式=Node 未决值·编译能过使用点必炸）；诊断后 Edit 原位修重交禁 inline；GUI 改模自动 supersede 禁 resume。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s23",
+      "title": "条款 U · 并发额度模型（v2.10 20261107 新立——20261105-06 夜间值守额度账沉淀·免费套餐 start-plan·判例源 duty-ledger-夜间值守.md）",
+      "lines": [208, 216],
+      "symptoms": ["免费套餐能挂几席", "工作流数上限多少", "额度耗尽了会怎样", "跨套餐切换注意什么", "额度账怎么记"],
+      "keywords": ["并发额度", "总并发≤5", "工作流≤3", "四元账", "code1005", "静默死循环"],
+      "summary": "每轮派发前对表额度四元账（总并发≤5/工作流≤3/单流按余量配型）；额度耗尽=provider 无限重试静默死循环，超限即不派候额度窗。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s24",
+      "title": "条款 V · rocqwash MCP 审计链优先铁律（v2.11 20261122 用户令——「必须调用：工具链、审计链·rocqwash MCP·vacgen 等」成律）",
+      "lines": [217, 232],
+      "symptoms": ["审计工具直接跑脚本行不行", "审计记账走哪个通道", "MCP 工具不适用怎么办", "exp 记账用什么", "vacgen 走哪条通道", "自检脚本算不算违律"],
+      "keywords": ["rocqwashMCP", "审计链优先", "net_probe", "vacgen_generate", "exp_append", "不适用登记"],
+      "summary": "审计/铸造/盯防/记账/勘形类工作流必走 rocqwash MCP 面（席内 LocalToolSearch 加载）；CLI 直跑=违律；不适用须【不适用登记】禁默不作声。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s25",
+      "title": "条款 W · 首动作铁律（v2.12 20261128 新立——席位过度规划零编译第 4 类损耗形态沉淀；dsum 案 1h08m 零编译·手术 run 5cbe13c7）",
+      "lines": [233, 236],
+      "symptoms": ["席位接单后光规划不编译", "首动作应该是什么", "席位读太多报错上下文", "席位沉默太久能不能杀", "怎么根治过度规划"],
+      "keywords": ["首动作铁律", "确定性命令", "有界读", "静默违规线", "零编译损耗"],
+      "summary": "编译循环席四件硬保护：首动作=逐字确定性命令·有界读 ±30 行·规划型沉默超 10 分钟可杀席·根治=首编译做进席前机械步。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s26",
+      "title": "红线律 v2.0 六条（20261008 用户令修订——判据优先·例外登记·闸绑定；v1.0 四条存史于白皮书附录）",
+      "lines": [237, 247],
+      "symptoms": ["六条红线是什么", "能用 Axiom Admitted 吗", "语句要不要 Set 承载", "证明能不能 Qed 封死", "提取差分是什么", "签名改了要做什么", "例外怎么登记"],
+      "keywords": ["红线律", "构造性律", "Set承载", "实质律", "提取执行", "签名稳定", "例外登记册"],
+      "summary": "默认内嵌六律：构造性/Set 承载（路径A）/实质/提取执行 4a-4d/诚实接口/签名稳定；无登记之例外＝违规；交付前自检六动作。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s27",
+      "title": "经验卡双目录纪律（先检索后动手/后沉淀回填——默认内嵌，20260924 用户令全文）",
+      "lines": [248, 252],
+      "symptoms": ["遇到编译错误先查什么", "经验卡在哪检索", "检索索引在哪", "新问题要不要沉淀卡", "新卡回填哪里"],
+      "keywords": ["经验卡", "检索索引", "先检索后动手", "E000模板", "E-STAGING", "回填"],
+      "summary": "先检索后动手（grep 检索索引定位卡号再读卡全文＋扫 attn/cards E-STAGING 系）；后沉淀回填（新问题立即沉淀新卡并回填索引）。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s28",
+      "title": "1302 击坠处置",
+      "lines": [253, 257],
+      "symptoms": ["席位死于 1302 怎么办", "击坠后遗产怎么收", "限流窗过了怎么续建", "主会话要不要接管"],
+      "keywords": ["1302", "击坠处置", "验尸收割", "主会话接管", "快照锚定"],
+      "summary": "席位死于 1302 不重试派单：磁盘验尸收割遗产，主会话直修接管机械修复链，限流窗后新席＋快照锚定续建零重做。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s29",
+      "title": "审稿人视角候正登记（v2.4 增设·持续滚动——条款 Q 裁决尺对现行条款的逐条扫描残留项）",
+      "lines": [258, 263],
+      "symptoms": ["哪些条款 wording 还没对齐审稿尺", "席字角色名能不能外流", "黄档登记放行能不能进提交面", "候正条款什么时候改文"],
+      "keywords": ["候正登记", "审稿人视角", "席保留撤销", "REVIEW处置", "滚动兑现"],
+      "summary": "条款 Q 裁决尺对现行条款的滚动扫描残留项登记处：候正条款不即行改文（内部侧合法），随下次修订波兑现后删行。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s30",
+      "title": "任务书内嵌模板（复制即用）",
+      "lines": [264, 303],
+      "symptoms": ["任务书模板在哪复制", "派发广播要内嵌哪些条款", "红线律怎么嵌进任务书", "经验卡纪律要不要写进任务书", "每个条款在任务书里怎么写"],
+      "keywords": ["任务书模板", "默认内嵌", "复制即用", "条款清单", "红线律内嵌"],
+      "summary": "复制即用的任务书内嵌模板：条款 A-Q 要点逐条填槽＋红线律六条＋经验卡双目录纪律，派发时按席型填空即用。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s31",
+      "title": "条款 P2｜双翼对进律（20261016 用户令立律·S03 甲乙对进 founding pattern 正典化）",
+      "lines": [304, 308],
+      "symptoms": ["大模块能不能两头同时洗", "双翼对进怎么防冲突", "会师点怎么拼接", "两翼底本要一致吗", "多小的件不适合双翼"],
+      "keywords": ["双翼对进", "头尾相向", "分区互斥", "同祖底本", "会师拼接", "梯代一致"],
+      "summary": "大模块洗波默认头尾双侧同时对进（吞吐×2）：分区互斥/同祖底本/会师语句边界机械拼接/梯代一致/中段单道清偿；小件不适用。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s32",
+      "title": "条款 W · Main CI AUTO_BASE 三坑与基线栈纪律（v2.16 20261208 新立——Main 上岸波 run#153/#154 fail=12 定谳·5721a34 修复·run#155 success 收官实证）",
+      "lines": [309, 313],
+      "symptoms": ["Main CI 为什么全量冷编", "AUTO_BASE 不生效", "GITHUB_TOKEN 进不了 env", "缓存被清空了", "vo mtime 比源新会漏什么"],
+      "keywords": ["AUTO_BASE", "GITHUB_TOKEN", "基线栈", "种子回流", "mtime盲区"],
+      "summary": "Main CI 三禁：token 未显式映射=AUTO_BASE 死代码；辅助炉同 HEAD 即强制清缓存；§20 种子回流 vo mtime 盲区——失效恒走 base 生成。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s33",
+      "title": "条款总目（20261115 自描述压缩迁入·逐字保留·不损失内容）",
+      "lines": [314, 319],
+      "symptoms": ["全部条款一页总览在哪", "协议最新版本是什么", "各条款管辖范围速查", "条款细则在哪查"],
+      "keywords": ["条款总目", "v2.10", "总览", "逐字保留", "version-lineage"],
+      "summary": "协议 v2.10 全条款一页自描述总目（逐字保留）；沿革全史在 references/version-lineage.md 按需读；执法以正文分条款节为准。"
+    },
+    {
+      "section_id": "cw-dispatch-protocol::s34",
+      "title": "EN summary",
+      "lines": [320, 322],
+      "symptoms": [],
+      "keywords": [],
+      "summary": "mirror/admin row: language mirror, not a lookup target (empty-symptom demotion rule)"
+    }
+  ]
+}

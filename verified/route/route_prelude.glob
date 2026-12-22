@@ -1,0 +1,780 @@
+DIGEST 60e8dafde9d36737ed13873a726d7200
+Froute_prelude
+R3942:3945 Stdlib.Lists.List <> <> lib
+R3955:3967 Stdlib.Lists.List ListNotations <> mod
+ind 4386:4392 <> verdict
+constr 4405:4409 <> MATCH
+constr 4423:4430 <> MISMATCH
+constr 4444:4455 <> INSUFFICIENT
+R4413:4419 route_prelude <> verdict:1 ind
+R4434:4440 route_prelude <> verdict:1 ind
+R4459:4465 route_prelude <> verdict:1 ind
+scheme 4386:4392 <> verdict_rect
+scheme 4386:4392 <> verdict_ind
+scheme 4386:4392 <> verdict_rec
+scheme 4386:4392 <> verdict_sind
+ind 4479:4483 <> grade
+constr 4496:4497 <> G1
+constr 4509:4510 <> G2
+constr 4522:4523 <> G3
+R4501:4505 route_prelude <> grade:3 ind
+R4514:4518 route_prelude <> grade:3 ind
+R4527:4531 route_prelude <> grade:3 ind
+scheme 4479:4483 <> grade_rect
+scheme 4479:4483 <> grade_ind
+scheme 4479:4483 <> grade_rec
+scheme 4479:4483 <> grade_sind
+ind 4545:4554 <> confidence
+constr 4567:4570 <> HIGH
+constr 4587:4589 <> MED
+constr 4606:4608 <> LOW
+R4574:4583 route_prelude <> confidence:5 ind
+R4593:4602 route_prelude <> confidence:5 ind
+R4612:4621 route_prelude <> confidence:5 ind
+scheme 4545:4554 <> confidence_rect
+scheme 4545:4554 <> confidence_ind
+scheme 4545:4554 <> confidence_rec
+scheme 4545:4554 <> confidence_sind
+ind 4635:4639 <> route
+constr 4652:4658 <> Release
+constr 4670:4679 <> Spot_check
+constr 4691:4700 <> Full_audit
+constr 4712:4719 <> Escalate
+R4662:4666 route_prelude <> route:7 ind
+R4683:4687 route_prelude <> route:7 ind
+R4704:4708 route_prelude <> route:7 ind
+R4723:4727 route_prelude <> route:7 ind
+scheme 4635:4639 <> route_rect
+scheme 4635:4639 <> route_ind
+scheme 4635:4639 <> route_rec
+scheme 4635:4639 <> route_sind
+def 5000:5010 <> verdict_eqb
+R5019:5025 route_prelude <> verdict ind
+binder 5013:5013 <> a:9
+binder 5015:5015 <> b:10
+R5030:5033 Corelib.Init.Datatypes <> bool ind
+R5049:5049 route_prelude <> b:10 var
+R5046:5046 route_prelude <> a:9 var
+R5060:5064 route_prelude <> MATCH constr
+R5067:5071 route_prelude <> MATCH constr
+R5076:5079 Corelib.Init.Datatypes <> true constr
+R5085:5092 route_prelude <> MISMATCH constr
+R5095:5102 route_prelude <> MISMATCH constr
+R5107:5110 Corelib.Init.Datatypes <> true constr
+R5116:5127 route_prelude <> INSUFFICIENT constr
+R5130:5141 route_prelude <> INSUFFICIENT constr
+R5146:5149 Corelib.Init.Datatypes <> true constr
+R5163:5167 Corelib.Init.Datatypes <> false constr
+def 5188:5196 <> grade_eqb
+R5205:5209 route_prelude <> grade ind
+binder 5199:5199 <> a:13
+binder 5201:5201 <> b:14
+R5214:5217 Corelib.Init.Datatypes <> bool ind
+R5233:5233 route_prelude <> b:14 var
+R5230:5230 route_prelude <> a:13 var
+R5244:5245 route_prelude <> G1 constr
+R5248:5249 route_prelude <> G1 constr
+R5254:5257 Corelib.Init.Datatypes <> true constr
+R5263:5264 route_prelude <> G2 constr
+R5267:5268 route_prelude <> G2 constr
+R5273:5276 Corelib.Init.Datatypes <> true constr
+R5282:5283 route_prelude <> G3 constr
+R5286:5287 route_prelude <> G3 constr
+R5292:5295 Corelib.Init.Datatypes <> true constr
+R5309:5313 Corelib.Init.Datatypes <> false constr
+def 5334:5347 <> confidence_eqb
+R5356:5365 route_prelude <> confidence ind
+binder 5350:5350 <> a:17
+binder 5352:5352 <> b:18
+R5370:5373 Corelib.Init.Datatypes <> bool ind
+R5389:5389 route_prelude <> b:18 var
+R5386:5386 route_prelude <> a:17 var
+R5400:5403 route_prelude <> HIGH constr
+R5406:5409 route_prelude <> HIGH constr
+R5414:5417 Corelib.Init.Datatypes <> true constr
+R5423:5425 route_prelude <> MED constr
+R5428:5430 route_prelude <> MED constr
+R5435:5438 Corelib.Init.Datatypes <> true constr
+R5444:5446 route_prelude <> LOW constr
+R5449:5451 route_prelude <> LOW constr
+R5456:5459 Corelib.Init.Datatypes <> true constr
+R5473:5477 Corelib.Init.Datatypes <> false constr
+def 5498:5506 <> route_eqb
+R5515:5519 route_prelude <> route ind
+binder 5509:5509 <> a:21
+binder 5511:5511 <> b:22
+R5524:5527 Corelib.Init.Datatypes <> bool ind
+R5543:5543 route_prelude <> b:22 var
+R5540:5540 route_prelude <> a:21 var
+R5554:5560 route_prelude <> Release constr
+R5563:5569 route_prelude <> Release constr
+R5574:5577 Corelib.Init.Datatypes <> true constr
+R5583:5592 route_prelude <> Spot_check constr
+R5595:5604 route_prelude <> Spot_check constr
+R5609:5612 Corelib.Init.Datatypes <> true constr
+R5618:5627 route_prelude <> Full_audit constr
+R5630:5639 route_prelude <> Full_audit constr
+R5644:5647 Corelib.Init.Datatypes <> true constr
+R5653:5660 route_prelude <> Escalate constr
+R5663:5670 route_prelude <> Escalate constr
+R5675:5678 Corelib.Init.Datatypes <> true constr
+R5692:5696 Corelib.Init.Datatypes <> false constr
+prf 5712:5727 <> verdict_eqb_refl
+binder 5738:5738 <> v:25
+R5756:5758 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5741:5751 route_prelude <> verdict_eqb def
+R5753:5753 route_prelude <> v:25 var
+R5755:5755 route_prelude <> v:25 var
+R5759:5762 Corelib.Init.Datatypes <> true constr
+R6138:6148 route_prelude <> verdict_eqb def
+R6166:6172 Corelib.Init.Logic <> eq_refl constr
+R6174:6177 Corelib.Init.Datatypes <> bool ind
+R6179:6182 Corelib.Init.Datatypes <> true constr
+R6249:6259 route_prelude <> verdict_eqb def
+R6277:6283 Corelib.Init.Logic <> eq_refl constr
+R6285:6288 Corelib.Init.Datatypes <> bool ind
+R6290:6293 Corelib.Init.Datatypes <> true constr
+R6372:6382 route_prelude <> verdict_eqb def
+R6400:6406 Corelib.Init.Logic <> eq_refl constr
+R6408:6411 Corelib.Init.Datatypes <> bool ind
+R6413:6416 Corelib.Init.Datatypes <> true constr
+prf 6436:6449 <> grade_eqb_refl
+binder 6460:6460 <> g:26
+R6476:6478 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6463:6471 route_prelude <> grade_eqb def
+R6473:6473 route_prelude <> g:26 var
+R6475:6475 route_prelude <> g:26 var
+R6479:6482 Corelib.Init.Datatypes <> true constr
+R6642:6650 route_prelude <> grade_eqb def
+R6668:6674 Corelib.Init.Logic <> eq_refl constr
+R6676:6679 Corelib.Init.Datatypes <> bool ind
+R6681:6684 Corelib.Init.Datatypes <> true constr
+R6709:6717 route_prelude <> grade_eqb def
+R6735:6741 Corelib.Init.Logic <> eq_refl constr
+R6743:6746 Corelib.Init.Datatypes <> bool ind
+R6748:6751 Corelib.Init.Datatypes <> true constr
+R6776:6784 route_prelude <> grade_eqb def
+R6802:6808 Corelib.Init.Logic <> eq_refl constr
+R6810:6813 Corelib.Init.Datatypes <> bool ind
+R6815:6818 Corelib.Init.Datatypes <> true constr
+prf 6838:6856 <> confidence_eqb_refl
+binder 6867:6867 <> c:27
+R6888:6890 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6870:6883 route_prelude <> confidence_eqb def
+R6885:6885 route_prelude <> c:27 var
+R6887:6887 route_prelude <> c:27 var
+R6891:6894 Corelib.Init.Datatypes <> true constr
+R7061:7074 route_prelude <> confidence_eqb def
+R7092:7098 Corelib.Init.Logic <> eq_refl constr
+R7100:7103 Corelib.Init.Datatypes <> bool ind
+R7105:7108 Corelib.Init.Datatypes <> true constr
+R7135:7148 route_prelude <> confidence_eqb def
+R7166:7172 Corelib.Init.Logic <> eq_refl constr
+R7174:7177 Corelib.Init.Datatypes <> bool ind
+R7179:7182 Corelib.Init.Datatypes <> true constr
+R7209:7222 route_prelude <> confidence_eqb def
+R7240:7246 Corelib.Init.Logic <> eq_refl constr
+R7248:7251 Corelib.Init.Datatypes <> bool ind
+R7253:7256 Corelib.Init.Datatypes <> true constr
+prf 7276:7289 <> route_eqb_refl
+binder 7300:7300 <> r:28
+R7316:7318 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7303:7311 route_prelude <> route_eqb def
+R7313:7313 route_prelude <> r:28 var
+R7315:7315 route_prelude <> r:28 var
+R7319:7322 Corelib.Init.Datatypes <> true constr
+R7490:7498 route_prelude <> route_eqb def
+R7516:7522 Corelib.Init.Logic <> eq_refl constr
+R7524:7527 Corelib.Init.Datatypes <> bool ind
+R7529:7532 Corelib.Init.Datatypes <> true constr
+R7566:7574 route_prelude <> route_eqb def
+R7592:7598 Corelib.Init.Logic <> eq_refl constr
+R7600:7603 Corelib.Init.Datatypes <> bool ind
+R7605:7608 Corelib.Init.Datatypes <> true constr
+R7642:7650 route_prelude <> route_eqb def
+R7668:7674 Corelib.Init.Logic <> eq_refl constr
+R7676:7679 Corelib.Init.Datatypes <> bool ind
+R7681:7684 Corelib.Init.Datatypes <> true constr
+R7718:7726 route_prelude <> route_eqb def
+R7744:7750 Corelib.Init.Logic <> eq_refl constr
+R7752:7755 Corelib.Init.Datatypes <> bool ind
+R7757:7760 Corelib.Init.Datatypes <> true constr
+def 8051:8058 <> verdicts
+R8062:8065 Corelib.Init.Datatypes <> list ind
+R8067:8073 route_prelude <> verdict ind
+R8078:8078 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8084:8085 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8094:8095 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8108:8108 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8079:8083 route_prelude <> MATCH constr
+R8086:8093 route_prelude <> MISMATCH constr
+R8096:8107 route_prelude <> INSUFFICIENT constr
+def 8122:8127 <> grades
+R8131:8134 Corelib.Init.Datatypes <> list ind
+R8136:8140 route_prelude <> grade ind
+R8145:8145 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8148:8149 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8152:8153 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8156:8156 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8146:8147 route_prelude <> G1 constr
+R8150:8151 route_prelude <> G2 constr
+R8154:8155 route_prelude <> G3 constr
+def 8170:8180 <> confidences
+R8184:8187 Corelib.Init.Datatypes <> list ind
+R8189:8198 route_prelude <> confidence ind
+R8203:8203 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8208:8209 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8213:8214 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8218:8218 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8204:8207 route_prelude <> HIGH constr
+R8210:8212 route_prelude <> MED constr
+R8215:8217 route_prelude <> LOW constr
+def 8232:8237 <> routes
+R8241:8244 Corelib.Init.Datatypes <> list ind
+R8246:8250 route_prelude <> route ind
+R8255:8255 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8263:8264 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8275:8276 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8287:8288 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8297:8297 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8256:8262 route_prelude <> Release constr
+R8265:8274 route_prelude <> Spot_check constr
+R8277:8286 route_prelude <> Full_audit constr
+R8289:8296 route_prelude <> Escalate constr
+prf 8307:8321 <> verdicts_length
+R8340:8342 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8325:8330 Corelib.Init.Datatypes <> length def
+R8332:8339 route_prelude <> verdicts def
+R8780:8787 route_prelude <> verdicts def
+R8798:8804 Corelib.Init.Logic <> eq_refl constr
+R8806:8808 Corelib.Init.Datatypes <> nat ind
+prf 8826:8838 <> grades_length
+R8855:8857 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8842:8847 Corelib.Init.Datatypes <> length def
+R8849:8854 route_prelude <> grades def
+R8938:8943 route_prelude <> grades def
+R8954:8960 Corelib.Init.Logic <> eq_refl constr
+R8962:8964 Corelib.Init.Datatypes <> nat ind
+prf 8982:8999 <> confidences_length
+R9021:9023 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9003:9008 Corelib.Init.Datatypes <> length def
+R9010:9020 route_prelude <> confidences def
+R9104:9114 route_prelude <> confidences def
+R9125:9131 Corelib.Init.Logic <> eq_refl constr
+R9133:9135 Corelib.Init.Datatypes <> nat ind
+prf 9153:9165 <> routes_length
+R9182:9184 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9169:9174 Corelib.Init.Datatypes <> length def
+R9176:9181 route_prelude <> routes def
+R9265:9270 route_prelude <> routes def
+R9281:9287 Corelib.Init.Logic <> eq_refl constr
+R9289:9291 Corelib.Init.Datatypes <> nat ind
+def 9618:9627 <> member_eqb
+binder 9630:9630 <> A:29
+R9648:9651 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9647:9647 route_prelude <> A:29 var
+R9653:9656 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9652:9652 route_prelude <> A:29 var
+R9657:9660 Corelib.Init.Datatypes <> bool ind
+binder 9640:9643 <> eqab:30
+R9670:9670 route_prelude <> A:29 var
+binder 9666:9666 <> x:31
+R9678:9681 Corelib.Init.Datatypes <> list ind
+R9683:9683 route_prelude <> A:29 var
+binder 9674:9674 <> l:32
+R9688:9691 Corelib.Init.Datatypes <> bool ind
+R9698:9704 Stdlib.Lists.List <> existsb def
+R9726:9726 route_prelude <> l:32 var
+binder 9711:9711 <> y:33
+R9716:9719 route_prelude <> eqab:30 var
+R9723:9723 route_prelude <> y:33 var
+R9721:9721 route_prelude <> x:31 var
+def 9739:9749 <> nodup_check
+binder 9752:9752 <> A:34
+R9770:9773 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9769:9769 route_prelude <> A:34 var
+R9775:9778 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9774:9774 route_prelude <> A:34 var
+R9779:9782 Corelib.Init.Datatypes <> bool ind
+binder 9762:9765 <> eqab:35
+R9792:9795 Corelib.Init.Datatypes <> list ind
+R9797:9797 route_prelude <> A:34 var
+binder 9788:9788 <> l:36
+R9802:9805 Corelib.Init.Datatypes <> bool ind
+R9818:9818 route_prelude <> l:36 var
+R9829:9830 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R9835:9838 Corelib.Init.Datatypes <> true constr
+R9845:9848 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R9855:9858 Corelib.Init.Datatypes <> andb def
+R9921:9931 route_prelude <> nodup_check:37 def
+R9933:9936 route_prelude <> eqab:35 var
+R9861:9864 Corelib.Init.Datatypes <> negb def
+R9867:9873 Stdlib.Lists.List <> existsb def
+binder 9880:9880 <> y:39
+R9885:9888 route_prelude <> eqab:35 var
+R9892:9892 route_prelude <> y:39 var
+prf 10028:10041 <> verdicts_cover
+binder 10052:10052 <> v:40
+R10088:10090 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10055:10064 route_prelude <> member_eqb def
+R10080:10087 route_prelude <> verdicts def
+R10078:10078 route_prelude <> v:40 var
+R10066:10076 route_prelude <> verdict_eqb def
+R10091:10094 Corelib.Init.Datatypes <> true constr
+R10540:10549 route_prelude <> member_eqb def
+R10552:10559 route_prelude <> verdicts def
+R10577:10583 Corelib.Init.Logic <> eq_refl constr
+R10585:10588 Corelib.Init.Datatypes <> bool ind
+R10590:10593 Corelib.Init.Datatypes <> true constr
+R10659:10668 route_prelude <> member_eqb def
+R10671:10678 route_prelude <> verdicts def
+R10696:10702 Corelib.Init.Logic <> eq_refl constr
+R10704:10707 Corelib.Init.Datatypes <> bool ind
+R10709:10712 Corelib.Init.Datatypes <> true constr
+R10783:10792 route_prelude <> member_eqb def
+R10795:10802 route_prelude <> verdicts def
+R10820:10826 Corelib.Init.Logic <> eq_refl constr
+R10828:10831 Corelib.Init.Datatypes <> bool ind
+R10833:10836 Corelib.Init.Datatypes <> true constr
+prf 10856:10867 <> grades_cover
+binder 10878:10878 <> g:41
+R10910:10912 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10881:10890 route_prelude <> member_eqb def
+R10904:10909 route_prelude <> grades def
+R10902:10902 route_prelude <> g:41 var
+R10892:10900 route_prelude <> grade_eqb def
+R10913:10916 Corelib.Init.Datatypes <> true constr
+R11084:11093 route_prelude <> member_eqb def
+R11096:11101 route_prelude <> grades def
+R11119:11125 Corelib.Init.Logic <> eq_refl constr
+R11127:11130 Corelib.Init.Datatypes <> bool ind
+R11132:11135 Corelib.Init.Datatypes <> true constr
+R11195:11204 route_prelude <> member_eqb def
+R11207:11212 route_prelude <> grades def
+R11230:11236 Corelib.Init.Logic <> eq_refl constr
+R11238:11241 Corelib.Init.Datatypes <> bool ind
+R11243:11246 Corelib.Init.Datatypes <> true constr
+R11307:11316 route_prelude <> member_eqb def
+R11319:11324 route_prelude <> grades def
+R11342:11348 Corelib.Init.Logic <> eq_refl constr
+R11350:11353 Corelib.Init.Datatypes <> bool ind
+R11355:11358 Corelib.Init.Datatypes <> true constr
+prf 11378:11394 <> confidences_cover
+binder 11405:11405 <> c:42
+R11447:11449 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11408:11417 route_prelude <> member_eqb def
+R11436:11446 route_prelude <> confidences def
+R11434:11434 route_prelude <> c:42 var
+R11419:11432 route_prelude <> confidence_eqb def
+R11450:11453 Corelib.Init.Datatypes <> true constr
+R11628:11637 route_prelude <> member_eqb def
+R11640:11650 route_prelude <> confidences def
+R11668:11674 Corelib.Init.Logic <> eq_refl constr
+R11676:11679 Corelib.Init.Datatypes <> bool ind
+R11681:11684 Corelib.Init.Datatypes <> true constr
+R11745:11754 route_prelude <> member_eqb def
+R11757:11767 route_prelude <> confidences def
+R11785:11791 Corelib.Init.Logic <> eq_refl constr
+R11793:11796 Corelib.Init.Datatypes <> bool ind
+R11798:11801 Corelib.Init.Datatypes <> true constr
+R11863:11872 route_prelude <> member_eqb def
+R11875:11885 route_prelude <> confidences def
+R11903:11909 Corelib.Init.Logic <> eq_refl constr
+R11911:11914 Corelib.Init.Datatypes <> bool ind
+R11916:11919 Corelib.Init.Datatypes <> true constr
+prf 11939:11950 <> routes_cover
+binder 11961:11961 <> r:43
+R11993:11995 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11964:11973 route_prelude <> member_eqb def
+R11987:11992 route_prelude <> routes def
+R11985:11985 route_prelude <> r:43 var
+R11975:11983 route_prelude <> route_eqb def
+R11996:11999 Corelib.Init.Datatypes <> true constr
+R12176:12185 route_prelude <> member_eqb def
+R12188:12193 route_prelude <> routes def
+R12211:12217 Corelib.Init.Logic <> eq_refl constr
+R12219:12222 Corelib.Init.Datatypes <> bool ind
+R12224:12227 Corelib.Init.Datatypes <> true constr
+R12295:12304 route_prelude <> member_eqb def
+R12307:12312 route_prelude <> routes def
+R12330:12336 Corelib.Init.Logic <> eq_refl constr
+R12338:12341 Corelib.Init.Datatypes <> bool ind
+R12343:12346 Corelib.Init.Datatypes <> true constr
+R12415:12424 route_prelude <> member_eqb def
+R12427:12432 route_prelude <> routes def
+R12450:12456 Corelib.Init.Logic <> eq_refl constr
+R12458:12461 Corelib.Init.Datatypes <> bool ind
+R12463:12466 Corelib.Init.Datatypes <> true constr
+R12533:12542 route_prelude <> member_eqb def
+R12545:12550 route_prelude <> routes def
+R12568:12574 Corelib.Init.Logic <> eq_refl constr
+R12576:12579 Corelib.Init.Datatypes <> bool ind
+R12581:12584 Corelib.Init.Datatypes <> true constr
+def 12925:12929 <> cross
+binder 12932:12932 <> A:44
+binder 12934:12934 <> B:45
+R12949:12952 Corelib.Init.Datatypes <> list ind
+R12954:12954 route_prelude <> A:44 var
+binder 12944:12945 <> xs:46
+R12963:12966 Corelib.Init.Datatypes <> list ind
+R12968:12968 route_prelude <> B:45 var
+binder 12958:12959 <> ys:47
+R12973:12976 Corelib.Init.Datatypes <> list ind
+R12980:12982 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R12979:12979 route_prelude <> A:44 var
+R12983:12983 route_prelude <> B:45 var
+R12997:12998 route_prelude <> xs:46 var
+R13009:13010 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R13015:13016 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R13023:13026 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R13058:13061 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R13034:13036 Corelib.Lists.ListDef <> map def
+R13056:13057 route_prelude <> ys:47 var
+binder 13043:13043 <> y:50
+R13048:13048 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13050:13051 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13053:13053 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13052:13052 route_prelude <> y:50 var
+R13062:13066 route_prelude <> cross:48 def
+R13072:13073 route_prelude <> ys:47 var
+prf 13089:13102 <> map_length_gen
+binder 13116:13116 <> A:51
+binder 13118:13118 <> B:52
+R13133:13136 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13132:13132 route_prelude <> A:51 var
+R13137:13137 route_prelude <> B:52 var
+binder 13128:13128 <> f:53
+R13145:13148 Corelib.Init.Datatypes <> list ind
+R13150:13150 route_prelude <> A:51 var
+binder 13141:13141 <> l:54
+R13174:13176 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13158:13163 Corelib.Init.Datatypes <> length def
+R13166:13168 Corelib.Lists.ListDef <> map def
+R13172:13172 route_prelude <> l:54 var
+R13170:13170 route_prelude <> f:53 var
+R13177:13182 Corelib.Init.Datatypes <> length def
+R13184:13184 route_prelude <> l:54 var
+prf 13431:13444 <> app_length_gen
+binder 13458:13458 <> A:55
+R13476:13479 Corelib.Init.Datatypes <> list ind
+R13481:13481 route_prelude <> A:55 var
+binder 13468:13469 <> l1:56
+binder 13471:13472 <> l2:57
+R13506:13508 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13489:13494 Corelib.Init.Datatypes <> length def
+R13499:13502 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R13497:13498 route_prelude <> l1:56 var
+R13503:13504 route_prelude <> l2:57 var
+R13518:13520 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R13509:13514 Corelib.Init.Datatypes <> length def
+R13516:13517 route_prelude <> l1:56 var
+R13521:13526 Corelib.Init.Datatypes <> length def
+R13528:13529 route_prelude <> l2:57 var
+prf 13777:13788 <> cross_length
+binder 13802:13802 <> A:58
+binder 13804:13804 <> B:59
+R13819:13822 Corelib.Init.Datatypes <> list ind
+R13824:13824 route_prelude <> A:58 var
+binder 13814:13815 <> xs:60
+R13833:13836 Corelib.Init.Datatypes <> list ind
+R13838:13838 route_prelude <> B:59 var
+binder 13828:13829 <> ys:61
+R13866:13868 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13846:13851 Corelib.Init.Datatypes <> length def
+R13854:13858 route_prelude <> cross def
+R13863:13864 route_prelude <> ys:61 var
+R13860:13861 route_prelude <> xs:60 var
+R13878:13880 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R13869:13874 Corelib.Init.Datatypes <> length def
+R13876:13877 route_prelude <> xs:60 var
+R13881:13886 Corelib.Init.Datatypes <> length def
+R13888:13889 route_prelude <> ys:61 var
+R13985:13998 route_prelude <> app_length_gen thm
+R14009:14022 route_prelude <> map_length_gen thm
+def 14539:14542 <> cell
+R14560:14563 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R14582:14582 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R14553:14559 route_prelude <> verdict ind
+R14569:14571 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R14564:14568 route_prelude <> grade ind
+R14572:14581 route_prelude <> confidence ind
+def 14597:14604 <> cell_eqb
+R14613:14616 route_prelude <> cell def
+binder 14607:14607 <> x:62
+binder 14609:14609 <> y:63
+R14621:14624 Corelib.Init.Datatypes <> bool ind
+R14631:14634 Corelib.Init.Datatypes <> andb def
+R14674:14677 Corelib.Init.Datatypes <> andb def
+R14733:14746 route_prelude <> confidence_eqb def
+R14749:14751 Corelib.Init.Datatypes <> snd def
+R14754:14756 Corelib.Init.Datatypes <> snd def
+R14758:14758 route_prelude <> x:62 var
+R14763:14765 Corelib.Init.Datatypes <> snd def
+R14768:14770 Corelib.Init.Datatypes <> snd def
+R14772:14772 route_prelude <> y:63 var
+R14680:14688 route_prelude <> grade_eqb def
+R14691:14693 Corelib.Init.Datatypes <> fst def
+R14696:14698 Corelib.Init.Datatypes <> snd def
+R14700:14700 route_prelude <> x:62 var
+R14705:14707 Corelib.Init.Datatypes <> fst def
+R14710:14712 Corelib.Init.Datatypes <> snd def
+R14714:14714 route_prelude <> y:63 var
+R14637:14647 route_prelude <> verdict_eqb def
+R14650:14652 Corelib.Init.Datatypes <> fst def
+R14654:14654 route_prelude <> x:62 var
+R14658:14660 Corelib.Init.Datatypes <> fst def
+R14662:14662 route_prelude <> y:63 var
+def 14791:14796 <> grid27
+R14800:14803 Corelib.Init.Datatypes <> list ind
+R14805:14808 route_prelude <> cell def
+R14813:14817 route_prelude <> cross def
+R14829:14833 route_prelude <> cross def
+R14842:14852 route_prelude <> confidences def
+R14835:14840 route_prelude <> grades def
+R14819:14826 route_prelude <> verdicts def
+def 14868:14878 <> grid_member
+R14885:14888 route_prelude <> cell def
+binder 14881:14881 <> z:64
+R14893:14896 Corelib.Init.Datatypes <> bool ind
+R14903:14909 Stdlib.Lists.List <> existsb def
+R14935:14940 route_prelude <> grid27 def
+binder 14916:14916 <> w:65
+R14921:14928 route_prelude <> cell_eqb def
+R14930:14930 route_prelude <> z:64 var
+R14932:14932 route_prelude <> w:65 var
+prf 14950:14962 <> grid27_length
+R14979:14981 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14966:14971 Corelib.Init.Datatypes <> length def
+R14973:14978 route_prelude <> grid27 def
+R15426:15431 route_prelude <> grid27 def
+R15442:15448 Corelib.Init.Logic <> eq_refl constr
+R15450:15452 Corelib.Init.Datatypes <> nat ind
+prf 15471:15485 <> grid27_complete
+R15501:15507 route_prelude <> verdict ind
+binder 15497:15497 <> v:66
+R15515:15519 route_prelude <> grade ind
+binder 15511:15511 <> g:67
+R15527:15536 route_prelude <> confidence ind
+binder 15523:15523 <> c:68
+R15565:15567 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15542:15552 route_prelude <> grid_member def
+R15554:15554 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15556:15557 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15564:15564 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15555:15555 route_prelude <> v:66 var
+R15558:15558 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15560:15561 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15563:15563 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15559:15559 route_prelude <> g:67 var
+R15562:15562 route_prelude <> c:68 var
+R15568:15571 Corelib.Init.Datatypes <> true constr
+R16123:16129 Corelib.Init.Logic <> eq_refl constr
+R16131:16134 Corelib.Init.Datatypes <> bool ind
+R16136:16139 Corelib.Init.Datatypes <> true constr
+prf 16159:16170 <> grid27_nodup
+R16201:16203 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16174:16184 route_prelude <> nodup_check def
+R16195:16200 route_prelude <> grid27 def
+R16186:16193 route_prelude <> cell_eqb def
+R16204:16207 Corelib.Init.Datatypes <> true constr
+R16559:16565 Corelib.Init.Logic <> eq_refl constr
+R16567:16570 Corelib.Init.Datatypes <> bool ind
+R16572:16575 Corelib.Init.Datatypes <> true constr
+def 16983:16995 <> scrutiny_rank
+R17002:17006 route_prelude <> route ind
+binder 16998:16998 <> r:69
+R17011:17013 Corelib.Init.Datatypes <> nat ind
+R17026:17026 route_prelude <> r:69 var
+R17037:17043 route_prelude <> Release constr
+R17054:17063 route_prelude <> Spot_check constr
+R17074:17083 route_prelude <> Full_audit constr
+R17094:17101 route_prelude <> Escalate constr
+def 17127:17137 <> scrutiny_le
+R17146:17150 route_prelude <> route ind
+binder 17140:17140 <> r:71
+binder 17142:17142 <> s:72
+R17155:17158 Corelib.Init.Datatypes <> bool ind
+R17165:17171 Corelib.Init.Nat <> leb def
+R17174:17186 route_prelude <> scrutiny_rank def
+R17188:17188 route_prelude <> r:71 var
+R17192:17204 route_prelude <> scrutiny_rank def
+R17206:17206 route_prelude <> s:72 var
+prf 17217:17237 <> scrutiny_rank_release
+R17262:17264 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17241:17253 route_prelude <> scrutiny_rank def
+R17255:17261 route_prelude <> Release constr
+R17507:17519 route_prelude <> scrutiny_rank def
+R17530:17536 Corelib.Init.Logic <> eq_refl constr
+R17538:17540 Corelib.Init.Datatypes <> nat ind
+prf 17558:17581 <> scrutiny_rank_spot_check
+R17609:17611 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17585:17597 route_prelude <> scrutiny_rank def
+R17599:17608 route_prelude <> Spot_check constr
+R17698:17710 route_prelude <> scrutiny_rank def
+R17721:17727 Corelib.Init.Logic <> eq_refl constr
+R17729:17731 Corelib.Init.Datatypes <> nat ind
+prf 17749:17772 <> scrutiny_rank_full_audit
+R17800:17802 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17776:17788 route_prelude <> scrutiny_rank def
+R17790:17799 route_prelude <> Full_audit constr
+R17889:17901 route_prelude <> scrutiny_rank def
+R17912:17918 Corelib.Init.Logic <> eq_refl constr
+R17920:17922 Corelib.Init.Datatypes <> nat ind
+prf 17940:17961 <> scrutiny_rank_escalate
+R17987:17989 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17965:17977 route_prelude <> scrutiny_rank def
+R17979:17986 route_prelude <> Escalate constr
+R18076:18088 route_prelude <> scrutiny_rank def
+R18099:18105 Corelib.Init.Logic <> eq_refl constr
+R18107:18109 Corelib.Init.Datatypes <> nat ind
+prf 18127:18142 <> scrutiny_le_refl
+binder 18153:18153 <> r:73
+R18171:18173 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18156:18166 route_prelude <> scrutiny_le def
+R18168:18168 route_prelude <> r:73 var
+R18170:18170 route_prelude <> r:73 var
+R18174:18177 Corelib.Init.Datatypes <> true constr
+R18534:18544 route_prelude <> scrutiny_le def
+R18562:18568 Corelib.Init.Logic <> eq_refl constr
+R18570:18573 Corelib.Init.Datatypes <> bool ind
+R18575:18578 Corelib.Init.Datatypes <> true constr
+R18623:18633 route_prelude <> scrutiny_le def
+R18651:18657 Corelib.Init.Logic <> eq_refl constr
+R18659:18662 Corelib.Init.Datatypes <> bool ind
+R18664:18667 Corelib.Init.Datatypes <> true constr
+R18712:18722 route_prelude <> scrutiny_le def
+R18740:18746 Corelib.Init.Logic <> eq_refl constr
+R18748:18751 Corelib.Init.Datatypes <> bool ind
+R18753:18756 Corelib.Init.Datatypes <> true constr
+R18801:18811 route_prelude <> scrutiny_le def
+R18829:18835 Corelib.Init.Logic <> eq_refl constr
+R18837:18840 Corelib.Init.Datatypes <> bool ind
+R18842:18845 Corelib.Init.Datatypes <> true constr
+prf 18865:18881 <> scrutiny_le_total
+binder 18892:18892 <> r:74
+binder 18894:18894 <> s:75
+R18938:18940 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18899:18901 Corelib.Init.Datatypes <> orb def
+R18922:18932 route_prelude <> scrutiny_le def
+R18934:18934 route_prelude <> s:75 var
+R18936:18936 route_prelude <> r:74 var
+R18904:18914 route_prelude <> scrutiny_le def
+R18916:18916 route_prelude <> r:74 var
+R18918:18918 route_prelude <> s:75 var
+R18941:18944 Corelib.Init.Datatypes <> true constr
+R19429:19435 Corelib.Init.Logic <> eq_refl constr
+R19437:19440 Corelib.Init.Datatypes <> bool ind
+R19442:19445 Corelib.Init.Datatypes <> true constr
+prf 19461:19479 <> scrutiny_le_antisym
+binder 19490:19490 <> r:76
+binder 19492:19492 <> s:77
+R19519:19522 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19512:19514 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19497:19507 route_prelude <> scrutiny_le def
+R19509:19509 route_prelude <> r:76 var
+R19511:19511 route_prelude <> s:77 var
+R19515:19518 Corelib.Init.Datatypes <> true constr
+R19545:19548 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19538:19540 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19523:19533 route_prelude <> scrutiny_le def
+R19535:19535 route_prelude <> s:77 var
+R19537:19537 route_prelude <> r:76 var
+R19541:19544 Corelib.Init.Datatypes <> true constr
+R19550:19552 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19549:19549 route_prelude <> r:76 var
+R19553:19553 route_prelude <> s:77 var
+prf 20182:20198 <> scrutiny_le_trans
+binder 20209:20209 <> r:78
+binder 20211:20211 <> s:79
+binder 20213:20213 <> t:80
+R20240:20243 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20233:20235 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20218:20228 route_prelude <> scrutiny_le def
+R20230:20230 route_prelude <> r:78 var
+R20232:20232 route_prelude <> s:79 var
+R20236:20239 Corelib.Init.Datatypes <> true constr
+R20266:20269 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20259:20261 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20244:20254 route_prelude <> scrutiny_le def
+R20256:20256 route_prelude <> s:79 var
+R20258:20258 route_prelude <> t:80 var
+R20262:20265 Corelib.Init.Datatypes <> true constr
+R20285:20287 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20270:20280 route_prelude <> scrutiny_le def
+R20282:20282 route_prelude <> r:78 var
+R20284:20284 route_prelude <> t:80 var
+R20288:20291 Corelib.Init.Datatypes <> true constr
+prf 20733:20753 <> scrutiny_escalate_top
+binder 20764:20764 <> r:81
+R20789:20791 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20767:20777 route_prelude <> scrutiny_le def
+R20779:20779 route_prelude <> r:81 var
+R20781:20788 route_prelude <> Escalate constr
+R20792:20795 Corelib.Init.Datatypes <> true constr
+R21103:21113 route_prelude <> scrutiny_le def
+R21131:21137 Corelib.Init.Logic <> eq_refl constr
+R21139:21142 Corelib.Init.Datatypes <> bool ind
+R21144:21147 Corelib.Init.Datatypes <> true constr
+R21177:21187 route_prelude <> scrutiny_le def
+R21205:21211 Corelib.Init.Logic <> eq_refl constr
+R21213:21216 Corelib.Init.Datatypes <> bool ind
+R21218:21221 Corelib.Init.Datatypes <> true constr
+R21251:21261 route_prelude <> scrutiny_le def
+R21279:21285 Corelib.Init.Logic <> eq_refl constr
+R21287:21290 Corelib.Init.Datatypes <> bool ind
+R21292:21295 Corelib.Init.Datatypes <> true constr
+R21325:21335 route_prelude <> scrutiny_le def
+R21353:21359 Corelib.Init.Logic <> eq_refl constr
+R21361:21364 Corelib.Init.Datatypes <> bool ind
+R21366:21369 Corelib.Init.Datatypes <> true constr
+prf 21389:21411 <> scrutiny_release_bottom
+binder 21422:21422 <> r:82
+R21446:21448 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21425:21435 route_prelude <> scrutiny_le def
+R21437:21443 route_prelude <> Release constr
+R21445:21445 route_prelude <> r:82 var
+R21449:21452 Corelib.Init.Datatypes <> true constr
+R21755:21765 route_prelude <> scrutiny_le def
+R21783:21789 Corelib.Init.Logic <> eq_refl constr
+R21791:21794 Corelib.Init.Datatypes <> bool ind
+R21796:21799 Corelib.Init.Datatypes <> true constr
+R21829:21839 route_prelude <> scrutiny_le def
+R21857:21863 Corelib.Init.Logic <> eq_refl constr
+R21865:21868 Corelib.Init.Datatypes <> bool ind
+R21870:21873 Corelib.Init.Datatypes <> true constr
+R21903:21913 route_prelude <> scrutiny_le def
+R21931:21937 Corelib.Init.Logic <> eq_refl constr
+R21939:21942 Corelib.Init.Datatypes <> bool ind
+R21944:21947 Corelib.Init.Datatypes <> true constr
+R21977:21987 route_prelude <> scrutiny_le def
+R22005:22011 Corelib.Init.Logic <> eq_refl constr
+R22013:22016 Corelib.Init.Datatypes <> bool ind
+R22018:22021 Corelib.Init.Datatypes <> true constr
+R22389:22404 route_prelude <> verdict_eqb_refl thm
+R22425:22438 route_prelude <> grade_eqb_refl thm
+R22459:22477 route_prelude <> confidence_eqb_refl thm
+R22498:22511 route_prelude <> route_eqb_refl thm
+R22532:22546 route_prelude <> verdicts_length thm
+R22567:22579 route_prelude <> grades_length thm
+R22600:22617 route_prelude <> confidences_length thm
+R22638:22650 route_prelude <> routes_length thm
+R22671:22684 route_prelude <> verdicts_cover thm
+R22705:22716 route_prelude <> grades_cover thm
+R22737:22753 route_prelude <> confidences_cover thm
+R22774:22785 route_prelude <> routes_cover thm
+R22806:22819 route_prelude <> map_length_gen thm
+R22840:22853 route_prelude <> app_length_gen thm
+R22874:22885 route_prelude <> cross_length thm
+R22906:22918 route_prelude <> grid27_length thm
+R22939:22953 route_prelude <> grid27_complete thm
+R22974:22985 route_prelude <> grid27_nodup thm
+R23006:23026 route_prelude <> scrutiny_rank_release thm
+R23047:23070 route_prelude <> scrutiny_rank_spot_check thm
+R23091:23114 route_prelude <> scrutiny_rank_full_audit thm
+R23135:23156 route_prelude <> scrutiny_rank_escalate thm
+R23177:23192 route_prelude <> scrutiny_le_refl thm
+R23213:23229 route_prelude <> scrutiny_le_total thm
+R23250:23268 route_prelude <> scrutiny_le_antisym thm
+R23289:23305 route_prelude <> scrutiny_le_trans thm
+R23326:23346 route_prelude <> scrutiny_escalate_top thm
+R23367:23389 route_prelude <> scrutiny_release_bottom thm

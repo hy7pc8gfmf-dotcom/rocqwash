@@ -17,18 +17,22 @@ Interface.  `python -I verify_prm_install.py [--faces-dir DIR]
   "md5 path" (leading '*' stripped, wrapper directories ignored - a line
   matches a face when its path ends with the face basename).
   Exit-codes: 0 VERIFIED (every selftest rc0 and every manifest bite when a
-  manifest was used); 1 DRIFT or FAIL (every problem named on stderr);
-  2 usage error.
+  manifest was used); 1 DRIFT or FAIL (every problem named on stderr; an
+  explicit manifest that is empty, unreadable, or parses to no usable entry
+  is itself a DRIFT - every face is reported absent, never a silent
+  skip-of-all-md5-checks); 2 usage error.
 
 Dependencies.  Python 3 standard library only; zero network; zero
   subprocess-spawning of anything outside this kit (face selftests run via
   sys.executable -I in-process subprocess, which is the verification job).
 
-Evidence.  --selftest builds a temporary stub kit and proves five scenarios:
+Evidence.  --selftest builds a temporary stub kit and proves seven scenarios:
   four green faces without manifest (VERIFIED), four green faces with a
   matching manifest (VERIFIED + manifest bites counted), one face with a red
   selftest (FAIL named), a manifest md5 mismatch (DRIFT named), a missing
-  face (FAIL named).
+  face (FAIL named), an explicit empty manifest (DRIFT, every face absent),
+  and an uppercase MANIFEST.JSON with all-zero digests (DRIFT, every face
+  MISMATCH).
 """
 
 import argparse
@@ -66,11 +70,14 @@ def _parse_manifest(path):
 
     Leading '*' stripped (md5sum -b style); wrapper directory prefixes are
     ignored - a line matches a face when its path ends with the basename.
-    JSON manifests are read as {"documents": [{md5, abs_path|rel_path|...}]}
-    or a top-level list of the same records.
+    JSON manifests (case-insensitive on the extension, so MANIFEST.JSON is
+    parsed as JSON too) are read as {"documents": [{md5, abs_path|rel_path|...}]}
+    or a top-level list of the same records.  An empty or fully malformed
+    manifest parses to {} - the caller gates on manifest-used, not on the
+    table, so an empty table still bites (every face reported absent).
     """
     table = {}
-    if path.endswith(".json"):
+    if path.lower().endswith(".json"):
         import json as _json
 
         data = _json.load(open(path, encoding="utf-8"))
@@ -106,7 +113,13 @@ def verify(faces_dir, manifest_path):
     manifest_table = {}
     if manifest_path and os.path.isfile(manifest_path):
         manifest_used = manifest_path
-        manifest_table = _parse_manifest(manifest_path)
+        try:
+            manifest_table = _parse_manifest(manifest_path)
+        except (OSError, ValueError) as exc:
+            # Malformed manifest: fail loud with a named problem and an empty
+            # table; the manifest-used gate below still bites on every face.
+            problems.append("manifest unreadable: %s (%s)" % (manifest_path, exc))
+            manifest_table = {}
     elif manifest_path:
         problems.append("manifest not found: %s" % manifest_path)
 
@@ -117,7 +130,7 @@ def verify(faces_dir, manifest_path):
             continue
         digest = _md5_file(path)
         entry = {"rc": None, "md5": digest}
-        if manifest_table:
+        if manifest_used:
             hit = manifest_table.get(name)
             if hit is None:
                 hit = next(
@@ -241,6 +254,43 @@ def _selftest():
     # S6: this verifier's own file is resolvable from any faces_dir argument.
     rc6, data6, _ = verify(os.path.dirname(this), None)
     check("S6 self-kit runs", rc6 in (0, 1), "rc=%s" % rc6)
+
+    # S7 (C29 lock): an explicit empty manifest must DRIFT rc1 - the gate is
+    # manifest-used, so an empty table still bites (every face absent).
+    kit7 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s7_")), [stub_ok] * 4)
+    open(os.path.join(kit7, "MANIFEST.txt"), "w", encoding="utf-8").close()
+    rc7, data7, problems7 = verify(kit7, os.path.join(kit7, "MANIFEST.txt"))
+    check("S7 rc", rc7 == 1, "rc=%s" % rc7)
+    check("S7 verdict DRIFT", data7["verdict"] == "DRIFT", data7["verdict"])
+    check(
+        "S7 every face absent",
+        all(v.get("manifest") == "absent" for v in data7["faces"].values()),
+    )
+    check(
+        "S7 absent named",
+        sum(1 for p in problems7 if "no entry for face" in p) == 4,
+        problems7[:2],
+    )
+
+    # S8 (C29 lock): uppercase .JSON with all-zero digests parses as JSON and
+    # every face MISMATCHes - extension matching is case-insensitive.
+    kit8 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s8_")), [stub_ok] * 4)
+    with open(os.path.join(kit8, "MANIFEST.JSON"), "w", encoding="utf-8") as f:
+        json.dump(
+            {"documents": [{"md5": "0" * 32, "rel_path": n} for n in FACES]}, f
+        )
+    rc8, data8, problems8 = verify(kit8, os.path.join(kit8, "MANIFEST.JSON"))
+    check("S8 rc", rc8 == 1, "rc=%s" % rc8)
+    check("S8 verdict DRIFT", data8["verdict"] == "DRIFT", data8["verdict"])
+    check(
+        "S8 every face MISMATCH",
+        all(v.get("manifest") == "MISMATCH" for v in data8["faces"].values()),
+    )
+    check(
+        "S8 mismatch named",
+        sum(1 for p in problems8 if "md5 mismatch" in p) == 4,
+        problems8[:2],
+    )
 
     print("verify_prm_install selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1

@@ -1,0 +1,3 @@
+{"action": "hosts-pin", "detail": {"host": "github.com", "hosts_path": "C:\\Windows\\System32\\drivers\\etc\\hosts", "ip": "140.82.114.4"}, "ts": "2026-12-19T22:21:02Z"}
+{"action": "git-set", "detail": {"config_path": "(global)", "git_key": "http.https://github.com/.curloptResolve"}, "ts": "2026-12-19T22:21:02Z"}
+{"action": "flushdns", "detail": {"evidence": "\ufffd\u0473\u0279\ufffd\u02e2\ufffd\ufffd DNS \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u6863"}, "ts": "2026-12-19T22:21:02Z"}

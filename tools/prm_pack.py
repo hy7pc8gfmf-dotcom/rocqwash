@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.4, T10-R merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.5, C01 falsy-scalar cure merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -22,8 +22,8 @@ Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`,
   (required pins since v1.2), resolve{logical: absolute_path},
   emit_paths{logical: emitted_path} (optional).  v1.2 strict spec top-level
   keys (fail-loud rc1, single-line and field-named, before any pin or quote
-  check): action, evidence, evidence_md5 must sit at spec top level and be
-  non-empty; evidence/evidence_md5 found inside post_deltas are rejected as
+  check): action must be a non-empty JSON object and evidence/evidence_md5
+  non-empty JSON arrays (v1.5 C01: bare scalars red by name); keys found inside post_deltas are rejected as
   misplaced evidence - the keys are never legal post_deltas fields, so the
   W0 form reds by name even when an empty top-level copy is also present; an
   empty evidence list is rejected; any top-level key outside the whitelist
@@ -52,7 +52,7 @@ Evidence.  --selftest on temporary fixtures: happy-path advance-claimed pack
   naming the field (v1.4 T10), resolve-map red wording for a path separator
   in an unresolved logical name (v1.4 T10, genuine missing-target reds keep
   their original wording byte for byte), batch dir happy and one-red partial
-  (v1.4 T12a), usage face.
+  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), usage face.
 
 Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
   verification red - every red quote or pin is named on stderr and no out is
@@ -144,6 +144,25 @@ MISPLACED_EVIDENCE_MSG = "misplaced evidence: evidence/evidence_md5 must be spec
 EMPTY_EVIDENCE_MSG = "empty evidence pack"
 RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑名位·见病理库案三)"
 
+# C01 cure (2026-12-15, v1.5).  Falsy scalars and wrong-shape values used to
+#   ride the v1.2 required-key gate: _is_empty treated only None and
+#   zero-length containers as empty, so evidence:false packed an empty
+#   evidence pack at rc=0 (advance claimed off zero verified quotes) and
+#   evidence_md5:false or a scalar action silently dropped the v1.2 pin
+#   contract / carried a bare scalar into the blind judge pack; a dict or a
+#   string in the evidence/evidence_md5 slot even crashed with a traceback
+#   inside the pin and quote loops instead of a named red.  Now _is_empty
+#   rejects every non-container scalar and _validate_spec_top demands the
+#   exact shape (action: non-empty JSON object; evidence/evidence_md5:
+#   non-empty JSON arrays) before the emptiness check, which keeps the v1.2
+#   empty wording byte for byte for the correct-shape empty forms.  The
+#   spec.get(...) or [] coercions at the pin and evidence loops are now
+#   unreachable for the required keys (the gate above guarantees type and
+#   content before build_pack iterates).  Regression pins: V1
+#   64020ba2e1ae33a93a9b02feec07cb2e and drift
+#   5a2733841655284c2614533c34014c9b stay byte-identical; V14 pins the
+#   falsy grid and the shape reds.
+
 
 def _fail(messages):
     for m in messages:
@@ -228,7 +247,14 @@ def _derive_claims(post_deltas):
 
 
 def _is_empty(value):
-    return value is None or (hasattr(value, "__len__") and len(value) == 0)
+    """C01 cure (v1.5): True for None, every non-container scalar
+    (bool/int/float/str - a bare scalar is no more usable as a required
+    top-level key value than an empty container), and zero-length
+    containers; False only for non-empty dict/list-like values.
+    """
+    if isinstance(value, (dict, list, tuple, set, frozenset)):
+        return len(value) == 0
+    return True
 
 
 def _validate_spec_top(spec):
@@ -237,7 +263,10 @@ def _validate_spec_top(spec):
     Order is deterministic: object-ness first (a non-dict JSON top level
     reds by name instead of crashing), then unknown keys (sorted), then the
     misplaced form, then required-key gaps in action/evidence/evidence_md5
-    order.
+    order, each required value shape-checked first (C01 v1.5: a bare scalar
+    or wrong-shape container reds by name) and only then emptiness-checked
+    (the v1.2 empty wording is preserved byte for byte for the
+    correct-shape empty forms).
     """
     reds = []
     if not isinstance(spec, dict):
@@ -254,17 +283,24 @@ def _validate_spec_top(spec):
     if misplaced:
         reds.append(MISPLACED_EVIDENCE_MSG)
     for key in REQUIRED_SPEC_TOP_KEYS:
-        if key in spec:
-            if _is_empty(spec[key]):
-                reds.append(
-                    EMPTY_EVIDENCE_MSG
-                    if key == "evidence"
-                    else "empty required spec top-level key: %s" % key
-                )
-        elif key in post:
-            continue  # already reported as misplaced
-        else:
+        if key not in spec:
+            if key in post:
+                continue  # already reported as misplaced
             reds.append("missing required spec top-level key: %s" % key)
+            continue
+        want = dict if key == "action" else list
+        if not isinstance(spec[key], want):
+            reds.append(
+                "required spec top-level key: %s must be a JSON %s, got %s"
+                % (key, "object" if key == "action" else "array",
+                   type(spec[key]).__name__)
+            )
+        elif _is_empty(spec[key]):
+            reds.append(
+                EMPTY_EVIDENCE_MSG
+                if key == "evidence"
+                else "empty required spec top-level key: %s" % key
+            )
     return reds
 
 
@@ -756,6 +792,53 @@ def _selftest():
     check("V13 all-green rc", rc13b == 0, "rc=%s" % rc13b)
     check("V13 all-green pack landed", os.path.isfile(os.path.join(batch2, "_packs", "only.pack.json")))
     check("V13 all-green one line", len(lines13b) == 1 and lines13b[0]["rc"] == 0, out13b.strip()[:120])
+
+    # V14 (v1.5 C01 cure): falsy scalars and wrong-shape values for the
+    # required top-level keys red by name (rc 1, no pack written, never a
+    # traceback); the correct-shape empty containers keep their v1.2 red
+    # wording byte for byte.
+    for key in ("action", "evidence", "evidence_md5"):
+        for bad in (False, 0, "", None):
+            spec14 = dict(spec)
+            spec14[key] = bad
+            out14 = os.path.join(work, "pack14.json")
+            rc14, err14 = capture_run(spec14, out14)
+            check("V14 falsy rc %s=%r" % (key, bad), rc14 == 1, "rc=%s" % rc14)
+            check(
+                "V14 falsy named %s=%r" % (key, bad),
+                err14.startswith("PACK-RED:") and not os.path.isfile(out14),
+                err14.strip().splitlines()[:1],
+            )
+    for key, bad, want in (
+        ("action", [], "must be a JSON object"),
+        ("evidence", {}, "must be a JSON array"),
+        ("evidence_md5", {"file": "x"}, "must be a JSON array"),
+    ):
+        spec14b = dict(spec)
+        spec14b[key] = bad
+        out14b = os.path.join(work, "pack14b.json")
+        rc14b, err14b = capture_run(spec14b, out14b)
+        check("V14 shape rc %s" % key, rc14b == 1, "rc=%s" % rc14b)
+        check(
+            "V14 shape named %s" % key,
+            want in err14b and "Traceback" not in err14b,
+            err14b.strip().splitlines()[:1],
+        )
+        check("V14 shape no pack %s" % key, not os.path.isfile(out14b))
+    for key, want, empty in (
+        ("evidence", EMPTY_EVIDENCE_MSG, []),
+        ("evidence_md5", "empty required spec top-level key: evidence_md5", []),
+        ("action", "empty required spec top-level key: action", {}),
+    ):
+        spec14c = dict(spec)
+        spec14c[key] = empty
+        out14c = os.path.join(work, "pack14c.json")
+        rc14c, err14c = capture_run(spec14c, out14c)
+        check(
+            "V14 empty wording kept %s" % key,
+            rc14c == 1 and want in err14c,
+            err14c.strip().splitlines()[:1],
+        )
 
     print("prm_pack selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1

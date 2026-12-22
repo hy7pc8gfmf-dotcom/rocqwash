@@ -1,0 +1,341 @@
+{
+  "skill_id": "cw-leafification",
+  "file": "docs/skill-sources/cw-leafification/SKILL.md",
+  "bytes": 10895,
+  "md5": "712c0cbb937ee9ada24fec2ac5d67ce2",
+  "header_lines": [
+    1,
+    12
+  ],
+  "casting": "curated-complete",
+  "behavioral_lines": [
+    {
+      "line": 8,
+      "text": "正典单源＝《重件识别与叶子化拆分技术规程 v2.2》·本文＝操作核蒸馏·细节/案例/诚实边界一律以规程为准。"
+    },
+    {
+      "line": 9,
+      "text": "20261212 收官役回灌：§3 退役双册律＋§7 速查行（炉 48755887662 锚）·与 cw-ci-sop v2.17 §4 禁忌 23 同源。"
+    },
+    {
+      "line": 11,
+      "text": "第零步（动手前强制）：①Read 规程 §1-§3、§7②Read 公共数据文档全文③首回复申报『第零步：已载 cw-leafification＋已读公共数据』·缺申报＝产出按废票处理。"
+    },
+    {
+      "line": 35,
+      "text": "律一·禁薄壳：每叶承载真实定义＋引理主体·删叶丢实体＝内容叶·不丢＝壳·Require Export 转发真实体＝合法导出链。"
+    },
+    {
+      "line": 36,
+      "text": "律二·自带头部：五字段英文 ≤25 行（Purpose/Source 原件行段/Depends/Gate status/Custodian）。"
+    },
+    {
+      "line": 37,
+      "text": "律三·可并行：依赖最小化·共享辅助收进真实基础叶·Stdlib-only 基础叶与全部叶无条件并行·先画依赖图再承诺并行。"
+    },
+    {
+      "line": 38,
+      "text": "切分刀落依赖图不落章节目录（两图都画）·切分边界与逐叶验收锚＝规格书语句行号·兄弟无边检查必做。"
+    },
+    {
+      "line": 39,
+      "text": "片数参考带 4-8 片×每片 80-500 行·片数服从依赖层不服从总行数。"
+    },
+    {
+      "line": 40,
+      "text": "逐字搬运铁律：现行盘态逐字搬运（含全部修复）·只许变文件归属与 Require 声明·受控改写变体前提＝等价件先独立认证＋语句面 diff 断言守恒。"
+    },
+    {
+      "line": 41,
+      "text": "正典名静态审计＝交付闸：行号锚定定理名必须在对应叶源码实体在场（定义体＋Qed 全文）·「延后补」＝不交付·缺名两轮不成升级。"
+    },
+    {
+      "line": 42,
+      "text": "原文件处置：留盘写冻结待退役（红原体＝伤情归因基线）·退役＝隔离区归档＋RETIRED 头注非删除·退役与在飞编译互斥。"
+    },
+    {
+      "line": 43,
+      "text": "退役双册同步律：退役删 .v／隔离区归档必须同提交删 order.txt 行＋_CoqProject 裸基名行·注册行残留＝BUILD-FAIL 收官步引爆（炉 48755887662）勿误判编译错。"
+    },
+    {
+      "line": 59,
+      "text": "绿者零动作：两项证据齐的已绿叶不重编不重验不进复验批·中间「再编一遍看看」＝干磨。"
+    },
+    {
+      "line": 60,
+      "text": "绿盘冻结律：已绿盘叶对代理只读·STALE 只许确定性重编（无代理）·同叶重铸限一次。"
+    },
+    {
+      "line": 61,
+      "text": "铸新先于修旧：存量陈旧叶纯重编无代理·失败记债后置·修复任务单≠原铸造任务单（后者＝变相重铸许可）。"
+    },
+    {
+      "line": 62,
+      "text": "提取工程价值闸：magic 0/0 只是入场券·提取 .ml 必含见证计算符号·<400 字节＝空壳红·能提取≠达标。"
+    },
+    {
+      "line": 80,
+      "text": "判死双检：编译窗无产出≠死·日志尾 Error 行＋日志 mtime 双证齐才定性·vm_compute 表区判活唯一＝rocqworker 双时点 delta-CPU（壳 CPU 无诊断价值）。"
+    },
+    {
+      "line": 95,
+      "text": "诚实边界：全部阈值是单战役回归实证非机制推导·「同墙族跨代复发⟹陈述形态嫌疑」是判别规则非因果证明·在飞结果不预记·先读盘面与账面再读规程与本文。"
+    }
+  ],
+  "query_examples": [
+    {
+      "q": "拆完一叶还是红",
+      "expect": [
+        "cw-leafification::s02"
+      ],
+      "note": "still-red verdict order = split-vs-bypass decision tree"
+    },
+    {
+      "q": "文件太大要不要拆",
+      "expect": [
+        "cw-leafification::s01"
+      ],
+      "note": "eight heavy-artifact criteria; size is a first screen, not the final word"
+    },
+    {
+      "q": "绿了还要不要再编一遍",
+      "expect": [
+        "cw-leafification::s05"
+      ],
+      "note": "green leaves zero-action / green-board freeze anti-dry-grind"
+    },
+    {
+      "q": "order entry missing BUILD-FAIL",
+      "expect": [
+        "cw-leafification::s03",
+        "cw-leafification::s07"
+      ],
+      "note": "retirement dual-ledger sync law + trap-table registration-row row"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "cw-leafification::s01",
+      "title": "1. 重件识别（八判据速查·任两条成立或单条确诊即处置）",
+      "lines": [
+        13,
+        25
+      ],
+      "symptoms": [
+        "文件太大要不要拆",
+        "编译太慢",
+        "门闸轮数太多换席仍不绿",
+        "会话烧token多推进少",
+        "卡住无输出",
+        "同一个错跨席复发",
+        "陈述面反复撞同一堵墙"
+      ],
+      "keywords": [
+        "八判据",
+        "尺度四档",
+        "120KB",
+        "2500行",
+        "接力史",
+        "僵死",
+        "会话级资源",
+        "陈述形态墙"
+      ],
+      "summary": "重件八判据速查（尺度/时间/深度/接力/输出超限/僵死/会话级资源/陈述形态墙）·任两条成立或单条确诊即按重件处置·尺度只是初筛。"
+    },
+    {
+      "section_id": "cw-leafification::s02",
+      "title": "2. 拆绕决策树（一叶仍红的判定序·每步只判一是非）",
+      "lines": [
+        26,
+        32
+      ],
+      "symptoms": [
+        "拆完一叶还是红",
+        "又没过怎么判",
+        "同一面墙跨代复发",
+        "要不要换层改载体",
+        "再拆还是再磨"
+      ],
+      "keywords": [
+        "拆绕决策树",
+        "Z绕道改层",
+        "负载切分",
+        "孙子叶",
+        "轮帽3",
+        "无配方不铸造",
+        "deviation note"
+      ],
+      "summary": "一叶仍红四步短路：墙跨代→绕（读规格本意改层）·负载集中→再拆·帽未尽→带三要素再一轮·已尽→派工方配方·禁硬磨。"
+    },
+    {
+      "section_id": "cw-leafification::s03",
+      "title": "3. 叶面化三律与切分执行",
+      "lines": [
+        33,
+        44
+      ],
+      "symptoms": [
+        "拆几片每片多大",
+        "薄壳聚合壳行不行",
+        "叶头部怎么写",
+        "能不能并行",
+        "正典名不在叶里",
+        "旧文件退役怎么处理",
+        "order entry missing 报错"
+      ],
+      "keywords": [
+        "禁薄壳",
+        "五字段头部",
+        "依赖图落刀",
+        "逐字搬运",
+        "正典名静态审计",
+        "退役双册同步",
+        "行号锚"
+      ],
+      "summary": "叶面化三律（禁薄壳/自带头部/可并行）＋切分执行（依赖图落刀·逐字搬运·正典名审计＝交付闸·退役双册同提交删注册行）。"
+    },
+    {
+      "section_id": "cw-leafification::s04",
+      "title": "4. 并行编译与发射",
+      "lines": [
+        45,
+        50
+      ],
+      "symptoms": [
+        "叶子怎么并行编",
+        "先编哪片后编哪片",
+        "能不能杀这个编译进程",
+        "温控守卫怎么配"
+      ],
+      "keywords": [
+        "发射序三段",
+        "真并行wait",
+        "CommandLine归属",
+        "礼让",
+        "cpu_guard_v3",
+        "魔数436f7121"
+      ],
+      "summary": "发射序三段（小叶真并行→重件独占温控守卫→快叶收尾）·进程处置先勘 CommandLine 归属禁子串扫杀·.vo 头 8 字节魔数必验。"
+    },
+    {
+      "section_id": "cw-leafification::s05",
+      "title": "5. 验证分层（防干磨的核心）",
+      "lines": [
+        51,
+        64
+      ],
+      "symptoms": [
+        "绿了还要不要再编一遍",
+        "重复验证烧token",
+        "已绿叶被重铸",
+        "提取出来是空壳",
+        "陈述面审计不过"
+      ],
+      "keywords": [
+        "验证分层",
+        "新鲜性探针",
+        "终局coqchk一次",
+        "绿者零动作",
+        "绿盘冻结",
+        "铸新先于修旧",
+        "价值闸400字节",
+        "FACE_NOT_SET"
+      ],
+      "summary": "验证三层（探针秒级/审计秒级/终局 coqchk＋提取仅收官一次）·绿者零动作禁干磨·绿盘冻结＋铸新先于修旧＋提取价值闸。"
+    },
+    {
+      "section_id": "cw-leafification::s06",
+      "title": "6. 分派面纪律（工作流脚本）",
+      "lines": [
+        65,
+        72
+      ],
+      "symptoms": [
+        "缓存全不命中",
+        "ask被插队全量重付",
+        "轮数烧穿没人升级",
+        "探针结果像旧回放"
+      ],
+      "keywords": [
+        "缓存守恒三律",
+        "ask字节恒等",
+        "尾部追加禁插队",
+        "轮帽3升级阀",
+        "cwd复位",
+        "PROBE-VER令牌"
+      ],
+      "summary": "缓存守恒三律（ask 字节恒等命中·persona 零代价·追加尾部禁插队）＋轮帽 3 是升级阀触发器＋run 前复位 cwd＋探针版本令牌。"
+    },
+    {
+      "section_id": "cw-leafification::s07",
+      "title": "7. 陷阱速查（动对应面前先对照）",
+      "lines": [
+        73,
+        85
+      ],
+      "symptoms": [
+        "BUILD-FAIL order entry missing",
+        "SKIP后inconsistent assumptions",
+        "sed改名后无限递归内存爆",
+        "编译窗无产出是死是活",
+        "墙钟远超CPU时间"
+      ],
+      "keywords": [
+        "双_CoqProject",
+        "旧vo新源",
+        "命名空间三雷",
+        "判死双检",
+        "同族病一次修净",
+        "占空帽换算",
+        "输出超限",
+        "注册行残留"
+      ],
+      "summary": "八行陷阱速查：双 _CoqProject/SKIP 陈序/命名空间三雷/判死双检/同族病批量修/占空帽换算/输出超限/退役注册行残留。"
+    },
+    {
+      "section_id": "cw-leafification::s08",
+      "title": "8. 模板与正典指针",
+      "lines": [
+        86,
+        92
+      ],
+      "symptoms": [
+        "拆分任务单模板在哪",
+        "接力交接单模板",
+        "gate_recipe.py 原件在哪",
+        "战术打不过先查哪六条",
+        "案例库在哪节"
+      ],
+      "keywords": [
+        "模板三件",
+        "gate_recipe.py",
+        "C1C2已实现",
+        "分诊正典六条",
+        "案例库",
+        "规程§6§7"
+      ],
+      "summary": "正典全在规程：模板三件（§7.1-7.3）·gate_recipe.py 原件（§7.4·C3-C5 为规格扩展位）·分诊六条（§7.6）·案例库（§6）。"
+    },
+    {
+      "section_id": "cw-leafification::s09",
+      "title": "9. 诚实边界",
+      "lines": [
+        93,
+        95
+      ],
+      "symptoms": [
+        "阈值能不能跨仓外推",
+        "判墙规则是因果吗",
+        "结论可以先记吗"
+      ],
+      "keywords": [
+        "回归实证非推导",
+        "判别规则非因果",
+        "不预记在飞",
+        "先读盘面",
+        "上游规格本意"
+      ],
+      "summary": "全部阈值为单战役回归实证非机制推导·墙族跨代是判别规则非因果·改层裁决须逐案读上游规格本意·在飞结果不预记。"
+    }
+  ]
+}

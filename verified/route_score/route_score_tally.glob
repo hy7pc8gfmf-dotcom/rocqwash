@@ -1,0 +1,1026 @@
+DIGEST efb0853c6afbb824ca8b45a67d12c5d6
+Froute_score_tally
+R1909:1912 Stdlib.Lists.List <> <> lib
+R1914:1921 Stdlib.Arith.PeanoNat <> <> lib
+R1931:1943 Stdlib.Lists.List ListNotations <> mod
+R1962:1974 route_prelude <> <> lib
+R1992:2002 route_model <> <> lib
+ind 2931:2944 <> shared_verdict
+constr 2957:2964 <> SV_MATCH
+constr 2985:2995 <> SV_MISMATCH
+constr 3016:3030 <> SV_INSUFFICIENT
+constr 3051:3064 <> SV_SEAT_FAILED
+R2968:2981 route_score_tally <> shared_verdict:1 ind
+R2999:3012 route_score_tally <> shared_verdict:1 ind
+R3034:3047 route_score_tally <> shared_verdict:1 ind
+R3068:3081 route_score_tally <> shared_verdict:1 ind
+scheme 2931:2944 <> shared_verdict_rect
+scheme 2931:2944 <> shared_verdict_ind
+scheme 2931:2944 <> shared_verdict_rec
+scheme 2931:2944 <> shared_verdict_sind
+def 3096:3113 <> shared_verdict_eqb
+R3122:3135 route_score_tally <> shared_verdict ind
+binder 3116:3116 <> a:3
+binder 3118:3118 <> b:4
+R3140:3143 Corelib.Init.Datatypes <> bool ind
+R3159:3159 route_score_tally <> b:4 var
+R3156:3156 route_score_tally <> a:3 var
+R3170:3177 route_score_tally <> SV_MATCH constr
+R3180:3187 route_score_tally <> SV_MATCH constr
+R3192:3195 Corelib.Init.Datatypes <> true constr
+R3201:3211 route_score_tally <> SV_MISMATCH constr
+R3214:3224 route_score_tally <> SV_MISMATCH constr
+R3229:3232 Corelib.Init.Datatypes <> true constr
+R3238:3252 route_score_tally <> SV_INSUFFICIENT constr
+R3255:3269 route_score_tally <> SV_INSUFFICIENT constr
+R3274:3277 Corelib.Init.Datatypes <> true constr
+R3283:3296 route_score_tally <> SV_SEAT_FAILED constr
+R3299:3312 route_score_tally <> SV_SEAT_FAILED constr
+R3317:3320 Corelib.Init.Datatypes <> true constr
+R3334:3338 Corelib.Init.Datatypes <> false constr
+rec 3355:3364 <> shared_row
+proj 3393:3403 <> row_verdict
+proj 3425:3433 <> row_grade
+proj 3446:3459 <> row_confidence
+proj 3477:3485 <> row_label
+R3407:3420 route_score_tally <> shared_verdict ind
+R3437:3441 route_prelude <> grade ind
+R3463:3472 route_prelude <> confidence ind
+R3489:3492 Corelib.Init.Datatypes <> bool ind
+def 4021:4033 <> route_decide4
+R4040:4053 route_score_tally <> shared_verdict ind
+binder 4036:4036 <> v:12
+R4061:4065 route_prelude <> grade ind
+binder 4057:4057 <> g:13
+R4073:4082 route_prelude <> confidence ind
+binder 4069:4069 <> c:14
+R4087:4091 route_prelude <> route ind
+R4104:4104 route_score_tally <> v:12 var
+R4115:4122 route_score_tally <> SV_MATCH constr
+R4134:4139 route_model <> decide def
+R4141:4145 route_prelude <> MATCH constr
+R4147:4147 route_score_tally <> g:13 var
+R4149:4149 route_score_tally <> c:14 var
+R4155:4165 route_score_tally <> SV_MISMATCH constr
+R4174:4179 route_model <> decide def
+R4181:4188 route_prelude <> MISMATCH constr
+R4190:4190 route_score_tally <> g:13 var
+R4192:4192 route_score_tally <> c:14 var
+R4198:4212 route_score_tally <> SV_INSUFFICIENT constr
+R4217:4222 route_model <> decide def
+R4224:4235 route_prelude <> INSUFFICIENT constr
+R4237:4237 route_score_tally <> g:13 var
+R4239:4239 route_score_tally <> c:14 var
+R4245:4258 route_score_tally <> SV_SEAT_FAILED constr
+R4264:4273 route_prelude <> Full_audit constr
+def 4955:4966 <> route_tally1
+R4974:4978 route_prelude <> route ind
+binder 4969:4970 <> rt:16
+R4986:4995 route_score_tally <> shared_row rec
+binder 4982:4982 <> r:17
+R5000:5002 Corelib.Init.Datatypes <> nat ind
+R5012:5020 route_prelude <> route_eqb def
+R5023:5035 route_score_tally <> route_decide4 def
+R5038:5048 route_score_tally <> row_verdict proj
+R5050:5050 route_score_tally <> r:17 var
+R5054:5062 route_score_tally <> row_grade proj
+R5064:5064 route_score_tally <> r:17 var
+R5068:5081 route_score_tally <> row_confidence proj
+R5083:5083 route_score_tally <> r:17 var
+R5087:5088 route_score_tally <> rt:16 var
+def 5117:5127 <> route_tally
+R5135:5139 route_prelude <> route ind
+binder 5130:5131 <> rt:18
+R5150:5153 Corelib.Init.Datatypes <> list ind
+R5155:5164 route_score_tally <> shared_row rec
+binder 5143:5146 <> rows:19
+R5169:5171 Corelib.Init.Datatypes <> nat ind
+R5184:5187 route_score_tally <> rows:19 var
+R5198:5199 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5211:5214 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5238:5240 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5221:5232 route_score_tally <> route_tally1 def
+R5234:5235 route_score_tally <> rt:18 var
+R5241:5251 route_score_tally <> route_tally:20 def
+R5253:5254 route_score_tally <> rt:18 var
+def 5278:5287 <> score_cnt1
+R5294:5307 route_score_tally <> shared_verdict ind
+binder 5290:5290 <> v:22
+R5315:5324 route_score_tally <> shared_row rec
+binder 5311:5311 <> r:23
+R5329:5331 Corelib.Init.Datatypes <> nat ind
+R5341:5358 route_score_tally <> shared_verdict_eqb def
+R5361:5371 route_score_tally <> row_verdict proj
+R5373:5373 route_score_tally <> r:23 var
+R5376:5376 route_score_tally <> v:22 var
+def 5403:5411 <> score_cnt
+R5418:5431 route_score_tally <> shared_verdict ind
+binder 5414:5414 <> v:24
+R5442:5445 Corelib.Init.Datatypes <> list ind
+R5447:5456 route_score_tally <> shared_row rec
+binder 5435:5438 <> rows:25
+R5461:5463 Corelib.Init.Datatypes <> nat ind
+R5476:5479 route_score_tally <> rows:25 var
+R5490:5491 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5503:5506 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5527:5529 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5513:5522 route_score_tally <> score_cnt1 def
+R5524:5524 route_score_tally <> v:24 var
+R5530:5538 route_score_tally <> score_cnt:26 def
+R5540:5540 route_score_tally <> v:24 var
+def 5564:5578 <> count_row_grade
+R5585:5589 route_prelude <> grade ind
+binder 5581:5581 <> g:28
+R5597:5606 route_score_tally <> shared_row rec
+binder 5593:5593 <> r:29
+R5611:5613 Corelib.Init.Datatypes <> nat ind
+R5623:5626 Corelib.Init.Datatypes <> andb def
+R5675:5683 route_prelude <> grade_eqb def
+R5686:5694 route_score_tally <> row_grade proj
+R5696:5696 route_score_tally <> r:29 var
+R5699:5699 route_score_tally <> g:28 var
+R5629:5646 route_score_tally <> shared_verdict_eqb def
+R5649:5659 route_score_tally <> row_verdict proj
+R5661:5661 route_score_tally <> r:29 var
+R5664:5671 route_score_tally <> SV_MATCH constr
+def 5729:5750 <> count_match_with_grade
+R5760:5763 Corelib.Init.Datatypes <> list ind
+R5765:5774 route_score_tally <> shared_row rec
+binder 5753:5756 <> rows:30
+R5782:5786 route_prelude <> grade ind
+binder 5778:5778 <> g:31
+R5791:5793 Corelib.Init.Datatypes <> nat ind
+R5806:5809 route_score_tally <> rows:30 var
+R5820:5821 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5833:5836 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5862:5864 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5843:5857 route_score_tally <> count_row_grade def
+R5859:5859 route_score_tally <> g:31 var
+R5865:5886 route_score_tally <> count_match_with_grade:32 def
+R5891:5891 route_score_tally <> g:31 var
+def 5912:5928 <> route_tally_total
+R5938:5941 Corelib.Init.Datatypes <> list ind
+R5943:5952 route_score_tally <> shared_row rec
+binder 5931:5934 <> rows:34
+R5957:5959 Corelib.Init.Datatypes <> nat ind
+R5990:5997 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6092:6092 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5966:5976 route_score_tally <> route_tally def
+R5978:5984 route_prelude <> Release constr
+R5986:5989 route_score_tally <> rows:34 var
+R6025:6035 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6091:6091 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5998:6008 route_score_tally <> route_tally def
+R6010:6019 route_prelude <> Spot_check constr
+R6021:6024 route_score_tally <> rows:34 var
+R6063:6065 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6036:6046 route_score_tally <> route_tally def
+R6048:6057 route_prelude <> Full_audit constr
+R6059:6062 route_score_tally <> rows:34 var
+R6066:6076 route_score_tally <> route_tally def
+R6078:6085 route_prelude <> Escalate constr
+R6087:6090 route_score_tally <> rows:34 var
+def 6107:6121 <> score_cnt_total
+R6131:6134 Corelib.Init.Datatypes <> list ind
+R6136:6145 route_score_tally <> shared_row rec
+binder 6124:6127 <> rows:35
+R6150:6152 Corelib.Init.Datatypes <> nat ind
+R6182:6189 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6290:6290 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6159:6167 route_score_tally <> score_cnt def
+R6169:6176 route_score_tally <> SV_MATCH constr
+R6178:6181 route_score_tally <> rows:35 var
+R6216:6226 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6289:6289 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6190:6198 route_score_tally <> score_cnt def
+R6200:6210 route_score_tally <> SV_MISMATCH constr
+R6212:6215 route_score_tally <> rows:35 var
+R6257:6259 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6227:6235 route_score_tally <> score_cnt def
+R6237:6251 route_score_tally <> SV_INSUFFICIENT constr
+R6253:6256 route_score_tally <> rows:35 var
+R6260:6268 route_score_tally <> score_cnt def
+R6270:6283 route_score_tally <> SV_SEAT_FAILED constr
+R6285:6288 route_score_tally <> rows:35 var
+prf 6674:6689 <> add_shuffle0_own
+R6708:6710 Corelib.Init.Datatypes <> nat ind
+binder 6700:6700 <> a:36
+binder 6702:6702 <> b:37
+binder 6704:6704 <> c:38
+R6724:6726 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6714:6717 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6723:6723 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6713:6713 route_score_tally <> a:36 var
+R6719:6721 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6718:6718 route_score_tally <> b:37 var
+R6722:6722 route_score_tally <> c:38 var
+R6728:6731 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6737:6737 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6727:6727 route_score_tally <> b:37 var
+R6733:6735 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6732:6732 route_score_tally <> a:36 var
+R6736:6736 route_score_tally <> c:38 var
+R6837:6848 Stdlib.Arith.PeanoNat Nat add_comm thm
+R6854:6856 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6875:6886 Stdlib.Arith.PeanoNat Nat add_comm thm
+R6891:6891 Corelib.Init.Datatypes <> S constr
+R6895:6897 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+prf 6955:6966 <> add4_regroup
+R6987:6989 Corelib.Init.Datatypes <> nat ind
+binder 6977:6977 <> a:39
+binder 6979:6979 <> b:40
+binder 6981:6981 <> c:41
+binder 6983:6983 <> d:42
+R7009:7011 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6992:6992 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6998:7002 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7008:7008 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6994:6996 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6993:6993 route_score_tally <> a:39 var
+R6997:6997 route_score_tally <> b:40 var
+R7004:7006 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7003:7003 route_score_tally <> c:41 var
+R7007:7007 route_score_tally <> d:42 var
+R7012:7012 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7018:7022 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7028:7028 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7014:7016 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7013:7013 route_score_tally <> a:39 var
+R7017:7017 route_score_tally <> c:41 var
+R7024:7026 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7023:7023 route_score_tally <> b:40 var
+R7027:7027 route_score_tally <> d:42 var
+R7070:7082 Stdlib.Arith.PeanoNat Nat add_assoc thm
+R7090:7092 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7112:7124 Stdlib.Arith.PeanoNat Nat add_assoc thm
+R7132:7134 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7151:7166 route_score_tally <> add_shuffle0_own thm
+prf 7220:7231 <> add6_regroup
+R7256:7258 Corelib.Init.Datatypes <> nat ind
+binder 7242:7242 <> a:43
+binder 7244:7244 <> b:44
+binder 7246:7246 <> c:45
+binder 7248:7248 <> d:46
+binder 7250:7250 <> e:47
+binder 7252:7252 <> f:48
+R7292:7294 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7263:7263 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7275:7279 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7291:7291 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7265:7268 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7274:7274 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7264:7264 route_score_tally <> a:43 var
+R7270:7272 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7269:7269 route_score_tally <> b:44 var
+R7273:7273 route_score_tally <> c:45 var
+R7281:7284 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7290:7290 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7280:7280 route_score_tally <> d:46 var
+R7286:7288 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7285:7285 route_score_tally <> e:47 var
+R7289:7289 route_score_tally <> f:48 var
+R7295:7295 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7301:7305 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7323:7323 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7297:7299 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7296:7296 route_score_tally <> a:43 var
+R7300:7300 route_score_tally <> d:46 var
+R7306:7306 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7312:7316 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7322:7322 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7308:7310 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7307:7307 route_score_tally <> b:44 var
+R7311:7311 route_score_tally <> e:47 var
+R7318:7320 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7317:7317 route_score_tally <> c:45 var
+R7321:7321 route_score_tally <> f:48 var
+R7366:7377 route_score_tally <> add4_regroup thm
+R7383:7385 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7393:7395 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7412:7423 route_score_tally <> add4_regroup thm
+prf 7479:7490 <> add8_regroup
+R7519:7521 Corelib.Init.Datatypes <> nat ind
+binder 7501:7501 <> a:49
+binder 7503:7503 <> b:50
+binder 7505:7505 <> c:51
+binder 7507:7507 <> d:52
+binder 7509:7509 <> e:53
+binder 7511:7511 <> f:54
+binder 7513:7513 <> g:55
+binder 7515:7515 <> h:56
+R7567:7571 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7526:7526 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7532:7536 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7566:7566 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7528:7530 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7527:7527 route_score_tally <> a:49 var
+R7531:7531 route_score_tally <> b:50 var
+R7537:7537 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7543:7547 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7565:7565 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7539:7541 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7538:7538 route_score_tally <> c:51 var
+R7542:7542 route_score_tally <> d:52 var
+R7548:7548 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7554:7558 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7564:7564 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7550:7552 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7549:7549 route_score_tally <> e:53 var
+R7553:7553 route_score_tally <> f:54 var
+R7560:7562 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7559:7559 route_score_tally <> g:55 var
+R7563:7563 route_score_tally <> h:56 var
+R7572:7572 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7590:7594 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7612:7612 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7574:7577 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7589:7589 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7573:7573 route_score_tally <> a:49 var
+R7579:7582 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7588:7588 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7578:7578 route_score_tally <> c:51 var
+R7584:7586 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7583:7583 route_score_tally <> e:53 var
+R7587:7587 route_score_tally <> g:55 var
+R7596:7599 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7611:7611 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7595:7595 route_score_tally <> b:50 var
+R7601:7604 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7610:7610 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7600:7600 route_score_tally <> d:52 var
+R7606:7608 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7605:7605 route_score_tally <> f:54 var
+R7609:7609 route_score_tally <> h:56 var
+R7659:7670 route_score_tally <> add4_regroup thm
+R7693:7704 route_score_tally <> add4_regroup thm
+R7712:7714 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7720:7722 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7739:7750 route_score_tally <> add4_regroup thm
+R7758:7761 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7767:7767 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7763:7765 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7772:7775 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7781:7781 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7777:7779 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+prf 8140:8155 <> route_tally_cons
+R8172:8176 route_prelude <> route ind
+binder 8167:8168 <> rt:57
+R8184:8193 route_score_tally <> shared_row rec
+binder 8180:8180 <> r:58
+R8204:8207 Corelib.Init.Datatypes <> list ind
+R8209:8218 route_score_tally <> shared_row rec
+binder 8197:8200 <> rows:59
+R8250:8252 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8224:8234 route_score_tally <> route_tally def
+R8236:8237 route_score_tally <> rt:57 var
+R8241:8244 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8240:8240 route_score_tally <> r:58 var
+R8245:8248 route_score_tally <> rows:59 var
+R8270:8272 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R8253:8264 route_score_tally <> route_tally1 def
+R8266:8267 route_score_tally <> rt:57 var
+R8269:8269 route_score_tally <> r:58 var
+R8273:8283 route_score_tally <> route_tally def
+R8285:8286 route_score_tally <> rt:57 var
+R8288:8291 route_score_tally <> rows:59 var
+prf 8349:8362 <> score_cnt_cons
+R8378:8391 route_score_tally <> shared_verdict ind
+binder 8374:8374 <> v:60
+R8399:8408 route_score_tally <> shared_row rec
+binder 8395:8395 <> r:61
+R8419:8422 Corelib.Init.Datatypes <> list ind
+R8424:8433 route_score_tally <> shared_row rec
+binder 8412:8415 <> rows:62
+R8462:8464 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8439:8447 route_score_tally <> score_cnt def
+R8449:8449 route_score_tally <> v:60 var
+R8453:8456 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8452:8452 route_score_tally <> r:61 var
+R8457:8460 route_score_tally <> rows:62 var
+R8479:8481 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R8465:8474 route_score_tally <> score_cnt1 def
+R8476:8476 route_score_tally <> v:60 var
+R8478:8478 route_score_tally <> r:61 var
+R8482:8490 route_score_tally <> score_cnt def
+R8492:8492 route_score_tally <> v:60 var
+R8494:8497 route_score_tally <> rows:62 var
+prf 8555:8581 <> count_match_with_grade_cons
+R8597:8606 route_score_tally <> shared_row rec
+binder 8593:8593 <> r:63
+R8617:8620 Corelib.Init.Datatypes <> list ind
+R8622:8631 route_score_tally <> shared_row rec
+binder 8610:8613 <> rows:64
+R8639:8643 route_prelude <> grade ind
+binder 8635:8635 <> g:65
+R8685:8689 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8649:8670 route_score_tally <> count_match_with_grade def
+R8674:8677 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8673:8673 route_score_tally <> r:63 var
+R8678:8681 route_score_tally <> rows:64 var
+R8684:8684 route_score_tally <> g:65 var
+R8709:8711 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R8690:8704 route_score_tally <> count_row_grade def
+R8706:8706 route_score_tally <> g:65 var
+R8708:8708 route_score_tally <> r:63 var
+R8712:8733 route_score_tally <> count_match_with_grade def
+R8735:8738 route_score_tally <> rows:64 var
+R8740:8740 route_score_tally <> g:65 var
+prf 9324:9354 <> row_escalate_counts_as_mismatch
+binder 9367:9367 <> r:66
+R9393:9395 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9370:9381 route_score_tally <> route_tally1 def
+R9383:9390 route_prelude <> Escalate constr
+R9392:9392 route_score_tally <> r:66 var
+R9396:9405 route_score_tally <> score_cnt1 def
+R9407:9417 route_score_tally <> SV_MISMATCH constr
+R9419:9419 route_score_tally <> r:66 var
+prf 9726:9762 <> row_release_spot_counts_as_match_g1g2
+binder 9775:9775 <> r:67
+R9832:9838 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9804:9806 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R9782:9793 route_score_tally <> route_tally1 def
+R9795:9801 route_prelude <> Release constr
+R9803:9803 route_score_tally <> r:67 var
+R9807:9818 route_score_tally <> route_tally1 def
+R9820:9829 route_prelude <> Spot_check constr
+R9831:9831 route_score_tally <> r:67 var
+R9859:9861 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R9839:9853 route_score_tally <> count_row_grade def
+R9855:9856 route_prelude <> G1 constr
+R9858:9858 route_score_tally <> r:67 var
+R9862:9876 route_score_tally <> count_row_grade def
+R9878:9879 route_prelude <> G2 constr
+R9881:9881 route_score_tally <> r:67 var
+prf 10173:10194 <> row_full_audit_refines
+binder 10207:10207 <> r:68
+R10239:10245 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10214:10225 route_score_tally <> route_tally1 def
+R10227:10236 route_prelude <> Full_audit constr
+R10238:10238 route_score_tally <> r:68 var
+R10274:10283 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10334:10334 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10246:10255 route_score_tally <> score_cnt1 def
+R10257:10271 route_score_tally <> SV_INSUFFICIENT constr
+R10273:10273 route_score_tally <> r:68 var
+R10311:10313 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10284:10293 route_score_tally <> score_cnt1 def
+R10295:10308 route_score_tally <> SV_SEAT_FAILED constr
+R10310:10310 route_score_tally <> r:68 var
+R10314:10328 route_score_tally <> count_row_grade def
+R10330:10331 route_prelude <> G3 constr
+R10333:10333 route_score_tally <> r:68 var
+prf 10586:10612 <> row_match_channel_partition
+binder 10625:10625 <> r:69
+R10707:10713 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10654:10657 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10706:10706 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10632:10643 route_score_tally <> route_tally1 def
+R10645:10651 route_prelude <> Release constr
+R10653:10653 route_score_tally <> r:69 var
+R10683:10685 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10658:10669 route_score_tally <> route_tally1 def
+R10671:10680 route_prelude <> Spot_check constr
+R10682:10682 route_score_tally <> r:69 var
+R10686:10700 route_score_tally <> count_row_grade def
+R10702:10703 route_prelude <> G3 constr
+R10705:10705 route_score_tally <> r:69 var
+R10714:10723 route_score_tally <> score_cnt1 def
+R10725:10732 route_score_tally <> SV_MATCH constr
+R10734:10734 route_score_tally <> r:69 var
+prf 10997:11019 <> row_channels_sum_to_one
+binder 11032:11032 <> r:70
+R11162:11164 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11061:11070 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11161:11161 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11039:11050 route_score_tally <> route_tally1 def
+R11052:11058 route_prelude <> Release constr
+R11060:11060 route_score_tally <> r:70 var
+R11096:11108 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11160:11160 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11071:11082 route_score_tally <> route_tally1 def
+R11084:11093 route_prelude <> Spot_check constr
+R11095:11095 route_score_tally <> r:70 var
+R11134:11136 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11109:11120 route_score_tally <> route_tally1 def
+R11122:11131 route_prelude <> Full_audit constr
+R11133:11133 route_score_tally <> r:70 var
+R11137:11148 route_score_tally <> route_tally1 def
+R11150:11157 route_prelude <> Escalate constr
+R11159:11159 route_score_tally <> r:70 var
+prf 11413:11435 <> row_verdicts_sum_to_one
+binder 11448:11448 <> r:71
+R11583:11585 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11476:11485 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11582:11582 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11455:11464 route_score_tally <> score_cnt1 def
+R11466:11473 route_score_tally <> SV_MATCH constr
+R11475:11475 route_score_tally <> r:71 var
+R11510:11522 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11581:11581 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11486:11495 route_score_tally <> score_cnt1 def
+R11497:11507 route_score_tally <> SV_MISMATCH constr
+R11509:11509 route_score_tally <> r:71 var
+R11551:11553 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11523:11532 route_score_tally <> score_cnt1 def
+R11534:11548 route_score_tally <> SV_INSUFFICIENT constr
+R11550:11550 route_score_tally <> r:71 var
+R11554:11563 route_score_tally <> score_cnt1 def
+R11565:11578 route_score_tally <> SV_SEAT_FAILED constr
+R11580:11580 route_score_tally <> r:71 var
+prf 12089:12123 <> T_F6_escalate_equals_mismatch_count
+binder 12136:12139 <> rows:72
+R12167:12169 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12142:12152 route_score_tally <> route_tally def
+R12154:12161 route_prelude <> Escalate constr
+R12163:12166 route_score_tally <> rows:72 var
+R12170:12178 route_score_tally <> score_cnt def
+R12180:12190 route_score_tally <> SV_MISMATCH constr
+R12192:12195 route_score_tally <> rows:72 var
+R12280:12295 route_score_tally <> route_tally_cons thm
+R12306:12319 route_score_tally <> score_cnt_cons thm
+R12334:12364 route_score_tally <> row_escalate_counts_as_mismatch thm
+prf 12425:12464 <> T_F6_release_spotcheck_equals_match_g1g2
+binder 12477:12480 <> rows:73
+R12541:12547 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12511:12513 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12487:12497 route_score_tally <> route_tally def
+R12499:12505 route_prelude <> Release constr
+R12507:12510 route_score_tally <> rows:73 var
+R12514:12524 route_score_tally <> route_tally def
+R12526:12535 route_prelude <> Spot_check constr
+R12537:12540 route_score_tally <> rows:73 var
+R12578:12580 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12548:12569 route_score_tally <> count_match_with_grade def
+R12571:12574 route_score_tally <> rows:73 var
+R12576:12577 route_prelude <> G1 constr
+R12581:12602 route_score_tally <> count_match_with_grade def
+R12604:12607 route_score_tally <> rows:73 var
+R12609:12610 route_prelude <> G2 constr
+R13220:13235 route_score_tally <> route_tally_cons thm
+R13246:13261 route_score_tally <> route_tally_cons thm
+R13276:13302 route_score_tally <> count_match_with_grade_cons thm
+R13313:13339 route_score_tally <> count_match_with_grade_cons thm
+R13355:13366 route_score_tally <> add4_regroup thm
+R13369:13380 route_score_tally <> route_tally1 def
+R13382:13388 route_prelude <> Release constr
+R13394:13404 route_score_tally <> route_tally def
+R13406:13412 route_prelude <> Release constr
+R13445:13456 route_score_tally <> route_tally1 def
+R13458:13467 route_prelude <> Spot_check constr
+R13473:13483 route_score_tally <> route_tally def
+R13485:13494 route_prelude <> Spot_check constr
+R13515:13526 route_score_tally <> add4_regroup thm
+R13529:13543 route_score_tally <> count_row_grade def
+R13545:13546 route_prelude <> G1 constr
+R13552:13573 route_score_tally <> count_match_with_grade def
+R13578:13579 route_prelude <> G1 constr
+R13609:13623 route_score_tally <> count_row_grade def
+R13625:13626 route_prelude <> G2 constr
+R13632:13653 route_score_tally <> count_match_with_grade def
+R13658:13659 route_prelude <> G2 constr
+R13676:13712 route_score_tally <> row_release_spot_counts_as_match_g1g2 thm
+prf 13773:13798 <> T_F6_full_audit_refinement
+binder 13811:13814 <> rows:74
+R13848:13854 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13821:13831 route_score_tally <> route_tally def
+R13833:13842 route_prelude <> Full_audit constr
+R13844:13847 route_score_tally <> rows:74 var
+R13885:13894 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R13957:13957 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R13855:13863 route_score_tally <> score_cnt def
+R13865:13879 route_score_tally <> SV_INSUFFICIENT constr
+R13881:13884 route_score_tally <> rows:74 var
+R13924:13926 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R13895:13903 route_score_tally <> score_cnt def
+R13905:13918 route_score_tally <> SV_SEAT_FAILED constr
+R13920:13923 route_score_tally <> rows:74 var
+R13927:13948 route_score_tally <> count_match_with_grade def
+R13950:13953 route_score_tally <> rows:74 var
+R13955:13956 route_prelude <> G3 constr
+R14161:14176 route_score_tally <> route_tally_cons thm
+R14187:14200 route_score_tally <> score_cnt_cons thm
+R14211:14224 route_score_tally <> score_cnt_cons thm
+R14239:14265 route_score_tally <> count_match_with_grade_cons thm
+R14280:14301 route_score_tally <> row_full_audit_refines thm
+R14322:14333 route_score_tally <> add6_regroup thm
+prf 14369:14396 <> T_F6_match_channel_partition
+binder 14409:14412 <> rows:75
+R14508:14514 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14443:14446 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R14507:14507 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R14419:14429 route_score_tally <> route_tally def
+R14431:14437 route_prelude <> Release constr
+R14439:14442 route_score_tally <> rows:75 var
+R14474:14476 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R14447:14457 route_score_tally <> route_tally def
+R14459:14468 route_prelude <> Spot_check constr
+R14470:14473 route_score_tally <> rows:75 var
+R14477:14498 route_score_tally <> count_match_with_grade def
+R14500:14503 route_score_tally <> rows:75 var
+R14505:14506 route_prelude <> G3 constr
+R14515:14523 route_score_tally <> score_cnt def
+R14525:14532 route_score_tally <> SV_MATCH constr
+R14534:14537 route_score_tally <> rows:75 var
+R14782:14797 route_score_tally <> route_tally_cons thm
+R14808:14823 route_score_tally <> route_tally_cons thm
+R14838:14864 route_score_tally <> count_match_with_grade_cons thm
+R14875:14888 route_score_tally <> score_cnt_cons thm
+R14921:14932 route_score_tally <> add6_regroup thm
+R14947:14973 route_score_tally <> row_match_channel_partition thm
+prf 15020:15043 <> route_tally_total_length
+binder 15054:15057 <> rows:76
+R15082:15084 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15060:15076 route_score_tally <> route_tally_total def
+R15078:15081 route_score_tally <> rows:76 var
+R15085:15090 Corelib.Init.Datatypes <> length def
+R15092:15095 route_score_tally <> rows:76 var
+R15328:15344 route_score_tally <> route_tally_total def
+R15362:15377 route_score_tally <> route_tally_cons thm
+R15392:15403 route_score_tally <> add8_regroup thm
+R15414:15436 route_score_tally <> row_channels_sum_to_one thm
+R15474:15492 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R15592:15592 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R15452:15462 route_score_tally <> route_tally def
+R15464:15470 route_prelude <> Release constr
+R15518:15539 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R15591:15591 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R15493:15503 route_score_tally <> route_tally def
+R15505:15514 route_prelude <> Spot_check constr
+R15565:15567 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R15540:15550 route_score_tally <> route_tally def
+R15552:15561 route_prelude <> Full_audit constr
+R15568:15578 route_score_tally <> route_tally def
+R15580:15587 route_prelude <> Escalate constr
+R15607:15623 route_score_tally <> route_tally_total def
+prf 15705:15726 <> score_cnt_total_length
+binder 15737:15740 <> rows:77
+R15763:15765 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15743:15757 route_score_tally <> score_cnt_total def
+R15759:15762 route_score_tally <> rows:77 var
+R15766:15771 Corelib.Init.Datatypes <> length def
+R15773:15776 route_score_tally <> rows:77 var
+R15996:16010 route_score_tally <> score_cnt_total def
+R16028:16041 route_score_tally <> score_cnt_cons thm
+R16056:16067 route_score_tally <> add8_regroup thm
+R16078:16100 route_score_tally <> row_verdicts_sum_to_one thm
+R16137:16155 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16261:16261 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16116:16124 route_score_tally <> score_cnt def
+R16126:16133 route_score_tally <> SV_MATCH constr
+R16180:16201 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16260:16260 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16156:16164 route_score_tally <> score_cnt def
+R16166:16176 route_score_tally <> SV_MISMATCH constr
+R16230:16232 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16202:16210 route_score_tally <> score_cnt def
+R16212:16226 route_score_tally <> SV_INSUFFICIENT constr
+R16233:16241 route_score_tally <> score_cnt def
+R16243:16256 route_score_tally <> SV_SEAT_FAILED constr
+R16276:16290 route_score_tally <> score_cnt_total def
+prf 16374:16393 <> T_F6_total_rows_join
+binder 16406:16409 <> rows:78
+R16452:16455 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R16438:16440 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16416:16432 route_score_tally <> route_tally_total def
+R16434:16437 route_score_tally <> rows:78 var
+R16441:16446 Corelib.Init.Datatypes <> length def
+R16448:16451 route_score_tally <> rows:78 var
+R16476:16478 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16456:16470 route_score_tally <> score_cnt_total def
+R16472:16475 route_score_tally <> rows:78 var
+R16479:16484 Corelib.Init.Datatypes <> length def
+R16486:16489 route_score_tally <> rows:78 var
+R16725:16748 route_score_tally <> route_tally_total_length thm
+R16761:16782 route_score_tally <> score_cnt_total_length thm
+def 17635:17640 <> rows_c
+R17644:17647 Corelib.Init.Datatypes <> list ind
+R17649:17658 route_score_tally <> shared_row rec
+R17665:17666 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17702:17706 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17742:17746 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17784:17788 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17831:17835 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17877:17878 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17667:17679 route_score_tally <> mk_shared_row constr
+R17681:17688 route_score_tally <> SV_MATCH constr
+R17690:17691 route_prelude <> G1 constr
+R17693:17696 route_prelude <> HIGH constr
+R17698:17701 Corelib.Init.Datatypes <> true constr
+R17707:17719 route_score_tally <> mk_shared_row constr
+R17721:17728 route_score_tally <> SV_MATCH constr
+R17730:17731 route_prelude <> G1 constr
+R17733:17735 route_prelude <> MED constr
+R17737:17741 Corelib.Init.Datatypes <> false constr
+R17747:17759 route_score_tally <> mk_shared_row constr
+R17761:17771 route_score_tally <> SV_MISMATCH constr
+R17773:17774 route_prelude <> G2 constr
+R17776:17778 route_prelude <> LOW constr
+R17780:17783 Corelib.Init.Datatypes <> true constr
+R17789:17801 route_score_tally <> mk_shared_row constr
+R17803:17817 route_score_tally <> SV_INSUFFICIENT constr
+R17819:17820 route_prelude <> G3 constr
+R17822:17824 route_prelude <> MED constr
+R17826:17830 Corelib.Init.Datatypes <> false constr
+R17836:17848 route_score_tally <> mk_shared_row constr
+R17850:17863 route_score_tally <> SV_SEAT_FAILED constr
+R17865:17866 route_prelude <> G1 constr
+R17868:17871 route_prelude <> HIGH constr
+R17873:17876 Corelib.Init.Datatypes <> true constr
+prf 17890:17913 <> T_F6_rows_c_route_counts
+R17949:17954 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17945:17947 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17919:17929 route_score_tally <> route_tally def
+R17931:17937 route_prelude <> Release constr
+R17939:17944 route_score_tally <> rows_c def
+R17988:17993 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17984:17986 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17955:17965 route_score_tally <> route_tally def
+R17967:17976 route_prelude <> Spot_check constr
+R17978:17983 route_score_tally <> rows_c def
+R18027:18032 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18023:18025 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17994:18004 route_score_tally <> route_tally def
+R18006:18015 route_prelude <> Full_audit constr
+R18017:18022 route_score_tally <> rows_c def
+R18060:18062 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18033:18043 route_score_tally <> route_tally def
+R18045:18052 route_prelude <> Escalate constr
+R18054:18059 route_score_tally <> rows_c def
+prf 18143:18166 <> T_F6_rows_c_score_counts
+R18201:18206 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18197:18199 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18172:18180 route_score_tally <> score_cnt def
+R18182:18189 route_score_tally <> SV_MATCH constr
+R18191:18196 route_score_tally <> rows_c def
+R18239:18244 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18235:18237 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18207:18215 route_score_tally <> score_cnt def
+R18217:18227 route_score_tally <> SV_MISMATCH constr
+R18229:18234 route_score_tally <> rows_c def
+R18281:18286 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18277:18279 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18245:18253 route_score_tally <> score_cnt def
+R18255:18269 route_score_tally <> SV_INSUFFICIENT constr
+R18271:18276 route_score_tally <> rows_c def
+R18322:18327 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18318:18320 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18287:18295 route_score_tally <> score_cnt def
+R18297:18310 route_score_tally <> SV_SEAT_FAILED constr
+R18312:18317 route_score_tally <> rows_c def
+R18360:18362 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18328:18349 route_score_tally <> count_match_with_grade def
+R18351:18356 route_score_tally <> rows_c def
+R18358:18359 route_prelude <> G1 constr
+prf 18443:18460 <> T_F6_rows_c_totals
+R18494:18499 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18490:18492 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18466:18482 route_score_tally <> route_tally_total def
+R18484:18489 route_score_tally <> rows_c def
+R18526:18531 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18522:18524 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18500:18514 route_score_tally <> score_cnt_total def
+R18516:18521 route_score_tally <> rows_c def
+R18545:18547 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18532:18537 Corelib.Init.Datatypes <> length def
+R18539:18544 route_score_tally <> rows_c def
+def 19034:19037 <> row4
+R19044:19057 route_score_tally <> shared_verdict ind
+binder 19040:19040 <> v:79
+R19065:19069 route_prelude <> grade ind
+binder 19061:19061 <> g:80
+R19077:19086 route_prelude <> confidence ind
+binder 19073:19073 <> c:81
+R19091:19100 route_score_tally <> shared_row rec
+R19107:19119 route_score_tally <> mk_shared_row constr
+R19121:19121 route_score_tally <> v:79 var
+R19123:19123 route_score_tally <> g:80 var
+R19125:19125 route_score_tally <> c:81 var
+R19127:19130 Corelib.Init.Datatypes <> true constr
+def 19145:19155 <> rows_grid28
+R19159:19162 Corelib.Init.Datatypes <> list ind
+R19164:19173 route_score_tally <> shared_row rec
+R19180:19181 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19206:19207 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19231:19232 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19256:19260 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19285:19286 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19310:19311 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19335:19339 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19364:19365 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19389:19390 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19414:19418 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19447:19448 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19476:19477 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19505:19509 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19538:19539 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19567:19568 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19596:19600 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19629:19630 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19658:19659 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19687:19691 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19713:19714 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19735:19736 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19757:19761 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19783:19784 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19805:19806 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19827:19831 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19853:19854 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19875:19876 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19897:19901 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19944:19945 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R19182:19185 route_score_tally <> row4 def
+R19187:19197 route_score_tally <> SV_MISMATCH constr
+R19199:19200 route_prelude <> G1 constr
+R19202:19205 route_prelude <> HIGH constr
+R19208:19211 route_score_tally <> row4 def
+R19213:19223 route_score_tally <> SV_MISMATCH constr
+R19225:19226 route_prelude <> G1 constr
+R19228:19230 route_prelude <> MED constr
+R19233:19236 route_score_tally <> row4 def
+R19238:19248 route_score_tally <> SV_MISMATCH constr
+R19250:19251 route_prelude <> G1 constr
+R19253:19255 route_prelude <> LOW constr
+R19261:19264 route_score_tally <> row4 def
+R19266:19276 route_score_tally <> SV_MISMATCH constr
+R19278:19279 route_prelude <> G2 constr
+R19281:19284 route_prelude <> HIGH constr
+R19287:19290 route_score_tally <> row4 def
+R19292:19302 route_score_tally <> SV_MISMATCH constr
+R19304:19305 route_prelude <> G2 constr
+R19307:19309 route_prelude <> MED constr
+R19312:19315 route_score_tally <> row4 def
+R19317:19327 route_score_tally <> SV_MISMATCH constr
+R19329:19330 route_prelude <> G2 constr
+R19332:19334 route_prelude <> LOW constr
+R19340:19343 route_score_tally <> row4 def
+R19345:19355 route_score_tally <> SV_MISMATCH constr
+R19357:19358 route_prelude <> G3 constr
+R19360:19363 route_prelude <> HIGH constr
+R19366:19369 route_score_tally <> row4 def
+R19371:19381 route_score_tally <> SV_MISMATCH constr
+R19383:19384 route_prelude <> G3 constr
+R19386:19388 route_prelude <> MED constr
+R19391:19394 route_score_tally <> row4 def
+R19396:19406 route_score_tally <> SV_MISMATCH constr
+R19408:19409 route_prelude <> G3 constr
+R19411:19413 route_prelude <> LOW constr
+R19419:19422 route_score_tally <> row4 def
+R19424:19438 route_score_tally <> SV_INSUFFICIENT constr
+R19440:19441 route_prelude <> G1 constr
+R19443:19446 route_prelude <> HIGH constr
+R19449:19452 route_score_tally <> row4 def
+R19454:19468 route_score_tally <> SV_INSUFFICIENT constr
+R19470:19471 route_prelude <> G1 constr
+R19473:19475 route_prelude <> MED constr
+R19478:19481 route_score_tally <> row4 def
+R19483:19497 route_score_tally <> SV_INSUFFICIENT constr
+R19499:19500 route_prelude <> G1 constr
+R19502:19504 route_prelude <> LOW constr
+R19510:19513 route_score_tally <> row4 def
+R19515:19529 route_score_tally <> SV_INSUFFICIENT constr
+R19531:19532 route_prelude <> G2 constr
+R19534:19537 route_prelude <> HIGH constr
+R19540:19543 route_score_tally <> row4 def
+R19545:19559 route_score_tally <> SV_INSUFFICIENT constr
+R19561:19562 route_prelude <> G2 constr
+R19564:19566 route_prelude <> MED constr
+R19569:19572 route_score_tally <> row4 def
+R19574:19588 route_score_tally <> SV_INSUFFICIENT constr
+R19590:19591 route_prelude <> G2 constr
+R19593:19595 route_prelude <> LOW constr
+R19601:19604 route_score_tally <> row4 def
+R19606:19620 route_score_tally <> SV_INSUFFICIENT constr
+R19622:19623 route_prelude <> G3 constr
+R19625:19628 route_prelude <> HIGH constr
+R19631:19634 route_score_tally <> row4 def
+R19636:19650 route_score_tally <> SV_INSUFFICIENT constr
+R19652:19653 route_prelude <> G3 constr
+R19655:19657 route_prelude <> MED constr
+R19660:19663 route_score_tally <> row4 def
+R19665:19679 route_score_tally <> SV_INSUFFICIENT constr
+R19681:19682 route_prelude <> G3 constr
+R19684:19686 route_prelude <> LOW constr
+R19692:19695 route_score_tally <> row4 def
+R19697:19704 route_score_tally <> SV_MATCH constr
+R19706:19707 route_prelude <> G1 constr
+R19709:19712 route_prelude <> HIGH constr
+R19715:19718 route_score_tally <> row4 def
+R19720:19727 route_score_tally <> SV_MATCH constr
+R19729:19730 route_prelude <> G1 constr
+R19732:19734 route_prelude <> MED constr
+R19737:19740 route_score_tally <> row4 def
+R19742:19749 route_score_tally <> SV_MATCH constr
+R19751:19752 route_prelude <> G1 constr
+R19754:19756 route_prelude <> LOW constr
+R19762:19765 route_score_tally <> row4 def
+R19767:19774 route_score_tally <> SV_MATCH constr
+R19776:19777 route_prelude <> G2 constr
+R19779:19782 route_prelude <> HIGH constr
+R19785:19788 route_score_tally <> row4 def
+R19790:19797 route_score_tally <> SV_MATCH constr
+R19799:19800 route_prelude <> G2 constr
+R19802:19804 route_prelude <> MED constr
+R19807:19810 route_score_tally <> row4 def
+R19812:19819 route_score_tally <> SV_MATCH constr
+R19821:19822 route_prelude <> G2 constr
+R19824:19826 route_prelude <> LOW constr
+R19832:19835 route_score_tally <> row4 def
+R19837:19844 route_score_tally <> SV_MATCH constr
+R19846:19847 route_prelude <> G3 constr
+R19849:19852 route_prelude <> HIGH constr
+R19855:19858 route_score_tally <> row4 def
+R19860:19867 route_score_tally <> SV_MATCH constr
+R19869:19870 route_prelude <> G3 constr
+R19872:19874 route_prelude <> MED constr
+R19877:19880 route_score_tally <> row4 def
+R19882:19889 route_score_tally <> SV_MATCH constr
+R19891:19892 route_prelude <> G3 constr
+R19894:19896 route_prelude <> LOW constr
+R19902:19914 route_score_tally <> mk_shared_row constr
+R19916:19929 route_score_tally <> SV_SEAT_FAILED constr
+R19931:19932 route_prelude <> G1 constr
+R19934:19937 route_prelude <> HIGH constr
+R19939:19943 Corelib.Init.Datatypes <> false constr
+prf 19957:19985 <> T_F6_rows_grid28_route_counts
+R20026:20031 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20022:20024 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19991:20001 route_score_tally <> route_tally def
+R20003:20009 route_prelude <> Release constr
+R20011:20021 route_score_tally <> rows_grid28 def
+R20070:20075 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20066:20068 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20032:20042 route_score_tally <> route_tally def
+R20044:20053 route_prelude <> Spot_check constr
+R20055:20065 route_score_tally <> rows_grid28 def
+R20115:20120 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20110:20112 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20076:20086 route_score_tally <> route_tally def
+R20088:20097 route_prelude <> Full_audit constr
+R20099:20109 route_score_tally <> rows_grid28 def
+R20153:20155 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20121:20131 route_score_tally <> route_tally def
+R20133:20140 route_prelude <> Escalate constr
+R20142:20152 route_score_tally <> rows_grid28 def
+prf 20236:20264 <> T_F6_rows_grid28_score_counts
+R20304:20309 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20300:20302 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20270:20278 route_score_tally <> score_cnt def
+R20280:20287 route_score_tally <> SV_MATCH constr
+R20289:20299 route_score_tally <> rows_grid28 def
+R20347:20352 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20343:20345 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20310:20318 route_score_tally <> score_cnt def
+R20320:20330 route_score_tally <> SV_MISMATCH constr
+R20332:20342 route_score_tally <> rows_grid28 def
+R20394:20399 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20390:20392 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20353:20361 route_score_tally <> score_cnt def
+R20363:20377 route_score_tally <> SV_INSUFFICIENT constr
+R20379:20389 route_score_tally <> rows_grid28 def
+R20440:20445 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20436:20438 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20400:20408 route_score_tally <> score_cnt def
+R20410:20423 route_score_tally <> SV_SEAT_FAILED constr
+R20425:20435 route_score_tally <> rows_grid28 def
+R20483:20485 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20446:20467 route_score_tally <> count_match_with_grade def
+R20469:20479 route_score_tally <> rows_grid28 def
+R20481:20482 route_prelude <> G1 constr
+prf 20566:20588 <> T_F6_rows_grid28_totals
+R20628:20633 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20623:20625 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20594:20610 route_score_tally <> route_tally_total def
+R20612:20622 route_score_tally <> rows_grid28 def
+R20666:20671 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R20661:20663 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20634:20648 route_score_tally <> score_cnt_total def
+R20650:20660 route_score_tally <> rows_grid28 def
+R20690:20692 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20672:20677 Corelib.Init.Datatypes <> length def
+R20679:20689 route_score_tally <> rows_grid28 def
+R21124:21139 route_score_tally <> add_shuffle0_own thm
+R21160:21171 route_score_tally <> add4_regroup thm
+R21192:21203 route_score_tally <> add6_regroup thm
+R21224:21235 route_score_tally <> add8_regroup thm
+R21256:21271 route_score_tally <> route_tally_cons thm
+R21292:21305 route_score_tally <> score_cnt_cons thm
+R21326:21352 route_score_tally <> count_match_with_grade_cons thm
+R21373:21403 route_score_tally <> row_escalate_counts_as_mismatch thm
+R21424:21460 route_score_tally <> row_release_spot_counts_as_match_g1g2 thm
+R21481:21502 route_score_tally <> row_full_audit_refines thm
+R21523:21549 route_score_tally <> row_match_channel_partition thm
+R21570:21592 route_score_tally <> row_channels_sum_to_one thm
+R21613:21635 route_score_tally <> row_verdicts_sum_to_one thm
+R21656:21690 route_score_tally <> T_F6_escalate_equals_mismatch_count thm
+R21711:21750 route_score_tally <> T_F6_release_spotcheck_equals_match_g1g2 thm
+R21771:21796 route_score_tally <> T_F6_full_audit_refinement thm
+R21817:21844 route_score_tally <> T_F6_match_channel_partition thm
+R21865:21888 route_score_tally <> route_tally_total_length thm
+R21909:21930 route_score_tally <> score_cnt_total_length thm
+R21951:21970 route_score_tally <> T_F6_total_rows_join thm
+R21991:22014 route_score_tally <> T_F6_rows_c_route_counts thm
+R22035:22058 route_score_tally <> T_F6_rows_c_score_counts thm
+R22079:22096 route_score_tally <> T_F6_rows_c_totals thm
+R22117:22145 route_score_tally <> T_F6_rows_grid28_route_counts thm
+R22166:22194 route_score_tally <> T_F6_rows_grid28_score_counts thm
+R22215:22237 route_score_tally <> T_F6_rows_grid28_totals thm

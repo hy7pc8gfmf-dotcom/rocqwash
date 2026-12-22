@@ -1,0 +1,201 @@
+DIGEST dfb8f26c45b1ae6803d57cd88c2b61eb
+Froute_score_scheduler_model
+R1901:1904 Stdlib.Bool.Bool <> <> lib
+R1906:1913 Stdlib.Arith.PeanoNat <> <> lib
+R1915:1918 Stdlib.Lists.List <> <> lib
+R1928:1940 Stdlib.Lists.List ListNotations <> mod
+rec 2062:2070 <> GapSignal
+proj 2097:2112 <> ledgerGapEntries
+proj 2124:2137 <> reportTodoSeat
+R2116:2118 Corelib.Init.Datatypes <> nat ind
+R2141:2143 Corelib.Init.Datatypes <> nat ind
+def 2226:2238 <> todoSeatTotal
+R2245:2253 route_score_scheduler_model <> GapSignal rec
+binder 2241:2241 <> g:4
+R2258:2260 Corelib.Init.Datatypes <> nat ind
+R2285:2287 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R2267:2282 route_score_scheduler_model <> ledgerGapEntries proj
+R2284:2284 route_score_scheduler_model <> g:4 var
+R2288:2301 route_score_scheduler_model <> reportTodoSeat proj
+R2303:2303 route_score_scheduler_model <> g:4 var
+def 2508:2516 <> triggered
+R2531:2533 Corelib.Init.Datatypes <> nat ind
+binder 2519:2527 <> threshold:5
+R2541:2549 route_score_scheduler_model <> GapSignal rec
+binder 2537:2537 <> g:6
+R2554:2557 Corelib.Init.Datatypes <> bool ind
+R2564:2570 Stdlib.Arith.PeanoNat Nat leb def
+R2572:2580 route_score_scheduler_model <> threshold:5 var
+R2583:2595 route_score_scheduler_model <> todoSeatTotal def
+R2597:2597 route_score_scheduler_model <> g:6 var
+ind 2743:2749 <> Verdict
+constr 2760:2765 <> VQuiet
+constr 2769:2772 <> VDue
+constr 2776:2783 <> VBlocked
+scheme 2743:2749 <> Verdict_rect
+scheme 2743:2749 <> Verdict_ind
+scheme 2743:2749 <> Verdict_rec
+scheme 2743:2749 <> Verdict_sind
+ind 2960:2969 <> PlanReason
+constr 2984:2996 <> REfGateClosed
+constr 3002:3015 <> RAutonomyGated
+constr 3021:3037 <> RClassNotAdmitted
+constr 3043:3056 <> RCadenceNotDue
+scheme 2960:2969 <> PlanReason_rect
+scheme 2960:2969 <> PlanReason_ind
+scheme 2960:2969 <> PlanReason_rec
+scheme 2960:2969 <> PlanReason_sind
+def 3071:3080 <> gateReason
+R3094:3097 Corelib.Init.Datatypes <> bool ind
+binder 3083:3090 <> gateOpen:11
+R3105:3114 route_score_scheduler_model <> PlanReason ind
+binder 3101:3101 <> r:12
+R3119:3122 Corelib.Init.Datatypes <> list ind
+R3124:3133 route_score_scheduler_model <> PlanReason ind
+R3143:3150 route_score_scheduler_model <> gateOpen:11 var
+R3165:3165 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R3167:3167 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R3166:3166 route_score_scheduler_model <> r:12 var
+R3157:3158 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 3249:3259 <> planReasons
+R3303:3306 Corelib.Init.Datatypes <> bool ind
+binder 3262:3269 <> gateOpen:13
+binder 3271:3278 <> gearAuto:14
+binder 3280:3292 <> classAdmitted:15
+binder 3294:3299 <> cadDue:16
+R3313:3316 Corelib.Init.Datatypes <> list ind
+R3318:3327 route_score_scheduler_model <> PlanReason ind
+R3367:3374 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3334:3343 route_score_scheduler_model <> gateReason def
+R3345:3352 route_score_scheduler_model <> gateOpen:13 var
+R3354:3366 route_score_scheduler_model <> REfGateClosed constr
+R3409:3416 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3375:3384 route_score_scheduler_model <> gateReason def
+R3386:3393 route_score_scheduler_model <> gearAuto:14 var
+R3395:3408 route_score_scheduler_model <> RAutonomyGated constr
+R3459:3466 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3417:3426 route_score_scheduler_model <> gateReason def
+R3428:3440 route_score_scheduler_model <> classAdmitted:15 var
+R3442:3458 route_score_scheduler_model <> RClassNotAdmitted constr
+R3467:3476 route_score_scheduler_model <> gateReason def
+R3478:3483 route_score_scheduler_model <> cadDue:16 var
+R3485:3498 route_score_scheduler_model <> RCadenceNotDue constr
+def 3599:3614 <> listReasonsEmpty
+R3622:3625 Corelib.Init.Datatypes <> list ind
+R3627:3636 route_score_scheduler_model <> PlanReason ind
+binder 3617:3618 <> rs:17
+R3641:3644 Corelib.Init.Datatypes <> bool ind
+R3657:3658 route_score_scheduler_model <> rs:17 var
+R3669:3670 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R3675:3678 Corelib.Init.Datatypes <> true constr
+R3685:3688 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R3694:3698 Corelib.Init.Datatypes <> false constr
+def 3833:3848 <> buildPlanReasons
+R3857:3859 Corelib.Init.Datatypes <> nat ind
+binder 3851:3853 <> thr:19
+R3867:3875 route_score_scheduler_model <> GapSignal rec
+binder 3863:3863 <> g:20
+R3924:3927 Corelib.Init.Datatypes <> bool ind
+binder 3883:3890 <> gateOpen:21
+binder 3892:3899 <> gearAuto:22
+binder 3901:3913 <> classAdmitted:23
+binder 3915:3920 <> cadDue:24
+R3932:3935 Corelib.Init.Datatypes <> list ind
+R3937:3946 route_score_scheduler_model <> PlanReason ind
+R3956:3964 route_score_scheduler_model <> triggered def
+R3966:3968 route_score_scheduler_model <> thr:19 var
+R3970:3970 route_score_scheduler_model <> g:20 var
+R4037:4038 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R3979:3989 route_score_scheduler_model <> planReasons def
+R3991:3998 route_score_scheduler_model <> gateOpen:21 var
+R4000:4007 route_score_scheduler_model <> gearAuto:22 var
+R4009:4021 route_score_scheduler_model <> classAdmitted:23 var
+R4023:4028 route_score_scheduler_model <> cadDue:24 var
+def 4195:4210 <> buildPlanVerdict
+R4219:4221 Corelib.Init.Datatypes <> nat ind
+binder 4213:4215 <> thr:25
+R4229:4237 route_score_scheduler_model <> GapSignal rec
+binder 4225:4225 <> g:26
+R4286:4289 Corelib.Init.Datatypes <> bool ind
+binder 4245:4252 <> gateOpen:27
+binder 4254:4261 <> gearAuto:28
+binder 4263:4275 <> classAdmitted:29
+binder 4277:4282 <> cadDue:30
+R4294:4300 route_score_scheduler_model <> Verdict ind
+R4310:4318 route_score_scheduler_model <> triggered def
+R4320:4322 route_score_scheduler_model <> thr:25 var
+R4324:4324 route_score_scheduler_model <> g:26 var
+R4447:4452 route_score_scheduler_model <> VQuiet constr
+R4338:4353 route_score_scheduler_model <> listReasonsEmpty def
+R4356:4366 route_score_scheduler_model <> planReasons def
+R4368:4375 route_score_scheduler_model <> gateOpen:27 var
+R4377:4384 route_score_scheduler_model <> gearAuto:28 var
+R4386:4398 route_score_scheduler_model <> classAdmitted:29 var
+R4400:4405 route_score_scheduler_model <> cadDue:30 var
+R4431:4438 route_score_scheduler_model <> VBlocked constr
+R4417:4420 route_score_scheduler_model <> VDue constr
+def 4510:4518 <> fireReady
+R4527:4529 Corelib.Init.Datatypes <> nat ind
+binder 4521:4523 <> thr:31
+R4537:4545 route_score_scheduler_model <> GapSignal rec
+binder 4533:4533 <> g:32
+R4594:4597 Corelib.Init.Datatypes <> bool ind
+binder 4553:4560 <> gateOpen:33
+binder 4562:4569 <> gearAuto:34
+binder 4571:4583 <> classAdmitted:35
+binder 4585:4590 <> cadDue:36
+R4602:4605 Corelib.Init.Datatypes <> bool ind
+R4618:4633 route_score_scheduler_model <> buildPlanVerdict def
+R4635:4637 route_score_scheduler_model <> thr:31 var
+R4639:4639 route_score_scheduler_model <> g:32 var
+R4641:4648 route_score_scheduler_model <> gateOpen:33 var
+R4650:4657 route_score_scheduler_model <> gearAuto:34 var
+R4659:4671 route_score_scheduler_model <> classAdmitted:35 var
+R4673:4678 route_score_scheduler_model <> cadDue:36 var
+R4689:4692 route_score_scheduler_model <> VDue constr
+R4697:4700 Corelib.Init.Datatypes <> true constr
+R4706:4711 route_score_scheduler_model <> VQuiet constr
+R4716:4720 Corelib.Init.Datatypes <> false constr
+R4726:4733 route_score_scheduler_model <> VBlocked constr
+R4738:4742 Corelib.Init.Datatypes <> false constr
+def 4813:4819 <> isQuiet
+R4826:4832 route_score_scheduler_model <> Verdict ind
+binder 4822:4822 <> v:37
+R4837:4840 Corelib.Init.Datatypes <> bool ind
+R4853:4853 route_score_scheduler_model <> v:37 var
+R4864:4869 route_score_scheduler_model <> VQuiet constr
+R4874:4877 Corelib.Init.Datatypes <> true constr
+R4883:4886 route_score_scheduler_model <> VDue constr
+R4891:4895 Corelib.Init.Datatypes <> false constr
+R4901:4908 route_score_scheduler_model <> VBlocked constr
+R4913:4917 Corelib.Init.Datatypes <> false constr
+def 4938:4942 <> isDue
+R4949:4955 route_score_scheduler_model <> Verdict ind
+binder 4945:4945 <> v:39
+R4960:4963 Corelib.Init.Datatypes <> bool ind
+R4976:4976 route_score_scheduler_model <> v:39 var
+R4987:4992 route_score_scheduler_model <> VQuiet constr
+R4997:5001 Corelib.Init.Datatypes <> false constr
+R5007:5010 route_score_scheduler_model <> VDue constr
+R5015:5018 Corelib.Init.Datatypes <> true constr
+R5024:5031 route_score_scheduler_model <> VBlocked constr
+R5036:5040 Corelib.Init.Datatypes <> false constr
+def 5061:5069 <> isBlocked
+R5076:5082 route_score_scheduler_model <> Verdict ind
+binder 5072:5072 <> v:41
+R5087:5090 Corelib.Init.Datatypes <> bool ind
+R5103:5103 route_score_scheduler_model <> v:41 var
+R5114:5119 route_score_scheduler_model <> VQuiet constr
+R5124:5128 Corelib.Init.Datatypes <> false constr
+R5134:5137 route_score_scheduler_model <> VDue constr
+R5142:5146 Corelib.Init.Datatypes <> false constr
+R5152:5159 route_score_scheduler_model <> VBlocked constr
+R5164:5167 Corelib.Init.Datatypes <> true constr
+def 5298:5306 <> natOfBool
+R5313:5316 Corelib.Init.Datatypes <> bool ind
+binder 5309:5309 <> b:43
+R5321:5323 Corelib.Init.Datatypes <> nat ind
+R5331:5331 route_score_scheduler_model <> b:43 var
+def 5691:5700 <> planDryRun
+R5704:5707 Corelib.Init.Datatypes <> bool ind
+R5712:5715 Corelib.Init.Datatypes <> true constr

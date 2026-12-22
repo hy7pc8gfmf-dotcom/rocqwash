@@ -1,0 +1,403 @@
+DIGEST 97407582e86143b14c387c9f041ec8d1
+Froute_score_ratchet_model
+R1625:1628 Stdlib.Lists.List <> <> lib
+R1630:1633 Stdlib.Bool.Bool <> <> lib
+R1635:1642 Stdlib.Arith.PeanoNat <> <> lib
+R1644:1649 Stdlib.ZArith.ZArith <> <> lib
+R1651:1656 Stdlib.QArith.QArith <> <> lib
+R1666:1678 Stdlib.Lists.List ListNotations <> mod
+ind 2061:2071 <> metric_name
+constr 2087:2100 <> triage_classes
+constr 2104:2121 <> regression_vectors
+constr 2125:2137 <> taxonomy_rows
+constr 2141:2153 <> cure_patterns
+constr 2159:2168 <> mcp_roster
+constr 2172:2187 <> selftest_vectors
+constr 2193:2210 <> repair_action_rate
+constr 2214:2233 <> b_gate_ready_classes
+constr 2237:2262 <> calibration_agreement_rate
+scheme 2061:2071 <> metric_name_rect
+scheme 2061:2071 <> metric_name_ind
+scheme 2061:2071 <> metric_name_rec
+scheme 2061:2071 <> metric_name_sind
+ind 2419:2428 <> family_tag
+constr 2440:2447 <> strength
+constr 2451:2458 <> gap_fill
+scheme 2419:2428 <> family_tag_rect
+scheme 2419:2428 <> family_tag_ind
+scheme 2419:2428 <> family_tag_rec
+scheme 2419:2428 <> family_tag_sind
+def 2473:2485 <> frozen_family
+R2492:2502 route_score_ratchet_model <> metric_name ind
+binder 2488:2488 <> m:5
+R2507:2516 route_score_ratchet_model <> family_tag ind
+R2529:2529 route_score_ratchet_model <> m:5 var
+R2540:2553 route_score_ratchet_model <> triage_classes constr
+R2557:2574 route_score_ratchet_model <> regression_vectors constr
+R2578:2590 route_score_ratchet_model <> taxonomy_rows constr
+R2596:2608 route_score_ratchet_model <> cure_patterns constr
+R2612:2621 route_score_ratchet_model <> mcp_roster constr
+R2625:2640 route_score_ratchet_model <> selftest_vectors constr
+R2645:2652 route_score_ratchet_model <> strength constr
+R2658:2675 route_score_ratchet_model <> repair_action_rate constr
+R2679:2698 route_score_ratchet_model <> b_gate_ready_classes constr
+R2704:2729 route_score_ratchet_model <> calibration_agreement_rate constr
+R2734:2741 route_score_ratchet_model <> gap_fill constr
+def 2762:2771 <> nine_names
+R2775:2778 Corelib.Init.Datatypes <> list ind
+R2780:2790 route_score_ratchet_model <> metric_name ind
+R2797:2797 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2812:2813 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2832:2833 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2847:2848 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2862:2866 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2877:2878 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2895:2896 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2915:2919 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2940:2941 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2968:2968 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R2798:2811 route_score_ratchet_model <> triage_classes constr
+R2814:2831 route_score_ratchet_model <> regression_vectors constr
+R2834:2846 route_score_ratchet_model <> taxonomy_rows constr
+R2849:2861 route_score_ratchet_model <> cure_patterns constr
+R2867:2876 route_score_ratchet_model <> mcp_roster constr
+R2879:2894 route_score_ratchet_model <> selftest_vectors constr
+R2897:2914 route_score_ratchet_model <> repair_action_rate constr
+R2920:2939 route_score_ratchet_model <> b_gate_ready_classes constr
+R2942:2967 route_score_ratchet_model <> calibration_agreement_rate constr
+ind 3425:3428 <> mval
+constr 3440:3442 <> Cnt
+constr 3454:3457 <> Rate
+R3449:3449 Corelib.Numbers.BinNums <> Z ind
+binder 3445:3445 <> n:9
+R3464:3464 Stdlib.QArith.QArith_base <> Q rec
+binder 3460:3460 <> q:10
+scheme 3425:3428 <> mval_rect
+scheme 3425:3428 <> mval_ind
+scheme 3425:3428 <> mval_rec
+scheme 3425:3428 <> mval_sind
+def 3480:3486 <> mval_le
+R3495:3498 route_score_ratchet_model <> mval ind
+binder 3489:3489 <> a:11
+binder 3491:3491 <> b:12
+R3503:3506 Corelib.Init.Datatypes <> bool ind
+R3522:3522 route_score_ratchet_model <> b:12 var
+R3519:3519 route_score_ratchet_model <> a:11 var
+R3533:3535 route_score_ratchet_model <> Cnt constr
+R3540:3542 route_score_ratchet_model <> Cnt constr
+R3551:3555 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<=?'_x not
+R3565:3568 route_score_ratchet_model <> Rate constr
+R3573:3576 route_score_ratchet_model <> Rate constr
+R3583:3590 Stdlib.QArith.QArith_base <> Qle_bool def
+R3608:3612 Corelib.Init.Datatypes <> false constr
+def 3633:3640 <> mval_eqb
+R3649:3652 route_score_ratchet_model <> mval ind
+binder 3643:3643 <> a:15
+binder 3645:3645 <> b:16
+R3657:3660 Corelib.Init.Datatypes <> bool ind
+R3676:3676 route_score_ratchet_model <> b:16 var
+R3673:3673 route_score_ratchet_model <> a:15 var
+R3687:3689 route_score_ratchet_model <> Cnt constr
+R3694:3696 route_score_ratchet_model <> Cnt constr
+R3705:3708 Stdlib.ZArith.BinInt <> ::Z_scope:x_'=?'_x not
+R3718:3721 route_score_ratchet_model <> Rate constr
+R3726:3729 route_score_ratchet_model <> Rate constr
+R3736:3743 Stdlib.QArith.QArith_base <> Qeq_bool def
+R3761:3765 Corelib.Init.Datatypes <> false constr
+def 3858:3864 <> mval_lt
+R3873:3876 route_score_ratchet_model <> mval ind
+binder 3867:3867 <> a:19
+binder 3869:3869 <> b:20
+R3881:3884 Corelib.Init.Datatypes <> bool ind
+R3902:3905 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R3891:3897 route_score_ratchet_model <> mval_le def
+R3899:3899 route_score_ratchet_model <> a:19 var
+R3901:3901 route_score_ratchet_model <> b:20 var
+R3906:3909 Corelib.Init.Datatypes <> negb def
+R3912:3919 route_score_ratchet_model <> mval_eqb def
+R3921:3921 route_score_ratchet_model <> a:19 var
+R3923:3923 route_score_ratchet_model <> b:20 var
+def 3939:3949 <> reading_val
+R3954:3959 Corelib.Init.Datatypes <> option ind
+R3961:3964 route_score_ratchet_model <> mval ind
+def 4237:4242 <> le_opt
+R4258:4268 route_score_ratchet_model <> reading_val def
+binder 4245:4248 <> base:21
+binder 4250:4254 <> fresh:22
+R4273:4276 Corelib.Init.Datatypes <> bool ind
+R4295:4299 route_score_ratchet_model <> fresh:22 var
+R4289:4292 route_score_ratchet_model <> base:21 var
+R4310:4313 Corelib.Init.Datatypes <> None constr
+R4316:4319 Corelib.Init.Datatypes <> None constr
+R4324:4327 Corelib.Init.Datatypes <> true constr
+R4333:4336 Corelib.Init.Datatypes <> Some constr
+R4341:4344 Corelib.Init.Datatypes <> None constr
+R4349:4353 Corelib.Init.Datatypes <> false constr
+R4359:4362 Corelib.Init.Datatypes <> None constr
+R4365:4368 Corelib.Init.Datatypes <> Some constr
+R4375:4378 Corelib.Init.Datatypes <> true constr
+R4384:4387 Corelib.Init.Datatypes <> Some constr
+R4392:4395 Corelib.Init.Datatypes <> Some constr
+R4402:4408 route_score_ratchet_model <> mval_le def
+def 4433:4443 <> metric_vals
+R4459:4462 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4448:4458 route_score_ratchet_model <> metric_name ind
+R4463:4473 route_score_ratchet_model <> reading_val def
+def 4703:4709 <> gate_ok
+R4725:4735 route_score_ratchet_model <> metric_vals def
+binder 4712:4715 <> base:25
+binder 4717:4721 <> fresh:26
+R4740:4743 Corelib.Init.Datatypes <> bool ind
+R4750:4756 Stdlib.Lists.List <> forallb def
+R4795:4804 route_score_ratchet_model <> nine_names def
+binder 4763:4763 <> m:27
+R4768:4773 route_score_ratchet_model <> le_opt def
+R4776:4779 route_score_ratchet_model <> base:25 var
+R4781:4781 route_score_ratchet_model <> m:27 var
+R4785:4789 route_score_ratchet_model <> fresh:26 var
+R4791:4791 route_score_ratchet_model <> m:27 var
+def 5773:5778 <> digest
+R5783:5786 Corelib.Init.Datatypes <> list ind
+R5788:5790 Corelib.Init.Datatypes <> nat ind
+def 5804:5810 <> sha_hex
+R5815:5818 Corelib.Init.Datatypes <> list ind
+R5820:5822 Corelib.Init.Datatypes <> nat ind
+def 5836:5847 <> genesis_prev
+R5851:5856 route_score_ratchet_model <> digest def
+R5861:5861 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R5867:5867 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+rec 5878:5885 <> snapshot
+proj 5894:5900 <> sn_from
+proj 5915:5919 <> sn_to
+proj 5936:5942 <> sn_body
+R5904:5910 route_score_ratchet_model <> sha_hex def
+R5925:5931 route_score_ratchet_model <> sha_hex def
+R5946:5949 Corelib.Init.Datatypes <> list ind
+R5951:5953 Corelib.Init.Datatypes <> nat ind
+rec 5966:5969 <> line
+proj 5978:5982 <> l_seq
+proj 5996:6001 <> l_prev
+proj 6017:6022 <> l_from
+proj 6039:6042 <> l_to
+proj 6061:6068 <> l_digest
+R5989:5991 Corelib.Init.Datatypes <> nat ind
+R6007:6012 route_score_ratchet_model <> digest def
+R6028:6034 route_score_ratchet_model <> sha_hex def
+R6050:6056 route_score_ratchet_model <> sha_hex def
+R6072:6077 route_score_ratchet_model <> digest def
+def 6272:6284 <> payload_bytes
+R6291:6294 route_score_ratchet_model <> line rec
+binder 6287:6287 <> x:38
+R6299:6302 Corelib.Init.Datatypes <> list ind
+R6304:6306 Corelib.Init.Datatypes <> nat ind
+R6320:6323 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6313:6317 route_score_ratchet_model <> l_seq proj
+R6319:6319 route_score_ratchet_model <> x:38 var
+R6341:6345 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6376:6376 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6324:6329 Corelib.Init.Datatypes <> length def
+R6332:6337 route_score_ratchet_model <> l_prev proj
+R6339:6339 route_score_ratchet_model <> x:38 var
+R6354:6357 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6346:6351 route_score_ratchet_model <> l_prev proj
+R6353:6353 route_score_ratchet_model <> x:38 var
+R6366:6369 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6358:6363 route_score_ratchet_model <> l_from proj
+R6365:6365 route_score_ratchet_model <> x:38 var
+R6370:6373 route_score_ratchet_model <> l_to proj
+R6375:6375 route_score_ratchet_model <> x:38 var
+def 6391:6397 <> mk_line
+R6405:6407 Corelib.Init.Datatypes <> nat ind
+binder 6400:6401 <> sq:39
+R6428:6431 Corelib.Init.Datatypes <> list ind
+R6433:6435 Corelib.Init.Datatypes <> nat ind
+binder 6411:6414 <> prev:40
+binder 6416:6420 <> from_:41
+binder 6422:6424 <> to_:42
+R6440:6443 route_score_ratchet_model <> line rec
+R6453:6457 route_score_ratchet_model <> l_seq proj
+R6466:6471 route_score_ratchet_model <> l_prev proj
+R6482:6487 route_score_ratchet_model <> l_from proj
+R6499:6502 route_score_ratchet_model <> l_to proj
+R6517:6524 route_score_ratchet_model <> l_digest proj
+R6462:6463 route_score_ratchet_model <> sq:39 var
+R6476:6479 route_score_ratchet_model <> prev:40 var
+R6492:6496 route_score_ratchet_model <> from_:41 var
+R6507:6509 route_score_ratchet_model <> to_:42 var
+R6531:6534 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6529:6530 route_score_ratchet_model <> sq:39 var
+R6546:6550 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6571:6571 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6535:6540 Corelib.Init.Datatypes <> length def
+R6542:6545 route_score_ratchet_model <> prev:40 var
+R6555:6558 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6551:6554 route_score_ratchet_model <> prev:40 var
+R6564:6567 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6559:6563 route_score_ratchet_model <> from_:41 var
+R6568:6570 route_score_ratchet_model <> to_:42 var
+prf 6584:6603 <> mk_line_digest_canon
+binder 6616:6617 <> sq:43
+binder 6619:6622 <> prev:44
+binder 6624:6628 <> from_:45
+binder 6630:6632 <> to_:46
+R6673:6677 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6637:6644 route_score_ratchet_model <> l_digest proj
+R6647:6653 route_score_ratchet_model <> mk_line def
+R6655:6656 route_score_ratchet_model <> sq:43 var
+R6658:6661 route_score_ratchet_model <> prev:44 var
+R6663:6667 route_score_ratchet_model <> from_:45 var
+R6669:6671 route_score_ratchet_model <> to_:46 var
+R6678:6690 route_score_ratchet_model <> payload_bytes def
+R6693:6699 route_score_ratchet_model <> mk_line def
+R6701:6702 route_score_ratchet_model <> sq:43 var
+R6704:6707 route_score_ratchet_model <> prev:44 var
+R6709:6713 route_score_ratchet_model <> from_:45 var
+R6715:6717 route_score_ratchet_model <> to_:46 var
+R6763:6769 route_score_ratchet_model <> mk_line def
+R6772:6784 route_score_ratchet_model <> payload_bytes def
+def 7029:7040 <> default_line
+R7044:7047 route_score_ratchet_model <> line rec
+R7052:7058 route_score_ratchet_model <> mk_line def
+R7066:7077 route_score_ratchet_model <> genesis_prev def
+R7079:7080 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7082:7083 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 7096:7107 <> nat_list_eqb
+R7116:7119 Corelib.Init.Datatypes <> list ind
+R7121:7123 Corelib.Init.Datatypes <> nat ind
+binder 7110:7110 <> a:47
+binder 7112:7112 <> b:48
+R7128:7131 Corelib.Init.Datatypes <> bool ind
+R7147:7147 route_score_ratchet_model <> b:48 var
+R7144:7144 route_score_ratchet_model <> a:47 var
+R7158:7159 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7162:7163 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7168:7171 Corelib.Init.Datatypes <> true constr
+R7178:7181 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R7187:7190 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R7209:7212 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7199:7202 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R7213:7224 route_score_ratchet_model <> nat_list_eqb:49 def
+R7244:7248 Corelib.Init.Datatypes <> false constr
+def 7414:7423 <> genesis_ok
+R7430:7433 route_score_ratchet_model <> line rec
+binder 7426:7426 <> x:52
+R7438:7441 Corelib.Init.Datatypes <> bool ind
+R7508:7513 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7466:7471 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7456:7459 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R7449:7453 route_score_ratchet_model <> l_seq proj
+R7455:7455 route_score_ratchet_model <> x:52 var
+R7472:7483 route_score_ratchet_model <> nat_list_eqb def
+R7486:7491 route_score_ratchet_model <> l_prev proj
+R7493:7493 route_score_ratchet_model <> x:52 var
+R7496:7507 route_score_ratchet_model <> genesis_prev def
+R7514:7525 route_score_ratchet_model <> nat_list_eqb def
+R7528:7535 route_score_ratchet_model <> l_digest proj
+R7537:7537 route_score_ratchet_model <> x:52 var
+R7541:7553 route_score_ratchet_model <> payload_bytes def
+R7555:7555 route_score_ratchet_model <> x:52 var
+def 7795:7801 <> link_ok
+R7810:7813 route_score_ratchet_model <> line rec
+binder 7804:7804 <> x:53
+binder 7806:7806 <> y:54
+R7818:7821 Corelib.Init.Datatypes <> bool ind
+R7936:7941 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7898:7903 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7856:7861 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R7840:7843 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R7829:7829 Corelib.Init.Datatypes <> S constr
+R7832:7836 route_score_ratchet_model <> l_seq proj
+R7838:7838 route_score_ratchet_model <> x:53 var
+R7844:7848 route_score_ratchet_model <> l_seq proj
+R7850:7850 route_score_ratchet_model <> y:54 var
+R7862:7873 route_score_ratchet_model <> nat_list_eqb def
+R7876:7881 route_score_ratchet_model <> l_prev proj
+R7883:7883 route_score_ratchet_model <> y:54 var
+R7887:7894 route_score_ratchet_model <> l_digest proj
+R7896:7896 route_score_ratchet_model <> x:53 var
+R7904:7915 route_score_ratchet_model <> nat_list_eqb def
+R7918:7923 route_score_ratchet_model <> l_from proj
+R7925:7925 route_score_ratchet_model <> y:54 var
+R7929:7932 route_score_ratchet_model <> l_to proj
+R7934:7934 route_score_ratchet_model <> x:53 var
+R7942:7953 route_score_ratchet_model <> nat_list_eqb def
+R7956:7963 route_score_ratchet_model <> l_digest proj
+R7965:7965 route_score_ratchet_model <> y:54 var
+R7969:7981 route_score_ratchet_model <> payload_bytes def
+R7983:7983 route_score_ratchet_model <> y:54 var
+def 8087:8096 <> chain_from
+R8103:8106 route_score_ratchet_model <> line rec
+binder 8099:8099 <> h:55
+R8114:8117 Corelib.Init.Datatypes <> list ind
+R8119:8122 route_score_ratchet_model <> line rec
+binder 8110:8110 <> l:56
+R8127:8130 Corelib.Init.Datatypes <> bool ind
+R8143:8143 route_score_ratchet_model <> l:56 var
+R8154:8155 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8160:8163 Corelib.Init.Datatypes <> true constr
+R8170:8173 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8191:8194 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8180:8186 route_score_ratchet_model <> link_ok def
+R8188:8188 route_score_ratchet_model <> h:55 var
+R8195:8204 route_score_ratchet_model <> chain_from:57 def
+def 8374:8381 <> chain_ok
+R8388:8391 Corelib.Init.Datatypes <> list ind
+R8393:8396 route_score_ratchet_model <> line rec
+binder 8384:8384 <> l:59
+R8401:8404 Corelib.Init.Datatypes <> bool ind
+R8417:8417 route_score_ratchet_model <> l:59 var
+R8428:8429 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8434:8437 Corelib.Init.Datatypes <> true constr
+R8444:8447 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8466:8469 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8454:8463 route_score_ratchet_model <> genesis_ok def
+R8470:8479 route_score_ratchet_model <> chain_from def
+def 8668:8676 <> seal_next
+R8683:8686 Corelib.Init.Datatypes <> list ind
+R8688:8691 route_score_ratchet_model <> line rec
+binder 8679:8679 <> l:61
+R8699:8706 route_score_ratchet_model <> snapshot rec
+binder 8695:8695 <> s:62
+R8711:8714 route_score_ratchet_model <> line rec
+R8727:8727 route_score_ratchet_model <> l:61 var
+R8738:8739 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8744:8750 route_score_ratchet_model <> mk_line def
+R8758:8769 route_score_ratchet_model <> genesis_prev def
+R8772:8778 route_score_ratchet_model <> sn_from proj
+R8780:8780 route_score_ratchet_model <> s:62 var
+R8784:8788 route_score_ratchet_model <> sn_to proj
+R8790:8790 route_score_ratchet_model <> s:62 var
+R8811:8814 Stdlib.Lists.List <> last def
+R8818:8829 route_score_ratchet_model <> default_line def
+R8816:8816 route_score_ratchet_model <> l:61 var
+binder 8806:8806 <> h:64
+R8843:8849 route_score_ratchet_model <> mk_line def
+R8852:8852 Corelib.Init.Datatypes <> S constr
+R8855:8859 route_score_ratchet_model <> l_seq proj
+R8861:8861 route_score_ratchet_model <> h:64 var
+R8866:8873 route_score_ratchet_model <> l_digest proj
+R8875:8875 route_score_ratchet_model <> h:64 var
+R8879:8882 route_score_ratchet_model <> l_to proj
+R8884:8884 route_score_ratchet_model <> h:64 var
+R8888:8892 route_score_ratchet_model <> sn_to proj
+R8894:8894 route_score_ratchet_model <> s:62 var
+def 9140:9153 <> append_attempt
+R9160:9163 Corelib.Init.Datatypes <> list ind
+R9165:9168 route_score_ratchet_model <> line rec
+binder 9156:9156 <> l:65
+R9176:9183 route_score_ratchet_model <> snapshot rec
+binder 9172:9172 <> s:66
+R9190:9195 Corelib.Init.Datatypes <> option ind
+R9198:9201 Corelib.Init.Datatypes <> list ind
+R9203:9206 route_score_ratchet_model <> line rec
+R9217:9224 route_score_ratchet_model <> chain_ok def
+R9226:9226 route_score_ratchet_model <> l:65 var
+R9266:9269 Corelib.Init.Datatypes <> None constr
+R9233:9236 Corelib.Init.Datatypes <> Some constr
+R9240:9243 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R9239:9239 route_score_ratchet_model <> l:65 var
+R9244:9244 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9258:9258 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9245:9253 route_score_ratchet_model <> seal_next def
+R9255:9255 route_score_ratchet_model <> l:65 var
+R9257:9257 route_score_ratchet_model <> s:66 var

@@ -1,0 +1,1550 @@
+DIGEST 587f02fad1c6df84a009a565ca1f62f0
+Froute_score_pack_derive
+R5297:5309 Stdlib.QArith.QArith <> <> lib
+R5339:5342 Stdlib.Lists.List <> <> lib
+R5372:5377 Stdlib.Strings.String <> <> lib
+R5387:5399 Stdlib.Lists.List ListNotations <> mod
+R5670:5673 Corelib.Init.Datatypes <> list ind
+R5691:5694 Corelib.Init.Datatypes <> prod ind
+ind 6031:6034 <> Json
+constr 6047:6051 <> JNull
+constr 6055:6059 <> JBool
+constr 6074:6077 <> JNum
+constr 6089:6092 <> JStr
+constr 6109:6112 <> JArr
+constr 6132:6135 <> JObj
+R6066:6069 Corelib.Init.Datatypes <> bool ind
+binder 6062:6062 <> b:3
+R6084:6084 Stdlib.QArith.QArith_base <> Q rec
+binder 6080:6080 <> q:4
+R6099:6104 Stdlib.Strings.String <> string ind
+binder 6095:6095 <> s:5
+R6119:6122 Corelib.Init.Datatypes <> list ind
+R6124:6127 route_score_pack_derive <> Json:1 ind
+binder 6115:6115 <> l:6
+R6142:6145 Corelib.Init.Datatypes <> list ind
+R6154:6156 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R6148:6153 Stdlib.Strings.String <> string ind
+R6157:6160 route_score_pack_derive <> Json:1 ind
+binder 6138:6138 <> m:7
+scheme 6031:6034 <> Json_rect
+scheme 6031:6034 <> Json_ind
+scheme 6031:6034 <> Json_rec
+scheme 6031:6034 <> Json_sind
+def 6177:6190 <> json_type_name
+R6197:6200 route_score_pack_derive <> Json ind
+binder 6193:6193 <> v:8
+R6205:6210 Stdlib.Strings.String <> string ind
+R6223:6223 route_score_pack_derive <> v:8 var
+R6234:6238 route_score_pack_derive <> JNull constr
+R6258:6262 route_score_pack_derive <> JBool constr
+R6280:6283 route_score_pack_derive <> JNum constr
+R6303:6306 route_score_pack_derive <> JStr constr
+R6323:6326 route_score_pack_derive <> JArr constr
+R6344:6347 route_score_pack_derive <> JObj constr
+def 6493:6497 <> jfind
+R6504:6509 Stdlib.Strings.String <> string ind
+binder 6500:6500 <> k:10
+R6517:6520 Corelib.Init.Datatypes <> list ind
+R6529:6531 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R6523:6528 Stdlib.Strings.String <> string ind
+R6532:6535 route_score_pack_derive <> Json ind
+binder 6513:6513 <> m:11
+R6541:6546 Corelib.Init.Datatypes <> option ind
+R6548:6551 route_score_pack_derive <> Json ind
+R6564:6564 route_score_pack_derive <> m:11 var
+R6575:6576 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R6581:6584 Corelib.Init.Datatypes <> None constr
+R6597:6600 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6590:6590 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6593:6594 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6596:6596 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6610:6619 Stdlib.Strings.String <> eqb def
+R6621:6621 route_score_pack_derive <> k:10 var
+R6643:6647 route_score_pack_derive <> jfind:12 def
+R6649:6649 route_score_pack_derive <> k:10 var
+R6631:6634 Corelib.Init.Datatypes <> Some constr
+def 6671:6679 <> in_string
+R6686:6691 Stdlib.Strings.String <> string ind
+binder 6682:6682 <> k:14
+R6699:6702 Corelib.Init.Datatypes <> list ind
+R6704:6709 Stdlib.Strings.String <> string ind
+binder 6695:6695 <> l:15
+R6714:6717 Corelib.Init.Datatypes <> bool ind
+R6730:6730 route_score_pack_derive <> l:15 var
+R6741:6742 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R6747:6751 Corelib.Init.Datatypes <> false constr
+R6759:6762 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6784:6787 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R6769:6778 Stdlib.Strings.String <> eqb def
+R6780:6780 route_score_pack_derive <> k:14 var
+R6788:6796 route_score_pack_derive <> in_string:16 def
+R6798:6798 route_score_pack_derive <> k:14 var
+def 6822:6830 <> is_object
+R6840:6843 route_score_pack_derive <> Json ind
+binder 6833:6836 <> spec:18
+R6848:6851 Corelib.Init.Datatypes <> bool ind
+R6864:6867 route_score_pack_derive <> spec:18 var
+R6874:6877 route_score_pack_derive <> JObj constr
+R6884:6887 Corelib.Init.Datatypes <> true constr
+R6896:6900 Corelib.Init.Datatypes <> false constr
+def 6919:6927 <> spec_keys
+R6937:6940 route_score_pack_derive <> Json ind
+binder 6930:6933 <> spec:20
+R6945:6948 Corelib.Init.Datatypes <> list ind
+R6950:6955 Stdlib.Strings.String <> string ind
+R6968:6971 route_score_pack_derive <> spec:20 var
+R6978:6981 route_score_pack_derive <> JObj constr
+R6988:6990 Corelib.Lists.ListDef <> map def
+R6992:6994 Corelib.Init.Datatypes <> fst def
+R7005:7006 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 7025:7032 <> value_at
+R7039:7044 Stdlib.Strings.String <> string ind
+binder 7035:7035 <> k:22
+R7055:7058 route_score_pack_derive <> Json ind
+binder 7048:7051 <> spec:23
+R7063:7068 Corelib.Init.Datatypes <> option ind
+R7070:7073 route_score_pack_derive <> Json ind
+R7086:7089 route_score_pack_derive <> spec:23 var
+R7096:7099 route_score_pack_derive <> JObj constr
+R7106:7110 route_score_pack_derive <> jfind def
+R7112:7112 route_score_pack_derive <> k:22 var
+R7123:7126 Corelib.Init.Datatypes <> None constr
+def 7214:7219 <> in_key
+R7226:7231 Stdlib.Strings.String <> string ind
+binder 7222:7222 <> k:25
+R7242:7245 route_score_pack_derive <> Json ind
+binder 7235:7238 <> spec:26
+R7250:7253 Corelib.Init.Datatypes <> bool ind
+R7266:7269 route_score_pack_derive <> spec:26 var
+R7280:7283 route_score_pack_derive <> JObj constr
+R7290:7296 Stdlib.Lists.List <> existsb def
+binder 7303:7304 <> kv:28
+R7309:7318 Stdlib.Strings.String <> eqb def
+R7320:7320 route_score_pack_derive <> k:25 var
+R7323:7325 Corelib.Init.Datatypes <> fst def
+R7327:7328 route_score_pack_derive <> kv:28 var
+R7343:7347 Corelib.Init.Datatypes <> false constr
+def 7615:7627 <> face_nonempty
+R7634:7637 route_score_pack_derive <> Json ind
+binder 7630:7630 <> v:29
+R7642:7645 Corelib.Init.Datatypes <> bool ind
+R7658:7658 route_score_pack_derive <> v:29 var
+R7669:7673 route_score_pack_derive <> JNull constr
+R7678:7682 Corelib.Init.Datatypes <> false constr
+R7688:7692 route_score_pack_derive <> JBool constr
+R7699:7702 Corelib.Init.Datatypes <> true constr
+R7708:7711 route_score_pack_derive <> JNum constr
+R7718:7721 Corelib.Init.Datatypes <> true constr
+R7727:7730 route_score_pack_derive <> JStr constr
+R7737:7740 Corelib.Init.Datatypes <> negb def
+R7743:7752 Stdlib.Strings.String <> eqb def
+R7764:7767 route_score_pack_derive <> JArr constr
+R7774:7777 Corelib.Init.Datatypes <> negb def
+R7793:7794 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7799:7802 Corelib.Init.Datatypes <> true constr
+R7811:7815 Corelib.Init.Datatypes <> false constr
+R7826:7829 route_score_pack_derive <> JObj constr
+R7836:7839 Corelib.Init.Datatypes <> negb def
+R7855:7856 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7861:7864 Corelib.Init.Datatypes <> true constr
+R7873:7877 Corelib.Init.Datatypes <> false constr
+def 8104:8117 <> post_deltas_of
+R8127:8130 route_score_pack_derive <> Json ind
+binder 8120:8123 <> spec:33
+R8135:8138 route_score_pack_derive <> Json ind
+R8151:8154 route_score_pack_derive <> spec:33 var
+R8165:8168 route_score_pack_derive <> JObj constr
+R8181:8185 route_score_pack_derive <> jfind def
+R8224:8227 Corelib.Init.Datatypes <> Some constr
+R8238:8241 Corelib.Init.Datatypes <> None constr
+R8246:8250 route_score_pack_derive <> JNull constr
+R8265:8269 route_score_pack_derive <> JNull constr
+def 8494:8506 <> SPEC_TOP_KEYS
+R8510:8513 Corelib.Init.Datatypes <> list ind
+R8515:8520 Stdlib.Strings.String <> string ind
+R8527:8527 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8535:8536 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8550:8551 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8560:8561 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8573:8574 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8585:8589 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8604:8605 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8615:8616 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8629:8629 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+def 8644:8656 <> REQUIRED_KEYS
+R8660:8663 Corelib.Init.Datatypes <> list ind
+R8665:8670 Stdlib.Strings.String <> string ind
+R8677:8677 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8686:8687 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8698:8699 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R8714:8714 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+ind 8925:8927 <> Red
+constr 8940:8951 <> RUnknownKeys
+constr 8974:8991 <> RMisplacedEvidence
+constr 8995:9003 <> REmptyKey
+constr 9020:9030 <> RMissingKey
+constr 9047:9056 <> RNonObject
+R8959:8962 Corelib.Init.Datatypes <> list ind
+R8964:8969 Stdlib.Strings.String <> string ind
+binder 8954:8955 <> ks:37
+R9010:9015 Stdlib.Strings.String <> string ind
+binder 9006:9006 <> k:38
+R9037:9042 Stdlib.Strings.String <> string ind
+binder 9033:9033 <> k:39
+R9063:9068 Stdlib.Strings.String <> string ind
+binder 9059:9059 <> t:40
+scheme 8925:8927 <> Red_rect
+scheme 8925:8927 <> Red_ind
+scheme 8925:8927 <> Red_rec
+scheme 8925:8927 <> Red_sind
+def 9084:9095 <> unknown_keys
+R9102:9105 Corelib.Init.Datatypes <> list ind
+R9114:9116 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9108:9113 Stdlib.Strings.String <> string ind
+R9117:9120 route_score_pack_derive <> Json ind
+binder 9098:9098 <> m:41
+R9126:9129 Corelib.Init.Datatypes <> list ind
+R9131:9136 Stdlib.Strings.String <> string ind
+R9143:9148 Stdlib.Lists.List <> filter def
+R9195:9197 Corelib.Lists.ListDef <> map def
+R9203:9203 route_score_pack_derive <> m:41 var
+R9199:9201 Corelib.Init.Datatypes <> fst def
+binder 9155:9155 <> k:42
+R9160:9163 Corelib.Init.Datatypes <> negb def
+R9166:9174 route_score_pack_derive <> in_string def
+R9176:9176 route_score_pack_derive <> k:42 var
+R9178:9190 route_score_pack_derive <> SPEC_TOP_KEYS def
+def 9219:9229 <> unknown_red
+R9236:9239 Corelib.Init.Datatypes <> list ind
+R9248:9250 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9242:9247 Stdlib.Strings.String <> string ind
+R9251:9254 route_score_pack_derive <> Json ind
+binder 9232:9232 <> m:43
+R9260:9263 Corelib.Init.Datatypes <> list ind
+R9265:9267 route_score_pack_derive <> Red ind
+R9280:9291 route_score_pack_derive <> unknown_keys def
+R9293:9293 route_score_pack_derive <> m:43 var
+R9304:9305 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R9310:9311 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R9318:9321 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R9327:9327 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9357:9357 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9328:9339 route_score_pack_derive <> RUnknownKeys constr
+R9342:9353 route_score_pack_derive <> unknown_keys def
+R9355:9355 route_score_pack_derive <> m:43 var
+def 9378:9390 <> misplaced_red
+R9398:9401 route_score_pack_derive <> Json ind
+binder 9393:9394 <> pd:44
+R9406:9409 Corelib.Init.Datatypes <> list ind
+R9411:9413 route_score_pack_derive <> Red ind
+R9443:9446 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R9423:9428 route_score_pack_derive <> in_key def
+R9441:9442 route_score_pack_derive <> pd:44 var
+R9447:9452 route_score_pack_derive <> in_key def
+R9469:9470 route_score_pack_derive <> pd:44 var
+R9505:9506 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R9479:9479 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9498:9498 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9480:9497 route_score_pack_derive <> RMisplacedEvidence constr
+def 9652:9667 <> required_gap_red
+R9674:9679 Stdlib.Strings.String <> string ind
+binder 9670:9670 <> k:45
+R9687:9690 Corelib.Init.Datatypes <> list ind
+R9699:9701 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9693:9698 Stdlib.Strings.String <> string ind
+R9702:9705 route_score_pack_derive <> Json ind
+binder 9683:9683 <> m:46
+R9717:9720 route_score_pack_derive <> Json ind
+binder 9712:9713 <> pd:47
+R9725:9728 Corelib.Init.Datatypes <> list ind
+R9730:9732 route_score_pack_derive <> Red ind
+R9745:9749 route_score_pack_derive <> jfind def
+R9751:9751 route_score_pack_derive <> k:45 var
+R9753:9753 route_score_pack_derive <> m:46 var
+R9764:9767 Corelib.Init.Datatypes <> Some constr
+R9777:9789 route_score_pack_derive <> face_nonempty def
+R9806:9806 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9818:9818 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9807:9815 route_score_pack_derive <> REmptyKey constr
+R9817:9817 route_score_pack_derive <> k:45 var
+R9798:9799 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R9824:9827 Corelib.Init.Datatypes <> None constr
+R9835:9840 route_score_pack_derive <> in_key def
+R9842:9842 route_score_pack_derive <> k:45 var
+R9844:9845 route_score_pack_derive <> pd:47 var
+R9860:9860 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9874:9874 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R9861:9871 route_score_pack_derive <> RMissingKey constr
+R9873:9873 route_score_pack_derive <> k:45 var
+R9852:9853 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 9895:9909 <> validate_object
+R9916:9919 Corelib.Init.Datatypes <> list ind
+R9928:9930 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R9922:9927 Stdlib.Strings.String <> string ind
+R9931:9934 route_score_pack_derive <> Json ind
+binder 9912:9912 <> m:48
+R9940:9943 Corelib.Init.Datatypes <> list ind
+R9945:9947 route_score_pack_derive <> Red ind
+R9967:9972 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R9954:9964 route_score_pack_derive <> unknown_red def
+R9966:9966 route_score_pack_derive <> m:48 var
+R10012:10017 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R9973:9985 route_score_pack_derive <> misplaced_red def
+R9988:10001 route_score_pack_derive <> post_deltas_of def
+R10004:10007 route_score_pack_derive <> JObj constr
+R10009:10009 route_score_pack_derive <> m:48 var
+R10018:10025 Stdlib.Lists.List <> flat_map def
+R10099:10111 route_score_pack_derive <> REQUIRED_KEYS def
+binder 10032:10032 <> k:49
+R10037:10052 route_score_pack_derive <> required_gap_red def
+R10054:10054 route_score_pack_derive <> k:49 var
+R10056:10056 route_score_pack_derive <> m:48 var
+R10059:10072 route_score_pack_derive <> post_deltas_of def
+R10075:10078 route_score_pack_derive <> JObj constr
+R10080:10080 route_score_pack_derive <> m:48 var
+def 10126:10142 <> validate_spec_top
+R10152:10155 route_score_pack_derive <> Json ind
+binder 10145:10148 <> spec:50
+R10160:10163 Corelib.Init.Datatypes <> list ind
+R10165:10167 route_score_pack_derive <> Red ind
+R10180:10183 route_score_pack_derive <> spec:50 var
+R10194:10197 route_score_pack_derive <> JObj constr
+R10204:10218 route_score_pack_derive <> validate_object def
+R10235:10235 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R10269:10269 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R10236:10245 route_score_pack_derive <> RNonObject constr
+R10248:10261 route_score_pack_derive <> json_type_name def
+def 10485:10496 <> FACET_FIELDS
+R10500:10503 Corelib.Init.Datatypes <> list ind
+R10505:10510 Stdlib.Strings.String <> string ind
+R10517:10517 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10532:10533 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10547:10548 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10563:10564 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R10581:10581 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+def 10772:10785 <> claimed_facets
+R10793:10796 Corelib.Init.Datatypes <> list ind
+R10805:10807 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R10799:10804 Stdlib.Strings.String <> string ind
+R10808:10811 route_score_pack_derive <> Json ind
+binder 10788:10789 <> pd:52
+R10819:10822 Corelib.Init.Datatypes <> list ind
+R10831:10833 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R10825:10830 Stdlib.Strings.String <> string ind
+R10834:10837 route_score_pack_derive <> Json ind
+R10845:10847 Corelib.Lists.ListDef <> map def
+R10947:10958 route_score_pack_derive <> FACET_FIELDS def
+binder 10854:10854 <> k:53
+R10859:10859 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10861:10862 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10938:10938 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10860:10860 route_score_pack_derive <> k:53 var
+R10869:10873 route_score_pack_derive <> jfind def
+R10875:10875 route_score_pack_derive <> k:53 var
+R10877:10878 route_score_pack_derive <> pd:52 var
+R10907:10910 Corelib.Init.Datatypes <> Some constr
+R10921:10924 Corelib.Init.Datatypes <> None constr
+R10929:10933 route_score_pack_derive <> JNull constr
+def 11132:11145 <> facet_positive
+R11152:11155 route_score_pack_derive <> Json ind
+binder 11148:11148 <> v:54
+R11160:11163 Corelib.Init.Datatypes <> bool ind
+R11176:11176 route_score_pack_derive <> v:54 var
+R11187:11191 route_score_pack_derive <> JBool constr
+R11204:11207 route_score_pack_derive <> JNum constr
+R11214:11217 Corelib.Init.Datatypes <> negb def
+R11220:11227 Stdlib.QArith.QArith_base <> Qle_bool def
+R11245:11249 Corelib.Init.Datatypes <> false constr
+ind 11269:11275 <> Outcome
+constr 11288:11301 <> AdvanceClaimed
+constr 11305:11320 <> NoAdvanceClaimed
+scheme 11269:11275 <> Outcome_rect
+scheme 11269:11275 <> Outcome_ind
+scheme 11269:11275 <> Outcome_rec
+scheme 11269:11275 <> Outcome_sind
+def 11335:11349 <> claimed_outcome
+R11357:11360 Corelib.Init.Datatypes <> list ind
+R11369:11371 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R11363:11368 Stdlib.Strings.String <> string ind
+R11372:11375 route_score_pack_derive <> Json ind
+binder 11352:11353 <> pd:58
+R11381:11387 route_score_pack_derive <> Outcome ind
+R11397:11403 Stdlib.Lists.List <> existsb def
+R11442:11455 route_score_pack_derive <> claimed_facets def
+R11457:11458 route_score_pack_derive <> pd:58 var
+binder 11410:11411 <> kv:59
+R11416:11429 route_score_pack_derive <> facet_positive def
+R11432:11434 Corelib.Init.Datatypes <> snd def
+R11436:11437 route_score_pack_derive <> kv:59 var
+R11488:11503 route_score_pack_derive <> NoAdvanceClaimed constr
+R11468:11481 route_score_pack_derive <> AdvanceClaimed constr
+prf 11718:11730 <> jfind_some_in
+R11746:11751 Stdlib.Strings.String <> string ind
+binder 11742:11742 <> k:60
+R11759:11762 route_score_pack_derive <> Json ind
+binder 11755:11755 <> v:61
+R11772:11775 Corelib.Init.Datatypes <> list ind
+R11784:11786 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R11778:11783 Stdlib.Strings.String <> string ind
+R11787:11790 route_score_pack_derive <> Json ind
+binder 11768:11768 <> l:62
+R11815:11818 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11806:11808 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11797:11801 route_score_pack_derive <> jfind def
+R11803:11803 route_score_pack_derive <> k:60 var
+R11805:11805 route_score_pack_derive <> l:62 var
+R11809:11812 Corelib.Init.Datatypes <> Some constr
+R11814:11814 route_score_pack_derive <> v:61 var
+R11819:11820 Stdlib.Lists.List <> In def
+R11829:11829 route_score_pack_derive <> l:62 var
+R11822:11822 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11824:11825 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11827:11827 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11823:11823 route_score_pack_derive <> k:60 var
+R11826:11826 route_score_pack_derive <> v:61 var
+R11949:11958 Stdlib.Strings.String <> eqb def
+R11995:12007 Stdlib.Strings.String <> eqb_eq thm
+prf 12197:12213 <> in_string_true_in
+R12229:12234 Stdlib.Strings.String <> string ind
+binder 12225:12225 <> k:63
+R12242:12245 Corelib.Init.Datatypes <> list ind
+R12247:12252 Stdlib.Strings.String <> string ind
+binder 12238:12238 <> l:64
+R12278:12281 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12271:12273 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12258:12266 route_score_pack_derive <> in_string def
+R12268:12268 route_score_pack_derive <> k:63 var
+R12270:12270 route_score_pack_derive <> l:64 var
+R12274:12277 Corelib.Init.Datatypes <> true constr
+R12282:12283 Stdlib.Lists.List <> In def
+R12287:12287 route_score_pack_derive <> l:64 var
+R12285:12285 route_score_pack_derive <> k:63 var
+R12400:12409 Stdlib.Strings.String <> eqb def
+R12436:12448 Stdlib.Strings.String <> eqb_eq thm
+prf 12609:12623 <> in_string_of_In
+R12639:12644 Stdlib.Strings.String <> string ind
+binder 12635:12635 <> k:65
+R12652:12655 Corelib.Init.Datatypes <> list ind
+R12657:12662 Stdlib.Strings.String <> string ind
+binder 12648:12648 <> l:66
+R12674:12677 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12668:12669 Stdlib.Lists.List <> In def
+R12673:12673 route_score_pack_derive <> l:66 var
+R12671:12671 route_score_pack_derive <> k:65 var
+R12691:12693 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12678:12686 route_score_pack_derive <> in_string def
+R12688:12688 route_score_pack_derive <> k:65 var
+R12690:12690 route_score_pack_derive <> l:66 var
+R12694:12697 Corelib.Init.Datatypes <> true constr
+R12833:12847 Stdlib.Strings.String <> eqb_refl thm
+R12897:12906 Stdlib.Strings.String <> eqb def
+prf 13010:13025 <> filter_all_false
+R13047:13050 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13041:13046 Stdlib.Strings.String <> string ind
+R13051:13054 Corelib.Init.Datatypes <> bool ind
+binder 13037:13037 <> f:67
+R13062:13065 Corelib.Init.Datatypes <> list ind
+R13067:13072 Stdlib.Strings.String <> string ind
+binder 13058:13058 <> l:68
+R13078:13078 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13110:13114 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 13086:13086 <> x:69
+R13095:13098 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13089:13090 Stdlib.Lists.List <> In def
+R13094:13094 route_score_pack_derive <> l:68 var
+R13092:13092 route_score_pack_derive <> x:69 var
+R13102:13104 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13099:13099 route_score_pack_derive <> f:67 var
+R13101:13101 route_score_pack_derive <> x:69 var
+R13105:13109 Corelib.Init.Datatypes <> false constr
+R13125:13127 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13115:13120 Stdlib.Lists.List <> filter def
+R13124:13124 route_score_pack_derive <> l:68 var
+R13122:13122 route_score_pack_derive <> f:67 var
+R13128:13129 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R13242:13250 Corelib.Init.Logic <> or_introl constr
+R13252:13258 Corelib.Init.Logic <> eq_refl constr
+prf 13387:13406 <> filter_nil_all_false
+R13428:13431 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13422:13427 Stdlib.Strings.String <> string ind
+R13432:13435 Corelib.Init.Datatypes <> bool ind
+binder 13418:13418 <> f:70
+R13443:13446 Corelib.Init.Datatypes <> list ind
+R13448:13453 Stdlib.Strings.String <> string ind
+binder 13439:13439 <> l:71
+R13474:13477 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13469:13471 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13459:13464 Stdlib.Lists.List <> filter def
+R13468:13468 route_score_pack_derive <> l:71 var
+R13466:13466 route_score_pack_derive <> f:70 var
+R13472:13473 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+binder 13485:13485 <> x:72
+R13494:13497 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13488:13489 Stdlib.Lists.List <> In def
+R13493:13493 route_score_pack_derive <> l:71 var
+R13491:13491 route_score_pack_derive <> x:72 var
+R13501:13503 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13498:13498 route_score_pack_derive <> f:70 var
+R13500:13500 route_score_pack_derive <> x:72 var
+R13504:13508 Corelib.Init.Datatypes <> false constr
+prf 13842:13857 <> flat_map_all_nil
+binder 13869:13869 <> A:73
+binder 13871:13871 <> B:74
+R13887:13890 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13886:13886 route_score_pack_derive <> A:73 var
+R13891:13894 Corelib.Init.Datatypes <> list ind
+R13896:13896 route_score_pack_derive <> B:74 var
+binder 13882:13882 <> f:75
+R13906:13909 Corelib.Init.Datatypes <> list ind
+R13911:13911 route_score_pack_derive <> A:73 var
+binder 13902:13902 <> l:76
+R13917:13917 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13946:13950 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 13925:13925 <> x:77
+R13934:13937 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13928:13929 Stdlib.Lists.List <> In def
+R13933:13933 route_score_pack_derive <> l:76 var
+R13931:13931 route_score_pack_derive <> x:77 var
+R13941:13943 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13938:13938 route_score_pack_derive <> f:75 var
+R13940:13940 route_score_pack_derive <> x:77 var
+R13944:13945 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R13963:13965 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13951:13958 Stdlib.Lists.List <> flat_map def
+R13962:13962 route_score_pack_derive <> l:76 var
+R13960:13960 route_score_pack_derive <> f:75 var
+R13966:13967 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14084:14092 Corelib.Init.Logic <> or_introl constr
+R14094:14100 Corelib.Init.Logic <> eq_refl constr
+prf 14231:14250 <> flat_map_nil_all_nil
+binder 14262:14262 <> A:78
+binder 14264:14264 <> B:79
+R14280:14283 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14279:14279 route_score_pack_derive <> A:78 var
+R14284:14287 Corelib.Init.Datatypes <> list ind
+R14289:14289 route_score_pack_derive <> B:79 var
+binder 14275:14275 <> f:80
+R14299:14302 Corelib.Init.Datatypes <> list ind
+R14304:14304 route_score_pack_derive <> A:78 var
+binder 14295:14295 <> l:81
+R14327:14330 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14322:14324 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14310:14317 Stdlib.Lists.List <> flat_map def
+R14321:14321 route_score_pack_derive <> l:81 var
+R14319:14319 route_score_pack_derive <> f:80 var
+R14325:14326 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+binder 14338:14338 <> x:82
+R14347:14350 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14341:14342 Stdlib.Lists.List <> In def
+R14346:14346 route_score_pack_derive <> l:81 var
+R14344:14344 route_score_pack_derive <> x:82 var
+R14354:14356 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14351:14351 route_score_pack_derive <> f:80 var
+R14353:14353 route_score_pack_derive <> x:82 var
+R14357:14358 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14475:14484 Stdlib.Lists.List <> app_eq_nil thm
+prf 14679:14695 <> existsb_all_false
+binder 14707:14707 <> A:83
+R14723:14726 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14722:14722 route_score_pack_derive <> A:83 var
+R14727:14730 Corelib.Init.Datatypes <> bool ind
+binder 14718:14718 <> f:84
+R14738:14741 Corelib.Init.Datatypes <> list ind
+R14743:14743 route_score_pack_derive <> A:83 var
+binder 14734:14734 <> l:85
+R14749:14749 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14781:14785 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 14757:14757 <> x:86
+R14766:14769 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14760:14761 Stdlib.Lists.List <> In def
+R14765:14765 route_score_pack_derive <> l:85 var
+R14763:14763 route_score_pack_derive <> x:86 var
+R14773:14775 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14770:14770 route_score_pack_derive <> f:84 var
+R14772:14772 route_score_pack_derive <> x:86 var
+R14776:14780 Corelib.Init.Datatypes <> false constr
+R14797:14799 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14786:14792 Stdlib.Lists.List <> existsb def
+R14796:14796 route_score_pack_derive <> l:85 var
+R14794:14794 route_score_pack_derive <> f:84 var
+R14800:14804 Corelib.Init.Datatypes <> false constr
+R14919:14927 Corelib.Init.Logic <> or_introl constr
+R14929:14935 Corelib.Init.Logic <> eq_refl constr
+prf 15063:15078 <> forallb_all_true
+binder 15090:15090 <> A:87
+R15106:15109 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15105:15105 route_score_pack_derive <> A:87 var
+R15110:15113 Corelib.Init.Datatypes <> bool ind
+binder 15101:15101 <> f:88
+R15121:15124 Corelib.Init.Datatypes <> list ind
+R15126:15126 route_score_pack_derive <> A:87 var
+binder 15117:15117 <> l:89
+R15132:15132 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15163:15167 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 15140:15140 <> x:90
+R15149:15152 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15143:15144 Stdlib.Lists.List <> In def
+R15148:15148 route_score_pack_derive <> l:89 var
+R15146:15146 route_score_pack_derive <> x:90 var
+R15156:15158 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15153:15153 route_score_pack_derive <> f:88 var
+R15155:15155 route_score_pack_derive <> x:90 var
+R15159:15162 Corelib.Init.Datatypes <> true constr
+R15179:15181 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15168:15174 Stdlib.Lists.List <> forallb def
+R15178:15178 route_score_pack_derive <> l:89 var
+R15176:15176 route_score_pack_derive <> f:88 var
+R15182:15185 Corelib.Init.Datatypes <> true constr
+R15300:15308 Corelib.Init.Logic <> or_introl constr
+R15310:15316 Corelib.Init.Logic <> eq_refl constr
+prf 15440:15455 <> forallb_true_all
+binder 15467:15467 <> A:91
+R15483:15486 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15482:15482 route_score_pack_derive <> A:91 var
+R15487:15490 Corelib.Init.Datatypes <> bool ind
+binder 15478:15478 <> f:92
+R15498:15501 Corelib.Init.Datatypes <> list ind
+R15503:15503 route_score_pack_derive <> A:91 var
+binder 15494:15494 <> l:93
+R15527:15530 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15520:15522 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15509:15515 Stdlib.Lists.List <> forallb def
+R15519:15519 route_score_pack_derive <> l:93 var
+R15517:15517 route_score_pack_derive <> f:92 var
+R15523:15526 Corelib.Init.Datatypes <> true constr
+binder 15538:15538 <> x:94
+R15547:15550 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15541:15542 Stdlib.Lists.List <> In def
+R15546:15546 route_score_pack_derive <> l:93 var
+R15544:15544 route_score_pack_derive <> x:94 var
+R15554:15556 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15551:15551 route_score_pack_derive <> f:92 var
+R15553:15553 route_score_pack_derive <> x:94 var
+R15557:15560 Corelib.Init.Datatypes <> true constr
+prf 16058:16079 <> facet_lookup_agreement
+R16096:16099 Corelib.Init.Datatypes <> list ind
+R16108:16110 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R16102:16107 Stdlib.Strings.String <> string ind
+R16111:16114 route_score_pack_derive <> Json ind
+binder 16091:16092 <> pd:95
+R16125:16130 Stdlib.Strings.String <> string ind
+binder 16121:16121 <> k:96
+R16153:16158 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16136:16137 Stdlib.Lists.List <> In def
+R16141:16152 route_score_pack_derive <> FACET_FIELDS def
+R16139:16139 route_score_pack_derive <> k:96 var
+R16186:16190 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16159:16163 route_score_pack_derive <> jfind def
+R16165:16165 route_score_pack_derive <> k:96 var
+R16168:16181 route_score_pack_derive <> claimed_facets def
+R16183:16184 route_score_pack_derive <> pd:95 var
+R16191:16194 Corelib.Init.Datatypes <> Some constr
+R16203:16207 route_score_pack_derive <> jfind def
+R16209:16209 route_score_pack_derive <> k:96 var
+R16211:16212 route_score_pack_derive <> pd:95 var
+R16219:16222 Corelib.Init.Datatypes <> Some constr
+R16233:16236 Corelib.Init.Datatypes <> None constr
+R16241:16245 route_score_pack_derive <> JNull constr
+R16285:16296 route_score_pack_derive <> FACET_FIELDS def
+R16299:16312 route_score_pack_derive <> claimed_facets def
+prf 16558:16575 <> claimed_facets_hit
+R16592:16595 Corelib.Init.Datatypes <> list ind
+R16604:16606 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R16598:16603 Stdlib.Strings.String <> string ind
+R16607:16610 route_score_pack_derive <> Json ind
+binder 16587:16588 <> pd:97
+R16621:16626 Stdlib.Strings.String <> string ind
+binder 16617:16617 <> k:98
+R16634:16637 route_score_pack_derive <> Json ind
+binder 16630:16630 <> v:99
+R16660:16663 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16643:16644 Stdlib.Lists.List <> In def
+R16648:16659 route_score_pack_derive <> FACET_FIELDS def
+R16646:16646 route_score_pack_derive <> k:98 var
+R16683:16686 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16674:16676 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16664:16668 route_score_pack_derive <> jfind def
+R16670:16670 route_score_pack_derive <> k:98 var
+R16672:16673 route_score_pack_derive <> pd:97 var
+R16677:16680 Corelib.Init.Datatypes <> Some constr
+R16682:16682 route_score_pack_derive <> v:99 var
+R16687:16688 Stdlib.Lists.List <> In def
+R16698:16711 route_score_pack_derive <> claimed_facets def
+R16713:16714 route_score_pack_derive <> pd:97 var
+R16690:16690 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16692:16693 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16695:16695 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16691:16691 route_score_pack_derive <> k:98 var
+R16694:16694 route_score_pack_derive <> v:99 var
+R16759:16771 route_score_pack_derive <> jfind_some_in thm
+R16785:16806 route_score_pack_derive <> facet_lookup_agreement thm
+prf 16910:16933 <> facet_nonpositive_strict
+R16948:16951 route_score_pack_derive <> Json ind
+binder 16944:16944 <> v:100
+R16956:16956 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R17039:17045 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16966:16969 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R16958:16960 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16957:16957 route_score_pack_derive <> v:100 var
+R16961:16965 route_score_pack_derive <> JNull constr
+R16985:16992 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R17038:17038 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R16971:16973 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16970:16970 route_score_pack_derive <> v:100 var
+R16974:16978 route_score_pack_derive <> JBool constr
+R16980:16984 Corelib.Init.Datatypes <> false constr
+R16993:16999 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R17001:17002 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 17000:17000 <> q:101
+R17013:17016 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17004:17006 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17003:17003 route_score_pack_derive <> v:100 var
+R17007:17010 route_score_pack_derive <> JNum constr
+R17012:17012 route_score_pack_derive <> q:101 var
+R17031:17033 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17017:17024 Stdlib.QArith.QArith_base <> Qle_bool def
+R17026:17026 route_score_pack_derive <> q:101 var
+R17034:17037 Corelib.Init.Datatypes <> true constr
+R17062:17064 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17046:17059 route_score_pack_derive <> facet_positive def
+R17061:17061 route_score_pack_derive <> v:100 var
+R17065:17069 Corelib.Init.Datatypes <> false constr
+R17210:17223 route_score_pack_derive <> facet_positive def
+prf 17335:17349 <> unknown_red_nil
+R17364:17367 Corelib.Init.Datatypes <> list ind
+R17376:17378 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R17370:17375 Stdlib.Strings.String <> string ind
+R17379:17382 route_score_pack_derive <> Json ind
+binder 17360:17360 <> m:102
+R17407:17410 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R17402:17404 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17388:17399 route_score_pack_derive <> unknown_keys def
+R17401:17401 route_score_pack_derive <> m:102 var
+R17405:17406 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R17424:17426 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17411:17421 route_score_pack_derive <> unknown_red def
+R17423:17423 route_score_pack_derive <> m:102 var
+R17427:17428 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R17459:17469 route_score_pack_derive <> unknown_red def
+prf 17574:17591 <> unknown_red_nonnil
+R17607:17610 Corelib.Init.Datatypes <> list ind
+R17619:17621 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R17613:17618 Stdlib.Strings.String <> string ind
+R17622:17625 route_score_pack_derive <> Json ind
+binder 17603:17603 <> m:103
+R17636:17641 Stdlib.Strings.String <> string ind
+binder 17632:17632 <> k:104
+R17650:17653 Corelib.Init.Datatypes <> list ind
+R17655:17660 Stdlib.Strings.String <> string ind
+binder 17645:17646 <> ks:105
+R17690:17695 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R17680:17682 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17666:17677 route_score_pack_derive <> unknown_keys def
+R17679:17679 route_score_pack_derive <> m:103 var
+R17684:17687 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17683:17683 route_score_pack_derive <> k:104 var
+R17688:17689 route_score_pack_derive <> ks:105 var
+R17709:17711 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17696:17706 route_score_pack_derive <> unknown_red def
+R17708:17708 route_score_pack_derive <> m:103 var
+R17712:17712 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R17735:17735 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R17713:17724 route_score_pack_derive <> RUnknownKeys constr
+R17728:17731 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17727:17727 route_score_pack_derive <> k:104 var
+R17732:17733 route_score_pack_derive <> ks:105 var
+R17771:17781 route_score_pack_derive <> unknown_red def
+prf 18226:18262 <> T_D1_facets_exactly_four_default_null
+R18280:18283 Corelib.Init.Datatypes <> list ind
+R18292:18294 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R18286:18291 Stdlib.Strings.String <> string ind
+R18295:18298 route_score_pack_derive <> Json ind
+binder 18275:18276 <> pd:106
+R18350:18358 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18494:18494 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R18342:18344 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18306:18321 Corelib.Init.Datatypes <> length def
+R18324:18337 route_score_pack_derive <> claimed_facets def
+R18339:18340 route_score_pack_derive <> pd:106 var
+binder 18366:18366 <> k:107
+R18386:18396 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18369:18370 Stdlib.Lists.List <> In def
+R18374:18385 route_score_pack_derive <> FACET_FIELDS def
+R18372:18372 route_score_pack_derive <> k:107 var
+R18424:18433 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18397:18401 route_score_pack_derive <> jfind def
+R18403:18403 route_score_pack_derive <> k:107 var
+R18406:18419 route_score_pack_derive <> claimed_facets def
+R18421:18422 route_score_pack_derive <> pd:106 var
+R18434:18437 Corelib.Init.Datatypes <> Some constr
+R18446:18450 route_score_pack_derive <> jfind def
+R18452:18452 route_score_pack_derive <> k:107 var
+R18454:18455 route_score_pack_derive <> pd:106 var
+R18462:18465 Corelib.Init.Datatypes <> Some constr
+R18476:18479 Corelib.Init.Datatypes <> None constr
+R18484:18488 route_score_pack_derive <> JNull constr
+R18535:18548 route_score_pack_derive <> claimed_facets def
+R18594:18615 route_score_pack_derive <> facet_lookup_agreement thm
+prf 19101:19119 <> T_D2_zero_claim_law
+R19137:19140 Corelib.Init.Datatypes <> list ind
+R19149:19151 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R19143:19148 Stdlib.Strings.String <> string ind
+R19152:19155 route_score_pack_derive <> Json ind
+binder 19132:19133 <> pd:108
+R19163:19163 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19218:19226 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 19171:19171 <> k:109
+R19191:19194 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19174:19175 Stdlib.Lists.List <> In def
+R19179:19190 route_score_pack_derive <> FACET_FIELDS def
+R19177:19177 route_score_pack_derive <> k:109 var
+R19205:19207 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19195:19199 route_score_pack_derive <> jfind def
+R19201:19201 route_score_pack_derive <> k:109 var
+R19203:19204 route_score_pack_derive <> pd:108 var
+R19208:19211 Corelib.Init.Datatypes <> Some constr
+R19213:19217 route_score_pack_derive <> JNull constr
+R19245:19247 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19227:19241 route_score_pack_derive <> claimed_outcome def
+R19243:19244 route_score_pack_derive <> pd:108 var
+R19248:19263 route_score_pack_derive <> NoAdvanceClaimed constr
+R19298:19309 route_score_pack_derive <> FACET_FIELDS def
+R19358:19360 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19335:19339 route_score_pack_derive <> jfind def
+R19361:19364 Corelib.Init.Datatypes <> Some constr
+R19366:19370 route_score_pack_derive <> JNull constr
+R19450:19452 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19428:19432 route_score_pack_derive <> jfind def
+R19453:19456 Corelib.Init.Datatypes <> Some constr
+R19458:19462 route_score_pack_derive <> JNull constr
+R19550:19552 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19527:19531 route_score_pack_derive <> jfind def
+R19553:19556 Corelib.Init.Datatypes <> Some constr
+R19558:19562 route_score_pack_derive <> JNull constr
+R19659:19661 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19634:19638 route_score_pack_derive <> jfind def
+R19662:19665 Corelib.Init.Datatypes <> Some constr
+R19667:19671 route_score_pack_derive <> JNull constr
+R19744:19758 route_score_pack_derive <> claimed_outcome def
+R19761:19774 route_score_pack_derive <> claimed_facets def
+R19777:19788 route_score_pack_derive <> FACET_FIELDS def
+prf 20226:20248 <> T_D3_positive_claim_law
+R20267:20270 Corelib.Init.Datatypes <> list ind
+R20279:20281 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R20273:20278 Stdlib.Strings.String <> string ind
+R20282:20285 route_score_pack_derive <> Json ind
+binder 20262:20263 <> pd:110
+R20294:20299 Stdlib.Strings.String <> string ind
+binder 20290:20290 <> k:111
+R20307:20310 route_score_pack_derive <> Json ind
+binder 20303:20303 <> v:112
+R20335:20342 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20318:20319 Stdlib.Lists.List <> In def
+R20323:20334 route_score_pack_derive <> FACET_FIELDS def
+R20321:20321 route_score_pack_derive <> k:111 var
+R20362:20369 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20353:20355 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20343:20347 route_score_pack_derive <> jfind def
+R20349:20349 route_score_pack_derive <> k:111 var
+R20351:20352 route_score_pack_derive <> pd:110 var
+R20356:20359 Corelib.Init.Datatypes <> Some constr
+R20361:20361 route_score_pack_derive <> v:112 var
+R20393:20400 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20386:20388 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20370:20383 route_score_pack_derive <> facet_positive def
+R20385:20385 route_score_pack_derive <> v:112 var
+R20389:20392 Corelib.Init.Datatypes <> true constr
+R20419:20421 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20401:20415 route_score_pack_derive <> claimed_outcome def
+R20417:20418 route_score_pack_derive <> pd:110 var
+R20422:20435 route_score_pack_derive <> AdvanceClaimed constr
+R20573:20575 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20492:20498 Stdlib.Lists.List <> existsb def
+R20555:20568 route_score_pack_derive <> claimed_facets def
+binder 20505:20506 <> kv:113
+R20511:20524 route_score_pack_derive <> facet_positive def
+R20527:20529 Corelib.Init.Datatypes <> snd def
+R20531:20532 route_score_pack_derive <> kv:113 var
+R20576:20579 Corelib.Init.Datatypes <> true constr
+binder 20505:20506 <> kv:114
+R20531:20532 route_score_pack_derive <> kv:114 var
+R20595:20608 Stdlib.Lists.List <> existsb_exists thm
+R20618:20618 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20620:20621 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20623:20623 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20645:20662 route_score_pack_derive <> claimed_facets_hit thm
+R20706:20720 route_score_pack_derive <> claimed_outcome def
+prf 21296:21336 <> T_D4_claimed_outcome_advance_iff_positive
+R21354:21357 Corelib.Init.Datatypes <> list ind
+R21366:21368 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R21360:21365 Stdlib.Strings.String <> string ind
+R21369:21372 route_score_pack_derive <> Json ind
+binder 21349:21350 <> pd:115
+R21415:21424 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R21521:21521 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R21398:21400 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21380:21394 route_score_pack_derive <> claimed_outcome def
+R21396:21397 route_score_pack_derive <> pd:115 var
+R21401:21414 route_score_pack_derive <> AdvanceClaimed constr
+R21425:21431 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R21435:21436 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 21432:21432 <> k:116
+binder 21434:21434 <> v:117
+R21454:21457 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R21437:21438 Stdlib.Lists.List <> In def
+R21442:21453 route_score_pack_derive <> FACET_FIELDS def
+R21440:21440 route_score_pack_derive <> k:116 var
+R21477:21497 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R21468:21470 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21458:21462 route_score_pack_derive <> jfind def
+R21464:21464 route_score_pack_derive <> k:116 var
+R21466:21467 route_score_pack_derive <> pd:115 var
+R21471:21474 Corelib.Init.Datatypes <> Some constr
+R21476:21476 route_score_pack_derive <> v:117 var
+R21514:21516 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21498:21511 route_score_pack_derive <> facet_positive def
+R21513:21513 route_score_pack_derive <> v:117 var
+R21517:21520 Corelib.Init.Datatypes <> true constr
+R21575:21589 route_score_pack_derive <> claimed_outcome def
+R21614:21620 Stdlib.Lists.List <> existsb def
+R21681:21694 route_score_pack_derive <> claimed_facets def
+binder 21627:21628 <> kv:118
+R21633:21646 route_score_pack_derive <> facet_positive def
+R21649:21651 Corelib.Init.Datatypes <> snd def
+R21653:21654 route_score_pack_derive <> kv:118 var
+binder 21627:21628 <> kv:119
+R21653:21654 route_score_pack_derive <> kv:119 var
+R21722:21735 Stdlib.Lists.List <> existsb_exists thm
+R21796:21809 route_score_pack_derive <> claimed_facets def
+R21825:21834 Stdlib.Lists.List <> in_map_iff thm
+R21989:21993 route_score_pack_derive <> jfind def
+R22318:22340 route_score_pack_derive <> T_D3_positive_claim_law thm
+prf 22691:22721 <> T_D5_claim_is_strictly_positive
+R22739:22742 Corelib.Init.Datatypes <> list ind
+R22751:22753 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R22745:22750 Stdlib.Strings.String <> string ind
+R22754:22757 route_score_pack_derive <> Json ind
+binder 22734:22735 <> pd:120
+R22765:22765 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22918:22926 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 22773:22773 <> k:121
+binder 22775:22775 <> v:122
+R22795:22798 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22778:22779 Stdlib.Lists.List <> In def
+R22783:22794 route_score_pack_derive <> FACET_FIELDS def
+R22781:22781 route_score_pack_derive <> k:121 var
+R22818:22829 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22917:22917 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22809:22811 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22799:22803 route_score_pack_derive <> jfind def
+R22805:22805 route_score_pack_derive <> k:121 var
+R22807:22808 route_score_pack_derive <> pd:120 var
+R22812:22815 Corelib.Init.Datatypes <> Some constr
+R22817:22817 route_score_pack_derive <> v:122 var
+R22839:22842 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R22831:22833 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22830:22830 route_score_pack_derive <> v:122 var
+R22834:22838 route_score_pack_derive <> JNull constr
+R22858:22870 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R22916:22916 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R22844:22846 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22843:22843 route_score_pack_derive <> v:122 var
+R22847:22851 route_score_pack_derive <> JBool constr
+R22853:22857 Corelib.Init.Datatypes <> false constr
+R22871:22877 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R22879:22880 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 22878:22878 <> q:123
+R22891:22894 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R22882:22884 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22881:22881 route_score_pack_derive <> v:122 var
+R22885:22888 route_score_pack_derive <> JNum constr
+R22890:22890 route_score_pack_derive <> q:123 var
+R22909:22911 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22895:22902 Stdlib.QArith.QArith_base <> Qle_bool def
+R22904:22904 route_score_pack_derive <> q:123 var
+R22912:22915 Corelib.Init.Datatypes <> true constr
+R22945:22947 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22927:22941 route_score_pack_derive <> claimed_outcome def
+R22943:22944 route_score_pack_derive <> pd:120 var
+R22948:22963 route_score_pack_derive <> NoAdvanceClaimed constr
+R23001:23015 route_score_pack_derive <> claimed_outcome def
+R23115:23117 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23034:23040 Stdlib.Lists.List <> existsb def
+R23097:23110 route_score_pack_derive <> claimed_facets def
+binder 23047:23048 <> kv:124
+R23053:23066 route_score_pack_derive <> facet_positive def
+R23069:23071 Corelib.Init.Datatypes <> snd def
+R23073:23074 route_score_pack_derive <> kv:124 var
+R23118:23122 Corelib.Init.Datatypes <> false constr
+binder 23047:23048 <> kv:125
+R23073:23074 route_score_pack_derive <> kv:125 var
+R23136:23152 route_score_pack_derive <> existsb_all_false thm
+R23210:23223 route_score_pack_derive <> claimed_facets def
+R23238:23247 Stdlib.Lists.List <> in_map_iff thm
+R23353:23357 route_score_pack_derive <> jfind def
+R23437:23460 route_score_pack_derive <> facet_nonpositive_strict thm
+prf 23951:23980 <> T_D6_derivation_pure_in_facets
+R24003:24006 Corelib.Init.Datatypes <> list ind
+R24015:24017 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R24009:24014 Stdlib.Strings.String <> string ind
+R24018:24021 route_score_pack_derive <> Json ind
+binder 23993:23995 <> pd1:126
+binder 23997:23999 <> pd2:127
+R24029:24029 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24086:24094 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 24037:24037 <> k:128
+R24057:24060 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24040:24041 Stdlib.Lists.List <> In def
+R24045:24056 route_score_pack_derive <> FACET_FIELDS def
+R24043:24043 route_score_pack_derive <> k:128 var
+R24072:24074 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24061:24065 route_score_pack_derive <> jfind def
+R24067:24067 route_score_pack_derive <> k:128 var
+R24069:24071 route_score_pack_derive <> pd1:126 var
+R24075:24079 route_score_pack_derive <> jfind def
+R24081:24081 route_score_pack_derive <> k:128 var
+R24083:24085 route_score_pack_derive <> pd2:127 var
+R24134:24141 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R24113:24115 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24095:24108 route_score_pack_derive <> claimed_facets def
+R24110:24112 route_score_pack_derive <> pd1:126 var
+R24116:24129 route_score_pack_derive <> claimed_facets def
+R24131:24133 route_score_pack_derive <> pd2:127 var
+R24161:24163 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24142:24156 route_score_pack_derive <> claimed_outcome def
+R24158:24160 route_score_pack_derive <> pd1:126 var
+R24164:24178 route_score_pack_derive <> claimed_outcome def
+R24180:24182 route_score_pack_derive <> pd2:127 var
+R24224:24235 route_score_pack_derive <> FACET_FIELDS def
+R24287:24289 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24263:24267 route_score_pack_derive <> jfind def
+R24290:24294 route_score_pack_derive <> jfind def
+R24396:24398 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24373:24377 route_score_pack_derive <> jfind def
+R24399:24403 route_score_pack_derive <> jfind def
+R24512:24514 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24488:24492 route_score_pack_derive <> jfind def
+R24515:24519 route_score_pack_derive <> jfind def
+R24638:24640 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24612:24616 route_score_pack_derive <> jfind def
+R24641:24645 route_score_pack_derive <> jfind def
+R24766:24768 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24748:24761 route_score_pack_derive <> claimed_facets def
+R24769:24782 route_score_pack_derive <> claimed_facets def
+R24801:24814 route_score_pack_derive <> claimed_facets def
+R24817:24828 route_score_pack_derive <> FACET_FIELDS def
+R24916:24930 route_score_pack_derive <> claimed_outcome def
+def 25501:25511 <> required_ok
+R25518:25523 Stdlib.Strings.String <> string ind
+binder 25514:25514 <> k:129
+R25531:25534 Corelib.Init.Datatypes <> list ind
+R25543:25545 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R25537:25542 Stdlib.Strings.String <> string ind
+R25546:25549 route_score_pack_derive <> Json ind
+binder 25527:25527 <> m:130
+R25561:25564 route_score_pack_derive <> Json ind
+binder 25556:25557 <> pd:131
+R25569:25572 Corelib.Init.Datatypes <> bool ind
+R25585:25589 route_score_pack_derive <> jfind def
+R25591:25591 route_score_pack_derive <> k:129 var
+R25593:25593 route_score_pack_derive <> m:130 var
+R25604:25607 Corelib.Init.Datatypes <> Some constr
+R25614:25626 route_score_pack_derive <> face_nonempty def
+R25634:25637 Corelib.Init.Datatypes <> None constr
+R25642:25647 route_score_pack_derive <> in_key def
+R25649:25649 route_score_pack_derive <> k:129 var
+R25651:25652 route_score_pack_derive <> pd:131 var
+def 25673:25690 <> required_satisfied
+R25697:25700 Corelib.Init.Datatypes <> list ind
+R25709:25711 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R25703:25708 Stdlib.Strings.String <> string ind
+R25712:25715 route_score_pack_derive <> Json ind
+binder 25693:25693 <> m:132
+R25727:25730 route_score_pack_derive <> Json ind
+binder 25722:25723 <> pd:133
+R25735:25738 Corelib.Init.Datatypes <> bool ind
+R25745:25751 Stdlib.Lists.List <> forallb def
+R25783:25795 route_score_pack_derive <> REQUIRED_KEYS def
+binder 25758:25758 <> k:134
+R25763:25773 route_score_pack_derive <> required_ok def
+R25775:25775 route_score_pack_derive <> k:134 var
+R25777:25777 route_score_pack_derive <> m:132 var
+R25779:25780 route_score_pack_derive <> pd:133 var
+def 25810:25825 <> keys_whitelisted
+R25832:25835 Corelib.Init.Datatypes <> list ind
+R25844:25846 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R25838:25843 Stdlib.Strings.String <> string ind
+R25847:25850 route_score_pack_derive <> Json ind
+binder 25828:25828 <> m:135
+R25856:25859 Corelib.Init.Datatypes <> bool ind
+R25866:25872 Stdlib.Lists.List <> forallb def
+R25912:25914 Corelib.Lists.ListDef <> map def
+R25920:25920 route_score_pack_derive <> m:135 var
+R25916:25918 Corelib.Init.Datatypes <> fst def
+binder 25879:25879 <> k:136
+R25884:25892 route_score_pack_derive <> in_string def
+R25894:25894 route_score_pack_derive <> k:136 var
+R25896:25908 route_score_pack_derive <> SPEC_TOP_KEYS def
+def 25936:25947 <> no_misplaced
+R25955:25958 route_score_pack_derive <> Json ind
+binder 25950:25951 <> pd:137
+R25963:25966 Corelib.Init.Datatypes <> bool ind
+R25973:25976 Corelib.Init.Datatypes <> negb def
+R25999:26002 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25979:25984 route_score_pack_derive <> in_key def
+R25997:25998 route_score_pack_derive <> pd:137 var
+R26003:26008 route_score_pack_derive <> in_key def
+R26025:26026 route_score_pack_derive <> pd:137 var
+def 26221:26230 <> wellformed
+R26240:26243 route_score_pack_derive <> Json ind
+binder 26233:26236 <> spec:138
+R26248:26251 Corelib.Init.Datatypes <> bool ind
+R26264:26267 route_score_pack_derive <> spec:138 var
+R26278:26281 route_score_pack_derive <> JObj constr
+R26306:26324 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R26431:26431 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R26288:26303 route_score_pack_derive <> keys_whitelisted def
+R26363:26384 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R26325:26336 route_score_pack_derive <> no_misplaced def
+R26339:26352 route_score_pack_derive <> post_deltas_of def
+R26355:26358 route_score_pack_derive <> JObj constr
+R26385:26402 route_score_pack_derive <> required_satisfied def
+R26407:26420 route_score_pack_derive <> post_deltas_of def
+R26423:26426 route_score_pack_derive <> JObj constr
+R26442:26446 Corelib.Init.Datatypes <> false constr
+prf 26462:26498 <> validate_object_no_red_iff_wellformed
+R26515:26518 Corelib.Init.Datatypes <> list ind
+R26527:26529 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R26521:26526 Stdlib.Strings.String <> string ind
+R26530:26533 route_score_pack_derive <> Json ind
+binder 26511:26511 <> m:140
+R26563:26567 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R26558:26560 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26541:26555 route_score_pack_derive <> validate_object def
+R26557:26557 route_score_pack_derive <> m:140 var
+R26561:26562 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R26587:26589 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26568:26577 route_score_pack_derive <> wellformed def
+R26580:26583 route_score_pack_derive <> JObj constr
+R26585:26585 route_score_pack_derive <> m:140 var
+R26590:26593 Corelib.Init.Datatypes <> true constr
+R26694:26708 route_score_pack_derive <> validate_object def
+R26735:26746 route_score_pack_derive <> unknown_keys def
+R26774:26788 route_score_pack_derive <> unknown_red_nil thm
+R26821:26829 Stdlib.Lists.List <> app_nil_l thm
+R26854:26863 Stdlib.Lists.List <> app_eq_nil thm
+R26946:26948 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26928:26943 route_score_pack_derive <> keys_whitelisted def
+R26949:26952 Corelib.Init.Datatypes <> true constr
+R26971:26986 route_score_pack_derive <> keys_whitelisted def
+R26995:27008 Stdlib.Lists.List <> forallb_forall thm
+R27079:27081 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27047:27050 Corelib.Init.Datatypes <> negb def
+R27053:27061 route_score_pack_derive <> in_string def
+R27065:27077 route_score_pack_derive <> SPEC_TOP_KEYS def
+R27082:27086 Corelib.Init.Datatypes <> false constr
+R27110:27129 route_score_pack_derive <> filter_nil_all_false thm
+R27164:27172 route_score_pack_derive <> in_string def
+R27176:27188 route_score_pack_derive <> SPEC_TOP_KEYS def
+R27329:27331 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27291:27302 route_score_pack_derive <> no_misplaced def
+R27305:27318 route_score_pack_derive <> post_deltas_of def
+R27321:27324 route_score_pack_derive <> JObj constr
+R27332:27335 Corelib.Init.Datatypes <> true constr
+R27354:27365 route_score_pack_derive <> no_misplaced def
+R27375:27387 route_score_pack_derive <> misplaced_red def
+R27415:27420 route_score_pack_derive <> in_key def
+R27434:27447 route_score_pack_derive <> post_deltas_of def
+R27450:27453 route_score_pack_derive <> JObj constr
+R27486:27491 route_score_pack_derive <> in_key def
+R27509:27522 route_score_pack_derive <> post_deltas_of def
+R27525:27528 route_score_pack_derive <> JObj constr
+R27673:27685 Stdlib.Bool.Bool <> negb_true_iff thm
+R27769:27771 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27723:27740 route_score_pack_derive <> required_satisfied def
+R27745:27758 route_score_pack_derive <> post_deltas_of def
+R27761:27764 route_score_pack_derive <> JObj constr
+R27772:27775 Corelib.Init.Datatypes <> true constr
+R27794:27811 route_score_pack_derive <> required_satisfied def
+R27820:27833 Stdlib.Lists.List <> forallb_forall thm
+R27869:27888 route_score_pack_derive <> flat_map_nil_all_nil thm
+R27952:27967 route_score_pack_derive <> required_gap_red def
+R27985:27995 route_score_pack_derive <> required_ok def
+R28016:28020 route_score_pack_derive <> jfind def
+R28128:28140 route_score_pack_derive <> face_nonempty def
+R28245:28250 route_score_pack_derive <> in_key def
+R28255:28268 route_score_pack_derive <> post_deltas_of def
+R28271:28274 route_score_pack_derive <> JObj constr
+R28387:28396 route_score_pack_derive <> wellformed def
+R28448:28458 route_score_pack_derive <> unknown_red def
+R28601:28610 route_score_pack_derive <> wellformed def
+R28630:28642 Stdlib.Bool.Bool <> andb_true_iff thm
+R28691:28703 Stdlib.Bool.Bool <> andb_true_iff thm
+R28755:28770 route_score_pack_derive <> keys_whitelisted def
+R28796:28811 route_score_pack_derive <> forallb_true_all thm
+R28813:28818 Stdlib.Strings.String <> string ind
+binder 28843:28843 <> k:141
+R28848:28856 route_score_pack_derive <> in_string def
+R28858:28858 route_score_pack_derive <> k:141 var
+R28860:28872 route_score_pack_derive <> SPEC_TOP_KEYS def
+R28876:28878 Corelib.Lists.ListDef <> map def
+R28880:28882 Corelib.Init.Datatypes <> fst def
+binder 28843:28843 <> k:142
+R28858:28858 route_score_pack_derive <> k:142 var
+R28959:28976 route_score_pack_derive <> required_satisfied def
+R29002:29017 route_score_pack_derive <> forallb_true_all thm
+R29019:29024 Stdlib.Strings.String <> string ind
+binder 29049:29049 <> k:143
+R29054:29064 route_score_pack_derive <> required_ok def
+R29066:29066 route_score_pack_derive <> k:143 var
+R29071:29084 route_score_pack_derive <> post_deltas_of def
+R29087:29090 route_score_pack_derive <> JObj constr
+R29115:29127 route_score_pack_derive <> REQUIRED_KEYS def
+binder 29049:29049 <> k:144
+R29066:29066 route_score_pack_derive <> k:144 var
+R29216:29218 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29202:29213 route_score_pack_derive <> unknown_keys def
+R29219:29220 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29237:29248 route_score_pack_derive <> unknown_keys def
+R29257:29272 route_score_pack_derive <> filter_all_false thm
+R29357:29365 route_score_pack_derive <> in_string def
+R29369:29381 route_score_pack_derive <> SPEC_TOP_KEYS def
+R29515:29517 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29476:29488 route_score_pack_derive <> misplaced_red def
+R29491:29504 route_score_pack_derive <> post_deltas_of def
+R29507:29510 route_score_pack_derive <> JObj constr
+R29518:29519 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29536:29548 route_score_pack_derive <> misplaced_red def
+R29551:29562 route_score_pack_derive <> no_misplaced def
+R29593:29598 route_score_pack_derive <> in_key def
+R29612:29625 route_score_pack_derive <> post_deltas_of def
+R29628:29631 route_score_pack_derive <> JObj constr
+R29662:29667 route_score_pack_derive <> in_key def
+R29685:29698 route_score_pack_derive <> post_deltas_of def
+R29701:29704 route_score_pack_derive <> JObj constr
+R29984:29986 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29876:29883 Stdlib.Lists.List <> flat_map def
+R29971:29983 route_score_pack_derive <> REQUIRED_KEYS def
+binder 29904:29904 <> k:145
+R29909:29924 route_score_pack_derive <> required_gap_red def
+R29926:29926 route_score_pack_derive <> k:145 var
+R29931:29944 route_score_pack_derive <> post_deltas_of def
+R29947:29950 route_score_pack_derive <> JObj constr
+R29987:29988 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+binder 29904:29904 <> k:146
+R29926:29926 route_score_pack_derive <> k:146 var
+R30004:30019 route_score_pack_derive <> flat_map_all_nil thm
+R30106:30116 route_score_pack_derive <> required_ok def
+R30133:30148 route_score_pack_derive <> required_gap_red def
+R30167:30171 route_score_pack_derive <> jfind def
+R30337:30351 route_score_pack_derive <> validate_object def
+R30367:30381 route_score_pack_derive <> unknown_red_nil thm
+R30399:30407 Stdlib.Lists.List <> app_nil_l thm
+R30435:30443 Stdlib.Lists.List <> app_nil_l thm
+prf 30637:30680 <> T_K1_validate_spec_top_no_red_iff_wellformed
+R30700:30703 route_score_pack_derive <> Json ind
+binder 30693:30696 <> spec:147
+R30737:30741 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R30732:30734 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30710:30726 route_score_pack_derive <> validate_spec_top def
+R30728:30731 route_score_pack_derive <> spec:147 var
+R30735:30736 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R30757:30759 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30742:30751 route_score_pack_derive <> wellformed def
+R30753:30756 route_score_pack_derive <> spec:147 var
+R30760:30763 Corelib.Init.Datatypes <> true constr
+R31098:31102 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R31093:31095 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31076:31090 route_score_pack_derive <> validate_object def
+R31096:31097 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R31122:31124 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31103:31112 route_score_pack_derive <> wellformed def
+R31115:31118 route_score_pack_derive <> JObj constr
+R31125:31128 Corelib.Init.Datatypes <> true constr
+R31142:31178 route_score_pack_derive <> validate_object_no_red_iff_wellformed thm
+def 31658:31666 <> dvec_null
+R31670:31673 Corelib.Init.Datatypes <> list ind
+R31682:31684 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R31676:31681 Stdlib.Strings.String <> string ind
+R31685:31688 route_score_pack_derive <> Json ind
+R31696:31696 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R31720:31721 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R31744:31748 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R31772:31773 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R31799:31799 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R31697:31697 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31712:31713 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31719:31719 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31714:31718 route_score_pack_derive <> JNull constr
+R31722:31722 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31736:31737 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31743:31743 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31738:31742 route_score_pack_derive <> JNull constr
+R31749:31749 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31764:31765 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31771:31771 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31766:31770 route_score_pack_derive <> JNull constr
+R31774:31774 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31791:31792 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31798:31798 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31793:31797 route_score_pack_derive <> JNull constr
+def 31811:31826 <> diff_derive_null
+R31857:31859 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31832:31846 route_score_pack_derive <> claimed_outcome def
+R31848:31856 route_score_pack_derive <> dvec_null def
+R31860:31875 route_score_pack_derive <> NoAdvanceClaimed constr
+def 31924:31943 <> diff_derive_positive
+R31996:31998 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31949:31963 route_score_pack_derive <> claimed_outcome def
+R31965:31965 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R31995:31995 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R31966:31966 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31980:31981 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31994:31994 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R31982:31985 route_score_pack_derive <> JNum constr
+R31989:31989 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R31999:32012 route_score_pack_derive <> AdvanceClaimed constr
+def 32061:32083 <> diff_derive_zero_strict
+R32132:32134 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32089:32103 route_score_pack_derive <> claimed_outcome def
+R32105:32105 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32131:32131 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32106:32106 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32120:32121 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32130:32130 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32122:32125 route_score_pack_derive <> JNum constr
+R32135:32150 route_score_pack_derive <> NoAdvanceClaimed constr
+def 32199:32218 <> diff_derive_negative
+R32272:32274 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32224:32238 route_score_pack_derive <> claimed_outcome def
+R32240:32240 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32271:32271 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32241:32241 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32255:32256 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32270:32270 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32257:32260 route_score_pack_derive <> JNum constr
+R32265:32265 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R32275:32290 route_score_pack_derive <> NoAdvanceClaimed constr
+def 32339:32359 <> diff_derive_bool_true
+R32411:32413 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32365:32379 route_score_pack_derive <> claimed_outcome def
+R32381:32381 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32410:32410 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R32382:32382 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32397:32398 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32409:32409 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32399:32403 route_score_pack_derive <> JBool constr
+R32405:32408 Corelib.Init.Datatypes <> true constr
+R32414:32427 route_score_pack_derive <> AdvanceClaimed constr
+def 32476:32508 <> diff_derive_bool_false_and_string
+R32607:32609 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32514:32528 route_score_pack_derive <> claimed_outcome def
+R32530:32530 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32560:32580 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32606:32606 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32531:32531 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32546:32547 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32559:32559 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32548:32552 route_score_pack_derive <> JBool constr
+R32554:32558 Corelib.Init.Datatypes <> false constr
+R32581:32581 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32595:32596 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32605:32605 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32597:32600 route_score_pack_derive <> JStr constr
+R32610:32625 route_score_pack_derive <> NoAdvanceClaimed constr
+def 32677:32686 <> dvec_clean
+R32690:32693 route_score_pack_derive <> Json ind
+R32700:32703 route_score_pack_derive <> JObj constr
+R32705:32705 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32726:32727 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32751:32760 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32794:32794 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32706:32706 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32715:32716 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32725:32725 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32717:32720 route_score_pack_derive <> JStr constr
+R32728:32728 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32739:32740 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32750:32750 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32741:32744 route_score_pack_derive <> JStr constr
+R32761:32761 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32776:32777 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32793:32793 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32778:32781 route_score_pack_derive <> JStr constr
+def 32806:32824 <> diff_validate_clean
+R32856:32858 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32828:32844 route_score_pack_derive <> validate_spec_top def
+R32846:32855 route_score_pack_derive <> dvec_clean def
+R32859:32860 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 32909:32929 <> diff_validate_unknown
+R33082:33086 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32935:32951 route_score_pack_derive <> validate_spec_top def
+R32954:32957 route_score_pack_derive <> JObj constr
+R32959:32959 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32980:32981 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33004:33032 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33059:33060 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33080:33080 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R32960:32960 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32969:32970 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32979:32979 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32971:32974 route_score_pack_derive <> JStr constr
+R32982:32982 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32993:32994 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33003:33003 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R32995:32998 route_score_pack_derive <> JStr constr
+R33033:33033 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33048:33049 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33058:33058 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33050:33053 route_score_pack_derive <> JStr constr
+R33061:33061 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33069:33070 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33079:33079 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33071:33074 route_score_pack_derive <> JNum constr
+R33087:33087 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R33110:33110 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R33088:33099 route_score_pack_derive <> RUnknownKeys constr
+R33101:33101 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R33109:33109 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+def 33367:33400 <> diff_validate_action_in_post_clean
+R33583:33587 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R33406:33422 route_score_pack_derive <> validate_spec_top def
+R33425:33428 route_score_pack_derive <> JObj constr
+R33430:33430 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33453:33481 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33508:33536 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33581:33581 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33431:33431 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33442:33443 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33452:33452 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33444:33447 route_score_pack_derive <> JStr constr
+R33482:33482 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33497:33498 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33507:33507 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33499:33502 route_score_pack_derive <> JStr constr
+R33537:33537 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33551:33552 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33580:33580 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33553:33556 route_score_pack_derive <> JObj constr
+R33558:33558 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R33579:33579 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R33559:33559 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33568:33569 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33578:33578 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33570:33573 route_score_pack_derive <> JNum constr
+R33588:33589 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 33704:33742 <> diff_validate_scalar_required_not_empty
+R33877:33879 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R33748:33764 route_score_pack_derive <> validate_spec_top def
+R33767:33770 route_score_pack_derive <> JObj constr
+R33772:33772 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33793:33794 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33817:33845 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33875:33875 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R33773:33773 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33782:33783 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33792:33792 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33784:33787 route_score_pack_derive <> JStr constr
+R33795:33795 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33806:33807 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33816:33816 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33808:33811 route_score_pack_derive <> JStr constr
+R33846:33846 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33861:33862 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33874:33874 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R33863:33867 route_score_pack_derive <> JBool constr
+R33869:33873 Corelib.Init.Datatypes <> false constr
+R33880:33881 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 33988:34022 <> diff_validate_empty_string_evidence
+R34153:34157 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34028:34044 route_score_pack_derive <> validate_spec_top def
+R34047:34050 route_score_pack_derive <> JObj constr
+R34052:34052 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34073:34074 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34096:34124 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34151:34151 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34053:34053 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34062:34063 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34072:34072 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34064:34067 route_score_pack_derive <> JStr constr
+R34075:34075 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34086:34087 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34095:34095 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34088:34091 route_score_pack_derive <> JStr constr
+R34125:34125 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34140:34141 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34150:34150 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34142:34145 route_score_pack_derive <> JStr constr
+R34158:34158 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34179:34179 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34159:34167 route_score_pack_derive <> REmptyKey constr
+def 34291:34313 <> diff_validate_misplaced
+R34523:34527 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34319:34335 route_score_pack_derive <> validate_spec_top def
+R34338:34341 route_score_pack_derive <> JObj constr
+R34343:34343 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34364:34365 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34388:34416 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34443:34471 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34521:34521 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R34344:34344 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34353:34354 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34363:34363 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34355:34358 route_score_pack_derive <> JStr constr
+R34366:34366 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34377:34378 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34387:34387 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34379:34382 route_score_pack_derive <> JStr constr
+R34417:34417 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34432:34433 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34442:34442 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34434:34437 route_score_pack_derive <> JStr constr
+R34472:34472 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34486:34487 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34520:34520 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34488:34491 route_score_pack_derive <> JObj constr
+R34493:34493 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34519:34519 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34494:34494 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34505:34506 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34518:34518 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R34507:34510 route_score_pack_derive <> JStr constr
+R34528:34528 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34547:34547 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34529:34546 route_score_pack_derive <> RMisplacedEvidence constr
+R34942:34978 route_score_pack_derive <> T_D1_facets_exactly_four_default_null thm
+R34999:35017 route_score_pack_derive <> T_D2_zero_claim_law thm
+R35038:35060 route_score_pack_derive <> T_D3_positive_claim_law thm
+R35081:35121 route_score_pack_derive <> T_D4_claimed_outcome_advance_iff_positive thm
+R35142:35172 route_score_pack_derive <> T_D5_claim_is_strictly_positive thm
+R35193:35222 route_score_pack_derive <> T_D6_derivation_pure_in_facets thm
+R35243:35286 route_score_pack_derive <> T_K1_validate_spec_top_no_red_iff_wellformed thm
+R35307:35319 route_score_pack_derive <> jfind_some_in thm
+R35340:35356 route_score_pack_derive <> in_string_true_in thm
+R35377:35391 route_score_pack_derive <> in_string_of_In thm
+R35412:35427 route_score_pack_derive <> filter_all_false thm
+R35448:35467 route_score_pack_derive <> filter_nil_all_false thm
+R35488:35503 route_score_pack_derive <> flat_map_all_nil thm
+R35524:35543 route_score_pack_derive <> flat_map_nil_all_nil thm
+R35564:35580 route_score_pack_derive <> existsb_all_false thm
+R35601:35616 route_score_pack_derive <> forallb_all_true thm
+R35637:35652 route_score_pack_derive <> forallb_true_all thm
+R35673:35694 route_score_pack_derive <> facet_lookup_agreement thm
+R35715:35732 route_score_pack_derive <> claimed_facets_hit thm
+R35753:35776 route_score_pack_derive <> facet_nonpositive_strict thm
+R35797:35811 route_score_pack_derive <> unknown_red_nil thm
+R35832:35849 route_score_pack_derive <> unknown_red_nonnil thm
+R35870:35906 route_score_pack_derive <> validate_object_no_red_iff_wellformed thm
+R35927:35942 route_score_pack_derive <> diff_derive_null ex
+R35963:35982 route_score_pack_derive <> diff_derive_positive ex
+R36003:36025 route_score_pack_derive <> diff_derive_zero_strict ex
+R36046:36065 route_score_pack_derive <> diff_derive_negative ex
+R36086:36106 route_score_pack_derive <> diff_derive_bool_true ex
+R36127:36159 route_score_pack_derive <> diff_derive_bool_false_and_string ex
+R36180:36198 route_score_pack_derive <> diff_validate_clean ex
+R36219:36239 route_score_pack_derive <> diff_validate_unknown ex
+R36260:36293 route_score_pack_derive <> diff_validate_action_in_post_clean ex
+R36314:36352 route_score_pack_derive <> diff_validate_scalar_required_not_empty ex
+R36373:36407 route_score_pack_derive <> diff_validate_empty_string_evidence ex
+R36428:36450 route_score_pack_derive <> diff_validate_misplaced ex

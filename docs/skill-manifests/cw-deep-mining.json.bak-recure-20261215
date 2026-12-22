@@ -1,0 +1,146 @@
+{
+  "skill_id": "cw-deep-mining",
+  "file": "docs/skill-sources/cw-deep-mining/SKILL.md",
+  "bytes": 11231,
+  "md5": "35a3573e6bc45e493efc159f0be66787",
+  "header_lines": [1, 27],
+  "casting": "curated-complete",
+  "behavioral_lines": [
+    {
+      "line": 34,
+      "text": "一句话律：判「难」必须带时点与判据；基建每次实质扩张，旧难度判定自动过期一档，强制重估。"
+    },
+    {
+      "line": 38,
+      "text": "规则1 反陈旧难度锚：墙候选/真墙/开放前沿判定必记判定时点与当时基建状态；引用旧判定前须对照当前基建清单逐件重估——判当时≠判现在。"
+    },
+    {
+      "line": 39,
+      "text": "规则2 墙判定附复审条件：立墙必同条附复审触发条件（何种能力/供件/文献到货即重开）；无复审条件的墙判定不予收口。"
+    },
+    {
+      "line": 40,
+      "text": "规则3 杠杆清单先行：判前沿难度前必先盘点当前基建能借的力逐件对照（引擎/塔/桥/机器面·缺件列名）；禁零杠杆清单下直接引用历史难度结论。"
+    },
+    {
+      "line": 41,
+      "text": "规则4 量化距离法：定量前沿第一步永远是量出当前隐含水平再谈差距；未量化的差距讨论视为回避未除。"
+    },
+    {
+      "line": 42,
+      "text": "规则5 可行性三档分级义务：可及/需突破/真墙三档·证据义务逐档递增（可及附切片施工图·需突破附方法件画像·真墙附逐路论证）；「需突破」禁降档「真墙」除非逐路论证在卷。"
+    },
+    {
+      "line": 43,
+      "text": "规则5a 真墙判词红线 W-1~W-6：W-1 杠杆清单全量检索回执（三源全查零命中方有资格判库内无）／W-2「原则性」须数学论证级／W-3 判词有效期≤24h 或至基建变动／W-4 真墙档前置对抗性复核／W-5 翻案追账／W-6 真墙四件套缺一降档需突破。"
+    },
+    {
+      "line": 52,
+      "text": "墙候选复审台账（主会话维护）：字段＝判定/立墙时点/当时基建/复审触发条件/状态；战役开工时例行复审一遍。"
+    }
+  ],
+  "query_examples": [
+    {
+      "q": "以前判过墙现在基建变强了还作数吗",
+      "expect": ["cw-deep-mining::s01", "cw-deep-mining::s02"],
+      "note": "stale-anchor symptom lands on principle row and five-rules row"
+    },
+    {
+      "q": "判真墙需要什么证据",
+      "expect": ["cw-deep-mining::s02"],
+      "note": "true-wall W-1..W-6 redline row"
+    },
+    {
+      "q": "深挖席任务书怎么写",
+      "expect": ["cw-deep-mining::s03"],
+      "note": "five-element task-order template row"
+    },
+    {
+      "q": "墙判词还有效吗",
+      "expect": ["cw-deep-mining::s02", "cw-deep-mining::s04"],
+      "note": "24h validity rule lands on rules row; ledger duty lands on dispatch row"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "cw-deep-mining::s01",
+      "title": "§0 核心原理：默认回避偏置与对抗总则",
+      "lines": [28, 35],
+      "symptoms": [
+        "把暂不可及写成不可完成",
+        "墙立了就不再复审",
+        "谈前沿不谈差多少",
+        "诚实隔离变成默认回避",
+        "旧难度判定还作数吗"
+      ],
+      "keywords": ["回避偏置", "对抗总则", "声称强度", "重估频率", "一句话律"],
+      "summary": "回避偏置命名＋对抗总则：诚实管声称强度·重估管频率·判难必带时点判据·基建扩张旧判定自动过期一档强制重估。"
+    },
+    {
+      "section_id": "cw-deep-mining::s02",
+      "title": "§1 五条规则（强制）",
+      "lines": [36, 44],
+      "symptoms": [
+        "怎么判墙",
+        "判真墙要什么证据",
+        "墙候选怎么立",
+        "能引用历史难度结论吗",
+        "判难度前要盘点什么",
+        "需突破能降真墙吗",
+        "墙判词过期还能引用吗",
+        "开放前沿怎么判"
+      ],
+      "keywords": ["反陈旧难度锚", "复审条件", "杠杆清单先行", "量化距离", "三档分级", "W-1..W-6", "真墙红线"],
+      "summary": "五条强制规则＋5a 真墙 W-1~W-6 红线：带时点基建锚/附复审条件/杠杆清单先行/量化距离/三档递增证据义务·需突破禁降真墙。"
+    },
+    {
+      "section_id": "cw-deep-mining::s03",
+      "title": "§2 深挖席任务书五要素（派发模板·缺一不派）",
+      "lines": [45, 48],
+      "symptoms": [
+        "深挖席任务书怎么写",
+        "派深挖工单缺要素",
+        "反向提取是什么",
+        "前沿勘形怎么做",
+        "切片施工图必备"
+      ],
+      "keywords": ["任务书五要素", "反向提取", "前沿勘形", "杠杆清单", "切片施工图"],
+      "summary": "深挖席任务书五要素模板：反向提取/前沿勘形/杠杆清单/三档分级/切片施工图·缺一不派。"
+    },
+    {
+      "section_id": "cw-deep-mining::s04",
+      "title": "§3 派发与组织纪律",
+      "lines": [49, 54],
+      "symptoms": [
+        "深挖席能编译吗",
+        "深挖席资源配置",
+        "墙候选台账谁维护",
+        "深挖产出怎么计价值",
+        "REPL取证限额"
+      ],
+      "keywords": ["派发纪律", "零编译", "轻网络", "复审台账", "价值口径"],
+      "summary": "深挖席＝分析轻＋轻网络＋零编译默认（REPL≤3发经cpu_guard）·主会话维护墙候选复审台账·可及档收束/突破方向/论证皆计入价值。"
+    },
+    {
+      "section_id": "cw-deep-mining::s05",
+      "title": "§4 与既有纪律的关系",
+      "lines": [55, 63],
+      "symptoms": [
+        "和诚实纪律冲突吗",
+        "和反陈旧锚什么关系",
+        "深挖施工图要不要过机器验证",
+        "判例引用规范形"
+      ],
+      "keywords": ["正交互补", "条款M", "TLW1028", "条款Q", "机器验证"],
+      "summary": "与诚实纪律正交互补·与条款M同构异域（难度判定时效）·深挖施工图仍过全部机器验证·判例引用照条款Q双层规范形。"
+    },
+    {
+      "section_id": "cw-deep-mining::s06",
+      "title": "EN summary",
+      "lines": [64, 66],
+      "symptoms": [],
+      "keywords": [],
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+  ]
+}

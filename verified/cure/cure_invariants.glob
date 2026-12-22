@@ -1,0 +1,1824 @@
+DIGEST bc27b7a1837261905f0460dbd682d128
+Fcure_invariants
+R6409:6412 Stdlib.Lists.List <> <> lib
+R6414:6418 Stdlib.Arith.Arith <> <> lib
+R6420:6423 Stdlib.Bool.Bool <> <> lib
+R6425:6427 Stdlib.micromega.Lia <> <> lib
+R6437:6449 Stdlib.Lists.List ListNotations <> mod
+def 6538:6543 <> isnilb
+binder 6546:6546 <> A:1
+R6561:6564 Corelib.Init.Datatypes <> list ind
+R6566:6566 cure_invariants <> A:1 var
+binder 6557:6557 <> l:2
+R6571:6574 Corelib.Init.Datatypes <> bool ind
+R6587:6587 cure_invariants <> l:2 var
+R6598:6599 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R6604:6607 Corelib.Init.Datatypes <> true constr
+R6614:6617 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6623:6627 Corelib.Init.Datatypes <> false constr
+def 6646:6649 <> memb
+R6656:6658 Corelib.Init.Datatypes <> nat ind
+binder 6652:6652 <> b:5
+R6666:6669 Corelib.Init.Datatypes <> list ind
+R6671:6673 Corelib.Init.Datatypes <> nat ind
+binder 6662:6662 <> l:6
+R6678:6681 Corelib.Init.Datatypes <> bool ind
+R6694:6694 cure_invariants <> l:6 var
+R6705:6706 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R6711:6715 Corelib.Init.Datatypes <> false constr
+R6723:6726 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R6744:6747 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R6732:6738 Stdlib.Arith.PeanoNat Nat eqb def
+R6740:6740 cure_invariants <> b:5 var
+R6748:6751 cure_invariants <> memb:7 def
+R6753:6753 cure_invariants <> b:5 var
+ind 6888:6889 <> jv
+constr 6905:6909 <> JNull
+constr 6920:6924 <> JBool
+constr 6943:6946 <> JNum
+constr 6964:6967 <> JStr
+constr 6985:6988 <> JArr
+constr 7010:7013 <> JObj
+R6913:6914 cure_invariants <> jv:9 ind
+R6932:6935 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6928:6931 Corelib.Init.Datatypes <> bool ind
+R6936:6937 cure_invariants <> jv:9 ind
+R6953:6956 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6950:6952 Corelib.Init.Datatypes <> nat ind
+R6957:6958 cure_invariants <> jv:9 ind
+R6974:6977 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6971:6973 Corelib.Init.Datatypes <> nat ind
+R6978:6979 cure_invariants <> jv:9 ind
+R6999:7002 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6992:6995 Corelib.Init.Datatypes <> list ind
+R6997:6998 cure_invariants <> jv:9 ind
+R7003:7004 cure_invariants <> jv:9 ind
+R7032:7035 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7017:7020 Corelib.Init.Datatypes <> list ind
+R7026:7028 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R7023:7025 Corelib.Init.Datatypes <> nat ind
+R7029:7030 cure_invariants <> jv:9 ind
+R7036:7037 cure_invariants <> jv:9 ind
+scheme 6888:6889 <> jv_rect
+scheme 6888:6889 <> jv_ind
+scheme 6888:6889 <> jv_rec
+scheme 6888:6889 <> jv_sind
+ind 7051:7054 <> slot
+constr 7066:7072 <> SAction
+constr 7076:7084 <> SEvidence
+constr 7088:7099 <> SEvidenceMd5
+scheme 7051:7054 <> slot_rect
+scheme 7051:7054 <> slot_ind
+scheme 7051:7054 <> slot_rec
+scheme 7051:7054 <> slot_sind
+def 7339:7350 <> is_container
+R7357:7358 cure_invariants <> jv ind
+binder 7353:7353 <> v:13
+R7363:7366 Corelib.Init.Datatypes <> bool ind
+R7379:7379 cure_invariants <> v:13 var
+R7390:7393 cure_invariants <> JArr constr
+R7399:7402 cure_invariants <> JObj constr
+R7409:7412 Corelib.Init.Datatypes <> true constr
+R7423:7427 Corelib.Init.Datatypes <> false constr
+def 7598:7609 <> c01_is_empty
+R7616:7617 cure_invariants <> jv ind
+binder 7612:7612 <> v:15
+R7622:7625 Corelib.Init.Datatypes <> bool ind
+R7638:7638 cure_invariants <> v:15 var
+R7649:7652 cure_invariants <> JArr constr
+R7659:7664 cure_invariants <> isnilb def
+R7672:7675 cure_invariants <> JObj constr
+R7684:7689 cure_invariants <> isnilb def
+R7704:7707 Corelib.Init.Datatypes <> true constr
+def 7953:7964 <> c01_shape_ok
+R7971:7974 cure_invariants <> slot ind
+binder 7967:7967 <> s:17
+R7982:7983 cure_invariants <> jv ind
+binder 7978:7978 <> v:18
+R7988:7991 Corelib.Init.Datatypes <> bool ind
+R8007:8007 cure_invariants <> v:18 var
+R8004:8004 cure_invariants <> s:17 var
+R8018:8024 cure_invariants <> SAction constr
+R8027:8030 cure_invariants <> JObj constr
+R8037:8040 Corelib.Init.Datatypes <> true constr
+R8046:8054 cure_invariants <> SEvidence constr
+R8057:8060 cure_invariants <> JArr constr
+R8067:8070 Corelib.Init.Datatypes <> true constr
+R8076:8087 cure_invariants <> SEvidenceMd5 constr
+R8090:8093 cure_invariants <> JArr constr
+R8100:8103 Corelib.Init.Datatypes <> true constr
+R8117:8121 Corelib.Init.Datatypes <> false constr
+def 8292:8299 <> c01_gate
+R8306:8309 cure_invariants <> slot ind
+binder 8302:8302 <> s:21
+R8317:8318 cure_invariants <> jv ind
+binder 8313:8313 <> v:22
+R8323:8326 Corelib.Init.Datatypes <> bool ind
+R8349:8352 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8333:8344 cure_invariants <> c01_shape_ok def
+R8346:8346 cure_invariants <> s:21 var
+R8348:8348 cure_invariants <> v:22 var
+R8353:8356 Corelib.Init.Datatypes <> negb def
+R8359:8370 cure_invariants <> c01_is_empty def
+R8372:8372 cure_invariants <> v:22 var
+prf 8385:8398 <> c01_gate_exact
+R8416:8419 cure_invariants <> slot ind
+binder 8412:8412 <> s:23
+R8427:8428 cure_invariants <> jv ind
+binder 8423:8423 <> v:24
+R8448:8450 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8436:8443 cure_invariants <> c01_gate def
+R8445:8445 cure_invariants <> s:23 var
+R8447:8447 cure_invariants <> v:24 var
+R8467:8470 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8451:8462 cure_invariants <> c01_shape_ok def
+R8464:8464 cure_invariants <> s:23 var
+R8466:8466 cure_invariants <> v:24 var
+R8471:8474 Corelib.Init.Datatypes <> negb def
+R8477:8488 cure_invariants <> c01_is_empty def
+R8490:8490 cure_invariants <> v:24 var
+R8815:8828 cure_invariants <> c01_gate_exact thm
+prf 9065:9085 <> c01_gate_scalar_false
+R9103:9106 cure_invariants <> slot ind
+binder 9099:9099 <> s:25
+R9114:9115 cure_invariants <> jv ind
+binder 9110:9110 <> v:26
+R9145:9148 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9137:9139 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9123:9134 cure_invariants <> is_container def
+R9136:9136 cure_invariants <> v:26 var
+R9140:9144 Corelib.Init.Datatypes <> false constr
+R9161:9163 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9149:9156 cure_invariants <> c01_gate def
+R9158:9158 cure_invariants <> s:25 var
+R9160:9160 cure_invariants <> v:26 var
+R9164:9168 Corelib.Init.Datatypes <> false constr
+R9202:9209 cure_invariants <> c01_gate def
+R9692:9712 cure_invariants <> c01_gate_scalar_false thm
+prf 9874:9892 <> c01_gate_typed_true
+R9910:9913 cure_invariants <> slot ind
+binder 9906:9906 <> s:27
+R9921:9922 cure_invariants <> jv ind
+binder 9917:9917 <> v:28
+R9953:9960 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9946:9948 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9930:9941 cure_invariants <> c01_shape_ok def
+R9943:9943 cure_invariants <> s:27 var
+R9945:9945 cure_invariants <> v:28 var
+R9949:9952 Corelib.Init.Datatypes <> true constr
+R9983:9990 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9975:9977 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9961:9972 cure_invariants <> c01_is_empty def
+R9974:9974 cure_invariants <> v:28 var
+R9978:9982 Corelib.Init.Datatypes <> false constr
+R10003:10005 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9991:9998 cure_invariants <> c01_gate def
+R10000:10000 cure_invariants <> s:27 var
+R10002:10002 cure_invariants <> v:28 var
+R10006:10009 Corelib.Init.Datatypes <> true constr
+R10046:10053 cure_invariants <> c01_gate def
+R10311:10329 cure_invariants <> c01_gate_typed_true thm
+prf 10341:10359 <> c01_shape_container
+R10377:10380 cure_invariants <> slot ind
+binder 10373:10373 <> s:29
+R10388:10389 cure_invariants <> jv ind
+binder 10384:10384 <> v:30
+R10420:10423 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10413:10415 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10397:10408 cure_invariants <> c01_shape_ok def
+R10410:10410 cure_invariants <> s:29 var
+R10412:10412 cure_invariants <> v:30 var
+R10416:10419 Corelib.Init.Datatypes <> true constr
+R10438:10440 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10424:10435 cure_invariants <> is_container def
+R10437:10437 cure_invariants <> v:30 var
+R10441:10444 Corelib.Init.Datatypes <> true constr
+R10795:10813 cure_invariants <> c01_shape_container thm
+rec 10974:10978 <> spec3
+proj 10994:11002 <> sp_action
+proj 11010:11020 <> sp_evidence
+proj 11028:11042 <> sp_evidence_md5
+R11006:11007 cure_invariants <> jv ind
+R11024:11025 cure_invariants <> jv ind
+R11046:11047 cure_invariants <> jv ind
+def 11064:11069 <> sp_val
+R11077:11081 cure_invariants <> spec3 rec
+binder 11072:11073 <> sp:35
+R11089:11092 cure_invariants <> slot ind
+binder 11085:11085 <> s:36
+R11097:11098 cure_invariants <> jv ind
+R11111:11111 cure_invariants <> s:36 var
+R11122:11128 cure_invariants <> SAction constr
+R11133:11141 cure_invariants <> sp_action proj
+R11143:11144 cure_invariants <> sp:35 var
+R11150:11158 cure_invariants <> SEvidence constr
+R11163:11173 cure_invariants <> sp_evidence proj
+R11175:11176 cure_invariants <> sp:35 var
+R11182:11193 cure_invariants <> SEvidenceMd5 constr
+R11198:11212 cure_invariants <> sp_evidence_md5 proj
+R11214:11215 cure_invariants <> sp:35 var
+def 11236:11249 <> required_slots
+R11253:11256 Corelib.Init.Datatypes <> list ind
+R11258:11261 cure_invariants <> slot ind
+R11266:11266 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11274:11275 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11285:11286 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11299:11299 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11267:11273 cure_invariants <> SAction constr
+R11276:11284 cure_invariants <> SEvidence constr
+R11287:11298 cure_invariants <> SEvidenceMd5 constr
+def 11312:11320 <> gates_all
+R11328:11332 cure_invariants <> spec3 rec
+binder 11323:11324 <> sp:38
+R11341:11344 Corelib.Init.Datatypes <> list ind
+R11346:11349 cure_invariants <> slot ind
+binder 11336:11337 <> sl:39
+R11354:11357 Corelib.Init.Datatypes <> bool ind
+R11370:11371 cure_invariants <> sl:39 var
+R11382:11383 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R11388:11391 Corelib.Init.Datatypes <> true constr
+R11398:11401 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R11431:11434 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R11407:11414 cure_invariants <> c01_gate def
+R11419:11424 cure_invariants <> sp_val def
+R11426:11427 cure_invariants <> sp:38 var
+R11435:11443 cure_invariants <> gates_all:40 def
+R11445:11446 cure_invariants <> sp:38 var
+def 11469:11479 <> spec3_gated
+R11487:11491 cure_invariants <> spec3 rec
+binder 11482:11483 <> sp:42
+R11496:11499 Corelib.Init.Datatypes <> bool ind
+R11504:11512 cure_invariants <> gates_all def
+R11514:11515 cure_invariants <> sp:42 var
+R11517:11530 cure_invariants <> required_slots def
+prf 11767:11789 <> c01_spec_falsy_rejected
+R11808:11812 cure_invariants <> spec3 rec
+binder 11803:11804 <> sp:43
+R11820:11823 cure_invariants <> slot ind
+binder 11816:11816 <> s:44
+R11865:11868 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11857:11859 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11831:11842 cure_invariants <> is_container def
+R11845:11850 cure_invariants <> sp_val def
+R11852:11853 cure_invariants <> sp:43 var
+R11855:11855 cure_invariants <> s:44 var
+R11860:11864 Corelib.Init.Datatypes <> false constr
+R11883:11885 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11869:11879 cure_invariants <> spec3_gated def
+R11881:11882 cure_invariants <> sp:43 var
+R11886:11890 Corelib.Init.Datatypes <> false constr
+R11925:11935 cure_invariants <> spec3_gated def
+R11938:11951 cure_invariants <> required_slots def
+R11986:11994 cure_invariants <> gates_all def
+R11996:12001 cure_invariants <> sp_val def
+R12023:12043 cure_invariants <> c01_gate_scalar_false thm
+R12045:12051 cure_invariants <> SAction constr
+R12054:12062 cure_invariants <> sp_action proj
+R12083:12094 Stdlib.Bool.Bool <> andb_false_l thm
+R12106:12114 cure_invariants <> gates_all def
+R12116:12121 cure_invariants <> sp_val def
+R12143:12163 cure_invariants <> c01_gate_scalar_false thm
+R12165:12173 cure_invariants <> SEvidence constr
+R12176:12186 cure_invariants <> sp_evidence proj
+R12209:12220 Stdlib.Bool.Bool <> andb_false_l thm
+R12229:12240 Stdlib.Bool.Bool <> andb_false_r thm
+R12252:12260 cure_invariants <> gates_all def
+R12262:12267 cure_invariants <> sp_val def
+R12289:12309 cure_invariants <> c01_gate_scalar_false thm
+R12311:12322 cure_invariants <> SEvidenceMd5 constr
+R12325:12339 cure_invariants <> sp_evidence_md5 proj
+R12362:12373 Stdlib.Bool.Bool <> andb_false_r thm
+R12382:12393 Stdlib.Bool.Bool <> andb_false_r thm
+R12697:12719 cure_invariants <> c01_spec_falsy_rejected thm
+prf 12956:12979 <> c01_spec_action_complete
+R12997:13001 cure_invariants <> spec3 rec
+binder 12992:12993 <> sp:45
+R13029:13036 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13022:13024 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13008:13018 cure_invariants <> spec3_gated def
+R13020:13021 cure_invariants <> sp:45 var
+R13025:13028 Corelib.Init.Datatypes <> true constr
+R13095:13097 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13037:13037 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13065:13066 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13094:13094 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13038:13049 cure_invariants <> is_container def
+R13052:13060 cure_invariants <> sp_action proj
+R13062:13063 cure_invariants <> sp:45 var
+R13067:13078 cure_invariants <> c01_is_empty def
+R13081:13089 cure_invariants <> sp_action proj
+R13091:13092 cure_invariants <> sp:45 var
+R13098:13098 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13103:13104 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13110:13110 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13099:13102 Corelib.Init.Datatypes <> true constr
+R13105:13109 Corelib.Init.Datatypes <> false constr
+R13142:13152 cure_invariants <> spec3_gated def
+R13155:13168 cure_invariants <> required_slots def
+R13183:13191 cure_invariants <> gates_all def
+R13193:13198 cure_invariants <> sp_val def
+R13215:13227 Stdlib.Bool.Bool <> andb_true_iff thm
+R13267:13279 Stdlib.Bool.Bool <> andb_true_iff thm
+R13335:13353 cure_invariants <> c01_shape_container thm
+R13355:13361 cure_invariants <> SAction constr
+R13382:13394 Stdlib.Bool.Bool <> negb_true_iff thm
+R13737:13760 cure_invariants <> c01_spec_action_complete thm
+prf 13772:13797 <> c01_spec_evidence_complete
+R13815:13819 cure_invariants <> spec3 rec
+binder 13810:13811 <> sp:46
+R13847:13854 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13840:13842 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13826:13836 cure_invariants <> spec3_gated def
+R13838:13839 cure_invariants <> sp:46 var
+R13843:13846 Corelib.Init.Datatypes <> true constr
+R13917:13923 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13855:13855 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13885:13886 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13916:13916 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13856:13867 cure_invariants <> is_container def
+R13870:13880 cure_invariants <> sp_evidence proj
+R13882:13883 cure_invariants <> sp:46 var
+R13887:13898 cure_invariants <> c01_is_empty def
+R13901:13911 cure_invariants <> sp_evidence proj
+R13913:13914 cure_invariants <> sp:46 var
+R13924:13924 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13929:13930 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13936:13936 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R13925:13928 Corelib.Init.Datatypes <> true constr
+R13931:13935 Corelib.Init.Datatypes <> false constr
+R13968:13978 cure_invariants <> spec3_gated def
+R13981:13994 cure_invariants <> required_slots def
+R14009:14017 cure_invariants <> gates_all def
+R14019:14024 cure_invariants <> sp_val def
+R14041:14053 Stdlib.Bool.Bool <> andb_true_iff thm
+R14094:14106 Stdlib.Bool.Bool <> andb_true_iff thm
+R14153:14165 Stdlib.Bool.Bool <> andb_true_iff thm
+R14219:14237 cure_invariants <> c01_shape_container thm
+R14239:14247 cure_invariants <> SEvidence constr
+R14268:14280 Stdlib.Bool.Bool <> negb_true_iff thm
+R14548:14573 cure_invariants <> c01_spec_evidence_complete thm
+prf 14585:14614 <> c01_spec_evidence_md5_complete
+R14632:14636 cure_invariants <> spec3 rec
+binder 14627:14628 <> sp:47
+R14664:14671 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14657:14659 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14643:14653 cure_invariants <> spec3_gated def
+R14655:14656 cure_invariants <> sp:47 var
+R14660:14663 Corelib.Init.Datatypes <> true constr
+R14742:14748 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14672:14672 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14706:14707 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14741:14741 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14673:14684 cure_invariants <> is_container def
+R14687:14701 cure_invariants <> sp_evidence_md5 proj
+R14703:14704 cure_invariants <> sp:47 var
+R14708:14719 cure_invariants <> c01_is_empty def
+R14722:14736 cure_invariants <> sp_evidence_md5 proj
+R14738:14739 cure_invariants <> sp:47 var
+R14749:14749 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14754:14755 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14761:14761 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R14750:14753 Corelib.Init.Datatypes <> true constr
+R14756:14760 Corelib.Init.Datatypes <> false constr
+R14793:14803 cure_invariants <> spec3_gated def
+R14806:14819 cure_invariants <> required_slots def
+R14834:14842 cure_invariants <> gates_all def
+R14844:14849 cure_invariants <> sp_val def
+R14866:14878 Stdlib.Bool.Bool <> andb_true_iff thm
+R14919:14931 Stdlib.Bool.Bool <> andb_true_iff thm
+R14978:14990 Stdlib.Bool.Bool <> andb_true_iff thm
+R15035:15047 Stdlib.Bool.Bool <> andb_true_iff thm
+R15105:15123 cure_invariants <> c01_shape_container thm
+R15125:15136 cure_invariants <> SEvidenceMd5 constr
+R15157:15169 Stdlib.Bool.Bool <> negb_true_iff thm
+R15437:15466 cure_invariants <> c01_spec_evidence_md5_complete thm
+def 15706:15715 <> falsy_grid
+R15719:15722 Corelib.Init.Datatypes <> list ind
+R15729:15731 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R15725:15728 cure_invariants <> slot ind
+R15732:15733 cure_invariants <> jv ind
+R15787:15792 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R15741:15743 Corelib.Lists.ListDef <> map def
+R15773:15786 cure_invariants <> required_slots def
+binder 15750:15750 <> s:48
+R15755:15755 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15757:15758 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15770:15770 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15756:15756 cure_invariants <> s:48 var
+R15759:15763 cure_invariants <> JBool constr
+R15765:15769 Corelib.Init.Datatypes <> false constr
+R15834:15839 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R15793:15795 Corelib.Lists.ListDef <> map def
+R15820:15833 cure_invariants <> required_slots def
+binder 15802:15802 <> s:49
+R15807:15807 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15809:15810 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15817:15817 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15808:15808 cure_invariants <> s:49 var
+R15811:15814 cure_invariants <> JNum constr
+R15881:15886 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R15840:15842 Corelib.Lists.ListDef <> map def
+R15867:15880 cure_invariants <> required_slots def
+binder 15849:15849 <> s:50
+R15854:15854 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15856:15857 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15864:15864 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15855:15855 cure_invariants <> s:50 var
+R15858:15861 cure_invariants <> JStr constr
+R15887:15889 Corelib.Lists.ListDef <> map def
+R15913:15926 cure_invariants <> required_slots def
+binder 15896:15896 <> s:51
+R15901:15901 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15903:15904 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15910:15910 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15902:15902 cure_invariants <> s:51 var
+R15905:15909 cure_invariants <> JNull constr
+prf 15938:15955 <> c01_vec_falsy_grid
+R16011:16013 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15961:15963 Corelib.Lists.ListDef <> map def
+R16001:16010 cure_invariants <> falsy_grid def
+binder 15970:15970 <> p:52
+R15975:15982 cure_invariants <> c01_gate def
+R15985:15987 Corelib.Init.Datatypes <> fst def
+R15989:15989 cure_invariants <> p:52 var
+R15993:15995 Corelib.Init.Datatypes <> snd def
+R15997:15997 cure_invariants <> p:52 var
+R16014:16019 Corelib.Lists.ListDef <> repeat def
+R16021:16025 Corelib.Init.Datatypes <> false constr
+R16289:16306 cure_invariants <> c01_vec_falsy_grid thm
+def 16321:16332 <> v_typed_spec
+R16336:16340 cure_invariants <> spec3 rec
+R16350:16358 cure_invariants <> sp_action proj
+R16388:16398 cure_invariants <> sp_evidence proj
+R16437:16451 cure_invariants <> sp_evidence_md5 proj
+R16363:16366 cure_invariants <> JObj constr
+R16368:16368 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R16380:16380 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R16369:16369 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16371:16372 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16379:16379 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R16373:16376 cure_invariants <> JNum constr
+R16403:16406 cure_invariants <> JArr constr
+R16408:16408 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R16418:16419 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R16429:16429 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R16409:16412 cure_invariants <> JStr constr
+R16420:16423 cure_invariants <> JStr constr
+R16456:16459 cure_invariants <> JArr constr
+R16461:16461 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R16471:16471 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R16462:16465 cure_invariants <> JStr constr
+prf 16486:16503 <> c01_vec_typed_spec
+R16531:16533 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16507:16517 cure_invariants <> spec3_gated def
+R16519:16530 cure_invariants <> v_typed_spec def
+R16534:16537 Corelib.Init.Datatypes <> true constr
+R16873:16890 cure_invariants <> c01_vec_typed_spec thm
+def 17132:17134 <> bNL
+R17138:17140 Corelib.Init.Datatypes <> nat ind
+def 17160:17162 <> bCR
+R17166:17168 Corelib.Init.Datatypes <> nat ind
+rec 17185:17188 <> lrow
+proj 17202:17204 <> rid
+proj 17213:17220 <> rverdict
+R17208:17210 Corelib.Init.Datatypes <> nat ind
+R17224:17226 Corelib.Init.Datatypes <> nat ind
+def 17468:17472 <> canon
+R17479:17482 cure_invariants <> lrow rec
+binder 17475:17475 <> r:56
+R17487:17490 Corelib.Init.Datatypes <> list ind
+R17492:17494 Corelib.Init.Datatypes <> nat ind
+R17501:17501 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17505:17506 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17522:17523 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17527:17528 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17549:17550 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17554:17554 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17510:17512 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R17514:17516 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R17517:17519 cure_invariants <> rid proj
+R17521:17521 cure_invariants <> r:56 var
+R17532:17534 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R17536:17538 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R17539:17546 cure_invariants <> rverdict proj
+R17548:17548 cure_invariants <> r:56 var
+prf 17564:17576 <> c22_field_off
+binder 17587:17587 <> n:57
+R17615:17617 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17590:17596 Stdlib.Arith.PeanoNat Nat eqb def
+R17598:17600 cure_invariants <> bNL def
+R17606:17608 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R17610:17612 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R17613:17613 cure_invariants <> n:57 var
+R17618:17622 Corelib.Init.Datatypes <> false constr
+R17651:17653 cure_invariants <> bNL def
+R17665:17669 Corelib.Init.Logic <> proj2 thm
+R17672:17682 Stdlib.Arith.PeanoNat Nat eqb_neq thm
+R17691:17693 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R17695:17697 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+def 17880:17885 <> decode
+R17892:17895 Corelib.Init.Datatypes <> list ind
+R17897:17899 Corelib.Init.Datatypes <> nat ind
+binder 17888:17888 <> l:58
+R17904:17909 Corelib.Init.Datatypes <> option ind
+R17911:17914 cure_invariants <> lrow rec
+R17927:17927 cure_invariants <> l:58 var
+R17938:17938 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17941:17942 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17945:17946 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17949:17950 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17953:17954 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R17957:17957 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R18003:18006 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R17985:17988 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R17971:17977 Stdlib.Arith.PeanoNat Nat eqb def
+R17989:17995 Stdlib.Arith.PeanoNat Nat eqb def
+R18007:18013 Stdlib.Arith.PeanoNat Nat eqb def
+R18081:18084 Corelib.Init.Datatypes <> None constr
+R18033:18036 Corelib.Init.Datatypes <> Some constr
+R18041:18043 cure_invariants <> rid proj
+R18052:18059 cure_invariants <> rverdict proj
+R18095:18098 Corelib.Init.Datatypes <> None constr
+def 18269:18276 <> trim_cr1
+R18283:18286 Corelib.Init.Datatypes <> list ind
+R18288:18290 Corelib.Init.Datatypes <> nat ind
+binder 18279:18279 <> l:60
+R18295:18298 Corelib.Init.Datatypes <> list ind
+R18300:18302 Corelib.Init.Datatypes <> nat ind
+R18315:18317 Stdlib.Lists.List <> rev def
+R18319:18319 cure_invariants <> l:60 var
+R18330:18331 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18336:18336 cure_invariants <> l:60 var
+R18343:18346 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R18358:18364 Stdlib.Arith.PeanoNat Nat eqb def
+R18366:18368 cure_invariants <> bCR def
+R18391:18391 cure_invariants <> l:60 var
+R18377:18379 Stdlib.Lists.List <> rev def
+def 18560:18567 <> lines_go
+R18578:18581 Corelib.Init.Datatypes <> bool ind
+binder 18570:18574 <> fresh:61
+R18591:18594 Corelib.Init.Datatypes <> list ind
+R18596:18598 Corelib.Init.Datatypes <> nat ind
+binder 18585:18587 <> cur:62
+R18606:18609 Corelib.Init.Datatypes <> list ind
+R18611:18613 Corelib.Init.Datatypes <> nat ind
+binder 18602:18602 <> l:63
+R18620:18623 Corelib.Init.Datatypes <> list ind
+R18626:18629 Corelib.Init.Datatypes <> list ind
+R18631:18633 Corelib.Init.Datatypes <> nat ind
+R18647:18647 cure_invariants <> l:63 var
+R18658:18659 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18667:18671 cure_invariants <> fresh:61 var
+R18686:18686 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18690:18690 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18687:18689 cure_invariants <> cur:62 var
+R18678:18679 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18697:18700 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R18718:18724 Stdlib.Arith.PeanoNat Nat eqb def
+R18726:18728 cure_invariants <> bNL def
+R18783:18790 cure_invariants <> lines_go:64 def
+R18802:18805 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R18799:18801 cure_invariants <> cur:62 var
+R18806:18806 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18808:18808 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18792:18796 Corelib.Init.Datatypes <> false constr
+R18746:18749 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R18743:18745 cure_invariants <> cur:62 var
+R18750:18757 cure_invariants <> lines_go:64 def
+R18764:18765 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18759:18762 Corelib.Init.Datatypes <> true constr
+def 18835:18842 <> lines_of
+R18849:18852 Corelib.Init.Datatypes <> list ind
+R18854:18856 Corelib.Init.Datatypes <> nat ind
+binder 18845:18845 <> l:66
+R18861:18864 Corelib.Init.Datatypes <> list ind
+R18867:18870 Corelib.Init.Datatypes <> list ind
+R18872:18874 Corelib.Init.Datatypes <> nat ind
+R18880:18887 cure_invariants <> lines_go def
+R18889:18892 Corelib.Init.Datatypes <> true constr
+R18894:18895 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18897:18897 cure_invariants <> l:66 var
+def 18910:18917 <> lastb_go
+R18925:18930 Corelib.Init.Datatypes <> option ind
+R18932:18934 Corelib.Init.Datatypes <> nat ind
+binder 18920:18921 <> fb:67
+R18942:18945 Corelib.Init.Datatypes <> list ind
+R18947:18949 Corelib.Init.Datatypes <> nat ind
+binder 18938:18938 <> l:68
+R18954:18959 Corelib.Init.Datatypes <> option ind
+R18961:18963 Corelib.Init.Datatypes <> nat ind
+R18976:18976 cure_invariants <> l:68 var
+R18987:18988 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R18993:18994 cure_invariants <> fb:67 var
+R19001:19004 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R19013:19020 cure_invariants <> lastb_go:69 def
+R19023:19026 Corelib.Init.Datatypes <> Some constr
+def 19055:19059 <> lastb
+R19066:19069 Corelib.Init.Datatypes <> list ind
+R19071:19073 Corelib.Init.Datatypes <> nat ind
+binder 19062:19062 <> l:71
+R19078:19083 Corelib.Init.Datatypes <> option ind
+R19085:19087 Corelib.Init.Datatypes <> nat ind
+R19092:19099 cure_invariants <> lastb_go def
+R19101:19104 Corelib.Init.Datatypes <> None constr
+R19106:19106 cure_invariants <> l:71 var
+def 19185:19191 <> ends_nl
+R19198:19201 Corelib.Init.Datatypes <> list ind
+R19203:19205 Corelib.Init.Datatypes <> nat ind
+binder 19194:19194 <> l:72
+R19210:19213 Corelib.Init.Datatypes <> bool ind
+R19226:19230 cure_invariants <> lastb def
+R19232:19232 cure_invariants <> l:72 var
+R19243:19246 Corelib.Init.Datatypes <> Some constr
+R19253:19259 Stdlib.Arith.PeanoNat Nat eqb def
+R19261:19263 cure_invariants <> bNL def
+R19271:19274 Corelib.Init.Datatypes <> None constr
+R19279:19283 Corelib.Init.Datatypes <> false constr
+def 19529:19538 <> sep_needed
+R19545:19548 Corelib.Init.Datatypes <> list ind
+R19550:19552 Corelib.Init.Datatypes <> nat ind
+binder 19541:19541 <> f:73
+R19557:19560 Corelib.Init.Datatypes <> bool ind
+R19573:19577 cure_invariants <> lastb def
+R19579:19579 cure_invariants <> f:73 var
+R19590:19593 Corelib.Init.Datatypes <> None constr
+R19598:19602 Corelib.Init.Datatypes <> false constr
+R19608:19611 Corelib.Init.Datatypes <> Some constr
+R19618:19621 Corelib.Init.Datatypes <> negb def
+R19624:19630 Stdlib.Arith.PeanoNat Nat eqb def
+R19632:19634 cure_invariants <> bNL def
+def 19733:19744 <> append_quiet
+R19751:19754 Corelib.Init.Datatypes <> list ind
+R19756:19758 Corelib.Init.Datatypes <> nat ind
+binder 19747:19747 <> f:74
+R19766:19769 cure_invariants <> lrow rec
+binder 19762:19762 <> r:75
+R19774:19777 Corelib.Init.Datatypes <> list ind
+R19779:19781 Corelib.Init.Datatypes <> nat ind
+R19789:19793 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19810:19810 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19788:19788 cure_invariants <> f:74 var
+R19801:19804 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19794:19798 cure_invariants <> canon def
+R19800:19800 cure_invariants <> r:75 var
+R19805:19805 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R19809:19809 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R19806:19808 cure_invariants <> bNL def
+def 19824:19833 <> append_sep
+R19840:19843 Corelib.Init.Datatypes <> list ind
+R19845:19847 Corelib.Init.Datatypes <> nat ind
+binder 19836:19836 <> f:76
+R19855:19858 cure_invariants <> lrow rec
+binder 19851:19851 <> r:77
+R19863:19866 Corelib.Init.Datatypes <> list ind
+R19868:19870 Corelib.Init.Datatypes <> nat ind
+R19878:19882 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19908:19908 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19877:19877 cure_invariants <> f:76 var
+R19886:19890 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R19907:19907 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R19883:19885 cure_invariants <> bNL def
+R19898:19901 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R19891:19895 cure_invariants <> canon def
+R19897:19897 cure_invariants <> r:77 var
+R19902:19902 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R19906:19906 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R19903:19905 cure_invariants <> bNL def
+def 19922:19932 <> safe_append
+R19939:19942 Corelib.Init.Datatypes <> list ind
+R19944:19946 Corelib.Init.Datatypes <> nat ind
+binder 19935:19935 <> f:78
+R19954:19957 cure_invariants <> lrow rec
+binder 19950:19950 <> r:79
+R19962:19965 Corelib.Init.Datatypes <> list ind
+R19967:19969 Corelib.Init.Datatypes <> nat ind
+R19979:19988 cure_invariants <> sep_needed def
+R19990:19990 cure_invariants <> f:78 var
+R20017:20028 cure_invariants <> append_quiet def
+R20030:20030 cure_invariants <> f:78 var
+R20032:20032 cure_invariants <> r:79 var
+R19997:20006 cure_invariants <> append_sep def
+R20008:20008 cure_invariants <> f:78 var
+R20010:20010 cure_invariants <> r:79 var
+def 20046:20057 <> naive_append
+R20064:20067 Corelib.Init.Datatypes <> list ind
+R20069:20071 Corelib.Init.Datatypes <> nat ind
+binder 20060:20060 <> f:80
+R20079:20082 cure_invariants <> lrow rec
+binder 20075:20075 <> r:81
+R20087:20090 Corelib.Init.Datatypes <> list ind
+R20092:20094 Corelib.Init.Datatypes <> nat ind
+R20102:20106 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R20123:20123 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R20101:20101 cure_invariants <> f:80 var
+R20114:20117 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R20107:20111 cure_invariants <> canon def
+R20113:20113 cure_invariants <> r:81 var
+R20118:20118 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R20122:20122 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R20119:20121 cure_invariants <> bNL def
+def 20363:20369 <> line_ok
+R20376:20379 Corelib.Init.Datatypes <> list ind
+R20381:20383 Corelib.Init.Datatypes <> nat ind
+binder 20372:20372 <> l:82
+R20388:20391 Corelib.Init.Datatypes <> bool ind
+R20404:20411 cure_invariants <> trim_cr1 def
+R20413:20413 cure_invariants <> l:82 var
+R20424:20425 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R20430:20433 Corelib.Init.Datatypes <> true constr
+R20457:20462 cure_invariants <> decode def
+R20480:20483 Corelib.Init.Datatypes <> Some constr
+R20490:20493 Corelib.Init.Datatypes <> true constr
+R20503:20506 Corelib.Init.Datatypes <> None constr
+R20511:20515 Corelib.Init.Datatypes <> false constr
+def 20544:20555 <> forallb_line
+R20563:20566 Corelib.Init.Datatypes <> list ind
+R20569:20572 Corelib.Init.Datatypes <> list ind
+R20574:20576 Corelib.Init.Datatypes <> nat ind
+binder 20558:20559 <> ls:83
+R20582:20585 Corelib.Init.Datatypes <> bool ind
+R20598:20599 cure_invariants <> ls:83 var
+R20610:20611 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R20616:20619 Corelib.Init.Datatypes <> true constr
+R20626:20629 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R20644:20647 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R20635:20641 cure_invariants <> line_ok def
+R20648:20659 cure_invariants <> forallb_line:84 def
+def 20757:20763 <> read_ok
+R20770:20773 Corelib.Init.Datatypes <> list ind
+R20775:20777 Corelib.Init.Datatypes <> nat ind
+binder 20766:20766 <> f:86
+R20782:20785 Corelib.Init.Datatypes <> bool ind
+R20790:20801 cure_invariants <> forallb_line def
+R20804:20811 cure_invariants <> lines_of def
+R20813:20813 cure_invariants <> f:86 var
+prf 20899:20914 <> forallb_line_app
+binder 20927:20927 <> a:87
+binder 20929:20929 <> b:88
+R20953:20955 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20932:20943 cure_invariants <> forallb_line def
+R20947:20950 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R20946:20946 cure_invariants <> a:87 var
+R20951:20951 cure_invariants <> b:88 var
+R20970:20973 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R20956:20967 cure_invariants <> forallb_line def
+R20969:20969 cure_invariants <> a:87 var
+R20974:20985 cure_invariants <> forallb_line def
+R20987:20987 cure_invariants <> b:88 var
+R21085:21094 Stdlib.Bool.Bool <> andb_assoc thm
+R21261:21276 cure_invariants <> forallb_line_app thm
+def 21289:21293 <> initl
+R21301:21304 Corelib.Init.Datatypes <> list ind
+R21307:21310 Corelib.Init.Datatypes <> list ind
+R21312:21314 Corelib.Init.Datatypes <> nat ind
+binder 21296:21297 <> ls:89
+R21320:21323 Corelib.Init.Datatypes <> list ind
+R21326:21329 Corelib.Init.Datatypes <> list ind
+R21331:21333 Corelib.Init.Datatypes <> nat ind
+R21347:21348 cure_invariants <> ls:89 var
+R21359:21360 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21365:21366 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21372:21372 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21374:21374 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21379:21380 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21387:21390 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R21397:21400 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R21401:21405 cure_invariants <> initl:90 def
+def 21426:21430 <> lastl
+R21438:21441 Corelib.Init.Datatypes <> list ind
+R21444:21447 Corelib.Init.Datatypes <> list ind
+R21449:21451 Corelib.Init.Datatypes <> nat ind
+binder 21433:21434 <> ls:92
+R21457:21460 Corelib.Init.Datatypes <> list ind
+R21462:21464 Corelib.Init.Datatypes <> nat ind
+R21477:21478 cure_invariants <> ls:92 var
+R21489:21490 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21495:21496 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R21502:21502 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21504:21504 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R21516:21519 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R21525:21529 cure_invariants <> lastl:93 def
+prf 21547:21564 <> forallb_line_lastl
+binder 21577:21578 <> ls:95
+R21598:21601 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21590:21592 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21581:21586 cure_invariants <> isnilb def
+R21588:21589 cure_invariants <> ls:95 var
+R21593:21597 Corelib.Init.Datatypes <> false constr
+R21624:21631 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21617:21619 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21602:21613 cure_invariants <> forallb_line def
+R21615:21616 cure_invariants <> ls:95 var
+R21620:21623 Corelib.Init.Datatypes <> true constr
+R21650:21652 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21632:21638 cure_invariants <> line_ok def
+R21641:21645 cure_invariants <> lastl def
+R21647:21648 cure_invariants <> ls:95 var
+R21653:21656 Corelib.Init.Datatypes <> true constr
+R21790:21794 cure_invariants <> lastl def
+R21796:21807 cure_invariants <> forallb_line def
+R21824:21834 Stdlib.Bool.Bool <> andb_true_r thm
+R21864:21868 cure_invariants <> lastl def
+R21877:21888 cure_invariants <> forallb_line def
+R21910:21922 Stdlib.Bool.Bool <> andb_true_iff thm
+R22241:22258 cure_invariants <> forallb_line_lastl thm
+prf 22268:22282 <> c22_snoc_nonnil
+binder 22296:22296 <> A:96
+R22311:22314 Corelib.Init.Datatypes <> list ind
+R22316:22316 cure_invariants <> A:96 var
+binder 22307:22307 <> l:97
+R22324:22324 cure_invariants <> A:96 var
+binder 22320:22320 <> x:98
+R22345:22347 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22328:22333 cure_invariants <> isnilb def
+R22337:22340 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R22336:22336 cure_invariants <> l:97 var
+R22341:22341 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R22343:22343 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R22342:22342 cure_invariants <> x:98 var
+R22348:22352 Corelib.Init.Datatypes <> false constr
+R22572:22586 cure_invariants <> c22_snoc_nonnil thm
+prf 22596:22609 <> c22_app_nonnil
+R22629:22632 Corelib.Init.Datatypes <> list ind
+R22634:22636 Corelib.Init.Datatypes <> nat ind
+binder 22623:22623 <> a:99
+binder 22625:22625 <> b:100
+R22656:22659 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22648:22650 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22640:22645 cure_invariants <> isnilb def
+R22647:22647 cure_invariants <> a:99 var
+R22651:22655 Corelib.Init.Datatypes <> false constr
+R22675:22677 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22660:22665 cure_invariants <> isnilb def
+R22669:22672 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R22668:22668 cure_invariants <> a:99 var
+R22673:22673 cure_invariants <> b:100 var
+R22678:22682 Corelib.Init.Datatypes <> false constr
+R23010:23023 cure_invariants <> c22_app_nonnil thm
+prf 23033:23049 <> c22_lastb_go_none
+R23067:23070 Corelib.Init.Datatypes <> list ind
+R23072:23074 Corelib.Init.Datatypes <> nat ind
+binder 23063:23063 <> l:101
+R23083:23088 Corelib.Init.Datatypes <> option ind
+R23090:23092 Corelib.Init.Datatypes <> nat ind
+binder 23078:23079 <> fb:102
+R23116:23119 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23109:23111 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23096:23103 cure_invariants <> lastb_go def
+R23105:23106 cure_invariants <> fb:102 var
+R23108:23108 cure_invariants <> l:101 var
+R23112:23115 Corelib.Init.Datatypes <> None constr
+R23121:23123 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23120:23120 cure_invariants <> l:101 var
+R23124:23125 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R23203:23210 cure_invariants <> lastb_go def
+R23237:23239 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23240:23241 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R23259:23262 Corelib.Init.Datatypes <> Some constr
+R23487:23503 cure_invariants <> c22_lastb_go_none thm
+prf 23513:23530 <> c22_lastb_none_nil
+binder 23541:23541 <> f:103
+R23558:23561 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23551:23553 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23544:23548 cure_invariants <> lastb def
+R23550:23550 cure_invariants <> f:103 var
+R23554:23557 Corelib.Init.Datatypes <> None constr
+R23563:23565 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23562:23562 cure_invariants <> f:103 var
+R23566:23567 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R23598:23602 cure_invariants <> lastb def
+R23617:23633 cure_invariants <> c22_lastb_go_none thm
+R23637:23640 Corelib.Init.Datatypes <> None constr
+R23804:23821 cure_invariants <> c22_lastb_none_nil thm
+prf 23831:23852 <> c22_ends_nl_from_lastb
+R23870:23873 Corelib.Init.Datatypes <> list ind
+R23875:23877 Corelib.Init.Datatypes <> nat ind
+binder 23866:23866 <> f:104
+R23885:23887 Corelib.Init.Datatypes <> nat ind
+binder 23881:23881 <> b:105
+R23911:23914 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23902:23904 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23895:23899 cure_invariants <> lastb def
+R23901:23901 cure_invariants <> f:104 var
+R23905:23908 Corelib.Init.Datatypes <> Some constr
+R23910:23910 cure_invariants <> b:105 var
+R23935:23938 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23928:23930 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23915:23921 Stdlib.Arith.PeanoNat Nat eqb def
+R23923:23925 cure_invariants <> bNL def
+R23927:23927 cure_invariants <> b:105 var
+R23931:23934 Corelib.Init.Datatypes <> true constr
+R23948:23950 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23939:23945 cure_invariants <> ends_nl def
+R23947:23947 cure_invariants <> f:104 var
+R23951:23954 Corelib.Init.Datatypes <> true constr
+R23991:23997 cure_invariants <> ends_nl def
+R24173:24194 cure_invariants <> c22_ends_nl_from_lastb thm
+prf 24204:24224 <> c22_sep_true_not_ends
+binder 24237:24237 <> f:106
+R24259:24262 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R24252:24254 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24240:24249 cure_invariants <> sep_needed def
+R24251:24251 cure_invariants <> f:106 var
+R24255:24258 Corelib.Init.Datatypes <> true constr
+R24272:24274 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24263:24269 cure_invariants <> ends_nl def
+R24271:24271 cure_invariants <> f:106 var
+R24275:24279 Corelib.Init.Datatypes <> false constr
+R24313:24319 cure_invariants <> ends_nl def
+R24331:24340 cure_invariants <> sep_needed def
+R24361:24365 cure_invariants <> lastb def
+R24453:24465 Stdlib.Bool.Bool <> negb_true_iff thm
+R24778:24798 cure_invariants <> c22_sep_true_not_ends thm
+prf 24808:24822 <> c22_canon_no_nl
+binder 24833:24833 <> r:107
+R24854:24856 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24836:24839 cure_invariants <> memb def
+R24841:24843 cure_invariants <> bNL def
+R24846:24850 cure_invariants <> canon def
+R24852:24852 cure_invariants <> r:107 var
+R24857:24861 Corelib.Init.Datatypes <> false constr
+R25055:25057 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24923:24927 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25054:25054 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R24908:24914 Stdlib.Arith.PeanoNat Nat eqb def
+R24916:24918 cure_invariants <> bNL def
+R24956:24964 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25053:25053 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R24928:24934 Stdlib.Arith.PeanoNat Nat eqb def
+R24936:24938 cure_invariants <> bNL def
+R24944:24946 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R24948:24950 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R24980:24984 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25052:25052 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R24965:24971 Stdlib.Arith.PeanoNat Nat eqb def
+R24973:24975 cure_invariants <> bNL def
+R25018:25026 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25051:25051 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R24985:24991 Stdlib.Arith.PeanoNat Nat eqb def
+R24993:24995 cure_invariants <> bNL def
+R25001:25003 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R25005:25007 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R25042:25045 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R25027:25033 Stdlib.Arith.PeanoNat Nat eqb def
+R25035:25037 cure_invariants <> bNL def
+R25046:25050 Corelib.Init.Datatypes <> false constr
+R25058:25062 Corelib.Init.Datatypes <> false constr
+R25077:25089 cure_invariants <> c22_field_off thm
+R25099:25111 cure_invariants <> c22_field_off thm
+R25363:25377 cure_invariants <> c22_canon_no_nl thm
+prf 25387:25406 <> c22_canon_ends_false
+binder 25417:25417 <> r:108
+R25437:25439 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25420:25426 cure_invariants <> ends_nl def
+R25429:25433 cure_invariants <> canon def
+R25435:25435 cure_invariants <> r:108 var
+R25440:25444 Corelib.Init.Datatypes <> false constr
+R25642:25661 cure_invariants <> c22_canon_ends_false thm
+prf 25671:25687 <> c22_canon_trim_id
+binder 25698:25698 <> r:109
+R25719:25721 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25701:25708 cure_invariants <> trim_cr1 def
+R25711:25715 cure_invariants <> canon def
+R25717:25717 cure_invariants <> r:109 var
+R25722:25726 cure_invariants <> canon def
+R25728:25728 cure_invariants <> r:109 var
+R25926:25942 cure_invariants <> c22_canon_trim_id thm
+prf 25952:25968 <> c22_canon_line_ok
+binder 25979:25979 <> r:110
+R25999:26001 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25982:25988 cure_invariants <> line_ok def
+R25991:25995 cure_invariants <> canon def
+R25997:25997 cure_invariants <> r:110 var
+R26002:26005 Corelib.Init.Datatypes <> true constr
+R26034:26040 cure_invariants <> line_ok def
+R26051:26067 cure_invariants <> c22_canon_trim_id thm
+R26248:26264 cure_invariants <> c22_canon_line_ok thm
+prf 26274:26297 <> c22_trim_noop_canon_tail
+R26315:26318 Corelib.Init.Datatypes <> list ind
+R26320:26322 Corelib.Init.Datatypes <> nat ind
+binder 26311:26311 <> l:111
+R26330:26333 cure_invariants <> lrow rec
+binder 26326:26326 <> r:112
+R26360:26362 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26337:26344 cure_invariants <> trim_cr1 def
+R26348:26351 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R26347:26347 cure_invariants <> l:111 var
+R26352:26356 cure_invariants <> canon def
+R26358:26358 cure_invariants <> r:112 var
+R26364:26367 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R26363:26363 cure_invariants <> l:111 var
+R26368:26372 cure_invariants <> canon def
+R26374:26374 cure_invariants <> r:112 var
+R26426:26433 cure_invariants <> trim_cr1 def
+R26446:26458 Stdlib.Lists.List <> rev_app_distr thm
+R26707:26730 cure_invariants <> c22_trim_noop_canon_tail thm
+prf 26740:26758 <> c22_lines_go_nonnil
+binder 26771:26771 <> x:113
+R26790:26797 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R26782:26784 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26774:26779 cure_invariants <> isnilb def
+R26781:26781 cure_invariants <> x:113 var
+R26785:26789 Corelib.Init.Datatypes <> false constr
+binder 26805:26806 <> fr:114
+binder 26808:26810 <> cur:115
+R26839:26841 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26813:26818 cure_invariants <> isnilb def
+R26821:26828 cure_invariants <> lines_go def
+R26830:26831 cure_invariants <> fr:114 var
+R26833:26835 cure_invariants <> cur:115 var
+R26837:26837 cure_invariants <> x:113 var
+R26842:26846 Corelib.Init.Datatypes <> false constr
+R26947:26954 cure_invariants <> lines_go def
+R26968:26974 Stdlib.Arith.PeanoNat Nat eqb def
+R26976:26978 cure_invariants <> bNL def
+R27464:27482 cure_invariants <> c22_lines_go_nonnil thm
+prf 27492:27512 <> c22_lastl_cons_nonnil
+R27530:27533 Corelib.Init.Datatypes <> list ind
+R27535:27537 Corelib.Init.Datatypes <> nat ind
+binder 27526:27526 <> l:116
+R27546:27549 Corelib.Init.Datatypes <> list ind
+R27552:27555 Corelib.Init.Datatypes <> list ind
+R27557:27559 Corelib.Init.Datatypes <> nat ind
+binder 27541:27542 <> ls:117
+R27585:27588 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R27577:27579 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27568:27573 cure_invariants <> isnilb def
+R27575:27576 cure_invariants <> ls:117 var
+R27580:27584 Corelib.Init.Datatypes <> false constr
+R27604:27606 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27589:27593 cure_invariants <> lastl def
+R27597:27600 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R27596:27596 cure_invariants <> l:116 var
+R27601:27602 cure_invariants <> ls:117 var
+R27607:27611 cure_invariants <> lastl def
+R27613:27614 cure_invariants <> ls:117 var
+R27871:27891 cure_invariants <> c22_lastl_cons_nonnil thm
+prf 27901:27921 <> c22_initl_cons_nonnil
+R27939:27942 Corelib.Init.Datatypes <> list ind
+R27944:27946 Corelib.Init.Datatypes <> nat ind
+binder 27935:27935 <> l:118
+R27955:27958 Corelib.Init.Datatypes <> list ind
+R27961:27964 Corelib.Init.Datatypes <> list ind
+R27966:27968 Corelib.Init.Datatypes <> nat ind
+binder 27950:27951 <> ls:119
+R27994:27997 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R27986:27988 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27977:27982 cure_invariants <> isnilb def
+R27984:27985 cure_invariants <> ls:119 var
+R27989:27993 Corelib.Init.Datatypes <> false constr
+R28013:28015 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R27998:28002 cure_invariants <> initl def
+R28006:28009 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R28005:28005 cure_invariants <> l:118 var
+R28010:28011 cure_invariants <> ls:119 var
+R28017:28020 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R28016:28016 cure_invariants <> l:118 var
+R28021:28025 cure_invariants <> initl def
+R28027:28028 cure_invariants <> ls:119 var
+R28285:28305 cure_invariants <> c22_initl_cons_nonnil thm
+prf 28315:28328 <> c22_lastl_snoc
+R28347:28350 Corelib.Init.Datatypes <> list ind
+R28353:28356 Corelib.Init.Datatypes <> list ind
+R28358:28360 Corelib.Init.Datatypes <> nat ind
+binder 28342:28343 <> ls:120
+R28369:28372 Corelib.Init.Datatypes <> list ind
+R28374:28376 Corelib.Init.Datatypes <> nat ind
+binder 28365:28365 <> w:121
+R28397:28399 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28380:28384 cure_invariants <> lastl def
+R28389:28392 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R28387:28388 cure_invariants <> ls:120 var
+R28393:28393 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28395:28395 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28394:28394 cure_invariants <> w:121 var
+R28400:28400 cure_invariants <> w:121 var
+R28483:28485 Corelib.Init.Datatypes <> app def
+R28487:28491 cure_invariants <> lastl def
+R28508:28511 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R28512:28512 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28514:28514 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28574:28576 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28555:28560 cure_invariants <> isnilb def
+R28566:28569 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R28570:28570 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28572:28572 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28577:28581 Corelib.Init.Datatypes <> false constr
+R28593:28607 cure_invariants <> c22_snoc_nonnil thm
+R28845:28858 cure_invariants <> c22_lastl_snoc thm
+prf 29018:29038 <> c22_lastl_nonl_nonnil
+binder 29051:29051 <> f:122
+R29070:29073 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R29062:29064 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29054:29059 cure_invariants <> isnilb def
+R29061:29061 cure_invariants <> f:122 var
+R29065:29069 Corelib.Init.Datatypes <> false constr
+R29091:29098 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R29083:29085 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29074:29080 cure_invariants <> ends_nl def
+R29082:29082 cure_invariants <> f:122 var
+R29086:29090 Corelib.Init.Datatypes <> false constr
+binder 29106:29107 <> fr:123
+binder 29109:29111 <> cur:124
+R29148:29150 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29114:29119 cure_invariants <> isnilb def
+R29122:29126 cure_invariants <> lastl def
+R29129:29136 cure_invariants <> lines_go def
+R29138:29139 cure_invariants <> fr:123 var
+R29141:29143 cure_invariants <> cur:124 var
+R29145:29145 cure_invariants <> f:122 var
+R29151:29155 Corelib.Init.Datatypes <> false constr
+R29376:29383 cure_invariants <> lines_go def
+R29385:29391 cure_invariants <> ends_nl def
+R29393:29397 cure_invariants <> lastb def
+R29399:29406 cure_invariants <> lastb_go def
+R29431:29437 Stdlib.Arith.PeanoNat Nat eqb def
+R29439:29441 cure_invariants <> bNL def
+R29495:29509 cure_invariants <> c22_snoc_nonnil thm
+R29511:29513 Corelib.Init.Datatypes <> nat ind
+R29595:29602 cure_invariants <> lines_go def
+R29604:29610 cure_invariants <> ends_nl def
+R29612:29616 cure_invariants <> lastb def
+R29618:29625 cure_invariants <> lastb_go def
+R29650:29656 Stdlib.Arith.PeanoNat Nat eqb def
+R29658:29660 cure_invariants <> bNL def
+R29741:29743 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29689:29694 cure_invariants <> isnilb def
+R29697:29701 cure_invariants <> lastl def
+R29707:29710 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R29711:29718 cure_invariants <> lines_go def
+R29720:29723 Corelib.Init.Datatypes <> true constr
+R29725:29726 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29731:29734 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R29744:29748 Corelib.Init.Datatypes <> false constr
+R29769:29789 cure_invariants <> c22_lastl_cons_nonnil thm
+R29796:29803 cure_invariants <> lines_go def
+R29805:29808 Corelib.Init.Datatypes <> true constr
+R29810:29811 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29816:29819 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R29846:29864 cure_invariants <> c22_lines_go_nonnil thm
+R29869:29872 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R29878:29884 Corelib.Init.Logic <> eq_refl constr
+R29886:29889 Corelib.Init.Datatypes <> true constr
+R29891:29892 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29958:29960 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R29913:29918 cure_invariants <> isnilb def
+R29921:29925 cure_invariants <> lastl def
+R29928:29935 cure_invariants <> lines_go def
+R29937:29940 Corelib.Init.Datatypes <> true constr
+R29942:29943 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R29948:29951 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R29961:29965 Corelib.Init.Datatypes <> false constr
+R29987:29993 Corelib.Init.Logic <> eq_refl constr
+R29999:30002 Corelib.Init.Datatypes <> true constr
+R30004:30005 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R30027:30033 Corelib.Init.Logic <> eq_refl constr
+R30039:30043 Corelib.Init.Datatypes <> false constr
+R30049:30052 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R30053:30053 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R30055:30055 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R30361:30381 cure_invariants <> c22_lastl_nonl_nonnil thm
+prf 30391:30406 <> c22_lastb_go_app
+R30426:30429 Corelib.Init.Datatypes <> list ind
+R30431:30433 Corelib.Init.Datatypes <> nat ind
+binder 30420:30420 <> a:125
+binder 30422:30422 <> b:126
+R30442:30447 Corelib.Init.Datatypes <> option ind
+R30449:30451 Corelib.Init.Datatypes <> nat ind
+binder 30437:30438 <> fb:127
+R30479:30481 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30459:30466 cure_invariants <> lastb_go def
+R30468:30469 cure_invariants <> fb:127 var
+R30473:30476 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R30472:30472 cure_invariants <> a:125 var
+R30477:30477 cure_invariants <> b:126 var
+R30482:30489 cure_invariants <> lastb_go def
+R30492:30499 cure_invariants <> lastb_go def
+R30501:30502 cure_invariants <> fb:127 var
+R30504:30504 cure_invariants <> a:125 var
+R30507:30507 cure_invariants <> b:126 var
+R30586:30588 Corelib.Init.Datatypes <> app def
+R30590:30597 cure_invariants <> lastb_go def
+R30616:30619 Corelib.Init.Datatypes <> Some constr
+R30865:30880 cure_invariants <> c22_lastb_go_app thm
+prf 30890:30908 <> c22_lastb_go_nonnil
+R30926:30929 Corelib.Init.Datatypes <> list ind
+R30931:30933 Corelib.Init.Datatypes <> nat ind
+binder 30922:30922 <> l:128
+R30953:30960 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R30945:30947 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30937:30942 cure_invariants <> isnilb def
+R30944:30944 cure_invariants <> l:128 var
+R30948:30952 Corelib.Init.Datatypes <> false constr
+binder 30968:30969 <> fb:129
+R30985:30987 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R30972:30979 cure_invariants <> lastb_go def
+R30981:30982 cure_invariants <> fb:129 var
+R30984:30984 cure_invariants <> l:128 var
+R30988:30995 cure_invariants <> lastb_go def
+R30997:31000 Corelib.Init.Datatypes <> None constr
+R31002:31002 cure_invariants <> l:128 var
+prf 31266:31285 <> c22_lastb_app_nonnil
+R31305:31308 Corelib.Init.Datatypes <> list ind
+R31310:31312 Corelib.Init.Datatypes <> nat ind
+binder 31299:31299 <> a:130
+binder 31301:31301 <> b:131
+R31332:31335 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R31324:31326 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31316:31321 cure_invariants <> isnilb def
+R31323:31323 cure_invariants <> b:131 var
+R31327:31331 Corelib.Init.Datatypes <> false constr
+R31350:31352 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31336:31340 cure_invariants <> lastb def
+R31344:31347 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R31343:31343 cure_invariants <> a:130 var
+R31348:31348 cure_invariants <> b:131 var
+R31353:31357 cure_invariants <> lastb def
+R31359:31359 cure_invariants <> b:131 var
+R31393:31397 cure_invariants <> lastb def
+R31410:31425 cure_invariants <> c22_lastb_go_app thm
+R31437:31455 cure_invariants <> c22_lastb_go_nonnil thm
+R31690:31709 cure_invariants <> c22_lastb_app_nonnil thm
+prf 31719:31739 <> c22_ends_nl_app_canon
+R31757:31760 Corelib.Init.Datatypes <> list ind
+R31762:31764 Corelib.Init.Datatypes <> nat ind
+binder 31753:31753 <> f:132
+R31772:31775 cure_invariants <> lrow rec
+binder 31768:31768 <> r:133
+R31801:31803 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R31779:31785 cure_invariants <> ends_nl def
+R31789:31792 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R31788:31788 cure_invariants <> f:132 var
+R31793:31797 cure_invariants <> canon def
+R31799:31799 cure_invariants <> r:133 var
+R31804:31808 Corelib.Init.Datatypes <> false constr
+R31839:31845 cure_invariants <> ends_nl def
+R31859:31878 cure_invariants <> c22_lastb_app_nonnil thm
+R31883:31887 cure_invariants <> canon def
+R31892:31898 Corelib.Init.Logic <> eq_refl constr
+R31911:31930 cure_invariants <> c22_canon_ends_false thm
+R32237:32257 cure_invariants <> c22_ends_nl_app_canon thm
+prf 32267:32285 <> c22_app_tail_nonnil
+binder 32299:32299 <> A:134
+R32316:32319 Corelib.Init.Datatypes <> list ind
+R32321:32321 cure_invariants <> A:134 var
+binder 32310:32310 <> a:135
+binder 32312:32312 <> b:136
+R32341:32344 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32333:32335 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32325:32330 cure_invariants <> isnilb def
+R32332:32332 cure_invariants <> b:136 var
+R32336:32340 Corelib.Init.Datatypes <> false constr
+R32360:32362 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32345:32350 cure_invariants <> isnilb def
+R32354:32357 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R32353:32353 cure_invariants <> a:135 var
+R32358:32358 cure_invariants <> b:136 var
+R32363:32367 Corelib.Init.Datatypes <> false constr
+R32602:32620 cure_invariants <> c22_app_tail_nonnil thm
+prf 32780:32802 <> c22_decode_extends_none
+R32820:32823 Corelib.Init.Datatypes <> list ind
+R32825:32827 Corelib.Init.Datatypes <> nat ind
+binder 32816:32816 <> w:137
+R32835:32838 cure_invariants <> lrow rec
+binder 32831:32831 <> x:138
+R32846:32849 Corelib.Init.Datatypes <> list ind
+R32851:32853 Corelib.Init.Datatypes <> nat ind
+binder 32842:32842 <> t:139
+R32878:32881 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32869:32871 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32861:32866 cure_invariants <> decode def
+R32868:32868 cure_invariants <> w:137 var
+R32872:32875 Corelib.Init.Datatypes <> Some constr
+R32877:32877 cure_invariants <> x:138 var
+R32898:32901 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R32890:32892 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32882:32887 cure_invariants <> isnilb def
+R32889:32889 cure_invariants <> t:139 var
+R32893:32897 Corelib.Init.Datatypes <> false constr
+R32917:32919 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R32902:32907 cure_invariants <> decode def
+R32911:32914 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R32910:32910 cure_invariants <> w:137 var
+R32915:32915 cure_invariants <> t:139 var
+R32920:32923 Corelib.Init.Datatypes <> None constr
+R33257:33262 cure_invariants <> decode def
+R33270:33272 Corelib.Init.Datatypes <> app def
+R33294:33298 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R33306:33306 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R33300:33303 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R33374:33376 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R33350:33355 cure_invariants <> isnilb def
+R33360:33364 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R33372:33372 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R33366:33369 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R33377:33381 Corelib.Init.Datatypes <> false constr
+R33405:33423 cure_invariants <> c22_app_tail_nonnil thm
+R33425:33427 Corelib.Init.Datatypes <> nat ind
+R33434:33437 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R33911:33933 cure_invariants <> c22_decode_extends_none thm
+prf 34018:34042 <> c22_lines_go_single_chunk
+binder 34055:34055 <> t:140
+R34076:34079 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34068:34070 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34058:34061 cure_invariants <> memb def
+R34063:34065 cure_invariants <> bNL def
+R34067:34067 cure_invariants <> t:140 var
+R34071:34075 Corelib.Init.Datatypes <> false constr
+R34096:34103 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34088:34090 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34080:34085 cure_invariants <> isnilb def
+R34087:34087 cure_invariants <> t:140 var
+R34091:34095 Corelib.Init.Datatypes <> false constr
+binder 34111:34112 <> fr:141
+binder 34114:34116 <> cur:142
+R34136:34138 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34119:34126 cure_invariants <> lines_go def
+R34128:34129 cure_invariants <> fr:141 var
+R34131:34133 cure_invariants <> cur:142 var
+R34135:34135 cure_invariants <> t:140 var
+R34139:34139 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34148:34148 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34143:34146 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R34140:34142 cure_invariants <> cur:142 var
+R34147:34147 cure_invariants <> t:140 var
+R34255:34262 cure_invariants <> lines_go def
+R34276:34282 Stdlib.Arith.PeanoNat Nat eqb def
+R34284:34286 cure_invariants <> bNL def
+R34310:34313 cure_invariants <> memb def
+R34346:34348 Corelib.Init.Datatypes <> orb def
+R34386:34389 cure_invariants <> memb def
+R34422:34424 Corelib.Init.Datatypes <> orb def
+R34511:34517 Corelib.Init.Logic <> eq_refl constr
+R34519:34523 Corelib.Init.Datatypes <> false constr
+R34529:34532 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R34533:34533 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34535:34535 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R34559:34567 Stdlib.Lists.List <> app_assoc thm
+R34809:34833 cure_invariants <> c22_lines_go_single_chunk thm
+prf 34918:34941 <> c22_lines_go_app_ends_nl
+binder 34954:34954 <> x:143
+binder 34956:34956 <> y:144
+R34975:34982 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R34968:34970 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R34959:34965 cure_invariants <> ends_nl def
+R34967:34967 cure_invariants <> x:143 var
+R34971:34974 Corelib.Init.Datatypes <> true constr
+binder 34990:34991 <> fr:145
+binder 34993:34995 <> cur:146
+R35028:35036 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R35004:35011 cure_invariants <> lines_go def
+R35013:35014 cure_invariants <> fr:145 var
+R35016:35018 cure_invariants <> cur:146 var
+R35022:35025 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35021:35021 cure_invariants <> x:143 var
+R35026:35026 cure_invariants <> y:144 var
+R35054:35057 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35037:35044 cure_invariants <> lines_go def
+R35046:35047 cure_invariants <> fr:145 var
+R35049:35051 cure_invariants <> cur:146 var
+R35053:35053 cure_invariants <> x:143 var
+R35058:35065 cure_invariants <> lines_go def
+R35067:35070 Corelib.Init.Datatypes <> true constr
+R35072:35073 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35075:35075 cure_invariants <> y:144 var
+R35234:35234 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R35347:35364 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R35238:35244 Stdlib.Arith.PeanoNat Nat eqb def
+R35246:35248 cure_invariants <> bNL def
+R35318:35325 cure_invariants <> lines_go def
+R35327:35331 Corelib.Init.Datatypes <> false constr
+R35337:35340 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35341:35341 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35343:35343 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35275:35278 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35279:35286 cure_invariants <> lines_go def
+R35288:35291 Corelib.Init.Datatypes <> true constr
+R35293:35294 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35365:35365 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35480:35484 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35369:35375 Stdlib.Arith.PeanoNat Nat eqb def
+R35377:35379 cure_invariants <> bNL def
+R35450:35457 cure_invariants <> lines_go def
+R35459:35463 Corelib.Init.Datatypes <> false constr
+R35469:35472 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35473:35473 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35475:35475 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35478:35479 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35406:35409 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35410:35417 cure_invariants <> lines_go def
+R35419:35422 Corelib.Init.Datatypes <> true constr
+R35424:35425 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35427:35428 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35485:35492 cure_invariants <> lines_go def
+R35494:35497 Corelib.Init.Datatypes <> true constr
+R35499:35500 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35519:35525 cure_invariants <> ends_nl def
+R35528:35532 cure_invariants <> lastb def
+R35535:35542 cure_invariants <> lastb_go def
+R35567:35573 Stdlib.Arith.PeanoNat Nat eqb def
+R35575:35577 cure_invariants <> bNL def
+R35696:35696 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R35843:35860 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R35700:35706 Stdlib.Arith.PeanoNat Nat eqb def
+R35708:35710 cure_invariants <> bNL def
+R35797:35804 cure_invariants <> lines_go def
+R35806:35810 Corelib.Init.Datatypes <> false constr
+R35816:35819 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35820:35820 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35822:35822 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35826:35826 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35836:35840 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35829:35832 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35737:35740 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35741:35748 cure_invariants <> lines_go def
+R35750:35753 Corelib.Init.Datatypes <> true constr
+R35755:35756 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35759:35759 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35769:35773 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35762:35765 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35861:35861 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35994:36012 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35865:35871 Stdlib.Arith.PeanoNat Nat eqb def
+R35873:35875 cure_invariants <> bNL def
+R35955:35962 cure_invariants <> lines_go def
+R35964:35968 Corelib.Init.Datatypes <> false constr
+R35974:35977 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R35978:35978 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35980:35980 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R35986:35989 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35902:35905 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R35906:35913 cure_invariants <> lines_go def
+R35915:35918 Corelib.Init.Datatypes <> true constr
+R35920:35921 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R35926:35929 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R36013:36020 cure_invariants <> lines_go def
+R36022:36025 Corelib.Init.Datatypes <> true constr
+R36027:36028 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R36067:36069 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R36048:36054 cure_invariants <> ends_nl def
+R36059:36062 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R36070:36073 Corelib.Init.Datatypes <> true constr
+R36099:36105 Stdlib.Arith.PeanoNat Nat eqb def
+R36107:36109 cure_invariants <> bNL def
+R36147:36150 Corelib.Init.Datatypes <> true constr
+R36152:36153 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R36195:36199 Corelib.Init.Datatypes <> false constr
+R36205:36208 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R36209:36209 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R36211:36211 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R36530:36553 cure_invariants <> c22_lines_go_app_ends_nl thm
+prf 36713:36734 <> c22_lines_go_cons_fold
+R36753:36756 Corelib.Init.Datatypes <> bool ind
+binder 36748:36749 <> fr:147
+R36766:36769 Corelib.Init.Datatypes <> list ind
+R36771:36773 Corelib.Init.Datatypes <> nat ind
+binder 36760:36762 <> cur:148
+R36781:36783 Corelib.Init.Datatypes <> nat ind
+binder 36777:36777 <> b:149
+R36791:36794 Corelib.Init.Datatypes <> list ind
+R36796:36798 Corelib.Init.Datatypes <> nat ind
+binder 36787:36787 <> t:150
+R36830:36837 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R36930:36930 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R36806:36813 cure_invariants <> lines_go def
+R36815:36816 cure_invariants <> fr:147 var
+R36818:36820 cure_invariants <> cur:148 var
+R36824:36827 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R36823:36823 cure_invariants <> b:149 var
+R36828:36828 cure_invariants <> t:150 var
+R36841:36847 Stdlib.Arith.PeanoNat Nat eqb def
+R36849:36851 cure_invariants <> bNL def
+R36853:36853 cure_invariants <> b:149 var
+R36901:36908 cure_invariants <> lines_go def
+R36910:36914 Corelib.Init.Datatypes <> false constr
+R36920:36923 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R36917:36919 cure_invariants <> cur:148 var
+R36924:36924 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R36926:36926 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R36925:36925 cure_invariants <> b:149 var
+R36929:36929 cure_invariants <> t:150 var
+R36868:36871 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R36865:36867 cure_invariants <> cur:148 var
+R36872:36879 cure_invariants <> lines_go def
+R36881:36884 Corelib.Init.Datatypes <> true constr
+R36886:36887 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R36889:36889 cure_invariants <> t:150 var
+R36995:37008 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37113:37113 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R36971:36978 cure_invariants <> lines_go def
+R36989:36992 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R37012:37018 Stdlib.Arith.PeanoNat Nat eqb def
+R37020:37022 cure_invariants <> bNL def
+R37084:37091 cure_invariants <> lines_go def
+R37093:37097 Corelib.Init.Datatypes <> false constr
+R37103:37106 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R37107:37107 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R37109:37109 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R37045:37048 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R37049:37056 cure_invariants <> lines_go def
+R37058:37061 Corelib.Init.Datatypes <> true constr
+R37063:37064 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R37283:37304 cure_invariants <> c22_lines_go_cons_fold thm
+prf 37539:37559 <> c22_lines_go_app_nonl
+binder 37572:37572 <> x:151
+binder 37574:37574 <> t:152
+R37593:37596 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R37585:37587 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37577:37582 cure_invariants <> isnilb def
+R37584:37584 cure_invariants <> x:151 var
+R37588:37592 Corelib.Init.Datatypes <> false constr
+R37614:37621 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R37606:37608 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37597:37603 cure_invariants <> ends_nl def
+R37605:37605 cure_invariants <> x:151 var
+R37609:37613 Corelib.Init.Datatypes <> false constr
+R37640:37643 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R37632:37634 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37622:37625 cure_invariants <> memb def
+R37627:37629 cure_invariants <> bNL def
+R37631:37631 cure_invariants <> t:152 var
+R37635:37639 Corelib.Init.Datatypes <> false constr
+R37660:37667 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R37652:37654 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37644:37649 cure_invariants <> isnilb def
+R37651:37651 cure_invariants <> t:152 var
+R37655:37659 Corelib.Init.Datatypes <> false constr
+binder 37675:37676 <> fr:153
+binder 37678:37680 <> cur:154
+R37713:37721 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R37689:37696 cure_invariants <> lines_go def
+R37698:37699 cure_invariants <> fr:153 var
+R37701:37703 cure_invariants <> cur:154 var
+R37707:37710 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R37706:37706 cure_invariants <> x:151 var
+R37711:37711 cure_invariants <> t:152 var
+R37747:37750 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R37722:37726 cure_invariants <> initl def
+R37729:37736 cure_invariants <> lines_go def
+R37738:37739 cure_invariants <> fr:153 var
+R37741:37743 cure_invariants <> cur:154 var
+R37745:37745 cure_invariants <> x:151 var
+R37751:37751 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R37782:37782 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R37777:37780 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R37752:37756 cure_invariants <> lastl def
+R37759:37766 cure_invariants <> lines_go def
+R37768:37769 cure_invariants <> fr:153 var
+R37771:37773 cure_invariants <> cur:154 var
+R37775:37775 cure_invariants <> x:151 var
+R37781:37781 cure_invariants <> t:152 var
+R37950:37952 Corelib.Init.Datatypes <> app def
+R37971:37992 cure_invariants <> c22_lines_go_cons_fold thm
+R38022:38043 cure_invariants <> c22_lines_go_cons_fold thm
+R38054:38055 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R38072:38078 cure_invariants <> ends_nl def
+R38081:38085 cure_invariants <> lastb def
+R38088:38095 cure_invariants <> lastb_go def
+R38121:38127 Stdlib.Arith.PeanoNat Nat eqb def
+R38129:38131 cure_invariants <> bNL def
+R38187:38211 cure_invariants <> c22_lines_go_single_chunk thm
+R38223:38227 Corelib.Init.Datatypes <> false constr
+R38233:38236 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38237:38237 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38239:38239 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38325:38325 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R38472:38489 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R38329:38335 Stdlib.Arith.PeanoNat Nat eqb def
+R38337:38339 cure_invariants <> bNL def
+R38426:38433 cure_invariants <> lines_go def
+R38435:38439 Corelib.Init.Datatypes <> false constr
+R38445:38448 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38449:38449 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38451:38451 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38455:38455 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38465:38469 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38458:38461 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38366:38369 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38370:38377 cure_invariants <> lines_go def
+R38379:38382 Corelib.Init.Datatypes <> true constr
+R38384:38385 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R38388:38388 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38398:38402 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38391:38394 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38650:38667 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38490:38494 cure_invariants <> initl def
+R38516:38522 Stdlib.Arith.PeanoNat Nat eqb def
+R38524:38526 cure_invariants <> bNL def
+R38610:38617 cure_invariants <> lines_go def
+R38619:38623 Corelib.Init.Datatypes <> false constr
+R38629:38632 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38633:38633 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38635:38635 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38641:38644 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38555:38558 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38559:38566 cure_invariants <> lines_go def
+R38568:38571 Corelib.Init.Datatypes <> true constr
+R38573:38574 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R38579:38582 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38668:38668 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38834:38834 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38829:38832 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38669:38673 cure_invariants <> lastl def
+R38695:38701 Stdlib.Arith.PeanoNat Nat eqb def
+R38703:38705 cure_invariants <> bNL def
+R38789:38796 cure_invariants <> lines_go def
+R38798:38802 Corelib.Init.Datatypes <> false constr
+R38808:38811 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R38812:38812 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38814:38814 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R38820:38823 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38734:38737 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38738:38745 cure_invariants <> lines_go def
+R38747:38750 Corelib.Init.Datatypes <> true constr
+R38752:38753 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R38758:38761 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38851:38857 cure_invariants <> ends_nl def
+R38860:38864 cure_invariants <> lastb def
+R38867:38874 cure_invariants <> lastb_go def
+R38917:38919 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R38898:38904 cure_invariants <> ends_nl def
+R38909:38912 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R38920:38924 Corelib.Init.Datatypes <> false constr
+R38951:38957 Stdlib.Arith.PeanoNat Nat eqb def
+R38959:38961 cure_invariants <> bNL def
+R38996:39002 Corelib.Init.Logic <> eq_refl constr
+R39016:39019 Corelib.Init.Datatypes <> true constr
+R39021:39022 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R39084:39086 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R39047:39052 cure_invariants <> isnilb def
+R39055:39062 cure_invariants <> lines_go def
+R39064:39067 Corelib.Init.Datatypes <> true constr
+R39069:39070 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R39075:39078 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R39087:39091 Corelib.Init.Datatypes <> false constr
+R39114:39132 cure_invariants <> c22_lines_go_nonnil thm
+R39166:39186 cure_invariants <> c22_lastl_cons_nonnil thm
+R39193:39200 cure_invariants <> lines_go def
+R39202:39205 Corelib.Init.Datatypes <> true constr
+R39207:39208 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R39213:39216 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R39245:39265 cure_invariants <> c22_initl_cons_nonnil thm
+R39272:39279 cure_invariants <> lines_go def
+R39281:39284 Corelib.Init.Datatypes <> true constr
+R39286:39287 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R39292:39295 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R39350:39356 Corelib.Init.Logic <> eq_refl constr
+R39370:39374 Corelib.Init.Datatypes <> false constr
+R39380:39383 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R39384:39384 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R39386:39386 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R39788:39808 cure_invariants <> c22_lines_go_app_nonl thm
+prf 39893:39916 <> c22_lines_of_app_ends_nl
+binder 39929:39929 <> f:155
+binder 39931:39931 <> t:156
+R39950:39957 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R39943:39945 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R39934:39940 cure_invariants <> ends_nl def
+R39942:39942 cure_invariants <> f:155 var
+R39946:39949 Corelib.Init.Datatypes <> true constr
+R39975:39977 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R39958:39965 cure_invariants <> lines_of def
+R39969:39972 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R39968:39968 cure_invariants <> f:155 var
+R39973:39973 cure_invariants <> t:156 var
+R39988:39991 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R39978:39985 cure_invariants <> lines_of def
+R39987:39987 cure_invariants <> f:155 var
+R39992:39999 cure_invariants <> lines_of def
+R40001:40001 cure_invariants <> t:156 var
+R40034:40057 cure_invariants <> c22_lines_go_app_ends_nl thm
+R40065:40068 Corelib.Init.Datatypes <> true constr
+R40070:40071 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R40301:40324 cure_invariants <> c22_lines_of_app_ends_nl thm
+prf 40385:40402 <> c22_ends_nl_single
+binder 40413:40413 <> b:157
+R40427:40429 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R40416:40422 cure_invariants <> ends_nl def
+R40424:40424 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40426:40426 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40425:40425 cure_invariants <> b:157 var
+R40430:40436 Stdlib.Arith.PeanoNat Nat eqb def
+R40438:40440 cure_invariants <> bNL def
+R40442:40442 cure_invariants <> b:157 var
+R40626:40643 cure_invariants <> c22_ends_nl_single thm
+prf 40653:40670 <> c22_lines_go_empty
+R40693:40695 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R40674:40681 cure_invariants <> lines_go def
+R40683:40686 Corelib.Init.Datatypes <> true constr
+R40688:40689 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R40691:40692 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R40696:40697 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R40871:40888 cure_invariants <> c22_lines_go_empty thm
+prf 40898:40923 <> c22_lines_go_single_nl_acc
+binder 40934:40935 <> fr:158
+binder 40937:40939 <> cur:159
+R40963:40965 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R40942:40949 cure_invariants <> lines_go def
+R40951:40952 cure_invariants <> fr:158 var
+R40954:40956 cure_invariants <> cur:159 var
+R40958:40958 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40962:40962 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40959:40961 cure_invariants <> bNL def
+R40966:40966 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40970:40970 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R40967:40969 cure_invariants <> cur:159 var
+R41007:41007 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R41118:41121 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R41011:41017 Stdlib.Arith.PeanoNat Nat eqb def
+R41019:41021 cure_invariants <> bNL def
+R41023:41025 cure_invariants <> bNL def
+R41086:41093 cure_invariants <> lines_go def
+R41095:41099 Corelib.Init.Datatypes <> false constr
+R41105:41108 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R41109:41109 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R41113:41113 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R41110:41112 cure_invariants <> bNL def
+R41116:41117 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R41046:41049 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R41050:41057 cure_invariants <> lines_go def
+R41059:41062 Corelib.Init.Datatypes <> true constr
+R41064:41065 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R41067:41068 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R41122:41122 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R41126:41126 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R41140:41151 Stdlib.Arith.PeanoNat Nat eqb_refl thm
+R41392:41417 cure_invariants <> c22_lines_go_single_nl_acc thm
+prf 41486:41506 <> c22_ends_nl_cons_cons
+R41527:41529 Corelib.Init.Datatypes <> nat ind
+binder 41520:41520 <> b:160
+binder 41522:41523 <> b':161
+R41539:41542 Corelib.Init.Datatypes <> list ind
+R41544:41546 Corelib.Init.Datatypes <> nat ind
+binder 41533:41535 <> f'':162
+R41578:41580 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R41554:41560 cure_invariants <> ends_nl def
+R41564:41567 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R41563:41563 cure_invariants <> b:160 var
+R41570:41573 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R41568:41569 cure_invariants <> b':161 var
+R41574:41576 cure_invariants <> f'':162 var
+R41581:41587 cure_invariants <> ends_nl def
+R41592:41595 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R41590:41591 cure_invariants <> b':161 var
+R41596:41598 cure_invariants <> f'':162 var
+R41790:41810 cure_invariants <> c22_ends_nl_cons_cons thm
+prf 41970:41995 <> c22_lines_go_app_single_nl
+binder 42008:42008 <> f:163
+R42027:42034 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R42019:42021 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R42011:42016 cure_invariants <> isnilb def
+R42018:42018 cure_invariants <> f:163 var
+R42022:42026 Corelib.Init.Datatypes <> false constr
+binder 42042:42043 <> fr:164
+binder 42045:42047 <> cur:165
+R42084:42092 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R42056:42063 cure_invariants <> lines_go def
+R42065:42066 cure_invariants <> fr:164 var
+R42068:42070 cure_invariants <> cur:165 var
+R42074:42077 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R42073:42073 cure_invariants <> f:163 var
+R42078:42078 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42082:42082 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42079:42081 cure_invariants <> bNL def
+R42110:42114 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R42145:42145 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R42093:42100 cure_invariants <> lines_go def
+R42102:42103 cure_invariants <> fr:164 var
+R42105:42107 cure_invariants <> cur:165 var
+R42109:42109 cure_invariants <> f:163 var
+R42118:42124 cure_invariants <> ends_nl def
+R42126:42126 cure_invariants <> f:163 var
+R42143:42144 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R42133:42133 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42136:42136 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42134:42135 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R42331:42333 Corelib.Init.Datatypes <> app def
+R42352:42373 cure_invariants <> c22_lines_go_cons_fold thm
+R42384:42384 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42388:42388 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42385:42387 cure_invariants <> bNL def
+R42407:42428 cure_invariants <> c22_lines_go_cons_fold thm
+R42439:42440 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R42459:42476 cure_invariants <> c22_ends_nl_single thm
+R42498:42504 Stdlib.Arith.PeanoNat Nat eqb def
+R42506:42508 cure_invariants <> bNL def
+R42538:42563 cure_invariants <> c22_lines_go_single_nl_acc thm
+R42565:42568 Corelib.Init.Datatypes <> true constr
+R42570:42571 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R42592:42609 cure_invariants <> c22_lines_go_empty thm
+R42626:42628 Corelib.Init.Datatypes <> app def
+R42662:42687 cure_invariants <> c22_lines_go_single_nl_acc thm
+R42689:42693 Corelib.Init.Datatypes <> false constr
+R42699:42702 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R42703:42703 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42705:42705 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R42723:42730 cure_invariants <> lines_go def
+R42732:42734 Corelib.Init.Datatypes <> app def
+R42903:42905 Corelib.Init.Datatypes <> app def
+R42924:42945 cure_invariants <> c22_lines_go_cons_fold thm
+R42959:42962 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R42985:43005 cure_invariants <> c22_ends_nl_cons_cons thm
+R43034:43040 Stdlib.Arith.PeanoNat Nat eqb def
+R43042:43044 cure_invariants <> bNL def
+R43080:43086 Corelib.Init.Logic <> eq_refl constr

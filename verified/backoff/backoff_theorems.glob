@@ -1,0 +1,582 @@
+DIGEST 9c8a9e0e5e4ce021c5bc3c392543a2c0
+Fbackoff_theorems
+R2492:2497 Stdlib.ZArith.ZArith <> <> lib
+R2499:2509 Stdlib.QArith.QArith_base <> <> lib
+R2511:2515 Stdlib.Strings.Ascii <> <> lib
+R2517:2522 Stdlib.Strings.String <> <> lib
+R2524:2527 Stdlib.Lists.List <> <> lib
+R2529:2532 Stdlib.Bool.Bool <> <> lib
+R2534:2536 Stdlib.micromega.Lia <> <> lib
+R2546:2558 Stdlib.Lists.List ListNotations <> mod
+R2577:2589 backoff_model <> <> lib
+prf 2884:2900 <> delays_length_all
+R2919:2919 Stdlib.QArith.QArith_base <> Q rec
+binder 2912:2915 <> base:1
+R2927:2929 Corelib.Init.Datatypes <> nat ind
+binder 2923:2923 <> n:2
+R2970:2972 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2935:2940 Stdlib.Lists.List <> length abbrev
+R2943:2961 backoff_model <> backoff_delays_from def
+R2963:2966 backoff_theorems <> base:1 var
+R2968:2968 backoff_theorems <> n:2 var
+R2973:2973 backoff_theorems <> n:2 var
+R3183:3199 backoff_theorems <> delays_length_all thm
+prf 3281:3293 <> delays_length
+R3312:3312 Stdlib.QArith.QArith_base <> Q rec
+binder 3305:3308 <> base:3
+R3320:3322 Corelib.Init.Datatypes <> nat ind
+binder 3316:3316 <> n:4
+R3338:3343 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3328:3331 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R3332:3332 backoff_theorems <> n:4 var
+R3379:3381 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3344:3349 Stdlib.Lists.List <> length abbrev
+R3352:3370 backoff_model <> backoff_delays_from def
+R3372:3375 backoff_theorems <> base:3 var
+R3377:3377 backoff_theorems <> n:4 var
+R3382:3382 backoff_theorems <> n:4 var
+R3416:3432 backoff_theorems <> delays_length_all thm
+R3511:3523 backoff_theorems <> delays_length thm
+prf 3604:3624 <> delays_default_length
+R3639:3641 Corelib.Init.Datatypes <> nat ind
+binder 3635:3635 <> n:5
+R3656:3661 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3646:3649 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R3650:3650 backoff_theorems <> n:5 var
+R3687:3689 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3662:3667 Stdlib.Lists.List <> length abbrev
+R3670:3683 backoff_model <> backoff_delays def
+R3685:3685 backoff_theorems <> n:5 var
+R3690:3690 backoff_theorems <> n:5 var
+R3722:3735 backoff_model <> backoff_delays def
+R3747:3759 backoff_theorems <> delays_length thm
+R3763:3765 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R3861:3881 backoff_theorems <> delays_default_length thm
+prf 4069:4085 <> delays_zero_empty
+R4103:4103 Stdlib.QArith.QArith_base <> Q rec
+binder 4096:4099 <> base:6
+R4134:4136 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4108:4126 backoff_model <> backoff_delays_from def
+R4128:4131 backoff_theorems <> base:6 var
+R4137:4138 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R4250:4266 backoff_theorems <> delays_zero_empty thm
+prf 4516:4530 <> delays_positive
+R4549:4549 Stdlib.QArith.QArith_base <> Q rec
+binder 4542:4545 <> base:7
+R4557:4559 Corelib.Init.Datatypes <> nat ind
+binder 4553:4553 <> n:8
+R4575:4580 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4565:4567 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R4568:4571 backoff_theorems <> base:7 var
+R4592:4592 Stdlib.QArith.QArith_base <> Q rec
+binder 4588:4588 <> q:9
+R4628:4631 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4595:4596 Stdlib.Lists.List <> In def
+R4601:4619 backoff_model <> backoff_delays_from def
+R4621:4624 backoff_theorems <> base:7 var
+R4626:4626 backoff_theorems <> n:8 var
+R4598:4598 backoff_theorems <> q:9 var
+R4634:4636 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R4637:4637 backoff_theorems <> q:9 var
+R4868:4871 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R4877:4877 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R4873:4875 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R4898:4914 Stdlib.QArith.QArith_base <> Qmult_lt_0_compat thm
+R5061:5075 backoff_theorems <> delays_positive thm
+prf 5214:5236 <> delays_default_positive
+R5252:5254 Corelib.Init.Datatypes <> nat ind
+binder 5248:5248 <> n:10
+R5262:5262 Stdlib.QArith.QArith_base <> Q rec
+binder 5258:5258 <> q:11
+R5291:5294 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5268:5269 Stdlib.Lists.List <> In def
+R5274:5287 backoff_model <> backoff_delays def
+R5289:5289 backoff_theorems <> n:10 var
+R5271:5271 backoff_theorems <> q:11 var
+R5297:5299 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<'_x not
+R5300:5300 backoff_theorems <> q:11 var
+R5338:5351 backoff_model <> backoff_delays def
+R5363:5377 backoff_theorems <> delays_positive thm
+R5381:5383 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R5501:5523 backoff_theorems <> delays_default_positive thm
+def 5966:5974 <> cap_shape
+R5981:5981 Corelib.Numbers.BinNums <> Z ind
+binder 5977:5977 <> z:12
+R5986:5991 Corelib.Init.Datatypes <> option ind
+R5993:5995 Corelib.Init.Datatypes <> nat ind
+R6005:6009 Stdlib.ZArith.BinInt Z ltb def
+R6011:6011 backoff_theorems <> z:12 var
+R6030:6033 Corelib.Init.Datatypes <> Some constr
+R6036:6043 Stdlib.ZArith.BinInt Z to_nat def
+R6045:6045 backoff_theorems <> z:12 var
+R6020:6023 Corelib.Init.Datatypes <> None constr
+prf 6146:6161 <> negative_invalid
+R6176:6176 Corelib.Numbers.BinNums <> Z ind
+binder 6172:6172 <> z:13
+R6188:6191 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6181:6183 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<'_x not
+R6180:6180 backoff_theorems <> z:13 var
+R6203:6205 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6192:6200 backoff_theorems <> cap_shape def
+R6202:6202 backoff_theorems <> z:13 var
+R6206:6209 Corelib.Init.Datatypes <> None constr
+R6241:6249 backoff_theorems <> cap_shape def
+R6263:6267 Corelib.Init.Logic <> proj2 thm
+R6270:6277 Stdlib.ZArith.BinInt Z ltb_lt thm
+R6378:6393 backoff_theorems <> negative_invalid thm
+prf 6532:6550 <> cap_invalid_exactly
+R6565:6565 Corelib.Numbers.BinNums <> Z ind
+binder 6561:6561 <> z:14
+R6588:6592 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R6581:6583 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6570:6578 backoff_theorems <> cap_shape def
+R6580:6580 backoff_theorems <> z:14 var
+R6584:6587 Corelib.Init.Datatypes <> None constr
+R6595:6597 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<'_x not
+R6594:6594 backoff_theorems <> z:14 var
+R6630:6638 backoff_theorems <> cap_shape def
+R6672:6681 Stdlib.ZArith.BinInt Z ltb_spec thm
+R6772:6776 Corelib.Init.Logic <> proj2 thm
+R6779:6786 Stdlib.ZArith.BinInt Z ltb_lt thm
+R6888:6906 backoff_theorems <> cap_invalid_exactly thm
+prf 6977:6991 <> cap_valid_shape
+R7006:7006 Corelib.Numbers.BinNums <> Z ind
+binder 7002:7002 <> z:15
+R7019:7024 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7011:7014 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R7015:7015 backoff_theorems <> z:15 var
+R7036:7038 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7025:7033 backoff_theorems <> cap_shape def
+R7035:7035 backoff_theorems <> z:15 var
+R7039:7042 Corelib.Init.Datatypes <> Some constr
+R7045:7052 Stdlib.ZArith.BinInt Z to_nat def
+R7054:7054 backoff_theorems <> z:15 var
+R7087:7095 backoff_theorems <> cap_shape def
+R7109:7113 Corelib.Init.Logic <> proj2 thm
+R7116:7123 Stdlib.ZArith.BinInt Z ltb_ge thm
+R7224:7238 backoff_theorems <> cap_valid_shape thm
+prf 7363:7375 <> cap_roundtrip
+R7390:7392 Corelib.Init.Datatypes <> nat ind
+binder 7386:7386 <> n:16
+R7417:7419 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7395:7403 backoff_theorems <> cap_shape def
+R7406:7413 Stdlib.ZArith.BinInt Z of_nat def
+R7415:7415 backoff_theorems <> n:16 var
+R7420:7423 Corelib.Init.Datatypes <> Some constr
+R7425:7425 backoff_theorems <> n:16 var
+R7454:7462 backoff_theorems <> cap_shape def
+R7476:7480 Corelib.Init.Logic <> proj2 thm
+R7509:7523 Stdlib.ZArith.Znat Nat2Z is_nonneg thm
+R7483:7490 Stdlib.ZArith.BinInt Z ltb_ge thm
+R7493:7500 Stdlib.ZArith.BinInt Z of_nat def
+R7540:7547 Stdlib.ZArith.Znat Nat2Z id thm
+R7639:7651 backoff_theorems <> cap_roundtrip thm
+def 7801:7808 <> is_digit
+R7816:7820 Stdlib.Strings.Ascii <> ascii ind
+binder 7811:7812 <> ch:17
+R7825:7828 Corelib.Init.Datatypes <> bool ind
+R7841:7849 backoff_model <> digit_val def
+R7851:7852 backoff_theorems <> ch:17 var
+R7859:7862 Corelib.Init.Datatypes <> Some constr
+R7869:7872 Corelib.Init.Datatypes <> true constr
+R7876:7879 Corelib.Init.Datatypes <> None constr
+R7884:7888 Corelib.Init.Datatypes <> false constr
+def 8004:8013 <> all_digits
+R8020:8025 Stdlib.Strings.String <> string ind
+binder 8016:8016 <> s:18
+R8030:8033 Corelib.Init.Datatypes <> bool ind
+R8046:8046 backoff_theorems <> s:18 var
+R8057:8067 Stdlib.Strings.String <> EmptyString constr
+R8072:8075 Corelib.Init.Datatypes <> true constr
+R8081:8086 Stdlib.Strings.String <> String constr
+R8110:8113 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R8099:8106 backoff_theorems <> is_digit def
+R8114:8123 backoff_theorems <> all_digits:19 def
+prf 8144:8157 <> digit_val_spec
+R8173:8177 Stdlib.Strings.Ascii <> ascii ind
+binder 8168:8169 <> ch:21
+R8200:8203 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8193:8195 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8182:8189 backoff_theorems <> is_digit def
+R8191:8192 backoff_theorems <> ch:21 var
+R8196:8199 Corelib.Init.Datatypes <> true constr
+R8204:8210 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R8216:8217 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R8215:8215 Corelib.Numbers.BinNums <> Z ind
+binder 8211:8211 <> d:22
+R8230:8232 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8218:8226 backoff_model <> digit_val def
+R8228:8229 backoff_theorems <> ch:21 var
+R8233:8236 Corelib.Init.Datatypes <> Some constr
+R8238:8238 backoff_theorems <> d:22 var
+R8270:8277 backoff_theorems <> is_digit def
+R8297:8305 backoff_model <> digit_val def
+R8461:8474 backoff_theorems <> digit_val_spec thm
+prf 8558:8573 <> digit_range_core
+R8591:8591 Corelib.Numbers.BinNums <> Z ind
+binder 8585:8585 <> n:23
+binder 8587:8587 <> d:24
+R8672:8677 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8597:8597 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8662:8665 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8601:8604 Corelib.Init.Datatypes <> andb def
+R8620:8624 Stdlib.ZArith.BinInt Z leb def
+R8626:8626 backoff_theorems <> n:23 var
+R8607:8611 Stdlib.ZArith.BinInt Z leb def
+R8616:8616 backoff_theorems <> n:23 var
+R8658:8661 Corelib.Init.Datatypes <> None constr
+R8637:8640 Corelib.Init.Datatypes <> Some constr
+R8644:8646 Stdlib.ZArith.BinInt <> ::Z_scope:x_'-'_x not
+R8643:8643 backoff_theorems <> n:23 var
+R8666:8669 Corelib.Init.Datatypes <> Some constr
+R8671:8671 backoff_theorems <> d:24 var
+R8680:8683 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R8685:8688 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R8684:8684 backoff_theorems <> d:24 var
+R8730:8733 Corelib.Init.Datatypes <> andb def
+R8749:8753 Stdlib.ZArith.BinInt Z leb def
+R8736:8740 Stdlib.ZArith.BinInt Z leb def
+R8782:8794 Stdlib.Bool.Bool <> andb_true_iff thm
+R8841:8848 Stdlib.ZArith.BinInt Z leb_le thm
+R8863:8870 Stdlib.ZArith.BinInt Z leb_le thm
+R9034:9049 backoff_theorems <> digit_range_core thm
+prf 9059:9073 <> digit_val_range
+R9090:9094 Stdlib.Strings.Ascii <> ascii ind
+binder 9085:9086 <> ch:25
+R9102:9102 Corelib.Numbers.BinNums <> Z ind
+binder 9098:9098 <> d:26
+R9129:9132 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9120:9122 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9108:9116 backoff_model <> digit_val def
+R9118:9119 backoff_theorems <> ch:25 var
+R9123:9126 Corelib.Init.Datatypes <> Some constr
+R9128:9128 backoff_theorems <> d:26 var
+R9135:9138 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R9140:9143 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R9139:9139 backoff_theorems <> d:26 var
+R9182:9190 backoff_model <> digit_val def
+R9219:9234 backoff_theorems <> digit_range_core thm
+R9237:9244 Stdlib.ZArith.BinInt Z of_nat def
+R9247:9264 Stdlib.Strings.Ascii <> nat_of_ascii def
+R9361:9375 backoff_theorems <> digit_val_range thm
+prf 9385:9399 <> all_digits_head
+R9416:9420 Stdlib.Strings.Ascii <> ascii ind
+binder 9411:9412 <> ch:27
+R9431:9436 Stdlib.Strings.String <> string ind
+binder 9424:9427 <> rest:28
+R9476:9479 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9469:9471 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9442:9451 backoff_theorems <> all_digits def
+R9454:9459 Stdlib.Strings.String <> String constr
+R9461:9462 backoff_theorems <> ch:27 var
+R9464:9467 backoff_theorems <> rest:28 var
+R9472:9475 Corelib.Init.Datatypes <> true constr
+R9498:9501 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9491:9493 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9480:9487 backoff_theorems <> is_digit def
+R9489:9490 backoff_theorems <> ch:27 var
+R9494:9497 Corelib.Init.Datatypes <> true constr
+R9517:9519 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9502:9511 backoff_theorems <> all_digits def
+R9513:9516 backoff_theorems <> rest:28 var
+R9520:9523 Corelib.Init.Datatypes <> true constr
+R9571:9583 Stdlib.Bool.Bool <> andb_true_iff thm
+R9671:9685 backoff_theorems <> all_digits_head thm
+prf 9790:9807 <> parse_digits_total
+R9823:9828 Stdlib.Strings.String <> string ind
+binder 9819:9819 <> s:29
+R9838:9838 Corelib.Numbers.BinNums <> Z ind
+binder 9832:9834 <> acc:30
+R9863:9866 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9856:9858 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9844:9853 backoff_theorems <> all_digits def
+R9855:9855 backoff_theorems <> s:29 var
+R9859:9862 Corelib.Init.Datatypes <> true constr
+R9867:9873 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9879:9880 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9878:9878 Corelib.Numbers.BinNums <> Z ind
+binder 9874:9874 <> z:31
+R9899:9901 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9881:9892 backoff_model <> parse_digits def
+R9894:9894 backoff_theorems <> s:29 var
+R9896:9898 backoff_theorems <> acc:30 var
+R9902:9905 Corelib.Init.Datatypes <> Some constr
+R9907:9907 backoff_theorems <> z:31 var
+R10003:10017 backoff_theorems <> all_digits_head thm
+R10062:10075 backoff_theorems <> digit_val_spec thm
+R10231:10248 backoff_theorems <> parse_digits_total thm
+prf 10458:10474 <> parse_digits_mono
+R10490:10495 Stdlib.Strings.String <> string ind
+binder 10486:10486 <> s:32
+R10507:10507 Corelib.Numbers.BinNums <> Z ind
+binder 10499:10501 <> acc:33
+binder 10503:10503 <> z:34
+R10525:10528 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10515:10518 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R10519:10521 backoff_theorems <> acc:33 var
+R10556:10559 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10547:10549 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10529:10540 backoff_model <> parse_digits def
+R10542:10542 backoff_theorems <> s:32 var
+R10544:10546 backoff_theorems <> acc:33 var
+R10550:10553 Corelib.Init.Datatypes <> Some constr
+R10555:10555 backoff_theorems <> z:34 var
+R10564:10567 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R10561:10563 backoff_theorems <> acc:33 var
+R10568:10568 backoff_theorems <> z:34 var
+R10694:10702 Stdlib.ZArith.BinInt Z le_refl thm
+R10738:10746 backoff_model <> digit_val def
+R10855:10858 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R10851:10853 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R10846:10848 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R10891:10893 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R10886:10888 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R10921:10935 backoff_theorems <> digit_val_range thm
+R11001:11015 backoff_theorems <> digit_val_range thm
+R11121:11137 backoff_theorems <> parse_digits_mono thm
+prf 11231:11244 <> is_digit_false
+R11260:11264 Stdlib.Strings.Ascii <> ascii ind
+binder 11255:11256 <> ch:35
+R11288:11291 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11280:11282 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11269:11276 backoff_theorems <> is_digit def
+R11278:11279 backoff_theorems <> ch:35 var
+R11283:11287 Corelib.Init.Datatypes <> false constr
+R11304:11306 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11292:11300 backoff_model <> digit_val def
+R11302:11303 backoff_theorems <> ch:35 var
+R11307:11310 Corelib.Init.Datatypes <> None constr
+R11342:11349 backoff_theorems <> is_digit def
+R11369:11377 backoff_model <> digit_val def
+R11516:11529 backoff_theorems <> is_digit_false thm
+prf 11608:11626 <> parse_digits_reject
+R11642:11647 Stdlib.Strings.String <> string ind
+binder 11638:11638 <> s:36
+R11657:11657 Corelib.Numbers.BinNums <> Z ind
+binder 11651:11653 <> acc:37
+R11683:11686 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11675:11677 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11663:11672 backoff_theorems <> all_digits def
+R11674:11674 backoff_theorems <> s:36 var
+R11678:11682 Corelib.Init.Datatypes <> false constr
+R11705:11707 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11687:11698 backoff_model <> parse_digits def
+R11700:11700 backoff_theorems <> s:36 var
+R11702:11704 backoff_theorems <> acc:37 var
+R11708:11711 Corelib.Init.Datatypes <> None constr
+R11820:11833 Stdlib.Bool.Bool <> andb_false_iff thm
+R11855:11862 backoff_theorems <> is_digit def
+R11943:11956 backoff_theorems <> digit_val_spec thm
+R12048:12061 backoff_theorems <> is_digit_false thm
+R12186:12204 backoff_theorems <> parse_digits_reject thm
+prf 12452:12463 <> parse_nonneg
+R12479:12484 Corelib.Init.Datatypes <> option ind
+R12486:12491 Stdlib.Strings.String <> string ind
+binder 12475:12475 <> v:38
+R12499:12499 Stdlib.QArith.QArith_base <> Q rec
+binder 12495:12495 <> q:39
+R12533:12536 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12524:12526 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12505:12521 backoff_model <> parse_retry_after def
+R12523:12523 backoff_theorems <> v:38 var
+R12527:12530 Corelib.Init.Datatypes <> Some constr
+R12532:12532 backoff_theorems <> q:39 var
+R12539:12542 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x not
+R12543:12543 backoff_theorems <> q:39 var
+R12693:12701 backoff_model <> digit_val def
+R12799:12810 backoff_model <> parse_digits def
+R12947:12963 backoff_theorems <> parse_digits_mono thm
+R13003:13017 backoff_theorems <> digit_val_range thm
+R13057:13059 Stdlib.QArith.QArith_base <> Qle def
+R13075:13083 Stdlib.ZArith.BinInt Z mul_1_r thm
+R13095:13098 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R13128:13142 backoff_theorems <> digit_val_range thm
+R13279:13290 backoff_theorems <> parse_nonneg thm
+prf 13443:13454 <> parse_accept
+R13470:13475 Stdlib.Strings.String <> string ind
+binder 13466:13466 <> s:40
+R13497:13500 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13482:13485 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R13481:13481 backoff_theorems <> s:40 var
+R13486:13496 Stdlib.Strings.String <> EmptyString constr
+R13520:13525 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13513:13515 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13501:13510 backoff_theorems <> all_digits def
+R13512:13512 backoff_theorems <> s:40 var
+R13516:13519 Corelib.Init.Datatypes <> true constr
+R13526:13532 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R13538:13539 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R13537:13537 Corelib.Numbers.BinNums <> Z ind
+binder 13533:13533 <> z:41
+R13566:13568 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13540:13556 backoff_model <> parse_retry_after def
+R13559:13562 Corelib.Init.Datatypes <> Some constr
+R13564:13564 backoff_theorems <> s:40 var
+R13569:13572 Corelib.Init.Datatypes <> Some constr
+R13577:13579 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R13576:13576 backoff_theorems <> z:41 var
+R13689:13703 backoff_theorems <> all_digits_head thm
+R13754:13767 backoff_theorems <> digit_val_spec thm
+R13845:13862 backoff_theorems <> parse_digits_total thm
+R14004:14015 backoff_theorems <> parse_accept thm
+prf 14167:14187 <> parse_reject_nondigit
+R14204:14208 Stdlib.Strings.Ascii <> ascii ind
+binder 14199:14200 <> ch:42
+R14219:14224 Stdlib.Strings.String <> string ind
+binder 14212:14215 <> rest:43
+R14249:14252 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14242:14244 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14230:14238 backoff_model <> digit_val def
+R14240:14241 backoff_theorems <> ch:42 var
+R14245:14248 Corelib.Init.Datatypes <> None constr
+R14294:14296 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14253:14269 backoff_model <> parse_retry_after def
+R14272:14275 Corelib.Init.Datatypes <> Some constr
+R14278:14283 Stdlib.Strings.String <> String constr
+R14285:14286 backoff_theorems <> ch:42 var
+R14288:14291 backoff_theorems <> rest:43 var
+R14297:14300 Corelib.Init.Datatypes <> None constr
+R14441:14461 backoff_theorems <> parse_reject_nondigit thm
+prf 14725:14741 <> parse_reject_form
+R14756:14761 Stdlib.Strings.String <> string ind
+binder 14752:14752 <> s:44
+R14786:14789 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14778:14780 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14766:14775 backoff_theorems <> all_digits def
+R14777:14777 backoff_theorems <> s:44 var
+R14781:14785 Corelib.Init.Datatypes <> false constr
+R14816:14818 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14790:14806 backoff_model <> parse_retry_after def
+R14809:14812 Corelib.Init.Datatypes <> Some constr
+R14814:14814 backoff_theorems <> s:44 var
+R14819:14822 Corelib.Init.Datatypes <> None constr
+R14925:14938 Stdlib.Bool.Bool <> andb_false_iff thm
+R14960:14967 backoff_theorems <> is_digit def
+R15048:15061 backoff_theorems <> digit_val_spec thm
+R15139:15157 backoff_theorems <> parse_digits_reject thm
+R15195:15208 backoff_theorems <> is_digit_false thm
+R15333:15349 backoff_theorems <> parse_reject_form thm
+prf 15504:15523 <> parse_value_classify
+R15539:15544 Corelib.Init.Datatypes <> option ind
+R15546:15551 Stdlib.Strings.String <> string ind
+binder 15535:15535 <> v:45
+R15559:15559 Stdlib.QArith.QArith_base <> Q rec
+binder 15555:15555 <> q:46
+R15593:15596 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15584:15586 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15565:15581 backoff_model <> parse_retry_after def
+R15583:15583 backoff_theorems <> v:45 var
+R15587:15590 Corelib.Init.Datatypes <> Some constr
+R15592:15592 backoff_theorems <> q:46 var
+R15597:15603 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R15609:15610 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R15608:15608 Corelib.Numbers.BinNums <> Z ind
+binder 15604:15604 <> z:47
+R15612:15614 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15611:15611 backoff_theorems <> q:46 var
+R15617:15619 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R15616:15616 backoff_theorems <> z:47 var
+R15770:15778 backoff_model <> digit_val def
+R15876:15887 backoff_model <> parse_digits def
+R16139:16158 backoff_theorems <> parse_value_classify thm
+prf 16299:16318 <> parse_classify_total
+R16333:16338 Corelib.Init.Datatypes <> option ind
+R16340:16345 Stdlib.Strings.String <> string ind
+binder 16329:16329 <> v:48
+R16376:16382 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R16435:16435 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R16369:16371 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16350:16366 backoff_model <> parse_retry_after def
+R16368:16368 backoff_theorems <> v:48 var
+R16372:16375 Corelib.Init.Datatypes <> None constr
+R16383:16389 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R16395:16396 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R16394:16394 Corelib.Numbers.BinNums <> Z ind
+binder 16390:16390 <> z:49
+R16416:16418 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16397:16413 backoff_model <> parse_retry_after def
+R16415:16415 backoff_theorems <> v:48 var
+R16419:16422 Corelib.Init.Datatypes <> Some constr
+R16427:16429 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R16426:16426 backoff_theorems <> z:49 var
+R16564:16572 backoff_model <> digit_val def
+R16606:16617 backoff_model <> parse_digits def
+R16855:16874 backoff_theorems <> parse_classify_total thm
+prf 17073:17093 <> is_retry_int_classify
+R17108:17108 Corelib.Numbers.BinNums <> Z ind
+binder 17104:17104 <> z:50
+R17137:17144 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R17196:17196 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R17130:17132 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17113:17127 backoff_model <> is_retry_status def
+R17129:17129 backoff_theorems <> z:50 var
+R17133:17136 Corelib.Init.Datatypes <> true constr
+R17156:17159 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R17147:17149 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17146:17146 backoff_theorems <> z:50 var
+R17171:17175 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R17195:17195 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R17162:17164 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17161:17161 backoff_theorems <> z:50 var
+R17180:17183 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R17185:17188 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R17184:17184 backoff_theorems <> z:50 var
+R17225:17239 backoff_model <> is_retry_status def
+R17253:17264 Stdlib.Bool.Bool <> orb_true_iff thm
+R17268:17280 Stdlib.Bool.Bool <> andb_true_iff thm
+R17284:17291 Stdlib.ZArith.BinInt Z eqb_eq thm
+R17295:17302 Stdlib.ZArith.BinInt Z leb_le thm
+R17388:17408 backoff_theorems <> is_retry_int_classify thm
+prf 17560:17578 <> is_retry_int_reject
+R17593:17593 Corelib.Numbers.BinNums <> Z ind
+binder 17589:17589 <> z:51
+R17623:17630 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R17686:17686 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R17615:17617 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17598:17612 backoff_model <> is_retry_status def
+R17614:17614 backoff_theorems <> z:51 var
+R17618:17622 Corelib.Init.Datatypes <> false constr
+R17643:17646 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17633:17636 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R17632:17632 backoff_theorems <> z:51 var
+R17659:17663 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17685:17685 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17649:17652 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R17648:17648 backoff_theorems <> z:51 var
+R17664:17665 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R17670:17673 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R17675:17678 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R17674:17674 backoff_theorems <> z:51 var
+R17812:17814 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17795:17809 backoff_model <> is_retry_status def
+R17815:17818 Corelib.Init.Datatypes <> true constr
+R17955:17957 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17938:17952 backoff_model <> is_retry_status def
+R17958:17961 Corelib.Init.Datatypes <> true constr
+R18098:18100 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18081:18095 backoff_model <> is_retry_status def
+R18101:18104 Corelib.Init.Datatypes <> true constr
+R18123:18127 Corelib.Init.Logic <> proj2 thm
+R18130:18150 backoff_theorems <> is_retry_int_classify thm
+R18269:18283 backoff_model <> is_retry_status def
+R18326:18330 Corelib.Init.Logic <> proj1 thm
+R18333:18353 backoff_theorems <> is_retry_int_classify thm
+R18561:18579 backoff_theorems <> is_retry_int_reject thm
+prf 18690:18706 <> is_retry_complete
+R18721:18721 Corelib.Numbers.BinNums <> Z ind
+binder 18717:18717 <> z:52
+R18750:18753 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R18743:18745 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18726:18740 backoff_model <> is_retry_status def
+R18742:18742 backoff_theorems <> z:52 var
+R18746:18749 Corelib.Init.Datatypes <> true constr
+R18771:18773 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18754:18768 backoff_model <> is_retry_status def
+R18770:18770 backoff_theorems <> z:52 var
+R18774:18778 Corelib.Init.Datatypes <> false constr
+R18807:18821 backoff_model <> is_retry_status def
+R18836:18840 Stdlib.ZArith.BinInt Z eqb def
+R18860:18864 Stdlib.ZArith.BinInt Z eqb def
+R18888:18892 Stdlib.ZArith.BinInt Z leb def
+R18912:18916 Stdlib.ZArith.BinInt Z leb def
+R19019:19035 backoff_theorems <> is_retry_complete thm

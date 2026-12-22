@@ -245,10 +245,6 @@
 #                 cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest
 #   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
 #                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
-#   skill-mirror-sync  skill-canon to distribution-mirror sync (copies the in-repo skill canon (skills/) onto the distribution mirrors so every canon skill lands registry-eligible in the ZCode skill loader, which registers a skill only when SKILL.md frontmatter carries the standard description key (the measured silent-drop case: the two sticky entries shipped only descriptionZh/descriptionEn); when the key is absent it is synthesized deterministically on the MIRROR side from the descriptionEn block (descriptionZh fallback), folded to one line and truncated at a word boundary near 400 characters; the canon tree stays read-only, writes land under the mirror roots only; --verify is the read-only three-way md5 assertion form; idempotent; zero network) -> tools/skill_mirror_sync.py
-#                 cw.sh skill-mirror-sync [--verify] [--canon DIR] [--mirror DIR]... [--json OUT] | --selftest
-#   mcp-shadow-client  shadow-server MCP client, fresh spawn per call (makes the repository tool faces callable immediately after an alignment lands, without reconnecting the platform-hosted MCP session: copies tools/mcp_server.py as it sits on disk right now into a patched shadow copy, spawns it as a fresh stdio JSON-RPC 2.0 server (a fresh process loads the fresh roster), walks initialize -> tools/call, auto-releases the elicitation gate (confirm_token plus confirm_identifier set to the identifierParam value verbatim), prints one JSON result line; --selftest runs the frozen vector group in-process; exit 0 call answered (isError carried as data), 9 spawn/protocol failure; zero writes outside the shadow-copy directory; zero network faces) -> tools/mcp_shadow_client.py
-#                 cw.sh mcp-shadow-client <tool> [--args JSON] [--json-out P] [--allow-net] | --selftest
 #   help        this help (help <tool> = the tool's one-line usage hint)
 #
 # Routing contract:
@@ -275,7 +271,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() { cat <<'EOF'
-cw.sh — unified entry for the rocqwash tool suite (102 tools · bash 3.2 compatible)
+cw.sh — unified entry for the rocqwash tool suite (100 tools · bash 3.2 compatible)
 (zh transition note: this help is English-first; the full original Chinese quick reference is archived in README-cw.zh.md)
 
 Usage: bash cw.sh <tool> [args...]
@@ -512,11 +508,6 @@ Tools:
   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
 
-  skill-mirror-sync  skill-canon to distribution-mirror sync (copies the in-repo skill canon (skills/) onto the distribution mirrors so every canon skill lands registry-eligible in the ZCode skill loader, which registers a skill only when SKILL.md frontmatter carries the standard description key (the measured silent-drop case: the two sticky entries shipped only descriptionZh/descriptionEn); when the key is absent it is synthesized deterministically on the MIRROR side from the descriptionEn block (descriptionZh fallback), folded to one line and truncated at a word boundary near 400 characters; the canon tree stays read-only, writes land under the mirror roots only; --verify is the read-only three-way md5 assertion form; idempotent; zero network) -> tools/skill_mirror_sync.py
-                cw.sh skill-mirror-sync [--verify] [--canon DIR] [--mirror DIR]... [--json OUT] | --selftest
-  mcp-shadow-client  shadow-server MCP client, fresh spawn per call (makes the repository tool faces callable immediately after an alignment lands, without reconnecting the platform-hosted MCP session: copies tools/mcp_server.py as it sits on disk right now into a patched shadow copy, spawns it as a fresh stdio JSON-RPC 2.0 server (a fresh process loads the fresh roster), walks initialize -> tools/call, auto-releases the elicitation gate (confirm_token plus confirm_identifier set to the identifierParam value verbatim), prints one JSON result line; --selftest runs the frozen vector group in-process; exit 0 call answered (isError carried as data), 9 spawn/protocol failure; zero writes outside the shadow-copy directory; zero network faces) -> tools/mcp_shadow_client.py
-                cw.sh mcp-shadow-client <tool> [--args JSON] [--json-out P] [--allow-net] | --selftest
-
   help        this help (help <tool> = the tool's one-line usage hint)
 
 Exit codes: 0=pass  2=unknown-tool  9=target-script-missing  others = each tool's own convention, passed through
@@ -632,8 +623,6 @@ hint_for() {  # $1=tool
     solve-check) echo "cw.sh solve-check --report PATH [--repo DIR] [--emit-card DIR] [--json OUT] [--pr-net] | --selftest   # SOLVE entry-gate checker and draft-card minter (five checks C1 completeness / C2 command word-faces / C3 roster face names / C4 physical evidence / C5 fuzzy duplicate; --emit-card drafts the promote-inbox skeleton; network leg gated --pr-net + ROCQWASH_MCP_ALLOW_NET default deny) -> tools/solve_check.py" ;;
     change-card-gen) echo "cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest   # CHANGE card generator and VERSIONS.json refresher (anchor-to-HEAD range plus roster/census deltas, one bilingual card with BREAKING markers; measured fields only, unmeasurable input exit 9; three frozen selftest vectors; zero network) -> tools/change_card_gen.py" ;;
     repo-sync-apply) echo "cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest   # repository alignment executor (check the net-gated offset+delta measurement, apply the elicitation-gated fast-forward pull with credential gate and rollback, verify the post-restart selftest+count_guard re-check; network faces gated ROCWASH_MCP_ALLOW_NET default deny) -> tools/repo_sync_apply.py" ;;
-    skill-mirror-sync) echo "cw.sh skill-mirror-sync [--verify] [--canon DIR] [--mirror DIR]... [--json OUT] | --selftest   # skill-canon to distribution-mirror sync (registry-eligible mirror landing via the standard description key, deterministic synthesis on the mirror side, --verify read-only three-way md5 assertion, idempotent, zero network) -> tools/skill_mirror_sync.py" ;;
-    mcp-shadow-client) echo "cw.sh mcp-shadow-client <tool> [--args JSON] [--json-out P] [--allow-net] | --selftest   # shadow-server MCP client, fresh spawn per call (fresh stdio server loads the fresh roster, elicitation auto-release, one JSON result line, zero writes outside the shadow-copy directory) -> tools/mcp_shadow_client.py" ;;
     *) return 1 ;;
   esac
 }
@@ -773,9 +762,6 @@ case "${1:-}" in
   solve-check) shift; run_tool solve-check "tools/solve_check.py" "$@" ;;
   change-card-gen) shift; run_tool change-card-gen "tools/change_card_gen.py" "$@" ;;
   repo-sync-apply) shift; run_tool repo-sync-apply "tools/repo_sync_apply.py" "$@" ;;
-  skill-mirror-sync) shift; run_tool skill-mirror-sync "tools/skill_mirror_sync.py" "$@" ;;
-  mcp-shadow-client) shift; run_tool mcp-shadow-client "tools/mcp_shadow_client.py" "$@" ;;
-
   help|-h|--help)
     if [ "$#" -ge 2 ]; then
       if hint_for "$2"; then

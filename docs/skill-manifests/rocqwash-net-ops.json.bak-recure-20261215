@@ -1,0 +1,87 @@
+{
+  "skill_id": "rocqwash-net-ops",
+  "file": "docs/skill-sources/rocqwash-net-ops/SKILL.md",
+  "bytes": 22136,
+  "md5": "a5e933ebc9e2f6c24eab4e3d277db557",
+  "header_lines": [1, 24],
+  "casting": "curated-complete",
+  "behavioral_lines": [
+    {"line": 12, "text": "real hosts 零触碰总律：一切 hosts 写测走 env ROCWASH_HOSTS_PATH 重定向 temp；探针面 net-gated 照 ROCWASH_MCP_ALLOW_NET·离线缺 env＝typed refusal 禁绕行。"},
+    {"line": 35, "text": "先 diagnose 后 prescribe（先诊后炮网络域正形）：禁无 verdict 直改 hosts；消费前置＝capability_index 面在册·未在册登记不适用等落岸禁猜面参。"},
+    {"line": 51, "text": "律1 桥劫检查先行：任何网络红定谳前先读 git 全局 insteadOf 表——file:// 镜桥命中＝bridge-hijacked 族·不先勘桥判据从头就错。"},
+    {"line": 52, "text": "律2 ghproxy 掩盖律：双向掩盖（CDN 旧快照盖死为挂·偶发 500 盖愈为红）——判活以 direct 为准·只许 fetch 侧兜底 push 走直连。"},
+    {"line": 53, "text": "律3 MinGW curl 不读 hosts：钉位对其不可见——其探针结论只证自身解析路径·不证钉位成败。"},
+    {"line": 54, "text": "律4 PowerShell 真读 hosts（浏览器路真值探针）：同钉两路探针结论可相反——差异是探针路径的证据·不是目标的证据。"},
+    {"line": 55, "text": "律5 DNS 勿作判据：DNS 绕开 hosts 对实走路径零证据力——只许作候选池来源·钉位以盘面物证（hosts 行）为准。"},
+    {"line": 59, "text": "repin elicitation 闸：identifier 必须与目标 IP 逐字相等——差一字符＝typed 拒答·禁自行放宽闸。"},
+    {"line": 60, "text": "提权归环境：工具面不自提权——EACCES＝typed error 指引提权后重发·禁静默降级。"},
+    {"line": 61, "text": "落盘审计：hosts 写测一律 ROCWASH_HOSTS_PATH 重定向（real hosts 零触碰）＋每动作审计行落 ROCWASH_NET_LOG。"},
+    {"line": 62, "text": "repin 后验三件：双行同改＋flushdns＋direct ls-remote 连 2 过——禁信刚换入的活 IP（REPIN 卡律一）。"},
+    {"line": 72, "text": "消费前三读：net_diag 面在册／五族判别表五行齐（缺一即红停）／md5 三点一致（不一致停用镜像以仓正本为准）。"}
+  ],
+  "query_examples": [
+    {"q": "git ls-remote failing", "expect": ["rocqwash-net-ops::s01", "rocqwash-net-ops::s02"], "note": "routing first action + dead-pin family row"},
+    {"q": "API 000 深窗", "expect": ["rocqwash-net-ops::s01", "rocqwash-net-ops::s02"], "note": "api-path routing row + deep-window family row"},
+    {"q": "hosts 死钉 repin", "expect": ["rocqwash-net-ops::s02", "rocqwash-net-ops::s04"], "note": "family row + repin elicitation discipline"},
+    {"q": "DNS 能不能当判据", "expect": ["rocqwash-net-ops::s03"], "note": "discriminant law 5 (DNS never a verdict)"},
+    {"q": "checkout not-our-ref 镜像落后", "expect": ["rocqwash-net-ops::s01", "rocqwash-net-ops::s05"], "note": "routing row + feed-mirror linkage"}
+  ],
+  "sections": [
+    {
+      "section_id": "rocqwash-net-ops::s01",
+      "title": "一、症状→动作路由（先 diagnose 后 prescribe）",
+      "lines": [25, 36],
+      "symptoms": ["git ls-remote failing／ls-remote 红", "API 000", "HTTP 500", "checkout not-our-ref", "死窗内想 rerun/push"],
+      "keywords": ["net_diag", "diagnose", "prescribe", "路由", "verdict", "capability_index"],
+      "summary": "撞网络红先查本表定首动作：net_diag 先 diagnose 后 prescribe·禁无 verdict 直改 hosts。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s02",
+      "title": "二、五族判别表（治法与不可行项如实）",
+      "lines": [37, 46],
+      "symptoms": ["hosts 死钉（钉 IP 000×复探）", "桥劫（网络皆活而 git 红／insteadOf 改写 file://）", "探针说活实际红（ghproxy 旧快照）", "深窗 200↔000 两变", "非 GitHub 域全灭或路径级红"],
+      "keywords": ["dead-pin", "bridge-hijacked", "probe-masked", "deep-window", "WAF-异网", "治法", "不可行项"],
+      "summary": "五族判别表：每族一行症状签名＋治法＋如实不可行项（dead-pin/bridge-hijacked/probe-masked/deep-window/WAF-异网）。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s03",
+      "title": "三、三路判别式蒸馏（五律）",
+      "lines": [47, 56],
+      "symptoms": ["网络红定谳前先查什么", "ghproxy 掩盖真假", "MinGW curl 与 PowerShell 探针相反", "DNS 应答能不能作判据"],
+      "keywords": ["三路探针", "桥劫检查", "ghproxy 掩盖", "MinGW curl", "PowerShell", "DNS"],
+      "summary": "三路探针判别式五律：桥劫检查先行／ghproxy 掩盖／MinGW 不读 hosts／PowerShell 真读／DNS 勿作判据。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s04",
+      "title": "四、repin elicitation 纪律",
+      "lines": [57, 63],
+      "symptoms": ["repin 怎么执行", "写 hosts 要提权", "hosts 写测怎么落盘审计", "刚换入的活 IP 能不能信"],
+      "keywords": ["repin", "elicitation", "target_ip", "提权", "ROCWASH_HOSTS_PATH", "ROCWASH_NET_LOG"],
+      "summary": "repin 四纪律：逐字 elicitation 闸／平台提权／HOSTS_PATH+NET_LOG 落盘审计／后验三件禁信新钉 IP。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s05",
+      "title": "五、喂镜联动（镜面滞后族指路）",
+      "lines": [64, 69],
+      "symptoms": ["镜落后 checkout not-our-ref", "file:// 镜桥滞后", "喂镜脚本怎么跑", "rc 9 什么意思"],
+      "keywords": ["喂镜", "file://", "not-our-ref", "mirror-feed", "rc 0/9"],
+      "summary": "镜面滞后族指路：_feed_mirror_rocqwash.py 六步单行 JSON·rc 0 幂等／rc 9 fail-loud 自产票。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s06",
+      "title": "六、自检句",
+      "lines": [70, 73],
+      "symptoms": ["消费前怎么自检", "net_diag 面在不在册", "镜像 md5 一致吗"],
+      "keywords": ["自检", "capability_index", "五行齐", "md5 三点一致"],
+      "summary": "消费前三读：net_diag 面在册／五族判别表五行齐（缺一红停）／md5 三点一致（不一致停用镜像以仓正本为准）。"
+    },
+    {
+      "section_id": "rocqwash-net-ops::s07",
+      "title": "EN mirror",
+      "lines": [74, 90],
+      "symptoms": [],
+      "keywords": [],
+      "summary": "mirror/admin row: language mirror or changelog, not a lookup target (empty-symptom demotion rule)"
+    }
+  ]
+}
