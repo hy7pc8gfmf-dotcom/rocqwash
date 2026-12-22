@@ -243,6 +243,36 @@ jobs:
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: "1"
     steps:
+      # E13 mirror-lag cure (20261222): the checkout below fetches the run
+      # SHA through the file:// mirror; after an automerge the mirror can
+      # lag main by minutes and checkout dies with not-our-ref (runs
+      # 50667896669/51050840843). Wait up to 10 minutes for the mirror to
+      # carry the run SHA; the 2-min feed poller (schtasks
+      # rocqwash-feed-mirror -> _feed_mirror_rocqwash.py v3, dual-ref)
+      # closes the gap from the other side. On timeout, run one in-place
+      # feed, wait 2 more minutes, then fail fast before the doomed
+      # checkout (actionable message instead of the cryptic signature).
+      - name: Wait for mirror to carry the run SHA
+        run: |
+          for i in $(seq 1 60); do
+            if git -C "D:/ComplexAnalysis/rocqwash" cat-file -e "${GITHUB_SHA}^{commit}" 2>/dev/null; then
+              echo "MIRROR-READY (poll $i): mirror carries ${GITHUB_SHA}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "MIRROR-LAG: mirror lacks ${GITHUB_SHA} after 10 min - running in-place feed (v3 dual-ref)"
+          python -I -X utf8 "D:/ComplexAnalysis/attn/_feed_mirror_rocqwash.py" || true
+          for i in $(seq 1 12); do
+            if git -C "D:/ComplexAnalysis/rocqwash" cat-file -e "${GITHUB_SHA}^{commit}" 2>/dev/null; then
+              echo "MIRROR-READY after in-place feed (poll $i)"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::mirror still lacks ${GITHUB_SHA} after in-place feed + 2 min - aborting before the doomed checkout (feed manually: python -I -X utf8 D:/ComplexAnalysis/attn/_feed_mirror_rocqwash.py)"
+          exit 1
+
       - uses: actions/checkout@v5
         with:
           # full history: the frozen8 check's git-anchor assertion (HEAD must
