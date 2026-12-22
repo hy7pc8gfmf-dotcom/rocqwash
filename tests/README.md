@@ -1,6 +1,6 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 104 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 105 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（104 例）` and
->   `预期 104 过`: both read 104 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（105 例）` and
+>   `预期 105 过`: both read 105 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +35,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 104 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 105 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (104 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (105 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -331,7 +331,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 104 passing / 
 > faces (`engine/rwf_run.py` / `engine/rwf_spec.py`), not a `tools/` module, so count_guard's
 > R1 tools-universe and doc_lint's tool-table check are unchanged by this mount, and the battery's
 > vector count (9, battery 1.1.0, ledged in `engine/VERSIONING.md`) is a battery-internal face -
-> it must not be conflated with the 104-case CASES roster count above.  Battery changes append a
+> it must not be conflated with the 105-case CASES roster count above.  Battery changes append a
 > row to `engine/VERSIONING.md` per the battery's own contract.
 - ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L136]
 
@@ -346,3 +346,15 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 104 passing / 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
 | 100 | `t_rubric_c4_selftest` | `verify/rubric_c4_machine_check.py --selftest` (the rubric C4 machine check wired as a resident gate case by the RW-UPG5-20261223 wave N-4b increment; the checker face stays outside `tools/`, so the census and MCP roster counts are unchanged) | rc 0 with the `RUBRIC_C4_MACHINE_CHECK-SELFTEST PASS` marker and 29 vectors green (criteria 1-5 green/red/no-data paths, typed refusals, the sec.S.2 ban, the face-guard crosscheck against the `prm_pack` rubric_ver reds); the DRAFT misuse contract rides the same checker face (`--rubric-ver` on a DRAFT name answers typed RED with `promotion_gate.redname=DRAFT_MARKER`, exit 1); the live-ledger judgment stays out of the suite by the item's own Direction (while the rubric is DRAFT and calibration is pending, the honest live reading is RED/NOT-GREEN, so a permanent-green live assertion is impossible by design); zero network, zero compile, temp-only writes (the checker's own temp discipline) |
+
+## RW-UPG5-20261223 wave N-6 addendum (case 101)
+
+> Numbering continues from the suite current state (run_tests.sh CASES carried 100 tokens after the
+> N-4b addendum; this wave's N-6 item adds the standalone case and this row in the same landing per
+> the count single-mover law).  The row cures GAP-[RWUPG3]-[1]: the coq-verify route_score lane's
+> differential leg, REGISTERED-ABSENT since the U-1 matrix cast, is superseded in place by the
+> bridge cast (matrix diff_bridge_mode bridge, exactly the upgrade that registration promised).
+
+| # | Case | Under test | Criteria |
+|---|------|------|------|
+| 101 | `t_route_score_diff_bridge_selftest` | `verified/route_score/diff_bridge.py --selftest` (the KEEP7 route_score differential bridge wired as a resident gate case by the RW-UPG5-20261223 wave N-6 increment; the bridge lands on the verified/ face as a `.py`, so the census and MCP roster counts are unchanged) | rc 0 with the `ROUTE-SCORE-DIFF-BRIDGE-SELFTEST PASS` marker and 35 frozen vectors green across the three required classes in named form: agreement (golden positive control 35/35 plus the GRID27 transcription pin against the `prm_route.GRID27` frozen tuple, the distribution pin against `GRID27_DIST`, and the severity-ladder pin against `SCRUTINY_RANK`), disagreement (a corrupted capture line is bitten as exactly one `face_divergent` RED row - red is data, never downgraded), implementation-absent (a missing capture file yields the honest single-line JSON verdict with reason `coq_file_absent` on every row, never a guessed green); constraints bridged are the route envelope (the `route_of` decision path never reads the caller-carried `REF_FIELDS`, single form and batch restamp alike, against the kernel anchors `arb_anchor_env_route` / `arb_anchor_env_governing` of `verified/route/route_arb_theorems.v` section 7) and highest_scrutiny (the batch severity ceiling fold against `arb_anchor_governing` / `arb_anchor_empty` and the `route_decide4` SEAT-FAILED floor of `verified/route_score/route_score_seat_failed.v`); zero float, zero wall clock, zero network, zero compile, temp-only writes (the kernel capture itself is the coq-verify Proof 2b/Proof 4 CI leg) |
