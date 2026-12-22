@@ -205,15 +205,8 @@ jobs:
 
       - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
         if: steps.mode.outputs.mode == 'FULL'
-        # U-5b 20261222: blocking conversion is correct but the seq-2
-        # forward append is pending - the measure face times out at 300s
-        # on test_tool_selftests (100 tools x selftest > 300s under load).
-        # Advisory until --probe-timeout is raised and --append lands.
-        # Rx: raise --probe-timeout to 600+, run --append, then remove
-        # this continue-on-error. (Runs 50667896669/51080857242.)
-        continue-on-error: true
         # blocking since the seq-2 forward append: the ledger head moved
-        # forward once (window 155d805..<landing tip>; the head line in
+        # forward once (window 155d8058..e33b948; the head line in
         # docs/capability-ratchet.jsonl is the value of record) and the
         # advisory flag is dropped. A later red here is the ratchet
         # working - the cure is a forward re-append from fresh readings,
