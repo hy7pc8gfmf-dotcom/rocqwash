@@ -9,14 +9,18 @@ Purpose.  The meta-verification layer for the tools/ selftest face: enumerate
   undeclared selftest fails the meta test and lists the names, so any
   self-proof absence stays visible in every suite run on both CI faces.
 Interface.  python3 tests/test_tool_selftests.py [--repo DIR] [--timeout N]
-  [--selftest] | [--prove]; suite entries via run_tests.sh t_tool_selftests
-  and t_tool_probes.  --repo defaults to the repo root (tests/' parent);
-  --timeout is the per-attempt cap seconds (default 300); one cap overrun
-  grants one retry; an exempted tool never runs; --selftest runs the vector
-  face; --prove runs the planted-fault probe proof face over PROBE_ROSTER.
+  [--workers N] [--selftest] | [--prove]; suite entries via run_tests.sh
+  t_tool_selftests and t_tool_probes.  --repo defaults to the repo root
+  (tests/' parent); --timeout is the per-attempt cap seconds (default 300);
+  one cap overrun grants one retry; an exempted tool never runs;
+  --workers is the concurrent declared-face count (default min(4, cpus);
+  1 keeps the sequential form); --selftest runs the vector face; --prove
+  runs the planted-fault probe proof face over PROBE_ROSTER.
 Dependencies.  Python 3 standard library only; one subprocess per declared
-  face with python -B (an overrunning run is started once more); zero
-  network; zero writes (temp fixtures only; vector stubs under tempfile).
+  face with python -B (an overrunning run is started once more; declared
+  faces run concurrently in a bounded thread pool, the report staying in
+  the sorted universe order); zero network; zero writes (temp fixtures
+  only; vector stubs under tempfile).
 Evidence.  One line per tool: PASS, SKIP (rc=111, the suite's standing
   environment-absent code, with the tool's own reason), EXEMPT with the
   registered basis, or FAIL with class and detail; plus a bounded excerpt,
@@ -38,6 +42,8 @@ import re
 import subprocess
 import sys
 import tempfile
+
+from concurrent import futures
 
 # The registered exemption marker: one line, "# selftest-exempt: <basis>",
 # basis non-empty (leading indentation tolerated, the shape after "#" is
@@ -96,6 +102,13 @@ MAX_TIMEOUT_ATTEMPTS = 2
 DEFAULT_TIMEOUT = 300
 EXCERPT_LINES = 3
 EXCERPT_WIDTH = 160
+
+# Declared faces run concurrently: the cap is an environment margin per
+# attempt, so the pool stays at or under the machine's cpu count (never a
+# source of contention-driven overruns) and at most 4 - the selftests are
+# single-threaded children, and four cover the wall-time win without
+# crowding a small hosted runner.  --workers 1 keeps the sequential form.
+DEFAULT_WORKERS = min(4, os.cpu_count() or 1)
 
 # The vector face (--selftest): its own small cap and stub sleep, so a real
 # cap overrun is exercised without inflating the runtime; the stub sleep
@@ -163,6 +176,29 @@ def run_selftest(path, timeout, full=False):
         lines = [ln[:EXCERPT_WIDTH] for ln in out.splitlines()[:EXCERPT_LINES]]
         return pr.returncode, " | ".join(lines)
     return None, ""
+
+
+def _run_faces(jobs, timeout, workers):
+    """The declared faces of one face-run, executed concurrently.
+
+    jobs is the (rel, path) list in report order; each job's run_selftest
+    call (per-attempt cap, one granted retry) runs in a bounded thread
+    pool - subprocess.run releases the GIL, so threads carry the waits
+    without a process fan-out.  Returns {rel: (rc, out)} decided per job;
+    workers=1 (or a single-job list) keeps the sequential form.  A child
+    that cannot spawn raises from the waiting loop, the same loud
+    propagation as the sequential enumerator.
+    """
+    if not jobs:
+        return {}
+    results = {}
+    with futures.ThreadPoolExecutor(
+            max_workers=min(workers, len(jobs))) as pool:
+        futs = {pool.submit(run_selftest, path, timeout, True): rel
+                for rel, path in jobs}
+        for fut in futures.as_completed(futs):
+            results[futs[fut]] = fut.result()
+    return results
 
 
 def _stub_body(marker, sleep_always):
@@ -329,7 +365,7 @@ def selftest_vectors():
     return 1 if bad else 0
 
 
-def prove_face(tools_dir, timeout, roster=None):
+def prove_face(tools_dir, timeout, roster=None, workers=DEFAULT_WORKERS):
     """The planted-fault probe proof face (--prove): every rostered
     carrier's --selftest must be green AND carry its declared probe
     literals in the output - a planted known-bad input the guard actually
@@ -339,19 +375,31 @@ def prove_face(tools_dir, timeout, roster=None):
     never counted green, never a FAIL); 1 a carrier selftest ran red;
     2 CANNOT-FAIL - a green carrier with an absent probe literal, or a
     roster entry whose file is missing/unreadable.  Deterministic:
-    roster iterated sorted; zero network; the carriers' own write faces
-    are their selftests' temp fixtures."""
+    roster iterated sorted, the report in that one order while the
+    carriers' faces run concurrently (workers, as the enumeration face);
+    zero network; the carriers' own write faces are their selftests'
+    temp fixtures."""
     rost = dict(PROBE_ROSTER if roster is None else roster)
     proven, absent, red, skipped_toolchain, cannot = [], [], [], [], []
+    statics = {}
+    jobs = []
     for name in sorted(rost):
-        literals = rost[name]
         path = os.path.join(tools_dir, name)
         rel = "tools/" + name
         if not os.path.isfile(path):
-            cannot.append(rel)
-            print("[CANNOT-FAIL] %s: rostered carrier file missing" % rel)
+            statics[rel] = (
+                "[CANNOT-FAIL] %s: rostered carrier file missing" % rel)
             continue
-        rc, out = run_selftest(path, timeout, full=True)
+        jobs.append((rel, path))
+    results = _run_faces(jobs, timeout, workers)
+    for name in sorted(rost):
+        literals = rost[name]
+        rel = "tools/" + name
+        if rel in statics:
+            cannot.append(rel)
+            print(statics[rel])
+            continue
+        rc, out = results[rel]
         if rc == SKIP_RC:
             skipped_toolchain.append(rel)
             print("[SKIPPED-TOOLCHAIN] %s rc=111 (honest toolchain skip;%s"
@@ -398,6 +446,10 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
                     help="per-attempt subprocess cap in seconds (default %d)"
                          % DEFAULT_TIMEOUT)
+    ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
+                    help="concurrent declared-face faces (default min(4,"
+                         " cpus) = %d); 1 keeps the sequential form"
+                         % DEFAULT_WORKERS)
     ap.add_argument("--selftest", action="store_true",
                     help="run this meta layer's own vector face (retry"
                          " semantics over tempfile slow stubs) instead of"
@@ -413,6 +465,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.timeout <= 0:
         ap.error("--timeout must be a positive number of seconds")
+    if args.workers <= 0:
+        ap.error("--workers must be a positive number of faces")
     if args.selftest:
         return selftest_vectors()
     repo = args.repo or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -421,39 +475,56 @@ def main(argv=None):
         print("META-ENUMERATOR-ERROR: no tools/ directory under %s" % repo)
         return 2
     if args.prove:
-        return prove_face(tools_dir, args.timeout)
+        return prove_face(tools_dir, args.timeout, workers=args.workers)
     names = tool_universe(tools_dir)
     if not names:
         print("META-ENUMERATOR-ERROR: no tools/*.py found under %s" % tools_dir)
         return 2
     fails = []
     passed = skipped = exempted = failed = 0
-    print("[META] universe=%d tools, per-tool cap %ds (failures are re-listed"
-          " at the end; the per-tool log below is alphabetical)" % (len(names), args.timeout))
+    print("[META] universe=%d tools, per-tool cap %ds, workers=%d (failures"
+          " are re-listed at the end; the per-tool log below is alphabetical)"
+          % (len(names), args.timeout, args.workers))
+    # Plan in universe order: a tool without a declared face settles from
+    # the file text alone (its verdict line queued verbatim), a tool with
+    # a face queues for the pool.  All lines print in one report pass, so
+    # the log shape stays the sequential enumerator's byte for byte.
+    statics = {}
+    jobs = []
     for name in names:
         rel = "tools/" + name
         path = os.path.join(tools_dir, name)
         try:
             text = read_text(path)
         except (OSError, UnicodeDecodeError) as e:
-            failed += 1
-            fails.append(rel)
-            print("[FAIL] %s unreadable: %s" % (rel, e))
+            statics[rel] = ("[FAIL] %s unreadable: %s" % (rel, e), True)
             continue
         if not QUOTED_SELFTEST_RE.search(text):
-            # No declared face: the contract requires a registered exemption.
-            # Judged statically from the file text; the tool is not invoked.
+            # No declared face: the contract requires a registered
+            # exemption.  Judged statically from the file text; the tool
+            # is not invoked.
             basis = exempt_basis(text)
             if basis is not None:
-                exempted += 1
-                print("[EXEMPT] %s basis=%s" % (rel, basis))
+                statics[rel] = ("[EXEMPT] %s basis=%s" % (rel, basis), False)
             else:
+                statics[rel] = (
+                    "[FAIL] %s missing: no --selftest face declared in"
+                    " source and no registered exemption marker" % rel, True)
+            continue
+        jobs.append((rel, path))
+    results = _run_faces(jobs, args.timeout, args.workers)
+    for name in names:
+        rel = "tools/" + name
+        if rel in statics:
+            line, red = statics[rel]
+            print(line)
+            if red:
                 failed += 1
                 fails.append(rel)
-                print("[FAIL] %s missing: no --selftest face declared in"
-                      " source and no registered exemption marker" % rel)
+            else:
+                exempted += 1
             continue
-        rc, excerpt = run_selftest(path, args.timeout, full=True)
+        rc, excerpt = results[rel]
         if rc == 0:
             passed += 1
             print("[PASS] %s" % rel)
