@@ -1,0 +1,247 @@
+{
+  "schema": "setci-rsi-error-registry/1",
+  "minted": "2026-12-16",
+  "growth_law": "new furnace red -> S14 classification -> new class registered here -> doctor preflight grows. Append-only: cases are never edited or deleted; corrections carry a dated block. Every case chains to its experience card id.",
+  "classes": [
+    {
+      "id": "E1",
+      "name": "dead-path-legacy-91",
+      "case": "gate5 CONTROL-ABSENT: ClassicalDedekindReals.vo not found via 9.1 legacy base (furnace 49742630566)",
+      "doctor_signature": {
+        "type": "path-probe",
+        "check": "first CONTROL_BASES entry resolves to a live .vo",
+        "paths": [
+          "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq/user-contrib/Stdlib/Reals/ClassicalDedekindReals.vo"
+        ]
+      },
+      "status": "fixed 20261216 commit 4297fe2",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E2",
+      "name": "yml-env-injection-missing",
+      "case": "gate5 step ran without COQLIB/ROCQLIB injection so find_control missed the 9.3 root (whitepaper 21.14 pit 1)",
+      "doctor_signature": {
+        "type": "yml-scan",
+        "check": "every gate step that invokes coqc/coqchk/gate5 declares COQLIB and ROCQLIB env pointing at the live 9.3 root"
+      },
+      "status": "fixed 20261216 commit 4297fe2 (yml +4 lines)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E3",
+      "name": "inline-python-missing-import",
+      "case": "batch list inline python used os without importing it (PRB1 first run)",
+      "doctor_signature": {
+        "type": "ast-parse",
+        "check": "every inline python block in a workflow script parses under py_compile/ast with no undefined-name finding"
+      },
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E4",
+      "name": "inline-def-syntax",
+      "case": "workflow anti-collision gate inline def caused a script error (PRB4 first run)",
+      "doctor_signature": {
+        "type": "ast-parse",
+        "check": "inline def blocks compile before dispatch; type-strip parse of the .dwf.ts is clean"
+      },
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E5",
+      "name": "timeout-cap-too-low",
+      "case": "certs_face19 rc=124 timeout (b3 frozen at 2804bab)",
+      "doctor_signature": {
+        "type": "timeout-audit",
+        "check": "long-leaf steps carry the graded cap (<=50 items 240s / >50 items 600s or measured ambient + margin); any raise carries an S14 classification"
+      },
+      "status": "open-class (b3 pending)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E6",
+      "name": "dual-layout-control-vo",
+      "case": "control specimen exists in two layouts (lib/coq/user-contrib/Stdlib/Reals AND lib/rocq-stdlib/rocq.d/Reals) - resolver must try both",
+      "doctor_signature": {
+        "type": "path-probe",
+        "check": "both layouts probed; resolver order recorded in the gate script config"
+      },
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E7",
+      "name": "blind-push-non-fast-forward",
+      "case": "push without re-fetching origin hit non-fast-forward rejection (PRB4 window runs)",
+      "doctor_signature": {
+        "type": "push-law",
+        "check": "every push path fetches origin immediately before push (align-first three-point); non-fast-forward re-aligns, never blind-retries"
+      },
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E8",
+      "name": "prereg-binding-law-misread",
+      "case": "GAP-37 (mint 20261216): CP2 prereg timestamp was checked against measured-face mtimes - an impossible order, since the pack quotes those very faces; label-blindness held (label ruled after prereg), mtime-blindness did not",
+      "doctor_signature": {
+        "type": "order-law",
+        "check": "every wave order states the prereg binding moment explicitly: prereg must precede the judge's label ruling, not the machine-face mtimes"
+      },
+      "status": "law clarified 2026-12-17 (dated correction block, registry append-only)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E9",
+      "name": "unguarded-read-of-live-written-file",
+      "case": "OBS001 gate crash 2026-12-17: the anti-collision gate opened _THERMAL_LEVEL with a bare open() and hit the sentinel writer's write window (Windows sharing conflict / BOM), failing the whole gate although anchors had passed",
+      "doctor_signature": {
+        "type": "read-guard",
+        "check": "every gate/seat read of a live-written shared file (_THERMAL_LEVEL, ledgers, registries) is wrapped in try/except with utf-8-sig and degrades to an informational reading, never a gate failure, unless the file is the very object under test"
+      },
+      "status": "fixed 2026-12-17 (OBS001 gate patched, dated correction block)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E10",
+      "name": "batch-missing-dependency",
+      "case": "born-leg batch red: a staged piece Requires a tree-external module absent from the batch - skirtprep born shard 12 planb4_u4c3_freezewin_40.v line 33 rc=1 'Error: Unable to locate library planb4_u4c3_freezewin_s2 (while searching for a .vos file).' red .vo absent (GAP-[SKIRTPREP]-4, cand-skirt-201 injury row 2); inv119 W1 deterministic gap 4 modules/11 edges (cwb_wall_rs12 x7, cwb_rs_induct_leaf_certs x2, cwb_skirt_b128 x1, cwb_skirt_b38 x1) would structurally fail 12 staged consumers at first compile (stage-dep.md:34-43, GAP-[INV119]-1); same-origin precedent furnace 49014783946 DEP-PRECHECK kill",
+      "doctor_signature": {
+        "type": "dep-precheck",
+        "check": "before first compile, every non-stdlib Require target of the staged batch resolves to a live module in the staged+main-tree name set; unresolved edges fail-loud list (module, edge count, consumer files); executable without compile (Require tokenizer + name-set closure, work/dep_precheck_round2.py py_compile PASS form)"
+      },
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E10-c pre-registration inv119 findings/rsi-doctor.md:20; case materialized skirtprep born-leg 2026-12-18/19)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E11",
+      "name": "v-statement-face-compile-error",
+      "case": "born-leg statement-face red: five pieces cwb_skirt_b84..b88 (skirtprep born shard 8) rc=1 'Error: Syntax error: illegal begin of vernac.' at duplicated header tail - naked vernac before the first Require (b84 line 25, b85-b88 line 24), every red .vo confirmed absent; gate4ext had passed 11/11 on the same pieces - the header face the gates scan reads is not the face the compiler reads (born-sk8, cand-skirt-201 injury row 1)",
+      "doctor_signature": {
+        "type": "statement-scan",
+        "check": "before compile, duplicated-header-closer signature scan over the staged pool (a piece whose header-closer signature count exceeds 1 = red flag; data/report-cand201-pool-verify.json form); every statement-face compile red carries a captured stderr excerpt and an S14 classification content-red vs ambient-red; content-red forbids timeout-cap raises (contract timeout_change_law); no excerpt = UNCLASSIFIED, re-fire with stderr tee before any class is believed"
+      },
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E11-c pre-registration inv119 findings/rsi-doctor.md:21; case materialized skirtprep born-leg shard 8 2026-12-18)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E12",
+      "name": "upload-channel-etimedout",
+      "case": "artifact-upload steps of the furnace red after every certification step concluded success, twice independently: run 50286088272 (#84, push, 2026-12-18, wall 403.2min) step16 'Upload vo trust cache' failure 64s + step18 'Upload coqchk logs' failure 22s with gate7/gate5/coqchk/gate2 all success (push-rsi rsi-work/noise.json:447-448 integ face furnace_window[5], source jobs-api job 155104319815); run 50368629723 (#85, workflow_dispatch, 2026-12-18T19:11:41Z->2026-12-19T00:39:44Z, wall 328.1min) step16 failure 23s + step18 failure 22s with gate7/coqchk/gate5/gate2 all success, window-flip evidence step12 'Upload tree-stats' success 2h before step16 red (uploadfix rsi-work/data/furnace-50368629723-run.json + -jobs.json, step faces read by registry-int this session); companion three-lane probe of the same window: api.github.com 200x2 / github.com:443 split / artifacts.github.com getaddrinfo-failed x2 = DNS-unresolved (uploadfix rsi-work/data/net-probe-uploadfix-doctor.json); same shape twice = recurring channel injury, not a one-off",
+      "doctor_signature": {
+        "type": "channel-probe",
+        "check": "upload-step red (CreateArtifact/FinalizeArtifact ETIMEDOUT) with all certification steps green = ambient-red candidate; before any verdict three-lane per-domain probes api.github.com / github.com:443 / artifacts.github.com each independently (net_probe >=2 stable rounds; no cross-domain inference - api up != git up != artifacts up) plus a runs/jobs API read-only step-face re-verify; step-level window-flip evidence (same run: an upload step success earlier, failure later) recorded - deep-window shape, disposition distinct from constant-dead; S14 classification infrastructure-red vs content-red mandatory with captured step timings; infrastructure-red upload reds never count against gate/certification verdicts and never justify a timeout-cap raise or a content-side change as a 'fix' (contract timeout_change_law applies by family); while the upload red window is not healed (any lane DNS-unresolved or split across two stable rounds) dispatch/rerun is gated; executable without compile: mcp__rocqwash__net_probe + anonymous curl GET runs/jobs API"
+      },
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-002, adjudicated from E12-c pre-registration at two independent sites: _setci-push-rsi-20261219 findings/rsi-doctor.md:31-37 (proposed type upload-channel-audit) and _setci-uploadfix-20261219 findings/rsi-doctor.md:74-96 (structured JSON type channel-probe, exp card EXP-20261219-0006); no registered class E1-E11 covers the injury; case materialized furnace runs #84/#85 2026-12-18/19)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E13",
+      "name": "artifact-create-endpoint-window",
+      "case": "CreateArtifact first-hop endpoint rotation window: run 50468934167 attempt1 (cd47eac #93 push, windows job 155725287423, 2026-12-19) step16 'vo-trust-cache-set-windows' (3199 items) and step18 'coqchk-logs' (144 items) both failed 'Failed to CreateArtifact: Unable to make request: ETIMEDOUT' at 17:35:14Z/17:35:36Z (21s connection timeout each = the CreateArtifact first-hop API results-receiver.actions.githubusercontent.com never answered), while the same run step12 'tree-stats' (1 item) succeeded on the same endpoint at 15:24:39Z - endpoint alive 15:24Z, endpoint dead 17:35Z, same run ~2h apart = endpoint rotation window (edge-family rotation law, results-receiver face); the failure point is the artifact-creation first hop before any file transfer starts, so item-count reduction/compression is not a treatment, endpoint reachability is the root; attempt2 rerun of the same sha succeeded (step16 API face success, cache 1599 sidecar on disk) = intermittent window, not a permanent outage (WAVE-ORDER-FIXUPLOAD-001.md:4 R1 verdict, 5999-line joblog-cd47.txt read by main session; diag-fpskip.md:31 step timings; research-fixupload.md:16,33 same-family NETRED precedent E-CI-SET-CIFIX-GREEN-20261207.md:18)",
+      "doctor_signature": {
+        "type": "endpoint-probe",
+        "check": "before any push or upload, TCP-probe the CreateArtifact endpoint results-receiver.actions.githubusercontent.com:443 (single lightweight socket/curl probe, no compile); on failure run NET-HEAL repin first (RX-11, prescriptions.md) and re-probe to green before firing - blind push/upload inside a dead window is forbidden (window-flip evidence: same run success 15:24Z vs failure 17:35Z); complements E12 channel-probe - E12 diagnoses the channel before a verdict, E13 gates the push itself"
+      },
+      "status": "registered 2026-12-20 (dated append by registry-int seat, batch SETCI-RSI-FIXUPLOAD-001, wave order R2 explicit order WAVE-ORDER-FIXUPLOAD-001.md:7; case materialized furnace run 50468934167 attempt1 2026-12-19; companion heal evidence findings/net-repair.md results-receiver:443 OPEN + HTTP 404 alive-signature @140.82.114.21 2026-12-20 06:15-06:25+08 after RX-11 NET-HEAL repin)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E14",
+      "name": "dispatch-input-optout-gate-on-push",
+      "case": "workflow_dispatch-input opt-out gate shape wrongly activates on push events: run 50552036964 (push@62d29f8, 2026-12-19/20) presented its coq-build-macos job as pending (never skipped) = Apple-side activation regression clogging the self-hosted lane (companion: mac-wait family 3 furnaces + zombie furnace 50472643022 completed cancelled 2026-12-20, handover cleanup S#9). Root cause = set-ci-core.yml mac gate condition `if: ${{ inputs.skip_mac != true }}` (opt-out shape) - on push events `inputs` is empty so the expression evaluates true and every push queued the macOS observation lane; the cd47eac commit message claimed 'default skip_mac to true' but no input default existed (both commit faces carried the disease - the cd47eac 3-hunk diff sat entirely in the upload/gate7 region, mac gate region untouched = disease predates the FIXUPLOAD wave, not introduced by it). Prescription (user ruling 2026-12-19, verbatim landing): opt-in shape `if: ${{ inputs.macos_only == true }}` - the macOS observation lane runs only on explicit workflow_dispatch with macos_only=true; push never activates it. Fix landed as one-line GPG commit 48af0a8 (parent 62d29f8, tail note `Rx: E14-mac-gate-opt-in`; dance attempts 1-2 hit the E13 github.com dead window, fail-loud PUT-restore kept protection intact, landing completed after window reopen per push-macoff.md section 10 replay script). Living proof: tip furnace run 50559883057 @0acb5b9 (opt-in line verbatim at yml L620; jobs-api read 2026-12-20T05:01Z by takeover seat) macOS observation job = completed skipped while the windows certification job continues - per-lane E14 evidence terminal even mid-run; diseased-shape run 50552036964 itself was cancelled",
+      "doctor_signature": {
+        "type": "yml-scan",
+        "check": "for every job lane in set-ci-core.yml (and rsi-lab ymls) whose activation must not ride push events, the `if:` condition referencing workflow_dispatch `inputs.*` must be opt-in (`== true`): opt-out shapes (`!= true`, absence-as-true) evaluate TRUE on push events because push-event inputs are always empty; scan face = enumerate every `if:` containing `inputs.`, classify opt-in vs opt-out, compare against each lane's intended activation policy; any opt-out shape on a never-on-push lane = fail-loud red flag before landing"
+      },
+      "status": "fixed 20261220 commit 48af0a8 (opt-in one-line, `Rx: E14-mac-gate-opt-in` -> RX-14); living proof run 50559883057 macOS job completed skipped (2026-12-20); full-furnace four-cert closure rides tip furnace terminal (MACOFF judge-swap registered in findings/watch-macoff.md section 2); registered 2026-12-20 by takeover seat (dated append, MACOFF post-wave obligation per WAVE-ORDER-MACOFF-001.md R2)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E15",
+      "name": "local-lane-checkout-sha-replication-race",
+      "case": "rocqwash runs 50478393365 (sha 4d9149b) and 50601985420 (sha cc08d76): the local self-hosted lane starts checkout instantly at merge/push time; actions/checkout fetches the run SHA by id and hits the server-side replication window - git upload-pack: not our ref, 3 retries inside ~35s all fail. Hosted lanes never race (queue time > replication lag); a dispatch run on the same tip went green once materialized",
+      "doctor_signature": {
+        "type": "checkout-law",
+        "check": "instant-start lanes (local self-hosted) pin checkout to a branch ref (ref: refs/heads/main), never to the raw run SHA; raw-SHA fetch is only safe once the SHA is a materialized ref tip"
+      },
+      "status": "fix PR #247 opened 2026-12-20 (rocqwash ci.yml selftest-local +ref pin); recurrence count 2 -> deterministic-class under post-merge conditions; id net-checked E15 against 14 existing classes 2026-12-20",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E16",
+      "name": "selfheal-workflow-run-token-readonly-404",
+      "case": "rocqwash selfheal stable-channel leg fails with HTTP 404 on the ref update on EVERY run where the advance condition is met (main all-green), regardless of endpoint path - PATCH git/refs/tags/stable (documented, pre-fix sha 53b9748 run 50615627503) and PATCH git/tags/stable (post-fix sha 1f0f179 run 50621068901) both 404. Same call with a user PAT returns 200 and advances the tag (verified 2026-12-20, stable now at 1f0f179). Root cause: selfheal.yml triggers on workflow_run, and GitHub forces the workflow_run GITHUB_TOKEN read-only for repository ref updates regardless of the permissions: contents: write block - the script's endpoint was never the defect",
+      "doctor_signature": {
+        "type": "token-law",
+        "check": "any ref-update step inside a workflow_run-triggered workflow must not use github.token - use a PAT/App token from a repo secret (e.g. secrets.STABLE_PUSH_TOKEN) or move the write leg into a push/dispatch-triggered workflow where the default token carries write"
+      },
+      "status": "root-caused 2026-12-20 (user-token 200 vs github-token 404 differential); durable fix decision with the lane owner (stable_channel.py/selfheal.yml = sibling session in-flight domain); sanctioned advance completed manually this round (stable = 1f0f179 all-green certified)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E17",
+      "name": "stable-channel-move-endpoint-404",
+      "case": "rocqwash self-heal furnace 50621068901 (@1f0f1793, 2026-12-20T11:47:43Z, job 156198617409, 11s failure): stable_channel.py --move printed {\"action\": \"refused\", \"reason\": \"the ref update returned HTTP 404\", ...} and exited 1. The refused plan JSON carries stable_target=251badadded9d82eeb1ff03330f001cff1a67167 (non-null) which pins the decision to the MOVE branch (create branch never fired); the move branch patches `git/tags/stable` (stable_channel.py line 102: _api(repo, \"git/{0}\".format(STABLE_REF), method=\"PATCH\")) - `git/tags/{x}` is the tag-OBJECT endpoint in git-data (GET semantics), a PATCH there is not a valid route and returns 404; the ref-update canonical route is `git/refs/tags/stable`. Permission hypothesis killed first (fail-loud order): the job's own GITHUB_TOKEN Permissions block reads Actions:write / Contents:write / Metadata:read / PullRequests:write - write capability was present. The tags/stable ref EXISTS (GET 200, was 251badad at fail time) and was moved post-failure by an out-of-script hand to 1f0f1793 (verified 2026-12-20T12:2xZ = the correct green main head), so the channel VALUE is right while the script channel remains diseased: every future new green head will 404 the move branch again until the one-line endpoint fix lands (create branch POST git/refs is correct and untouched)",
+      "doctor_signature": {
+        "type": "endpoint-probe",
+        "check": "before any ref-update route: GET git/ref/{ref} fixes presence; a PATCH must target git/refs/{ref} (the REF endpoint), never git/tags/{ref} (the tag-object endpoint); the refused plan JSON's stable_target field is the branch discriminator - non-null = move branch fired, null = create branch; a 404 on move with stable_target non-null = this class, not an ambient window (deterministic API route error, not a connectivity window)"
+      },
+      "status": "registered 2026-12-20 by takeover seat (R1 content-red verdict from job 156198617409 log, fail-loud order: permission face read and eliminated before route diagnosis); fix = one-line endpoint correction, prescription RX-17 (provisional), PR lane in flight; stable value currently correct via out-of-script bootstrap (registered honestly, channel law = script-only moves)",
+      "exp_card": "pending-link",
+      "corrections": [
+        {
+          "date": "2026-12-20T12:4xZ",
+          "block": "fix landed independently by the sibling seat as commit efe9e38 on rocqwash main (GPG good; one-line git/{0} -> git/refs/{0} on line 102; commit body carries the same move-branch diagnosis verbatim and cites the earlier precedent run 49303057095); takeover-seat PR lane abandoned as a no-op (branch never pushed - clone diff already showed refs/{0} on main). RX-17 validation now live: once CI on efe9e38 concludes green, the next self-heal decides move (stable 1f0f1793 != main efe9e38) and must land via the corrected endpoint - landing read = action=move with landed_sha in the plan JSON, exit 0"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "name": "upload-red-cascades-skip-certification-steps",
+      "case": "activation furnace 50608879917 (@8ae92b7, attempt1 2026-12-20T09:41-14:32, job 156160442683): E13-window upload red at 14:25:48 (Failed to CreateArtifact: Unable to make request: ETIMEDOUT on the post-gate7 vo-trust-cache upload) cascaded through GitHub's implicit step conditions - the coqchk certification step (yml set-ci-core.yml line 452-455 @8ae92b7: name/shell/run with NO explicit if:) carries the implicit if: success() and was SKIPPED entirely (zero coqchk invocation lines in the 5764-line job log), while explicit if:always() steps (gen_vo_harvest_manifest, gate2 banner check) ran on; gate2's fail-loud banner then caught ConstructiveWorld_Live/_chk_all.log absent = GATE-BANNER-ABSENT exit 1 = job failure. Certification surface itself was GREEN through the cascade: gate7 GREEN (fp-skip ACTIVATED - mass SKIP closure-fp rows, modules=1599, exactly the 8 heavy pieces rc=-9 TIMEOUT 1800s each as predicted by the no-prior-extraction boundary) + gate5 GREEN (1599 files, token 0, digest 0, SELF-HIT PASS). RX-12 knobs observed live in the upload env (RETRY 8/60/CONCURRENCY 10) and the final report upload succeeded minutes later = window flip inside one run.Disposition: E13 law (infrastructure-red never counts against certification; endpoint probed green TCP OPEN+HTTP 404 then rerun-failed-jobs same sha HTTP 201, attempt 2 in progress)",
+      "doctor_signature": {
+        "type": "step-cascade-probe",
+        "check": "when a furnace fails at gate2 GATE-BANNER-ABSENT (coqchk log absent), first determine whether the coqchk step was SKIPPED or CRASHED: grep the job log for the coqchk invocation group (ci_coqchk) - zero invocation lines = step-skip cascade (look upstream for a failed non-always() step, usually an upload); non-zero = the step ran and died (read its stderr). Fix lane: certification steps must carry explicit if: always() (or upload steps continue-on-error) so an E13-family upload window cannot skip the certification surface - yml-hardening candidate, FIXG5-style repair wave, dispatcher ruling"
+      },
+      "status": "registered 2026-12-20 by takeover seat (R1 content=infra-cascade verdict from job 156160442683 log 822116 B, yml face read at 8ae92b7 lines 452-455); rerun attempt 2 in progress; yml hardening (certification steps if:always() / upload continue-on-error) = FIXG5-style candidate, dispatcher ruling",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E19",
+      "name": "guard-concurrency-deadlock",
+      "case": "multi-seat guard concurrency deadlock: each seat's thermal/load guard judges the GLOBAL machine load independently before firing its own compile round, so when many seats hold queued guns the machine-wide LoadPercentage never drops below the gate threshold and every seat parks in cooldown waiting for the others - all 16 queued coqc rounds of wave w-dep-19 froze in front of the LoadLimit gate with zero shells fired (16-gun pre-gate freeze, upgrade ruling w-dep-19 2026-12-21). No single seat is diseased: the deadlock is a composition effect of per-seat gates reading one shared global load signal. Dispatcher ruling on the upgrade channel (governance main loop, L8): LoadLimit raised 60 -> 92 by dispatcher order with the TempLimit hard line untouched, dep-family guns reordered bank-serial; companion rulings in the same upgrade: GAP-1 shared-brief md5 dual-value convention (seat-measured disk face governs), GAP-2 driver g6 key fix, Prop blind-zone disclosure order. Single seats may not self-tune caps or gates (upgrade-ruling five-piece shape: gate-adjustment order + serial single-slot + single sustained burst + DEFER fallback + precedent into canon).",
+      "doctor_signature": {
+        "type": "guard-deadlock-probe",
+        "check": "deadlock triad - all three must hold together: (1) >=2 seats' guards simultaneously parked in cooldown/hung state while holding queued compile rounds; (2) machine-wide LoadPercentage persistently above the gate threshold while no seat actually fires (zero coqc processes started, gun queue lengths do not shrink); (3) zero coqc diagnostics anywhere (no stderr, no rc lines - nothing has run at all). Discriminators: vs E5 timeout-cap-too-low and vs E12/E13 ambient windows - in this class nothing fired, so there are no rc/stderr faces to read; the evidence face is guard hang logs + jobs-side queue state + effective compute non-convergence. Law: a single seat may not raise its own LoadLimit/TempLimit or self-tune the gate; the cure rides the dispatcher ruling channel (upgrade -> ruling -> seat revival), then dep-family bank-serial gun order."
+      },
+      "status": "registered 2026-12-22 by registry-mint seat R1 (dated append, batch SETCI-RSI-RSIREV-001, case materialized w-dep-19 16-gun pre-gate freeze 2026-12-21, dispatcher ruling LoadLimit 60->92 + bank-serial; sync sequence attn live E1-E18 -> vault executed first per D-w, top id verified E18 before mint); prescription RX-20 (provisional)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E20",
+      "name": "extraction-numeral-termgraph-burn",
+      "case": "extraction numeral term-graph burn via certificate-face proof constants in the Separate Extraction list: the certificate pieces factorial_block_* carried theorem-constant bodies into the extraction name list, and each giant-numeral N literal (factorial near 260k! ~= 1.47M decimal digits; the binary constructor representation is a million-constructor-node term graph) forced the extraction code-generation pass to walk and print the whole graph - 30min per piece, x8 pieces = 240min per furnace of pure burn, live evidence b34/b40/b42 ending exactly 30min apart at the 1800s cap kill each (pre-A-rule furnaces). Two-leg cost asymmetry (L2): the Build/type-check leg reads the term structure fast (the heavy Build itself takes 26-38min) while the extraction code-generation leg walks and prints the full tree - same term, two legs, orders-apart cost. Surgery (RX-19, A rule + B seal): extraction list filtered to program constants (Definition/Fixpoint/Function/Instance/Record); proof constants (Theorem/Lemma/Corollary/Proposition/Example) are out of scope - extraction is code generation, certificates are not code, and a certificate's evidence is the kernel Qed itself; companion B: transparent Defined vm_compute proof bodies re-sealed to Qed (a transparent proof body is the fully-normalized computation term and the extraction traversal explodes on it; lw381_rev_* eight pieces rc0 as operative evidence). Terminal proof: furnace run 50745713072 @a609d6f7 gate7 ran 1h48m with zero 1800s cap burns (GATE7-BASELINE-WRITTEN skip_hits=1558/1615, four-cert green) against the pre-A b34->b40->b42 exact-30min/piece baseline.",
+      "doctor_signature": {
+        "type": "extraction-burn-probe",
+        "check": "burn triad - all three together: (1) coqc stderr zero bytes (the cap kill is not a compile error - the process is silently computing and printing); (2) driver.v mtime gaps at the 30min scale across consecutive batch items (b34/b40/b42 form: equal ~1800s spacing = per-item cap saturation, not a one-off); (3) kill exit rc=-9 at the 1800s cap. Discriminators: vs E5 timeout-cap-too-low - a content-red of this class FORBIDS a timeout-cap raise (contract timeout_change_law); the cure is the extraction-list A-rule filter, not a bigger cap; vs E12/E13 ambient windows - here the burn reproduces deterministically on the same items. Executable without compile: read the extraction name list and classify each name by declaration kind (program constant vs proof constant), flag proof constants as burn candidates; check driver/log mtimes for the 30min-spacing signature."
+      },
+      "status": "registered 2026-12-22 by registry-mint seat R1 (dated append, batch SETCI-RSI-RSIREV-001, case materialized pre-A furnaces b34/b40/b42 exact 30min/piece cap burns; post-surgery furnace run 50745713072 @a609d6f7 gate7 1h48m zero cap burn four-cert green); prescription RX-19 (provisional)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E21",
+      "name": "wash-dual-gate-gap",
+      "case": "wash dual-gate gap: the wave-wash lexical scan (G2 face) neither simulates compilation nor runs the tree-level canon gates, so pieces that pass all wash gates still fail at first real compile - 43/50 miss rate measured on the pr105wash wave. Three born-compile preleg gates close the gap: (1) filename-legality static gate (stem must match ^[A-Za-z][A-Za-z0-9_]*$ - a hyphen is an illegal identifier; 45 consecutive illegal-stem emissions intercepted by this gate); (2) tree-mapped true compile to rc0 in dependency topological order (doorb alphabetical-order misplacement precedent); (3) gate4+gate6 local tree-level canon (lexical bans + five-field alias + Prop census). Injury census of the gap: 45 illegal names + 30+ compile injuries + Prop-face findings all walked through the wash green. Upgrade of record (L9, the meta-lesson): every .v entering the push universe must pass born-compile + gate4 + gate6 - the preleg three gates promoted to wash-standard gates, minted as RX-21.",
+      "doctor_signature": {
+        "type": "gate-coverage-probe",
+        "check": "class signature: the born-compile preleg runs red while the wash five gates all read green - wash-green + compile-red on the same piece = this coverage gap, no exception. Counterpart probe executable without compile: for a staged pool, (1) stem legality regex scan, (2) dependency topological-order map + true compile to rc0 (the compile-simulation leg the wash lacks), (3) gate4 lexical/alias + gate6 Prop census at tree level; a piece green on wash gates but red on any preleg gate is intercepted before push. Any wash-procedure revision must state which of the three gates it covers - a wash face that covers none of them carries this gap by construction."
+      },
+      "status": "registered 2026-12-22 by registry-mint seat R1 (dated append, batch SETCI-RSI-RSIREV-001, case materialized pr105wash wave 43/50 miss - 45 illegal stems intercepted by the born-compile preleg + 43 compile injuries triaged); prescription RX-21 (provisional)",
+      "exp_card": "pending-link"
+    }
+  ]
+}

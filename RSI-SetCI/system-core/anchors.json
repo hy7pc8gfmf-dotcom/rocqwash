@@ -1,0 +1,73 @@
+{
+  "schema": "setci-rsi-anchors/1",
+  "minted": "2026-12-17",
+  "law": "external anchor file (K4 fix): every wave init gate re-measures these md5s; mismatch = redline stop. Amended only by a dated amendment.",
+  "amendments": [
+    {
+      "date": "2026-12-17",
+      "reason": "E9 registered (unguarded read of live-written file) - registry md5 refreshed"
+    },
+    {
+      "date": "2026-12-17",
+      "reason": "contract amendment: pins re-faced to origin-blob md5 + gate7_extract_baseline.json pinned (GAP-[PA002]-1/-2)"
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "cross-home integration amendment: ledger prov field + baseline rolls 1400->1463"
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "E10/E11 formally registered by INTEG001 registry-int - registry md5 refreshed"
+    },
+    {
+      "date": "2026-12-19c",
+      "reason": "canonical law: CANON.md added and pinned (7th anchor); template re-pinned after canon integration; prescriptions.md pinned post-CANON001 wave by wave owner"
+    },
+    {
+      "date": "2026-12-19d",
+      "reason": "prescriptions.md pinned as 8th anchor after CANON001 wave (10 prescriptions, precedent-chained)"
+    },
+    {
+      "date": "2026-12-19e",
+      "reason": "CANON v1.1 (adversarial-review fixes: completion law / independent readings / dance single-flight+cap / triage 3-value / provisional unlock / Rx citation carrier) + RX-03 locator correction; v1.2 queue: CONF-1 (user ruling) + MISS-1/2/3"
+    },
+    {
+      "date": "2026-12-19f",
+      "reason": "prescriptions.md corrected block re-written cleanly (bash backtick corruption repaired); anchors re-snapshotted to live-home current bytes"
+    },
+    {
+      "date": "2026-12-19g",
+      "reason": "post-INTEG002 final snapshot: drift [] re-pinned to live bytes (E12 registry + INTEG002 faces)"
+    },
+    {
+      "date": "2026-12-20",
+      "reason": "RX-12 lawfully appended to prescriptions.md by FIXUPLOAD yml-hardener seat (canon §3: new prescription before repair) - anchor refreshed"
+    },
+    {
+      "date": "2026-12-20b",
+      "reason": "anchor law amendment: registry.json and prescriptions.md are append-only EVOLUTION faces - their drift is lawful and logged, never a redline stop; hard-stop faces narrowed to contract/CHARTER/template/candidates-README/judge-template"
+    },
+    {
+      "date": "2026-12-20c",
+      "reason": "E14 registered to errors/registry.json + RX-14 lawfully appended to prescriptions.md by takeover seat (MACOFF-001 post-wave obligations, CANON §2 R2/R4) - both EVOLUTION faces re-pinned to live bytes"
+    },
+    {
+      "date": "2026-12-20b",
+      "reason": "E15 registered (net-checked after racing-writer discovery: E13/E14 were taken by parallel sessions) + RX-15 provisional; anchors re-snapshotted"
+    },
+    {
+      "date": "2026-12-20d",
+      "reason": "Rx-C promotion: contract.json gate7_extract_baseline.json pin re-faced to origin-blob LF md5 (3502b4a3151d7b1f8c6c5fdb2d40d279, commit af6f04c) - hard-stop face refreshed"
+    }
+  ],
+  "anchors": {
+    "contract.json": "6aa045ef0fab186c1b9a3be9c5de548b",
+    "CHARTER.md": "20dd6ee613e0e412b8249b7169d3e538",
+    "errors/registry.json": "92d3b2a38755da370abfd243e3b9bb3e",
+    "wf-setci-rsi.dwf.ts": "b139c9352bfc625911e580e36a6dbf24",
+    "candidates/README.md": "a2a7dcf91b53eebc78f1abac7c81eb4c",
+    "judge/pack-spec-template.json": "1e817b0e9b30985560fe4c5545ec0d7a",
+    "CANON.md": "164d48ef0a9e47fbded352df731e162a",
+    "prescriptions.md": "bf495855983c63a1b0e88551cd32c4ff"
+  }
+}
