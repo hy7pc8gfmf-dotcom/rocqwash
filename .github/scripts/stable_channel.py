@@ -13,13 +13,16 @@ Interface.  `python3 .github/scripts/stable_channel.py --repo OWNER/REPO
   read from the GITHUB_TOKEN environment variable (the workflow's
   `github.token`; no credential file is read).
 Dependencies.  Python 3 standard library only (json, os, sys, urllib).
-Evidence.  --selftest runs six frozen vectors on canned API responses
+Evidence.  --selftest runs eight frozen vectors on canned API responses
   (hold on equality, move on difference, create on absence, stale guard,
-  failed-run hold, the plan schema closed key set); zero network, zero
-  writes outside the process.
+  failed-run hold, the plan schema closed key set, the move route PATCHes
+  git/refs/tags/stable, the create route POSTs git/refs); zero network,
+  zero writes outside the process.
 Exit-codes.  0 the plan is hold or the move landed; 1 the move was
   requested and refused (the plan says why); 2 usage error.
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -99,7 +102,13 @@ def move(repo, token, ci_workflow):
         status, resp = _api(repo, "git/refs", token, method="POST",
                             body={"ref": "refs/{0}".format(STABLE_REF), "sha": sha})
     else:
-        status, resp = _api(repo, "git/{0}".format(STABLE_REF), token, method="PATCH",
+        # RED-CI-04 (20261223): the route is git/refs/{0} - the git-data
+        # ref-update endpoint PATCHes a ref under refs/, not a tag object
+        # under tags/. The former "git/{0}" route hit git/tags/stable,
+        # which does not exist as an updatable ref path, so a green-main
+        # stable advance could never land (the audit row 4 defect; the
+        # #251 fix landed in selfheal, the mover itself stayed broken).
+        status, resp = _api(repo, "git/refs/{0}".format(STABLE_REF), token, method="PATCH",
                             body={"sha": sha, "force": True})
     if status not in (200, 201):
         the_plan["action"] = "refused"
@@ -112,7 +121,8 @@ def move(repo, token, ci_workflow):
 
 
 def _selftest():
-    """Six frozen vectors on canned facts; 0 green, 1 red."""
+    """Eight frozen vectors on canned facts; 0 green, 1 red."""
+    global _api
     failures = []
 
     def check(name, cond, detail=""):
@@ -137,7 +147,62 @@ def _selftest():
           set(decide.__doc__ is not None for _ in [0]) == {True}
           and set(sample.keys()) == {"action", "reason", "run_head", "main_head",
                                      "stable_target", "run_id", "schema"})
-    print("STABLE-CHANNEL-SELFTEST: {0} vector(s), {1} FAIL".format(6, len(failures)))
+    # v7/v8 (RED-CI-04 20261223; GAP-[RWUPG4]-[7] seam): route-assertion
+    # vectors. The module-level _api face is the HTTP seam - the vectors
+    # rebind it to record (repo, path, method, body) and return canned
+    # (status, parsed) responses, driving move() end to end on canned
+    # facts (runs list 200, main ref 200, stable ref read): zero network,
+    # zero writes outside the process.
+    orig_api = _api
+    try:
+        canned = {
+            ("actions/workflows/ci.yml/runs?branch=main&status=success"
+             "&per_page=1", "GET"):
+                (200, {"workflow_runs": [{"head_sha": "s" * 40,
+                                          "conclusion": "success",
+                                          "id": 7}]}),
+            ("git/ref/heads/main", "GET"):
+                (200, {"object": {"sha": "s" * 40}}),
+        }
+        captured = []
+
+        def canned_api(repo, path, tok, method="GET", body=None):
+            captured.append((repo, path, method, body))
+            return canned.get((path, method),
+                              (200, {"object": {"sha": "0" * 40}}))
+
+        _api = canned_api
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = move("owner/repo", "t" * 8, "ci.yml")
+        patch_calls = [c for c in captured if c[2] == "PATCH"]
+        check("v7-move-route-patches-refs",
+              rc == 0 and len(patch_calls) == 1
+              and patch_calls[0][1] == "git/refs/tags/stable"
+              and patch_calls[0][3] == {"sha": "s" * 40, "force": True},
+              "captured=%r" % (patch_calls,))
+        captured[:] = []
+        canned404 = dict(canned)
+        canned404[("git/ref/tags/stable", "GET")] = (404, None)
+
+        def canned_api_404(repo, path, tok, method="GET", body=None):
+            captured.append((repo, path, method, body))
+            return canned404.get((path, method), (200, None))
+
+        _api = canned_api_404
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = move("owner/repo", "t" * 8, "ci.yml")
+        post_calls = [c for c in captured if c[2] == "POST"]
+        check("v8-create-route-posts-refs",
+              rc == 0 and len(post_calls) == 1
+              and post_calls[0][1] == "git/refs"
+              and post_calls[0][3].get("ref") == "refs/tags/stable"
+              and post_calls[0][3].get("sha") == "s" * 40,
+              "captured=%r" % (post_calls,))
+    finally:
+        _api = orig_api
+    print("STABLE-CHANNEL-SELFTEST: {0} vector(s), {1} FAIL".format(8, len(failures)))
     return 1 if failures else 0
 
 

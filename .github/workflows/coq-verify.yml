@@ -69,11 +69,29 @@ name: coq verify (Rocq 9.3)
 
 on:
   pull_request:
+  # RED-CI-02 (20261223): the battery previously triggered on pull_request
+  # only, so the kernel certificate was structurally unreachable for main
+  # generations - the automerge merge push is event-suppressed (GITHUB_TOKEN,
+  # see selfheal's post-merge judge) and nothing triggered on plain main
+  # pushes either. push: [main] covers the manual-merge push path (E13
+  # corollary: red-fix master-class PRs need maintainer manual merge);
+  # workflow_dispatch covers the post-merge judge dispatch and ad-hoc
+  # battery runs.
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   # queue, never cancel (same discipline family as the Main CI 9.3 furnace,
   # user order 20261114): an in-flight verification run drains serially.
-  group: coq-verify-pr-${{ github.event.pull_request.number }}
+  # RED-CI-02 (20261223): the group is event-aware - PR runs key on the PR
+  # number (as before); push and dispatch runs have no pull_request.number,
+  # which would collapse them into one shared literal group, so they key on
+  # the head sha instead. (Group prefix renamed from coq-verify-pr- : the
+  # rename orphans any dead queued group the same way the ci.yml v2 rename
+  # did; cancel-in-progress stays off, the queue-never-cancel discipline
+  # is untouched.)
+  group: coq-verify-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: false
 
 jobs:
