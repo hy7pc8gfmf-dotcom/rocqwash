@@ -13,7 +13,7 @@
 
 **rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: diagnostics are mechanical applications of type-theoretic structural criteria (verdict scope bounded by the honest-boundaries register in README_EN.md), every fix is idempotent and replayable, every verification is independently reproducible.
 
-> **Core Principle**: what can be mechanically verified via type-theoretic structural criteria shall never be delegated to probabilistic models.
+> **Core Principle**: within this repository, what can be mechanically verified via the in-repo type-theoretic structural criteria shall never be delegated to probabilistic models; the verdict scope of those criteria is bounded by the honest-boundaries register in [README_EN.md](README_EN.md).
 
 ## Status Snapshots
 
@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（94 例）/ CI 工作流占位 - test suite (94 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（95 例）/ CI 工作流占位 - test suite (95 cases) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -317,11 +317,11 @@ Since November 19, 2026 the toolchain closes its own loop: it audits its own
 tree, repairs its own failing cases, and verifies its own verifiers.
 
 - **Recursive tool family** (`tools/`): `tree_audit.py` (read-only tree health census over `.v`/`.lean` sources), `axiom_guard.py` (repo-wide axiom guard, one `Print Assumptions` verdict per theorem), `auto_round.py` (round admission, commit, ledger, rollback), `scheduler_lite.py` (TODO-SEAT threshold trigger), `repair_scope.py` (shared exclusion roster for the repair faces), `repair_weekly.py` (repair-outcome weekly distribution), `selfevolve_round.py` (one deterministic mechanical round: census → apply → verify → commit → push → CI judge).
-- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 94 non-underscore-prefixed `tools/*.py` (97 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
+- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 100 non-underscore-prefixed `tools/*.py` (103 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
 - **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) - the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
 - **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 - the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
 - **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) - one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
-- **MCP stdio server**: `tools/mcp_server.py` - newline-delimited JSON-RPC 2.0 over stdio, three methods, a 79-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 79`); protocol and security face in [docs/mcp.md](docs/mcp.md); the client wiring walkthrough in [docs/mcp-clients.md](docs/mcp-clients.md).
+- **MCP stdio server**: `tools/mcp_server.py` - newline-delimited JSON-RPC 2.0 over stdio, three methods, a 83-capability roster (frozen `SELFTEST_ROSTER_COUNT`; machine-checked by `tests/t_mcp_face.py` `EXPECTED_TOOLS = 83`); protocol and security face in [docs/mcp.md](docs/mcp.md); the client wiring walkthrough in [docs/mcp-clients.md](docs/mcp-clients.md).
 
 ## Quick Start
 
@@ -528,7 +528,7 @@ Set-carried predicate forms rather than edited in place (see Terms).
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
 3. **Canonical face-mapping wash** (Qlt→QltT / Qle→QleT' / ==→QeqT / bare=→Id+id_cong / nat≤→NatLe)
-4. **Compile verification** (RC=0 / magic `436f7121000160bc` = the `.vo` file-header magic bytes (version-specific: the Rocq 9.3.0 anchor, 0x160BC=90300; the 9.1-era value `436f712100015ff4` is retained in history - see `verify/verify_vo.py`) / vo newer than v / PA Closed = the Print Assumptions audit finds no axioms / coqchk Axioms:none)
+4. **Compile verification** (RC=0 / magic `436f7121000160bc` = the `.vo` file-header magic bytes (version-specific: the Rocq 9.3.0 anchor, 0x160BC=90300; the 9.1-era value `436f712100015ff4` is retained in history - see `verify/verify_vo.py`) / vo newer than v / PA Closed = the Print Assumptions audit finds no axioms / coqchk Axioms:none; the PA Closed and coqchk Axioms:none evidence is currently bounded to the `verified/` leaf family of this repository and does not auto-generalize to arbitrary `--v`/`--vo` inputs)
 5. **R4 three-source conjunction** (bare full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0)
 6. **gate7 English adaptation** (CJK→0 + five-field header 30-line cap)
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
@@ -569,7 +569,7 @@ verifies and certifies.
 | N=N name-table | LLM may miscount | `mac_stmt_names.py` ordinal full-equality assertion = mechanical |
 | UNION world integrity | LLM may skip dependency copies | Per-piece md5 manifest = mechanical leak-proof |
 
-**Core barrier**: These capabilities are not "better prompts" - they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
+**Core barrier**: These capabilities are not "better prompts" - they are mechanical checks run inside this repository, with verdict scope bounded by the honest-boundaries register in [README_EN.md](README_EN.md). QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion, stated for the canonical wash forms of this repository. No prompt engineering can override those in-repo mechanical criteria.
 
 ## License
 

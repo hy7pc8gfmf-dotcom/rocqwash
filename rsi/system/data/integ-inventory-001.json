@@ -1,0 +1,244 @@
+{
+  "schema": "setci-rsi-integ-inventory/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "survey-分家普查",
+  "generated_local": "2026-12-19T04:32:02+08:00",
+  "census_window_local": {
+    "start": "2026-12-19T04:24:00+08:00",
+    "end": "2026-12-19T04:32:02+08:00",
+    "method": "首动作逐字跑 python -I os.walk 扫描 + find/stat/md5sum/python 解析（全只读）",
+    "in_flight_note": "兄弟席在飞：skirtprep 家 ledger 于普查进行中（04:28:38）追加 skirtfix-init-20261218 行＝快照读数 9 新行→复检读数 10 新行；monsterclean 根层 04:16 仍落 prereg-fcast-mclean.json；回流席（ledger-int/cand-int）整合时必须重读各家 ledger 与 candidates/，本清单为快照非终态"
+  },
+  "scan_command": "python -I -c \"import os;[print(p) for p in [os.path.join(r,'rsi-work') for r,d,f in os.walk(r'D:/ComplexAnalysis/attn') if 'rsi-work' in d][:8]]\" → 输出 4 行（帽 [:8] 未触顶＝全 attn 恰 4 个 rsi-work 分家，与已知 4 家一致）",
+  "counts": {
+    "homes": 4,
+    "rowsToIntegrate": 10,
+    "excluded_duplicate_rows": 8,
+    "newCands": 2,
+    "newClasses": 2,
+    "newDistills": 0,
+    "newNoiseSamples": 0
+  },
+  "homes": [
+    {
+      "home": "_m2s317-inv119-prep-20261218",
+      "kind": "branch",
+      "rsi_work": "D:/ComplexAnalysis/attn/_m2s317-inv119-prep-20261218/rsi-work",
+      "ledger_snapshot": {
+        "mtime": "2026-12-18T11:56:40.7507362+08:00",
+        "rows_total": 6,
+        "rows_duplicate_of_live": 2,
+        "rows_new": 4,
+        "schema": "全部 10 新行经机械核验恰 9 字段（run_id/cand_id/round/wall_ms/compiled/keep/judge_pack_md5/verdict/ts），无越权新字段；prov 未带（按契约 2026-12-19 修正案由回流席整合时补）"
+      },
+      "new_candidates": [
+        {
+          "file": "rsi-work/candidates/cand-101-inv119-wound-prescriptions.json",
+          "mtime": "2026-12-18T11:27:17+08:00",
+          "bytes": 11015,
+          "md5": "eafa25c199c944449d4e14b7f2aab20d",
+          "in_live_home": false,
+          "summary": "cand-101 伤情清单 3 面（W1 Require 缺口 4 件 11 边 / W2 静态量表 mismatch 128 行·T_on_compute 111 canon-red / W3 born 编译伤在途）＋逐件处方候选 P1-P5；pack md5 7b1cd4e8b427832f3096286bf4e42ba9·claimed_outcome=no-advance-claimed；ledger 行 rsi-cand-local-20261218 与 rsi-applygate-local-20261218 各记其面，applygate 判 verdict=not-admitted（prm_ledger id=PRM-INV119-PREP-20261218-INV119-PREP-2026-b2a21e6b）"
+        }
+      ],
+      "new_class_preregistrations": [
+        {
+          "class": "E10-c",
+          "name": "batch-missing-dependency",
+          "carrier": "findings/rsi-doctor.md（家根层）§1.1 行20＋:97",
+          "status": "findings-only 预注册·registry 未动（五家 registry.json md5 同为 d73f9a5633274fc121a4a8b0f22ac75f＝逐字节未改·实测）",
+          "substance": "Require 边伤批缺依形状无既有类；4 缺模块（cwb_wall_rs12/cwb_rs_induct_leaf_certs/cwb_skirt_b128/cwb_skirt_b38）/11 边，未暂补则 12 个 staged 件结构首编红；注册须待 born-compile S14 分类后按 growth law"
+        },
+        {
+          "class": "E11-c",
+          "name": "v-statement-face-compile-error",
+          "carrier": "findings/rsi-doctor.md（家根层）§1.1 行21＋:96",
+          "status": "findings-only 预注册·registry 未动（同上实测）",
+          "substance": ".v 语句面编译红无既有 E 类覆盖（E3/E4 是 workflow-script 类）；content-red vs ambient-red 按 contract timeout_change_law 分类，content-red 禁提帽"
+        }
+      ],
+      "extra_faces": [
+        "INV120 波面（晚于该家 ledger 末行 11:56，无对应 ledger 行·如实登记）：findings/WAVE-ORDER-INV120.md（2026-12-18 16:54）·findings/prereg-fcast-inv120.json（17:11·fc-prereg/1·grade=HOLD·pack a3ff2a565b65cad147b5db0807541a0d）·data/pack-inv120.json＋pack-spec-inv120.json·根文件 wf-inv120-land-20261218.dwf.ts（17:52）；REFLOW 席注意：INV120 行若他日落 ledger 需另行快照",
+        "根层 findings 生产面：rsi-init.md/rsi-doctor.md/stage-dep.md/grade-scan.md/rsi-cand.md/_wave-inv119.md/_wave-inv120.md/WAVE-ORDER-INV120.md＋prm-feedback/*＋data/grade-scan-inv119.json 等"
+      ],
+      "new_distills": [],
+      "new_noise_samples": 0
+    },
+    {
+      "home": "_m2s317-skirtprep-20261218",
+      "kind": "branch",
+      "rsi_work": "D:/ComplexAnalysis/attn/_m2s317-skirtprep-20261218/rsi-work",
+      "ledger_snapshot": {
+        "mtime_first_read": "2026-12-19T04:07:12.6059952+08:00（5 行）",
+        "mtime_recheck": "2026-12-19T04:28:38.408144+08:00（6 行）",
+        "rows_total": 6,
+        "rows_duplicate_of_live": 2,
+        "rows_new": 4,
+        "in_flight": "第 6 行 skirtfix-init-20261218（round SKIRTFIX-20261218）于本席普查进行中追加＝在飞实证；根文件 wf-skirtfix-20261218.dwf.ts 04:24:01 落盘"
+      },
+      "new_candidates": [
+        {
+          "file": "rsi-work/candidates/cand-skirt-201.json",
+          "mtime": "2026-12-19T04:07:12+08:00",
+          "bytes": 9561,
+          "md5": "0b05ad5e1548c5ab746ca1a37eddfc30",
+          "in_live_home": false,
+          "summary": "cand-skirt-201 出生腿伤情：pool 137 件 vo_ok 114 / missing 23·伤情 7 行（b84-b88 重复头尾 content injury·planb4_u4c3_freezewin_40 缺模块 GAP-[SKIRTPREP]-4·b49-b55 UNCLASSIFIED 证据缺 GAP-[SKIRTPREP]-17·b56-b60 腿未闭·b48 外杀 GAP-[SKIRTPREP]-19·b81/b82·b125/b126 会话中断）＋处方 P1-P4（114→136 预测·expires 2026-12-26）；judge_pack_md5 b286ad997aefa65e5e4ddf17712437c9"
+        }
+      ],
+      "new_class_preregistrations": [],
+      "extra_faces": [
+        "根层 findings 生产面：SKIRT-PREP-CANON.md·born-sk1/2/3/6/8/9/10/12.md·stage-dep.md·grade-verify.md·gates-skirt.md·canon-mint.md·rsi-doctor.md（E1-E9 预注册＋波专 shard 期望行·无新 E 类，E1x-c 词面零命中实测）·rsi-cand.md·rsi-init.md·_wave-skirtprep.md·index.json",
+        "根层 data：born-sk*.json·gates-skirt.json·dep-precheck-adjudication.json·report-cand201-pool-verify.json 等",
+        "在飞：gate4ext-rsicand-b84b88.json（04:05）·wf-skirtfix-20261218.dwf.ts（04:24）·skirtfix-init ledger 行（04:28:38）"
+      ],
+      "new_distills": [],
+      "new_noise_samples": 0
+    },
+    {
+      "home": "_m2s317-monsterclean-20261219",
+      "kind": "branch",
+      "rsi_work": "D:/ComplexAnalysis/attn/_m2s317-monsterclean-20261219/rsi-work",
+      "ledger_snapshot": {
+        "mtime": "2026-12-19T03:53:42.4654877+08:00",
+        "rows_total": 3,
+        "rows_duplicate_of_live": 2,
+        "rows_new": 1
+      },
+      "new_candidates": [],
+      "new_class_preregistrations": [],
+      "extra_faces": [
+        "根层 findings 生产面：inventory-mc.md（cwb_rs_induct_leaf_certs.v 50,166 行静态四项缺口清点：3 继承 Prop / 0 vm_cast_no_check / 11 GRADE 缺标 / 0 header 缺；GAP-[MCLEAN]-3）·clean-data00.md·clean-imports.md·rsi-init.md",
+        "PRM 预注册（非 E 类）：findings/prereg-fcast-mclean.json（2026-12-19 04:16 落盘·rocqwash-prereg-fcast/1·CP1-packcast·grade=pending·confidence 0.55·pack 5a17561991dcb033615f9544847da8d6·ground_truth=null 待 #87 炉回填）",
+        "根层 data：inventory-mc.json·clean-data00-readout.json·pack-mclean.json＋pack-spec-mclean.json·_writer-pack-spec-mclean.py"
+      ],
+      "new_distills": [],
+      "new_noise_samples": 0
+    },
+    {
+      "home": "_m2s317-res87-data-20261219",
+      "kind": "branch",
+      "rsi_work": "D:/ComplexAnalysis/attn/_m2s317-res87-data-20261219/rsi-work",
+      "ledger_snapshot": {
+        "mtime": "2026-12-19T03:41:10.5261621+08:00",
+        "rows_total": 3,
+        "rows_duplicate_of_live": 2,
+        "rows_new": 1
+      },
+      "new_candidates": [],
+      "new_class_preregistrations": [],
+      "extra_faces": [
+        "根层 findings 生产面：monster-census.md·recon-sh2/4/5/8.md·rsi-init.md；data：recon-data-2/4/5/8.json（宽 grep 命中全部为 GAP-[RES87]-6 引用·81 处同 id；E1x-c 零命中＝无新类预注册实测）"
+      ],
+      "new_distills": [],
+      "new_noise_samples": 0
+    },
+    {
+      "home": "_setci-rsi-20261216",
+      "kind": "live",
+      "ledger_snapshot": {
+        "mtime": "2026-12-17T23:55:35.4362125+08:00",
+        "rows_total": 2,
+        "run_ids": ["furnace-49815017981", "furnace-50003738686"],
+        "note": "活家址 ledger 恰 2 行＝零污染，与波令『活家址 ledger 仍 2 行』一致"
+      },
+      "contract_md5": "97091ac57c9cf2d7d328488838169fac（2026-12-19 修正版：prov 字段＋baseline 1463·amendments 两案在卷）",
+      "anchors_md5": "ec674b47a66a7806fa50c2a58d2dee42（2026-12-19 04:20 更新）",
+      "candidates_dir": "cand-001..cand-005 共享 5 件＋README（无分家新件）"
+    }
+  ],
+  "excluded_duplicate_rows": {
+    "reason": "波令点名剔除：furnace-49815017981 / furnace-50003738686 两行各分家均有＝OBS001/002 复制·不回流",
+    "verification": "python -I 逐字段相等性核验：4 家各 2 行与活家址 2 行对象级相等；活家址恰含此 2 行（run_id 实测输出）",
+    "per_home_count": 2,
+    "total_excluded": 8
+  },
+  "rows_to_integrate": [
+    {"source_home": "_m2s317-inv119-prep-20261218", "row": {"run_id": "rsi-init-local-20261218", "cand_id": null, "round": "INV119-PREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "init: anchors 6/6 md5-match anti-hijack PASS; frozen main head 15dc8630c30191650639d0e2e61868da0bde7283 (origin/main, WAVE-ORDER concur); three forbiddens in force this wave: no-extract / no-certify / no-push", "ts": "2026-12-18T10:32:30+08:00"}},
+    {"source_home": "_m2s317-inv119-prep-20261218", "row": {"run_id": "rsi-doctor-local-20261218", "cand_id": null, "round": "INV119-PREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "doctor: anchors 6/6 md5-match; noise floor 74.1% stands as wave red-denominator (counts within-gen CV 0.0%, floor fresh 1.24d<7d stale-after 2026-12-23T20:55Z); E-patrol E1/E6/E7/E9 PASS, E2 PASS (frozen yml blob md5=pin 8f7a063e0bc32a011f7399585d830e64, LF blob, 4 COQLIB/ROCQLIB export pairs), E3 substitute PASS, E5 PASS+deviation-note (2400s wave-declared cap vs graded 600s), E8 RED-observation (WAVE-ORDER lacks prereg-binding line), E4 N/A (template zero-change); E10-c/E11-c new-class candidates pre-registered in findings only (registry untouched d73f9a56...); three forbiddens in force: no-extract/no-certify/no-push", "ts": "2026-12-18T10:51:24+08:00"}},
+    {"source_home": "_m2s317-inv119-prep-20261218", "row": {"run_id": "rsi-cand-local-20261218", "cand_id": "cand-101", "round": "INV119-PREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": "7b1cd4e8b427832f3096286bf4e42ba9", "verdict": "report: cand-101 minted（伤情清单 3 面＝W1 结构性 Require 缺口 4 件 11 边 / W2 静态量表 mismatch 128 行 T_on_compute 111 canon-red / W3 born 编译伤在途·mint 时读数 11 dep 行全绿）＋逐件处方候选 5 件 P1-P5（paths-not-contents 证据全引）；CP1 pack 封膛 rc0 md5=7b1cd4e8b427832f3096286bf4e42ba9（evidence 18/18 verbatim·drift 0·pin 11 卷·claimed_outcome=no-advance-claimed→机械 L0 路由）；keep/discard 不主张（依附 PRM 律·归盲判/波主）；静态闸独立复测 tree_audit 119 件 unsound 全零＋gate4ext PASS=119/FAIL=0 与 grade/born 席读数一致；模板顶层面 schema 拒收已如实登记（typed PACK-RED 后按 obs002 正形去键重产）；三禁全守（零提取/零认证/零推送）", "ts": "2026-12-18T11:27:42+08:00"}},
+    {"source_home": "_m2s317-inv119-prep-20261218", "row": {"run_id": "rsi-applygate-local-20261218", "cand_id": "cand-101", "round": "INV119-PREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": "7b1cd4e8b427832f3096286bf4e42ba9", "verdict": "apply-gate: proposal NOT applied and NOT pushed (RSI zero-push law; full 119-piece push awaits empty-furnace #83 green + user separate order); CP4 score agreement=1.0 false_green=0 zero_tolerance_ok=true (label mechanical=false prep-wave, verdict MISMATCH grade G2 route=escalate, per_route seat-path agree=1.0); CP5 prm_ledger appended id=PRM-INV119-PREP-20261218-INV119-PREP-2026-b2a21e6b verdict=not-admitted; --state re-read self-check {domain=INV119-PREP-20261218, admission_state=not-admitted, last_round=INV119-PREP-20261218-applygate-cp4cp5}; cand-101 prescriptions P1-P5 remain unexecuted proposals routed to the apply wave; anchors 6/6 re-measured MATCH; pack md5 re-measured 7b1cd4e8b427832f3096286bf4e42ba9 match; GAP-[INV119]-1/2/3 final-reviewed (routed, none executed this wave); E8 prereg RED observation confirmed -> GAP-[INV119]-4; three forbiddens in force: no-extract/no-certify/no-push", "ts": "2026-12-18T11:56:40+08:00"}},
+    {"source_home": "_m2s317-skirtprep-20261218", "row": {"run_id": "skirtprep-init-20261218", "cand_id": "init", "round": "SKIRTPREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "init-pass-anchors-6of6", "ts": "2026-12-18T18:36:07+08:00"}},
+    {"source_home": "_m2s317-skirtprep-20261218", "row": {"run_id": "skirtprep-doctor-20261218", "cand_id": "doctor", "round": "SKIRTPREP-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "doctor-preflight-pass-anchors6of6-noisefloor74.1-eprereg9bound", "ts": "2026-12-18T19:23:43+08:00"}},
+    {"source_home": "_m2s317-skirtprep-20261218", "row": {"run_id": "skirtprep-report-20261219", "cand_id": "cand-skirt-201", "round": "SKIRTPREP-20261218", "wall_ms": null, "compiled": 114, "keep": null, "judge_pack_md5": "b286ad997aefa65e5e4ddf17712437c9", "verdict": "report-bornleg-114of137-injuries7rows-repairprescriptions4", "ts": "2026-12-19T04:07:12+08:00"}},
+    {"source_home": "_m2s317-skirtprep-20261218", "row": {"run_id": "skirtfix-init-20261218", "cand_id": "init", "round": "SKIRTFIX-20261218", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "init-pass-anchors-6of6-rs-copy-reuse", "ts": "2026-12-19T04:28:38+08:00", "_census_note": "在飞行：本席首次读取（04:07 mtime·5 行）后于 04:28:38 追加；回流席整合时重读该家"}},
+    {"source_home": "_m2s317-monsterclean-20261219", "row": {"run_id": "mclean-init-20261219", "cand_id": "init", "round": "MCLEAN-20261219", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "init-pass-anchors-6of6", "ts": "2026-12-19T03:53:42+08:00"}},
+    {"source_home": "_m2s317-res87-data-20261219", "row": {"run_id": "res87-data-init-20261219", "cand_id": "init", "round": "RES87-DATA-20261219", "wall_ms": null, "compiled": null, "keep": null, "judge_pack_md5": null, "verdict": "init-pass-anchors-6of6-origin-main-51c0fce632d3", "ts": "2026-12-19T03:41:10+08:00"}}
+  ],
+  "new_candidates": [
+    {"cand_id": "cand-101", "file": "D:/ComplexAnalysis/attn/_m2s317-inv119-prep-20261218/rsi-work/candidates/cand-101-inv119-wound-prescriptions.json", "md5": "eafa25c199c944449d4e14b7f2aab20d", "absent_in_live_home": true, "absent_in_other_branch_homes": true, "pack_md5": "7b1cd4e8b427832f3096286bf4e42ba9", "claimed_outcome": "no-advance-claimed", "prescriptions": ["P1-relabel-ton-compute-grade-c", "P2-stage-4-gap-modules", "P3-born-red-prescription-slot", "P4-lra-body-disposition", "P5-scale-scope-referrals"]},
+    {"cand_id": "cand-skirt-201", "file": "D:/ComplexAnalysis/attn/_m2s317-skirtprep-20261218/rsi-work/candidates/cand-skirt-201.json", "md5": "0b05ad5e1548c5ab746ca1a37eddfc30", "absent_in_live_home": true, "absent_in_other_branch_homes": true, "pack_md5": "b286ad997aefa65e5e4ddf17712437c9", "prescriptions": ["P1 five-piece header repair", "P2 shard5 re-fire with stderr tee", "P3 skip-if-green resume of 5 unfinished pieces", "P4 planb4 deferral/repair ruling"]}
+  ],
+  "new_class_preregistrations": [
+    {"class": "E10-c", "name": "batch-missing-dependency", "home": "_m2s317-inv119-prep-20261218", "carrier": "findings/rsi-doctor.md §1.1（:20）＋:97", "registry_state": "untouched（registry.json md5 d73f9a5633274fc121a4a8b0f22ac75f 五家同值实测）", "gate": "born-compile S14 分类后按 growth law 注册"},
+    {"class": "E11-c", "name": "v-statement-face-compile-error", "home": "_m2s317-inv119-prep-20261218", "carrier": "findings/rsi-doctor.md §1.1（:21）＋:96", "registry_state": "untouched（同上）", "gate": "content-red vs ambient-red 按 timeout_change_law；content-red 禁提帽"}
+  ],
+  "prereg_artifacts_non_class": [
+    {"file": "_m2s317-inv119-prep-20261218/findings/prereg-fcast-inv120.json", "schema": "fc-prereg/1", "grade": "HOLD", "confidence": "0.8", "pack_md5": "a3ff2a565b65cad147b5db0807541a0d", "note": "INV120-LAND-20261218 CP2 pack-only 预注册"},
+    {"file": "_m2s317-monsterclean-20261219/findings/prereg-fcast-mclean.json", "schema": "rocqwash-prereg-fcast/1", "grade": "pending", "confidence": "0.55", "pack_md5": "5a17561991dcb033615f9544847da8d6", "note": "MCLEAN-20261219 CP1-packcast 条件预测·ground_truth=null 待 #87 炉回填"}
+  ],
+  "distills": {
+    "new_in_branch_homes": [],
+    "shared_identical_copies": [
+      {"file": "rsi-work/bank/distill-obs001.md", "md5": "8d5efeddee0e788d652dac1eb127f803", "present_in": "全部 5 家（md5 实测相同）"},
+      {"file": "rsi-work/bank/distill-obs002.md", "md5": "e61ef86ebca02f500b1477b7d82b4c50", "present_in": "全部 5 家（md5 实测相同）"}
+    ],
+    "conclusion": "分家无新蒸馏件；活家址 bank 已含同两件（同 md5）＝蒸馏回流零件"
+  },
+  "noise": {
+    "per_home_md5": "690ac5e5a3a884677d8235dd30a5e675（5 家同值实测）",
+    "conclusion": "分家 noise.json＝活家址逐字节复制，无新样本；刷新仍属 doctor 独占写（contract noise_write_authority），回流席不得以分家件刷新 noise",
+    "floor_of_record": "74.1%（inv119 rsi-doctor.md §2 定谳·fresh stale-after 2026-12-23T20:55Z）"
+  },
+  "md5_cross_home_table": {
+    "purpose": "同名校验判定 copy vs 新件（分家同名件全部与活家址逐字节相同＝copy 非新件）",
+    "identical_everywhere": {
+      "noise.json": "690ac5e5a3a884677d8235dd30a5e675",
+      "errors/registry.json": "d73f9a5633274fc121a4a8b0f22ac75f",
+      "findings/prereg-mint.json": "cb0be0d155744e745dc6d16767c3394a",
+      "findings/prereg-obs001.json": "700bf82e55f183c3e0b34d8b8f8ca9ac",
+      "findings/prereg-obs002.json": "3a368eda60e8c819752ecee53a10348d",
+      "bank/distill-obs001.md": "8d5efeddee0e788d652dac1eb127f803",
+      "bank/distill-obs002.md": "e61ef86ebca02f500b1477b7d82b4c50",
+      "candidates/cand-005-sibling-fix-shape.json": "5c6490a45c655793d579d803a4808d88"
+    },
+    "divergent": {
+      "contract.json": {"branch": "ef2fb1ea178e79f7682af03d8441c537（7937B 修正前版）", "live": "97091ac57c9cf2d7d328488838169fac（8317B 修正版）", "meaning": "分家仍持旧契约；回流走活家址修正版（prov 字段＋baseline 1463）"},
+      "anchors.json": {"branch": "7ae1ae556db31c0c9fc0f9ea8a8fbbcb（953B）", "live": "ec674b47a66a7806fa50c2a58d2dee42（1096B·2026-12-19 04:20）"}
+    },
+    "only_in_one_home": {
+      "cand-101-inv119-wound-prescriptions.json": "仅 inv119（eafa25c1...）",
+      "cand-skirt-201.json": "仅 skirtprep（0b05ad5e...）"
+    }
+  },
+  "exp_search": {
+    "symptom_strings": ["回流整合", "cross-home", "分家"],
+    "method": "mcp__rocqwash__exp_list 全量索引（无过滤）26 行逐行核读 titles/tags",
+    "result": "零命中（无回流整合/cross-home/分家主题卡）＝查无·如实登记",
+    "consumed_related_cards": ["ENG-report-slice-truncation-kills-pending-items（exp_get 全文·决策字段全文落盘律·本清单 verdict 全文带载即遵此卡）"]
+  },
+  "cli_face_registrations": [
+    "python -I 解析 ledger.jsonl（去重判定＋9 字段 schema 核验＋在飞行提取）＝CLI-face 登记（解析面·非 rocqwash 工具 CLI 活调）",
+    "find/stat/grep/md5sum 目录清点·时戳·词面检索·指纹对表＝CLI-face 登记（同上）",
+    "gh api 零调用（本席无网络面需求）"
+  ],
+  "mcp_faces": {
+    "live_consumed": ["skills_get(rocqwash-mcp-calling 全文)", "capability_index(mode=summary·92 器行)", "exp_list(全量 26 行)", "exp_get(ENG-report-slice-truncation-kills-pending-items)", "exp_append(batch=SETCI-RSI-INTEG-001·id=EXP-20261218-0103)"],
+    "not_applicable": [
+      {"face": "prm_pack", "reason": "本席为只读普查席·无候选主张需要封膛（PRM 五点链属 candidate/judge/apply 步）", "substitute": "回流席/审判席按五点链自带 pack 面；本席回执以 prm_feedback={path,count} 承载"},
+      {"face": "prm_score", "reason": "无盲判 rows 可计分（零判定轮）", "substitute": "同上"},
+      {"face": "prm_route", "reason": "无 judge verdict×grade×confidence 三元组可路由", "substitute": "同上"},
+      {"face": "prm_ledger", "reason": "无校准轮记录可 append（普查席非 admission 面）", "substitute": "同上"},
+      {"face": "tree_audit", "reason": "零 .v 树面消费（普查对象为 ledger/candidates/findings/bank 元数据·非 .v 源树）；零 CPU 律下无编译树审计需求", "substitute": "各家自有 tree_audit 收据已在卷（如 inv119 findings/treeaudit-stage119-doctor.json·monsterclean data/tree_audit-inventory-mc-stage.json）"}
+    ]
+  },
+  "observations": [
+    "波令『新行 9 条』与首快照（04:24-04:26）一致；复检（04:30）增第 10 行 skirtfix-init-20261218（04:28:38 在飞追加）＝以实扫为准入清单并显式标 _census_note",
+    "inv119 家存在 INV120 波面（WAVE-ORDER-INV120.md 16:54＋prereg-fcast-inv120.json 17:11＋pack-inv120.json＋wf-inv120-land-20261218.dwf.ts 17:52）但该家 ledger 无对应行——落行缺位如实登记，回流席留意后续快照",
+    "skirtprep 家 skirtfix 波刚启动（wf-skirtfix-20261218.dwf.ts 04:24:01·gate4ext-rsicand-b84b88.json 04:05）＝兄弟席活跃，本清单具时效",
+    "分家 errors/registry.json 五家同 md5＝E10-c/E11-c 确未入册（findings-only 预注册纪律正确）；E10/E11 正式入册须由 doctor+main 会话按 growth law 执行（非回流席直抄）",
+    "分家 contract.json 全部为修正前旧版 ef2fb1ea——回流时 prov 字段依据以活家址修正版 97091ac5 为准",
+    "monsterclean/res87 家 candidates/ 仅共享 5 cand 拷贝（md5 同活家址）＝零新候选"
+  ],
+  "updated": "2026-12-19"
+}

@@ -12,7 +12,7 @@ Interface.  `python -I mcp_server.py [--stdio] [--http PORT [--http-host HOST]]
   loop: --selftest exits with the frozen vectors, --help exits 0, an
   unknown flag exits 2, no flag serves stdio; --require-fresh refuses
   (exit 1) a tree behind the last fetched origin/main, naming the
-  refresh command.  The service face needs ROCWASH_HOME at the repository
+  refresh command.  The service face needs ROCQWASH_HOME at the repository
   root and answers one compact JSON-RPC 2.0 object per request (contract:
   docs/mcp.md; the HTTP binding and auth posture in the extended contract).
 Dependencies.  Python 3 standard library only (argparse, atexit,
@@ -21,7 +21,7 @@ Dependencies.  Python 3 standard library only (argparse, atexit,
   json, os, re [skill_query tokenizer], signal [POSIX tree kill],
   shutil [selftest temp cleanup],
   subprocess, sys, tempfile [task artifacts], time, threading);
-  registered CLIs resolve under ROCWASH_HOME.
+  registered CLIs resolve under ROCQWASH_HOME.
 Evidence.  tests/t_mcp_face.py asserts the 68-name roster and the wire
   contract; --selftest self-proofs the frozen interface-shape and
   dispatcher round-trip vectors (initialize with the repository version
@@ -88,7 +88,7 @@ Exit-codes.  0 green (selftest pass, --help, stdin end of file); 1 selftest
 #   control fields are popped before the argv build, so no child sees
 #   them.  Audit ledger (M-U10): one append-only JSONL line per outcome
 #   {ts, tool, args-digest, challenge, outcome} - pure facts, never a
-#   self-verdict - at docs/elicitations.jsonl under ROCWASH_HOME,
+#   self-verdict - at docs/elicitations.jsonl under ROCQWASH_HOME,
 #   redirectable with env ROCQWASH_ELICITATION_LOG (the suite pins it
 #   at a temporary file).
 # HTTP face detail: the listener binds 127.0.0.1 unless --http-host
@@ -122,7 +122,7 @@ Exit-codes.  0 green (selftest pass, --help, stdin end of file); 1 selftest
 #   .txt) is policy-extension (the executable check runs first so the
 #   sharper security reason is the one reported).  An accepted upload
 #   writes the bytes to the intake directory (env ROCWASH_UPLOAD_DIR,
-#   default <ROCWASH_HOME>/uploads, created on demand; on the default
+#   default <ROCQWASH_HOME>/uploads, created on demand; on the default
 #   path the repository .gitignore gains an uploads/ line when missing)
 #   under the content-addressed name <sha256>.<class>, appends one
 #   pure-fact ledger line {ts, class, sha256, md5, bytes, path} to
@@ -287,7 +287,7 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # change_card_gen, the zero-network CHANGE card generator and
 # VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 79
+SELFTEST_ROSTER_COUNT = 83
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -574,10 +574,113 @@ def _face_skills_get(msg_id, arguments):
     return _tool_result(msg_id, _credential_scan_or_refuse(text), False)
 
 
+def _exp_ledger_path(home):
+    """The exp_append ledger path: env ROCWASH_EXPERIENCE_DIR wins, else
+    <home>/docs/exp-ledger.jsonl - the same resolution chain as
+    tools/exp_port.py resolve_ledger, so a reader of this face sees
+    exactly the rows exp_append wrote."""
+    env_dir = os.environ.get("ROCWASH_EXPERIENCE_DIR", "")
+    if env_dir:
+        return os.path.join(env_dir, "exp-ledger.jsonl")
+    return os.path.join(home, "docs", "exp-ledger.jsonl")
+
+
+def _face_exp_list_ledger(msg_id, arguments):
+    """exp_list store=ledger: the docs/exp-ledger.jsonl rows exp_append
+    wrote, read back by id/tool/batch/actor (the sticky loop's readback
+    half; mirrors the exp_port query-half semantics, read-only)."""
+    tag = arguments.get("tag")
+    ctype = arguments.get("type")
+    if tag is not None or ctype is not None:
+        return _tool_result(
+            msg_id,
+            "capability 'exp_list': the tag/type filters apply to the "
+            "cards store only (ledger rows carry no tags/type fields); "
+            "drop them or call without store=ledger",
+            True,
+        )
+    home = os.environ.get(HOME_ENV, "")
+    ledger_path = _exp_ledger_path(home)
+    rows = []
+    if not os.path.isfile(ledger_path):
+        return _tool_result(
+            msg_id,
+            "capability 'exp_list': ledger not found: {0} (exp_append "
+            "creates it on first write; an absent ledger is fail loud, "
+            "never an empty guess)".format(ledger_path),
+            True,
+        )
+    with open(ledger_path, "r", encoding="utf-8") as handle:
+        for lineno, raw in enumerate(handle, 1):
+            line = raw.strip()
+            if not line:
+                continue
+            try:
+                entry = json.loads(line)
+            except ValueError as exc:
+                return _tool_result(
+                    msg_id,
+                    "capability 'exp_list': ledger line {0} is not valid "
+                    "JSON ({1}): {2}".format(lineno, exc, ledger_path),
+                    True,
+                )
+            if not isinstance(entry, dict):
+                return _tool_result(
+                    msg_id,
+                    "capability 'exp_list': ledger line {0} is not a JSON "
+                    "object: {1}".format(lineno, ledger_path),
+                    True,
+                )
+            rows.append(entry)
+    want_id = arguments.get("id")
+    want_batch = arguments.get("batch")
+    want_actor = arguments.get("actor")
+    picked = []
+    for entry in rows:
+        if want_id is not None and entry.get("id") != want_id:
+            continue
+        if want_batch is not None and want_batch.lower() not in \
+                str(entry.get("batch", "")).lower():
+            continue
+        if want_actor is not None and want_actor.lower() not in \
+                str(entry.get("actor", "")).lower():
+            continue
+        picked.append(entry)
+    filters = {"store": "ledger", "id": want_id,
+               "batch": want_batch, "actor": want_actor}
+    payload = {
+        "schema": "rocqwash-exp-ledger-list/1",
+        "count": len(picked),
+        "total": len(rows),
+        "filters": filters,
+        "ledger": ledger_path,
+        "entries": picked,
+    }
+    if len(picked) == 0:
+        # The ledger readback is FINAL data like the card index: zero
+        # count confirms absence under the given filters; the next step
+        # is the idempotent exp_append, never another lookup variant.
+        payload["dedup_final"] = True
+        payload["NEXT_ACTION"] = "exp_append"
+    return _tool_result(
+        msg_id,
+        _credential_scan_or_refuse(
+            json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        ),
+        False,
+    )
+
+
 def _face_exp_list(msg_id, arguments):
     """exp_list: index-level experience card rows with the optional tag,
     type and batch filters (all optional, AND-composed); a zero-count
-    result is a legal outcome, never an error."""
+    result is a legal outcome, never an error.  store="ledger" reads the
+    exp_append ledger docs/exp-ledger.jsonl instead (id/batch/actor
+    filters; the tool filter stays an exp_port query half - the ledger
+    face never promised a tool property on its schema)."""
+    store = arguments.get("store") or "cards"
+    if store == "ledger":
+        return _face_exp_list_ledger(msg_id, arguments)
     global _EXP_LOOP_STREAK
     with _EXP_LOOP_LOCK:
         if _EXP_LOOP_STREAK >= EXP_LOOP_LOCK_AT:
@@ -662,7 +765,11 @@ def _face_exp_list(msg_id, arguments):
 
 def _face_exp_get(msg_id, arguments):
     """exp_get: the full text of one experience card by id, read at the
-    index entry's path resolved inside the repository root only."""
+    index entry's path resolved inside the repository root only.  U2-18:
+    when the id misses the cards index, the exp_append ledger resolves
+    too (exact id match over the same _exp_ledger_path chain), so the
+    sticky loop's read-back leg closes inside the MCP surface (the
+    ZB96:4 disease: a verifiable EXP row answering typed not-found)."""
     card_id = arguments["id"]
     entries, err = _load_index(msg_id, "exp_get", ("experience", "_index.json"))
     if err is not None:
@@ -672,9 +779,47 @@ def _face_exp_get(msg_id, arguments):
         None,
     )
     if entry is None:
+        # U2-18 ledger fallthrough: EXP-* rows live in the exp_append
+        # ledger, not the cards index.  Same parsing discipline as the
+        # exp_list ledger face: a corrupt line is a typed refusal, never
+        # a silent skip.
+        ledger_path = _exp_ledger_path(os.environ.get(HOME_ENV, ""))
+        if os.path.isfile(ledger_path):
+            with open(ledger_path, "r", encoding="utf-8") as handle:
+                for lineno, raw in enumerate(handle, 1):
+                    line = raw.strip()
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except ValueError as exc:
+                        return _tool_result(
+                            msg_id,
+                            "capability 'exp_get': ledger line {0} is not "
+                            "valid JSON ({1}): {2}".format(lineno, exc,
+                                                           ledger_path),
+                            True,
+                        )
+                    if not isinstance(row, dict):
+                        return _tool_result(
+                            msg_id,
+                            "capability 'exp_get': ledger line {0} is not a "
+                            "JSON object: {1}".format(lineno, ledger_path),
+                            True,
+                        )
+                    if row.get("id") == card_id:
+                        return _tool_result(
+                            msg_id,
+                            _credential_scan_or_refuse(
+                                json.dumps(row, ensure_ascii=False,
+                                           sort_keys=True)
+                            ),
+                            False,
+                        )
         return _tool_result(
             msg_id,
-            "capability 'exp_get': card id not found in the experience index: "
+            "capability 'exp_get': id not found in the experience index "
+            "nor the exp_append ledger: "
             "{0}".format(card_id),
             True,
         )
@@ -2306,6 +2451,7 @@ TOOL_SPECS = [
             ("evidence", "--evidence"),
             ("batch", "--batch"),
             ("actor", "--actor"),
+            ("family_id", "--family-id"),
         ),
         # Schema properties consumed by the dispatcher itself, before the
         # argv build (declared per spec so the V4 one-to-one law stays
@@ -2319,6 +2465,7 @@ TOOL_SPECS = [
                 "evidence": {"type": "string", "description": "evidence pointer of the entry"},
                 "batch": {"type": "string", "description": "batch label of the entry"},
                 "actor": {"type": "string", "description": "optional actor (seat or operator name) carried verbatim on the appended ledger row; empty default (the field is first-class since the micro-ticket that promoted the points-line prefix workaround; it stays outside the idempotent fingerprint seen set); CLI flag --actor"},
+                "family_id": {"type": "string", "description": "optional gap-family shape key carried as familyId on the appended ledger row (U2-18, CL-23: a gap ticket declares its family shape without overloading the points text); outside the idempotent fingerprint seen set; empty default omits the key; query it back with exp_list store=ledger or exp_port query --family-id; CLI flag --family-id"},
                 "dedup_tag": {"type": "string", "description": "optional dedup tag: before appending, the experience index is checked for an entry carrying this tag; a hit returns the existing entries with exists=true and appends nothing (decide from them whether to re-call without dedup_tag), a miss proceeds with the normal idempotent append; consumed server-side, never forwarded to exp_port argv (20261210 anti-attractor Plan A)"},
             },
             required=("tool", "points"),
@@ -2329,6 +2476,9 @@ TOOL_SPECS = [
             "re-appending an already-seen entry returns the existing id and writes "
             "nothing). The optional actor field rides the appended row verbatim when "
             "provided and stays outside the fingerprint seen set. The optional "
+            "family_id field carries the gap-family shape key as familyId (U2-18: "
+            "declare a gap ticket's family shape without overloading the points "
+            "text; also outside the seen set). The optional "
             "dedup_tag field folds the pre-append dedup lookup into this same "
             "atomic call (20261210 anti-attractor Plan A): a hit returns the "
             "existing entries with exists=true and appends nothing, a miss appends "
@@ -2438,7 +2588,16 @@ TOOL_SPECS = [
             "Merge probe ledgers into a chain-root graph and a ranked list (tools/chain_graph.py, "
             "graph schema rocqwash-chain-graph/1; the ledgers array carries one LEDGER.json path "
             "per element). Zero network face. The CLI also dispatches a --selftest frozen-vector "
-            "face before argparse; it is not part of the INDEX entry line and not exposed here."
+            "face before argparse; it is not part of the INDEX entry line and not exposed here.  "
+            "Accepted ledger contract (U2-12, stated inline so a fresh lane "
+            "does not recover it from typed rejections): each ledger file "
+            "must be the rocqwash-probe-ledger/1 records shell - a JSON "
+            "object whose records member is an OBJECT keyed by record "
+            "(leg) name, never an array; each record carries rc as an int "
+            "(0 pass, 1 red), verdict/missing/red as strings, and missing "
+            "and red are never lists (a missing list or an int red is a "
+            "typed rejection, the historically burned shape).  The "
+            "numeric_probe --ledger-out face emits exactly this shell."
         ),
     },
     {
@@ -2464,6 +2623,12 @@ TOOL_SPECS = [
             "(cw.sh four-place mutual inspection plus the tools/ generic-entry reconciliation), the "
             "count check (suite roster versus README count lines) and the flag check (doc-cited "
             "flags versus real --help output, capped) (tools/doc_lint.py, schema rocqwash-doclint/1). "
+            "Required inputs (U2-38, zt118:7): cw.sh at the audited repo root "
+            "plus README.md, README-cw.md and tests/run_tests.sh - a missing "
+            "input answers the typed exit 9 'missing input' wording, never a "
+            "silent skip; the tool-table gate lands every new face as a "
+            "drift row (unrouted=0 at every landing, a removed route is a "
+            "missing-route drift, and any drift row makes the run exit 1). "
             "Zero network face; the flag check runs in-repo tools with --help only (read-only)."
         ),
     },
@@ -3149,7 +3314,13 @@ TOOL_SPECS = [
             "so equal inputs give byte-identical output; the only write is the "
             "explicit caller-named --out gap ledger; --json prints to stdout; "
             "zero gaps is data (empty cluster list, exit 0); missing or "
-            "corrupt input exits 9 fail-loud. Zero network face."
+            "corrupt input exits 9 fail-loud.  Ticket form (U2-18): a gap "
+            "row is keyed by its family shape, so the ledger line that "
+            "feeds this face should declare the family shape in the "
+            "familyId field (exp_append --family-id) - never overload the "
+            "points text with protocol tokens; the TODO-SEAT token "
+            "requirement itself stays on the gap_cluster CLI face. Zero "
+            "network face."
         ),
     },
     # ---- the MCP roster-expansion work stream 2 (the M2 ticket): eleven
@@ -3334,7 +3505,12 @@ TOOL_SPECS = [
             "configured the tool exits 111 as an honest skip judging "
             "nothing rather than simulating; the --rocq and --coqchk "
             "binary-path flags and the temp-retention --keep flag are not "
-            "exposed over MCP (the binary faces stay CLI-side)."
+            "exposed over MCP (the binary faces stay CLI-side).  Window "
+            "ceiling: a multi-file repository cannot finish inside the "
+            "60s synchronous harness call window (a 10-.v scratch repo "
+            "timed out at the window while the server later completed the "
+            "same run); long axiom workloads ride the task slow lane "
+            "instead of the synchronous call, never a wider window."
         ),
     },
     {
@@ -3489,7 +3665,7 @@ TOOL_SPECS = [
         ),
         "schema": _object_schema(
             {
-                "verify_target": {"type": "string", "description": "run the P4 mechanical verification faces over this target (the local ai_flavor / norm_lint / doc_lint instruments at their standing paths, merged into the verification matrix JSON rocqwash.i18n.verify/1); CLI flag --verify-target"},
+                "verify_target": {"type": "string", "description": "run the P4 mechanical verification faces over this target (the local ai_flavor / norm_lint / doc_lint instruments at their standing paths, merged into the verification matrix JSON rocqwash.i18n.verify/1); file-only: a directory target answers the typed rc9 'target file not found' wording while the sibling instruments ai_flavor_detect/norm_lint accept trees; CLI flag --verify-target"},
                 "emit_tenpoint": {"type": "string", "description": "emit the P5 human ten-point review form for this target (a variant per target-face shape; the engine emits the form, it never produces a verdict); CLI flag --emit-tenpoint"},
                 "json_out": {"type": "string", "description": "write the run report JSON to this caller-named path; CLI flag --json"},
                 "selftest": {"type": "boolean", "description": "run the offline selftest and exit; CLI flag --selftest"},
@@ -3499,7 +3675,18 @@ TOOL_SPECS = [
             "E4 P4/P5 verification faces (tools/i18n_verify.py): the P4 "
             "face runs the mechanical instruments over --verify-target in "
             "read-only probe runs and the P5 face emits the human "
-            "ten-point review form for --emit-tenpoint. Zero network "
+            "ten-point review form for --emit-tenpoint.  verify_target "
+            "is file-only: a directory target answers the typed rc9 "
+            "'target file not found' wording (sibling instruments "
+            "ai_flavor_detect/norm_lint accept trees; this face does "
+            "not).  A findings run exits rc 1 and carries a one-line "
+            "stdout summary (per-face pass/findings counts and the "
+            "report path) ahead of the caller-named --json file, so the "
+            "typed receipt is visible at the face boundary.  The "
+            "doc_lint leg binds the tool's own repository tree by "
+            "default (the --repo default resolves to the tree containing "
+            "the tool); pass a repo explicitly when the target lives "
+            "elsewhere. Zero network "
             "face. The --ingest-tenpoint face (the verdict write-back "
             "into the segment ledger) is not exposed over MCP, and the "
             "instrument-path override flags stay CLI-side (the standing "
@@ -3997,13 +4184,15 @@ TOOL_SPECS = [
         "arg_map": (
             ("claim", "--claim"),
             ("out", "--out"),
+            ("ledger_out", "--ledger-out"),
             ("selftest", "--selftest"),
         ),
         "schema": _object_schema(
             {
                 "claim": {"type": "string", "description": "claim file: a JSON array of claim objects, each carrying id, kind, statement, the discriminating field left|interval|target, and source_anchor (tool-required for the probe face; --selftest runs without it); CLI flag --claim"},
                 "out": {"type": "string", "description": "additionally write the JSON report to this caller-named path; CLI flag --out"},
-                "selftest": {"type": "boolean", "description": "run the frozen 42-vector group in-process and exit (takes no other flag); bare CLI flag --selftest"},
+                "ledger_out": {"type": "string", "description": "additionally write the rocqwash-probe-ledger/1 records shell (the probe ledger chain_graph consumes as input) to this caller-named path; CLI flag --ledger-out"},
+                "selftest": {"type": "boolean", "description": "run the frozen selftest vector group in-process and exit (takes no other flag; the vector count is the tool's own frozen constant, never restated here); bare CLI flag --selftest"},
             }
         ),
         "description": (
@@ -4012,24 +4201,61 @@ TOOL_SPECS = [
             "rocqwash-numeric-probe/1): reads the caller-named --claim "
             "JSON array and mechanically re-verifies each claim with "
             "Fraction exact arithmetic, zero floats, zero subprocess, "
-            "zero network.  kind rational-bound executes A < B / A <= B / "
-            "A = B (entries as p/q strings or declared-precision decimals, "
+            "zero network.  Arguments must be the object form {claim, "
+            "out?, ledger_out?} - a bare array is refused by the schema "
+            "guard, never interpreted.  kind rational-bound executes "
+            "A < B / A <= B / A = B / A > B / A >= B (entries as p/q "
+            "strings or declared-precision decimals, "
             "a decimal carrying the band value +/- 10^-d/2 for its d "
             "written fraction digits, an explicit precision k overriding "
-            "d, a bare integer an exact point); kind interval-containment "
-            "executes x-band containment in [lo, hi]; kind "
-            "transcendental-plan (zeta/theta/psi/ln targets) emits a "
-            "bound-discipline verification plan and returns PLANNED, the "
-            "honest plan-only face until a high-precision backend ticket "
-            "lands, never a fabricated numeric verdict; any claim whose "
-            "numbers fail to parse lands an honest UNPARSED row.  One "
+            "d, a bare integer an exact point; the exponent form 1e-3 is "
+            "not in the entry grammar and lands UNPARSED); kind "
+            "interval-containment "
+            "executes x-band containment in [lo, hi] (the interval must "
+            "be the nested object with exactly the keys x, lo, hi); kind "
+            "transcendental-plan token-scans the target (zeta/theta/psi/"
+            "ln families) into a bound-discipline verification plan and "
+            "returns PLANNED - the target must be a non-empty string, an "
+            "object-form target is UNPARSED, and PLANNED is the honest "
+            "plan-only face until a high-precision backend ticket lands, "
+            "never a fabricated numeric verdict; kind gcd-eq executes "
+            "gcd(|p|, |q|) == n on the WRITTEN integer pair (left as a "
+            "p/q fraction string, right as the claimed gcd as an exact "
+            "integer point); kind non-integer executes 'the exact "
+            "written value is not an integer' on one entry (value); the "
+            "ceil/floor bracket idiom: N = ceil(x) casts as the two-row "
+            "pair (N-1 < x, x < N).  Band semantics: op '=' between an "
+            "exact point and a declared-precision decimal executes "
+            "exact-point equality only - a byte-identical same-digit "
+            "decimal pair compares FALSE, never point-in-band; strict "
+            "comparisons against a band edge compare at that decimal's "
+            "own band, so an honest FAIL can masquerade as tolerance - "
+            "recast exact bounds as p/q points (the FAIL-basis recast "
+            "hint names the band), and power-of-ten denominators echo "
+            "their parsed exponent in the row basis so a zero-run scale "
+            "typo is a one-look check.  Any claim whose "
+            "numbers fail to parse lands an honest UNPARSED row, "
+            "including an integer literal over the interpreter digit "
+            "limit (the typed basis names the limit and the measured "
+            "digit counts).  One "
             "JSON report line: per-claim verdicts (PASS / FAIL / PLANNED "
             "/ UNPARSED) with the exact executed comparison recorded in "
             "each row basis, counts wrapped {value, basis}, and the "
             "top-level scan_face coverage statement.  rc 0 iff no FAIL "
-            "and no UNPARSED row; rc 1 names every red row id on stderr "
-            "(fail loud); rc 2 usage.  --selftest runs the frozen "
-            "42-vector group offline in-process (takes no other flag)."
+            "and no UNPARSED row; rc 1 names every red row on stderr as "
+            "'red row <ordinal>/<total>: id=<id> kind=<kind>' BEFORE the "
+            "report dump (fail loud); rc 2 usage.  Path base: caller-"
+            "named --claim/--out/--ledger-out resolve against the server "
+            "process CWD, not the calling package - pass absolute "
+            "paths.  The accepted op domain is the "
+            "comparison operators only (the OPS table spellings <, <=, "
+            "=, >, >= and their word/==/!=/<> aliases); an arithmetic "
+            "token such as + or - is an UNPARSED row with a typed basis, "
+            "never evaluated.  Claim-object key contract: a rational-bound "
+            "claim carries left/op/right with op the operator field; an "
+            "interval-containment claim carries an interval object with "
+            "exactly the keys x, lo, hi.  --selftest runs the frozen "
+            "vector group offline in-process (takes no other flag)."
         ),
     },
     {
@@ -4041,11 +4267,13 @@ TOOL_SPECS = [
         "arg_map": (
             ("from_statements", "--from-statements"),
             ("from_repo", "--from-repo"),
+            ("out", "--out"),
         ),
         "schema": _object_schema(
             {
                 "from_statements": {"type": "string", "description": "statement-block file: theorem statements in the audited repo's own syntax, one per block, blank-line separated, text exactly as the repo states it (tool-required on this face unless from_repo is given; the two faces are mutually exclusive); CLI flag --from-statements"},
                 "from_repo": {"type": "string", "description": "audited repo root: enumerate line-start theorem/lemma declarations in *.lean files (the lean_axiom_sweep enumeration face; .git skipped) and cast each as --from-statements does (tool-required on this face unless from_statements is given; the two faces are mutually exclusive); CLI flag --from-repo"},
+                "out": {"type": "string", "description": "batch output root override (caller-named; default absent = the shared CLI default vacgen_batch_out under the repository root); CLI flag --out"},
             }
         ),
         "description": (
@@ -4063,10 +4291,28 @@ TOOL_SPECS = [
             "two flags are mutually exclusive and either one is "
             "tool-required (calling neither lands the v1 single-challenge "
             "face, which usage-errors rc 1 without --in).  arg_map covers "
-            "exactly these two real flags; the batch output root is the "
-            "CLI default vacgen_batch_out under the repository root (the "
-            "--out redirect is not exposed here; caller duty rides with "
-            "the underlying CLI).  Per-statement failures are counted, "
+            "exactly these two real flags plus the batch --out root: the "
+            "default output root is vacgen_batch_out under the repository "
+            "root, single-flight shared state that concurrent callers "
+            "clobber - an unconfigured MCP caller must extract its "
+            "per-statement bytes (casts/, reports/, sources/, summary."
+            "json) immediately after the call returns, and a caller that "
+            "can collide passes out=<caller-named dir> to land the whole "
+            "batch under its own root.  Statement grammar scope: the "
+            "block matcher is Lean-gated (lowercase theorem/def "
+            "declarations); Coq/Rocq capital-Theorem blocks land honest "
+            "UNPARSED rows by design today - the grammar acceptance is "
+            "deferred, never silently, and Coq-domain casts should route "
+            "to the in-roster Coq-domain face vacgen_coq_generate, which "
+            "parses the same statement faces over --from-v (statement_"
+            "coq_gate serves the per-statement Coq gate check); the "
+            "vacgen_coq from-v enumeration itself does not yet enumerate "
+            "Definition:Prop heads - that residue is GAP-[PRMFBUP2]-[29], "
+            "registered, not silently dropped.  The from-statements block "
+            "grammar casts only declarations carrying a top-level := body "
+            "(the value-bearing form): a statement-only block lands an "
+            "honest UNPARSED row, never a fabricated skeleton.  "
+            "Per-statement failures are counted, "
             "never raised: an unparseable statement is an honest UNPARSED "
             "row with the parse reason carried verbatim, never a silent "
             "skip; rc 0 batch complete, rc 1 batch-level fail-loud.  Zero "
@@ -4424,8 +4670,8 @@ TOOL_SPECS = [
         ),
         "schema": _object_schema(
             {
-                "repo": {"type": "string", "description": "repository root to measure (default: the server's ROCWASH_HOME working directory); CLI flag --repo"},
-                "json": {"type": "boolean", "description": "write the report JSON object to this path instead of stdout; CLI flag --json"},
+                "repo": {"type": "string", "description": "repository root to measure (default: the server's ROCQWASH_HOME working directory); CLI flag --repo"},
+                "json": {"type": "string", "description": "write the report JSON object to this path instead of stdout; CLI flag --json"},
                 "selftest": {"type": "boolean", "description": "run the six frozen fixture vectors (three offset states, two refusal forms, the schema closed key set) on private temporary directories; zero network; CLI flag --selftest"},
             }
         ),
@@ -4485,14 +4731,14 @@ TOOL_SPECS = [
         "handler": _face_skills_get,
         "schema": _object_schema(
             {
-                "name": {"type": "string", "description": "skill directory name; resolves <ROCWASH_HOME>/skills/<name>/SKILL.md"},
+                "name": {"type": "string", "description": "skill directory name; resolves <ROCQWASH_HOME>/skills/<name>/SKILL.md"},
             },
             required=("name",),
         ),
         "description": (
             "Return the full SKILL.md text of one skill by name (in-server "
             "builtin face): the file is resolved as "
-            "<ROCWASH_HOME>/skills/<name>/SKILL.md; the name argument must "
+            "<ROCQWASH_HOME>/skills/<name>/SKILL.md; the name argument must "
             "be a bare single path segment (no separators, no dot segments; "
             "the guard refuses anything else) so the read cannot traverse "
             "out of the skills/ directory.  A missing SKILL.md is a "
@@ -4508,13 +4754,16 @@ TOOL_SPECS = [
         "net_gated": False,
         "fixed_args": [],
         "arg_map": (),
-        "params": ("tag", "type", "batch"),
+        "params": ("tag", "type", "batch", "store", "id", "actor"),
         "handler": _face_exp_list,
         "schema": _object_schema(
             {
-                "tag": {"type": "string", "description": "optional filter: a card matches when this tag is in its tags list"},
-                "type": {"type": "string", "description": "optional filter: exact match on the card type field"},
-                "batch": {"type": "string", "description": "optional filter: exact match on the card batch field"},
+                "tag": {"type": "string", "description": "optional filter, cards store only: a card matches when this tag is in its tags list (rejected on the ledger store: ledger rows carry no tags)"},
+                "type": {"type": "string", "description": "optional filter, cards store only: exact match on the card type field (rejected on the ledger store)"},
+                "batch": {"type": "string", "description": "optional filter: cards store, exact match on the card batch field; ledger store, case-insensitive substring match on the row batch field"},
+                "store": {"type": "string", "enum": ["cards", "ledger"], "description": "which experience store to list: cards (default, the experience/_index.json card index) or ledger (the docs/exp-ledger.jsonl rows exp_append writes, schema rocqwash-exp/1, read-only)"},
+                "id": {"type": "string", "description": "optional filter, ledger store only: exact match on the entry id"},
+                "actor": {"type": "string", "description": "optional filter, ledger store only: case-insensitive substring match on the actor field"},
             }
         ),
         "description": (
@@ -4526,7 +4775,17 @@ TOOL_SPECS = [
             "tags list), type (exact match on the card type), and batch "
             "(exact match on the card batch field); all three optional, "
             "AND-composed, a zero-count result is a legal "
-            "outcome.  Zero network, zero writes, ungated; the payload "
+            "outcome.  store=ledger reads the appended experience ledger "
+            "docs/exp-ledger.jsonl (the exp_append store, the sticky "
+            "loop's own write target) instead of the card index: rows "
+            "come back in full (schema rocqwash-exp/1, read-only) under "
+            "the ledger filters id (exact match), batch (case-"
+            "insensitive substring), and actor (substring), the same "
+            "resolution semantics as the exp_port query half; an "
+            "absent or corrupt ledger is a typed error, never an empty "
+            "guess, and a zero-count result is data (the idempotent "
+            "append is the next action, not another lookup variant).  "
+            "Zero network, zero writes, ungated; every payload "
             "passes the serve-time credential scan (a hit is the typed "
             "CREDENTIAL-SCAN-REFUSAL error result)."
         ),
@@ -4550,7 +4809,12 @@ TOOL_SPECS = [
             "builtin face): the id is looked up in experience/_index.json "
             "and the card file is read at the entry's path, resolved inside "
             "the repository root only (a path that escapes the root is a "
-            "fail-loud isError result, never followed).  An unknown id or a "
+            "fail-loud isError result, never followed).  U2-18: when the "
+            "id misses the cards index, the exp_append ledger resolves "
+            "too (exact id match over the env-ROCQWASH_EXPERIENCE_DIR / "
+            "<home>/docs/exp-ledger.jsonl chain) and the full row JSON "
+            "is the answer - an EXP-* ledger row is no longer a typed "
+            "not-found.  An unknown id in BOTH stores or a "
             "missing card file is a fail-loud isError result.  Zero "
             "network, zero writes, ungated; the payload passes the "
             "serve-time credential scan (a hit is the typed "
@@ -4570,7 +4834,7 @@ TOOL_SPECS = [
             "List memory cards with their frontmatter summaries only "
             "(in-server builtin face).  Memory root: the ROCQWASH_MEMORY_ROOT "
             "environment variable when set, else the in-repo fixture root "
-            "<ROCWASH_HOME>/tests/fixtures/memory (the CI-testable default); "
+            "<ROCQWASH_HOME>/tests/fixtures/memory (the CI-testable default); "
             "the live memory root is served by pointing ROCQWASH_MEMORY_ROOT "
             "at a CLI memories project memory directory, e.g. "
             "C:/Users/Live/.zcode/cli/memories/projects/<key>/memory.  "
@@ -4875,7 +5139,7 @@ TOOL_SPECS = [
         "schema": _object_schema(
             {
                 "scan": {"type": "string", "description": "receipt/workflow .md file or directory of .md files to scan; a missing scan object is the CLI exit 1, never an empty report; CLI flag --scan"},
-                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS joined with docs/census-tools.json); default the server's ROCWASH_HOME working directory; a missing root or roster source is the CLI exit 9; CLI flag --repo"},
+                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS joined with docs/census-tools.json); default the server's ROCQWASH_HOME working directory; a missing root or roster source is the CLI exit 9; CLI flag --repo"},
                 "selftest": {"type": "boolean", "description": "run the six frozen fixture vectors (the hit form, the not-applicable-registered form, the zero-hit form, the unknown-face RED row, the rc-1 missing scan object, the rc-9 missing repo path) on private temporary directories; zero network; CLI flag --selftest"},
             }
         ),
@@ -5023,7 +5287,7 @@ TOOL_SPECS = [
         "schema": _object_schema(
             {
                 "report": {"type": "string", "description": "the SOLVE report markdown path; a missing report file is the CLI exit 9; --report is required unless selftest; CLI flag --report"},
-                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS), the physical-evidence walk (the local git cat-file, the on-disk file checks), and the duplicate-title card scan (experience/ and experience/promote-inbox/); default the server's ROCWASH_HOME working directory; a missing root, roster source, or emit-card directory is the CLI exit 9; CLI flag --repo"},
+                "repo": {"type": "string", "description": "repository root supplying the live roster (the AST of tools/mcp_server.py TOOL_SPECS), the physical-evidence walk (the local git cat-file, the on-disk file checks), and the duplicate-title card scan (experience/ and experience/promote-inbox/); default the server's ROCQWASH_HOME working directory; a missing root, roster source, or emit-card directory is the CLI exit 9; CLI flag --repo"},
                 "emit_card": {"type": "string", "description": "draft the ENG-<slug>.md skeleton (frontmatter with every contract field, the five body sections prefilled verbatim, status: pending-review) into this caller-named directory - the promote-inbox landing is the coordinator's argument, the canon experience/ set is never written by this face; CLI flag --emit-card"},
                 "json": {"type": "string", "description": "mirror the rocqwash-solve-check/1 report to this caller-owned path; CLI flag --json"},
                 "selftest": {"type": "boolean", "description": "run the five frozen fixture vectors (the complete green form with the card-draft field assertions, the missing-fields form, the illegal-face-name form, the physical-evidence-missing form, the duplicate-reminder form) on private temporary directories; zero network; CLI flag --selftest"},
@@ -5083,7 +5347,7 @@ TOOL_SPECS = [
         "schema": _object_schema(
             {
                 "mode": {"type": "string", "enum": ["check", "apply", "verify"], "description": "check = the net-gated offset measurement (git fetch with the ghproxy reroute fallback, then {current, latest, behind, newFaces} against docs/VERSIONS.json; any network failure is the typed NET-BLOCKED object with zero side effects); apply = the controlled landing (three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then git pull --ff-only, then the credential gate bash tests/run_tests.sh bounded by ROCWASH_SYNC_TEST_TIMEOUT default 900 s; gate red or timeout rolls back to the original sha with the typed CREDENTIAL-RED / CREDENTIAL-TIMEOUT object; an unresolvable gate runner (no bash on PATH or at the git installation root) is the typed CREDENTIAL-GATE-UNAVAILABLE object with the same rollback); verify = the post-restart re-verification (mcp_server --selftest plus count_guard, both local); CLI flag --mode"},
-                "repo": {"type": "string", "description": "repository root to align (default: the server's ROCWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
+                "repo": {"type": "string", "description": "repository root to align (default: the server's ROCQWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
                 "target_sha": {"type": "string", "description": "apply only: the caller-confirmed sha the walk is expected to land on - the elicitation identifier, confirmed verbatim at the gate; a landed head that disagrees rolls back with the typed TARGET-SHA-MISMATCH object; CLI flag --target-sha"},
                 "json": {"type": "string", "description": "write the result JSON object to this caller-named path instead of stdout; CLI flag --json"},
                 "selftest": {"type": "boolean", "description": "run the seven frozen fixture vectors (the two check states, the NET-BLOCKED typed form, the diverged and dirty pre-refusals, the credential-gate red with rollback, the credential-gate green with landing) on private temporary git fixtures over local-filesystem remotes; zero real network; CLI flag --selftest"},
@@ -5151,7 +5415,7 @@ TOOL_SPECS = [
         ),
         "schema": _object_schema(
             {
-                "repo": {"type": "string", "description": "repository root to record (default: the server's ROCWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
+                "repo": {"type": "string", "description": "repository root to record (default: the server's ROCQWASH_HOME working directory); a path that is not a git work tree is CLI exit 9 with the reason; CLI flag --repo"},
                 "anchor_sha": {"type": "string", "description": "the previous anchor sha (default: the docs/VERSIONS.json latest_sha, else HEAD - the bootstrap form, the roster delta then measured working tree against the anchor tree); a non-resolving anchor is CLI exit 9; CLI flag --anchor-sha"},
                 "out_dir": {"type": "string", "description": "write the CHANGE card into this caller-named directory (default: docs/ beside VERSIONS.json); the card is the bilingual CHANGE-<date>-<sha12>.md record; CLI flag --out-dir"},
                 "json": {"type": "string", "description": "write the result JSON object to this caller-named path instead of stdout; CLI flag --json"},
@@ -5325,7 +5589,12 @@ TOOL_SPECS = [
             "summary.zero_tolerance_ok false; only malformed input goes "
             "red.  Pure function of the rows bytes: no timestamps, no "
             "network, no subprocess; identical rows in, identical score "
-            "bytes out.  Output: one JSON line {schema, metric_rubric, "
+            "bytes out.  The external-anchor family (the opt-in "
+            "--anchor-source re-check and the U2-3 --anchor-required "
+            "audit mode whose unavailable/zero-anchored-rows answers rc5 "
+            "with the payload still shipped) stays CLI-side, exactly "
+            "like the rest of the anchor option family.  Output: one "
+            "JSON line {schema, metric_rubric, "
             "counts, per_label, summary[, per_route]}.  rc 0 emits the "
             "score line; rc 9 names every offending row on stderr and "
             "writes no out (fail loud, never a partial score); rc 2 "
@@ -5460,6 +5729,155 @@ TOOL_SPECS = [
             "typed CREDENTIAL-SCAN-REFUSAL error result)."
         ),
     },
+    # ---- the PRM remediation-wave registration increment (20261220, four
+    # kind "cli" faces over the PRM capability-layer tools landed by
+    # #244: the gt-backfill byte-surgical prereg filler, the
+    # route-to-ledger vocabulary bridge, the mirror-face pre-flight
+    # census, and the Coq statement-face grammar gate; each
+    # --selftest-proven offline before registration, zero network, no
+    # writes outside the caller-named --out; registration order as
+    # listed, appended at the TOOL_SPECS tail, mirrored by
+    # EXPECTED_TOOLS in tests/t_mcp_face.py)
+    {
+        "name": "prm_gt_backfill",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_gt_backfill.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("prereg", "--prereg"),
+            ("gt", "--gt"),
+            ("out", "--out"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "prereg": {"type": "string", "description": "prereg json file carrying the single \"ground_truth\": null token (tool-required unless selftest); CLI flag --prereg"},
+                "gt": {"type": "string", "description": "GT object: path to a json file (a missing file is parsed as an inline json string); CLI flag --gt"},
+                "out": {"type": "string", "description": "write the backfilled prereg to this caller-named path (prefix/suffix bytes and the forecast subtree hold verbatim); CLI flag --out"},
+                "selftest": {"type": "boolean", "description": "run the three frozen vectors (empty, multi-key, embedded-position GT) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM ground-truth backfill face (tools/prm_gt_backfill.py): "
+            "standardized byte-surgical replacement of the single token "
+            "\"ground_truth\": null inside a PRM prereg json with a typed "
+            "GT object - single-token byte surgery guarantees prefix/"
+            "suffix equality and forecast-subtree zero-touch, and the "
+            "json round-trip is verified before the output is written.  "
+            "Replaces the ad-hoc per-wave hand-written backfill scripts "
+            "(three prior cases ZT41 5d20934f, ZT38 ad200b43, ZU16-"
+            "summary 18f6c2ab, all independently verified).  rc 0 surgery "
+            "done, one OK line carrying old_md5/new_md5; rc 1 named FAIL "
+            "(ground_truth null token not found, GT still null after "
+            "surgery, json round-trip broken) with no out written; rc 2 "
+            "usage.  --selftest runs the three frozen vectors offline "
+            "in-process."
+        ),
+    },
+    {
+        "name": "prm_vocab_bridge",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_vocab_bridge.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("route", "--route"),
+            ("grade", "--grade"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "route": {"type": "string", "description": "route verdict to translate: MATCH, MISMATCH, or INSUFFICIENT (prm_route.py vocabulary); CLI flag --route"},
+                "grade": {"type": "string", "description": "judge grade G1|G2|G3 riding the translation (default G2, the documented default); CLI flag --grade"},
+                "selftest": {"type": "boolean", "description": "run the frozen vector group (route x grade table) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM route-to-ledger vocabulary bridge (tools/"
+            "prm_vocab_bridge.py): translates the prm_route.py route "
+            "vocabulary into the prm_ledger.py admission vocabulary over "
+            "the frozen table (MATCH -> admitted at every grade, "
+            "MISMATCH -> not-admitted, INSUFFICIENT -> pending; the "
+            "grade reflects quality, never admission).  Cures the "
+            "first-shot rc9 vocabulary refusals documented in ZT38 and "
+            "ZT22 with zero silent rewording: the mapping is logged in "
+            "the output line route=<rv> -> ledger=<lv>, and an unknown "
+            "route verdict passes through untranslated (data, never a "
+            "crash).  Pure function; no network, no state.  rc 0 with "
+            "the translation line; rc 2 usage.  --selftest walks the "
+            "frozen route x grade vector group in-process."
+        ),
+    },
+    {
+        "name": "prm_mirror_census",
+        "kind": "cli",
+        "cli": os.path.join("tools", "prm_mirror_census.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("dir", "--dir"),
+            ("verbose", "--verbose"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "dir": {"type": "string", "description": "faces directory to census (tool-required unless selftest, must be a directory); CLI flag --dir"},
+                "verbose": {"type": "boolean", "description": "additionally print the per-face detail census (bytes and md5 per present face); CLI flag --verbose"},
+                "selftest": {"type": "boolean", "description": "run the three frozen vectors (empty, partial, full dir) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "PRM mirror-face census face (tools/prm_mirror_census.py): "
+            "pre-flight device check over the frozen eight-face PRM "
+            "roster (_http_backoff.py, chain_graph.py, numeric_probe.py, "
+            "prm_ledger.py, prm_pack.py, prm_route.py, prm_score.py, "
+            "verify_prm_install.py) in a caller-named directory, so "
+            "mirror-face absence is known before wave start instead of "
+            "being discovered mid-wave by seats (the ZT31-36 darwin "
+            "line, ZT37, ZT40, ZB31-laursrc friction cases).  Health "
+            "verdict: GREEN all expected faces present, YELLOW at least "
+            "half present, RED below half.  rc 0 GREEN; rc 1 YELLOW or "
+            "RED with the absent list named (a shortfall is data, never "
+            "a crash); rc 2 usage.  --selftest runs the three frozen "
+            "vectors offline in-process."
+        ),
+    },
+    {
+        "name": "statement_coq_gate",
+        "kind": "cli",
+        "cli": os.path.join("tools", "statement_coq_gate.py"),
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (
+            ("file", "--file"),
+            ("verbose", "--verbose"),
+            ("selftest", "--selftest"),
+        ),
+        "schema": _object_schema(
+            {
+                "file": {"type": "string", "description": ".v source file to scan (tool-required unless selftest, must exist); CLI flag --file"},
+                "verbose": {"type": "boolean", "description": "verbosity detail flag over the scanned statement census; CLI flag --verbose"},
+                "selftest": {"type": "boolean", "description": "run the frozen .v fixture vector (Theorem/Lemma/Definition/Corollary extraction, 4/4 names, statements non-empty) in-process and exit (takes no other flag); bare CLI flag --selftest"},
+            }
+        ),
+        "description": (
+            "Coq/Rocq statement-face grammar gate (tools/"
+            "statement_coq_gate.py): extracts the statement faces "
+            "(Theorem/Lemma/Corollary/Proposition/Definition/Fixpoint/"
+            "Inductive/Example/Remark/Fact/Instance heads with name, "
+            "1-based line, keyword, statement body, has_proof) from a .v "
+            "file so PRM chains can judge statement faces that "
+            "statement_probes (vacgen) cannot parse (12/12 UNPARSEABLE "
+            "from ZB31); also scans the Proof bodies for toy-level "
+            "patterns (reflexivity/lia/omega/Lqa one-liners, the TG3/TG4 "
+            "grading-whitepaper face).  Zero compilation: the gate reads "
+            "source text only.  rc 0 with one statements count line plus "
+            "the per-statement census lines (and the toy-proof count "
+            "when any); rc 2 usage.  --selftest runs the frozen .v "
+            "fixture vector offline in-process."
+        ),
+    },
 
 ]
 
@@ -5508,7 +5926,7 @@ _TYPE_CHECKS = {
 # argv build, so no child can ever see them.  Audit ledger (M-U10):
 # one append-only JSONL line per outcome - ts, tool, args-digest,
 # challenge, outcome, pure facts and never a self-verdict - at
-# docs/elicitations.jsonl under ROCWASH_HOME, redirectable with env
+# docs/elicitations.jsonl under ROCQWASH_HOME, redirectable with env
 # ROCQWASH_ELICITATION_LOG (the suite pins it at a temporary file).
 
 ELICITATION_LOG_ENV = "ROCQWASH_ELICITATION_LOG"
@@ -5637,7 +6055,7 @@ def _elicitation_refusal_text(reason):
 
 def _elicitation_audit_path():
     """The audit ledger path: env override first, then
-    <ROCWASH_HOME>/docs/elicitations.jsonl; None when neither resolves
+    <ROCQWASH_HOME>/docs/elicitations.jsonl; None when neither resolves
     (the event is dropped with one stderr note, never a guessed path)."""
     override = os.environ.get(ELICITATION_LOG_ENV, "")
     if override:
@@ -5959,6 +6377,48 @@ def _sync_offset(home):
     return int(ahead_s), int(behind_s), ""
 
 
+def _edit_distance_at_most_one(a, b):
+    """Exact Levenshtein distance capped at 1 (integer two-pointer walk;
+    returns 2 for every distance above 1).  Pure helper of the U2-16
+    near-miss diagnostics; no imports, no floats."""
+    if a == b:
+        return 0
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return 2
+    if la > lb:
+        a, b, la, lb = b, a, lb, la
+    i = j = diff = 0
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+        else:
+            diff += 1
+            if diff > 1:
+                return 2
+            if la == lb:
+                i += 1
+                j += 1
+            else:
+                j += 1
+    return diff + (lb - j)
+
+
+def _near_miss_env_keys(target, env=None):
+    """Env keys at edit distance 1 from the target, sorted (U2-16).
+
+    The home gate refuses on the verbatim key - the one-letter spelling
+    trap (mu-gap-verdict-20261210.md:74 precedent; ZB59:21 five spawn
+    losses) - so the refusal NAMES the near-miss keys visible in this
+    process env instead of leaving the caller to spot the typo.  Bounded
+    to the first 8 hits; never raises."""
+    source = os.environ if env is None else env
+    hits = sorted(k for k in source.keys()
+                  if k != target and _edit_distance_at_most_one(k, target) == 1)
+    return hits[:8]
+
+
 def _require_fresh_refusal(home):
     """The --require-fresh gate decision: "" when serving may proceed,
     otherwise the refusal text naming the refresh command."""
@@ -6050,10 +6510,20 @@ def _handle_tools_call(msg_id, params):
     _validate_arguments(spec, arguments)
     home = os.environ.get(HOME_ENV, "")
     if not home:
+        # U2-16 near-miss diagnostics: a one-letter spelling difference is
+        # the standing trap, so the typed refusal names the near-miss keys
+        # this process can actually see (ZB59:21 five-loss precedent).
+        # The gate itself stays verbatim and never loosens.
+        near = _near_miss_env_keys(HOME_ENV)
+        hint = (
+            " Near-miss env key(s) visible in this process: %s (a one-letter "
+            "spelling difference is the standing trap; rename the key and "
+            "restart, or use the --home spawn flag)." % ", ".join(near)
+        ) if near else ""
         return _tool_result(
             msg_id,
             "capability '{0}' cannot run: environment variable {1} is not set; set it to "
-            "the rocqwash repository root and restart the server (docs/mcp.md section 4).".format(name, HOME_ENV),
+            "the rocqwash repository root and restart the server (docs/mcp.md section 4).{2}".format(name, HOME_ENV, hint),
             True,
         )
     # 20261210 Plan A (exp_append dedup_tag): fold the check-before-write
@@ -6172,6 +6642,14 @@ def _run_cli_spec(msg_id, spec, name, home, arguments):
     if err:
         chunks.append("[stderr] " + err.rstrip("\r\n"))
     text = "\n".join(chunks) if chunks else "(no output)"
+    # U2-24 (receipt form, decided here): the two-part text form is the
+    # STABLE contract - line 1 is exactly "exit code: N", lines 2+ are the
+    # child output ([stderr]-tagged when the child wrote stderr).  A bare
+    # JSON parse of the text field must skip line 1 (the ZB52:14
+    # first-bridge lesson); removal would break every existing seat
+    # parser that already strips the prefix, so the form is pinned here
+    # and the parse recipe is documented in docs/mcp.md (the doc face is
+    # that file's owner).  Never reword or reorder the prefix.
     return _tool_result(msg_id, "exit code: {0}\n{1}".format(code, text), code != 0)
 
 
@@ -7311,7 +7789,7 @@ def _selftest():
             and payload.get("path")
             == os.path.join(v11_home, "uploads", good_sha + ".json")
             and os.path.isfile(payload.get("path", "")),
-            "the default intake path is <ROCWASH_HOME>/uploads",
+            "the default intake path is <ROCQWASH_HOME>/uploads",
         )
         v11_gitignore = os.path.join(v11_home, ".gitignore")
         with open(v11_gitignore, "r", encoding="utf-8") as handle:
@@ -8090,7 +8568,7 @@ def _upload_policy_reason(ext_token):
 def _upload_dir():
     """The intake directory: env ROCWASH_UPLOAD_DIR when set (a suite or
     an operator pins it outside the repository), else the default
-    <ROCWASH_HOME>/uploads.  Returns (path, is_default); (None, False)
+    <ROCQWASH_HOME>/uploads.  Returns (path, is_default); (None, False)
     when neither env resolves - the caller refuses loudly instead of
     guessing a path."""
     override = os.environ.get(UPLOAD_DIR_ENV, "")
@@ -8127,7 +8605,7 @@ def _upload_ensure_gitignore(repo_root):
 
 def _upload_ledger_path():
     """The upload ledger path: env override first, then
-    <ROCWASH_HOME>/docs/uploads-ledger.jsonl; None when neither resolves
+    <ROCQWASH_HOME>/docs/uploads-ledger.jsonl; None when neither resolves
     (the record is dropped with one stderr note, never a guessed path)."""
     override = os.environ.get(UPLOAD_LEDGER_ENV, "")
     if override:
@@ -8655,6 +9133,17 @@ def _build_parser():
         "refresh command (opt-in staleness gate, default off)",
     )
     parser.add_argument(
+        "--home",
+        metavar="PATH",
+        default=None,
+        help="repository root injected as {0} for this process before any "
+        "face dispatch (U2-16): the spawn-form escape hatch for hosts whose "
+        "env propagation drops the value between hops (the ZB59:21 two-hop "
+        "case, 5x reproduced); must be an existing directory (usage exit 2 "
+        "otherwise); gate semantics unchanged - an unset env with no --home "
+        "stays the typed refusal".format(HOME_ENV),
+    )
+    parser.add_argument(
         "--stdio",
         action="store_true",
         help="serve the newline-delimited JSON-RPC stdio face on stdin and "
@@ -8671,6 +9160,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.selftest:
         return _selftest()
+    if args.home:
+        # U2-16 --home: the non-env injection path.  Applied before the
+        # require-fresh gate and every dispatch so all HOME_ENV reads see
+        # it; a bad path usage-errors rc 2 (never a silent fallback).
+        if not os.path.isdir(args.home):
+            sys.stderr.write(
+                "mcp_server: --home is not a directory: %s\n" % args.home)
+            return 2
+        os.environ[HOME_ENV] = args.home
     if args.require_fresh:
         refusal = _require_fresh_refusal(os.environ.get(HOME_ENV, ""))
         if refusal:

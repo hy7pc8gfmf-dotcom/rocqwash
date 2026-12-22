@@ -1,0 +1,78 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-002",
+  "seat": "ledger-int",
+  "leg": "cross-home ledger reflow (append-only): re-read 9 sibling homes at integration time, independently recompute the fingerprint dedup against the survey reconciliation table, verify 9-key schema, append M'=14 new rows with uniform prov per contract amendment 2026-12-19, count assertion 12+14=26",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-002",
+  "base": "live ledger pre-state 12 rows (md5 9ddbcd04a1c28047a229cbf98b4c17be, byte-prefix proof 6537B); integration window 2026-12-19T16:1x-16:24+08:00; sibling snapshot = read-time rescan (6/3/4/17/13/7/13/15/14 = 92 rows, per-home rows+mtime identical to survey snapshot, zero in-flight growth in window)",
+  "verdict": "reflow-complete-14-rows-appended",
+  "counts": {
+    "homes_reread": 9,
+    "rows_raw_rescan": 92,
+    "gate1_excluded_live12": 78,
+    "gate1_clusters": 12,
+    "gate2_batch_dups": 0,
+    "unique_M": 14,
+    "rows_integrated": 14,
+    "rows_schema_9key_ok": 14,
+    "inventory_fp9_sequence_equal": true,
+    "inventory_entry_field_mismatches": 0,
+    "fp8_ts_shift_hits": 0,
+    "cross_home_count_all": 1,
+    "prov_rows_added": 14,
+    "prov_source_rows_superseded": 9,
+    "integrated_at_uniform": "2026-12-19T16:23:53+08:00",
+    "pre_append_parseback_ok": 14,
+    "append_only_byte_prefix_proof_bytes": 6537,
+    "live_ledger_rows_after": 26,
+    "count_assertion": "12+14=26 PASS",
+    "protected_face_writes": 0,
+    "existing_rows_modified": 0
+  },
+  "prov_disposition": "uniform two-key prov {source_home, integrated_at} per contract ledger_schema_frozen amendment 2026-12-19 + WAVE-ORDER lineage (INTEG-001 precedent reuse) + survey-integ-002.md §2; cross_home_count NOT written into row prov (no dated contract amendment covers it; kept in inventory reconciliation layer, all 14 = 1) - wave-ask literal three-key wording registered as deviation, fail-loud, in findings/ledger-int-002.md §4",
+  "source_prov_superseded": [
+    {"run_id": "skirtland-init-20261219", "round": "SKIRTLAND-20261219", "source_prov": {"source_home": "_m2s317-skirtland-20261219", "integrated_at": "2026-12-19T05:56:13+08:00"}},
+    {"run_id": "skirtland-init2-20261219", "round": "SKIRTLAND-20261219", "source_prov": {"source_home": "_m2s317-skirtland-20261219", "integrated_at": "2026-12-19T06:04:35+08:00"}},
+    {"run_id": "skirtland-init3-20261219", "round": "SKIRTLAND-20261219", "source_prov": {"source_home": "_m2s317-skirtland-20261219", "integrated_at": "2026-12-19T08:20:30+08:00"}},
+    {"run_id": "skirtland-init4-20261219", "round": "SKIRTLAND-20261219", "source_prov": {"source_home": "_m2s317-skirtland-20261219", "integrated_at": "2026-12-19T11:25:35+08:00"}},
+    {"run_id": "skirtland-init5-20261219", "round": "SKIRTLAND-20261219", "source_prov": {"source_home": "_m2s317-skirtland-20261219", "integrated_at": "2026-12-19T14:36:00+08:00"}},
+    {"run_id": "skirtland-init-20261219", "round": "SKIRTLAND-RSI-20261219", "source_prov": {"source_home": "_m2s317-skirtland-rsi-20261219", "integrated_at": "2026-12-19T15:40:32+08:00"}},
+    {"run_id": "uplpatch-init-20261219", "round": "UPLPATCH-20261219", "source_prov": {"source_home": "_m2s317-uplpatch-20261219", "integrated_at": "2026-12-19T09:56:53+08:00"}},
+    {"run_id": "pushrsi-init-20261219", "round": "SETCI-PUSH-RSI-20261219", "source_prov": {"source_home": "_setci-rsi-handoff-20261218/rsi-home", "integrated_at": "2026-12-19T10:16:50+08:00"}},
+    {"run_id": "uploadfix-init-20261219", "round": "UPLOADFIX-20261219", "source_prov": {"source_home": "_setci-rsi-handoff-20261218/rsi-home", "integrated_at": "2026-12-19T09:47+08:00"}}
+  ],
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_get", "exp_append", "prm_ledger", "usage_audit"],
+  "usage_audit": {"verdict": "CONSUMED", "faces_hit_count": 7, "wordface_hits_total": 10, "red_rows": 0, "unknown_faces": 0, "not_applicable_sections": 1, "stickiness": "p1-p4 all present", "scan": "findings/ledger-int-002.md"},
+  "exp_ledger_id": "EXP-20261219-0029",
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "ledger-reflow seat, no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same as above"},
+    {"face": "prm_ledger --append", "reason": "this seat's write face is the live ledger.jsonl, not the PRM calibration ledger; no admission round of its own (read face --state live-fired: exit 9, domain SETCI-RSI-INTEG-002 unrecorded = typed data, matches survey independent read; push-rsi domain admitted state rides its source row verbatim)", "substitute": "admission bookkeeping stays with apply-seat prm_ledger appends"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed (reflow objects are ledger metadata rows, not .v source tree; zero-CPU law)", "substitute": "per-home tree_audit receipts already on disk (e.g. _setci-uploadfix-20261219 data/tree_audit-rsiwork-uploadfix-doctor.json exit 0 all-zero)"}
+  ],
+  "cli_face_registrations": [
+    "python -I: 9-home ledger rescan, live/inventory parse, fp9/fp8 md5 fingerprint measurement (calibrated 12/12 against live_baseline.fp9_index before use), independent dedup recomputation, per-line round-trip parse-back, append write and all post-assertions = CLI-face registered (parsing and ledger write, not a rocqwash tool CLI live call)",
+    "ls/stat = directory census and mtime snapshots (CLI-face registered); gh api: zero calls"
+  ],
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: zero hits (exp_list tag=cross-home count=0/total=26; honest no-hit registration, third consecutive wave, no tag-variant requery per face hint); consumed card ENG-report-slice-truncation-kills-pending-items (exp_get full text; all 14 verdict fields carried verbatim, no truncation)",
+  "observations": [
+    "inventory reconciliation line reproduced independently at integration time: 92 -> (gate1 -78, 12 clusters) -> 14 -> (gate2 -0) -> M=14 -> backflow M'=14; my fp9 sequence equals rows_to_integrate order exactly, entry-level field mismatches 0 (source_home/first_line/9 fields/has_prov)",
+    "zero in-flight growth during the integration window: all 9 home row counts and mtimes identical to the survey snapshot (latest sibling row skirtland-rsi 15:40:32+08 predates the survey window); later sibling rows need a future snapshot",
+    "row 19 (skirtland-rsi L13) shares run_id skirtland-init-20261219 with row 14 but differs in round -> distinct fp9, fingerprint gate judged them non-duplicates, integrated as-is",
+    "pushrsi-init/uploadfix-init source rows self-describe prov source_home=_setci-rsi-handoff-20261218/rsi-home (lineage self-description, not first-seen home); integration face normalized to first-seen home per survey source_home, source values preserved verbatim in inventory rows_to_integrate[].row and in source_prov_superseded above",
+    "skirtland init4 LEDGER-FACE-NOTE (home-local ledger md5 drift with row count unchanged) relayed as survey O10; disposition belongs to the wave judging seat, not this seat",
+    "E12-c stays findings-only (both homes' registry md5 = live 1d734062); registry/noise/candidates untouched by this seat (registry-int/doc-int/cand-int write faces)"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/ledger.jsonl (12->26 rows, append-only, byte-prefix proven)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/ledger-int-002.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/ledger-int-integ002.json"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/ledger-int-integ002.json",
+    "count": 5
+  },
+  "updated": "2026-12-19"
+}

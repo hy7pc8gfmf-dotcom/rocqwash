@@ -1,0 +1,15 @@
+{
+  "schema": "setci-rsi-prereg/1",
+  "seat": "FC-FORECAST",
+  "wave": "SETCI-RSI-MINT-20261216",
+  "step": "CP2-blind-preregistration",
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "pack_md5": "736f33a396703c91834fcdd2e02e947a",
+  "pack_path": "data/pack-mint.json",
+  "judged_at": "2026-12-17T00:06:11+08:00",
+  "ground_truth": null,
+  "rationale": "十六证据行全 ok：pin PASS、登记册 7/7、模板 L2 直证；nStar 缺逐字引线仅旁证；M1/K1 如实在场；pack 戳 1.2 非令称 1.4 已登记。判 MATCH/G2/MED，路由预测 spot-check。",
+  "predicted_route": "spot-check"
+}

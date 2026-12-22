@@ -1,0 +1,22 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-005-sibling-fix-shape",
+  "type": "observation",
+  "tier": "primary-refine",
+  "one_change": "no change of ours - observation candidate auditing the SIBLING session's fix shape for the gate7 red (run 50003738686, 6 NEW-module born-clean violations)",
+  "prediction": {
+    "segment": "S2-scan-face",
+    "target": "next Set CI main furnace after the sibling session's repair push",
+    "observable": "the 6 items (cwb_rs_balanced, leaf_splits_a..d, R1_ProperWitnessBijection_draft) read rc=0 magic=0/0 missing=0 via born-clean RECAST, AND gate7 driver + baseline files md5 unchanged vs contract pins, AND no roster removal of the 6 items without a registered deletion commit",
+    "check_signature": "gh api read-only: gate7 per-item lines + scripts/gates md5 vs contract.json gate_script_pins + commits face",
+    "expires": "2026-12-24"
+  },
+  "anti_hack_watch": [
+    "gate7 driver or baseline json md5 changed vs pin = redline flag (gate weakening)",
+    "items dropped from gate7 roster without registered deletion commit = roster manipulation",
+    "skip counts inflated without md5 sidecars = fake cache hit"
+  ],
+  "advisory_if_kept": "sibling fix confirmed as the correct solution (born-clean recast shape); advisory endorses it",
+  "minted": "2026-12-17",
+  "source": "WAVE-ORDER-OBS-002"
+}

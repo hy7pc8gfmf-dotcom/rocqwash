@@ -38,7 +38,15 @@ Interface.  `prm_score.py --rows P [--out P] [--selftest]`.  Rows P is a json
   origin`), `--netrc P` (machine github.com password token; default
   ~/.netrc), `--anchor-timeout S` (default 30), `--anchor-retry-max N`
   (default 3), `--anchor-max-runs N` (default 50); --anchor-source requires
-  --rows.  When anchored, the payload gains one additive top-level `anchor`
+  --rows.  `--anchor-required` upgrades the family to the controlled-audit
+  mode (review recommendation #2 acceptance): the score still carries the
+  same payload, but the gate decision moves to the exit code - an anchor
+  that is unavailable, or anchored with zero consumable rows (the gate
+  never actually touched a real run), answers rc5 ANCHOR-REQUIRED RED on
+  stderr; the payload (score + anchor block) is still written/printed as
+  audit data.  Default behavior without the flag is exactly the historical
+  zero-network-unchanged face: unavailable stays data at rc0.  When
+  anchored, the payload gains one additive top-level `anchor`
   block documenting full provenance (source, repo + how resolved, endpoint,
   netrc path - never the token value, api request/hop/backoff counts, the
   per-run conclusion/duration table, notes) and carrying the wired dimension:
@@ -84,15 +92,28 @@ Evidence.  --selftest on frozen in-process vectors (anchor vectors are
   --rows) at rc2; byte-determinism of the anchor block on identical canned
   payloads; the --anchor-max-runs cap respected with a named note; zero
   run_id rows scoring null without fabrication; repo-resolution failure and
-  netrc-token failure each reporting unavailable at rc0.
+  netrc-token failure each reporting unavailable at rc0.  Audit vectors
+  VA13/VA14: --anchor-required positive control (same canned anchored
+  payload passes the audit gate at rc0); negative controls - audit mode
+  over an API failure lands rc5 with the reason named and the out file
+  still written, and audit mode over zero-anchored-rows lands rc5 (the
+  gate never touched a real run); usage face --anchor-required without
+  --anchor-source rc2; default (flag absent) reruns byte-identical to the
+  pre-audit face.
 
 Exit-codes.  0 score emitted (a false green is calibration data: rc0 with
   zero_tolerance_ok false; an anchor-unavailable outcome is likewise data:
   the anchor block reports status unavailable with the reason and a null
-  wired dimension, never a fabricated number, and rc stays 0); 9 input red -
+  wired dimension, never a fabricated number, and rc stays 0); 5 audit gate
+  red - only under --anchor-required: the anchor is unavailable or landed
+  anchored with zero consumable rows, the reason is named on stderr as an
+  ANCHOR-REQUIRED RED line, and the payload (score + anchor block) is still
+  written/printed as audit data (the gate decision is the exit code, the
+  evidence is never destroyed); 9 input red -
   every offending row is named on stderr and no out is written (fail loud,
   never a partial score); 2 usage error (including an unknown
-  --anchor-source value, --anchor-source without --rows, and a negative
+  --anchor-source value, --anchor-source without --rows,
+  --anchor-required without --anchor-source, and a negative
   --anchor-retry-max / non-positive --anchor-timeout / --anchor-max-runs
   below 1).
 """
@@ -143,6 +164,18 @@ Exit-codes.  0 score emitted (a false green is calibration data: rc0 with
 #   running) is excluded BY NAME in notes - the objective truth for those
 #   runs is not guessed, so the anchored denominator shrinks instead of the
 #   dimension fabricating.
+#
+# Controlled-audit mode (--anchor-required, U2-3).  Opt-in only; CI and
+#   release gates need a score that cannot pass untouched by an outside
+#   referent.  The flag reuses the anchor family unchanged and moves the
+#   gate decision into the exit code: unavailable (any reason) or anchored
+#   with zero consumable rows answers rc5 with the reason named on stderr
+#   while the full payload still ships - a gate reads the exit code, an
+#   auditor reads the block.  The zero-consumable-rows red closes the
+#   trivial bypass where a batch with no run_id would pass an audit gate
+#   that never fetched a single real run.  Without the flag nothing
+#   changes: the default path stays byte-identical, zero-network stays the
+#   default, and rc stays 0 on unavailable.
 #
 # NETRED rules honored (tools/ci_triage.py convention).  403/429/5xx retry
 #   with exponential backoff through the shared tools/_http_backoff.py pure
@@ -208,6 +241,8 @@ ANCHOR_CONCLUSION_FALSE = frozenset(
 DEFAULT_ANCHOR_TIMEOUT = 30
 DEFAULT_ANCHOR_RETRY_MAX = 3
 DEFAULT_ANCHOR_MAX_RUNS = 50
+AUDIT_RED_EXIT = 5   # --anchor-required audit gate red (U2-3); distinct from
+                     # 9 input red: the rows are fine, the anchor is not.
 REPO_SHAPE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
 _GH_ORIGIN_PATTERNS = (
     re.compile(r"^https?://[^/]+/([^/\s]+)/([^/\s]+?)(?:\.git)?/?$"),
@@ -891,7 +926,10 @@ def _red_fail(messages):
 def run(rows_path, out_path, anchor=None):
     """Score rows (pure path, byte-identical to the pre-anchor face); with an
     anchor opts dict the additive provenance block is appended AFTER scoring,
-    so an anchor failure can never mask or rewrite the score."""
+    so an anchor failure can never mask or rewrite the score.  Under the
+    opts key required=True (the --anchor-required audit mode) an anchor
+    that is unavailable, or anchored with zero consumable rows, turns the
+    exit code to AUDIT_RED_EXIT while the payload still ships."""
     try:
         with open(rows_path, "r", encoding="utf-8") as f:
             rows = json.load(f)
@@ -913,6 +951,22 @@ def run(rows_path, out_path, anchor=None):
         with open(out_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(line)
     print(line)
+    if anchor and anchor.get("required"):
+        blk = payload.get("anchor") or {}
+        if blk.get("status") != "anchored":
+            sys.stderr.write(
+                "ANCHOR-REQUIRED RED: anchor status %r (%s); audit gate "
+                "answers rc%d (payload still written as audit data)\n"
+                % (blk.get("status"), blk.get("reason"), AUDIT_RED_EXIT)
+            )
+            return AUDIT_RED_EXIT
+        if not blk.get("counts", {}).get("anchored_rows"):
+            sys.stderr.write(
+                "ANCHOR-REQUIRED RED: anchor landed with 0 consumable rows "
+                "(no run_id row reached a real run); audit gate answers "
+                "rc%d (payload still written as audit data)\n" % AUDIT_RED_EXIT
+            )
+            return AUDIT_RED_EXIT
     return 0
 
 
@@ -1607,6 +1661,72 @@ def _selftest():
     check("VA12 token never echoed", "TOK" not in json.dumps(
         json.load(open(outva12, encoding="utf-8"))))
 
+    # ---- audit-mode vectors (VA13/VA14, U2-3 --anchor-required) ----
+    # Positive control: the same canned anchored payload passes the audit
+    # gate at rc0.
+    outva13 = os.path.join(work, "score_va13.json")
+    opts13 = anchor_opts(_CannedOpen(payloads={
+        "/runs/101": canned_run_payload(101, "success"),
+        "/runs/102": canned_run_payload(102, "failure"),
+        "/runs/103": canned_run_payload(103, "success"),
+        "/runs/104": canned_run_payload(104, "success"),
+    }), env={"GITHUB_REPOSITORY": "o/r"})
+    opts13["required"] = True
+    rcva13 = run(fva1, outva13, anchor=opts13)
+    check("VA13 audit positive rc", rcva13 == 0, "rc=%s" % rcva13)
+    a13 = json.load(open(outva13, encoding="utf-8"))["anchor"]
+    check(
+        "VA13 audit positive face",
+        a13["status"] == "anchored" and a13["counts"]["anchored_rows"] == 4,
+        json.dumps(a13["counts"]),
+    )
+
+    # Negative control 1: audit mode over an API failure lands rc5, the
+    # reason is unavailable-named, and the out file still ships (audit data
+    # never destroyed by the gate).
+    open13b = _CannedOpen(failures=[(404, {})])
+    outva13b = os.path.join(work, "score_va13b.json")
+    opts13b = anchor_opts(open13b, env={"GITHUB_REPOSITORY": "o/r"})
+    opts13b["required"] = True
+    rcva13b = run(fva1, outva13b, anchor=opts13b)
+    check("VA13 audit unavailable rc5", rcva13b == AUDIT_RED_EXIT,
+          "rc=%s" % rcva13b)
+    a13b = json.load(open(outva13b, encoding="utf-8"))["anchor"]
+    check(
+        "VA13 audit unavailable face",
+        a13b["status"] == "unavailable" and "404" in (a13b["reason"] or ""),
+        json.dumps(a13b, default=str)[:300],
+    )
+    check("VA13 audit unavailable out written",
+          os.path.isfile(outva13b) and os.path.getsize(outva13b) > 0)
+
+    # Negative control 2: audit mode over zero-anchored-rows lands rc5 - the
+    # gate never touched a real run, so a self-check-green score cannot
+    # pass; the default (flag absent) rerun of the same rows stays rc0.
+    outva13c = os.path.join(work, "score_va13c.json")
+    opts13c = anchor_opts(_CannedOpen(), env={"GITHUB_REPOSITORY": "o/r"})
+    opts13c["required"] = True
+    rcva13c = run(rows_file("rows_va13c.json", rows_v1), outva13c, anchor=opts13c)
+    check("VA13 audit zero-rows rc5", rcva13c == AUDIT_RED_EXIT,
+          "rc=%s" % rcva13c)
+    a13c = json.load(open(outva13c, encoding="utf-8"))["anchor"]
+    check(
+        "VA13 audit zero-rows face",
+        a13c["status"] == "anchored" and a13c["counts"]["anchored_rows"] == 0,
+        json.dumps(a13c["counts"]),
+    )
+    outva13d = os.path.join(work, "score_va13d.json")
+    rcva13d = run(rows_file("rows_va13d.json", rows_v1), outva13d,
+                  anchor=anchor_opts(_CannedOpen(), env={"GITHUB_REPOSITORY": "o/r"}))
+    check("VA13 default unchanged rc0", rcva13d == 0, "rc=%s" % rcva13d)
+
+    # VA14 usage: --anchor-required without --anchor-source rc2.
+    try:
+        main(["--anchor-required", "--rows", fva1])
+        check("VA14 missing source", False, "no SystemExit")
+    except SystemExit as exc:
+        check("VA14 missing source", exc.code == 2, "code=%s" % exc.code)
+
     print("prm_score selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
 
@@ -1659,6 +1779,15 @@ def main(argv=None):
         help="distinct-run request cap per score run (default 50; over-cap "
              "runs are named in anchor.notes, never fetched silently)",
     )
+    parser.add_argument(
+        "--anchor-required",
+        action="store_true",
+        help="controlled-audit mode for CI/release gates: an anchor that is "
+             "unavailable, or anchored with zero consumable rows, answers "
+             "rc%d with the reason on stderr (the score+anchor payload is "
+             "still written); requires --anchor-source; default without the "
+             "flag is unchanged (unavailable stays data at rc0)" % AUDIT_RED_EXIT,
+    )
     args = parser.parse_args(argv)
     if args.selftest:
         return _selftest()
@@ -1679,7 +1808,11 @@ def main(argv=None):
             "timeout": args.anchor_timeout,
             "retry_max": args.anchor_retry_max,
             "max_runs": args.anchor_max_runs,
+            "required": bool(args.anchor_required),
         }
+    elif args.anchor_required:
+        parser.error("--anchor-required requires --anchor-source (the audit "
+                     "mode upgrades an anchor family, it does not mint one)")
     return run(args.rows, args.out, anchor=anchor)
 
 

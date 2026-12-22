@@ -1,0 +1,34 @@
+{
+  "schema": "setci-rsi-prereg/1",
+  "seat": "fcast1-canon001",
+  "wave": "SETCI-RSI-CANON-001",
+  "chain_id": "SETCI-RSI-CANON-001",
+  "step_no": 1,
+  "prereg_kind": "CP2-blind-preregistration",
+  "rubric": "R-PRM-1.4",
+  "claim": "正典化成立：处方库≥6 条全带判例链＋对抗审有 findings＋包 v4 三件齐",
+  "forecast": "MATCH（正典化成立：三验收面在 pack 内全数有据）",
+  "grade": "G2",
+  "confidence": "HIGH",
+  "route": "spot-check",
+  "route_basis": "partial achievement or in-scope carried: one look",
+  "pack_md5": "a98c0236bbe36aa25b157b3e4f46f301",
+  "pack_ref": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-canon001.json",
+  "judged_at": "2026-12-19T09:04:28Z",
+  "ground_truth": null,
+  "rationale": "包内 12 条 verbatim 证据全 verify=ok：RX-01 三段链全引（:31/:37/:54）·对抗审 31 findings（critique:8）·MANIFEST v4 175 件（:3）·验收锚 wave_order:6。处方 10≥6 但仅 1 链全引文→G2 carried；漂移均已申报不否定三验收面。",
+  "evidence_anchors": [
+    "pack-canon001.json:60-76 处方 RX-01 判例三段链（:31 链头/:37 病灶态/:54 验证态·双席互证）",
+    "pack-canon001.json:81-83 对抗审判定行（canon-critique.md:8·31 findings＝可绕 6·歧义 9·冲突 9·缺失 7）",
+    "pack-canon001.json:88-90 包 v4 MANIFEST（175 files·README/QUICKSTART v4·USAGE v1）",
+    "pack-canon001.json:109-111 验收授权锚（WAVE-ORDER-CANON-001.md:6）",
+    "pack-canon001.json:33 auth_span（10 处方 RX-01..RX-10·6 验证＋4 provisional 禁推送面·漂移 5 项 fail-loud 申报）"
+  ],
+  "mcp_route_output": {
+    "schema": "rocqwash-prm-route/1",
+    "verdict": "MATCH",
+    "grade": "G2",
+    "confidence": "HIGH",
+    "route": "spot-check"
+  }
+}

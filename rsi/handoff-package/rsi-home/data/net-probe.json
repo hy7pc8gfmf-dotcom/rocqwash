@@ -1,0 +1,76 @@
+{
+  "schema": "setci-rsi-net-probe/1",
+  "batch": "SETCI-RSI-MINT-20261216",
+  "seat": "net0-波前闸（MCP net_probe 波前闸·〇·五·开局必发）",
+  "ask": "LocalToolSearch select:mcp__rocqwash__net_probe → DeferredToolCall 实弹（目标 github.com 面·限 3 探针）→探活与漂移台账落 data/net-probe.json；断连如实登记并给替代形（CLI curl 直读），禁静默（wf-setci-rsi-mint-20261216.dwf.ts:31-36）",
+  "ask_interpretation": "『目标 github.com 面·限 3 探针』＝github.com 域三端点各 1 探针目标：github.com / api.github.com / raw.githubusercontent.com；每目标 2 轮（工具自身 two-round 稳定窗规则）",
+  "probe": {
+    "face": "mcp__rocqwash__net_probe（tools/net_probe.py·capability_index mode=summary 活读：net_probe.py | network-window probe | 1 mcp face·在册）",
+    "net_gate": "ROCWASH_MCP_ALLOW_NET 服务端已开（探针实发命中，无 typed 闸拒答）",
+    "calls": [
+      {"seq": 1, "input": {"endpoints": "github.com,api.github.com,raw.githubusercontent.com", "rounds": 2, "interval": 2, "stable_window": 2}, "result": "MCP error exit code 2", "stderr_verbatim": "net_probe: error: unrecognized arguments: 2（usage 行示 [--stable-window] 为不取值 flag）"},
+      {"seq": 2, "input": {"endpoints": "同上", "rounds": 2, "interval": 2, "stable_window": true}, "result": "InputValidationError（客户端入参闸）", "stderr_verbatim": "The parameter `stable_window` type is expected as `number` but provided as `boolean`"},
+      {"seq": 3, "input": {"endpoints": "https://github.com,https://api.github.com,https://raw.githubusercontent.com", "rounds": 2, "interval": 2, "stable_window": "省略"}, "result": "exit code 0", "stdout_verbatim": "=== NET-PROBE === rounds=2 interval=2.0s timeout=12s stable_window=False endpoints=3 | round 1 @2026-12-16T15:18:03Z: 3/3 up [UP 200 ×3] | round 2 @2026-12-16T15:18:09Z: 3/3 up [UP 200 ×3] | verdict: all-up"}
+    ],
+    "rounds_detail": [
+      {"round": 1, "at_utc": "2026-12-16T15:18:03Z", "up": "3/3", "codes": {"https://github.com": 200, "https://api.github.com": 200, "https://raw.githubusercontent.com": 200}},
+      {"round": 2, "at_utc": "2026-12-16T15:18:09Z", "up": "3/3", "codes": {"https://github.com": 200, "https://api.github.com": 200, "https://raw.githubusercontent.com": 200}}
+    ],
+    "timeout_s": 12,
+    "tool_verdict_verbatim": "verdict: all-up",
+    "disconnection": "无——MCP 面三发内命中（第 3 发 rc 0），无断连",
+    "wavefront_verdict": "OPEN（机械映射：工具 verdict all-up·2/2 轮全 200 → 网络工作可开；lit1/lit2 可按 NETRED 25s×N 取件）"
+  },
+  "drift_register": [
+    {
+      "id": "DRIFT-NETPROBE-STABLEWINDOW-FACESHAPE",
+      "face": "mcp__rocqwash__net_probe.stable_window",
+      "symptom": "MCP schema 声明 stable_window=integer（『consecutive all-pass rounds for a stable window; CLI flag --stable-window』），而 CLI 面真形为不取值裸 flag（usage: [--stable-window]）",
+      "evidence": [
+        "探针调用 seq1：stable_window=2 → exit code 2『net_probe: error: unrecognized arguments: 2』",
+        "探针调用 seq2：stable_window=true → InputValidationError『expected as `number` but provided as `boolean`』",
+        "探针调用 seq3：省略 → exit code 0，输出 stable_window=False"
+      ],
+      "impact": "该参两形皆不可用（integer 撞 CLI、boolean 撞客户端闸），本波探活不受影响（省略形·工具缺省二轮规则观测成立：2/2 轮全通）",
+      "disposition": "入 exp 账 EXP-20261216-0029 作 gap 票素材；修复权在 rocqwash 仓面（schema/CLI 对齐），本席只读面禁改",
+      "date": "2026-12-16"
+    }
+  ],
+  "experience_search": {
+    "method": "mcp__rocqwash__exp_list tag 过滤（index total=26）",
+    "queries": {"RSI": 0, "冻结面 pin": 0, "温控探测": 0, "模板校验": 0},
+    "verdict": "四症状串查无（count=0·absence confirmed·dedup_final=true·工具 hint 明示勿变体重查）——按波令如实登记，未 exp_get（零命中）"
+  },
+  "substitute_form": {
+    "trigger_condition": "MCP net_probe 断连/不可达时启用",
+    "registered_form": "CLI curl 直读：curl -s -o /dev/null -w '%{http_code}' <endpoint>（MinGW curl 不读 hosts 表·rocqwash-net-ops 律③；探活判活以 direct 为准·律②）",
+    "this_run": "不适用——无断连（rc 0 实发），CLI curl 未启用",
+    "cli_face_registry": {"gh": 0, "git": 0, "curl": 0, "node": 0, "net": "【CLI-face 登记】空——本次零 CLI 网络面调用"}
+  },
+  "consumption_register": {
+    "mcp_faces": [
+      {"face": "mcp__rocqwash__skills_get", "calls": 2, "purpose": "rocqwash-mcp-calling 与 rocqwash-net-ops 全文回读（第零步①）"},
+      {"face": "mcp__rocqwash__capability_index", "calls": 1, "purpose": "mode=summary 活名册（net_probe/net_diag 面在册确认）"},
+      {"face": "mcp__rocqwash__exp_list", "calls": 4, "purpose": "四症状串检索（第零步②·全查无）"},
+      {"face": "mcp__rocqwash__net_probe", "calls": 3, "purpose": "波前实弹（2 形拒答＋1 rc 0 命中）"},
+      {"face": "mcp__rocqwash__exp_append", "calls": 1, "purpose": "黏性环记账（EXP-20261216-0029·ledger=D:/ComplexAnalysis/rocqwash/docs/exp-ledger.jsonl）"}
+    ],
+    "cli_faces": "无 gh/git/curl/node 调用（ls/grep 为本席工作区文件定位，非 CLI 工具面）"
+  },
+  "non_applicable_register": [
+    {"face": "mcp__rocqwash__tree_audit", "reason": "非本席职责（pin1 席扫 Set scripts/gates 树）；本席 3 探针预算尽用于 github.com 三面"},
+    {"face": "mcp__rocqwash__prm_pack / prm_score / prm_route", "reason": "本席无候选主张无判定行；CP①组包属 pack1、CP②盲预注册属 fcast1、判定收口属 oj1"},
+    {"face": "mcp__rocqwash__prm_ledger --append", "reason": "准入环 append 属 oj1 收口；本席仅按八字段形落反馈件 findings/prm-feedback/net0.json，不写校准账"},
+    {"face": "mcp__rocqwash__net_diag", "reason": "无网络红可诊（工具 verdict all-up）；net-ops 律一桥劫勘验仅在定谳网络红前强制，本次无红未触发"},
+    {"face": "温控 v3（cpu_guard_v3.ps1 包裹）", "reason": "本席零编译零重计算（纯网络探针＋落盘），温控包裹不适用"}
+  ],
+  "not_run": [
+    "git 全局 insteadOf 桥劫勘验：无网络红，net-ops 律一未触发；后续席若遇 checkout not-our-ref 须先勘 insteadOf 表再定谳",
+    "arXiv 面（InfraRSI arXiv:2611.11558）探活：非 github.com 面，超出本席『目标 github.com 面·限 3 探针』；lit1/lit2 取件时按 NETRED 25s×N 逐次登记含失败项"
+  ],
+  "receipts": {
+    "exp_append": {"id": "EXP-20261216-0029", "batch": "SETCI-RSI-MINT-20261216", "actor": "net0-波前闸", "ledger": "D:/ComplexAnalysis/rocqwash/docs/exp-ledger.jsonl"},
+    "prm_feedback": {"path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/net0.json", "count": 1}
+  },
+  "written_at": "2026-12-16T23:20+08:00"
+}

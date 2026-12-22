@@ -12,7 +12,7 @@ Purpose.  Brings the annotation-face normalization lint (report-only first
 
 Interface.  Invoked by tests/run_tests.sh (t_norm_lint) or standalone:
   python3 -B tests/test_norm_lint.py.  Three checks:
-  1 --selftest exits 0 with twelve PASS check lines and no FAIL line;
+  1 --selftest exits 0 with sixteen PASS check lines and no FAIL line;
   2 --help exits 0 (argparse usage face present);
   3 exit-code contract spot checks: --bogus 2; missing --tree 9;
     --selftest combined with scan flags 2; --file with an unsupported
@@ -48,8 +48,13 @@ def main():
     fails = []
     rc, out = run(["--selftest"])
     n_pass = sum(1 for line in out.splitlines() if line.startswith("PASS "))
-    if rc != 0 or n_pass != 12 or "FAIL " in out:
-        fails.append("check1 --selftest should exit 0 with twelve PASS check "
+    # 20261221: the frozen vector group grew 12 -> 16 (PRM-FBUP2-20261221,
+    # four U2-21 feedback-driven vectors: stamped-filename-exempt-prose-date-
+    # flagged, ts-face-content-only, package-context-artifacts-load,
+    # package-context-map-clears-canon-nouns); the count canary follows the
+    # group, not the other way round.
+    if rc != 0 or n_pass != 16 or "FAIL " in out:
+        fails.append("check1 --selftest should exit 0 with sixteen PASS check "
                      "lines and no FAIL line (got rc=%d, PASS=%d)"
                      % (rc, n_pass))
         print(out)

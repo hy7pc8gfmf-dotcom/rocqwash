@@ -116,10 +116,10 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
         v2-B audit-line judge on a temporary fixture; zero network, the
         only write is the caller-named tmp out path)
      4g numeric_probe {"selftest": true} -> exit code: 0 with the
-        frozen-vector green face (the 42-vector group printing
-        "[SELFTEST] numeric_probe green: 42 vector(s), 0 fail"; the
-        numeric-probe registration increment's face vector; zero
-        network, zero repository writes)
+        frozen-vector green face (the frozen vector group printing
+        "[SELFTEST] numeric_probe green: <frozen count> vector(s), 0
+        fail"; the numeric-probe registration increment's face vector;
+        zero network, zero repository writes)
      4i the six builtin read faces (the skills/experience/memory
         registration increment's face vectors, all on the in-repo
         fixture/canon data, zero writes): skills_list {} -> the
@@ -356,6 +356,28 @@ Probes (zero network except probe 15's one live diagnose spot; probes 1-6
      (the read-time recomputation, fail loud, never served); 19-l the
      absent manifest directory -> the typed MANIFEST-DIR-MISSING fault
      (never an empty-roster guess).
+  20 the PRM-FBUP-20261220 FACE-FIX wave vectors (probe 20, spec-text
+     assertions on the probe-3 snapshot plus three one-shot sessions,
+     everything on temporary fixtures and a pinned temporary
+     ROCWASH_EXPERIENCE_DIR ledger dir, zero network, zero writes to the
+     real docs/ tree): 20-a the UPG-1/2/3/4/6/8/10/14 spec-text vectors
+     (plus 20-d, the PRM-FBUP2-20261221 wave: the U2-8 live digit-limit
+     probe, the U2-18 familyId round-trip and exp_get ledger readback,
+     and the wave-2 spec-text pins),
+     (numeric_probe ledger_out property + count-free selftest wording +
+     the op-domain/key-contract sentence; statement_probes out property
+     + caller-duty + Lean-only/Coq routing; repo_sync_status json type
+     string; axiom_guard window ceiling; i18n_verify file-only/summary/
+     repo-binding; exp_list store extension); 20-b the live numeric_probe
+     --ledger-out call whose emitted shell is the rocqwash-probe-ledger/1
+     records chain_graph consumes, the live statement_probes --out call
+     landing summary.json under the caller-named root, and the
+     capability_index tool= probes (prm_pack census-absent-but-roster-
+     registered -> full record; unknown -> typed refusal); 20-c the exp
+     ledger readback round-trip: exp_append under the pinned dir -> the
+     minted EXP- id read back by id with actor/batch/tool verbatim, the
+     actor filter resolving the row, and the tag-on-ledger typed
+     cards-store-only refusal.
 
 Dependencies.  Python 3 stdlib only; the server and every called CLI are
   stdlib-only; probes 4a/4b/4c/4f, probe 9 and probe 12 run selftest faces
@@ -609,6 +631,11 @@ EXPECTED_TOOLS = [
     # network, zero writes, ungated; every payload passing the serve-time
     # credential scan; registration order as listed)
     "skill_query",
+    # RQW-PRM batch 3 (20261220 remediation-wave registration increment:
+    # the four PRM capability-layer faces landed by #244 registered over
+    # their tools/ bodies, registration order as listed)
+    "prm_gt_backfill", "prm_vocab_bridge", "prm_mirror_census",
+    "statement_coq_gate",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of
@@ -686,17 +713,22 @@ EXPECTED_RELEASE_CHAIN_ARGS = [
 ]
 
 # Frozen numeric_probe vector: the full argparse flag face of
-# tools/numeric_probe.py (claim, out, selftest) in argparse declaration
-# order; the numeric_probe schema properties must match this list
-# one-to-one, exactly the EXPECTED_RELEASE_CHAIN_ARGS discipline.
-EXPECTED_NUMERIC_PROBE_ARGS = ["claim", "out", "selftest"]
+# tools/numeric_probe.py (claim, out, ledger_out, selftest) in argparse
+# declaration order; the numeric_probe schema properties must match this
+# list one-to-one, exactly the EXPECTED_RELEASE_CHAIN_ARGS discipline
+# (ledger_out joined at PRM-FBUP-20261220 UPG-1, mirroring the real
+# --ledger-out flag).
+EXPECTED_NUMERIC_PROBE_ARGS = ["claim", "out", "ledger_out", "selftest"]
 
 # Frozen statement_probes vector: the registered arg_map covers exactly
 # the two real argparse batch flags of tools/vacgen.py (from_statements,
-# from_repo); the v1-face flags and the tool's own --selftest stay
-# outside this face, so the schema properties must match this list
-# one-to-one, exactly the EXPECTED_NUMERIC_PROBE_ARGS discipline.
-EXPECTED_STATEMENT_PROBES_ARGS = ["from_statements", "from_repo"]
+# from_repo) plus the batch --out root (joined at PRM-FBUP-20261220
+# UPG-2, mirroring the real --out flag, default absent = the shared
+# vacgen_batch_out root); the v1-face flags and the tool's own
+# --selftest stay outside this face, so the schema properties must match
+# this list one-to-one, exactly the EXPECTED_NUMERIC_PROBE_ARGS
+# discipline.
+EXPECTED_STATEMENT_PROBES_ARGS = ["from_statements", "from_repo", "out"]
 
 # Frozen vacgen_coq_generate vector: the full argparse flag face of
 # tools/vacgen_coq.py (from_v, taxonomy, out, limit, selftest) in
@@ -735,7 +767,7 @@ EXPECTED_NET_DIAG_ARGS = ["action", "symptom", "host", "target_ip",
 # list faces carry the empty parameter face).
 EXPECTED_SKILLS_LIST_ARGS = []
 EXPECTED_SKILLS_GET_ARGS = ["name"]
-EXPECTED_EXP_LIST_ARGS = ["tag", "type", "batch"]
+EXPECTED_EXP_LIST_ARGS = ["tag", "type", "batch", "store", "id", "actor"]
 EXPECTED_EXP_GET_ARGS = ["id"]
 EXPECTED_MEMORY_LIST_ARGS = []
 EXPECTED_MEMORY_GET_ARGS = ["id"]
@@ -1365,10 +1397,14 @@ def main():
         np_desc = np_spec.get("description") or ""
         for token in ("rational-bound", "interval-containment",
                       "transcendental-plan", "UNPARSED", "scan_face",
-                      "PLANNED", "42-vector"):
+                      "PLANNED", "comparison operators only"):
             if token not in np_desc:
                 fails.append("probe3g numeric_probe description should "
                              "declare the contract token %s" % token)
+        if "42-vector" in np_desc:
+            fails.append("probe3g numeric_probe description must stay "
+                         "count-free (UPG-4): the stale 42-vector wording "
+                         "re-drifts every selftest vector increment")
         sp_spec = by_name.get("statement_probes") or {}
         sp_props = list((sp_spec.get("inputSchema") or {})
                         .get("properties") or {})
@@ -1469,7 +1505,9 @@ def main():
              ("SKILL.md", "bare single path segment",
               "CREDENTIAL-SCAN-REFUSAL")),
             ("exp_list", EXPECTED_EXP_LIST_ARGS,
-             ("exp_get", "tag", "type", "zero-count")),
+             ("exp_get", "tag", "type", "zero-count", "store=ledger",
+              "docs/exp-ledger.jsonl", "id (exact match)", "actor (substring)",
+              "CREDENTIAL-SCAN-REFUSAL")),
             ("exp_get", EXPECTED_EXP_GET_ARGS,
              ("experience/_index.json", "repository root",
               "CREDENTIAL-SCAN-REFUSAL")),
@@ -4455,13 +4493,326 @@ def main():
     finally:
         shutil.rmtree(skq_dir, ignore_errors=True)
 
+    # Probe 20: the PRM-FBUP-20261220 FACE-FIX wave vectors (UPG-1/2/3/
+    # 4/5/6/8/10/14).  Spec-text assertions ride the probe-3 tools/list
+    # snapshot (by_name); the live calls run in their own one-shot
+    # sessions: numeric_probe --ledger-out over MCP (the emitted shell
+    # is the rocqwash-probe-ledger/1 records chain_graph consumes),
+    # statement_probes --out landing under a caller-named root,
+    # capability_index tool= roster-fallback probes, and the experience
+    # ledger readback round-trip with ROCWASH_EXPERIENCE_DIR pinned to a
+    # temporary dir (zero writes to the real docs/ tree).
+    def _wave_session(env, calls):
+        requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {"name": "t_mcp_face"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        ]
+        for i, (face, arguments) in enumerate(calls):
+            requests.append(
+                {"jsonrpc": "2.0", "id": i + 2, "method": "tools/call",
+                 "params": {"name": face, "arguments": arguments}})
+        payload = "".join(
+            (r if isinstance(r, str) else json.dumps(r)) + "\n"
+            for r in requests
+        )
+        run = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", "-B", SERVER],
+            input=payload.encode("utf-8"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=REPO, env=env, timeout=120,
+        )
+        lines = []
+        for raw in run.stdout.decode("utf-8", errors="replace").splitlines():
+            raw = raw.strip()
+            if raw:
+                lines.append(json.loads(raw))
+        return run.returncode, lines, run.stderr.decode(
+            "utf-8", errors="replace")
+
+    # 20-a: spec-text vectors (UPG-1/2/3/4/6/8/10/14) against the
+    # probe-3 snapshot.
+    np_spec20 = by_name.get("numeric_probe") or {}
+    np_props20 = list((np_spec20.get("inputSchema") or {})
+                      .get("properties") or {})
+    if np_props20 != EXPECTED_NUMERIC_PROBE_ARGS:
+        fails.append("probe20 numeric_probe schema props must match the "
+                     "CLI argparse face one-to-one (UPG-1 ledger_out)"
+                     "\nexpected=%r\nactual=%r"
+                     % (EXPECTED_NUMERIC_PROBE_ARGS, np_props20))
+    np_text20 = json.dumps(np_spec20)
+    if "42-vector" in np_text20:
+        fails.append("probe20 numeric_probe spec text must stay count-free "
+                     "(UPG-4): '42-vector' still present")
+    for token in ("comparison operators only", "left/op/right",
+                  "x, lo, hi", "--ledger-out"):
+        if token not in np_text20:
+            fails.append("probe20 numeric_probe spec text should declare "
+                         "the UPG-4/UPG-1 token %s" % token)
+    sp_spec20 = by_name.get("statement_probes") or {}
+    sp_props20 = list((sp_spec20.get("inputSchema") or {})
+                      .get("properties") or {})
+    if sp_props20 != EXPECTED_STATEMENT_PROBES_ARGS:
+        fails.append("probe20 statement_probes schema props must match the "
+                     "CLI argparse face one-to-one (UPG-2 out)"
+                     "\nexpected=%r\nactual=%r"
+                     % (EXPECTED_STATEMENT_PROBES_ARGS, sp_props20))
+    sp_text20 = json.dumps(sp_spec20)
+    for token in ("single-flight shared state",
+                  "immediately after the call returns",
+                  "lowercase theorem/def", "capital-Theorem",
+                  "vacgen_coq_generate"):
+        if token not in sp_text20:
+            fails.append("probe20 statement_probes spec text should declare "
+                         "the UPG-2/UPG-14 token %s" % token)
+    rs_json20 = (((by_name.get("repo_sync_status") or {})
+                  .get("inputSchema") or {}).get("properties") or {}).get(
+        "json") or {}
+    if rs_json20.get("type") != "string":
+        fails.append("probe20 repo_sync_status json property must declare "
+                     "string (the CLI --json takes a path argument, UPG-6)"
+                     "\n%s" % json.dumps(rs_json20))
+    ag_text20 = json.dumps(by_name.get("axiom_guard") or {})
+    for token in ("60s synchronous harness call window", "task slow lane"):
+        if token not in ag_text20:
+            fails.append("probe20 axiom_guard description should declare "
+                         "the UPG-8 token %s" % token)
+    iv_text20 = json.dumps(by_name.get("i18n_verify") or {})
+    for token in ("file-only", "target file not found",
+                  "one-line stdout summary", "--repo default"):
+        if token not in iv_text20:
+            fails.append("probe20 i18n_verify description should declare "
+                         "the UPG-10 token %s" % token)
+    el_spec20 = by_name.get("exp_list") or {}
+    el_props20 = list((el_spec20.get("inputSchema") or {})
+                      .get("properties") or {})
+    if el_props20 != EXPECTED_EXP_LIST_ARGS:
+        fails.append("probe20 exp_list schema props must match the wire "
+                     "parameter face one-to-one (UPG-3 store extension)"
+                     "\nexpected=%r\nactual=%r"
+                     % (EXPECTED_EXP_LIST_ARGS, el_props20))
+
+    wave_tmp = tempfile.mkdtemp(prefix="t_mcp_face_wave20_")
+    try:
+        # 20-b: live calls in the default environment (UPG-1, UPG-2,
+        # UPG-5 positive and negative).
+        claim20 = os.path.join(wave_tmp, "claim20.json")
+        with open(claim20, "w", encoding="utf-8") as handle:
+            json.dump([{"id": "w1", "kind": "rational-bound",
+                        "left": "1/3", "op": "<", "right": "1/2"}], handle)
+        ledger20 = os.path.join(wave_tmp, "ledger20.json")
+        stmts20 = os.path.join(wave_tmp, "stmts20.lean")
+        with open(stmts20, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("theorem wave_twenty : True := trivial\n\n"
+                         "theorem wave_twenty_b : True := trivial\n")
+        out20 = os.path.join(wave_tmp, "sp_out")
+        _, linesW, _ = _wave_session(_child_env(), [
+            ("numeric_probe", {"claim": claim20, "ledger_out": ledger20}),
+            ("statement_probes", {"from_statements": stmts20,
+                                  "out": out20}),
+            ("capability_index", {"tool": "prm_pack"}),
+            ("capability_index", {"tool": "no_such_wave_face_xyz"}),
+        ])
+        r_led = _by_id(linesW, 2)
+        text_led = _result_text(r_led)
+        if not r_led or r_led.get("result", {}).get("isError"):
+            fails.append("probe20 numeric_probe ledger_out should not be "
+                         "an error\n%s" % text_led)
+        elif not os.path.isfile(ledger20):
+            fails.append("probe20 the ledger_out file should exist\n%s"
+                         % text_led)
+        else:
+            with open(ledger20, "r", encoding="utf-8") as handle:
+                shell = json.load(handle)
+            if shell.get("schema") != "rocqwash-probe-ledger/1" \
+                    or not isinstance(shell.get("records"), dict) \
+                    or shell.get("records", {}).get("w1", {}).get("rc") != 0:
+                fails.append("probe20 the emitted ledger must be the "
+                             "rocqwash-probe-ledger/1 records shell "
+                             "chain_graph consumes\n%s"
+                             % json.dumps(shell)[:300])
+        r_sp = _by_id(linesW, 3)
+        text_sp = _result_text(r_sp)
+        if not r_sp or r_sp.get("result", {}).get("isError"):
+            fails.append("probe20 statement_probes out call should not be "
+                         "an error\n%s" % text_sp)
+        elif not os.path.isfile(os.path.join(out20, "summary.json")):
+            fails.append("probe20 statement_probes with out=<dir> must land "
+                         "summary.json under the caller-named root\n%s"
+                         % text_sp)
+        r_cp = _by_id(linesW, 4)
+        text_cp = _result_text(r_cp)
+        if not r_cp or r_cp.get("result", {}).get("isError") \
+                or "### tools/prm_pack.py" not in text_cp:
+            fails.append("probe20 capability_index tool=prm_pack (census-"
+                         "absent, roster-registered) must answer the full "
+                         "record (UPG-5 option A)\n%s" % text_cp)
+        r_cu = _by_id(linesW, 5)
+        text_cu = _result_text(r_cu)
+        if not r_cu or not r_cu.get("result", {}).get("isError"):
+            fails.append("probe20 capability_index tool=<unknown> must keep "
+                         "the typed refusal (UPG-5 negative vector)\n%s"
+                         % text_cu)
+
+        # 20-c: the exp ledger readback round-trip (UPG-3 acceptance:
+        # append a known row, read it back through the new face, assert
+        # id/actor/batch round-trip) under a pinned temporary ledger dir.
+        exp_dir20 = os.path.join(wave_tmp, "expdir")
+        os.makedirs(exp_dir20)
+        exp_env20 = _child_env()
+        exp_env20["ROCWASH_EXPERIENCE_DIR"] = exp_dir20
+        _, linesA, _ = _wave_session(exp_env20, [
+            ("exp_append", {"tool": "wave20tool", "points": "round trip",
+                            "batch": "wave20", "actor": "impl-faces"}),
+        ])
+        r_ap = _by_id(linesA, 2)
+        text_ap = _result_text(r_ap)
+        minted = ""
+        if not r_ap or r_ap.get("result", {}).get("isError") \
+                or "appended id=EXP-" not in text_ap:
+            fails.append("probe20 exp_append should mint EXP- id in the "
+                         "pinned dir\n%s" % text_ap)
+        else:
+            minted = text_ap.split("appended id=", 1)[1].split()[0]
+        if minted:
+            _, linesR, _ = _wave_session(exp_env20, [
+                ("exp_list", {"store": "ledger", "id": minted}),
+                ("exp_list", {"store": "ledger", "actor": "impl-faces"}),
+                ("exp_list", {"store": "ledger", "tag": "no-such"}),
+            ])
+            r_id = _by_id(linesR, 2)
+            id_payload = {}
+            text_id = _result_text(r_id)
+            if not r_id or r_id.get("result", {}).get("isError"):
+                fails.append("probe20 exp_list store=ledger id readback "
+                             "should not be an error\n%s" % text_id)
+            else:
+                try:
+                    id_payload = json.loads(text_id)
+                except ValueError:
+                    fails.append("probe20 exp_list ledger payload must be "
+                                 "one JSON object\n%s" % text_id[:200])
+            if id_payload:
+                entries = id_payload.get("entries") or []
+                if (id_payload.get("count") != 1 or not entries
+                        or entries[0].get("id") != minted
+                        or entries[0].get("actor") != "impl-faces"
+                        or entries[0].get("batch") != "wave20"
+                        or entries[0].get("tool") != "wave20tool"):
+                    fails.append("probe20 the ledger round-trip must carry "
+                                 "id/actor/batch/tool verbatim\n%s"
+                                 % json.dumps(id_payload)[:300])
+                if id_payload.get("filters", {}).get("store") != "ledger":
+                    fails.append("probe20 the ledger payload must name the "
+                                 "store filter\n%s"
+                                 % json.dumps(id_payload)[:200])
+            r_act = _by_id(linesR, 3)
+            text_act = _result_text(r_act)
+            if not r_act or r_act.get("result", {}).get("isError"):
+                fails.append("probe20 exp_list store=ledger actor filter "
+                             "should not be an error\n%s" % text_act)
+            elif '"count": 1' not in text_act:
+                fails.append("probe20 the actor filter should resolve the "
+                             "appended row\n%s" % text_act[:200])
+            r_tag = _by_id(linesR, 4)
+            text_tag = _result_text(r_tag)
+            if not r_tag or not r_tag.get("result", {}).get("isError") \
+                    or "cards store only" not in text_tag:
+                fails.append("probe20 exp_list store=ledger with a tag "
+                             "filter must land the typed cards-store-only "
+                             "refusal (UPG-3 negative vector)\n%s" % text_tag)
+
+        # 20-d: the PRM-FBUP2-20261221 wave vectors (U2-8 live digit-limit,
+        # U2-18 familyId + exp_get ledger readback, spec-text pins).
+        big20 = "9" * 5000
+        claim20d = os.path.join(wave_tmp, "claim20d.json")
+        with open(claim20d, "w", encoding="utf-8") as handle:
+            json.dump([{"id": "d8", "kind": "rational-bound",
+                        "left": "%s/7" % big20, "op": "<",
+                        "right": "1"}], handle)
+        _, linesD, _ = _wave_session(_child_env(), [
+            ("numeric_probe", {"claim": claim20d}),
+        ])
+        r_d = _by_id(linesD, 2)
+        text_d = _result_text(r_d)
+        # the face answers rc1 (isError) BY DESIGN here: the oversized
+        # literal is an honest typed UNPARSED row riding the full report,
+        # never a traceback and never a silent skip
+        if not r_d or not r_d.get("result", {}).get("isError") \
+                or "digit limit" not in text_d \
+                or "int_max_str_digits" not in text_d \
+                or "5000 digit(s)" not in text_d:
+            fails.append("probe20d numeric_probe oversized literal must "
+                         "answer the typed digit-limit UNPARSED basis at "
+                         "rc1 (U2-8 live vector)\n%s" % text_d[:300])
+        _, linesF, _ = _wave_session(exp_env20, [
+            ("exp_append", {"tool": "wave20family", "points": "family",
+                            "batch": "wave20", "family_id": "CL-23"}),
+            ("exp_get", {"id": minted}) if minted else
+            ("exp_list", {"store": "ledger"}),
+        ])
+        r_f = _by_id(linesF, 2)
+        text_f = _result_text(r_f)
+        if not r_f or r_f.get("result", {}).get("isError") \
+                or "appended id=EXP-" not in text_f:
+            fails.append("probe20d exp_append family_id should append\n%s"
+                         % text_f)
+        else:
+            fid20 = text_f.split("appended id=", 1)[1].split()[0]
+            _, linesF2, _ = _wave_session(exp_env20, [
+                ("exp_list", {"store": "ledger", "id": fid20}),
+                ("exp_get", {"id": fid20}),
+            ])
+            r_fam = _by_id(linesF2, 2)
+            text_fam = _result_text(r_fam)
+            if not r_fam or r_fam.get("result", {}).get("isError") \
+                    or '"familyId": "CL-23"' not in text_fam:
+                fails.append("probe20d the family row must carry "
+                             "familyId=CL-23 on readback\n%s" % text_fam[:300])
+            r_get = _by_id(linesF2, 3)
+            text_get = _result_text(r_get)
+            if not r_get or r_get.get("result", {}).get("isError") \
+                    or '"tool": "wave20family"' not in text_get:
+                fails.append("probe20d exp_get must resolve EXP-* ledger "
+                             "rows by id (U2-18 readback leg)\n%s"
+                             % text_get[:300])
+        np_text20d = json.dumps(by_name.get("numeric_probe") or {})
+        for token in ("gcd-eq", "non-integer", "N = ceil(x)",
+                      "server process CWD", "digit limit",
+                      "red row <ordinal>/<total>"):
+            if token not in np_text20d:
+                fails.append("probe20d numeric_probe spec text should "
+                             "declare the U2-6/U2-9/U2-10/U2-11 token %s"
+                             % token)
+        cg_text20d = json.dumps(by_name.get("chain_graph") or {})
+        for token in ("records shell", "OBJECT keyed by record"):
+            if token not in cg_text20d:
+                fails.append("probe20d chain_graph spec text should declare "
+                             "the U2-12 token %s" % token)
+        ea_spec20d = by_name.get("exp_append") or {}
+        ea_props20d = list((ea_spec20d.get("inputSchema") or {})
+                           .get("properties") or {})
+        if "family_id" not in ea_props20d:
+            fails.append("probe20d exp_append schema must carry the "
+                         "U2-18 family_id property\n%s" % ea_props20d)
+        ps_text20d = json.dumps(by_name.get("prm_score") or {})
+        for token in ("--anchor-required", "rc5"):
+            if token not in ps_text20d:
+                fails.append("probe20d prm_score spec text should state "
+                             "the U2-3 audit-mode token %s (CLI-side "
+                             "status, never taught by refusal)" % token)
+    finally:
+        shutil.rmtree(wave_tmp, ignore_errors=True)
+
     if fails:
         for line in fails:
             sys.stderr.write("T_MCP_FACE FAIL %s\n" % line)
         return 1
-    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (19 probe groups, "
-                     "%d capabilities, 49 live-call spot checks)\n"
-                     % len(EXPECTED_TOOLS))
+    sys.stdout.write("T-MCP-FACE SUITE SHELL PASS (20 probe groups, "
+                     "%d capabilities, 60 live-call spot checks)\n"
+                     % len(EXPECTED_TOOLS))   # 57 -> 60 at PRM-FBUP2-20261221: +3 for the probe20d live spots (digit-limit probe, family_id append+readback, exp_get ledger readback)
     return 0
 
 

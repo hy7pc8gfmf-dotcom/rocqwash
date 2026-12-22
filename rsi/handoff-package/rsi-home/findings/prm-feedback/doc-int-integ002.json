@@ -1,0 +1,68 @@
+{
+ "schema": "prm-feedback/1",
+ "wave": "SETCI-RSI-INTEG-002",
+ "seat": "doc-int",
+ "leg": "noise refresh (noise.json exclusive write): 8-furnace window reading via verbatim endpoint (curl anonymous fallback, gh absent), nine sibling-home noise faces read+adopted, 6684d20 failed-furnace samples registered with furnace ids and observation/sibling-home sources, layered floor recalc (all-furnace / success-only / gate7 step) cross-validated against doctor v3 face",
+ "round": "r1",
+ "batch": "SETCI-RSI-INTEG-002",
+ "base": "noise.json base md5 ef0b34e31d16b24a56272dc79d894ced verified pre-append (= survey v2 live face) -> acc1dac590269d52e1c85b0dd14925dd (46047B) post-append, prefix bytes preserved (fail-loud splice validation caught one malformed join before any write); ledger.jsonl 26 rows md5 da3c1a1dc2d8ecae919e978306566bf7 and errors/registry.json md5 494af4e9f06acc25f916ebeb4881dd0f observed untouched by this seat",
+ "verdict": "noise-refresh-complete",
+ "counts": {
+  "window_runs_read": 8,
+  "bridge_green_verified": 3,
+  "bridge_failed_verified": 2,
+  "bridge_green_all_maintenance_family": 3,
+  "instant_death_furnace_runs": 4,
+  "completed_new_furnace_pool_member": 1,
+  "sibling_noise_faces_read": 9,
+  "noise_face_versions": 3,
+  "floor_all_furnace_r_over_m_pct": 93.5,
+  "floor_all_furnace_n": 10,
+  "floor_success_only_pct": 21.1,
+  "floor_success_only_n": 4,
+  "floor_gate7_r_over_m_pct": 50.1,
+  "floor_gate7_cv_pop_pct": 16.2,
+  "floor_gate7_n": 9,
+  "attribution_quotes_relayed": 5,
+  "in_flight_right_censored": 1,
+  "home_address_writes_by_this_seat": 1,
+  "home_address_protected_face_writes": 0,
+  "anonymous_api_gets": 20
+ },
+ "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list(x4: full index + 3 symptom tags)", "prm_ledger(x1 state read)", "exp_append"],
+ "exp_ledger_id": "EXP-20261219-0038",
+ "prm_independent_read": {
+  "wave_domain": "prm_ledger --state --domain SETCI-RSI-INTEG-002 -> exit 9 typed 'no rounds recorded for domain' (INTEG-002 has no admission round yet; unrecorded state never invented)"
+ },
+ "not_applicable_registrations": [
+  {"face": "prm_pack", "reason": "noise seat holds no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "receipt rides prm_feedback={path,count}"},
+  {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same"},
+  {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same"},
+  {"face": "prm_ledger --append", "reason": "noise seat is not an admission face; the ledger's state read face was consumed live instead", "substitute": "typed exit-9 state reading recorded under prm_independent_read"},
+  {"face": "tree_audit", "reason": "zero .v/.lean tree face consumed (readings are runs/jobs API + sibling noise/attribution files; zero-CPU law)", "substitute": "per-home tree_audit receipts on disk (e.g. _setci-uploadfix-20261219/rsi-work/data/tree_audit-rsiwork-uploadfix-doctor.json)"}
+ ],
+ "cli_face_registrations": [
+  "gh CLI absent on host (cmd where gh: file not found; common install paths empty; no GH_TOKEN/GITHUB_TOKEN env) -> verbatim first action carried by curl anonymous GET to the same endpoint (repos/.../actions/runs?branch=main&per_page=8), 20 anonymous GETs total (runs list x1, jobs x8, run objects x8, #85 run+jobs x2, post-fix furnace x1), all HTTP 200, zero writes",
+  "python -I pure parsing: runs/jobs JSON, floor statistics (statistics.pstdev), noise.json append-only splice script kept on the temp face (no script landed in the wave home)",
+  "md5sum/stat fingerprinting: nine sibling noise faces + home ledger/registry"
+ ],
+ "exp_search_result": "symptom strings 回流整合/cross-home/分家 via exp_list tag filters: zero hits for the second consecutive wave (honest no-hit registration; full 26-row index read, no exp_get)",
+ "observations": [
+  "bridge verified verbatim: d9c39f1 two green 50449823350/50459541279 -> 6684d20 two failed 50459831085/50459831960 + one green 50459945154; all three greens are maintenance-family (triage/self-heal) quick-pass, not furnace greens",
+  "6684d20/4e6900c furnace failures are instant-death ghost runs (jobs empty total_count=0, name falls back to path literal, started==updated==created) - attribution relayed from _m2s317-skirtland-rsi-20261219/findings/rsi-report-push.md:15,18-23,26 (duplicate 'path:' key at yml line 514 -> GitHub startup strict 422; PyYAML silently merges dup keys locally; fix e7e6c9a deleted the stale block); seat's own API readings corroborate every item",
+  "attribution correction relayed: pre-6684d20 'upload ETIMEDOUT' readings are retracted (furnace never started); #85's upload red (51c0fce old furnace) remains the only true in-furnace E12-c case",
+  "new floor pool member #85 (50368629723): wall 328.1min, gate7 6469s, gates all success, step16/18 upload failure - independently read via API, bit-identical to the uploadfix doctor v3 face (cbba73da) sample; floor three layers match doctor face exactly (93.5/21.1/50.1/CV 16.2) = dual-source same numbers",
+  "nine noise faces: v1 x4 (690ac5e5, zero refresh), v2 x4 (ef0b34e3, byte-identical to live base), v3 x1 (cbba73da, uploadfix only) - matches survey-integ-002 section 5 counts; snapshot discipline, read window ~08:43Z",
+  "post-fix furnace 50466953645 (#91, head e7e6c9a, in_progress, normal name face) independently verified - right-censored; fresh readings all <7d (2.50/0.28/0.0d), this block stale-after 2026-12-26"
+ ],
+ "deliverables": [
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/noise.json (integ2_wave_20261219 dated block, the seat's exclusive write face)",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/doc-int-002.md",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/doc-int-integ002.json"
+ ],
+ "prm_feedback": {
+  "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/doc-int-integ002.json",
+  "count": 5
+ },
+ "updated": "2026-12-19"
+}

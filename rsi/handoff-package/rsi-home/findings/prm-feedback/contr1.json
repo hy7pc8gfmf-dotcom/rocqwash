@@ -1,0 +1,18 @@
+{
+  "round": "SETCI-RSI-MINT-20261216-contr1-contract-critique",
+  "rubric_ver": "R-PRM-1.2",
+  "domain": "setci-rsi-contract-adversarial-read",
+  "pilot_n": 23,
+  "metrics": {
+    "exploit_surfaces": 6,
+    "omission_surfaces": 9,
+    "ambiguity_surfaces": 8,
+    "high_severity": 9,
+    "files_read": 5,
+    "mcp_faces_consumed": 5,
+    "mcp_faces_not_applicable": 6
+  },
+  "verdict": "pending",
+  "actor": "contr1",
+  "batch": "SETCI-RSI-MINT-20261216"
+}

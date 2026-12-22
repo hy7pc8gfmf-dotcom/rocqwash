@@ -163,6 +163,14 @@
 #               cw.sh prm-score --rows FILE [--out FILE] | --selftest
 #   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
 #               cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+#   prm-gt-backfill  PRM ground-truth backfill face (byte-surgical single-token replacement of the ground_truth null token with the typed GT object; JSON round-trip verified, forecast subtree zero-touch, md5 re-pin; the standardized GT backfill the R-PRM-1.5 rubric mandates) -> tools/prm_gt_backfill.py
+#               cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest
+#   prm-vocab-bridge  PRM route-to-ledger vocabulary bridge (MATCH/MISMATCH/INSUFFICIENT auto-translated to admitted/not-admitted/pending with the mapping logged, zero silent rewording; the ZT22/ZT38 first-shot refusal cure) -> tools/prm_vocab_bridge.py
+#               cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest
+#   prm-mirror-census  PRM mirror-face census pre-flight (eight expected faces present/absent tri-state report with per-face md5; absence known at wave start, not discovered mid-wave) -> tools/prm_mirror_census.py
+#               cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest
+#   statement-coq-gate  Coq/Rocq statement-face grammar gate (Theorem/Lemma/Corollary/Proposition/Definition statement extraction from .v files plus the toy-proof scan; the ZB31 statement-probes 12/12 UNPARSEABLE cure) -> tools/statement_coq_gate.py
+#               cw.sh statement-coq-gate --file FILE [--verbose] | --selftest
 #   ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
 #               cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
 #   count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
@@ -425,6 +433,14 @@ Tools:
   cw.sh prm-score --rows FILE [--out FILE] | --selftest
   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
   cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+  prm-gt-backfill  PRM ground-truth backfill face (byte-surgical single-token replacement of the ground_truth null token with the typed GT object; JSON round-trip verified, forecast subtree zero-touch, md5 re-pin; the standardized GT backfill the R-PRM-1.5 rubric mandates) -> tools/prm_gt_backfill.py
+  cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest
+  prm-vocab-bridge  PRM route-to-ledger vocabulary bridge (MATCH/MISMATCH/INSUFFICIENT auto-translated to admitted/not-admitted/pending with the mapping logged, zero silent rewording; the ZT22/ZT38 first-shot refusal cure) -> tools/prm_vocab_bridge.py
+  cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest
+  prm-mirror-census  PRM mirror-face census pre-flight (eight expected faces present/absent tri-state report with per-face md5; absence known at wave start, not discovered mid-wave) -> tools/prm_mirror_census.py
+  cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest
+  statement-coq-gate  Coq/Rocq statement-face grammar gate (Theorem/Lemma/Corollary/Proposition/Definition statement extraction from .v files plus the toy-proof scan; the ZB31 statement-probes 12/12 UNPARSEABLE cure) -> tools/statement_coq_gate.py
+  cw.sh statement-coq-gate --file FILE [--verbose] | --selftest
   ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
   cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
   count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
@@ -584,6 +600,10 @@ hint_for() {  # $1=tool
     prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py" ;;
     prm-score) echo "cw.sh prm-score --rows FILE [--out FILE] | --selftest   # PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py" ;;
     verify-prm-install) echo "cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest   # one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py" ;;
+    prm-gt-backfill) echo "cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest   # PRM ground-truth backfill face (byte-surgical single-token replacement, JSON round-trip verified, md5 re-pin) -> tools/prm_gt_backfill.py" ;;
+    prm-vocab-bridge) echo "cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest   # PRM route-to-ledger vocabulary bridge (auto-translate with the mapping logged, zero silent rewording) -> tools/prm_vocab_bridge.py" ;;
+    prm-mirror-census) echo "cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest   # PRM mirror-face census pre-flight (eight expected faces tri-state, per-face md5) -> tools/prm_mirror_census.py" ;;
+    statement-coq-gate) echo "cw.sh statement-coq-gate --file FILE [--verbose] | --selftest   # Coq/Rocq statement-face grammar gate (statement extraction plus the toy-proof scan) -> tools/statement_coq_gate.py" ;;
     ci-knowledge-validate) echo "cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest   # knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py" ;;
     count-faces-gen) echo "cw.sh count-faces-gen [--repo DIR] [--print] [--apply] [--json OUT] | --selftest   # count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py" ;;
     prm-ci-knowledge) echo "cw.sh prm-ci-knowledge --symptom TEXT [--phase PH00-PH05] [--gate NAME] [--id ID] [--limit N] [--out FILE] [--knowledge FILE] | --selftest   # CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes) -> tools/prm_ci_knowledge.py" ;;
@@ -723,6 +743,10 @@ case "${1:-}" in
   prm-route) shift; run_tool prm-route "tools/prm_route.py" "$@" ;;
   prm-score) shift; run_tool prm-score "tools/prm_score.py" "$@" ;;
   verify-prm-install) shift; run_tool verify-prm-install "tools/verify_prm_install.py" "$@" ;;
+  prm-gt-backfill) shift; run_tool prm-gt-backfill "tools/prm_gt_backfill.py" "$@" ;;
+  prm-vocab-bridge) shift; run_tool prm-vocab-bridge "tools/prm_vocab_bridge.py" "$@" ;;
+  prm-mirror-census) shift; run_tool prm-mirror-census "tools/prm_mirror_census.py" "$@" ;;
+  statement-coq-gate) shift; run_tool statement-coq-gate "tools/statement_coq_gate.py" "$@" ;;
   ci-knowledge-validate) shift; run_tool ci-knowledge-validate "tools/ci_knowledge_validate.py" "$@" ;;
   count-faces-gen) shift; run_tool count-faces-gen "tools/count_faces_gen.py" "$@" ;;
   prm-ci-knowledge) shift; run_tool prm-ci-knowledge "tools/prm_ci_knowledge.py" "$@" ;;

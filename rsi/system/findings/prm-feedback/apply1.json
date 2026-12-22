@@ -1,0 +1,47 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "apply1-obs001（建议书席·零推送零仓写）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 watch-obs.json/oj-obs001.json 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-001-apply1-advisory",
+      "rubric_ver": "R-PRM-1.0",
+      "domain": "SETCI-RSI-OBS-001",
+      "pilot_n": 1,
+      "metrics": {
+        "advisory_sections": 4,
+        "cand002_verbatim_hits": 3,
+        "cand002_semantic_variant_hits": 1,
+        "cand002_keep_direction_reading": 1,
+        "fixg5_backing_crosschecked_faces": 3,
+        "fixg5_commit_files_verified": 2,
+        "fixg5_commit_additions_total": 5,
+        "fixg5_volume_md5_remeasured": 1,
+        "pack_md5_remeasured": 1,
+        "pack_md5_value": "14305479da94d0eaf950c79272d795a6",
+        "cand003_qualified_furnace": 0,
+        "cand003_baseline_drift_registered": 1,
+        "next_round_candidate_propsals": 1,
+        "carryover_candidates_dispositioned": 2,
+        "transfers_registered": 3,
+        "bank_distill_laws": 3,
+        "exp_cards_chained": 5,
+        "ledger_rows_chained": 1,
+        "anonymous_gets": 1,
+        "md5_remeasures": 2,
+        "self_set_judgement": 0,
+        "disk_writes_beyond_named_outputs": 0
+      },
+      "verdict": "admitted",
+      "actor": "apply1",
+      "batch": "SETCI-RSI-OBS-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅转引波校准轮链上事实（prm_score rc 0 agreement=1.0·prm_route spot-check·prm_ledger append id=PRM-SETCI-RSI-OBS-001-SETCI-RSI-OBS-00-80afa87b·--state 复读 admitted＝findings/_oj-obs001.md §三）作为本席建议书产出的前提门（wf:109 oj.admitted===true）；本席零自设评判：cand-002 只呈 keep 方向读数面（对答案 4/4＝3 逐字＋1 语义变体），keep/discard 终裁权在波主（attach-to-PRM·discard 同样计胜条款备知）；非候选准入新增、非认证绿判、非 FIXG5 收口替代（FIXG5 已自行收口 admitted id=PRM-FIXG5-20261216-1-9efcc152·本席只供独立炉证旁证引用）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：建议书席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（watch-obs/oj-mint 判例同形）；替代形＝pack md5 重测（14305479da94d0eaf950c79272d795a6 三方一致）＋全读数行号转引。tree_audit 不适用（本波零编译·零树面新增·波令原文同判）。net_diag/net_probe 不适用（唯一匿名 GET 200·零网络红）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/advisory-obs001/advisory-obs001.md（§1 判定链·§2 三方互证表＋#76红/#77绿同位对照·§3 盘点·§4 建议）；commits 面单发 GET 200（2026-12-17·sha7=4297fe2·msg 逐字·parents=[e508a6e]·files=[set-ci-core.yml +4, gate5_vodep_quarantine.py +1]）；md5sum data/pack-obs001.json＝14305479da94d0eaf950c79272d795a6；md5sum _m2s317-fixg5-20261216/findings/_wave-fixg5.md＝067081c37550a4a8b7e2c27f1cb26697",
+  "distill_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/bank/distill-obs001.md（映射律/对答案律/候选降级律·链 EXP-20261216-0073/0076/0081/0082＋apply1 波级行）",
+  "receipt_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/apply-obs001.md",
+  "exp_row": "EXP-20261216-0084（mcp__rocqwash__exp_append batch=SETCI-RSI-OBS-001·actor=apply1·ledger=D:\\ComplexAnalysis\\rocqwash\\docs\\exp-ledger.jsonl）",
+  "written_at": "2026-12-17T05:33:18+08:00"
+}

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-29T22:36:04Z",
+  "generated_at_utc": "2026-12-20T18:38:42Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
   "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
   "git_head_recorded": "01290de4f4c2be0da4a8b6859b5118126e4e919e",
-  "py_files_censused": 88,
+  "py_files_censused": 103,
   "non_py_files_present": [
    "__pycache__",
    "_abl1_4b_compile.py.zh.md",
@@ -35,6 +35,34 @@
    "invocation_usage_string": 0,
    "invocation_not_reconstructed": 2,
    "syntax_errors": 0
+  },
+  "rescan_generation": {
+   "added_this_generation": [],
+   "generator": "tools/census_rescan.py v1",
+   "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules",
+   "history": [
+    {
+     "added_this_generation": [
+      "ci_knowledge_validate.py",
+      "manifest_repin.py",
+      "mcp_shadow_client.py",
+      "prm_ci_knowledge.py",
+      "prm_gt_backfill.py",
+      "prm_ledger.py",
+      "prm_mirror_census.py",
+      "prm_pack.py",
+      "prm_route.py",
+      "prm_score.py",
+      "prm_vocab_bridge.py",
+      "skill_mirror_sync.py",
+      "skill_query.py",
+      "statement_coq_gate.py",
+      "verify_prm_install.py"
+     ],
+     "generator": "tools/census_rescan.py v1",
+     "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
+    }
+   ]
   }
  },
  "files": [
@@ -2975,6 +3003,141 @@
    },
    "selftest_flag": false,
    "selftest_token_face": true
+  },
+  {
+   "name": "ci_knowledge_validate.py",
+   "bytes": 56998,
+   "sha256": "c56b6e27db00299390d93052e50a16a33f7e38ed33891e9d8c2097cba0b90975",
+   "lines": 1294,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 67,
+    "head": "ci_knowledge_validate.py - knowledge-intake gate validator (schema\nrocqwash-ci-knowledge-validate/1).\n\nPurpose.  The gate every ci-knowledge.json update must pass before it may\n  enter the tree.  Four check faces over pure data, fully decoupled from\n  the query face (zero import, zero shared state; the only common contract\n  is the frozen schema-tag literal \"rocqwash-ci-knowledge/1\"):\n  (1) schema face - the knowledge file is a JSON object stamped\n      rocqwash-ci-knowledge/1.  The canon is sectioned: knowledge items\n      are the dicts anywhere inside its lists that carry an id shaped\n      "
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "Knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--knowledge"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "ci-knowledge.json to judge (required unless --selftest)"
+      }
+     },
+     {
+      "flags": [
+       "--crosswalk"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "S07 gate-crosswalk json (schema rocqwash-ci-gate-crosswalk/1); its CI-K-* references must resolve"
+      }
+     },
+     {
+      "flags": [
+       "--phases"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "phase-axis json overriding the canon's vocab.phases and the frozen PH0-PH7 fallback"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-ledger"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "anchor ledger jsonl reconciling first-hand anchors both ways"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "write the one-line report json here (rc 0 path only)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the temporary-fixture vector group"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--anchor-ledger",
+     "--crosswalk",
+     "--knowledge",
+     "--out",
+     "--phases",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "datetime",
+     "json",
+     "math",
+     "os",
+     "re",
+     "shutil",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "io"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 11,
+      "samples": [
+       "rocqwash",
+       "coqdep"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/ci_knowledge_validate.py [--knowledge] [--crosswalk] [--phases] [--anchor-ledger] [--out] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "ci_triage.py",
@@ -7540,6 +7703,187 @@
    "selftest_token_face": true
   },
   {
+   "name": "manifest_repin.py",
+   "bytes": 29820,
+   "sha256": "f7699e2cb6a35a3dc482cf3cf5e4af79c5c06ed6e5d9ea9971cda840dbd43d6d",
+   "lines": 638,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 37,
+    "head": "manifest_repin.py - repin the md5 pin of a skill manifest (rocqwash\n  tools/).\nPurpose.  After docs/skill-sources/<id>/SKILL.md is edited, the pinned md5\n  in docs/skill-manifests/<id>.json goes stale: skill_query recomputes the\n  source md5 from disk at every read and serves MANIFEST-STALE (rc 4) on a\n  mismatch - the fail-loud pin contract, never a stale serve.  This tool\n  recomputes the source md5 (and the byte size when the manifest carries\n  the field) and writes the pin back in one step, then verifies the\n  coupling by running tools/skill_query.py selftest against the manifest\n  root (丁"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "repin the md5 pin of a skill manifest after a SKILL.md edit, then verify the skill_query coupling"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "dest": "selftest",
+       "action": "store_true",
+       "help": "run the frozen fixture battery and exit"
+      }
+     },
+     {
+      "flags": [],
+      "kwargs": {
+       "metavar": "ID",
+       "help": "skill id (manifest key)"
+      }
+     },
+     {
+      "flags": [
+       "--no-verify"
+      ],
+      "kwargs": {
+       "dest": "no_verify",
+       "action": "store_true",
+       "help": "skip the skill_query selftest verify leg"
+      }
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "kwargs": {
+       "dest": "dry_run",
+       "action": "store_true",
+       "help": "plan the pin write, touch nothing"
+      }
+     },
+     {
+      "flags": [
+       "--verify-tool"
+      ],
+      "kwargs": {
+       "dest": "verify_tool",
+       "default": null,
+       "metavar": "PATH",
+       "help": "verify-leg override (selftest stubs only)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json",
+       "default": null,
+       "metavar": "P",
+       "help": "also write the status face there"
+      }
+     },
+     {
+      "flags": [
+       "--repo-root"
+      ],
+      "kwargs": {
+       "dest": "repo_root",
+       "default": null,
+       "metavar": "DIR",
+       "help": "repo root for relative source pins (default: the parent of tools/, from this script's location)"
+      }
+     },
+     {
+      "flags": [
+       "--manifest-dir"
+      ],
+      "kwargs": {
+       "dest": "manifest_dir",
+       "default": null,
+       "metavar": "DIR",
+       "help": "manifest root (default docs/skill-manifests under the derived repo root)"
+      }
+     },
+     {
+      "flags": [
+       "--sources-dir"
+      ],
+      "kwargs": {
+       "dest": "sources_dir",
+       "default": null,
+       "metavar": "DIR",
+       "help": "skill source root (default docs/skill-sources under the derived repo root)"
+      }
+     }
+    ],
+    "positionals": [
+     "id"
+    ],
+    "optionals": [
+     "--dry-run",
+     "--json",
+     "--manifest-dir",
+     "--no-verify",
+     "--repo-root",
+     "--selftest",
+     "--sources-dir",
+     "--verify-tool"
+    ],
+    "subcommands": [
+     "repin",
+     "selftest",
+     "status"
+    ],
+    "has_subparsers": true,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "glob",
+     "hashlib",
+     "json",
+     "os",
+     "subprocess",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "contextlib",
+     "io",
+     "shutil"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 2,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/manifest_repin.py [--selftest] [--no-verify] [--dry-run] [--verify-tool] [--json] [--repo-root] [--manifest-dir] [--sources-dir]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
    "name": "mcp_server.py",
    "bytes": 369818,
    "sha256": "29f3d219bd995435397d7bc077f6c4ecc77cb50d9b99d04b6705f165ba52f3d4",
@@ -7750,6 +8094,81 @@
    },
    "selftest_flag": true,
    "selftest_token_face": true
+  },
+  {
+   "name": "mcp_shadow_client.py",
+   "bytes": 20910,
+   "sha256": "1260a06a51734f25b0283b8fc8a5a95694eb0f4fbf9f412e65b7440dc858447e",
+   "lines": 496,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 25,
+    "head": "mcp_shadow_client.py - shadow-server MCP client (fresh spawn per call).\n\nPurpose.  Make the repository tool faces callable immediately after an\n  alignment lands, without reconnecting the platform-hosted MCP session:\n  copy tools/mcp_server.py as it sits on disk right now into a patched\n  shadow copy, spawn it as a fresh stdio JSON-RPC 2.0 server (a fresh\n  process loads the fresh roster), walk initialize -> tools/call, auto-\n  release the elicitation gate (confirm_token plus confirm_identifier\n  set to the identifierParam value verbatim), print one JSON line.\nInterface.  python -I tools/mcp_s"
+   },
+   "argparse": {
+    "imported": false,
+    "parser_descriptions": [],
+    "add_argument": [],
+    "positionals": [],
+    "optionals": [],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "json",
+     "os",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "threading",
+     "time"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "env_rocwash",
+      "count": 4,
+      "samples": [
+       "ROCWASH_SHADOW_DIR",
+       "ROCWASH_HOME",
+       "ROCWASH_MCP_ALLOW_NET"
+      ]
+     },
+     {
+      "kind": "coq_rocq",
+      "count": 1,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": false,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "Interface.  python -I tools/mcp_shadow_client.py <tool> [--args JSON]",
+    "basis": "docstring-interface"
+   }
   },
   {
    "name": "mutant_manifest.py",
@@ -9165,6 +9584,1052 @@
    },
    "selftest_flag": false,
    "selftest_token_face": true
+  },
+  {
+   "name": "prm_ci_knowledge.py",
+   "bytes": 34734,
+   "sha256": "fe263b1a223d023f24bec40282f72ccc2dd87015a4ad8ec52774b04a9a2bd7ee",
+   "lines": 672,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 75,
+    "head": "prm_ci_knowledge.py - CI knowledge query face (schema rocqwash-ci-knowledge-query/1).\n\nPurpose.  One deterministic query face over the CI knowledge canon: a symptom\n  (plus optional phase/gate/id filters) is matched against the canon records\n  and each hit is emitted as one JSON line carrying id/kind/symptom/fix/gate/\n  phase/crosswalk/anchors/source.  The canon (schema rocqwash-ci-knowledge/1,\n  docs/ci-knowledge/ci-knowledge.json) is the constraint+gate+technique+fix\n  distillate of the CI verdict cards (D:/CI/cards) and the cw-ci-sop taboo/\n  precedent sections; this face only points at tha"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--symptom"
+      ],
+      "kwargs": {
+       "help": "symptom text to match (required unless --selftest)"
+      }
+     },
+     {
+      "flags": [
+       "--phase"
+      ],
+      "kwargs": {
+       "help": "filter by workflow phase (PH00-PH05)"
+      }
+     },
+     {
+      "flags": [
+       "--gate"
+      ],
+      "kwargs": {
+       "help": "filter by gate axis: primary gate or crosswalk join"
+      }
+     },
+     {
+      "flags": [
+       "--id"
+      ],
+      "kwargs": {
+       "dest": "entry_id",
+       "help": "exact knowledge id filter (CI-K-*)"
+      }
+     },
+     {
+      "flags": [
+       "--limit"
+      ],
+      "kwargs": {
+       "help": "cap the number of returned lines (>=0)"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "help": "additionally write the query json lines to this path"
+      }
+     },
+     {
+      "flags": [
+       "--knowledge"
+      ],
+      "kwargs": {
+       "help": "knowledge canon json file (default docs/ci-knowledge/ci-knowledge.json)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the frozen vector group in-process and exit"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--gate",
+     "--id",
+     "--knowledge",
+     "--limit",
+     "--out",
+     "--phase",
+     "--selftest",
+     "--symptom"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "contextlib",
+     "io",
+     "json",
+     "os",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 12,
+      "samples": [
+       "rocqwash",
+       "coqdep",
+       "coqchk"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_ci_knowledge.py [--symptom] [--phase] [--gate] [--id] [--limit] [--out] [--knowledge] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_gt_backfill.py",
+   "bytes": 4813,
+   "sha256": "74c2595b3d9ab906cef4eb907d0b0fc40ecc920b262f758ab246ce49c4fe04b6",
+   "lines": 119,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 13,
+    "head": "prm_gt_backfill.py -- standardized byte-surgical ground-truth backfill for PRM prereg files.\n\nPurpose.  Replace the single token `\"ground_truth\": null` inside a PRM prereg\n  JSON file with a typed GT object, using byte-level surgery that guarantees\n  prefix/suffix equality and forecast subtree zero-touch.  Replaces ad-hoc\n  per-wave hand-written backfill scripts (three prior cases: ZT41 5d20934f,\n  ZT38 ad200b43, ZU16-summary 18f6c2ab -- all independently verified).\n\nInterface.  CLI:\n  python -I prm_gt_backfill.py --prereg <prereg.json> --gt <gt.json> --out <output.json>\n  python -I prm_gt_bac"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM GT backfill: byte-surgical standard tool"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--prereg"
+      ],
+      "kwargs": {
+       "help": "prereg JSON file (with ground_truth=null)"
+      }
+     },
+     {
+      "flags": [
+       "--gt"
+      ],
+      "kwargs": {
+       "help": "GT object JSON file"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "help": "output path for backfilled prereg"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run selftest vectors"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--gt",
+     "--out",
+     "--prereg",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "sys"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "tempfile"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_gt_backfill.py [--prereg] [--gt] [--out] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_ledger.py",
+   "bytes": 52392,
+   "sha256": "d38f025057d0da567df3262e9547c75034d41da0b18def1d5fac219486c93519",
+   "lines": 1128,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 47,
+    "head": "prm_ledger.py - PRM calibration ledger for docs/prm-calibration-ledger.jsonl.\n\nPurpose.  Single append/read port of the PRM calibration-round ledger (one\n  JSON object per line, schema rocqwash-prm-ledger/1, append-only).  --append\n  validates a caller-written round record (round/rubric_ver/domain/pilot_n/\n  metrics/verdict(admitted|not-admitted|pending)/actor/batch) and appends\n  exactly one row through the experience-bus port's idempotent seen set, so\n  a rerun writes zero new rows.  --read reads rows back with an optional\n  --domain filter (zero matches are data, never an error); --state --"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM calibration ledger: append/read/state/stats docs/prm-calibration-ledger.jsonl (schema rocqwash-prm-ledger/1, idempotent seen set, append-only)."
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--append"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "round record json to append (round, rubric_ver, domain, pilot_n, metrics, verdict admitted|not-admitted|pending, actor, batch)"
+      }
+     },
+     {
+      "flags": [
+       "--read"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "read rows back (optional --domain filter)"
+      }
+     },
+     {
+      "flags": [
+       "--state"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "report {domain, admission_state, last_round} (requires --domain)"
+      }
+     },
+     {
+      "flags": [
+       "--stats"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "fold the ledger into one aggregate line {domains, rows, total_domains} (optional --domain narrows; zero match exits 9)"
+      }
+     },
+     {
+      "flags": [
+       "--domain"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "read/state/stats: exact domain filter (--state requires it)"
+      }
+     },
+     {
+      "flags": [
+       "--ledger"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "ledger path override"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the temporary-fixture vector group"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--append",
+     "--domain",
+     "--ledger",
+     "--read",
+     "--selftest",
+     "--state",
+     "--stats"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "datetime",
+     "hashlib",
+     "json",
+     "math",
+     "os",
+     "shutil",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "io"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 4,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_ledger.py [--append] [--read] [--state] [--stats] [--domain] [--ledger] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_mirror_census.py",
+   "bytes": 4142,
+   "sha256": "9b43642951d926857d1f6b6c090a9a9aceb1ba4c339e5a7028357c260d580ce7",
+   "lines": 117,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 17,
+    "head": "prm_mirror_census.py -- mirror-face census: check all expected PRM faces in a directory.\n\nPurpose.  Multiple waves reported \"mirror face absent\" as a friction point\n  (ZT31-36 darwin line·ZT37·ZT40·ZB31-laursrc) -- absence was discovered\n  mid-wave by seats rather than pre-flight.  This tool runs a census of all\n  expected faces BEFORE wave start so absence is known upfront (device\n  pre-check, not seat discovery).\n\nInterface.  CLI:\n  python -I prm_mirror_census.py --dir <faces_directory> [--verbose]\n  python -I prm_mirror_census.py --selftest\n\nExpected faces (frozen list · ZT44-48 dispatch pr"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM mirror-face census: pre-flight device check"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--dir"
+      ],
+      "kwargs": {
+       "help": "faces directory to census"
+      }
+     },
+     {
+      "flags": [
+       "--verbose"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "show md5 per face"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--dir",
+     "--selftest",
+     "--verbose"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "sys"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "tempfile"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "macos_tooling",
+      "count": 1,
+      "samples": [
+       "darwin"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_mirror_census.py [--dir] [--verbose] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_pack.py",
+   "bytes": 45691,
+   "sha256": "01056def948b4e34879582e3ccd3802b6a0f3c0c9c56475354e7fae732dc9352",
+   "lines": 1016,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 59,
+    "head": "prm_pack.py (v1.6, UPG-21 pointer + cross-copy guard merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).\n\nPurpose.  Mechanically assemble one blind judge evidence pack from a caller\n  written spec: resolve logical source names to local paths, verify every\n  declared md5 pin, verify every quote verbatim-at-line against its source\n  (a small drift window is recorded, never silent), derive claimed_outcome\n  and claimed_facets from post_deltas (R-PRM-1.2 schema v2.1), and emit the\n  pack JSON plus its md5.  LLM-zero-touch by construction: the pack is the\n  judge's sole permitted "
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM evidence-pack packer face"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--spec"
+      ],
+      "kwargs": {
+       "help": "pack spec json (required unless --spec-dir/--selftest)"
+      }
+     },
+     {
+      "flags": [
+       "--spec-dir"
+      ],
+      "kwargs": {
+       "help": "batch form: pack every top-level *.json in this dir"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "help": "emit the pack json to this path (single-spec form only)"
+      }
+     },
+     {
+      "flags": [
+       "--rubric-ver"
+      ],
+      "kwargs": {
+       "help": "rubric version stamped into the pack"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the frozen fixture group in-process and exit"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--out",
+     "--rubric-ver",
+     "--selftest",
+     "--spec",
+     "--spec-dir"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "io",
+     "json",
+     "os",
+     "re",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 2,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_pack.py [--spec] [--spec-dir] [--out] [--rubric-ver] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_route.py",
+   "bytes": 64587,
+   "sha256": "95ad88bde8ba844f54a47178741c8fe7bff46f41b38c600656fe61e75c90a1f9",
+   "lines": 1379,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 128,
+    "head": "prm_route.py - PRM routing face (schema rocqwash-prm-route/1).\n\nPurpose.  Deterministically map one PRM judge outcome (verdict x grade x\n  confidence) to the next attention route, per R-PRM-1.2 section B/C and the\n  rubric section 3 decision tree.  Pure function: the same input triple always\n  yields the same route; no network, no model, no state.  The routing economy\n  is asymmetric by design - false-green is the unforgivable error, so the\n  table errs toward scrutiny (spot-check / full-audit) on every ambiguous\n  cell, and only a HIGH-confidence clean MATCH releases without a second look.\n\nI"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM routing face (deterministic)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--verdict"
+      ],
+      "kwargs": {
+       "help": "judge verdict"
+      }
+     },
+     {
+      "flags": [
+       "--grade"
+      ],
+      "kwargs": {
+       "help": "judge grade"
+      }
+     },
+     {
+      "flags": [
+       "--confidence"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "judge confidence (default MED)"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "help": "additionally write the route json to this path"
+      }
+     },
+     {
+      "flags": [
+       "--chain-id"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "envelope: chain id stamped into the route row ref block (caller data, never read by the decision)"
+      }
+     },
+     {
+      "flags": [
+       "--step-no"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "envelope: chain step number stamped into the route row ref block"
+      }
+     },
+     {
+      "flags": [
+       "--pack-md5"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "envelope: the pack md5 content key (prm_pack summary line) stamped into the route row ref block"
+      }
+     },
+     {
+      "flags": [
+       "--pack-ref"
+      ],
+      "kwargs": {
+       "default": "",
+       "help": "envelope: emitted pack path stamped into the route row ref block (what a full-audit or spot-check hop reads)"
+      }
+     },
+     {
+      "flags": [
+       "--rows"
+      ],
+      "kwargs": {
+       "help": "batch form: route every row of this json array file ({verdict, grade, confidence?, id?, ref?}) and append one route-count summary line"
+      }
+     },
+     {
+      "flags": [
+       "--attention-queue"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "batch form: with --rows, the summary additionally carries attention_queue - row indices in deterministic attention order (severity descending per the frozen attention ladder, ties in input row order); requires --rows"
+      }
+     },
+     {
+      "flags": [
+       "--arbitrate"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "batch form: with --rows, the summary additionally carries governing_row/governing_id - deterministic multi-candidate arbitration (scrutiny-first): the row carrying the most severe route governs, ties in input row order; requires --rows"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "walk the frozen decision table and exit"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--arbitrate",
+     "--attention-queue",
+     "--chain-id",
+     "--confidence",
+     "--grade",
+     "--out",
+     "--pack-md5",
+     "--pack-ref",
+     "--rows",
+     "--selftest",
+     "--step-no",
+     "--verdict"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "contextlib",
+     "io",
+     "json",
+     "os",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "importlib"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 4,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_route.py [--verdict] [--grade] [--confidence] [--out] [--chain-id] [--step-no] [--pack-md5] [--pack-ref] [--rows] [--attention-queue] [--arbitrate] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_score.py",
+   "bytes": 71973,
+   "sha256": "024b6904e0357502d4af5641682f349468e63ee5aa66d87c984445d9e6f1e10d",
+   "lines": 1687,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 95,
+    "head": "prm_score.py - PRM calibration scorer face (schema rocqwash-prm-score/1).\n\nPurpose.  Score one blind-judge calibration batch against ground-truth labels\n  per the R-PRM-1.0 metric set (rubric sections 3 and 5): agreement over\n  decided rows (decided = not INSUFFICIENT and not SEAT-FAILED), false_green\n  (MATCH on a false label - zero tolerance), false_cut (MISMATCH on a true\n  label), refusal_rate over all rows, and a per-label breakdown (the class-\n  imbalance clause: per-class accounting, overall accuracy is never the\n  yardstick).  Pure function of the rows bytes: no timestamps, no network,"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM calibration scorer face"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--rows"
+      ],
+      "kwargs": {
+       "help": "rows json array file (required unless --selftest)"
+      }
+     },
+     {
+      "flags": [
+       "--out"
+      ],
+      "kwargs": {
+       "help": "additionally write the score json to this path"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the frozen vector group in-process and exit"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-source"
+      ],
+      "kwargs": {
+       "help": "external-anchor option family: re-check the wired dimension (agreement) against the named objective source and document provenance in an additive `anchor` block; family member v1: 'gh-actions' (this repository's GitHub Actions runs API); requires --rows; on API failure the anchor reports anchor-unavailable (rc stays 0, no number invented)"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-repo"
+      ],
+      "kwargs": {
+       "help": "OWNER/REPO for --anchor-source gh-actions (default resolution order: this flag, then GITHUB_REPOSITORY, then `git remote get-url origin` parsed)"
+      }
+     },
+     {
+      "flags": [
+       "--netrc"
+      ],
+      "kwargs": {
+       "help": "netrc path holding the machine github.com password token (default ~/.netrc); the token value is never echoed"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-timeout"
+      ],
+      "kwargs": {
+       "help": "per-request seconds for the anchor GET (default 30)"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-retry-max"
+      ],
+      "kwargs": {
+       "help": "403/429/5xx backoff retry cap (default 3; exponential base 2s; a Retry-After second count is honored)"
+      }
+     },
+     {
+      "flags": [
+       "--anchor-max-runs"
+      ],
+      "kwargs": {
+       "help": "distinct-run request cap per score run (default 50; over-cap runs are named in anchor.notes, never fetched silently)"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--anchor-max-runs",
+     "--anchor-repo",
+     "--anchor-retry-max",
+     "--anchor-source",
+     "--anchor-timeout",
+     "--netrc",
+     "--out",
+     "--rows",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "datetime",
+     "io",
+     "json",
+     "os",
+     "re",
+     "subprocess",
+     "sys",
+     "tempfile",
+     "time",
+     "urllib"
+    ],
+    "third_party": [],
+    "local": [
+     "_http_backoff"
+    ],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [
+     "urllib"
+    ],
+    "adjacent_imports": [],
+    "literal_face": [
+     "https://api.github.com",
+     "https://api.github.com/repos/o/r/actions/runs/{run_id}",
+     "https://signed.example/runs/101?sig=abc"
+    ],
+    "subprocess_bridge_suspect": true,
+    "zero_network": false,
+    "git_subprocess_network_face": {
+     "present": true,
+     "tokens": [
+      "git",
+      "git origin",
+      "git remote"
+     ]
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 3,
+      "samples": [
+       "rocqwash"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_score.py [--rows] [--out] [--selftest] [--anchor-source] [--anchor-repo] [--netrc] [--anchor-timeout] [--anchor-retry-max] [--anchor-max-runs]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "prm_vocab_bridge.py",
+   "bytes": 3762,
+   "sha256": "e511559c9f36c82fba8db19ba3786021080898950ee5eff2b48b3470807d8c9f",
+   "lines": 97,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 19,
+    "head": "prm_vocab_bridge.py -- route-to-ledger vocabulary bridge for PRM chains.\n\nPurpose.  prm_route.py outputs route vocabulary (MATCH/MISMATCH/INSUFFICIENT)\n  while prm_ledger.py expects ledger vocabulary (admitted/not-admitted/pending).\n  First-shot rc9 vocabulary refusals were documented in ZT38 and ZT22.\n  This bridge auto-translates and logs the mapping -- zero silent rewording.\n\nInterface.  CLI and importable function:\n  translate_route_verdict(route_verdict, grade, confidence) -> ledger_verdict\n  python -I prm_vocab_bridge.py --route MATCH --grade G1 --confidence HIGH\n  python -I prm_vocab_br"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "PRM vocab bridge: route-to-ledger verdict translator"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--route"
+      ],
+      "kwargs": {
+       "help": "route verdict (MATCH/MISMATCH/INSUFFICIENT)"
+      }
+     },
+     {
+      "flags": [
+       "--grade"
+      ],
+      "kwargs": {
+       "default": "G2",
+       "help": "grade (G1/G2/G3)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--grade",
+     "--route",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "json",
+     "sys"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/prm_vocab_bridge.py [--route] [--grade] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "pushci.py",
@@ -12623,6 +14088,250 @@
    "selftest_token_face": true
   },
   {
+   "name": "skill_mirror_sync.py",
+   "bytes": 25117,
+   "sha256": "e2f78e6dbe1a8111dd5a24ff966598679b7a95c6733979dfe8ead3167f478dfd",
+   "lines": 565,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 26,
+    "head": "skill_mirror_sync.py - skill-canon to distribution-mirror sync tool.\n\nPurpose.  Copy the in-repo skill canon (skills/) onto the distribution\n  mirrors so every canon skill lands registry-eligible in the ZCode\n  skill loader, which registers a skill only when SKILL.md frontmatter\n  carries the standard `description:` key; the two sticky entries\n  shipped only descriptionZh/descriptionEn and were silently dropped.\n  When the key is absent this tool synthesizes it\n  deterministically on the MIRROR side from the descriptionEn block\n  (descriptionZh fallback), folded to one line and truncated at a "
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [],
+    "add_argument": [
+     {
+      "flags": [
+       "--verify"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "report only, zero writes"
+      }
+     },
+     {
+      "flags": [
+       "--canon"
+      ],
+      "kwargs": {
+       "help": "canon skills directory (default: the repo skills/ directory resolved from this file)"
+      }
+     },
+     {
+      "flags": [
+       "--mirror"
+      ],
+      "kwargs": {
+       "action": "append",
+       "help": "mirror root (repeatable; default: the two distribution mirrors)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "help": "write the report json to this path"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the frozen vector group in private temporary directories"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--canon",
+     "--json",
+     "--mirror",
+     "--selftest",
+     "--verify"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "re",
+     "shutil",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/skill_mirror_sync.py [--verify] [--canon] [--mirror] [--json] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
+   "name": "skill_query.py",
+   "bytes": 45520,
+   "sha256": "f5b5694c8ff29299a4d71cbf3dbc04745f12cf9408dbe6020c48b7fbe8537656",
+   "lines": 1028,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 85,
+    "head": "skill_query.py -- skill-manifest query tool (pure stdlib, zero network).\n\nMeta-face form\n--------------\nThis tool is the single ``skill_query`` meta-face over the 13-skill library.\nIt is deliberately ONE face, never 13 per-skill faces: a per-skill face\nfamily would add 12 roster entries (~ +14.1 KB ~ +3.5K tokens resident per\nsession, at ~3 B/token CJK-dense) with zero lookup gain, because every\nsession must pay the tool-list tax for all faces whether or not it queries\nskills (tool-list tax rationale: docs/skillmcp-derivations/decision.json\n``meta_face_form``, derivation-granularity-tax.md sec"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "query skill manifests (paths-not-contents, verbatim slices, read-time md5)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the frozen selftest battery and exit"
+      }
+     },
+     {
+      "flags": [
+       "--skill"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "skill id; omitted = family-wide"
+      }
+     },
+     {
+      "flags": [
+       "--q"
+      ],
+      "kwargs": {
+       "required": true,
+       "help": "symptom phrase or section id"
+      }
+     },
+     {
+      "flags": [
+       "--lines"
+      ],
+      "kwargs": {
+       "default": null
+      }
+     },
+     {
+      "flags": [
+       "--spec"
+      ],
+      "kwargs": {
+       "required": true,
+       "help": "inline JSON or path: {\"queries\":[...]}"
+      }
+     },
+     {
+      "flags": [
+       "--manifest-dir"
+      ],
+      "kwargs": {}
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--lines",
+     "--manifest-dir",
+     "--q",
+     "--selftest",
+     "--skill",
+     "--spec"
+    ],
+    "subcommands": [
+     "batch",
+     "list",
+     "query",
+     "selftest"
+    ],
+    "has_subparsers": true,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "glob",
+     "hashlib",
+     "json",
+     "os",
+     "re",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "shutil"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "coq_rocq",
+      "count": 2,
+      "samples": [
+       "coq"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/skill_query.py [--selftest] [--skill] [--q] [--lines] [--spec] [--manifest-dir]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
    "name": "solve_check.py",
    "bytes": 42479,
    "sha256": "615fc591cd49da1bb05a18f39c07a16ca47afe61ed7118fd9bfd5cac01dbd0d6",
@@ -12951,6 +14660,96 @@
    },
    "selftest_flag": false,
    "selftest_token_face": true
+  },
+  {
+   "name": "statement_coq_gate.py",
+   "bytes": 4989,
+   "sha256": "4de58a887ce1b526884dcb366aa07b29bc47d393be5fb662bc4149dbd6ff1cd7",
+   "lines": 133,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 14,
+    "head": "statement_coq_gate.py -- Coq/Rocq statement-face grammar gate for PRM.\n\nPurpose.  statement_probes (vacgen) does not parse Coq/Rocq Lemma/Theorem\n  statement faces (12/12 UNPARSEABLE from ZB31).  This gate extracts Coq\n  statement faces from .v files so PRM chains can judge them.\n\nInterface.  CLI and importable:\n  python -I statement_coq_gate.py --file <file.v> [--verbose]\n  python -I statement_coq_gate.py --selftest\n\nExtracts: Theorem / Lemma / Corollary / Proposition / Definition / Fixpoint /\n  Inductive / Example statement heads with name + line + statement body.\n\nDependencies.  stdlib only"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "Coq statement-face grammar gate for PRM"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--file"
+      ],
+      "kwargs": {
+       "help": ".v file to scan"
+      }
+     },
+     {
+      "flags": [
+       "--verbose"
+      ],
+      "kwargs": {
+       "action": "store_true"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--file",
+     "--selftest",
+     "--verbose"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "re",
+     "sys"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "tempfile"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/statement_coq_gate.py [--file] [--verbose] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "statement_identity.py",
@@ -15119,6 +16918,99 @@
    },
    "selftest_flag": false,
    "selftest_token_face": true
+  },
+  {
+   "name": "verify_prm_install.py",
+   "bytes": 16771,
+   "sha256": "729ffadf3e8f130d0574ad74a6af5f79df6448615a95d0affd65ca0665499095",
+   "lines": 389,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 40,
+    "head": "verify_prm_install.py (v1.1) - one-shot install verifier for the PRM faces.\n\nPurpose.  One command answers \"is this PRM kit complete, working, and the\n  bytes I think they are?\" on any machine: run --selftest on the four faces\n  (prm_pack / prm_route / prm_score / prm_ledger), md5 every face, compare\n  against a MANIFEST when one is available, and print one JSON verdict plus\n  a per-face table.  v1.1 adds the reverse manifest leg: every *.py file\n  on disk in the faces dir (helpers included - _http_backoff.py is\n  imported at runtime by prm_score) must carry a MANIFEST row, so a\n  manifest-dri"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "one-shot install verifier for the PRM faces"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--faces-dir"
+      ],
+      "kwargs": {
+       "help": "directory holding the four faces (default: this script's dir)"
+      }
+     },
+     {
+      "flags": [
+       "--manifest"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "MANIFEST.txt/.json to md5-compare against (auto-detected when omitted)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the stub-kit fixture group in-process and exit"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--faces-dir",
+     "--manifest",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "subprocess",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": [
+     "json"
+    ]
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/verify_prm_install.py [--faces-dir] [--manifest] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "wash_shape.py",

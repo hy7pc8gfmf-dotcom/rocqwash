@@ -1,0 +1,58 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "ledger-int",
+  "leg": "cross-home ledger reflow (append-only): re-read 4 sibling homes at integration time, dedup furnace copies, verify 9-key schema, append new rows with prov per contract amendment 2026-12-19, count assertion",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-001",
+  "base": "live ledger pre-state 2 rows (furnace-49815017981/furnace-50003738686); integration window 2026-12-19T04:37-04:40+08:00; sibling snapshot = read-time mtimes (6/6/3/3 lines, no post-integration drift on drift-check)",
+  "verdict": "reflow-complete-10-rows-appended",
+  "counts": {
+    "homes_reread": 4,
+    "rows_duplicate_of_live_excluded": 8,
+    "rows_integrated": 10,
+    "rows_schema_9key_ok": 10,
+    "inventory_field_mismatches": 0,
+    "pre_append_parseback_ok": 10,
+    "append_only_byte_prefix_proof_bytes": 526,
+    "live_ledger_rows_after": 12,
+    "count_assertion": "2+10=12 PASS",
+    "prov_rows_added": 10,
+    "integrated_at_uniform": "2026-12-19T04:39:39+08:00",
+    "protected_face_writes": 0,
+    "existing_rows_modified": 0
+  },
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_append", "usage_audit"],
+  "usage_audit": {"verdict": "CONSUMED", "faces_hit_count": 5, "red_rows": 0, "unknown_faces": 0, "stickiness": "p1-p4 all present", "scan": "findings/ledger-int.md"},
+  "exp_ledger_id": "EXP-20261218-0112",
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "ledger-reflow seat, no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same as above"},
+    {"face": "prm_ledger", "reason": "this seat's write face is the live ledger.jsonl, not the PRM calibration ledger; no admission round of its own (applygate rows reflowed verbatim carry not-admitted state)", "substitute": "admission bookkeeping stays with apply-seat prm_ledger appends"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed (reflow objects are ledger metadata rows, not .v source tree; zero-CPU law)", "substitute": "per-home tree_audit receipts already on disk (e.g. _m2s317-inv119-prep-20261218/findings/treeaudit-stage119-doctor.json)"}
+  ],
+  "cli_face_registrations": [
+    "python -I ledger.jsonl parse/dedup/append (field-equality dedup, 9-key schema check, pre-append parse-back, append-only byte-prefix proof, count assertion) = CLI-face registered (parsing and ledger write, not a rocqwash tool CLI live call)",
+    "ls/find/stat = directory census and mtime snapshots (CLI-face registered); gh api: zero calls"
+  ],
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: zero hits over the full 26-row exp_list index (honest no-hit registration); consumed card ENG-report-slice-truncation-kills-pending-items (exp_get full text; verdict fields carried verbatim, no truncation)",
+  "observations": [
+    "wave-order said 9 new rows (first snapshot 04:24-04:26); actual integrated = 10: row 10 skirtfix-init-20261218 (round SKIRTFIX-20261218, 04:28:38+08:00) was appended in-flight and is inventoried with _census_note; re-scan at integration time is authoritative",
+    "inventory rows_to_integrate 10/10 field-equal to source ledger rows (all 9 canonical keys); _census_note exists only on the inventory wrapper, source rows carry no extra keys",
+    "post-append drift-check: sibling mtimes/line counts unchanged during the integration window (6/6/3/3) = this reflow covers all sibling new rows present at 04:40+08:00; sibling homes remain in-flight, later rows need a future snapshot",
+    "inv119 home INV120 wave faces (WAVE-ORDER-INV120.md/prereg-fcast-inv120.json/pack-inv120.json/wf-inv120-land-20261218.dwf.ts) still have no corresponding ledger rows in that home - carried over from survey O2, registered as-is",
+    "E10-c/E11-c stay findings-only (registry untouched); formal registration belongs to doctor+main per growth law, not this seat; noise refresh stays doctor-exclusive (noise.json untouched)",
+    "branch contract.json files are pre-amendment (ef2fb1ea); prov semantics followed the amended live contract (97091ac5): prov={source_home, integrated_at} on all 10 appended rows"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/ledger.jsonl (2->12 rows, append-only)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/ledger-int.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/ledger-int.json"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/ledger-int.json",
+    "count": 5
+  },
+  "updated": "2026-12-19"
+}

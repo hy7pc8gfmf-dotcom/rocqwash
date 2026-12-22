@@ -1,0 +1,18 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-004-gate7-timeout-track",
+  "type": "observation",
+  "tier": "seed-explore",
+  "one_change": "no change proposed yet - two-branch observation tracking of gate7 legacy-item timeouts first seen in furnace #77",
+  "prediction": {
+    "segment": "S2-scan-face",
+    "target": "next Set CI main furnace gate7 log",
+    "observable": "items [49] LW3FamScale and [50] LW3JointFill read either (a) rc=-9 with driver TIMEOUT 1800s again while GATE7-GREEN summary line stands (stabilized-timeout sample -> refer to E5 timeout-audit under the S14 law) or (b) rc=0 (self-healed sample, ambient window recovered)",
+    "check_signature": "gh api run log read-only parse, anchored on ASCII verdict lines per GAP-[OBS001]-6 (GBK face must not be parsed)",
+    "expires": "2026-12-24"
+  },
+  "advisory_if_kept": "branch (a): file E5 timeout-audit referral with S14 classification; branch (b): log ambient-window recovery sample to noise.json references",
+  "minted": "2026-12-17",
+  "source": "advisory-obs001 §4.1",
+  "note": "signature law applied: only log-vocabulary literals (rc=-9, driver TIMEOUT, GATE7-GREEN) - GAP-[OBS001]-3 lesson"
+}

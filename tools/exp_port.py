@@ -217,6 +217,11 @@ def cmd_append(args):
     # unchanged for every pre-actor caller.
     if getattr(args, "actor", ""):
         entry["actor"] = args.actor
+    # familyId rides the row only when provided (U2-18 gap-family shape
+    # key, CL-23); outside the fingerprint, so the seen-set behavior is
+    # unchanged for every pre-family caller.
+    if getattr(args, "family_id", ""):
+        entry["familyId"] = args.family_id
 
     if args.id and args.id in seen_ids:
         sys.stdout.write("duplicate-skip id=%s axis=id ledger=%s\n"
@@ -271,6 +276,12 @@ def cmd_query(args):
             continue
         if args.batch and args.batch.lower() not in \
                 str(entry.get("batch", "")).lower():
+            continue
+        if getattr(args, "actor", "") and args.actor.lower() not in \
+                str(entry.get("actor", "")).lower():
+            continue
+        if getattr(args, "family_id", "") and \
+                entry.get("familyId") != args.family_id:
             continue
         picked.append(entry)
     if args.limit is not None and args.limit >= 0:
@@ -414,6 +425,16 @@ def selftest():
             entry = _last_entry(ledger)
             if entry.get("actor") != "seat-A":
                 fails.append("V10 actor not carried verbatim: %r" % entry)
+        # V10 (actor query, PRM-FBUP-20261220 UPG-3 data half): the query
+        # actor leg resolves the rows the append actor leg wrote, and a
+        # no-hit actor stays exit 0 with an empty answer.
+        rc, out = _run(["query", "--actor", "seat-A", "--ledger", ledger])
+        if rc != 0 or "actorTool" not in out:
+            fails.append("V10 query --actor failed (rc=%d out=%r)" % (rc, out))
+        rc, out = _run(["query", "--actor", "no-such-actor", "--ledger", ledger])
+        if rc != 0 or "actorTool" in out:
+            fails.append("V10 actor zero-match should stay exit 0 and empty "
+                         "(rc=%d out=%r)" % (rc, out))
         before_v10 = _bytes(ledger)
         rc, out = _run(["append", "--tool", "actorTool", "--points", "ap",
                         "--actor", "seat-B", "--ledger", ledger])
@@ -430,6 +451,31 @@ def selftest():
             entry = _last_entry(ledger)
             if "actor" in entry:
                 fails.append("V10 default append must omit the actor key: %r" % entry)
+
+        # V11 (familyId ingress + query, PRM-FBUP2-20261221 U2-18): the
+        # family shape key rides the row outside the fingerprint, the
+        # default append omits the key, and the query family leg resolves
+        # the rows it wrote (exact match).
+        rc, out = _run(["append", "--tool", "gapTool", "--points", "gp",
+                        "--family-id", "CL-23",
+                        "--ledger", ledger])
+        if rc != 0 or not out.startswith("appended id="):
+            fails.append("V11 family append should exit 0 (rc=%d out=%r)" % (rc, out))
+        else:
+            entry = _last_entry(ledger)
+            if entry.get("familyId") != "CL-23":
+                fails.append("V11 familyId not persisted: %r" % entry)
+        rc, out = _run(["query", "--family-id", "CL-23", "--ledger", ledger])
+        if rc != 0 or "gapTool" not in out:
+            fails.append("V11 query --family-id should resolve the row "
+                         "(rc=%d out=%r)" % (rc, out))
+        else:
+            entry = _last_entry(ledger)
+        rc, out = _run(["query", "--family-id", "no-such-family",
+                        "--ledger", ledger])
+        if rc != 0 or "gapTool" in out:
+            fails.append("V11 family zero-match should stay exit 0 and empty "
+                         "(rc=%d out=%r)" % (rc, out))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -437,7 +483,7 @@ def selftest():
         for line in fails:
             sys.stderr.write("SELFTEST FAIL %s\n" % line)
         return 1
-    sys.stdout.write("%s (10 vectors)\n" % SELFTEST_MARK)
+    sys.stdout.write("%s (11 vectors)\n" % SELFTEST_MARK)
     return 0
 
 
@@ -498,7 +544,8 @@ def build_parser():
                         help="append: optional actor (seat or operator name) "
                              "carried verbatim as the actor field (schema "
                              "increment, not part of the fingerprint seen "
-                             "set)")
+                             "set); query: case-insensitive actor substring "
+                             "filter")
     parser.add_argument("--id", default="",
                         help="append: carry an explicit entry id; query: exact entry id")
     parser.add_argument("--ts", default="",
@@ -509,6 +556,12 @@ def build_parser():
                         help="append: optional run report id carried as "
                              "correlationId (schema increment, not part of "
                              "the fingerprint seen set)")
+    parser.add_argument("--family-id", default="", dest="family_id",
+                        help="append: optional gap-family shape key carried "
+                             "as familyId (U2-18: a gap ticket declares its "
+                             "family shape without overloading the points "
+                             "text; outside the fingerprint seen set); "
+                             "query: exact familyId match")
     parser.add_argument("--ledger", default="", help="ledger path override")
     parser.add_argument("--dry-run", action="store_true", dest="dry_run",
                         help="append: validate and report the would-be id, write nothing")

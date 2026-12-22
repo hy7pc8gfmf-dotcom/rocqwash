@@ -1,0 +1,18 @@
+{
+  "schema": "setci-rsi-judge-pack-spec-template/1",
+  "note": "CP1 pack spec shape for one RSI iteration. Evidence entries are verbatim-at-line quotes located by byte search (never hand-copied), each with evidence_md5 pin. The judge sees only the emitted pack.",
+  "chain": "<candidate id + iteration round>",
+  "post_deltas": {"metric_wall_ms": 0, "keep": true, "notes": null},
+  "action": "rsi-iteration-claim",
+  "evidence": [
+    {"file": "<contract.json>", "line": 1, "text": "<verbatim line>", "evidence_md5": "<pin>"},
+    {"file": "<candidates/cand-*.json>", "line": 1, "text": "<one_change line>", "evidence_md5": "<pin>"},
+    {"file": "<ledger.jsonl>", "line": 1, "text": "<iteration row>", "evidence_md5": "<pin>"},
+    {"file": "<noise.json>", "line": 1, "text": "<baseline line>", "evidence_md5": "<pin>"},
+    {"file": "<gate output json>", "line": 1, "text": "<scan verdict line>", "evidence_md5": "<pin>"},
+    {"file": "<timer output>", "line": 1, "text": "<measured wall line>", "evidence_md5": "<pin>"},
+    {"file": "<api reading trace>", "line": 1, "text": "<independent reading line>", "evidence_md5": "<pin>"},
+    {"file": "<diff audit>", "line": 1, "text": "<one-change assertion line>", "evidence_md5": "<pin>"}
+  ],
+  "resolve": {"contract": "_setci-rsi-20261216/contract.json", "candidates": "_setci-rsi-20261216/candidates/", "ledger": "_setci-rsi-20261216/ledger.jsonl", "noise": "_setci-rsi-20261216/noise.json"}
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "pack1-CP1组包（工作流席名 packcaster-mint）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——与 net0.json 同形（contract.json prm_dependency.feedback『PRM eight-field feedback』）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216/cp1-pack",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "prm-pack-mint-closeout",
+      "pilot_n": 16,
+      "metrics": {
+        "evidence_entries": 16,
+        "evidence_verified": 16,
+        "evidence_drift": 0,
+        "md5_pins": 8,
+        "source_volumes": 8,
+        "spec_writer_anchor_reds": 0,
+        "pack_rc": 0,
+        "pack_bytes": 6506,
+        "blindness_local_path_leaks": 0,
+        "blindness_schema_stamp_false_positive": 1,
+        "mcp_live_calls_ok": 1
+      },
+      "verdict": "admitted",
+      "actor": "pack1-CP1组包(packcaster-mint)",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指组包面收件判定：prm_pack rc 0、16/16 证据行逐字-at-line 全 ok 零漂移、8 源卷 md5 pin 全符、盲性检漏无本地路径泄漏（唯一 rocqwash 词面命中＝包自带 schema 戳 rocqwash-prm-pack/1 格式正名，非泄漏）→ 包可入 CP② 盲预注册。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）；post_deltas 全 null＝mint 步诚实无晋级主张（claimed_outcome=no-advance-claimed，机械 L0 路），判定权在盲判与 oj1（CP④⑤）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append＋--state 自证属 oj1 收口席，本席未写校准账（prm_ledger 不适用登记见本席回执）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-mint.json",
+  "pack_spec_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-spec-mint.json",
+  "pack_md5": "736f33a396703c91834fcdd2e02e947a",
+  "pack_md5_remeasured": "736f33a396703c91834fcdd2e02e947a",
+  "evidence_segments_named_by_wave_order": {
+    "WAVE-ORDER-首闸锚段": ["findings/WAVE-ORDER.md:8", "findings/WAVE-ORDER.md:10", "findings/WAVE-ORDER.md:12"],
+    "contract-依附PRM段": ["contract.json:58", "contract.json:59", "contract.json:60", "contract.json:61"],
+    "pins-live-判定行": ["data/pins-live.json:170"],
+    "registry-verify-判定行": ["data/registry-verify.json:178"],
+    "template-verify-判定行": ["data/template-verify.json:28", "data/template-verify.json:90"],
+    "noise-thermal段": ["noise.json:170", "noise.json:171", "noise.json:172"],
+    "tmpl2-毛病条": ["findings/tmpl2.md:40 (M1)"],
+    "contract-critique-首条": ["findings/contract-critique.md:12 (K1)"]
+  },
+  "exp_row": "EXP-20261216-0042",
+  "written_at": "2026-12-17T00:05+08:00"
+}

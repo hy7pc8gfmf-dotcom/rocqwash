@@ -1,0 +1,16 @@
+{
+  "round": "SETCI-RSI-INTEG-001-CP2-blind-prereg",
+  "rubric_ver": "R-PRM-1.4",
+  "domain": "setci-rsi-integration",
+  "pilot_n": 1,
+  "metrics": {
+    "pack_evidence_quotes": 13,
+    "quote_independently_confirmed_this_session": 1,
+    "acceptance_items_evidenced": 6,
+    "inpack_fail_loud_drifts": 4,
+    "prereg_rationale_chars": 119
+  },
+  "verdict": "pending",
+  "actor": "fcast1",
+  "batch": "SETCI-RSI-INTEG-001"
+}
