@@ -120,16 +120,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          # E13 (20261220): the local face starts instantly at merge time, so the
-          # default checkout fetches the run SHA by id and races the server-side
-          # replication window ("not our ref", runs 50478393365/50601985420).
-          # Pin the branch ref instead - always materialized, lag-safe.
-          ref: refs/heads/main
+          # E13 (20261220): the default checkout fetches the run SHA by id
+          # and races the server-side replication window ("not our ref",
+          # runs 50478393365/50601985420); the cure is a materialized ref.
+          # RED-CI-01 (20261223): the former unconditional pin
+          # refs/heads/main made every event type (push, pull_request,
+          # workflow_dispatch) test main bytes - GitHub recorded those runs
+          # under PR coordinates and the automerge gate consumed them, so
+          # supply PR bytes were never tested before merge. The ref now
+          # materializes per event: pull_request checks out the merge ref
+          # refs/pull/<n>/merge (the PR content), workflow_dispatch the
+          # dispatched ref (selfheal's dispatch@branch head-CI leg becomes
+          # truthful), push@main refs/heads/main (byte-identical to the
+          # former pin). Ref materialization keeps the lag-safety class of
+          # the E13 cure; a by-sha fetch stays banned (the E13 race class).
+          ref: "${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}"
           # full history: the frozen8 check's git-anchor assertion (HEAD must
           # be a descendant of the freeze commit) needs the freeze commit
           # object; the default depth-1 fetch re-shallows the cached runner
           # workspace every run and false-flags DRIFT (20261116 red chain)
           fetch-depth: 0
+
+      - name: Bytes-tested record (HEAD + event)
+        run: echo "bytes-tested event=${{ github.event_name }} head=$(git rev-parse HEAD)"
 
       - name: Fingerprint gate
         id: fp
@@ -142,7 +155,18 @@ jobs:
           # allowlist, hashed with git itself (portable across hosted
           # Linux/Windows/macOS; content-addressed via blob SHAs, EOL-immune,
           # and blind to untracked leftovers in the runner workspace).
-          FP="$(git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$' | git hash-object --stdin)"
+          # RED-CI-03 (20261223): the .zh.md exemption moved from path class
+          # to content class - the always-in tail re-adds README.zh.md, the
+          # one gate-read zh face (count_guard reads its roster tokens), so
+          # a zh-only push on a guarded face changes the fingerprint and
+          # reaches FULL/count_guard instead of replaying the ANCHORS
+          # verdict across a guarded-token rollback. Pure-prose zh faces
+          # (unread by every gate; census 20261223: count_guard reads
+          # README.zh.md only, doc_lint/norm_lint skip *.zh.md archives)
+          # keep their cache stability. Cache keys embed the fingerprint,
+          # so this formula change self-invalidates old keys - no cache
+          # migration needed.
+          FP="$( (git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$'; git ls-tree -r HEAD -- README.zh.md) | git hash-object --stdin)"
           echo "key=ci-verdict-${{ matrix.label }}-${FP}" >> "$GITHUB_OUTPUT"
 
       - name: Verdict cache (fingerprint-keyed)
@@ -232,10 +256,15 @@ jobs:
   # the same stable roster executed on this machine instead of a cloud
   # runner, so a long suite is not bound by the hosted runner's job
   # duration wall and a flaky hosted runner cannot block the signal.
-  # Main-line evidence only: a PR or branch-dispatch checkout would fetch
-  # refs the bridge (the desk dev tree) does not carry (R6(c) class), so
-  # this face runs on main refs exclusively - PR validation is fully
-  # covered by the hosted faces above. Kept as its own job (not a matrix
+  # Main-line evidence only: the local face's bridge-resolved checkout
+  # cannot serve PR or branch refs (R6(c) class), so this face runs on
+  # main refs exclusively. PR content is tested by the hosted faces
+  # above, which since RED-CI-01 (20261223) check out per-event refs
+  # (pull_request: refs/pull/<n>/merge; workflow_dispatch: the dispatched
+  # ref; push@main: refs/heads/main). A PR whose diff touches only
+  # fingerprint-excluded prose shares main's verdict-cache key and may
+  # take the ANCHORS skip - that is counted-tree equivalence by design,
+  # not a skip of PR content. Kept as its own job (not a matrix
   # entry) because GitHub job-level `if` does not accept the matrix
   # context (20261117 run 118: jobs=0 parse death).
   selftest-local:
