@@ -15,8 +15,8 @@
                    t06-backoff-specimen.md section 2.2.
    Constructivity. Born-clean path A: all named constructions
                    Set-carried; predicate positions decidable
-                   (Z.eqb, Z.leb, Qle_bool faces); zero Axiom, zero
-                   Admitted, zero Abort, zero Unset Checking; zero
+                   (Z.eqb, Z.leb, Qle_bool faces); zero axiom faces, zero
+                   admits, zero aborts, zero Unset Checking; zero
                    Prop on statement faces; every theorem reports
                    Print Assumptions = Closed under the global
                    context (recorded in the file tail comment block).
