@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 95-case suite one case at a time with a
+# Purpose.  Run the statically rostered 99-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (95
+# Evidence.  One case per t_* function below; the per-case contract tables (99
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -231,7 +231,11 @@ t_dual_scan \
  t_lean_parity \
  t_detached_safe_derive \
  t_rwf_battery \
- t_rsi_anchors"
+ t_rsi_anchors \
+ t_r4_conjunction_selftest \
+ t_r4_conjunction_live \
+ t_net_diag_selftest \
+ t_net_diag_regression"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1364,6 +1368,82 @@ t_rsi_anchors() {
   # Zero network, zero writes, zero compile (byte-level md5 only); rc 0 =
   # 8/8 anchors verified; rc 1 = any red.
   "$PY" -B "$REPO/tests/t_rsi_anchors.py"
+}
+
+t_r4_conjunction_selftest() {
+  # 20261222 RW-UPG3-20261222 wave hookup (U-3b): the R4 three-source
+  # extraction-audit conjunction gate selftest (verify/r4_conjunction.py).
+  # Ten judgments over temp fixtures in three classes: class 1 all three
+  # sources clean -> PASS rc 0 with four parseable evidence files; class 2
+  # each single dirty source in turn -> RED rc 1 (bare .ml Obj.magic, probe
+  # .mli Obj.magic, .v five-pattern station); class 3 one source missing ->
+  # PARTIAL rc 3 (absent and empty directory shapes, never PASS); plus the
+  # CLI code set (help 0, unknown flag 2, missing --scope 2, missing scope
+  # path 9).  Zero compile, zero network, temp-only writes (the tool's own
+  # finally-cleanup tempdir).
+  "$PY" -B "$REPO/verify/r4_conjunction.py" --selftest
+}
+
+t_r4_conjunction_live() {
+  # 20261222 RW-UPG3-20261222 wave hookup (U-3b): the gate's live-run pair
+  # over the bundled extraction fixtures (verify/fixtures/r4_live_pass/ and
+  # verify/fixtures/r4_live_red/).  The clean fixture must read PASS rc 0
+  # and print VERDICT: PASS; the paired red fixture (one Obj.magic on the
+  # bare .ml face) must exit exactly 1 and print VERDICT: RED - the RED
+  # fixture is what pins the gate's dual-face magic accounting externally,
+  # not decoration.  The scoped run over the repo verified/ tree stays
+  # PARTIAL (rc 3) while no extraction-product directory is supplied; this
+  # case never runs that scope and never upgrades a PARTIAL.  Stdout is
+  # captured in a shell variable and --out-dir is never pointed into the
+  # repository (the suite's zero-write contract holds).  Zero compile, zero
+  # network, zero repository writes.
+  local out rc
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verify/fixtures/r4_live_pass/scope" \
+        --bare-dir "$REPO/verify/fixtures/r4_live_pass/bare_products" \
+        --probe-dir "$REPO/verify/fixtures/r4_live_pass/probe_products" 2>/dev/null)
+  rc=$?
+  [ "$rc" -eq 0 ] || { echo "clean fixture should read PASS exit 0, got $rc"; printf '%s\n' "$out"; return 1; }
+  case "$out" in
+    *"VERDICT: PASS"*) : ;;
+    *) echo "clean fixture output is missing the VERDICT: PASS line"; printf '%s\n' "$out"; return 1 ;;
+  esac
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verify/fixtures/r4_live_red/scope" \
+        --bare-dir "$REPO/verify/fixtures/r4_live_red/bare_products" \
+        --probe-dir "$REPO/verify/fixtures/r4_live_red/probe_products" 2>/dev/null)
+  rc=$?
+  [ "$rc" -eq 1 ] || { echo "dirty fixture should read RED exit 1, got $rc"; printf '%s\n' "$out"; return 1; }
+  printf '%s' "$out" | grep -q 'VERDICT: RED' || { echo "dirty fixture output is missing the VERDICT: RED line"; printf '%s\n' "$out"; return 1; }
+}
+
+t_net_diag_selftest() {
+  # 20261222 RW-UPG3-20261222 wave hookup (N-1): the net_diag face's own
+  # frozen vector group (tools/net_diag.py --selftest, V1-V9): verdict
+  # fixtures over the five families, the insteadOf bridge-row parse, the
+  # offline prescription tree, the temp-hosts repin walk, the confirm
+  # refusals, the budget-degraded shapes (the clamp law plus one
+  # end-to-end zero-budget diagnose), the must-answer law on injected
+  # failures, and the bounded timeout reap.  Zero network, zero real
+  # files (every write rides a temporary path).
+  "$PY" -B "$REPO/tools/net_diag.py" --selftest
+}
+
+t_net_diag_regression() {
+  # 20261222 RW-UPG3-20261222 wave hookup (N-1): the independent
+  # zero-network regression face (tests/test_net_diag_regression.py,
+  # vector groups W1-W6) - a standalone face, not a t_mcp_face token
+  # reuse: W1 the offline prescribe contract (seven families, negative
+  # shapes, the U2-23 pool-state coupling), W2 the zero-budget diagnose
+  # shape (ROCWASH_NET_DIAG_BUDGET=0.001 with GIT_CONFIG_GLOBAL/SYSTEM
+  # pinned at temporary empty files; every lane slice below the 0.5s
+  # spawn floor, honestly zero-wire), W3 the schema-token constants read
+  # AST-level, W4 the verdict-family closure, W5 the repin confirm
+  # refusals with the pinned hosts/git-config/audit paths asserted never
+  # created, W6 the AST-level zero-subprocess pin over mode_prescribe /
+  # build_prescription.  Zero network by construction, temp-only writes,
+  # no sys.path surgery.
+  "$PY" -B "$REPO/tests/test_net_diag_regression.py"
 }
 
 # ---------- summary execution ----------

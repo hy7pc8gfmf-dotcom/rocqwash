@@ -1,34 +1,70 @@
-# coq-verify.yml - Rocq 9.3 verification lane for verified/backoff/ (P0 backoff
-#   boilerplate wave, seat p0-e-ci, 20261215).
-# Purpose: compile backoff_model.v + backoff_theorems.v under Rocq 9.3, run the
-#   four-proof battery (clean compile / Print Assumptions Closed / coqchk /
-#   differential bridge), capture the Compute output to a file, and emit one
-#   JSON verdict per pull_request run. First CI round doubles as the
-#   interface-evidence round (SHARED-coq-p0-backoff-20261215.md section 2).
-# Depends: verified/backoff/backoff_model.v, backoff_theorems.v,
-#   verified/backoff/diff_bridge.py (cast by the P0 construction seats; an
-#   absent file is a loud RED, never a skip).
+# coq-verify.yml - Rocq 9.3 verification matrix for the verified/ proof lanes
+#   (wave RW-UPG3-20261222, item U-1; extends the P0 backoff boilerplate lane
+#   of 20261215, seat p0-e-ci).
+# Purpose: run the full kernel battery independently for two lanes on one
+#   pull_request run - lane "backoff" (verified/backoff) and lane
+#   "route_score" (verified/route_score) - via strategy.matrix.include. Each
+#   lane keeps its own version gate, forbidden-word scan, clean compile,
+#   Print Assumptions leg, .vo magic anchor, coqchk -o leg, differential
+#   bridge leg, and its own JSON verdict artifact. The first CI round of a
+#   lane doubles as the interface-evidence round (SHARED-coq-p0-backoff-
+#   20261215.md section 2).
+# Lanes (matrix constants; every compile face is per lane):
+#   backoff:     src verified/backoff; compiles backoff_model.v +
+#                backoff_theorems.v under a single -Q root; verdict artifact
+#                coq-verify-verdict-backoff.json; differential bridge real
+#                (39 frozen vectors, count-guarded).
+#   route_score: src verified/route_score; compiles 4 external dependencies
+#                first (verified/route/route_prelude.v,
+#                verified/score/score_model.v, verified/ledger/ledger_model.v,
+#                verified/route/route_model.v), then the 15 lane files in
+#                Require dependency order, under four -Q roots; verdict
+#                artifact coq-verify-verdict-route_score.json; Print
+#                Assumptions expectation 190; .vo expectation 15.
+# Non-compilable subset: declared per lane in matrix.non_compilable and
+#   rendered into the lane verdict JSON ("nonCompilable"). Both lanes
+#   declare the empty set this wave (recon rec3-u1.json
+#   compile_census.non_compilable is empty); the compile leg fails loud on
+#   any unlisted .v found on disk, so the empty list is a checked
+#   invariant, never a silent skip.
+# Depends: verified/backoff/diff_bridge.py (lane backoff; cast by the P0
+#   construction seats; an absent file is a loud RED, never a skip). Lane
+#   route_score has no differential counterpart today (zero python
+#   reference face, zero Compute vectors - recon rec3-u1.json
+#   compile_census.diff_bridge_inputs): its bridge leg is typed
+#   REGISTERED-ABSENT in the lane verdict with gap pointer
+#   GAP-[RWUPG3]-[1]; a later bridge cast upgrades the leg in place.
 # Parity: toolchain recipe ported step by step from the live 9.3 hosted lane.
 #   recipeSource: probe-ynodes-rocq93-hosted.yml (ConstructiveWorld-Main
 #   .github/workflows/) - actions/checkout@v5 + ocaml/setup-ocaml@v3 with
 #   ocaml 5.2.0 + defensive multi-archive install of the 9.3.0 package set +
 #   opam exec wrapping of every toolchain call.
-# Constructive: constitution BLOCK-93 enforced mechanically - (1) version gate:
-#   coqc --version parsed major.minor must equal 9.3, else RED + "not audited"
-#   + leg stop; bare 9.1 is never invoked anywhere in this file; (2) magic
-#   gate: every produced .vo head -c 8 must equal 436f7121000160bc (90300
-#   generation); (3) route gate: the only compile route is the opam Rocq 9.3
-#   installed by this workflow. Forbidden-word scan: Axiom / Admitted /
-#   Parameter / Conjecture / Abort + excluded_middle / classic faces must be
-#   zero in the source face; Print Assumptions must answer "Closed under the
-#   global context" for every discovered theorem; coqchk -o must report an
+# Constructive: constitution BLOCK-93 enforced mechanically per lane -
+#   (1) version gate: coqc --version parsed major.minor must equal 9.3, else
+#   RED + "not audited" + leg stop; bare 9.1 is never invoked anywhere in
+#   this file; (2) magic gate: every produced .vo head -c 8 must equal
+#   436f7121000160bc (90300 generation); (3) route gate: the only compile
+#   route is the opam Rocq 9.3 installed by this workflow. Forbidden-word
+#   scan (both lanes): Axiom / Admitted / Parameter / Conjecture / Abort +
+#   excluded_middle / classic must be zero on the comment-stripped source
+#   face (block comments stripped first, then a word-boundary match - the
+#   raw substring form false-REDs route_score on benign identifier faces
+#   such as classAdmitted / RClassNotAdmitted; recon rec3-u1.json
+#   compile_census.forbidden_words). Print Assumptions must answer "Closed
+#   under the global context" for every discovered theorem (lane-wide
+#   discovery includes Example declarations; theorem-free model units are
+#   legal and recorded, never silently skipped); coqchk -o must report an
 #   Axioms section that is all "<none>".
-# Build: version gate -> clean compile -> forbidden-word scan -> extraction
-#   (id-labeled frozen-vector Compute capture written to
-#   verified/backoff/coq_compute_output.txt by verify_state/vector_driver.v
-#   + Print Assumptions driver over discovered theorem names) -> .vo magic
-#   anchor -> coqchk -o -> diff_bridge.py -> single JSON verdict step
-#   (coq-verify-verdict.json, uploaded as an artifact).
+# Build (per lane): version gate -> forbidden-word scan -> clean compile
+#   (external dependencies first, then the lane list in dependency order;
+#   an absent or unlisted file is a loud RED, never a skip) -> Print
+#   Assumptions drivers (one per theorem-carrying unit) -> .vo magic anchor
+#   -> differential bridge leg -> single JSON verdict step per lane
+#   (coq-verify-verdict-<lane>.json, schema rocqwash-ci-coq-verify/2 with
+#   the required "lane" field, uploaded as a per-lane artifact). Lane
+#   backoff additionally captures the frozen-vector Compute output to
+#   verified/backoff/coq_compute_output.txt via verify_state/vector_driver.v
+#   (39-vector count guard).
 name: coq verify (Rocq 9.3)
 
 on:
@@ -44,6 +80,36 @@ jobs:
   coq-verify:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # One entry per verification lane; every field is a lane constant.
+          # pa_expected: 0 = discovered-count guard only (no fixed lane count);
+          # a nonzero value is the fixed lane-wide theorem-face expectation.
+          # non_compilable: the declared non-compilable subset (space-
+          # separated .v names, empty on both lanes this wave); any unlisted
+          # .v present on disk is a loud RED, never a silent skip.
+          - lane: backoff
+            src_dir: verified/backoff
+            ext_deps: ""
+            compile_list: "backoff_model.v backoff_theorems.v"
+            q_roots: "verified/backoff"
+            vo_expect: 2
+            pa_expected: 0
+            diff_bridge_mode: bridge
+            bridge_model: backoff_model
+            non_compilable: ""
+          - lane: route_score
+            src_dir: verified/route_score
+            ext_deps: "verified/route/route_prelude.v verified/score/score_model.v verified/ledger/ledger_model.v verified/route/route_model.v"
+            compile_list: "route_score_ratchet_model.v route_score_scheduler_model.v route_score_pipeline.v route_score_pack_derive.v route_score_prelude.v route_score_seat_failed.v route_score_tally.v route_score_coherence.v route_score_release.v route_score_rt_l_denom.v route_score_rt_l_monotone.v route_score_rt_l_cohort.v route_score_ratchet_append.v route_score_ratchet_forward.v route_score_scheduler_threshold.v"
+            q_roots: "verified/route verified/score verified/ledger verified/route_score"
+            vo_expect: 15
+            pa_expected: 190
+            diff_bridge_mode: registered-absent
+            bridge_model: ""
+            non_compilable: ""
     steps:
       - uses: actions/checkout@v5
 
@@ -81,84 +147,167 @@ jobs:
             fi
           '
 
-      - name: Proof 2a forbidden-word scan (red-line words in the source face)
+      - name: Proof 2a forbidden-word scan (red-line words, comment-stripped word-boundary form)
         run: |
-          opam exec -- bash -c '
-            set -e
-            if ls verified/backoff/*.v >/dev/null 2>&1; then :; else
-              echo "FORBIDDEN-RED: no .v files under verified/backoff/ (construction seats have not landed them) - fail loud"
-              exit 1
-            fi
-            HITS=$(grep -nE "Axiom|Admitted|Parameter|Conjecture|Abort|excluded_middle|classic" verified/backoff/*.v || true)
-            if [ -n "$HITS" ]; then
-              echo "FORBIDDEN-RED: red-line word hits in the source face:"
-              printf "%s\n" "$HITS"
-              exit 1
-            fi
-            echo "FORBIDDEN-GREEN: zero red-line word hits"
-            printf "0" > verify_state/proof2_forbidden.txt
-          '
+          python3 - <<'PYEOF'
+          import glob, os, re
+          src_dir = "${{ matrix.src_dir }}"
+          files = sorted(glob.glob(os.path.join(src_dir, "*.v")))
+          if not files:
+              print("FORBIDDEN-RED: no .v files under %s (construction seats have not landed them) - fail loud" % src_dir)
+              raise SystemExit(1)
+          keywords = re.compile(r"\b(?:Axiom|Admitted|Parameter|Conjecture|Abort|classic)\b")
+          hits = []
+          for p in files:
+              txt = open(p, encoding="utf-8", errors="replace").read()
+              # statement-face only: strip block comments first -- quoted
+              # ruling faces inside (* *) blocks are documentation, not code
+              # (same shape the Print Assumptions discovery uses).
+              txt = re.sub(r"\(\*.*?\*\)", "", txt, flags=re.S)
+              for i, line in enumerate(txt.splitlines(), 1):
+                  if keywords.search(line) or "excluded_middle" in line:
+                      hits.append("%s:%d:%s" % (p, i, line.strip()))
+          if hits:
+              print("FORBIDDEN-RED: red-line word hits in the comment-stripped source face:")
+              for h in hits:
+                  print(h)
+              raise SystemExit(1)
+          print("FORBIDDEN-GREEN: zero red-line word hits in %d file(s) of %s (comment-stripped word-boundary form, lane %s)" % (len(files), src_dir, "${{ matrix.lane }}"))
+          PYEOF
+          printf "0" > verify_state/proof2_forbidden.txt
 
-      - name: Proof 1 clean compile (backoff_model + backoff_theorems under Rocq 9.3)
+      - name: Proof 1 clean compile (external deps first, then the lane list in dependency order)
         run: |
+          python3 - <<'PYEOF'
+          import glob, os
+          src_dir = "${{ matrix.src_dir }}"
+          declared = "${{ matrix.compile_list }}".split()
+          non_compilable = "${{ matrix.non_compilable }}".split()
+          present = sorted(os.path.basename(p) for p in glob.glob(os.path.join(src_dir, "*.v")))
+          missing = sorted(set(declared) - set(present))
+          extra = sorted(set(present) - set(declared) - set(non_compilable))
+          if missing:
+              print("COMPILE-RED: declared lane file(s) absent from %s: %s (an absent file is a loud RED, never a skip)" % (src_dir, ", ".join(missing)))
+              raise SystemExit(1)
+          if extra:
+              print("COMPILE-RED: unlisted .v file(s) present in %s: %s (the non-compilable subset is declared per lane; an unlisted file is a loud RED, never a silent skip)" % (src_dir, ", ".join(extra)))
+              raise SystemExit(1)
+          for b in non_compilable:
+              state = "present, excluded by declaration" if b in present else "declared, absent from disk"
+              print("SET-NOTE: %s is on the declared non-compilable subset of lane %s (%s) - recorded in the lane verdict, never silently skipped" % (b, "${{ matrix.lane }}", state))
+          print("SET-GREEN: %s carries exactly the %d declared lane file(s); declared non-compilable subset size: %d" % (src_dir, len(declared), len(non_compilable)))
+          PYEOF
           opam exec -- bash -c '
             set -e
-            cd verified/backoff
-            for f in backoff_model.v backoff_theorems.v; do
+            QARGS=()
+            for r in ${{ matrix.q_roots }}; do QARGS+=(-Q "$r" ""); done
+            FILES="${{ matrix.ext_deps }}"
+            for b in ${{ matrix.compile_list }}; do
+              case " ${{ matrix.non_compilable }} " in *" $b "*)
+                echo "COMPILE-NOTE: $b is declared non-compilable on lane ${{ matrix.lane }} - excluded from the compile list, recorded loud"
+                continue;;
+              esac
+              FILES="$FILES ${{ matrix.src_dir }}/$b"
+            done
+            for f in $FILES; do
               if [ ! -f "$f" ]; then
                 echo "COMPILE-RED: $f absent (construction seat has not landed it) - fail loud"
                 exit 1
               fi
             done
-            : > ../../verify_state/proof1_compile.log
-            for f in backoff_model.v backoff_theorems.v; do
-              echo "=== coqc $f ===" | tee -a ../../verify_state/proof1_compile.log
-              if coqc -native-compiler no -q -Q . "" "$f" >> ../../verify_state/proof1_compile.log 2>&1; then
-                echo "COMPILE-OK: $f (rc=0, single root -Q . \"\")"
+            : > verify_state/proof1_compile.log
+            for f in $FILES; do
+              echo "=== coqc $f ===" | tee -a verify_state/proof1_compile.log
+              if coqc -native-compiler no -q "${QARGS[@]}" "$f" >> verify_state/proof1_compile.log 2>&1; then
+                echo "COMPILE-OK: $f (rc=0, lane loadpath)"
               else
                 echo "COMPILE-RED: $f rc != 0 - log follows"
-                cat ../../verify_state/proof1_compile.log
+                cat verify_state/proof1_compile.log
                 exit 1
               fi
             done
-            echo "PROOF1-GREEN: both files compiled clean under Rocq 9.3"
-            printf "OK" > ../../verify_state/proof1_compile.txt
+            echo "PROOF1-GREEN: lane compile list clean under Rocq 9.3 (vo_expect=${{ matrix.vo_expect }})"
+            printf "OK" > verify_state/proof1_compile.txt
           '
 
-      - name: Proof 2b extraction (Compute output captured to file + Print Assumptions per theorem)
+      - name: Proof 2b Print Assumptions extraction (lane-wide, one driver per theorem-carrying unit)
         run: |
           python3 - <<'PYEOF'
-          import os, re
-          src_dir = "verified/backoff"
-          names = []
-          for base in ("backoff_model.v", "backoff_theorems.v"):
-              p = os.path.join(src_dir, base)
-              if not os.path.isfile(p):
+          import glob, os, re
+          src_dir = "${{ matrix.src_dir }}"
+          lane = "${{ matrix.lane }}"
+          non_compilable = set("${{ matrix.non_compilable }}".split())
+          os.makedirs("verify_state", exist_ok=True)
+          open(os.path.join("verify_state", "pa_units.txt"), "w", encoding="utf-8", newline="\n").close()
+          scanned = 0
+          for p in sorted(glob.glob(os.path.join(src_dir, "*.v"))):
+              scanned += 1
+              unit = os.path.splitext(os.path.basename(p))[0]
+              if unit in non_compilable:
+                  print("PA-NOTE: %s is declared non-compilable on lane %s - no Print Assumptions driver, recorded loud" % (unit, lane))
                   continue
               txt = open(p, encoding="utf-8", errors="replace").read()
               # statement-face only: strip comments first -- quoted ruling
-              # faces (e.g. the F-1 T6_nonneg verbatim statement inside the
-              # registration ruling) are documentation, not code.
+              # faces are documentation, not code. Discovery includes the
+              # Example keyword (the earlier lane-free form missed it).
               txt = re.sub(r"\(\*.*?\*\)", "", txt, flags=re.S)
-              # theorem-like declarations at line start
-              names += re.findall(r"^\s*(?:Theorem|Lemma|Corollary|Proposition)\s+([A-Za-z0-9_]+)", txt, re.M)
-          names = sorted(set(names))
-          if not names:
-              print("PA-RED: zero theorems discovered in backoff_model.v/backoff_theorems.v - nothing to certify")
-              raise SystemExit(1)
-          os.makedirs("verify_state", exist_ok=True)
-          with open("verify_state/pa_driver.v", "w", encoding="utf-8", newline="\n") as fh:
-              fh.write("Require Import backoff_model.\n")
-              fh.write("Require Import backoff_theorems.\n")
-              for n in names:
-                  fh.write("Print Assumptions %s.\n" % n)
-          with open("verify_state/pa_theorems.txt", "w", encoding="utf-8", newline="\n") as fh:
-              fh.write("\n".join(names))
-          print("PA-DISCOVERED: %d theorems (%s)" % (len(names), ", ".join(names)))
+              names = sorted(set(re.findall(r"^\s*(?:Theorem|Lemma|Corollary|Proposition|Example)\s+([A-Za-z0-9_]+)", txt, re.M)))
+              if not names:
+                  print("PA-NOTE: %s carries zero theorem faces (legal: pure model/definition unit, recorded not skipped)" % unit)
+                  continue
+              with open(os.path.join("verify_state", "pa_driver_%s.v" % unit), "w", encoding="utf-8", newline="\n") as fh:
+                  fh.write("Require Import %s.\n" % unit)
+                  for n in names:
+                      fh.write("Print Assumptions %s.\n" % n)
+              with open(os.path.join("verify_state", "pa_units.txt"), "a", encoding="utf-8", newline="\n") as fh:
+                  fh.write("%s %d\n" % (unit, len(names)))
+              print("PA-DISCOVERED: %s %d theorem face(s)" % (unit, len(names)))
+          print("PA-PLAN: %d .v file(s) scanned in %s (lane %s)" % (scanned, src_dir, lane))
           PYEOF
-          # frozen-vector capture driver generation (mirrors the pa_driver
-          # generation above): read the frozen registry from
-          # verified/backoff/diff_bridge.py (single source of truth),
+          opam exec -- bash -c '
+            set -e
+            QARGS=()
+            for r in ${{ matrix.q_roots }}; do QARGS+=(-Q "$r" ""); done
+            TOTAL=0; CLOSED=0; AXIOMS=0; DRIVERS=0
+            while read -r UNIT N; do
+              DRIVERS=$((DRIVERS+1))
+              if coqc -native-compiler no -q "${QARGS[@]}" "verify_state/pa_driver_${UNIT}.v" > "verify_state/pa_output_${UNIT}.txt" 2>&1; then :; else
+                echo "PA-RED: driver for $UNIT failed to compile - output follows"
+                cat "verify_state/pa_output_${UNIT}.txt"
+                exit 1
+              fi
+              C=$(grep -c "Closed under the global context" "verify_state/pa_output_${UNIT}.txt" || true)
+              A=$(grep -c "^Axioms:" "verify_state/pa_output_${UNIT}.txt" || true)
+              echo "PA-OK: $UNIT discovered=$N closed=$C axioms-sections=$A"
+              TOTAL=$((TOTAL+N)); CLOSED=$((CLOSED+C)); AXIOMS=$((AXIOMS+A))
+              if [ "$C" -ne "$N" ] || [ "$A" -ne 0 ]; then
+                echo "PA-RED: $UNIT not every theorem is Closed under the global context (closed=$C of $N; axioms-sections=$A)"
+                exit 1
+              fi
+            done < verify_state/pa_units.txt
+            echo "PA-READ: discovered=$TOTAL closed=$CLOSED axioms-sections=$AXIOMS drivers=$DRIVERS"
+            if [ "$TOTAL" -eq 0 ]; then
+              echo "PA-RED: zero theorems discovered across the lane - nothing to certify"
+              exit 1
+            fi
+            if [ "$CLOSED" -ne "$TOTAL" ] || [ "$AXIOMS" -ne 0 ]; then
+              echo "PA-RED: lane-wide guard failed (closed=$CLOSED of $TOTAL; axioms-sections=$AXIOMS)"
+              exit 1
+            fi
+            if [ "${{ matrix.pa_expected }}" -ne 0 ] && [ "$TOTAL" -ne "${{ matrix.pa_expected }}" ]; then
+              echo "PA-RED: lane discovered $TOTAL theorem faces, matrix expectation is ${{ matrix.pa_expected }} - fail loud"
+              exit 1
+            fi
+            echo "PROOF2-GREEN: all $TOTAL theorem faces Closed under the global context"
+            printf "%s" "$TOTAL" > verify_state/proof2_pa.txt
+          '
+
+      - name: Proof 2b-b frozen-vector Compute capture (bridge lane only)
+        if: matrix.diff_bridge_mode == 'bridge'
+        run: |
+          # frozen-vector capture driver generation (mirrors the Print
+          # Assumptions step above): read the frozen registry from the lane
+          # diff_bridge.py (single source of truth),
           # re-derive every face through the bridge's own whitelist /
           # expected-face lookup, and write verify_state/vector_driver.v -
           # for every vector one kernel-checked chk_* lemma (reflexivity
@@ -175,10 +324,11 @@ jobs:
           import sys
 
           DRIVER_PATH = os.path.join("verify_state", "vector_driver.v")
+          model_module = "${{ matrix.bridge_model }}"
 
           spec = importlib.util.spec_from_file_location(
               "diff_bridge_under_gen",
-              os.path.join("verified", "backoff", "diff_bridge.py"))
+              os.path.join("${{ matrix.src_dir }}", "diff_bridge.py"))
           db = importlib.util.module_from_spec(spec)
           sys.dont_write_bytecode = True
           spec.loader.exec_module(db)
@@ -323,7 +473,7 @@ jobs:
               "===== *)",
               "From Stdlib Require Import ZArith QArith Ascii String List.",
               "Import ListNotations.",
-              "Require Import backoff_model.",
+              "Require Import %s." % model_module,
               "",
           ]
           os.makedirs("verify_state", exist_ok=True)
@@ -343,17 +493,21 @@ jobs:
           # fail loud below.
           opam exec -- bash -c '
             set -e
-            : > verified/backoff/coq_compute_output.txt
-            FILES="verified/backoff/backoff_model.v verified/backoff/backoff_theorems.v"
-            for f in verified/backoff/*.v; do
+            QARGS=()
+            for r in ${{ matrix.q_roots }}; do QARGS+=(-Q "$r" ""); done
+            CAPTURE="${{ matrix.src_dir }}/coq_compute_output.txt"
+            : > "$CAPTURE"
+            FILES=""
+            for b in ${{ matrix.compile_list }}; do FILES="$FILES ${{ matrix.src_dir }}/$b"; done
+            for f in ${{ matrix.src_dir }}/*.v; do
               b=$(basename "$f")
-              case "$b" in backoff_model.v|backoff_theorems.v) continue;; esac
+              case " ${{ matrix.compile_list }} " in *" $b "*) continue;; esac
               FILES="$FILES $f"
             done
             for f in $FILES; do
-              echo "# === compute capture $f ===" >> verified/backoff/coq_compute_output.txt
-              if coqc -native-compiler no -q -Q verified/backoff "" "$f" > /tmp/cap_$$.txt 2> /tmp/cap_err_$$.txt; then
-                sed "s/^/# /" /tmp/cap_$$.txt >> verified/backoff/coq_compute_output.txt
+              echo "# === compute capture $f ===" >> "$CAPTURE"
+              if coqc -native-compiler no -q "${QARGS[@]}" "$f" > /tmp/cap_$$.txt 2> /tmp/cap_err_$$.txt; then
+                sed "s/^/# /" /tmp/cap_$$.txt >> "$CAPTURE"
               else
                 echo "EXTRACT-RED: $f rc != 0 - stderr follows"
                 cat /tmp/cap_err_$$.txt
@@ -365,39 +519,22 @@ jobs:
             # prints one "<id> = <face>" row per vector, each face literal
             # kernel-checked by a reflexivity lemma in the same file; its
             # stdout is the only un-commented content of the capture file.
-            if coqc -native-compiler no -q -Q verified/backoff "" verify_state/vector_driver.v > /tmp/vdr_out_$$.txt 2> /tmp/vdr_err_$$.txt; then
-              echo "# === compute capture verify_state/vector_driver.v ===" >> verified/backoff/coq_compute_output.txt
-              cat /tmp/vdr_out_$$.txt >> verified/backoff/coq_compute_output.txt
+            if coqc -native-compiler no -q "${QARGS[@]}" verify_state/vector_driver.v > /tmp/vdr_out_$$.txt 2> /tmp/vdr_err_$$.txt; then
+              echo "# === compute capture verify_state/vector_driver.v ===" >> "$CAPTURE"
+              cat /tmp/vdr_out_$$.txt >> "$CAPTURE"
             else
               echo "EXTRACT-RED: vector_driver.v rc != 0 - stderr follows"
               cat /tmp/vdr_err_$$.txt
               exit 1
             fi
             rm -f /tmp/vdr_out_$$.txt /tmp/vdr_err_$$.txt
-            VFACES=$(grep -cv "^#" verified/backoff/coq_compute_output.txt || true)
+            VFACES=$(grep -cv "^#" "$CAPTURE" || true)
             echo "VECDRIVER-CAPTURE: vector rows=$VFACES"
             if [ "$VFACES" -ne 39 ]; then
               echo "EXTRACT-RED: capture carries $VFACES vector rows, expected 39 (registry drift) - fail loud"
               exit 1
             fi
-            echo "EXTRACT-CAPTURE: coq_compute_output.txt lines=$(wc -l < verified/backoff/coq_compute_output.txt)"
-            # Print Assumptions driver over the discovered theorem names
-            if coqc -native-compiler no -q -Q verified/backoff "" verify_state/pa_driver.v > verify_state/pa_output.txt 2>&1; then :; else
-              echo "PA-RED: driver failed to compile - output follows"
-              cat verify_state/pa_output.txt
-              exit 1
-            fi
-            cat verify_state/pa_output.txt
-            COUNT=$(wc -l < verify_state/pa_theorems.txt)
-            CLOSED=$(grep -c "Closed under the global context" verify_state/pa_output.txt || true)
-            AX=$(grep -c "^Axioms:" verify_state/pa_output.txt || true)
-            echo "PA-READ: discovered=$COUNT closed=$CLOSED axioms-sections=$AX"
-            if [ "$CLOSED" -lt "$COUNT" ] || [ "$AX" -ne 0 ]; then
-              echo "PA-RED: not every theorem is Closed under the global context (closed=$CLOSED of $COUNT; axioms-sections=$AX)"
-              exit 1
-            fi
-            echo "PROOF2-GREEN: all $COUNT theorems Closed under the global context"
-            printf "%s" "$COUNT" > verify_state/proof2_pa.txt
+            echo "EXTRACT-CAPTURE: coq_compute_output.txt lines=$(wc -l < "$CAPTURE")"
           '
 
       - name: Proof 0 generation pin (.vo magic anchor, constitution BLOCK-93.2)
@@ -405,7 +542,13 @@ jobs:
           opam exec -- bash -c '
             set -e
             EXPECT=436f7121000160bc
-            for v in verified/backoff/backoff_model.vo verified/backoff/backoff_theorems.vo; do
+            COUNT=0
+            for b in ${{ matrix.compile_list }}; do
+              case " ${{ matrix.non_compilable }} " in *" $b "*)
+                echo "MAGIC-NOTE: $b is declared non-compilable on lane ${{ matrix.lane }} - no .vo expected, recorded loud"
+                continue;;
+              esac
+              v="${{ matrix.src_dir }}/${b%.v}.vo"
               if [ ! -f "$v" ]; then echo "MAGIC-RED: $v absent"; exit 1; fi
               ACT=$(head -c 8 "$v" | od -An -tx1 | tr -d " \n")
               echo "$v head8=$ACT"
@@ -413,8 +556,13 @@ jobs:
                 echo "MAGIC-RED: .vo magic $ACT != $EXPECT (not the 90300 generation) - file stays out of the record"
                 exit 1
               fi
+              COUNT=$((COUNT+1))
             done
-            echo "PROOF0-GREEN: both .vo carry the 90300 magic anchor $EXPECT"
+            if [ "$COUNT" -ne "${{ matrix.vo_expect }}" ]; then
+              echo "MAGIC-RED: checked $COUNT lane .vo, matrix expectation is ${{ matrix.vo_expect }} - fail loud"
+              exit 1
+            fi
+            echo "PROOF0-GREEN: $COUNT lane .vo carry the 90300 magic anchor $EXPECT"
             printf "%s" "$EXPECT" > verify_state/proof0_magic.txt
           '
 
@@ -422,8 +570,18 @@ jobs:
         run: |
           opam exec -- bash -c '
             set -e
-            if coqchk -o -Q verified/backoff "" backoff_theorems > verify_state/proof3_coqchk.log 2>&1; then
-              echo "coqchk rc=0 (Rocq 9.3 artifacts) - tail follows"
+            QARGS=()
+            for r in ${{ matrix.q_roots }}; do QARGS+=(-Q "$r" ""); done
+            UNITS=""
+            for b in ${{ matrix.compile_list }}; do
+              case " ${{ matrix.non_compilable }} " in *" $b "*)
+                echo "COQCHK-NOTE: $b is declared non-compilable on lane ${{ matrix.lane }} - not in the coqchk unit list, recorded loud"
+                continue;;
+              esac
+              UNITS="$UNITS ${b%.v}"
+            done
+            if coqchk -o "${QARGS[@]}" $UNITS > verify_state/proof3_coqchk.log 2>&1; then
+              echo "coqchk rc=0 (Rocq 9.3 artifacts, lane units:$UNITS) - tail follows"
               tail -25 verify_state/proof3_coqchk.log
             else
               echo "COQCHK-RED: rc != 0 - log follows"
@@ -444,20 +602,28 @@ jobs:
             printf "OK" > verify_state/proof3_coqchk.txt
           '
 
+      - name: Proof 4 bridge leg registration (REGISTERED-ABSENT, typed, never a silent skip)
+        if: matrix.diff_bridge_mode == 'registered-absent'
+        run: |
+          mkdir -p verify_state
+          printf "REGISTERED-ABSENT GAP-[RWUPG3]-[1]" > verify_state/proof4_bridge.txt
+          echo "BRIDGE-REGISTERED-ABSENT: lane ${{ matrix.lane }} has no differential-bridge counterpart today (recon rec3-u1.json compile_census.diff_bridge_inputs: zero python reference face, zero Compute vectors). The leg is typed REGISTERED-ABSENT in the lane verdict with gap pointer GAP-[RWUPG3]-[1] - recorded, never silently skipped; a later bridge cast upgrades the leg in place."
+
       - name: Proof 4 differential bridge (diff_bridge.py, exact-decimal face)
+        if: matrix.diff_bridge_mode == 'bridge'
         run: |
           opam exec -- bash -c '
             set -e
-            if [ ! -f verified/backoff/diff_bridge.py ]; then
-              echo "BRIDGE-RED: diff_bridge.py absent (construction seat has not landed it) - fail loud"
+            if [ ! -f "${{ matrix.src_dir }}/diff_bridge.py" ]; then
+              echo "BRIDGE-RED: ${{ matrix.src_dir }}/diff_bridge.py absent (construction seat has not landed it) - fail loud"
               exit 1
             fi
-            if ! grep -q . verified/backoff/coq_compute_output.txt; then
+            if ! grep -q . "${{ matrix.src_dir }}/coq_compute_output.txt"; then
               echo "BRIDGE-RED: coq_compute_output.txt has no capture lines - no Coq-side vectors to compare"
               exit 1
             fi
             set +e
-            python3 verified/backoff/diff_bridge.py > verify_state/proof4_bridge.log 2>&1
+            python3 "${{ matrix.src_dir }}/diff_bridge.py" > verify_state/proof4_bridge.log 2>&1
             RC=$?
             set -e
             cat verify_state/proof4_bridge.log
@@ -474,11 +640,13 @@ jobs:
             printf "0" > verify_state/proof4_bridge.txt
           '
 
-      - name: Single JSON verdict (CiResult)
+      - name: Single JSON verdict per lane (CiResult)
         if: always()
         run: |
           python3 - <<'PYEOF'
           import json, os
+          lane = "${{ matrix.lane }}"
+          src_dir = "${{ matrix.src_dir }}"
           def rd(name):
               p = os.path.join("verify_state", name)
               if not os.path.isfile(p):
@@ -497,18 +665,29 @@ jobs:
           pa_ok = bool(pa) and pa.isdigit() and int(pa) > 0
           def proof(i, ok, evidence):
               return {"verdict": "GREEN" if ok else "RED", "evidence": evidence}
+          if bridge == "REGISTERED-ABSENT GAP-[RWUPG3]-[1]":
+              bridge_leg = {"leg": "proof4_bridge_differential",
+                            "verdict": "REGISTERED-ABSENT",
+                            "evidence": "GAP-[RWUPG3]-[1] (no differential counterpart on this lane: zero python reference face, zero Compute vectors - recon rec3-u1.json compile_census.diff_bridge_inputs; typed registration, never a silent skip)"}
+              bridge_green = True
+          else:
+              bridge_leg = proof(4, bridge == "0", bridge or "state file missing")
+              bridge_green = bridge == "0"
           proofs = {
               "proof0_generation_pin": proof(0, magic_ok, magic or "state file missing"),
               "proof1_clean_compile": proof(1, compile_ok == "OK", compile_ok or "state file missing"),
               "proof2_pa_closed_forbidden_words": proof(2, forbidden == "0" and pa_ok,
                   {"forbidden_word_hits": forbidden, "pa_closed_theorems": pa}),
               "proof3_coqchk": proof(3, coqchk == "OK", coqchk or "state file missing"),
-              "proof4_bridge_differential": proof(4, bridge == "0", bridge or "state file missing"),
+              "proof4_bridge_differential": bridge_leg,
           }
           toolchain_ok = version_ok and magic_ok
-          green = all(p["verdict"] == "GREEN" for p in proofs.values()) and toolchain_ok
+          green = all(p["verdict"] in ("GREEN", "REGISTERED-ABSENT") for p in proofs.values()) and toolchain_ok and bridge_green
+          non_compilable = [w for w in "${{ matrix.non_compilable }}".split() if w]
           result = {
-              "schema": "rocqwash-ci-coq-verify/1",
+              "schema": "rocqwash-ci-coq-verify/2",
+              "lane": lane,
+              "sourceDir": src_dir,
               "verdict": "GREEN" if green else "RED",
               "recipeSource": "probe-ynodes-rocq93-hosted.yml",
               "toolchain93": {
@@ -519,10 +698,17 @@ jobs:
                   "verdict": "GREEN" if toolchain_ok else "RED",
               },
               "proofs": proofs,
+              "laneExpectations": {
+                  "voExpect": ${{ matrix.vo_expect }},
+                  "paExpected": ${{ matrix.pa_expected }},
+                  "nonCompilable": non_compilable,
+                  "nonCompilableNote": "recon rec3-u1.json compile_census.non_compilable is empty; the compile leg fails loud on any unlisted .v, so an empty list is a checked invariant, not a default",
+              },
               "bridgeModeLabelPresent": "bridge-mode" in bridge_log,
-              "notes": "verdict is contract-level (bridge-mode differential + kernel battery), never a theorem-level claim",
+              "notes": "verdict is contract-level (bridge-mode differential + kernel battery), never a theorem-level claim; REGISTERED-ABSENT legs carry their gap pointer and are visible by construction",
           }
-          with open("coq-verify-verdict.json", "w", encoding="utf-8", newline="\n") as fh:
+          out = "coq-verify-verdict-%s.json" % lane
+          with open(out, "w", encoding="utf-8", newline="\n") as fh:
               json.dump(result, fh, ensure_ascii=False, indent=1)
           print(json.dumps(result, ensure_ascii=False, indent=1))
           if not green:
@@ -533,20 +719,21 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coq-verify-verdict
+          name: coq-verify-verdict-${{ matrix.lane }}
           if-no-files-found: warn
           path: |
-            coq-verify-verdict.json
+            coq-verify-verdict-${{ matrix.lane }}.json
             verify_state/proof_version.txt
             verify_state/proof0_magic.txt
             verify_state/proof1_compile.log
             verify_state/proof1_compile.txt
             verify_state/proof2_forbidden.txt
             verify_state/proof2_pa.txt
-            verify_state/pa_driver.v
-            verify_state/pa_output.txt
+            verify_state/pa_units.txt
+            verify_state/pa_driver_*.v
+            verify_state/pa_output_*.txt
             verify_state/proof3_coqchk.log
             verify_state/proof3_coqchk.txt
             verify_state/proof4_bridge.log
             verify_state/proof4_bridge.txt
-            verified/backoff/coq_compute_output.txt
+            ${{ matrix.src_dir }}/coq_compute_output.txt
