@@ -178,17 +178,16 @@ jobs:
 
       - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
         if: steps.mode.outputs.mode == 'FULL'
-        # advisory until the ledger head is re-baselined: at the wiring
-        # anchor (2026-12-20, HEAD 53b9748) the gate measured RED on one
-        # rate face - repair_action_rate 0.2778 (ledger head, 20261126) vs
-        # 0.0331 fresh - because repair rows landed after the head while
-        # the append-only ledger was never re-measured (one seq-1 line).
-        # Blocking here would hold the whole matrix red for a stale
-        # baseline, so the step rides continue-on-error and every red is
-        # still visible per run. Promotion to blocking is the owner's
-        # move: re-measure and --append a fresh ledger head (the only
-        # legal baseline move is forward), then drop this flag.
-        continue-on-error: true
+        # blocking since the seq-2 forward append: the ledger head moved
+        # forward once (window 155d805..<landing tip>; the head line in
+        # docs/capability-ratchet.jsonl is the value of record) and the
+        # advisory flag is dropped. A later red here is the ratchet
+        # working - the cure is a forward re-append from fresh readings,
+        # never a threshold change and never a history edit (the chain
+        # digest rejects both). History: the step rode continue-on-error
+        # from its 2026-12-20 wiring (HEAD 53b9748) because the seq-1
+        # head (20261126) was stale on one rate face; the head was
+        # re-measured and moved forward before this step went blocking.
         run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
         # U-5 (proposal 20261220): the ratchet joins the gate beside the
         # count-guard step above. rc 0 = every one of the nine metrics flat
@@ -201,7 +200,7 @@ jobs:
         # is ever rewritten by this step (U-5 exclusion: no auto-rewrite).
         # The six count-carrier faces are the token regressions U-5 means
         # (the v14 token-rollback class); the two rate faces are judged by
-        # the same gate and ride the advisory flag until re-baselined.
+        # the same gate and are blocking since the seq-2 re-baseline.
 
       - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
         if: steps.mode.outputs.mode == 'ANCHORS'
