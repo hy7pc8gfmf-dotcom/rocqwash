@@ -2436,14 +2436,14 @@
   },
   {
    "name": "capability_ratchet.py",
-   "bytes": 78135,
-   "sha256": "daf13435de14e77998217ace0f270e2454d2ba6ec37669ea9e0956886eab93a6",
-   "lines": 1629,
+   "bytes": 81319,
+   "sha256": "b53030baf55922bd0dceb936332a4240775570fd40e2688f362cf97a3ad34d23",
+   "lines": 1686,
    "underscore_prefix": false,
    "has_main_guard": true,
    "docstring": {
     "present": true,
-    "lines": 24,
+    "lines": 25,
     "head": "capability_ratchet.py - the nine-metric capability ratchet (tools/).\nPurpose.  Keep capability as an append-only series of readings that only\n  rolls forward.  Nine frozen metrics - four capability-carrier faces\n  (triage_classes, regression_vectors, taxonomy_rows, cure_patterns) and\n  five mechanism faces (mcp_roster, selftest_vectors, repair_action_rate,\n  b_gate_ready_classes, calibration_agreement_rate) - are re-derived at\n  every run from their source accounts, never hand-filled; every reading\n  carries {metric, family, value, basis, window {from_sha, to_sha},\n  source}.  calibration_agre"
    },
    "argparse": {
@@ -2457,6 +2457,16 @@
       "kwargs": {
        "default": null,
        "help": "repository root (default: the tree this file lives in)"
+      }
+     },
+     {
+      "flags": [
+       "--probe-timeout"
+      ],
+      "kwargs": {
+       "default": 600,
+       "metavar": "SECONDS",
+       "help": "measure-face spawn timeout in seconds (the test_tool_selftests probe); default 600"
       }
      },
      {
@@ -2550,6 +2560,7 @@
     "positionals": [],
     "optionals": [
      "--repo",
+     "--probe-timeout",
      "--measure",
      "--json",
      "--gate",
@@ -2600,7 +2611,7 @@
     "needs_special_environment": false
    },
    "invocation": {
-    "form": "python tools/capability_ratchet.py [--repo] [--measure] [--json] [--gate] [--baseline] [--compare] [--append] [--allow-dirty-anchor] [--from-sha] [--selftest]",
+    "form": "python tools/capability_ratchet.py [--repo] [--probe-timeout] [--measure] [--json] [--gate] [--baseline] [--compare] [--append] [--allow-dirty-anchor] [--from-sha] [--selftest]",
     "basis": "argparse-reconstructed"
    },
    "selftest_flag": true,

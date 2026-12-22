@@ -11,7 +11,8 @@ Purpose.  Keep capability as an append-only series of readings that only
   source}.  calibration_agreement_rate is null while the calibration
   ledger has zero entries (unmeasured is null, never 0).
 Interface.  `python -I -B tools/capability_ratchet.py [--repo DIR]
-  [--measure [--json [PATH]]] [--gate --baseline FILE] [--compare FILE]
+  [--probe-timeout SECONDS] [--measure [--json [PATH]]]
+  [--gate --baseline FILE] [--compare FILE]
   [--append FILE [--allow-dirty-anchor]] [--from-sha SHA] [--selftest]`.
 Dependencies.  Python 3 stdlib only; two owning tools spawned read-only for
   their stdout faces (mcp_server --selftest, test_tool_selftests), two
@@ -85,7 +86,10 @@ Exit-codes.  0 green (measure, gate at-or-above, compare equal, append
 # Flag shape.  --selftest takes no other flag; --append, --gate, and the
 # measure/compare pair are mutually exclusive; --json needs --measure and
 # takes no --compare (the JSON face stays a single object); --baseline is
-# read only by --gate; --allow-dirty-anchor only by --append.  An IO fault
+# read only by --gate; --allow-dirty-anchor only by --append.  --probe-timeout
+# is a modifier flag like --repo: every deriving mode reads it (the
+# measure-face spawn carries the value; the roster spawn keeps its own cap),
+# and a value below 1 is a usage fault (rc 2).  An IO fault
 # on a caller-named path (missing file, a directory in place of a file, an
 # unwritable target) is rc 2, never a traceback and never rc 1: rc 1 is
 # reserved for a real red.
@@ -385,7 +389,7 @@ def _fixture_count(directory, prefix):
     return len(names)
 
 
-def derive_metrics(repo, from_sha, to_sha, state=None):
+def derive_metrics(repo, from_sha, to_sha, state=None, probe_timeout=600):
     """Fresh readings of the frozen nine, straight from the source accounts.
 
     Every reading carries its six fields (metric, family, value, basis,
@@ -394,6 +398,8 @@ def derive_metrics(repo, from_sha, to_sha, state=None):
     two are spawned for their stdout, two are rendered in-process without
     their tracked writes.  state is a precomputed tree_state (the append
     face resolves it before deriving); None derives it here.
+    probe_timeout is the spawn timeout (seconds) of the measure face (the
+    test_tool_selftests probe); the roster spawn keeps its own cap.
     """
     src = lambda *parts: os.path.join(repo, *parts)
 
@@ -403,7 +409,7 @@ def derive_metrics(repo, from_sha, to_sha, state=None):
         raise ShapeError("mcp_server --selftest carried no roster line")
     meta_pass = parse_meta_pass(_spawn(repo, [os.path.join("tests",
                                                            "test_tool_selftests.py")],
-                                       timeout=300, isolated=False))
+                                       timeout=probe_timeout, isolated=False))
     if meta_pass is None:
         raise ShapeError("test_tool_selftests carried no [SUMMARY] line")
     feedback = _learning_summary(repo)
@@ -822,6 +828,10 @@ def main(argv=None):
     parser.add_argument("--repo", default=None,
                         help="repository root (default: the tree this file "
                              "lives in)")
+    parser.add_argument("--probe-timeout", type=int, default=600,
+                        metavar="SECONDS",
+                        help="measure-face spawn timeout in seconds (the "
+                             "test_tool_selftests probe); default 600")
     parser.add_argument("--measure", action="store_true",
                         help="derive fresh readings from the source accounts")
     parser.add_argument("--json", nargs="?", const=True, default=None,
@@ -855,6 +865,8 @@ def main(argv=None):
                         help="run the frozen vector group (offline, "
                              "repository-write-free)")
     args = parser.parse_args(argv)
+    if args.probe_timeout < 1:
+        parser.error("--probe-timeout must be a positive number of seconds")
     fault = mode_fault(args)
     if fault:
         sys.stderr.write("USAGE FAULT: %s\n" % fault)
@@ -901,7 +913,8 @@ def main(argv=None):
                 seq, prev = lines[-1]["seq"] + 1, lines[-1]["digest"]
             else:
                 from_sha, seq, prev = to_sha, 1, GENESIS_PREV_DIGEST
-        snap = derive_metrics(repo, args.from_sha or from_sha, to_sha, state)
+        snap = derive_metrics(repo, args.from_sha or from_sha, to_sha, state,
+                              probe_timeout=args.probe_timeout)
         _anchor_note(snap, args.append is not None)
 
         if args.append is not None:
@@ -1020,6 +1033,7 @@ def selftest():
 
     real_derive, real_head, real_tree = derive_metrics, head_sha, tree_state
     spawns = []
+    probe_seen = []
 
     def canned_state(dirty):
         return {"dirty": dirty, "changed_paths": 3 if dirty else 0,
@@ -1031,8 +1045,10 @@ def selftest():
         for the call and restored in every case."""
         global derive_metrics, head_sha, tree_state
 
-        def fake_derive(repo, from_sha, to_sha, state=None):
+        def fake_derive(repo, from_sha, to_sha, state=None,
+                        probe_timeout=None):
             spawns.append((from_sha, to_sha))
+            probe_seen.append(probe_timeout)
             window = {"from_sha": from_sha, "to_sha": to_sha}
             return {"schema": SCHEMA, "ts": "2026-11-25T00:00:00Z",
                     "window": window,
@@ -1044,6 +1060,7 @@ def selftest():
                                          "synthetic source")
                                 for m in METRIC_FAMILIES]}
         spawns[:] = []
+        probe_seen[:] = []
         derive_metrics = fake_derive
         head_sha = lambda repo: SHA
         tree_state = lambda repo: canned_state(dirty)
@@ -1053,6 +1070,10 @@ def selftest():
             with contextlib.redirect_stdout(out), \
                     contextlib.redirect_stderr(err):
                 rc = main(argv)
+        except SystemExit as exc:
+            # argparse usage faults exit (rc 2) instead of returning; the
+            # documented exit code is the verdict, not a traceback
+            rc = exc.code if isinstance(exc.code, int) else 2
         except Exception as exc:
             # a fault escaping main() is itself a red (a traceback is never
             # the contract); it is reported under the probing vector
@@ -1316,6 +1337,8 @@ def selftest():
             ("append path under a missing directory",
              ["--append", os.path.join(tmp, "no_dir", "o.jsonl")], 0),
             ("from-sha not a sha", ["--measure", "--from-sha", "junk"], 0),
+            ("probe-timeout zero",
+             ["--gate", "--baseline", path, "--probe-timeout", "0"], 0),
         ]
         for name, argv, want in probes:
             rc, out, err, spawned = run_cli(argv, head_values)
@@ -1527,12 +1550,16 @@ def selftest():
                 "calibration: ledger_present=%s entries=%d agreement_rate=%s\n"
                 % (rate, "true" if entries else "false", entries, agreement))
 
-    def run_derive(feedback, roster_line, summary_line):
-        """derive_metrics under canned source faces -> (snapshot, fault)."""
+    spawn_caps = []
+
+    def run_derive(feedback, roster_line, summary_line, probe_timeout=None):
+        """derive_metrics under canned source faces -> (snapshot, fault).
+        The (basename, timeout) of every spawn is recorded in spawn_caps."""
         global _spawn, _learning_summary, _b_gate_summary, _json_count
         global _fixture_count, tree_state
 
         def fake_spawn(repo, args, timeout, isolated=True):
+            spawn_caps.append((os.path.basename(args[0]), timeout))
             if args[0].endswith("mcp_server.py"):
                 return roster_line
             return summary_line
@@ -1551,13 +1578,18 @@ def selftest():
             return {"classes": 24, "rows": 6, "patterns": 25}[key]
 
         snapshot, fault = None, None
+        spawn_caps[:] = []
         _spawn, _learning_summary, _b_gate_summary = (fake_spawn,
                                                       fake_learning,
                                                       fake_b_gate)
         _json_count, _fixture_count = fake_json_count, lambda d, p: 10
         tree_state = lambda repo: canned_state(False)
         try:
-            snapshot = derive_metrics(os.sep + "canned", SHA, SHA)
+            if probe_timeout is None:
+                snapshot = derive_metrics(os.sep + "canned", SHA, SHA)
+            else:
+                snapshot = derive_metrics(os.sep + "canned", SHA, SHA,
+                                          probe_timeout=probe_timeout)
         except ShapeError as exc:
             fault = str(exc)
         finally:
@@ -1614,6 +1646,31 @@ def selftest():
                                  "no summary word here")
     check("v23", "a missing SUMMARY word is a fault",
           snapshot is None and fault is not None, str(fault))
+
+    # v24  the probe-timeout thread: the measure-face spawn carries the
+    # caller's timeout (the 300 s hardcode is gone) while the roster spawn
+    # keeps its own cap, and both the CLI value and the CLI default reach
+    # derive_metrics
+    run_derive(canned_feedback("0.2941", 0, "None"), roster, summary,
+               probe_timeout=1234)
+    caps = dict(spawn_caps)
+    check("v24", "measure-face spawn carries the caller timeout",
+          caps.get("test_tool_selftests.py") == 1234, str(spawn_caps))
+    check("v24", "roster spawn keeps its own cap",
+          caps.get("mcp_server.py") == 120, str(spawn_caps))
+    run_derive(canned_feedback("0.2941", 0, "None"), roster, summary)
+    caps = dict(spawn_caps)
+    check("v24", "the function default is 600, the 300 s hardcode gone",
+          caps.get("test_tool_selftests.py") == 600, str(spawn_caps))
+    rc, out, err, spawned = run_cli(["--measure", "--json",
+                                     "--probe-timeout", "777"], head_values)
+    check("v24", "the cli value reaches derive_metrics",
+          rc == 0 and spawned == 1 and probe_seen == [777],
+          "rc=%r probe_seen=%r err=%r" % (rc, probe_seen, err[-120:]))
+    rc, out, err, spawned = run_cli(["--measure", "--json"], head_values)
+    check("v24", "the cli default reaches derive_metrics",
+          rc == 0 and spawned == 1 and probe_seen == [600],
+          "rc=%r probe_seen=%r err=%r" % (rc, probe_seen, err[-120:]))
 
     n = len(vectors)
     k = len(fails)
