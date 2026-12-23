@@ -371,7 +371,22 @@ def suite_jargon_green(rc, output):
         if found:
             segment = found
     if segment is None:
-        return False, "no 'SEGMENT jargon:' line in the seed suite output"
+        # the segment line is absent when run_segment_jargon itself raised
+        # (run_total_selftest's fail-loud branch prints "FAIL segment
+        # run_segment_jargon: raised ..." instead) - the diagnosis needs
+        # that raise, so the detail carries the raise line plus the
+        # output's tail, bounded.
+        raise_line = ""
+        for line in output.splitlines():
+            if "raised" in line and "run_segment_jargon" in line:
+                raise_line = line.strip()[:600]
+                break
+        tail = " ".join(output.split())[-600:]
+        return False, ("no 'SEGMENT jargon:' line in the seed suite output"
+                       " (rc=%s)%s%s"
+                       % (rc,
+                          (" raise: " + raise_line) if raise_line else "",
+                          (" tail: " + tail) if tail else ""))
     if int(segment.group(2)) != 0:
         return False, ("jargon segment reports %s FAIL"
                        % segment.group(2))
