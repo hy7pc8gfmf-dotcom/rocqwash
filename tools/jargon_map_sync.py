@@ -1726,6 +1726,16 @@ def subprocess_run(cmd):
 
 
 def main(argv=None):
+    # portability: this tool's stdout carries CJK term characters; on a
+    # console defaulted to a legacy codec (a hosted Windows runner's
+    # cp1252) print() would raise UnicodeEncodeError mid-plan.  Reconfigure
+    # to UTF-8 at entry so the output contract holds on any host.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (OSError, ValueError):
+                pass
     ap = argparse.ArgumentParser(prog=TOOL)
     ap.add_argument("--md", metavar="P", default=DEFAULT_MD_PATH,
                     help="source md mapping table (detector map)")

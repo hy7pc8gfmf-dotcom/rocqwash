@@ -44,8 +44,12 @@ LIVE_SEED = os.path.join(REPO, "seeds", "jargon", "jargon-map.json")
 MAP_SCHEMA = "rocqwash-jargon-map/1"
 SELFTEST_MARK = "PIN-REPAIR-SELFTEST PASS"
 TIMEOUT = 300
-# the whole subprocess tree writes no bytecode cache files
-NO_PYC_ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+# the whole subprocess tree writes no bytecode cache files and reads/writes
+# UTF-8 regardless of the host console codec: the tools print CJK term
+# characters, which a cp1252-defaulted hosted Windows runner cannot encode
+# (the 20261223 UnicodeEncodeError plan-face crash)
+NO_PYC_ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
+                  PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
 
 # Contract block (moved from the docstring to hold the 30-line header
 # budget).  Fixture architecture: the CLI of the executor pins the
