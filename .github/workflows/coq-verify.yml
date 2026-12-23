@@ -14,13 +14,16 @@
 #                backoff_theorems.v under a single -Q root; verdict artifact
 #                coq-verify-verdict-backoff.json; differential bridge real
 #                (39 frozen vectors, count-guarded).
-#   route_score: src verified/route_score; compiles 4 external dependencies
+#   route_score: src verified/route_score; compiles 5 external dependencies
 #                first (verified/route/route_prelude.v,
 #                verified/score/score_model.v, verified/ledger/ledger_model.v,
-#                verified/route/route_model.v), then the 15 lane files in
-#                Require dependency order, under four -Q roots; verdict
-#                artifact coq-verify-verdict-route_score.json; Print
-#                Assumptions expectation 190; .vo expectation 15.
+#                verified/route/route_model.v,
+#                verified/route/route_arb_theorems.v), then the 15 lane
+#                files in Require dependency order, under four -Q roots;
+#                verdict artifact coq-verify-verdict-route_score.json;
+#                Print Assumptions expectation 190; .vo expectation 15;
+#                differential bridge real (35 frozen vectors,
+#                count-guarded).
 # Non-compilable subset: declared per lane in matrix.non_compilable and
 #   rendered into the lane verdict JSON ("nonCompilable"). Both lanes
 #   declare the empty set this wave (recon rec3-u1.json
@@ -28,12 +31,18 @@
 #   any unlisted .v found on disk, so the empty list is a checked
 #   invariant, never a silent skip.
 # Depends: verified/backoff/diff_bridge.py (lane backoff; cast by the P0
-#   construction seats; an absent file is a loud RED, never a skip). Lane
-#   route_score has no differential counterpart today (zero python
-#   reference face, zero Compute vectors - recon rec3-u1.json
-#   compile_census.diff_bridge_inputs): its bridge leg is typed
-#   REGISTERED-ABSENT in the lane verdict with gap pointer
-#   GAP-[RWUPG3]-[1]; a later bridge cast upgrades the leg in place.
+#   construction seats; an absent file is a loud RED, never a skip).
+#   Lane route_score cast its differential counterpart 2026-12-23
+#   (RW-UPG5-20261223 item N-6): verified/route_score/diff_bridge.py -
+#   35 frozen vectors over tools/prm_route.py (the GRID27 route_of
+#   column, the route-envelope non-interference witnesses in single
+#   form and batch restamp, the highest_scrutiny severity witnesses,
+#   the SEAT-FAILED floor), three-class selftest, transcription-pinned
+#   against the frozen tables.  The earlier REGISTERED-ABSENT
+#   registration (gap pointer GAP-[RWUPG3]-[1], recon rec3-u1.json
+#   compile_census.diff_bridge_inputs: zero python reference face, zero
+#   Compute vectors) is superseded in place by the bridge leg, exactly
+#   the in-place upgrade that registration promised.
 # Parity: toolchain recipe ported step by step from the live 9.3 hosted lane.
 #   recipeSource: probe-ynodes-rocq93-hosted.yml (ConstructiveWorld-Main
 #   .github/workflows/) - actions/checkout@v5 + ocaml/setup-ocaml@v3 with
@@ -61,10 +70,11 @@
 #   Assumptions drivers (one per theorem-carrying unit) -> .vo magic anchor
 #   -> differential bridge leg -> single JSON verdict step per lane
 #   (coq-verify-verdict-<lane>.json, schema rocqwash-ci-coq-verify/2 with
-#   the required "lane" field, uploaded as a per-lane artifact). Lane
-#   backoff additionally captures the frozen-vector Compute output to
-#   verified/backoff/coq_compute_output.txt via verify_state/vector_driver.v
-#   (39-vector count guard).
+#   the required "lane" field, uploaded as a per-lane artifact). Each
+#   bridge lane (backoff and route_score) additionally captures the
+#   frozen-vector Compute output to <src_dir>/coq_compute_output.txt via
+#   verify_state/vector_driver.v (39-vector count guard on lane backoff,
+#   35-vector count guard on lane route_score).
 name: coq verify (Rocq 9.3)
 
 on:
@@ -120,16 +130,18 @@ jobs:
             pa_expected: 0
             diff_bridge_mode: bridge
             bridge_model: backoff_model
+            bridge_vfaces_expect: 39
             non_compilable: ""
           - lane: route_score
             src_dir: verified/route_score
-            ext_deps: "verified/route/route_prelude.v verified/score/score_model.v verified/ledger/ledger_model.v verified/route/route_model.v"
+            ext_deps: "verified/route/route_prelude.v verified/score/score_model.v verified/ledger/ledger_model.v verified/route/route_model.v verified/route/route_arb_theorems.v"
             compile_list: "route_score_ratchet_model.v route_score_scheduler_model.v route_score_pipeline.v route_score_pack_derive.v route_score_prelude.v route_score_seat_failed.v route_score_tally.v route_score_coherence.v route_score_release.v route_score_rt_l_denom.v route_score_rt_l_monotone.v route_score_rt_l_cohort.v route_score_ratchet_append.v route_score_ratchet_forward.v route_score_scheduler_threshold.v"
             q_roots: "verified/route verified/score verified/ledger verified/route_score"
             vo_expect: 15
             pa_expected: 190
-            diff_bridge_mode: registered-absent
-            bridge_model: ""
+            diff_bridge_mode: bridge
+            bridge_model: route_arb_theorems
+            bridge_vfaces_expect: 35
             non_compilable: ""
     steps:
       - uses: actions/checkout@v5
@@ -354,76 +366,186 @@ jobs:
           sys.dont_write_bytecode = True
           spec.loader.exec_module(db)
 
-          # Kernel anchors per vector id: statements mirror the pinned
-          # theorems of backoff_model.v and are re-evaluated fresh at
-          # every CI run.
-          CHK_TERMS = {
-              "bd-n3-base2":
-                  "backoff_delays 3%nat = [(2 # 1)%Q; (4 # 1)%Q; (8 # 1)%Q]",
-              "bd-n0": "backoff_delays 0 = []",
-              "bd-n1": "backoff_delays 1 = [(2 # 1)%Q]",
-              "bd-n2-base1":
-                  "backoff_delays_from (1 # 1)%Q 2 = [(1 # 1)%Q; (2 # 1)%Q]",
-              "bd-neg1": "Z.leb 0 (-1)%Z = false",
-              "irs-403": "is_retry_status 403 = true",
-              "irs-429": "is_retry_status 429 = true",
-              "irs-500": "is_retry_status 500 = true",
-              "irs-502": "is_retry_status 502 = true",
-              "irs-503": "is_retry_status 503 = true",
-              "irs-504": "is_retry_status 504 = true",
-              "irs-599": "is_retry_status 599 = true",
-              "irs-200": "is_retry_status 200 = false",
-              "irs-201": "is_retry_status 201 = false",
-              "irs-301": "is_retry_status 301 = false",
-              "irs-400": "is_retry_status 400 = false",
-              "irs-401": "is_retry_status 401 = false",
-              "irs-404": "is_retry_status 404 = false",
-              "irs-409": "is_retry_status 409 = false",
-              "irs-422": "is_retry_status 422 = false",
-              "irs-499": "is_retry_status 499 = false",
-              "irs-600": "is_retry_status 600 = false",
-              "pra-60": 'parse_retry_after (Some "60") = Some (60 # 1)%Q',
-              "pra-pad15": 'parse_retry_after (Some " 15 ") = None',
-              "pra-0": 'parse_retry_after (Some "0") = Some (0 # 1)%Q',
-              "pra-none": "parse_retry_after None = None",
-              "pra-empty": 'parse_retry_after (Some "") = None',
-              "pra-negative": 'parse_retry_after (Some "-5") = None',
-              "pra-nonnumeric": 'parse_retry_after (Some "abc") = None',
-              "pra-httpdate": 'parse_retry_after '
-                              '(Some "Wed, 21 Oct 2026 07:28:00 GMT") = None',
-              "wl-nan": 'parse_retry_after (Some "nan") = None',
-              "wl-inf": 'parse_retry_after (Some "inf") = None',
-              "wl-negzero": 'parse_retry_after (Some "-0") = None',
-          }
-
-          # Registered cross-domain rows: no Z/Q-domain term exists, so the
-          # row carries the registered face with the registration documented
-          # per row here and in the backoff_model.v boundary notes.  The
-          # kernel battery (proofs 0/1/2/3) certifies the model side; the
-          # bridge compares faces on the contract level.
-          REG_NOTES = {
-              "bd-str3": 'Python backoff_delays("3") raises ValueError '
-                         '(tools/_http_backoff.py:62-65); the nat-domain '
-                         'model admits no string input face',
-              "bd-float15": 'Python backoff_delays(1.5) raises ValueError; '
-                            'the nat-domain model admits no float input face',
-              "bd-none": 'Python backoff_delays(None) raises ValueError; the '
-                         'nat-domain model admits no None face',
-              "bd-true": 'Python backoff_delays(True) raises ValueError '
-                         '(bool excluded); the nat-domain model admits no '
-                         'bool face',
-              "irs-none": 'type-level non-face: Python is_retry_status(None) '
-                          'judges False; the Z-domain model admits no None '
-                          'face (backoff_model.v boundary notes)',
-              "irs-str503": 'type-level non-face: Python '
-                            'is_retry_status("503") judges False; the '
-                            'Z-domain model admits no string face '
-                            '(backoff_model.v boundary notes)',
-          }
-
+          # Kernel anchors per vector id, lane-conditional: statements
+          # mirror the pinned kernel theorems of each lane's model family
+          # and are re-evaluated fresh at every CI run.  Lane backoff:
+          # backoff_model.v statements (byte-identical to the pre-
+          # route_score form - the 2fd4709 byte-equivalence standard).
+          # Lane route_score (RW-UPG5-20261223 N-6): the
+          # route_arb_theorems.v section-7 differential anchors (the
+          # arb_route_of frozen table over the GRID27 column, the
+          # envelope stamped/bare/restamp witnesses, the arbitrate
+          # governing/severity/tie/empty witnesses) plus the
+          # route_score_seat_failed.v seat-failed floor (route_decide4
+          # pins Full_audit on the to_route_verdict None arm).
           def fail(msg):
               print("VECDRIVER-RED: %s" % msg)
               raise SystemExit(1)
+
+          lane = "${{ matrix.lane }}"
+
+          if lane == "backoff":
+              CHK_TERMS = {
+                  "bd-n3-base2":
+                      "backoff_delays 3%nat = [(2 # 1)%Q; (4 # 1)%Q; (8 # 1)%Q]",
+                  "bd-n0": "backoff_delays 0 = []",
+                  "bd-n1": "backoff_delays 1 = [(2 # 1)%Q]",
+                  "bd-n2-base1":
+                      "backoff_delays_from (1 # 1)%Q 2 = [(1 # 1)%Q; (2 # 1)%Q]",
+                  "bd-neg1": "Z.leb 0 (-1)%Z = false",
+                  "irs-403": "is_retry_status 403 = true",
+                  "irs-429": "is_retry_status 429 = true",
+                  "irs-500": "is_retry_status 500 = true",
+                  "irs-502": "is_retry_status 502 = true",
+                  "irs-503": "is_retry_status 503 = true",
+                  "irs-504": "is_retry_status 504 = true",
+                  "irs-599": "is_retry_status 599 = true",
+                  "irs-200": "is_retry_status 200 = false",
+                  "irs-201": "is_retry_status 201 = false",
+                  "irs-301": "is_retry_status 301 = false",
+                  "irs-400": "is_retry_status 400 = false",
+                  "irs-401": "is_retry_status 401 = false",
+                  "irs-404": "is_retry_status 404 = false",
+                  "irs-409": "is_retry_status 409 = false",
+                  "irs-422": "is_retry_status 422 = false",
+                  "irs-499": "is_retry_status 499 = false",
+                  "irs-600": "is_retry_status 600 = false",
+                  "pra-60": 'parse_retry_after (Some "60") = Some (60 # 1)%Q',
+                  "pra-pad15": 'parse_retry_after (Some " 15 ") = None',
+                  "pra-0": 'parse_retry_after (Some "0") = Some (0 # 1)%Q',
+                  "pra-none": "parse_retry_after None = None",
+                  "pra-empty": 'parse_retry_after (Some "") = None',
+                  "pra-negative": 'parse_retry_after (Some "-5") = None',
+                  "pra-nonnumeric": 'parse_retry_after (Some "abc") = None',
+                  "pra-httpdate": 'parse_retry_after '
+                                  '(Some "Wed, 21 Oct 2026 07:28:00 GMT") = None',
+                  "wl-nan": 'parse_retry_after (Some "nan") = None',
+                  "wl-inf": 'parse_retry_after (Some "inf") = None',
+                  "wl-negzero": 'parse_retry_after (Some "-0") = None',
+              }
+
+              # Registered cross-domain rows: no Z/Q-domain term exists, so the
+              # row carries the registered face with the registration documented
+              # per row here and in the backoff_model.v boundary notes.  The
+              # kernel battery (proofs 0/1/2/3) certifies the model side; the
+              # bridge compares faces on the contract level.
+              REG_NOTES = {
+                  "bd-str3": 'Python backoff_delays("3") raises ValueError '
+                             '(tools/_http_backoff.py:62-65); the nat-domain '
+                             'model admits no string input face',
+                  "bd-float15": 'Python backoff_delays(1.5) raises ValueError; '
+                                'the nat-domain model admits no float input face',
+                  "bd-none": 'Python backoff_delays(None) raises ValueError; the '
+                             'nat-domain model admits no None face',
+                  "bd-true": 'Python backoff_delays(True) raises ValueError '
+                             '(bool excluded); the nat-domain model admits no '
+                             'bool face',
+                  "irs-none": 'type-level non-face: Python is_retry_status(None) '
+                              'judges False; the Z-domain model admits no None '
+                              'face (backoff_model.v boundary notes)',
+                  "irs-str503": 'type-level non-face: Python '
+                                'is_retry_status("503") judges False; the '
+                                'Z-domain model admits no string face '
+                                '(backoff_model.v boundary notes)',
+              }
+              FACE_GRAMMAR = r"\A[A-Za-z0-9_;/%=]*\Z"
+              EXTRA_REQUIRES = []
+          elif lane == "route_score":
+              CHK_TERMS = {
+                  "rs-grid-mismatch-g1-high":
+                      "arb_route_of MISMATCH G1 HIGH = Escalate",
+                  "rs-grid-mismatch-g1-med":
+                      "arb_route_of MISMATCH G1 MED = Escalate",
+                  "rs-grid-mismatch-g1-low":
+                      "arb_route_of MISMATCH G1 LOW = Escalate",
+                  "rs-grid-mismatch-g2-high":
+                      "arb_route_of MISMATCH G2 HIGH = Escalate",
+                  "rs-grid-mismatch-g2-med":
+                      "arb_route_of MISMATCH G2 MED = Escalate",
+                  "rs-grid-mismatch-g2-low":
+                      "arb_route_of MISMATCH G2 LOW = Escalate",
+                  "rs-grid-mismatch-g3-high":
+                      "arb_route_of MISMATCH G3 HIGH = Escalate",
+                  "rs-grid-mismatch-g3-med":
+                      "arb_route_of MISMATCH G3 MED = Escalate",
+                  "rs-grid-mismatch-g3-low":
+                      "arb_route_of MISMATCH G3 LOW = Escalate",
+                  "rs-grid-insufficient-g1-high":
+                      "arb_route_of INSUFFICIENT G1 HIGH = Full_audit",
+                  "rs-grid-insufficient-g1-med":
+                      "arb_route_of INSUFFICIENT G1 MED = Full_audit",
+                  "rs-grid-insufficient-g1-low":
+                      "arb_route_of INSUFFICIENT G1 LOW = Full_audit",
+                  "rs-grid-insufficient-g2-high":
+                      "arb_route_of INSUFFICIENT G2 HIGH = Full_audit",
+                  "rs-grid-insufficient-g2-med":
+                      "arb_route_of INSUFFICIENT G2 MED = Full_audit",
+                  "rs-grid-insufficient-g2-low":
+                      "arb_route_of INSUFFICIENT G2 LOW = Full_audit",
+                  "rs-grid-insufficient-g3-high":
+                      "arb_route_of INSUFFICIENT G3 HIGH = Full_audit",
+                  "rs-grid-insufficient-g3-med":
+                      "arb_route_of INSUFFICIENT G3 MED = Full_audit",
+                  "rs-grid-insufficient-g3-low":
+                      "arb_route_of INSUFFICIENT G3 LOW = Full_audit",
+                  "rs-grid-match-g1-high":
+                      "arb_route_of MATCH G1 HIGH = Release",
+                  "rs-grid-match-g1-med":
+                      "arb_route_of MATCH G1 MED = Spot_check",
+                  "rs-grid-match-g1-low":
+                      "arb_route_of MATCH G1 LOW = Spot_check",
+                  "rs-grid-match-g2-high":
+                      "arb_route_of MATCH G2 HIGH = Spot_check",
+                  "rs-grid-match-g2-med":
+                      "arb_route_of MATCH G2 MED = Spot_check",
+                  "rs-grid-match-g2-low":
+                      "arb_route_of MATCH G2 LOW = Spot_check",
+                  "rs-grid-match-g3-high":
+                      "arb_route_of MATCH G3 HIGH = Full_audit",
+                  "rs-grid-match-g3-med":
+                      "arb_route_of MATCH G3 MED = Full_audit",
+                  "rs-grid-match-g3-low":
+                      "arb_route_of MATCH G3 LOW = Full_audit",
+                  "rs-env-stamped":
+                      'routed_route (route_row (mk_row MISMATCH G1 HIGH '
+                      '(mk_env (Some "cw-16") (Some "7") '
+                      '(Some "3f8a1a66222497959dbe5f2075c3c341") '
+                      '(Some "packs/step7.pack.json")))) = Escalate',
+                  "rs-env-bare":
+                      "routed_route (route_row (mk_row MISMATCH G1 HIGH "
+                      "empty_env)) = Escalate",
+                  "rs-env-restamp":
+                      'governing_pair (arbitrate (restamped (mk_env (Some "x") '
+                      'None None None) arb_batch_ar)) = Some (2%nat, Escalate)',
+                  "rs-scrutiny-mixed":
+                      "governing_pair (arbitrate arb_batch_ar) "
+                      "= Some (2%nat, Escalate)",
+                  "rs-scrutiny-climb":
+                      "governing_pair (arbitrate [route_row (mk_row MATCH G1 "
+                      "HIGH empty_env); route_row (mk_row MATCH G3 HIGH "
+                      "empty_env)]) = Some (1%nat, Full_audit)",
+                  "rs-scrutiny-tie":
+                      "governing_pair (arbitrate [arb_row_esc_a; "
+                      "arb_row_esc_b]) = Some (0%nat, Escalate)",
+                  "rs-scrutiny-empty":
+                      "arbitrate [] = None",
+                  "rs-seatfailed":
+                      "route_decide4 SV_SEAT_FAILED G1 HIGH = Full_audit",
+              }
+              # Every route_score vector carries a kernel-checked chk row:
+              # no cross-domain registration exists on this lane (the
+              # SEAT-FAILED floor is kernel-pinned Full_audit by
+              # route_decide4; the judged/seat-failed gap is modeled
+              # honestly on the to_route_verdict None arm).
+              REG_NOTES = {}
+              FACE_GRAMMAR = r"\A[A-Za-z0-9_;/%=-]*\Z"
+              EXTRA_REQUIRES = [
+                  "Require Import route_prelude.",
+                  "Require Import route_score_prelude.",
+                  "Require Import route_score_seat_failed.",
+              ]
+          else:
+              fail("unknown lane for the capture driver: %s" % lane)
 
           rows, chk_count, note_count = [], 0, 0
           emitted_lines = []
@@ -433,7 +555,7 @@ jobs:
               else:
                   face = db.EXPECTED_FACE_BY_ID[vector_id]
               if not re.match(r"\A[A-Za-z0-9_-]+\Z", vector_id) \
-                      or not re.match(r"\A[A-Za-z0-9_;/%=]*\Z", face):
+                      or not re.match(FACE_GRAMMAR, face):
                   fail("unsafe grammar in %s -> %r" % (vector_id, face))
               safe = vector_id.replace("-", "_")
               chk = CHK_TERMS.get(vector_id)
@@ -472,8 +594,8 @@ jobs:
               "driver.",
               "   CI-generated by coq-verify.yml from the frozen registry "
               "of",
-              "   verified/backoff/diff_bridge.py (not a tracked repo "
-              "file).",
+              "   verified/%s/diff_bridge.py (not a tracked repo "
+              "file)." % lane,
               "",
               "   For every vector the kernel first re-proves the emitted "
               "face",
@@ -494,6 +616,7 @@ jobs:
               "===== *)",
               "From Stdlib Require Import ZArith QArith Ascii String List.",
               "Import ListNotations.",
+          ] + EXTRA_REQUIRES + [
               "Require Import %s." % model_module,
               "",
           ]
@@ -551,8 +674,9 @@ jobs:
             rm -f /tmp/vdr_out_$$.txt /tmp/vdr_err_$$.txt
             VFACES=$(grep -cv "^#" "$CAPTURE" || true)
             echo "VECDRIVER-CAPTURE: vector rows=$VFACES"
-            if [ "$VFACES" -ne 39 ]; then
-              echo "EXTRACT-RED: capture carries $VFACES vector rows, expected 39 (registry drift) - fail loud"
+            EXPECTED=${{ matrix.bridge_vfaces_expect }}
+            if [ "$VFACES" -ne "$EXPECTED" ]; then
+              echo "EXTRACT-RED: capture carries $VFACES vector rows, expected $EXPECTED (registry drift) - fail loud"
               exit 1
             fi
             echo "EXTRACT-CAPTURE: coq_compute_output.txt lines=$(wc -l < "$CAPTURE")"

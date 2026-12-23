@@ -239,7 +239,9 @@ t_dual_scan \
  t_prm_faces_regression \
  t_exp_list_antiloop \
  t_exp_list_batch_filter \
- t_repair_pin"
+ t_repair_pin \
+ t_rubric_c4_selftest \
+ t_route_score_diff_bridge_selftest"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1432,6 +1434,49 @@ t_r4_conjunction_live() {
   rc=$?
   [ "$rc" -eq 1 ] || { echo "dirty fixture should read RED exit 1, got $rc"; printf '%s\n' "$out"; return 1; }
   printf '%s' "$out" | grep -q 'VERDICT: RED' || { echo "dirty fixture output is missing the VERDICT: RED line"; printf '%s\n' "$out"; return 1; }
+}
+
+t_rubric_c4_selftest() {
+  # 20261223 RW-UPG5-20261223 wave hookup (N-4b): the rubric C4 machine check
+  # (verify/rubric_c4_machine_check.py) joins the gate as a resident suite
+  # case in standalone form.  This row is the GAP-[RWUPG4]-[26] cure by that
+  # gap's own promotion path (the UPg4 riding stanza inside
+  # t_r4_conjunction_selftest becomes its own roster row, restoring
+  # one-face-per-case failure attribution).  The frozen 29-vector selftest
+  # covers criteria 1-5 green/red/no-data paths, typed refusals, the sec.S.2
+  # ban, and the prm_pack face-guard crosscheck; a DRAFT name misused as a
+  # pack rubric_ver stays RED on the checker face (promotion_gate
+  # redname=DRAFT_MARKER, exit 1).  The live-ledger judgment stays out of
+  # the suite by the item's own Direction: while the rubric is DRAFT and
+  # calibration is pending the honest live reading is RED/NOT-GREEN, so a
+  # permanent-green live assertion is impossible by design.  Zero network,
+  # zero compile, temp-only writes (the checker's own temp discipline).
+  "$PY" -I -B "$REPO/verify/rubric_c4_machine_check.py" --selftest
+}
+
+t_route_score_diff_bridge_selftest() {
+  # 20261223 RW-UPG5-20261223 wave hookup (N-6): the KEEP7 route_score
+  # differential bridge (verified/route_score/diff_bridge.py) joins the
+  # gate as a resident suite case, curing GAP-[RWUPG3]-[1] (the
+  # coq-verify route_score lane's REGISTERED-ABSENT differential leg).
+  # The frozen 35-vector selftest covers the item's three required
+  # classes in named form: agreement (golden positive control 35/35
+  # plus the GRID27 transcription, distribution and severity-ladder
+  # pins against tools/prm_route.py frozen tables), disagreement (a
+  # corrupted capture line is bitten as exactly one face_divergent RED
+  # row - red is data, never downgraded), and implementation-absent (a
+  # missing capture file yields the honest single-line JSON verdict
+  # with reason coq_file_absent on every row, never a guessed green).
+  # Constraints bridged: the route envelope (the route_of decision path
+  # never reads the caller-carried REF_FIELDS, single form and batch
+  # restamp alike) and highest_scrutiny (the batch severity ceiling
+  # fold agreeing with the kernel arbitrate faces of
+  # verified/route/route_arb_theorems.v section 7 and the SEAT-FAILED
+  # floor of verified/route_score/route_score_seat_failed.v).  Zero
+  # float, zero wall clock, zero network, zero compile, temp-only
+  # writes (the bridge imports the tool and reads the capture file by
+  # explicit path; the kernel capture itself is the coq-verify CI leg).
+  "$PY" -I -B "$REPO/verified/route_score/diff_bridge.py" --selftest
 }
 
 t_net_diag_selftest() {
