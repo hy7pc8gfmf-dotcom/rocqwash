@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-20T18:38:42Z",
+  "generated_at_utc": "2026-12-22T18:08:40Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
   "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
   "git_head_recorded": "01290de4f4c2be0da4a8b6859b5118126e4e919e",
-  "py_files_censused": 103,
+  "py_files_censused": 105,
   "non_py_files_present": [
    "__pycache__",
    "_abl1_4b_compile.py.zh.md",
@@ -37,7 +37,9 @@
    "syntax_errors": 0
   },
   "rescan_generation": {
-   "added_this_generation": [],
+   "added_this_generation": [
+    "shell_gate.py"
+   ],
    "generator": "tools/census_rescan.py v1",
    "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules",
    "history": [
@@ -58,6 +60,13 @@
       "skill_query.py",
       "statement_coq_gate.py",
       "verify_prm_install.py"
+     ],
+     "generator": "tools/census_rescan.py v1",
+     "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
+    },
+    {
+     "added_this_generation": [
+      "rsi_state.py"
      ],
      "generator": "tools/census_rescan.py v1",
      "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
@@ -13604,6 +13613,109 @@
    "selftest_token_face": true
   },
   {
+   "name": "rsi_state.py",
+   "bytes": 18951,
+   "sha256": "d3998b21947623a907d21a2b06d06eb1b34c3cc818d8c4fc32187d3d35093c7a",
+   "lines": 441,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 44,
+    "head": "rsi_state.py - read-only RSI domain state face (rsi-state/1).\n\nPurpose.  One read-only pass over the RSI domain that answers \"what does\n  the SETCI-RSI subsystem look like right now\" as machine-readable JSON:\n  the eight-anchor verdict re-measured live against the post-adjudication\n  single tree (RSI-SetCI/, the same resolve-root semantics as\n  tests/t_rsi_anchors.py), the RSI ledger row count and last row\n  timestamp, the error-registry class roster (E-ids), the prescription\n  count, and the RSI-domain row counts in the PRM calibration ledger.\n  C-1 of the RW-UPG4-20261223 wave (audit RED-RSI"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "read-only RSI domain state face (rsi-state/1)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root to read (default: cwd)"
+      }
+     },
+     {
+      "flags": [
+       "--state"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "print the rsi-state/1 JSON document (the default face when no flag is given)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "default": null,
+       "help": "write the rsi-state/1 document to this caller-owned path (written on red too)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the embedded selftest vectors against temp fixtures"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--json",
+     "--repo",
+     "--selftest",
+     "--state"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "shutil",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": []
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/rsi_state.py [--repo] [--state] [--json] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
+  },
+  {
    "name": "scheduler_lite.py",
    "bytes": 44304,
    "sha256": "e0abea8a27718cb17a1c3e2d9469aec7ed531e5d027ee57cf4266faef03e419b",
@@ -14086,6 +14198,68 @@
    },
    "selftest_flag": true,
    "selftest_token_face": true
+  },
+  {
+   "name": "shell_gate.py",
+   "bytes": 6488,
+   "sha256": "b1196cd9d2a95fc25f425dba87e0aafd6a9d92d79dae98e41d2f989fd8c7e82e",
+   "lines": 143,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 28,
+    "head": "shell_gate.py: shared shell-metacharacter gate for red-path executors.\n\nPurpose.  One canonical shell-metacharacter set plus the two command-\n  construction guards (shell_unsafe refusal + cmd_path separator\n  canonicalization), extracted from tools/red_dispatch.py so every\n  red-path executor shares one gate face (RT-TOOLS-001; the audit's\n  asymmetry proof: red_dispatch gated its route parameters while\n  cw_sentinel fire_on_red substituted event values into shell=True\n  unchecked - same executor shape, half the gate). Consumers load\n  this module with the sibling-first pattern (ai_flavor_appl"
+   },
+   "argparse": {
+    "imported": false,
+    "parser_descriptions": [],
+    "add_argument": [],
+    "positionals": [],
+    "optionals": [],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "os",
+     "sys"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": false,
+    "zero_network": true,
+    "git_subprocess_network_face": {
+     "present": false,
+     "tokens": []
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "windows_guard",
+      "count": 4,
+      "samples": [
+       "",
+       "windows"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": false,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "Interface.  Import face: SHELL_UNSAFE (the frozen metacharacter",
+    "basis": "docstring-interface"
+   }
   },
   {
    "name": "skill_mirror_sync.py",

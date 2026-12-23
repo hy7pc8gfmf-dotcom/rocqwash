@@ -21,7 +21,7 @@ Dependencies.  Python 3 standard library only (os, subprocess, sys); runs
   tools/red_dispatch.py as a subprocess; zero network, zero compilation,
   zero repository writes (the selftest stages are mkdtemp, self-cleaning).
 
-Evidence.  The router's --selftest frozen twelve-vector group attests the
+Evidence.  The router's --selftest frozen thirteen-vector group attests the
   routing behavior on a fake temporary repository root (vector roster in
   the extended contract comment below); this shell re-asserts the marker
   and usage faces every suite run (wired in November 12, 2026).
@@ -38,7 +38,10 @@ Exit-codes.  0 = all three checks pass; 1 = at least one check failing
 # 4 de-duplication state; 5 cooldown; 6 report-only default executes
 # nothing; 7 JSONL stdin multi-event; 8 fail-loud face; 9 a failing child
 # rc is recorded without changing the exit code; 10 family-A fix list +
-# family-C scheduled command; 11 determinism; 12 single-object fallback.
+# family-C scheduled command; 11 determinism; 12 single-object fallback;
+# 13 shared shell gate (RT-TOOLS-001: the gate face lives in
+# tools/shell_gate.py; the v13 checks pin the identity, the audit
+# reproduction refusal, and the cmd_path canonical face).
 
 import os
 import subprocess

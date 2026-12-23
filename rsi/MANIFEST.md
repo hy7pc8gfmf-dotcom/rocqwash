@@ -2,7 +2,7 @@
 
 | file | md5 |
 |---|---|
-| README.md | b26e7266f4377213079d1e3b4196d951 |
+| README.md | 8a93c6bde5a567fc3bc600a5b10d37d2 |
 | handoff-package/MANIFEST.md | 7c1e858fee1f02d38ec43111a9b08dbe |
 | handoff-package/QUICKSTART-CI推送席.md | a05428f51874bf4755a837852a6d8279 |
 | handoff-package/README-HANDOFF.md | f2af0c0a420d15abfd86a3c01b53816a |

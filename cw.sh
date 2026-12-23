@@ -253,6 +253,8 @@
 #                 cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest
 #   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
 #                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
+#   rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/ (same resolve-root semantics as tests/t_rsi_anchors.py), the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data (an md5 mismatch or an absent face is reported, never guessed into green) -> tools/rsi_state.py
+#                 cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
 #   help        this help (help <tool> = the tool's one-line usage hint)
 #
 # Routing contract:
@@ -523,6 +525,8 @@ Tools:
                 cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest
   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
+  rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/, the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data -> tools/rsi_state.py
+                cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
 
   help        this help (help <tool> = the tool's one-line usage hint)
 
@@ -643,6 +647,7 @@ hint_for() {  # $1=tool
     solve-check) echo "cw.sh solve-check --report PATH [--repo DIR] [--emit-card DIR] [--json OUT] [--pr-net] | --selftest   # SOLVE entry-gate checker and draft-card minter (five checks C1 completeness / C2 command word-faces / C3 roster face names / C4 physical evidence / C5 fuzzy duplicate; --emit-card drafts the promote-inbox skeleton; network leg gated --pr-net + ROCQWASH_MCP_ALLOW_NET default deny) -> tools/solve_check.py" ;;
     change-card-gen) echo "cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest   # CHANGE card generator and VERSIONS.json refresher (anchor-to-HEAD range plus roster/census deltas, one bilingual card with BREAKING markers; measured fields only, unmeasurable input exit 9; three frozen selftest vectors; zero network) -> tools/change_card_gen.py" ;;
     repo-sync-apply) echo "cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest   # repository alignment executor (check the net-gated offset+delta measurement, apply the elicitation-gated fast-forward pull with credential gate and rollback, verify the post-restart selftest+count_guard re-check; network faces gated ROCWASH_MCP_ALLOW_NET default deny) -> tools/repo_sync_apply.py" ;;
+    rsi-state)   echo "cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest   # read-only RSI domain state face (rsi-state/1: eight-anchor md5 verdict over the RSI-SetCI single tree, ledger rows + last ts, registry E-id roster, prescription count, PRM RSI-domain rows; red is data; zero network) -> tools/rsi_state.py" ;;
     *) return 1 ;;
   esac
 }
@@ -786,6 +791,7 @@ case "${1:-}" in
   solve-check) shift; run_tool solve-check "tools/solve_check.py" "$@" ;;
   change-card-gen) shift; run_tool change-card-gen "tools/change_card_gen.py" "$@" ;;
   repo-sync-apply) shift; run_tool repo-sync-apply "tools/repo_sync_apply.py" "$@" ;;
+  rsi-state)   shift; run_tool rsi-state "tools/rsi_state.py" "$@" ;;
   help|-h|--help)
     if [ "$#" -ge 2 ]; then
       if hint_for "$2"; then

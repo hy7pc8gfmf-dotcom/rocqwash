@@ -3,14 +3,18 @@ name: RSI anchors gate
 # U-2① (proposal 20261220): the SETCI-RSI wave init gate wired as an
 # independent workflow (ci.yml stays the suite face; this one owns the
 # anchors only). tests/t_rsi_anchors.py re-measures the md5 of every
-# pinned anchor under rsi/system/ against the frozen pins in
-# rsi/system/anchors.json (schema setci-rsi-anchors/1, exactly eight
-# anchors) and fails loudly on any mismatch - zero network, zero writes,
-# zero compilation. K4 external-anchor law: anchor drift is a redline
-# stop; re-pinning goes through a dated amendment only, never in place.
-# Triggers: push to main (the rsi/ face is main-resident) and manual
+# pinned anchor under RSI-SetCI/ against the frozen pins in
+# RSI-SetCI/system-core/anchors.json (schema setci-rsi-anchors/1, exactly
+# eight anchors) and fails loudly on any mismatch - zero network, zero
+# writes, zero compilation. K4 external-anchor law: anchor drift is a
+# redline stop; re-pinning goes through a dated amendment only, never in
+# place. 2026-12-23 (RW-UPG4-20261223, the C-2 single-tree adjudication):
+# the gate measures the RSI-SetCI/ root only - the living in-repo canon
+# behind the 2026-12-23 dated amendment; the frozen E12-era snapshots in
+# the old tree are pointed, not measured.
+# Triggers: push to main (the RSI-SetCI face is main-resident) and manual
 # workflow_dispatch, so a clean HEAD can be gated on demand. When the
-# rsi/ face is absent on the checked-out ref the gate is a no-op green
+# RSI-SetCI face is absent on the checked-out ref the gate is a no-op green
 # with a notice - an absent face is reported, not guessed into a red.
 # Evidence: every run that has the face uploads a structured verdict
 # artifact (rsi-anchors-verdict/1) plus the raw re-measure log, so an
@@ -26,9 +30,12 @@ defaults:
   run:
     shell: bash
 
+permissions:
+  contents: read
+
 jobs:
   anchors:
-    name: Eight-anchor md5 re-measure (rsi/system/)
+    name: Eight-anchor md5 re-measure (RSI-SetCI/system-core/)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,14 +44,14 @@ jobs:
         # files; the default shallow checkout carries everything the
         # byte-level md5 face reads
 
-      - name: Presence gate (the face runs only where rsi/ is on the ref)
+      - name: Presence gate (the face runs only where RSI-SetCI/ is on the ref)
         id: presence
         run: |
-          if [ -f rsi/system/anchors.json ]; then
+          if [ -f RSI-SetCI/system-core/anchors.json ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::rsi/system/anchors.json absent on this ref - the eight-anchor gate is a no-op here"
+            echo "::notice::RSI-SetCI/system-core/anchors.json absent on this ref - the eight-anchor gate is a no-op here"
           fi
 
       - name: Re-measure the eight anchors (the face rc is the only verdict)
@@ -98,7 +105,7 @@ jobs:
 
       - name: Upload verdict artifact
         if: always() && steps.presence.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rsi-anchors-verdict
           path: |
@@ -110,7 +117,7 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.presence.outputs.present }}" != "true" ]; then
-            echo "RSI-ANCHORS-GATE-SKIP (rsi/system/anchors.json absent on this ref; nothing under guard here)"
+            echo "RSI-ANCHORS-GATE-SKIP (RSI-SetCI/system-core/anchors.json absent on this ref; nothing under guard here)"
           elif [ "${{ steps.retest.outcome }}" = "success" ]; then
             echo "RSI-ANCHORS-GATE-GREEN (8/8 anchor md5s re-measured and matched; verdict artifact uploaded)"
           else

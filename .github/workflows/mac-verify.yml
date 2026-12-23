@@ -31,6 +31,9 @@ defaults:
   run:
     shell: bash
 
+permissions:
+  contents: read
+
 jobs:
   macsuite:
     name: Self-test suite (macOS advisory)

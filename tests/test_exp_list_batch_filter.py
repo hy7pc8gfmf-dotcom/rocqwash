@@ -168,9 +168,12 @@ class BatchFilterTests(unittest.TestCase):
 
     def test_06_wire_face_declares_batch_and_stays_closed(self):
         spec = next(s for s in mcp_server.TOOL_SPECS if s["name"] == "exp_list")
-        self.assertEqual(spec["params"], ("tag", "type", "batch"))
+        self.assertEqual(
+            spec["params"], ("tag", "type", "batch", "store", "id", "actor"))
         properties = spec["schema"]["properties"]
-        self.assertEqual(list(properties), ["tag", "type", "batch"])
+        self.assertEqual(
+            list(properties),
+            ["tag", "type", "batch", "store", "id", "actor"])
         self.assertEqual(properties["batch"]["type"], "string")
         self.assertNotIn("batch", spec["schema"]["required"])
         self.assertIn("batch", spec["description"])

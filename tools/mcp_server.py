@@ -2619,10 +2619,12 @@ TOOL_SPECS = [
             }
         ),
         "description": (
-            "Docs-versus-implementation consistency three-check over a repository: the tool table "
+            "Docs-versus-implementation consistency four-check over a repository: the tool table "
             "(cw.sh four-place mutual inspection plus the tools/ generic-entry reconciliation), the "
-            "count check (suite roster versus README count lines) and the flag check (doc-cited "
-            "flags versus real --help output, capped) (tools/doc_lint.py, schema rocqwash-doclint/1). "
+            "count check (suite roster versus README count lines), the flag check (doc-cited "
+            "flags versus real --help output, capped) and the tests-wiring check (every top-level "
+            "tests/*.py face invoked by tests/run_tests.sh or exemption-registered) "
+            "(tools/doc_lint.py, schema rocqwash-doclint/1). "
             "Required inputs (U2-38, zt118:7): cw.sh at the audited repo root "
             "plus README.md, README-cw.md and tests/run_tests.sh - a missing "
             "input answers the typed exit 9 'missing input' wording, never a "
@@ -5613,6 +5615,10 @@ TOOL_SPECS = [
             ("append", "--append"),
             ("read", "--read"),
             ("state", "--state"),
+            ("stats", "--stats"),
+            ("stale-pending", "--stale-pending"),
+            ("threshold-days", "--threshold-days"),
+            ("now", "--now"),
             ("domain", "--domain"),
             ("ledger", "--ledger"),
             ("selftest", "--selftest"),
@@ -5622,6 +5628,10 @@ TOOL_SPECS = [
                 "append": {"type": "string", "description": "caller-written round record json to append: exactly the eight fields round, rubric_ver, domain, pilot_n (non-negative integer), metrics (json object, finite numbers only), verdict (admitted|not-admitted|pending), actor, batch - any deviation exits 9 before any write; CLI flag --append"},
                 "read": {"type": "boolean", "description": "read ledger rows back, one compact json per line (combine with --domain to filter; zero matches are data, never an error); bare CLI flag --read"},
                 "state": {"type": "boolean", "description": "report {domain, admission_state, last_round} for one domain, where admission_state is the verdict of the last matching row in file order (requires --domain); bare CLI flag --state"},
+                "stats": {"type": "boolean", "description": "fold the ledger into one aggregate line {domains, rows, total_domains} over the per-domain admission states (an optional --domain narrows; zero match exits 9); bare CLI flag --stats"},
+                "stale-pending": {"type": "boolean", "description": "queue-governance query (U2-4): one machine-readable line listing the domains whose current admission_state is still pending at or past --threshold-days whole days (read-only; rc 0 even when stale domains exist - the query reports, the caller's gate decides); bare CLI flag --stale-pending"},
+                "threshold-days": {"type": "integer", "minimum": 0, "description": "stale-pending age threshold in whole days (default 14, this face's registered default; age exactly at the threshold is stale); CLI flag --threshold-days"},
+                "now": {"type": "string", "description": "stale-pending reference time pin, YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ (UTC); default wall-clock with no clock value embedded in the payload, and a pinned --now makes every recomputation byte-identical; CLI flag --now"},
                 "domain": {"type": "string", "description": "exact domain filter for --read, required with --state; CLI flag --domain"},
                 "ledger": {"type": "string", "description": "ledger path override (default: the in-repo docs/prm-calibration-ledger.jsonl under the repository root); a read or state on an absent ledger exits 9 loud, an append creates missing parent directories; CLI flag --ledger"},
                 "selftest": {"type": "boolean", "description": "run the temporary-fixture vector group in-process and exit (takes no other flag); bare CLI flag --selftest"},
@@ -5643,16 +5653,25 @@ TOOL_SPECS = [
             "{domain, admission_state, last_round}; recording order is "
             "the time axis, so a same-round re-verdict resolves to the "
             "later recording and an unrecorded domain exits 9 (an "
-            "unrecorded state is never invented).  The whole ledger is "
-            "parsed before any write, so a damaged line exits 9 with "
-            "nothing appended (fail loud, never a partial append; "
-            "existing lines are never rewritten).  rc 0 appended / "
-            "duplicate-skip / read or state answered; rc 1 selftest red; "
-            "rc 2 usage; rc 9 missing or corrupt input.  --selftest runs "
-            "the temporary-fixture vector group offline in-process "
+            "unrecorded state is never invented).  --stats folds the "
+            "whole ledger into one aggregate line over the per-domain "
+            "admission states.  --stale-pending is the queue-governance "
+            "query face (U2-4): one machine-readable line listing the "
+            "domains whose current admission_state is still pending at "
+            "or past --threshold-days whole days, age-dated against "
+            "--now (a pinned --now makes every recomputation "
+            "byte-identical; selftest vectors V22-V26).  The whole "
+            "ledger is parsed before any write, so a damaged line exits "
+            "9 with nothing appended (fail loud, never a partial "
+            "append; existing lines are never rewritten).  rc 0 "
+            "appended / duplicate-skip / read, state, stats or "
+            "stale-pending answered; rc 1 selftest red; rc 2 usage; "
+            "rc 9 missing or corrupt input.  --selftest runs the "
+            "temporary-fixture vector group offline in-process "
             "(append, rerun idempotence, fingerprint-axis skip, read "
-            "filter, state face, corrupt and invalid inputs, append-only "
-            "prefix, absent ledger, usage)."
+            "filter, state face, stats faces, stale-pending vectors "
+            "V22-V26, corrupt and invalid inputs, append-only prefix, "
+            "absent ledger, usage)."
         ),
     },
     # ---- the skill_query registration increment (one read-only face over

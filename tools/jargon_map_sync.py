@@ -489,8 +489,17 @@ def repo_join(repo_root, rel):
 
 
 def posix_rel(repo_root, abs_path):
-    """Repository-relative forward-slash form of an absolute path."""
-    rel = os.path.relpath(os.path.abspath(abs_path), repo_root)
+    """Repository-relative forward-slash form of an absolute path.
+    Cross-drive shapes (a temp seed on C: against a checkout on D: - the
+    hosted Windows runner layout) have no relative form: os.path.relpath
+    raises ValueError there, so fall back to the forward-slash absolute
+    path (the same guard _suite_label already carries)."""
+    ap = os.path.abspath(abs_path)
+    rp = os.path.abspath(repo_root)
+    try:
+        rel = os.path.relpath(ap, rp)
+    except ValueError:
+        return ap.replace(os.sep, "/")
     return rel.replace(os.sep, "/")
 
 
@@ -1717,6 +1726,16 @@ def subprocess_run(cmd):
 
 
 def main(argv=None):
+    # portability: this tool's stdout carries CJK term characters; on a
+    # console defaulted to a legacy codec (a hosted Windows runner's
+    # cp1252) print() would raise UnicodeEncodeError mid-plan.  Reconfigure
+    # to UTF-8 at entry so the output contract holds on any host.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (OSError, ValueError):
+                pass
     ap = argparse.ArgumentParser(prog=TOOL)
     ap.add_argument("--md", metavar="P", default=DEFAULT_MD_PATH,
                     help="source md mapping table (detector map)")

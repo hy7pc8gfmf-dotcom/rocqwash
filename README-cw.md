@@ -1,4 +1,4 @@
-# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 106 routes over 106 tools)
+# cw.sh — unified entry quick reference (rocqos (rocqwash), the Rocq operations suite · 107 routes over 108 tools)
 
 > **Language versions:** this file is the English-first version of the quick
 > reference. The original Chinese full text is preserved verbatim in
@@ -23,8 +23,8 @@ Exit-codes.  0 pass; 2 unknown tool or passthrough usage error; 9 target script
 ## Overview
 
 `cw.sh` is the **one-command entry** for the rocqwash suite: it dispatches
-**106 routes onto 104 target scripts** — the same roster-derived count the
-title carries (106 = 104 target scripts + 2 alias routes; derivation in
+**107 routes onto 105 target scripts** — the same roster-derived count the
+title carries (107 = 105 target scripts + 2 alias routes; derivation in
 Design contract below). Two alias pairs share one
 target script each (`triage`/`ci-triage` → `tools/ci_triage.py`;
 `baseline-diff`/`baseline-diff-facade` → `tools/baseline_diff.py`), and
@@ -205,6 +205,7 @@ pin-repair executes).
 | `learning-feedback` | `tools/learning_feedback.py` | Scheduling feedback face over the three standing ledgers (auto vs human-approved round split, approval rate, per-class breakdown, four-state repair outcome tally; missing or corrupt inputs land in the errors field, never guessed) | `bash cw.sh learning-feedback --selftest` |
 | `b-gate` | `tools/b_gate_audit.py` | B-level generalization threshold audit over the round records (3 instances, each grounded in at least 1 executed round; per-class readiness verdict and an explicit gap list; counts measured from the records, never inflated) | `bash cw.sh b-gate --selftest` |
 | `tree-audit` | `tools/tree_audit.py` | Read-only tree health audit over `.lean`/`.v` source trees (one JSON census: totals, declarations, the unsound-feature sweep, comment faces, per-directory and largest-file tables; zero subprocess, zero network, zero tree writes) | `bash cw.sh tree-audit --root <value> --json <value>` |
+| `rsi-state` | `tools/rsi_state.py` | Read-only RSI domain state face (`rsi-state/1`: the eight-anchor md5 verdict re-measured live against the RSI-SetCI single tree, the RSI ledger row count + last row timestamp, the error-registry E-id roster, the prescription count, and the RSI-domain rows in the PRM calibration ledger; red is data) | `bash cw.sh rsi-state --repo . --state` |
 
 Recursive-era verification and documentation faces (hosted outside the
 routing table): the meta-verification layer
@@ -445,7 +446,7 @@ prints a one-line usage hint per tool. It complements the existing
 `cli/rocqwash` router, which covers the pre-v29 modules — the v29-v32 tools
 live in directories with several generic entries each, where the module
 auto-router's ambiguity guard declines to guess, so this entry routes them by
-explicit tool name. The title count (106 routes over 106 tools) is a derived
+explicit tool name. The title count (107 routes over 108 tools) is a derived
 face: the tool registry is the `cw.sh` case routes joined with the `tools/`
 entry points whose name does not start with `_` (the same registry doc-lint
 check 1 reconciles), and the doc-count guard (`tools/repair_scope.py`,

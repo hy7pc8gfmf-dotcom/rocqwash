@@ -291,6 +291,19 @@ import time
 import urllib.error
 import urllib.request
 
+# shared shell gate (RT-TOOLS-001; tools/shell_gate.py): the on-red faces
+# substitute operator/event-supplied values into shell=True commands, so the
+# three construction points (--on-red-arg values, {emit_dir}, the fire_on_red
+# dynamic {family}/{run}/{repo} values) pass the same metacharacter gate the
+# red_dispatch route parameters already enforce (the audit's asymmetry proof:
+# same executor shape, half the gate). Sibling import, NO silent local mirror
+# fallback: a missing shell_gate.py is a loud import failure (the recorded
+# decision - the gate must not fork into drifting copies).
+_SENTINEL_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SENTINEL_DIR not in sys.path:
+    sys.path.insert(0, _SENTINEL_DIR)
+import shell_gate
+
 PROG = "cw_sentinel"
 SCHEMA = "rocqwash-sentinel/1"
 EVENT_SCHEMA = "rocqwash-sentinel-event/1"
@@ -390,6 +403,13 @@ PRESET_REQUIRED_ARGS = {"unclog": ("src",),
 # required-argument guard exempts this family (the event supplies the
 # value; there is nothing to look up at expansion time).
 PRESET_DYNAMIC_KEYS = ("family", "run", "repo")
+# path-shaped parameter keys (command-construction path face; RT-TOOLS-001):
+# their values carry filesystem paths, so the native separator is
+# canonicalized by shell_gate.cmd_path before the shell-metacharacter gate
+# (on Windows a raw backslash is a metacharacter under the gate; on POSIX a
+# literal backslash stays refused - fail-loud, no rewrite). Branch names,
+# run ids, and free-text values never pass through cmd_path.
+PRESET_PATH_KEYS = ("src", "repo_path")
 
 # buildlog tokens (classification-spectrum tokens, ci_triage.py:95-108 same
 # source): BUILD-FAIL / EXIT=134 (family-C toolchain breakage) /
@@ -1048,7 +1068,11 @@ def parse_on_red_args(arg_pairs, face, face_label):
     surface over the whole chain; a key declared by any preset in the
     chain is legal; the single-preset union = its own face, same as the
     existing guard). → params dict (substitution in sort_keys order;
-    deterministic)."""
+    deterministic). Every value passes the shared shell-metacharacter gate
+    (shell_gate.shell_unsafe, RT-TOOLS-001): a value carrying a shell
+    metacharacter refuses at parse time with 2, before any command is built;
+    path-shaped keys (PRESET_PATH_KEYS) are canonicalized by
+    shell_gate.cmd_path first so the native separator is not a false refusal."""
     params = {}
     for pair in (arg_pairs or []):
         if "=" not in pair:
@@ -1065,6 +1089,13 @@ def parse_on_red_args(arg_pairs, face, face_label):
                               "(parameter surface %s)"
                               % (k, face_label,
                                  "/".join(face) if face else "empty"), 2)
+        if k in PRESET_PATH_KEYS:
+            v = shell_gate.cmd_path(v)
+        if shell_gate.shell_unsafe(v):
+            raise SentryError("--on-red-arg value for %r contains shell "
+                              "metacharacters (%s); refused at parse time "
+                              "(fail-loud injection gate, tools/shell_gate.py)"
+                              % (k, shell_gate.unsafe_reason(v)), 2)
         params[k] = v
     return params
 
@@ -1092,10 +1123,12 @@ def expand_preset_cmd(name, params, emit_path):
     """Single-preset command expansion (required-argument guard → --emit
     guard → tool file present → placeholder substitution). Static keys
     substitute in sort_keys order; {emit_dir} resolves to the directory of
-    --emit (preset outputs share the disk with the event stream); the
-    dynamic family is left as-is for fire_on_red event substitution
-    (placeholder substitution reuses the existing --on-red path; zero new
-    execution paths). Missing --emit → 2; missing preset tool file → 9."""
+    --emit (preset outputs share the disk with the event stream) and passes
+    the shared shell gate: the native separator is canonicalized by
+    shell_gate.cmd_path and the resolved directory refuses with 2 if it
+    still carries a shell metacharacter (RT-TOOLS-001; the dynamic family
+    is left as-is for fire_on_red event substitution, where its values are
+    gated). Missing --emit → 2; missing preset tool file → 9."""
     check_preset_required(name, params)
     if not emit_path:
         raise SentryError("--on-red-preset requires --emit ({emit_dir} "
@@ -1107,8 +1140,14 @@ def expand_preset_cmd(name, params, emit_path):
     cmd = ON_RED_PRESETS[name]
     for k in sorted(params):
         cmd = cmd.replace("{%s}" % k, params[k])
-    cmd = cmd.replace("{emit_dir}",
-                      os.path.dirname(os.path.abspath(emit_path)))
+    emit_dir = shell_gate.cmd_path(
+        os.path.dirname(os.path.abspath(emit_path)))
+    if shell_gate.shell_unsafe(emit_dir):
+        raise SentryError("--emit directory contains shell metacharacters "
+                          "(%s); preset construction refused (fail-loud "
+                          "injection gate, tools/shell_gate.py)"
+                          % shell_gate.unsafe_reason(emit_dir), 2)
+    cmd = cmd.replace("{emit_dir}", emit_dir)
     return cmd
 
 
@@ -1150,7 +1189,14 @@ def fire_on_red(sentry, ev):
     the --on-red-preset chain expansion table share one entry point and one
     executor): per-template placeholder substitution ({family}/{run}/{repo}
     event-field substitution, missing fields become the empty string) →
-    subprocess shell execution. Execute in order, continue after one
+    subprocess shell execution. Each substitution value passes the shared
+    shell-metacharacter gate first (shell_gate.shell_unsafe, RT-TOOLS-001;
+    the template's own characters stay legitimate - operators quote their
+    own commands - only the event-supplied values are gated): a value
+    carrying a metacharacter refuses the entry loudly before any execution
+    (rc=None + a refused note in the actions entry, same shape as the
+    timeout entry; no partial substitution), the loop continues, and the
+    sentinel's exit code is unchanged. Execute in order, continue after one
     fails: an rc != 0/timeout on one entry is recorded loudly (stdout note +
     actions entry) but does not halt later entries and does not change the
     sentinel's exit code (side actions are outside the verdict surface).
@@ -1160,10 +1206,31 @@ def fire_on_red(sentry, ev):
     entries = []
     for tpl in sentry["on_red"]:
         cmd = str(tpl)
+        values = {}
+        bad = []
         for key in ("family", "run", "repo"):
-            cmd = cmd.replace("{%s}" % key, str(ev.get(key) if ev.get(key)
-                                                is not None else ""))
+            val = str(ev.get(key) if ev.get(key) is not None else "")
+            if shell_gate.shell_unsafe(val):
+                bad.append((key, val))
+            values[key] = val
         entry = {"seq": ev.get("seq"), "kind": ev.get("kind"), "cmd": cmd}
+        if bad:
+            entry["rc"] = None
+            entry["output"] = "refused (shell_gate injection gate; no execution)"
+            entry["refused"] = ("shell metacharacters in event substitution "
+                                "value(s) %s (fail-loud injection gate, "
+                                "tools/shell_gate.py)"
+                                % ", ".join(k for k, _ in bad))
+            sys.stdout.write("on-red note: command refused by the shell-"
+                             "metacharacter gate (%s; side action; does not "
+                             "change the sentinel's exit code)\n"
+                             % ", ".join("%s=%r" % (k, v) for k, v in bad))
+            sentry["actions"].append(entry)
+            entries.append(entry)
+            continue
+        for key in ("family", "run", "repo"):
+            cmd = cmd.replace("{%s}" % key, values[key])
+        entry["cmd"] = cmd
         try:
             p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, timeout=ON_RED_TIMEOUT)
@@ -1614,7 +1681,10 @@ def selftest():
     seen-idempotent with zero events; (2) a new ledger file emits a
     blocking event; (3) buildlog incremental grep (no half-line false
     positives); (4) --on-red placeholder-substitution execution proof
-    (canned command writes a tmp marker file); (5) loop three rounds, JSONL
+    (canned command writes a tmp marker file); (4b) on-red shell-gate
+    refusal vectors (fire-time event-value gate + parse-time argument
+    gate + cmd_path canonicalization, tools/shell_gate.py, RT-TOOLS-001);
+    (5) loop three rounds, JSONL
     sequential; (6) --emit JSONL parses line by line + deterministic
     byte-identical reruns + CLI four exit codes + injector non-coverage 9 +
     missing directory 9; (9) --on-red-preset expansion sugar + trigger
@@ -1827,6 +1897,57 @@ def selftest():
                  "--state-file", state4b, "--sleep-scale", "0"])
         assert p.returncode == 0, p.stdout[-600:]
 
+        # [4b] on-red shell-gate refusal vectors (RT-TOOLS-001;
+        # tools/shell_gate.py): (a) fire time - an event substitution value
+        # carrying a metacharacter refuses the entry before any execution
+        # (the audit reproduction repo="o/r&echo INJECTED" used to execute
+        # the second command); the template's own metacharacters stay
+        # legitimate (the same template executes with clean values right
+        # after); (b) construction time - a preset argument value carrying
+        # a metacharacter refuses with 2 at parse time; (c) the Windows
+        # native separator is canonicalized by cmd_path on path-shaped
+        # keys, not refused (POSIX keeps the literal backslash refused).
+        marker4b = os.path.join(marker_dir, "red4b.marker")
+        cmd4b = ('"%s" -c "import io;io.open(r\'%s\',\'w\','
+                 'encoding=\'utf-8\').write(\'{repo}\')"'
+                 % (sys.executable, marker4b))
+        sentry4b = {"on_red": [cmd4b], "actions": []}
+        entries4b = fire_on_red(sentry4b, {"seq": 4, "kind": "ci-red",
+                                           "family": "A-content-red",
+                                           "run": 178,
+                                           "repo": "o/r&echo INJECTED"})
+        assert len(entries4b) == 1 and entries4b[0].get("rc") is None \
+            and "refused" in entries4b[0], entries4b
+        assert not os.path.exists(marker4b), \
+            "a gate-refused on-red command must not execute"
+        assert len(sentry4b["actions"]) == 1, sentry4b["actions"]
+        entries4c = fire_on_red(sentry4b, {"seq": 5, "kind": "ci-red",
+                                           "family": "A-content-red",
+                                           "run": 179, "repo": "org/repo"})
+        assert entries4c and entries4c[0].get("rc") == 0, entries4c
+        assert os.path.exists(marker4b), \
+            "the same template with clean values must still execute"
+        emit4b = os.path.join(tmp, "events4b.jsonl")
+        try:
+            expand_on_red_preset("triage", ["repo=o/r&echo INJECTED",
+                                            "run=178"], emit4b)
+            assert False, "a metachar-carrying preset value must refuse rc=2"
+        except SentryError as e:
+            assert e.code == 2 and "shell metacharacters" in str(e), \
+                "%r" % (e,)
+        if os.sep != "/":
+            cmd4d = expand_on_red_preset("pushci",
+                                         ["repo_path=D:\\repo\\world",
+                                          "branch=main"], emit4b)
+            assert "--repo-path D:/repo/world" in cmd4d, cmd4d
+        else:
+            try:
+                expand_on_red_preset("pushci", ["repo_path=D:\\repo\\world",
+                                                "branch=main"], emit4b)
+                assert False, "POSIX literal backslash must stay refused"
+            except SentryError as e:
+                assert e.code == 2, e.code
+
         # [5] loop three rounds, JSONL sequential (--max-rounds 3; round 1
         # reports the failure; rounds 2/3 idempotent, zero new)
         state5 = os.path.join(tmp, "state5.json")
@@ -1938,15 +2059,19 @@ def selftest():
         # substitution asserted) + mutual exclusion with --on-red rc=2 +
         # argument errors rc=2
         ev9 = os.path.join(tmp, "events9.jsonl")
+        # {emit_dir} enters the command in the canonical separator face
+        # (shell_gate.cmd_path; RT-TOOLS-001): forward slashes on Windows
         cmd = expand_on_red_preset("unclog", ["src=/abs/fake_src"], ev9)
         assert cmd == ("%s -B %s --src /abs/fake_src --json "
-                       "%s/unclog_{run}.json" % (_DELEGATE_PY, UNCLOG_TOOL,
-                                                 tmp)), cmd
+                       "%s/unclog_{run}.json"
+                       % (_DELEGATE_PY, UNCLOG_TOOL,
+                          tmp.replace(os.sep, "/"))), cmd
         cmd = expand_on_red_preset("pushci", ["repo_path=/r", "branch=main"],
                                    ev9)
         assert cmd == ("%s -B %s --repo-path /r --branch main --json "
                        "%s/pushci_{run}.json --dry-run"
-                       % (_DELEGATE_PY, PUSHCI_TOOL, tmp)), \
+                       % (_DELEGATE_PY, PUSHCI_TOOL,
+                          tmp.replace(os.sep, "/"))), \
             cmd
         assert cmd.endswith("--dry-run") and "{run}" in cmd, cmd  # dry run by default; {run} left for the executor
         for bad in (lambda: expand_on_red_preset("bogus", [], ev9),
@@ -1983,8 +2108,13 @@ def selftest():
         assert rep.get("on_red_preset") == "unclog", rep.get("on_red_preset")
         assert len(rep["actions"]) == 1, rep["actions"]
         act = rep["actions"][0]
+        # the executed command carries the canonical separator face for the
+        # path-shaped value (cmd_path at parse) and for {emit_dir} (the
+        # shared shell gate; RT-TOOLS-001)
         assert act["cmd"] == ("%s -B %s --src %s --json %s/unclog_178.json"
-                              % (_DELEGATE_PY, UNCLOG_TOOL, psrc, tmp)), \
+                              % (_DELEGATE_PY, UNCLOG_TOOL,
+                                 psrc.replace(os.sep, "/"),
+                                 tmp.replace(os.sep, "/"))), \
             "preset expansion mismatch: %r" % act["cmd"]
         assert act["rc"] == 9, "delegate-run unclog (fixture has no " \
             "--world) should log rc=9: %r" % act
@@ -2035,21 +2165,25 @@ def selftest():
         cmd = expand_on_red_preset("wash-shape", ["src=/abs/ws_src"], ev9b)
         assert cmd == ("%s -B %s --dir /abs/ws_src --json "
                        "%s/wash_shape_{run}.json"
-                       % (_DELEGATE_PY, WASH_SHAPE_TOOL, tmp)), \
+                       % (_DELEGATE_PY, WASH_SHAPE_TOOL,
+                          tmp.replace(os.sep, "/"))), \
             cmd
         assert "{run}" in cmd, cmd                    # dynamic family left for event substitution
         cmd = expand_on_red_preset("triage", [], ev9b)
         assert cmd == ("%s -B %s --repo {repo} --run {run} --json "
                        "%s/triage_{run}.json"
-                       % (_DELEGATE_PY, TRIAGE_TOOL, tmp)), cmd
+                       % (_DELEGATE_PY, TRIAGE_TOOL,
+                          tmp.replace(os.sep, "/"))), cmd
         assert "{repo}" in cmd and "{run}" in cmd, cmd  # event-substitution family left as-is
         cmd = expand_on_red_preset("triage", ["repo=o/r", "run=178"], ev9b)
         assert cmd == ("%s -B %s --repo o/r --run 178 --json "
                        "%s/triage_178.json"
-                       % (_DELEGATE_PY, TRIAGE_TOOL, tmp)), cmd  # static override
+                       % (_DELEGATE_PY, TRIAGE_TOOL,
+                          tmp.replace(os.sep, "/"))), cmd  # static override
         cmd = expand_on_red_preset("cw-doctor", [], ev9b)
         assert cmd == ("%s -B %s --json %s/doctor_{run}.json"
-                       % (_DELEGATE_PY, CW_DOCTOR_TOOL, tmp)), cmd
+                       % (_DELEGATE_PY, CW_DOCTOR_TOOL,
+                          tmp.replace(os.sep, "/"))), cmd
         # missing required / malformed / duplicate key / unknown key / empty
         # surface → 2 (same guard; the dynamic-family exemption does not
         # cover the static family)
@@ -2077,9 +2211,10 @@ def selftest():
         cmds = expand_on_red_presets(["unclog", "triage"], ["src=/s"], ev9b)
         assert cmds == [
             "%s -B %s --src /s --json %s/unclog_{run}.json"
-            % (_DELEGATE_PY, UNCLOG_TOOL, tmp),
+            % (_DELEGATE_PY, UNCLOG_TOOL, tmp.replace(os.sep, "/")),
             "%s -B %s --repo {repo} --run {run} --json "
-            "%s/triage_{run}.json" % (_DELEGATE_PY, TRIAGE_TOOL, tmp)], cmds
+            "%s/triage_{run}.json"
+            % (_DELEGATE_PY, TRIAGE_TOOL, tmp.replace(os.sep, "/"))], cmds
         for bad in (lambda: expand_on_red_presets(["unclog", "cw-doctor"],
                                                   ["world=/w"], ev9b),
                     lambda: expand_on_red_presets(["pushci", "cw-doctor"],
@@ -2116,13 +2251,17 @@ def selftest():
         act1, act2 = rep["actions"]
         assert act1["cmd"] == ("%s -B %s --src %s --json "
                                "%s/unclog_178.json"
-                               % (_DELEGATE_PY, UNCLOG_TOOL, esrc, tmp)), \
+                               % (_DELEGATE_PY, UNCLOG_TOOL,
+                                  esrc.replace(os.sep, "/"),
+                                  tmp.replace(os.sep, "/"))), \
             act1["cmd"]
         assert act1["rc"] == 9, "leg1 unclog (empty src) should log rc=9: " \
             "%r" % act1
         assert act2["cmd"] == ("%s -B %s --dir %s --json "
                                "%s/wash_shape_178.json"
-                               % (_DELEGATE_PY, WASH_SHAPE_TOOL, esrc, tmp)), \
+                               % (_DELEGATE_PY, WASH_SHAPE_TOOL,
+                                  esrc.replace(os.sep, "/"),
+                                  tmp.replace(os.sep, "/"))), \
             act2["cmd"]
         assert act2["rc"] == 0, "leg2 wash-shape dry-run plan should be " \
             "rc=0 (continue-after-failure proof; leg1 rc=9 does not " \
@@ -2538,7 +2677,8 @@ def selftest():
               "(2)ledger new file blocking + idempotent/"
               "(3)buildlog incremental grep + no half-line false positive/"
               "(4)on-red placeholder-substitution execution proof + default "
-              "zero action/(5)loop three rounds JSONL sequential/"
+              "zero action + shell-gate refusals[4b]/"
+              "(5)loop three rounds JSONL sequential/"
               "(6)emit line-by-line valid sort_keys + seq sequential/"
               "deterministic byte-identical/CLI four exit codes+"
               "401→9+canned non-coverage→9+missing directory→9/"

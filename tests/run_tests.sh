@@ -27,7 +27,7 @@
 #   is never written at run time.
 #
 # Exit-codes.  0 = all green (SKIP not counted red); 1 = any red (the failing
-#   case's first 40 log lines print); 2 = selection error; case rc 111 = SKIP.
+#   case's log excerpt prints: first 120 lines, FAIL-detail lines (up to 60), last 20); 2 = selection error; case rc 111 = SKIP.
 set -u
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -235,7 +235,11 @@ t_dual_scan \
  t_r4_conjunction_selftest \
  t_r4_conjunction_live \
  t_net_diag_selftest \
- t_net_diag_regression"
+ t_net_diag_regression \
+ t_prm_faces_regression \
+ t_exp_list_antiloop \
+ t_exp_list_batch_filter \
+ t_repair_pin"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -848,7 +852,7 @@ t_red_dispatch() {
   # routes, zero new engines; family A content red never auto-repaired, a
   # fix list is emitted; schema rocqwash-red-route/1;
   # tests/test_red_dispatch.py minimal shell three checks: --selftest frozen
-  # marker RED-DISPATCH-SELFTEST PASS (twelve vectors self-attested by the
+  # marker RED-DISPATCH-SELFTEST PASS (thirteen vectors self-attested by the
   # casting agent's --selftest) + --help smoke + exit-code spot checks 2/2/9
   # (bogus / dry-run mistaken tier = 2 / missing event file = 9, verified by
   # this integration agent's real runs); zero network, zero compile, zero
@@ -1253,7 +1257,7 @@ t_tool_selftests() {
   # in-file "# selftest-exempt: <basis>" registration.  Any red, missing, or
   # unregistered selftest fails with the tool names listed, so a tool
   # self-proof absence stays visible on every suite run and on both CI
-  # faces.  Per-tool subprocess cap 120 seconds; zero network; zero writes
+  # faces.  Per-tool subprocess cap 300 seconds (the 20261220 bump, PRM-REM-20261220: DEFAULT_TIMEOUT in tests/test_tool_selftests.py); zero network; zero writes
   # (python -B child runs; offline vector faces only).
   "$PY" -B "$REPO/tests/test_tool_selftests.py"
 }
@@ -1381,7 +1385,20 @@ t_r4_conjunction_selftest() {
   # CLI code set (help 0, unknown flag 2, missing --scope 2, missing scope
   # path 9).  Zero compile, zero network, temp-only writes (the tool's own
   # finally-cleanup tempdir).
-  "$PY" -B "$REPO/verify/r4_conjunction.py" --selftest
+  # 20261223 RW-UPG4-20261223 wave hookup (N-4 registration): the rubric
+  # sec.C.4 machine-check selftest (verify/rubric_c4_machine_check.py, the
+  # face the RW-UPG3-20261222 wave item U3-6 / advisory N-4 minted with no
+  # roster or census registration).  rc 0 = every fixture vector green
+  # including the negative controls; any other rc reds this case.  The
+  # checker rides this existing case instead of a new CASES entry so the
+  # roster count faces move exactly once (the RT-01 count segment owns
+  # that move); a standalone entry would move them a second time.  Each
+  # stanza keeps its own rc and the case reds when either stanza reds, so
+  # no red is masked by the other stanza's pass.
+  _rc=0
+  "$PY" -B "$REPO/verify/r4_conjunction.py" --selftest || _rc=1
+  "$PY" -I -B "$REPO/verify/rubric_c4_machine_check.py" --selftest || _rc=1
+  return "$_rc"
 }
 
 t_r4_conjunction_live() {
@@ -1444,6 +1461,56 @@ t_net_diag_regression() {
   # build_prescription.  Zero network by construction, temp-only writes,
   # no sys.path surgery.
   "$PY" -B "$REPO/tests/test_net_diag_regression.py"
+}
+
+t_prm_faces_regression() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01, the Q01 full-repo roster):
+  # the four legacy PRM faces' regression suite
+  # (tests/t_prm_faces_regression.py): each face's own --selftest with the
+  # frozen single-line PASS mark (route/score/pack/ledger), the SCHEMA
+  # constant pinned verbatim at its source line, the usage face rc 2, and
+  # the red-input probes (malformed rows, unreadable files, a
+  # verification-red spec, a corrupt ledger record) expecting the face's
+  # documented loud exit with nothing written.  Read-only toward the four
+  # faces, temp-only writes, zero network.
+  "$PY" -B "$REPO/tests/t_prm_faces_regression.py"
+}
+
+t_exp_list_antiloop() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01): the anti-attractor guard
+  # regression (tests/test_exp_list_antiloop.py, the 20261210 client-loop
+  # incident): consecutive zero-hit exp_list lookups escalate from
+  # structured guidance to a session-local lock, any other tool invocation
+  # resets the run, and exp_append's dedup_tag folds the pre-append dedup
+  # lookup into one atomic call.  The in-repo docs/exp-ledger.jsonl is
+  # never touched (appended miss-branch rows land under the temporary
+  # ROCQWASH_HOME); zero network.
+  "$PY" -B "$REPO/tests/test_exp_list_antiloop.py"
+}
+
+t_exp_list_batch_filter() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01, the u17 batch-filter
+  # contract): tests/test_exp_list_batch_filter.py - the optional batch
+  # filter exact-matches the index row batch field, a row without the
+  # batch key never matches, the filter composes with tag/type, zero
+  # match is a legal outcome, the no-parameter wire face stays
+  # byte-stable (pinned payload), and the wire face declares batch with
+  # the six-parameter closed schema (the bogus argument still answers
+  # -32602).  Fixture index under a temporary ROCQWASH_HOME; zero
+  # network, zero repository writes.
+  "$PY" -B "$REPO/tests/test_exp_list_batch_filter.py"
+}
+
+t_repair_pin() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01): the provenance v2 pin
+  # repair executor's suite hookup shell (tests/test_repair_pin.py,
+  # tools/pin_repair.py, the R15 class): re-sign a drifted provenance pin
+  # only after the sync tool's zero-write plan verdicts IN-SYNC; the
+  # apply-path seed carries verbatim standing seed entries (IN-SYNC by
+  # construction) plus fixture sources in the provenance v2 form, and the
+  # exit-3 path rides a synthetic single entry the standing md table
+  # cannot cover.  Zero network, temp-only writes.
+  "$PY" -B "$REPO/tests/test_repair_pin.py"
 }
 
 # ---------- summary execution ----------

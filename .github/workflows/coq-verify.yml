@@ -94,6 +94,9 @@ concurrency:
   group: coq-verify-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   coq-verify:
     runs-on: ubuntu-latest
@@ -735,7 +738,7 @@ jobs:
 
       - name: Upload verdict and evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coq-verify-verdict-${{ matrix.lane }}
           if-no-files-found: warn

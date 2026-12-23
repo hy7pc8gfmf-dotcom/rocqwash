@@ -185,16 +185,22 @@ def main():
         # quoted), not a bare "python3" literal - on Windows a bare python3
         # resolves to the Store stub (T0-5 platform-defect family); this test
         # spawns the sentinel with sys.executable, so the expected expansion
-        # carries the same interpreter.
+        # carries the same interpreter.  20261223 (shell-gate wiring): the
+        # preset expansion normalizes BOTH argument paths to forward slashes
+        # (cw_sentinel _DELEGATE presets; the selftest vector at
+        # cw_sentinel.py:2115 asserts the same double-replace shape) - the
+        # expectation mirrors that normalization field for field.
         want_cmd = ('"%s" -B %s --src %s --json %s/unclog_178.json'
-                    % (sys.executable, UNCLOG, src, emit_dir))
+                    % (sys.executable, UNCLOG, src.replace(os.sep, "/"),
+                       emit_dir.replace(os.sep, "/")))
         if len(acts) != 1 or acts and acts[0].get("cmd") != want_cmd \
                 or acts and acts[0].get("rc") != 9:
             fails.append("check 1: the actions account should hold exactly 1 "
-                         "entry with cmd=preset expanded (%s) and the "
-                         "delegate rc=9 recorded honestly (fixture without "
-                         "world; same case as the cw_sentinel selftest [9] "
-                         "trigger capture); got %s" % (want_cmd, acts))
+                         "entry with cmd=preset expanded and the delegate "
+                         "rc=9 recorded honestly (fixture without world; "
+                         "same case as the cw_sentinel selftest [9] trigger "
+                         "capture); want_cmd=%r got=%r"
+                         % (want_cmd, acts))
         if rep.get("on_red_preset") != "unclog":
             fails.append("check 1: report.on_red_preset should be unclog; "
                          "got %r" % rep.get("on_red_preset"))
