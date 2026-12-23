@@ -925,7 +925,13 @@ def selftest():
                   cmd_path(winpath) == "D:/repo/world"
                   and not shell_unsafe(cmd_path(winpath)))
         else:
-            check("v13 posix backslash stays refused", shell_unsafe(winpath))
+            # POSIX face: the refused value must carry LITERAL backslashes
+            # (the escape metachar) - os.sep on POSIX is "/", so building
+            # the value from os.sep produced a clean forward-slash path
+            # and the vector judged its own opposite (20261223 hosted
+            # Linux red).
+            check("v13 posix backslash stays refused",
+                  shell_unsafe("D:\\repo\\world"))
     finally:
         os.chdir(oldcwd)
         if old_log is None:

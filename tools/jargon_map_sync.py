@@ -489,8 +489,17 @@ def repo_join(repo_root, rel):
 
 
 def posix_rel(repo_root, abs_path):
-    """Repository-relative forward-slash form of an absolute path."""
-    rel = os.path.relpath(os.path.abspath(abs_path), repo_root)
+    """Repository-relative forward-slash form of an absolute path.
+    Cross-drive shapes (a temp seed on C: against a checkout on D: - the
+    hosted Windows runner layout) have no relative form: os.path.relpath
+    raises ValueError there, so fall back to the forward-slash absolute
+    path (the same guard _suite_label already carries)."""
+    ap = os.path.abspath(abs_path)
+    rp = os.path.abspath(repo_root)
+    try:
+        rel = os.path.relpath(ap, rp)
+    except ValueError:
+        return ap.replace(os.sep, "/")
     return rel.replace(os.sep, "/")
 
 

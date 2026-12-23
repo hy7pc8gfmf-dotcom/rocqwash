@@ -331,7 +331,11 @@ def run_gate(gate_cmd):
             verdict = line.strip()
     if verdict is None:
         tail = ((proc.stderr or "") + " " + (proc.stdout or "")).strip()
-        tail = " ".join(tail.split())[:200]
+        # 2000, not 200: the escalation report must carry the traceback's
+        # LAST frames (the actual exception), which a 200-char clip cuts
+        # off exactly where the diagnosis begins (20261223 hosted-Windows
+        # plan-face hunt).
+        tail = " ".join(tail.split())[:2000]
         return None, tail or "no VERDICT line in the sync plan output"
     return verdict, verdict
 
