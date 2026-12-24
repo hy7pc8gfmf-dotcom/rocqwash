@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""rsi_exec.py - the SETCI-RSI prescription execution face (rsi-exec/1,
-dry-run and fire-authorize).
+"""rsi_exec.py - the SETCI-RSI prescription execution face (rsi-exec/1, dry-run).
 
 Purpose.  The V-2 increment of the RW-UPG6-20261224 wave: the U-2b face
   (tools/rsi_state.py) answers "what does the SETCI-RSI subsystem look
@@ -47,45 +46,9 @@ The dry-run chain (push-canon).  P0 the eight-anchor K4 gate.  P1
   nothing is committed, no remote is touched.  P4-P8 (the
   branch-protection dance, the post-push double verify, the
   four-evidence furnace watch, the progress report) are would_execute
-  rows carrying the exact command shapes.  The face has no fire mode
-  by design: nothing here executes P4-P8 - the fire-time seat replays
-  the rendered command list after this face answers PASS.
-
-The fire-authorization layer (mode fire-authorize).  The layer answers
-  one question: may the fire-time seat replay the P4-P8 command list
-  on this tree, now.  It is a check, never a fire - it does not
-  execute P4-P8 (the release-after-authorization shape).  Authorizer
-  law: the grant decision right stays with the standing adjudication
-  chain (redline whitepaper > contract.json > CANON > wave order >
-  seat ask, RSI-SetCI/docs/CANON.md); a provisional prescription's
-  first push-face use needs two-seat review (CANON section-3);
-  deviations escalate to the wave owner or the user, no seat
-  self-interpretation (CANON section-4); the direct-push-versus-PR
-  ruling stays reserved to the user (CONF-1, CANON section-5) - the
-  layer verifies grants, it never decides that question.  Evidence
-  conditions, all five, checked in order: (1) a verifiable request
-  (--fire-request PATH, a caller-owned rsi-fire-request/1 JSON file
-  carrying seat, authorizer, prescription, branch, named-files
-  manifest with per-file sha256 or size+md5, rx-ref, grant statement,
-  dated line, and the prior dry-run receipt path); (2) the grant
-  scope (prescription, branch, files) equals the request exactly and
-  the calling --seat equals the request seat (the requesting seat and
-  the grantor identity stay distinct fields, never conflated); (3) a
-  prior dry-run rsi-exec/1 PASS receipt matching the request on
-  prescription, branch and named-files manifest, with
-  anchor_gate.pass equal to anchor_gate.declared; (4) a live
-  eight-anchor re-measure where every constitution row reads MATCH (a
-  non-MATCH constitution row is E-FIRE-ANCHOR-DRIFT; EVOLUTION-face
-  lawful-growth rows are logged and do not block); (5) the receipt's
-  certified anchor md5s still equal the live re-measure and the
-  request digests still match the live tree bytes.  On all green the
-  layer renders the exact fire-time command list into the
-  caller-owned --json receipt: the P4-P8 steps read
-  authorized-for-fire, an AUTH step carries the requesting seat, the
-  authorizer, the grant and its date, and the request and receipt
-  paths join evidence_paths.  The fire-time seat replays that
-  rendered list; this layer never does.  Every refusal still writes
-  the receipt so the evidence lands.
+  rows carrying the exact command shapes.  The face has no fire mode by
+  design - the fire-time seat replays the rendered command list after
+  this face answers PASS.
 
 Anchor law (the K4 gate, RSI-SetCI/system-core/anchors.json).  Per the
   dated amendments in that file - 2026-12-20b (registry.json and
@@ -97,20 +60,12 @@ Anchor law (the K4 gate, RSI-SetCI/system-core/anchors.json).  Per the
   (an absent constitution anchor face or an absent/unparsable anchors
   file is E-ANCHOR-FACE-ABSENT) and the prescription is refused; a
   drift on one of the two EVOLUTION faces is logged as a lawful-growth
-  row and execution proceeds.  The fire-authorization check re-runs
-  this same gate at check time; a non-MATCH constitution row answers
-  the fire-time typed code E-FIRE-ANCHOR-DRIFT, and an absent or
-  unparsable anchors file stays E-ANCHOR-FACE-ABSENT.
+  row and execution proceeds.
 
-Interface.  python -I tools/rsi_exec.py --mode dry-run|fire-authorize
-  [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST]
-  [--branch B] [--rx-ref ID] [--seat NAME] [--fire-request PATH]
-  [--probe-net] [--require-gpg] [--json OUT] [--selftest].  In
-  fire-authorize mode the request file is the sole input for
-  prescription, branch, manifest and rx-ref (the CLI forms are
-  dry-run inputs and are overridden from the verified request), and
-  --seat must equal the request seat.  --prescription repair-canon
-  leaves the interface and
+Interface.  python -I tools/rsi_exec.py --mode dry-run [--repo DIR]
+  [--prescription push-canon|repair-canon] [--files LIST] [--branch B]
+  [--rx-ref ID] [--seat NAME] [--probe-net] [--require-gpg] [--json OUT]
+  [--selftest].  --prescription repair-canon leaves the interface and
   answers the typed E-PRESCRIPTION-UNKNOWN (rc 2): the repair
   seven-step (R1-R7) first-red adjudication depends on the CI log face,
   outside what one dry-run file can verify - honestly out of scope, and
@@ -130,15 +85,10 @@ Receipt (rsi-exec/1, frozen fields).  schema / seat / prescription /
   constitution rows, evolution lawful-growth rows, law) / steps (step,
   verdict, reading, evidence_path) / verdict (PASS|FAIL) / rc (0 pass,
   1 refused, 2 usage or unknown prescription) / failure_codes (each
-  code, detail, evidence_paths) / evidence_paths.  mode reads dry-run
-  or fire-authorize; a fire-authorize receipt carries the AUTH step
-  and its P4-P8 steps read authorized-for-fire.  Failure-code
-  vocabulary, frozen seven (dry-run): E-ANCHOR-CONSTITUTION,
-  E-ANCHOR-FACE-ABSENT, E-NET-DEAD-WINDOW, E-STAGE-MISMATCH,
-  E-GPG-UNAVAILABLE, E-BORN-CLEAN-FAIL, E-PRESCRIPTION-UNKNOWN; four
-  fire-authorization codes join them (fire-authorize):
-  E-FIRE-NOT-AUTHORIZED, E-FIRE-RECEIPT-MISSING, E-FIRE-RECEIPT-STALE,
-  E-FIRE-ANCHOR-DRIFT.
+  code, detail, evidence_paths) / evidence_paths.  Failure-code
+  vocabulary, frozen seven: E-ANCHOR-CONSTITUTION, E-ANCHOR-FACE-ABSENT,
+  E-NET-DEAD-WINDOW, E-STAGE-MISMATCH, E-GPG-UNAVAILABLE,
+  E-BORN-CLEAN-FAIL, E-PRESCRIPTION-UNKNOWN.
 
 Heavy prescriptions (rsi-exec-heavy/1, the wave RW-UPG8-20261225 mount
   C).  Three dry-run prescriptions extend the registry, never mutating
@@ -191,12 +141,16 @@ Evidence.  --selftest over throwaway temp fixtures (git-init fixture
   repair-canon (the registered-not-implemented interface) answers rc 2
   with E-PRESCRIPTION-UNKNOWN; W8 a named .v carrying Obj.magic answers
   rc 1 with E-BORN-CLEAN-FAIL.  W9-W16 (the mount-C increment, byte-
-  stable W1-W8 above): W9 extract-filter-a positive PASS; W10-W13
-  extract/print failure codes; W14-W16 leafify-plan ticket gate.
-  W17-W20 (the fire-authorization increment from W-4): W17 unauthorized
-  fire rc 1 E-FIRE-NOT-AUTHORIZED; W18 receipt missing/stale; W19
-  constitution drift rc 1 E-FIRE-ANCHOR-DRIFT; W20 green authorization
-  pass byte-identical with zero float tokens.
+  stable W1-W8 above): W9 extract-filter-a positive PASS (kept
+  non-empty, would_execute rendered); W10 extract-filter-a target
+  missing rc 1 E-TARGET-MISSING; W11 extract-filter-a on a proof-only
+  file rc 1 E-EXTRACT-KEPT-EMPTY; W12 print-block-prune positive PASS
+  with the plan diff and target byte-identity; W13 a Print inside a
+  Proof body rc 1 E-PRINT-INSIDE-PROOF; W14 leafify-plan without a
+  ticket rc 1 E-ROUTE-TICKET-ABSENT; W15 leafify-plan with a wrong-
+  decision ticket rc 1 E-ROUTE-PRECONDITION and with a stale ticket rc 1
+  E-ROUTE-TICKET-STALE; W16 leafify-plan with a valid LeafifySplit
+  ticket rc 0 PASS (plan emitted, target byte-identity).
 """
 import argparse
 import hashlib
@@ -299,12 +253,6 @@ _EXTRACT_LINE_RE = re.compile(
 _PROP_HINT_RE = re.compile(r"\b(Prop\s*[:.]|: Prop\b|\bProp\b)")
 _SET_HINT_RE = re.compile(r"\b(Set|Type|bool|nat|N|Z|Q|list|option)\b")
 _LEAF_TARGET_SIZE = 200  # the auto cut-candidate granularity (lines)
-E_FIRE_NOT_AUTHORIZED = "E-FIRE-NOT-AUTHORIZED"
-E_FIRE_RECEIPT_MISSING = "E-FIRE-RECEIPT-MISSING"
-E_FIRE_RECEIPT_STALE = "E-FIRE-RECEIPT-STALE"
-E_FIRE_ANCHOR_DRIFT = "E-FIRE-ANCHOR-DRIFT"
-
-REQUEST_SCHEMA = "rsi-fire-request/1"
 
 CRED_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")
 
@@ -1239,33 +1187,7 @@ def run_heavy(args, gate, steps, extras):
     receipt = build_receipt_heavy(args, gate, steps + leg_steps, 0,
                                   payload)
     return receipt, 0
-def fire_time_rows():
-    """The exact P4-P8 fire-time command shapes - the single source
-    both the dry-run would_execute rows and the fire-authorize
-    authorized-for-fire rows render from (one list, no drift)."""
-    return [
-        ("P4", "branch-protection dance six steps",
-         "GET repos/<owner>/<name>/branches/<branch>/protection -> PUT "
-         "relax -> git push origin HEAD:<branch> -> PUT restore -> GET "
-         "re-verify -> full evidence trail (on any failure restore "
-         "protection first, retry at most 3, single-flight lock held)"),
-        ("P5", "trust-cache write-back",
-         "vo + _X.vobuild.md5 sidecar + _build_logs land in the local "
-         "trust cache (a local face, never committed to git)"),
-        ("P6", "post-push double verify",
-         "git ls-remote origin refs/heads/<branch> equals the pushed "
-         "sha; the new furnace trigger confirmed via the api face"),
-        ("P7", "four-evidence furnace watch",
-         "gh/api reads only, never self-reported: COQCHK_ALL_PASS + "
-         "gate2 CLEAN + gate5 SELF-HIT PASS + gate7 0/0, and the "
-         "gate7_extract_baseline.json pin md5 verified unchanged in the "
-         "same reading"),
-        ("P8", "progress report + check against the answers",
-         "order rows never decreased, compiled=N re-checked by the "
-         "apply seat against the pre-push state (VERIFIED not "
-         "declared), the observation sentinel keep/discard verdict, "
-         "and the experience row appended"),
-    ]
+
 
 def build_steps_push(args, liveness, gpg_probe):
     """The push-canon dry-run chain: P1-P3 executed in their controlled
@@ -1416,7 +1338,30 @@ def build_steps_push(args, liveness, gpg_probe):
                           files[0] if files else None))
 
     # P4-P8 the side-effect steps, would_execute, never fired here.
-    for sid, title, reading in fire_time_rows():
+    fired = [
+        ("P4", "branch-protection dance six steps",
+         "GET repos/<owner>/<name>/branches/<branch>/protection -> PUT "
+         "relax -> git push origin HEAD:<branch> -> PUT restore -> GET "
+         "re-verify -> full evidence trail (on any failure restore "
+         "protection first, retry at most 3, single-flight lock held)"),
+        ("P5", "trust-cache write-back",
+         "vo + _X.vobuild.md5 sidecar + _build_logs land in the local "
+         "trust cache (a local face, never committed to git)"),
+        ("P6", "post-push double verify",
+         "git ls-remote origin refs/heads/<branch> equals the pushed "
+         "sha; the new furnace trigger confirmed via the api face"),
+        ("P7", "four-evidence furnace watch",
+         "gh/api reads only, never self-reported: COQCHK_ALL_PASS + "
+         "gate2 CLEAN + gate5 SELF-HIT PASS + gate7 0/0, and the "
+         "gate7_extract_baseline.json pin md5 verified unchanged in the "
+         "same reading"),
+        ("P8", "progress report + check against the answers",
+         "order rows never decreased, compiled=N re-checked by the "
+         "apply seat against the pre-push state (VERIFIED not "
+         "declared), the observation sentinel keep/discard verdict, "
+         "and the experience row appended"),
+    ]
+    for sid, title, reading in fired:
         steps.append(step(sid, "would_execute", "%s: %s" % (title,
                                                             reading)))
     return steps
@@ -1446,320 +1391,15 @@ def build_receipt(args, gate, steps, rc):
     return receipt
 
 
-def _is_nonempty(value):
-    return isinstance(value, str) and value.strip() != ""
-
-
-def _sha256_of(path):
-    return hashlib.sha256(read_bytes(path)).hexdigest()
-
-
-def load_fire_request(path):
-    """Read and structurally validate the caller-owned fire request
-    (rsi-fire-request/1).  Any absence, unparsable body, missing
-    field, or wrong shape is the typed E-FIRE-NOT-AUTHORIZED - the
-    default answer without a verifiable request is the typed refusal.
-    The layer never mints a grant: the grant decision right stays
-    with the standing adjudication chain and the user-reserved
-    CONF-1 ruling."""
-    def refuse(detail):
-        return ExecRed(E_FIRE_NOT_AUTHORIZED, detail,
-                       [path] if _is_nonempty(path) else [])
-    if not _is_nonempty(path):
-        raise refuse("no verifiable request: --fire-request absent")
-    try:
-        with open(path, "r", encoding="utf-8") as handle:
-            request = json.load(handle)
-    except (OSError, ValueError) as exc:
-        raise refuse("fire request unreadable or unparsable: %s" % exc)
-    if not isinstance(request, dict):
-        raise refuse("fire request is not a JSON object")
-    if request.get("schema") != REQUEST_SCHEMA:
-        raise refuse("fire request schema is %r, expected %r"
-                     % (request.get("schema"), REQUEST_SCHEMA))
-    for field in ("seat", "authorizer", "prescription", "branch",
-                  "rx_ref", "date", "dry_run_receipt"):
-        if not _is_nonempty(request.get(field)):
-            raise refuse("fire request field %r missing or empty"
-                         % field)
-    files = request.get("files")
-    if (not isinstance(files, list) or not files
-            or not all(isinstance(f, str) and f for f in files)):
-        raise refuse("fire request files manifest missing or not a "
-                     "non-empty list of repo-relative paths")
-    digests = request.get("file_digests")
-    if not isinstance(digests, dict) or set(digests) != set(files):
-        raise refuse("fire request file_digests must cover exactly the "
-                     "named manifest (per-file sha256 or size+md5)")
-    for rel, entry in sorted(digests.items()):
-        if not isinstance(entry, dict):
-            raise refuse("file_digests entry for %r is not an object"
-                         % rel)
-        sha = entry.get("sha256")
-        if (isinstance(sha, str) and len(sha) == 64
-                and all(c in "0123456789abcdefABCDEF" for c in sha)):
-            continue
-        size = entry.get("size")
-        md5 = entry.get("md5")
-        if (isinstance(size, int) and not isinstance(size, bool)
-                and size >= 0 and isinstance(md5, str) and len(md5) == 32
-                and all(c in "0123456789abcdefABCDEF" for c in md5)):
-            continue
-        raise refuse("file_digests entry for %r carries neither a "
-                     "sha256 hex digest nor a size+md5 pair" % rel)
-    grant = request.get("grant")
-    if not isinstance(grant, dict) \
-            or not _is_nonempty(grant.get("statement")):
-        raise refuse("fire request carries no grant statement")
-    return request
-
-
-def _receipt_branch(rcpt):
-    """The branch a dry-run receipt certified, parsed from the P1
-    verified-here reading (the deterministic receipt format).  None
-    when the receipt carries no certified branch."""
-    for row in rcpt.get("steps", []):
-        if row.get("step") != "P1":
-            continue
-        if row.get("verdict") != "verified-here":
-            return None
-        reading = row.get("reading", "")
-        if reading.startswith("branch "):
-            rest = reading[len("branch "):]
-            idx = rest.find(" at ")
-            if idx > 0:
-                return rest[:idx]
-        return None
-    return None
-
-
-def _receipt_manifest(rcpt):
-    """The named-files manifest facts a dry-run receipt carries
-    structurally: the count parsed from the rendered P3 commit
-    message and the first named file from the P3 evidence path.
-    Returns (count, first_file), each part None when absent."""
-    count = None
-    first = None
-    for row in rcpt.get("steps", []):
-        if row.get("step") != "P3":
-            continue
-        if row.get("verdict") == "verified-here":
-            reading = row.get("reading", "")
-            marker = "canon push: "
-            idx = reading.find(marker)
-            if idx >= 0:
-                digits = reading[idx + len(marker):].split(" ", 1)[0]
-                if digits.isdigit():
-                    count = int(digits)
-            first = row.get("evidence_path")
-        break
-    return count, first
-
-
-def _fire_authorize(args, liveness, gpg_probe):
-    """The five evidence conditions, checked in order, raising the
-    typed ExecRed on the first failed one.  On all green returns
-    (steps, request_path, receipt_path) with the P4-P8 rows reading
-    authorized-for-fire and an AUTH step carrying the grant.  Verify
-    only: never mints a grant, never executes P4-P8."""
-    # (1) the verifiable request.
-    request = load_fire_request(args.fire_request)
-    args.prescription = request["prescription"]
-    # (2) identity and grant scope, exactly.
-    if args.seat != request["seat"]:
-        raise ExecRed(E_FIRE_NOT_AUTHORIZED,
-                      "calling --seat %r does not equal the request "
-                      "seat %r (the requesting seat and the grantor "
-                      "identity stay distinct fields, never conflated)"
-                      % (args.seat, request["seat"]),
-                      [args.fire_request])
-    grant = request["grant"]
-    for field in ("prescription", "branch"):
-        if grant.get(field) != request[field]:
-            raise ExecRed(E_FIRE_NOT_AUTHORIZED,
-                          "grant %s %r does not equal the request %s %r"
-                          % (field, grant.get(field), field,
-                             request[field]), [args.fire_request])
-    if grant.get("files") != request["files"]:
-        raise ExecRed(E_FIRE_NOT_AUTHORIZED,
-                      "grant manifest does not equal the request "
-                      "manifest", [args.fire_request])
-    # push-canon only this round (repair-canon keeps its registered
-    # not-implemented interface, E-PRESCRIPTION-UNKNOWN rc 2).
-    if request["prescription"] != RX_PUSH:
-        raise ExecRed(E_PRESCRIPTION_UNKNOWN,
-                      "prescription %r is not callable through the "
-                      "fire-authorization layer (push-canon only this "
-                      "round; %s keeps its interface)"
-                      % (request["prescription"], RX_REPAIR), [])
-    # (3) the prior dry-run PASS receipt, matching the request.
-    receipt_path = request["dry_run_receipt"]
-    try:
-        with open(receipt_path, "r", encoding="utf-8") as handle:
-            prior = json.load(handle)
-    except (OSError, ValueError) as exc:
-        raise ExecRed(E_FIRE_RECEIPT_MISSING,
-                      "the request names no readable prior dry-run "
-                      "receipt: %s" % exc, [receipt_path])
-    if not isinstance(prior, dict):
-        raise ExecRed(E_FIRE_RECEIPT_MISSING,
-                      "the named prior receipt is not a JSON object",
-                      [receipt_path])
-    if (prior.get("schema") != SCHEMA or prior.get("mode") != "dry-run"
-            or prior.get("verdict") != "PASS"):
-        raise ExecRed(E_FIRE_RECEIPT_MISSING,
-                      "the named prior receipt is not a dry-run "
-                      "rsi-exec/1 PASS receipt (schema=%r mode=%r "
-                      "verdict=%r)" % (prior.get("schema"),
-                                       prior.get("mode"),
-                                       prior.get("verdict")),
-                      [receipt_path])
-    if prior.get("prescription") != request["prescription"]:
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt answers prescription %r, the "
-                      "request names %r" % (prior.get("prescription"),
-                                            request["prescription"]),
-                      [receipt_path])
-    prior_branch = _receipt_branch(prior)
-    if prior_branch != request["branch"]:
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt certified branch %r, the "
-                      "request pins %r" % (prior_branch,
-                                           request["branch"]),
-                      [receipt_path])
-    prior_gate = prior.get("anchor_gate")
-    if (not isinstance(prior_gate, dict)
-            or prior_gate.get("pass") != prior_gate.get("declared")):
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt's anchor gate is not a "
-                      "full-MATCH gate (pass=%r declared=%r)"
-                      % (prior_gate.get("pass") if
-                         isinstance(prior_gate, dict) else None,
-                         prior_gate.get("declared") if
-                         isinstance(prior_gate, dict) else None),
-                      [receipt_path])
-    count, first = _receipt_manifest(prior)
-    if count is not None and count != len(request["files"]):
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt certified %r named files, the "
-                      "request names %d" % (count, len(request["files"])),
-                      [receipt_path])
-    if first is not None and first != request["files"][0]:
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt's first named file is %r, the "
-                      "request names %r first" % (first,
-                                                  request["files"][0]),
-                      [receipt_path])
-    # (4) the live eight-anchor re-measure: every constitution row
-    # must read MATCH (lawful-growth evolution rows are logged, never
-    # a stop); the receipt bytes themselves say nothing here.
-    gate, reds = measure_anchors(args.repo)
-    for code, detail, evidence_path in reds:
-        if code is None:
-            continue
-        if code == E_ANCHOR_FACE_ABSENT:
-            raise ExecRed(code, detail,
-                          [evidence_path] if evidence_path else [])
-        raise ExecRed(E_FIRE_ANCHOR_DRIFT,
-                      "fire-time anchor re-measure: %s" % detail,
-                      [evidence_path] if evidence_path else [])
-    # (5) the certified tree state still equals the live re-measure,
-    # and the request digests still equal the live tree bytes.
-    live_md5 = {}
-    for row in gate["constitution"] + gate["evolution"]:
-        live_md5[row["anchor"]] = row["md5"]
-    prior_md5 = {}
-    for row in (prior_gate.get("constitution", [])
-                + prior_gate.get("evolution", [])):
-        prior_md5[row.get("anchor")] = row.get("md5")
-    if prior_md5 != live_md5:
-        drifted = sorted(a for a in set(prior_md5) | set(live_md5)
-                         if prior_md5.get(a) != live_md5.get(a))
-        raise ExecRed(E_FIRE_RECEIPT_STALE,
-                      "the prior receipt certified anchor bytes that no "
-                      "longer match the live re-measure: %s"
-                      % ", ".join(drifted), [receipt_path])
-    changed = []
-    for rel in request["files"]:
-        path = os.path.join(args.repo, rel)
-        if not os.path.isfile(path):
-            changed.append("%s (absent from the tree)" % rel)
-            continue
-        entry = request["file_digests"][rel]
-        if "sha256" in entry:
-            if entry["sha256"].lower() != _sha256_of(path):
-                changed.append(rel)
-        elif (os.path.getsize(path) != entry["size"]
-                or entry["md5"].lower() != md5_of(path)):
-            changed.append(rel)
-    if changed:
-        raise ExecRed(E_FIRE_NOT_AUTHORIZED,
-                      "the request digests do not match the live tree "
-                      "bytes: %s" % ", ".join(changed),
-                      [args.fire_request])
-    # The controlled legs re-run in this same pass so the release is
-    # grounded in current bytes, not receipt bytes.
-    args.files = " ".join(request["files"])
-    args.branch = request["branch"]
-    args.rx_ref = request["rx_ref"]
-    steps = build_steps_push(args, liveness, gpg_probe)
-    for row in steps:
-        if row["verdict"] == "would_execute":
-            row["verdict"] = "authorized-for-fire"
-    steps.append(step(
-        "AUTH", "authorized-for-fire",
-        "requesting seat %s authorized by authorizer %s (distinct "
-        "fields, never conflated), grant dated %s, grant statement: "
-        "%s; prior dry-run receipt: %s; the fire-time seat replays the "
-        "P4-P8 list above; this layer never executes it"
-        % (request["seat"], request["authorizer"], request["date"],
-           grant["statement"], receipt_path),
-        args.fire_request))
-    return steps, args.fire_request, receipt_path
-
-
-def _run_fire(args, liveness=None, gpg_probe=None):
-    """One fire-authorization pass -> (receipt, exit_code).  The same
-    receipt-on-refusal behavior as the dry-run: the caller keeps the
-    evidence."""
-    if liveness is None:
-        liveness = real_liveness_probe
-    if gpg_probe is None:
-        gpg_probe = real_gpg_probe
-    gate = {"face": "RSI-SetCI/system-core/anchors.json",
-            "resolve_root": "RSI-SetCI", "declared": 0, "pass": 0,
-            "fail": 0, "constitution": [], "evolution": [],
-            "law": "not yet measured (the refusal preceded the "
-                   "fire-time anchor re-measure)"}
-    try:
-        steps, request_path, receipt_path = _fire_authorize(
-            args, liveness, gpg_probe)
-    except ExecRed as exc:
-        receipt = build_receipt(args, gate, [],
-                                2 if exc.code == E_PRESCRIPTION_UNKNOWN
-                                else 1)
-        receipt["failure_codes"] = [{"code": exc.code,
-                                     "detail": exc.detail,
-                                     "evidence_paths":
-                                         list(exc.evidence_paths)}]
-        return receipt, receipt["rc"]
-    receipt = build_receipt(args, gate, steps, 0)
-    receipt["evidence_paths"] = sorted(set(receipt["evidence_paths"])
-                                       | {request_path, receipt_path})
-    return receipt, 0
-
-
 def run_exec(args, liveness=None, gpg_probe=None):
-    """One dry-run (or fire-authorize) pass -> (receipt, exit_code).
-    The receipt is returned on a refusal too so the caller keeps the
-    evidence.  The liveness and gpg probes are injectable seams (the
-    selftest mocks; the CLI always uses the real ones)."""
+    """One dry-run pass -> (receipt, exit_code).  The receipt is
+    returned on a refusal too so the caller keeps the evidence.  The
+    liveness and gpg probes are injectable seams (the selftest mocks;
+    the CLI always uses the real ones)."""
     if liveness is None:
         liveness = real_liveness_probe
     if gpg_probe is None:
         gpg_probe = real_gpg_probe
-    if getattr(args, "mode", "dry-run") == "fire-authorize":
-        return _run_fire(args, liveness, gpg_probe)
     reds = []
     try:
         gate, anchor_reds = measure_anchors(args.repo)
@@ -1919,13 +1559,13 @@ def _args(repo, **kw):
                 probe_net=False, require_gpg=False, json_out=None,
                 selftest=False, boundary=None, target=None, driver=None,
                 route_ticket=None, cut_lines=None, canonical_names=None,
-                verify_compile=False, timeout_s=None,
-                fire_request=None)
+                verify_compile=False, timeout_s=None)
+    base.update(kw)
     return argparse.Namespace(**base)
 
 
 def selftest():
-    """W1..W13 over throwaway fixtures; rc 0 iff every vector holds.
+    """W1..W8 over throwaway fixtures; rc 0 iff every vector holds.
     The stage vectors need a git binary - an absent git is a loud red,
     never a silent skip.  Zero network (the liveness probe is exercised
     only through the injected mock seam)."""
@@ -2186,193 +1826,6 @@ def selftest():
               and any(s["step"] == "T3" for s in receipt["steps"])
               and len(plan.get("would_execute_registry_steps", [])) == 3)
         results.append((ok, "W16 leafify plan positive", rc))
-        # W9 the unauthorized fire request: no authorizer and no grant
-        # statement, and (second call) a request seat different from
-        # the calling seat - each answers rc 1 with
-        # E-FIRE-NOT-AUTHORIZED, the receipt still emitted.
-        def _req(path, doc):
-            with open(path, "w", encoding="utf-8", newline="\n") as h:
-                h.write(json.dumps(doc, indent=2, sort_keys=True) + "\n")
-
-        fx = _git_fixture(os.path.join(base, "w9"))
-        req = os.path.join(base, "w9-request.json")
-        out = os.path.join(base, "w9-receipt.json")
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "prescription": RX_PUSH})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-a", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = (rc == 1 and doc["schema"] == SCHEMA
-              and doc["verdict"] == "FAIL"
-              and codes == [E_FIRE_NOT_AUTHORIZED])
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": "b", "files": ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": "0" * 64}},
-                   "rx_ref": "RX-9", "date": "2026-12-25",
-                   "grant": {"statement": "grant", "prescription":
-                             RX_PUSH, "branch": "b",
-                             "files": ["named-file.txt"]},
-                   "dry_run_receipt": os.path.join(base, "absent.json")})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-b", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = ok and rc == 1 and codes == [E_FIRE_NOT_AUTHORIZED]
-        results.append((ok, "W9 unauthorized fire request", rc))
-
-        # W10 a grant scoped to a different manifest answers rc 1 with
-        # E-FIRE-NOT-AUTHORIZED.
-        fx = _git_fixture(os.path.join(base, "w10"))
-        req = os.path.join(base, "w10-request.json")
-        out = os.path.join(base, "w10-receipt.json")
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": "b", "files": ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": "0" * 64}},
-                   "rx_ref": "RX-10", "date": "2026-12-25",
-                   "grant": {"statement": "grant", "prescription":
-                             RX_PUSH, "branch": "b",
-                             "files": ["named-file.txt", "other.txt"]},
-                   "dry_run_receipt": os.path.join(base, "absent.json")})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-a", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = rc == 1 and codes == [E_FIRE_NOT_AUTHORIZED]
-        results.append((ok, "W10 grant manifest mismatch", rc))
-
-        # W11 the prior-receipt precondition: a request naming no
-        # readable receipt answers E-FIRE-RECEIPT-MISSING; a request
-        # against a receipt certified on another branch answers
-        # E-FIRE-RECEIPT-STALE.
-        fx = _git_fixture(os.path.join(base, "w11"))
-        branch = read_head(fx)[0]
-        prior = os.path.join(base, "w11-dryrun.json")
-        run_cli(_args(fx, files="named-file.txt", json_out=prior))
-        req = os.path.join(base, "w11-request.json")
-        out = os.path.join(base, "w11-receipt.json")
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": branch, "files": ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": "0" * 64}},
-                   "rx_ref": "RX-11", "date": "2026-12-25",
-                   "grant": {"statement": "grant", "prescription":
-                             RX_PUSH, "branch": branch,
-                             "files": ["named-file.txt"]},
-                   "dry_run_receipt": os.path.join(base, "no-such.json")})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-a", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = rc == 1 and codes == [E_FIRE_RECEIPT_MISSING]
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": "other-branch", "files":
-                   ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": "0" * 64}},
-                   "rx_ref": "RX-11", "date": "2026-12-25",
-                   "grant": {"statement": "grant", "prescription":
-                             RX_PUSH, "branch": "other-branch",
-                             "files": ["named-file.txt"]},
-                   "dry_run_receipt": prior})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-a", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = ok and rc == 1 and codes == [E_FIRE_RECEIPT_STALE]
-        results.append((ok, "W11 receipt missing / stale", rc))
-
-        # W12 an injected constitution-face drift answers rc 1 with
-        # E-FIRE-ANCHOR-DRIFT (W2 pattern, fire-time code).
-        fx = _git_fixture(os.path.join(base, "w12"))
-        branch = read_head(fx)[0]
-        prior = os.path.join(base, "w12-dryrun.json")
-        run_cli(_args(fx, files="named-file.txt", json_out=prior))
-        _corrupt(fx, os.path.join("RSI-SetCI", "CHARTER.md"),
-                 "drifted fixture bytes\n")
-        digest = _sha256_of(os.path.join(fx, "named-file.txt"))
-        req = os.path.join(base, "w12-request.json")
-        out = os.path.join(base, "w12-receipt.json")
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": branch, "files": ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": digest}},
-                   "rx_ref": "RX-12", "date": "2026-12-25",
-                   "grant": {"statement": "grant", "prescription":
-                             RX_PUSH, "branch": branch,
-                             "files": ["named-file.txt"]},
-                   "dry_run_receipt": prior})
-        rc = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                           seat="seat-a", json_out=out))
-        with open(out, encoding="utf-8") as handle:
-            doc = json.load(handle)
-        codes = [row["code"] for row in doc["failure_codes"]]
-        ok = (rc == 1 and codes == [E_FIRE_ANCHOR_DRIFT]
-              and any("CHARTER.md" in row["detail"]
-                      for row in doc["failure_codes"]))
-        results.append((ok, "W12 fire-time anchor drift", rc))
-
-        # W13 one green authorization pass: byte-identical across two
-        # runs, zero float tokens, P4-P8 read authorized-for-fire, the
-        # AUTH step present, request and receipt paths in
-        # evidence_paths.
-        fx = _git_fixture(os.path.join(base, "w13"))
-        branch = read_head(fx)[0]
-        prior = os.path.join(base, "w13-dryrun.json")
-        run_cli(_args(fx, files="named-file.txt", json_out=prior))
-        with open(prior, encoding="utf-8") as handle:
-            dry = json.load(handle)
-        digest = _sha256_of(os.path.join(fx, "named-file.txt"))
-        req = os.path.join(base, "w13-request.json")
-        _req(req, {"schema": REQUEST_SCHEMA, "seat": "seat-a",
-                   "authorizer": "auth-1", "prescription": RX_PUSH,
-                   "branch": branch, "files": ["named-file.txt"],
-                   "file_digests": {"named-file.txt":
-                                    {"sha256": digest}},
-                   "rx_ref": "RX-13", "date": "2026-12-25",
-                   "grant": {"statement": "granted for this fixture",
-                             "prescription": RX_PUSH, "branch": branch,
-                             "files": ["named-file.txt"]},
-                   "dry_run_receipt": prior})
-        out1 = os.path.join(base, "w13-a.json")
-        out2 = os.path.join(base, "w13-b.json")
-        rc1 = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                            seat="seat-a", json_out=out1))
-        rc2 = run_cli(_args(fx, mode="fire-authorize", fire_request=req,
-                            seat="seat-a", json_out=out2))
-        with open(out1, "rb") as handle:
-            b1 = handle.read()
-        with open(out2, "rb") as handle:
-            b2 = handle.read()
-        doc = json.loads(b1.decode("utf-8"))
-        p4p8 = [row["verdict"] for row in doc["steps"]
-                if row["step"] in ("P4", "P5", "P6", "P7", "P8")]
-        auth = [row for row in doc["steps"] if row["step"] == "AUTH"]
-        floats = [t for t in b1.decode("utf-8").split('"')
-                  if t.count(".") == 1 and t.replace(".", "").isdigit()]
-        ok = (rc1 == 0 and rc2 == 0 and b1 == b2
-              and doc["verdict"] == "PASS"
-              and doc["mode"] == "fire-authorize"
-              and dry["verdict"] == "PASS"
-              and p4p8 == ["authorized-for-fire"] * 5
-              and len(auth) == 1
-              and auth[0]["verdict"] == "authorized-for-fire"
-              and req in doc["evidence_paths"]
-              and prior in doc["evidence_paths"]
-              and not floats)
-        results.append((ok, "W13 green fire authorization", rc1))
     finally:
         shutil.rmtree(base, ignore_errors=True)
     fails = 0
@@ -2392,13 +1845,10 @@ def main(argv=None):
         sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(
         description="SETCI-RSI prescription execution face (rsi-exec/1, "
-                    "dry-run and fire-authorize)")
-    ap.add_argument("--mode", default="dry-run",
-                    choices=["dry-run", "fire-authorize"],
-                    help="the execution mode (dry-run: the face never "
-                         "fires; fire-authorize: the authorization check "
-                         "renders the fire-time command list and never "
-                         "executes it)")
+                    "dry-run)")
+    ap.add_argument("--mode", default="dry-run", choices=["dry-run"],
+                    help="the execution mode (only dry-run exists: the "
+                         "face never fires)")
     ap.add_argument("--repo", default=".",
                     help="repository root to read (default: cwd)")
     ap.add_argument("--prescription", default=RX_PUSH,
@@ -2460,15 +1910,8 @@ def main(argv=None):
     ap.add_argument("--json", dest="json_out", default=None,
                     help="write the rsi-exec/1 receipt to this "
                          "caller-owned path (written on a refusal too)")
-    ap.add_argument("--fire-request", dest="fire_request", default=None,
-                    help="the caller-owned rsi-fire-request/1 request "
-                         "file for fire-authorize mode (seat, authorizer, "
-                         "prescription, branch, named-files manifest with "
-                         "per-file sha256 or size+md5, rx-ref, grant "
-                         "statement, dated line, prior dry-run receipt "
-                         "path)")
     ap.add_argument("--selftest", action="store_true",
-                    help="run the embedded W1-W13 vectors against temp "
+                    help="run the embedded W1-W8 vectors against temp "
                          "fixtures")
     args = ap.parse_args(argv)
     if args.selftest:
