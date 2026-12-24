@@ -31,11 +31,22 @@ Interface.
     The evidence file must not sit inside either product directory.
 
 Dependencies.
-    Python 3 stdlib only. The pinned coqc (default
-    D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe,
-    Rocq 9.3.0) is invoked by absolute path, never a bare PATH name. Every
-    coqc and ocaml invocation is wrapped by tools/cpu_guard.sh (-Direct:
-    one compile in flight at a time from this serial lane, exit code
+    Python 3 stdlib only. The coqc binary is resolved in one fixed order
+    (cross-machine form, wave RW-UPG7-20261224 G-6): the explicit --coqc
+    argument first, then the environment variable ROCWASH_COQC, then
+    shutil.which("coqc") on PATH, then the pinned path
+    D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe
+    as the last choice. An explicit --coqc that is missing on disk fails
+    loud immediately (a user instruction is never silently fallen
+    through); an env candidate that is set but missing falls through with
+    a loud stderr note; when no candidate resolves the lane fails loud
+    naming every candidate tried. The resolved binary is invoked by
+    absolute path, never a bare PATH name, and its resolution source
+    (flag/env/path/pinned) plus the candidates tried are recorded in the
+    evidence document. The version gate below still pins Rocq 9.3, so
+    whichever candidate resolves must be a 9.3 coqc. Every coqc and
+    ocaml invocation is wrapped by tools/cpu_guard.sh (-Direct: one
+    compile in flight at a time from this serial lane, exit code
     passthrough). The ocaml compile leg reuses tools/_abl1_4b_compile.py
     with the pinned opam bin prepended to PATH; when ocamlc/ocamldep are
     absent from that bin the leg is recorded skipped loudly, never
@@ -58,7 +69,8 @@ Exit-codes.
     exclusion recorded loud in the document, the COMPILE-RED stdout lines,
     and the final marker); 1 = fail-loud (version gate red, extraction leg
     red on a compiled module, dependency cycle, non-empty destination,
-    missing pinned coqc); 2 = usage.
+    missing coqc: explicit --coqc absent on disk, or no candidate
+    resolving); 2 = usage.
 """
 
 import argparse
@@ -81,6 +93,7 @@ MAGIC_TOKEN = "Obj.magic"  # line-counting grep semantics, mirror of verify/r4_c
 ERASURE_RE = re.compile(r"^\s*type\s+[^=\n]+=\s*__\s*$")  # mirror of verify/r4_conjunction.py:74
 DEFAULT_COQC = "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe"
 DEFAULT_OCAML_BIN = "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin"
+ENV_COQC = "ROCWASH_COQC"  # env candidate in the coqc resolution order (G-6)
 
 STMT_RE = re.compile(
     r"^(Fixpoint|CoFixpoint|Definition|Theorem|Lemma|Corollary|Proposition"
@@ -93,6 +106,62 @@ VERSION_RE = re.compile(r"version (\d+)\.(\d+)")
 def fail(msg):
     sys.stderr.write("FAIL-LOUD: %s\n" % msg)
     return 1
+
+
+def resolve_coqc(flag_value):
+    """Fixed coqc resolution order (G-6, wave RW-UPG7-20261224): the
+    explicit --coqc argument first, then the ROCWASH_COQC environment
+    variable, then shutil.which("coqc") on PATH, then the pinned path as
+    the last choice. Returns (path, source, candidates, error): path is
+    the resolved coqc used for every invocation, source is one of
+    flag/env/path/pinned, candidates is the full tried list recorded in
+    the evidence document, and error is a fail-loud message or None. An
+    explicit flag missing on disk is a hard fail right here (a user
+    instruction is never silently fallen through); an env candidate that
+    is set but missing falls through with a loud stderr note; when no
+    candidate resolves the error names every candidate with its
+    set/found/missing status. The version gate in main still pins Rocq
+    9.3 regardless of which candidate resolves."""
+    tried = [{"candidate": "--coqc argument", "value": flag_value,
+              "outcome": "not given" if not flag_value else None}]
+    if flag_value:
+        if os.path.isfile(flag_value):
+            tried[-1]["outcome"] = "selected"
+            return flag_value, "flag", tried, None
+        tried[-1]["outcome"] = "set but missing on disk - fail loud"
+        return None, None, tried, (
+            "explicit --coqc missing on disk: %s (a user instruction is never "
+            "silently fallen through)" % flag_value)
+    env_value = os.environ.get(ENV_COQC)
+    tried.append({"candidate": "env %s" % ENV_COQC, "value": env_value,
+                  "outcome": "not set"})
+    if env_value:
+        if os.path.isfile(env_value):
+            tried[-1]["outcome"] = "selected"
+            return env_value, "env", tried, None
+        tried[-1]["outcome"] = "set but missing on disk - fell through"
+        sys.stderr.write("NOTE-LOUD: env %s=%s is not a file on disk - falling "
+                         "through to the next candidate\n" % (ENV_COQC, env_value))
+    which_value = shutil.which("coqc")
+    tried.append({"candidate": "shutil.which(\"coqc\")", "value": which_value,
+                  "outcome": "not found on PATH" if not which_value else None})
+    if which_value:
+        # shutil.which may return a relative path for a relative PATH entry;
+        # this lane invokes coqc by absolute path only
+        which_value = os.path.abspath(which_value)
+        tried[-1]["value"] = which_value
+        tried[-1]["outcome"] = "selected"
+        return which_value, "path", tried, None
+    tried.append({"candidate": "pinned default", "value": DEFAULT_COQC,
+                  "outcome": None})
+    if os.path.isfile(DEFAULT_COQC):
+        tried[-1]["outcome"] = "selected"
+        return DEFAULT_COQC, "pinned", tried, None
+    tried[-1]["outcome"] = "missing on disk"
+    return None, None, tried, (
+        "no coqc candidate resolved - candidates tried: " +
+        "; ".join("%s: value=%r, %s" % (c["candidate"], c["value"], c["outcome"])
+                  for c in tried))
 
 
 def md5_of(path):
@@ -172,7 +241,12 @@ def main(argv=None):
     ap.add_argument("--bare-dir", required=True, help="destination for bare products (absent or empty)")
     ap.add_argument("--probe-dir", required=True, help="destination for probe products (absent or empty)")
     ap.add_argument("--evidence", required=True, help="path for the emission evidence JSON (outside both product dirs)")
-    ap.add_argument("--coqc", default=DEFAULT_COQC, help="pinned coqc path")
+    ap.add_argument("--coqc", default=None,
+                    help="coqc binary; fixed resolution order: this argument "
+                         "first, then env ROCWASH_COQC, then shutil.which on "
+                         "PATH, then the pinned path as the last choice; an "
+                         "explicit argument missing on disk fails loud and "
+                         "so does no candidate resolving")
     ap.add_argument("--ocaml-bin", default=DEFAULT_OCAML_BIN, help="pinned opam bin for the ocaml leg")
     ap.add_argument("--tools-dir", default=None, help="tools dir (default <repo>/tools)")
     args = ap.parse_args(argv)
@@ -182,13 +256,18 @@ def main(argv=None):
     except Exception:
         pass
 
+    # ---- 0. coqc resolution (G-6 fixed order: flag > env > PATH > pinned)
+    coqc_resolved, coqc_source, coqc_candidates, coqc_error = resolve_coqc(args.coqc)
+    if coqc_error:
+        return fail(coqc_error)
+
     repo = os.path.abspath(args.repo)
     src = os.path.abspath(args.src) if args.src else os.path.join(repo, "verified")
     tools_dir = os.path.abspath(args.tools_dir) if args.tools_dir else os.path.join(repo, "tools")
     global CPU_GUARD
     CPU_GUARD = os.path.join(tools_dir, "cpu_guard.sh")
 
-    for label, path in (("--coqc", args.coqc), ("cpu_guard wrapper", CPU_GUARD),
+    for label, path in (("--coqc", coqc_resolved), ("cpu_guard wrapper", CPU_GUARD),
                         ("_abl1_4b_compile.py", os.path.join(tools_dir, "_abl1_4b_compile.py"))):
         if not os.path.isfile(path):
             return fail("%s missing on disk: %s" % (label, path))
@@ -204,7 +283,7 @@ def main(argv=None):
             return fail("--evidence must live outside both product directories")
 
     # ---- 1. version gate (the coq-verify lane's own gate shape: major.minor == 9.3)
-    rc, out = guarded_run([args.coqc, "--version"], repo)
+    rc, out = guarded_run([coqc_resolved, "--version"], repo)
     m = VERSION_RE.search(out)
     if rc != 0 or not m or (int(m.group(1)), int(m.group(2))) != (9, 3):
         return fail("version gate red: coqc rc=%d version line=%r - this lane "
@@ -264,7 +343,7 @@ def main(argv=None):
     compile_red = []
     for base in order:
         target = os.path.join(world, os.path.relpath(modules[base], src))
-        rc, out = guarded_run([args.coqc, "-native-compiler", "no", "-q"] + q_args() + [target], world)
+        rc, out = guarded_run([coqc_resolved, "-native-compiler", "no", "-q"] + q_args() + [target], world)
         compile_results[base] = rc
         logs.append({"module": base, "rc": rc})
         if rc != 0:
@@ -322,7 +401,7 @@ def main(argv=None):
                 fh.write("From Stdlib Require Import Extraction.\n"
                          "Require %s.\nSeparate Extraction %s.\n"
                          % (base, " ".join("%s.%s" % (base, n) for n in parsed[base]["statements"])))
-            rc, out = guarded_run([args.coqc, "-native-compiler", "no", "-q"] + q_args() + [driver], scratch)
+            rc, out = guarded_run([coqc_resolved, "-native-compiler", "no", "-q"] + q_args() + [driver], scratch)
             ml = os.path.join(scratch, "%s.ml" % base)
             mli = os.path.join(scratch, "%s.mli" % base)
             produced = sorted(f for f in os.listdir(scratch) if f.endswith((".ml", ".mli")))
@@ -373,7 +452,7 @@ def main(argv=None):
                 fh.write('From Stdlib Require Import Extraction.\n'
                          'Require %s.\nExtraction "probe_%s.ml" %s.\n'
                          % (base, base, " ".join("%s.%s" % (base, n) for n in refs)))
-            rc, out = guarded_run([args.coqc, "-native-compiler", "no", "-q"] + q_args() + [driver], scratch)
+            rc, out = guarded_run([coqc_resolved, "-native-compiler", "no", "-q"] + q_args() + [driver], scratch)
             ml = os.path.join(scratch, "probe_%s.ml" % base)
             mli = os.path.join(scratch, "probe_%s.mli" % base)
             produced = sorted(f for f in os.listdir(scratch) if f.endswith((".ml", ".mli")))
@@ -428,7 +507,9 @@ def main(argv=None):
     evidence = {
         "tool": PROG, "schema": SCHEMA,
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "repo": repo, "src": src, "coqc": args.coqc,
+        "repo": repo, "src": src, "coqc": coqc_resolved,
+        "coqc_source": coqc_source,
+        "coqc_candidates_tried": coqc_candidates,
         "coqc_version_line": version_line,
         "dependency_order": order,
         "modules": module_records, "totals": totals,

@@ -157,3 +157,56 @@ that cannot compile cannot extract, and no product here may be read as its
 extraction evidence. The repo-scoped PASS above is the three-source
 conjunction over this product set plus the word-face net; it is not a claim
 that every file under `verified/` has been extracted.
+
+## 5. W-1 redemption addendum (RW-UPG7-20261224, first-hand 2026-12-25)
+
+This section is the redemption record promised by section 3 ("the proof
+repair belongs to a future item"); the section 2-4 sentences above are the
+UPg6 adjudication of record and stay verbatim. The standing compile red of
+`verified/cure/cure_invariants.v` is cured this wave (GAP-[RWUPG6]-[16],
+redeemed as wave item W-1): ten proof-body sites repaired, every Lemma and
+Theorem statement byte-identical, zero axioms, zero admits, zero skips. The
+module compiles rc=0 under the pinned Rocq 9.3.0 coqc and its 59
+`Print Assumptions` commands answer 59 times "Closed under the global
+context" with zero `Axioms:`/`Assumptions:` lines. No compile-duration
+claim is recorded here (durations are machine-relative); the certain facts
+are the exit code and the Closed count.
+
+Coverage boundary narrowed 34 -> 35: the products now cover the 35 modules
+that compile. Bare face: 70 files, 35 modules. Probe face: 42 files, 21
+modules - and this number needs its honest record. The recon round
+predicted the probe face would stay at 20 modules / 40 files (the
+no-cross-reference skip bucket growing 15 -> 16), measuring by Require
+edges; the landed rule itself decides differently. The probe leg of
+`verify/_r4_extract_emit.py` (unchanged this wave) fires for any compiled
+module when any other tree module's text mentions one of its statement
+names, and skips only then. At the UPg6 baseline `cure_invariants` was
+compile-red, so its probe leg never ran at all - that, not an absence of
+cross-references, is why the face sat at 40 files. With the compile red
+cured the rule applies: other modules' text names seven of its statement
+identifiers (`slot`, `canon`, `decode`, `face`, `digest`, `manifest`,
+`verdict` - the generic type names it shares with the model modules), its
+probe products are emitted, and the skip bucket reads 14 of 35. The
+prediction is falsified by the rule's own text; this section is that
+record, and nothing was trimmed to keep the old count.
+
+Emission determinism carries over: the 68 carried bare products and the 40
+carried probe products are byte-identical to the UPg6 landing (working
+copies normalized to LF per `.gitattributes`; the tree diff of the
+re-emission is exactly the four new cure products). Gate readings this
+redemption produced (first-hand, from the repository root):
+
+```bash
+python -I verify/r4_conjunction.py --scope verified \
+  --bare-dir verified/extraction-products/bare_products \
+  --probe-dir verified/extraction-products/probe_products \
+  --out-dir <caller-named temp path>
+# bare MEASURED ml=0 mli=0 products=70; probe MEASURED ml=0 mli=0 products=42;
+# five_pattern MEASURED count=0 stations=0 files=35; VERDICT: PASS, exit 0
+```
+
+The README boundary sentences that carry the 34-module wording
+(`README.md`, `tests/README.md`, `README_EN.md`, `docs/en/architecture.md`)
+sit outside this wave's lane; their 34 -> 35 sync is registered as
+GAP-[RWUPG7]-[1] and awaits the dispatcher disposition. Until then this
+section is the coverage statement of record for the 35-module state.
