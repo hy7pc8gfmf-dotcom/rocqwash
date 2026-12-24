@@ -32,6 +32,21 @@ set -u
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 FIX="$REPO/tests/fixtures"
+
+# ---------- test isolation: fixture commits never gpg-sign (20261224) ----------
+#   The host's global git config carries commit.gpgsign=true; every fixture
+#   `git commit` inside the cases then calls gpg, and on a cold gpg-agent
+#   the passphrase prompt has no TTY - the case hangs forever with zero
+#   CPU (the 20261224 local-lane stall family: t_watch/t_push_gate/
+#   t_destructive_matrix each pinned the suite 30+ minutes).  Point
+#   GIT_CONFIG_GLOBAL at an empty file for the whole case tree: fixture
+#   commits run unsigned, fast, and environment-independent.  The suite's
+#   own outputs and judgments are unaffected (cases set identities via
+#   per-call -c flags).
+GIT_CONFIG_GLOBAL_FILE="$(mktemp "${TMPDIR:-/tmp}/rw-suite-empty-global.XXXXXX")"
+: > "$GIT_CONFIG_GLOBAL_FILE"
+export GIT_CONFIG_GLOBAL="$GIT_CONFIG_GLOBAL_FILE"
+
 PY=${ROCWASH_PY:-}
 # Interpreter fallback chain (20261211): when ROCWASH_PY is unset, probe the
 # candidates in order and keep the first that actually runs.  The Windows
@@ -1623,29 +1638,80 @@ t_repair_pin() {
 # ---------- summary execution ----------
 
 echo "== rocqwash tests/ self-test suite (repo=${REPO}) =="
-for c in $CASES; do
-  TOTAL=$((TOTAL + 1))
-  if "$c" >"$LOG" 2>&1; then
-    PASS=$((PASS + 1))
-    printf '[%d/%d] %-26s PASS\n' "$TOTAL" "$NCASES" "$c"
-  else
-    rc=$?
-    if [ "$rc" -eq 111 ]; then
+# ---------- case execution: serial (default) or parallel (opt-in) ----------
+#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 107 cases are
+#   mutually independent (each a selftest with temp-only writes and no
+#   fixed ports), so the parallel form compresses the wall time ~Nx on an
+#   idle multi-core host while the report stays byte-identical to the
+#   serial form: per-case logs, then one report pass in roster order.
+#   Default 1 keeps the serial loop untouched (the flaky_guard/advisory
+#   parsing contract rides these same output shapes).
+SUITE_JOBS="${ROCWASH_SUITE_JOBS:-1}"
+case "$SUITE_JOBS" in ''|*[!0-9]*) SUITE_JOBS=1 ;; esac
+if [ "$SUITE_JOBS" -gt 1 ]; then
+  SUITE_PAR="$(mktemp -d "${TMPDIR:-/tmp}/rw-suite-par.XXXXXX")"
+  TOTAL=0
+  for c in $CASES; do
+    TOTAL=$((TOTAL + 1))
+    (
+      if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
+        echo 0 >"$SUITE_PAR/$c.rc"
+      else
+        echo $? >"$SUITE_PAR/$c.rc"
+      fi
+    ) &
+    if [ "$((TOTAL % SUITE_JOBS))" -eq 0 ]; then wait; fi
+  done
+  wait
+  IDX=0
+  for c in $CASES; do
+    IDX=$((IDX + 1))
+    rc="$(cat "$SUITE_PAR/$c.rc" 2>/dev/null || echo 1)"
+    CASE_LOG="$SUITE_PAR/$c.log"
+    if [ "$rc" -eq 0 ]; then
+      PASS=$((PASS + 1))
+      printf '[%d/%d] %-26s PASS\n' "$IDX" "$NCASES" "$c"
+    elif [ "$rc" -eq 111 ]; then
       SKIP=$((SKIP + 1)); SKIPS="$SKIPS $c"
-      printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$TOTAL" "$NCASES" "$c"
+      printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$IDX" "$NCASES" "$c"
     else
       FAIL=$((FAIL + 1)); REDS="$REDS $c"
-      printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$TOTAL" "$NCASES" "$c" "$rc"
+      printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$IDX" "$NCASES" "$c" "$rc"
       echo "-------- $c output (first 120 lines) --------"
-      sed -n '1,120p' "$LOG"
+      sed -n '1,120p' "$CASE_LOG"
       echo "-------- $c FAIL-detail lines --------"
-      grep -nE 'FAIL|RED|Error|Traceback' "$LOG" | head -60
+      grep -nE 'FAIL|RED|Error|Traceback' "$CASE_LOG" | head -60
       echo "-------- $c output (last 20 lines) --------"
-      tail -20 "$LOG"
+      tail -20 "$CASE_LOG"
       echo "------------------------------------"
     fi
-  fi
-done
+  done
+  rm -rf "$SUITE_PAR"
+else
+  for c in $CASES; do
+    TOTAL=$((TOTAL + 1))
+    if "$c" >"$LOG" 2>&1; then
+      PASS=$((PASS + 1))
+      printf '[%d/%d] %-26s PASS\n' "$TOTAL" "$NCASES" "$c"
+    else
+      rc=$?
+      if [ "$rc" -eq 111 ]; then
+        SKIP=$((SKIP + 1)); SKIPS="$SKIPS $c"
+        printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$TOTAL" "$NCASES" "$c"
+      else
+        FAIL=$((FAIL + 1)); REDS="$REDS $c"
+        printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$TOTAL" "$NCASES" "$c" "$rc"
+        echo "-------- $c output (first 120 lines) --------"
+        sed -n '1,120p' "$LOG"
+        echo "-------- $c FAIL-detail lines --------"
+        grep -nE 'FAIL|RED|Error|Traceback' "$LOG" | head -60
+        echo "-------- $c output (last 20 lines) --------"
+        tail -20 "$LOG"
+        echo "------------------------------------"
+      fi
+    fi
+  done
+fi
 
 echo "== summary: $PASS pass / $FAIL failing / $SKIP skipped / $TOTAL cases total =="
 if [ "$SKIP" -ne 0 ]; then
