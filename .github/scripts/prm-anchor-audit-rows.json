@@ -1,0 +1,38 @@
+[
+  {
+    "label": true,
+    "verdict": "MATCH",
+    "grade": "G1",
+    "route": "rocqwash CI",
+    "run_id": 51351300783,
+    "workflow": "rocqwash CI",
+    "head_sha": "e039b294ec871ea97d476fc34f297b5b9b76cca4",
+    "conclusion_at_pin": "success",
+    "label_derivation": "the judged label is derived from the run's own conclusion at pin time (success -> true, failure -> false, read-only runs API); a later conclusion flip lands as anchor disagreement data at rc=0 - the audit gate reds only on anchor-unavailable or zero consumable rows, never on disagreement",
+    "pinned_at": "2026-12-24"
+  },
+  {
+    "label": true,
+    "verdict": "MATCH",
+    "grade": "G1",
+    "route": "coq verify (Rocq 9.3)",
+    "run_id": 51351300909,
+    "workflow": "coq verify (Rocq 9.3)",
+    "head_sha": "e039b294ec871ea97d476fc34f297b5b9b76cca4",
+    "conclusion_at_pin": "success",
+    "label_derivation": "the judged label is derived from the run's own conclusion at pin time (success -> true, failure -> false, read-only runs API); a later conclusion flip lands as anchor disagreement data at rc=0 - the audit gate reds only on anchor-unavailable or zero consumable rows, never on disagreement",
+    "pinned_at": "2026-12-24"
+  },
+  {
+    "label": true,
+    "verdict": "MATCH",
+    "grade": "G1",
+    "route": "RSI anchors gate",
+    "run_id": 51351301249,
+    "workflow": "RSI anchors gate",
+    "head_sha": "e039b294ec871ea97d476fc34f297b5b9b76cca4",
+    "conclusion_at_pin": "success",
+    "label_derivation": "the judged label is derived from the run's own conclusion at pin time (success -> true, failure -> false, read-only runs API); a later conclusion flip lands as anchor disagreement data at rc=0 - the audit gate reds only on anchor-unavailable or zero consumable rows, never on disagreement",
+    "pinned_at": "2026-12-24"
+  }
+]

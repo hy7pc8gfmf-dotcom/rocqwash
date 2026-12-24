@@ -61,7 +61,7 @@ definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 - **probe** - a trial compile: candidate files are compiled with `rocq c` inside a world and triaged by exit code into washable / born-clean / red-cause classes.
 - **gate4 / gate6 / gate7** - numbered checkpoints on the canonical path: gate4 = comment hygiene; gate6 = census wrapper (`verify/verify_gate6.py`); gate7 = English adaptation (CJK→0 plus the five-field header cap).
 - **W13** - the generation-gap seam probe (`seam/seam_probe.py`): classifies why a washed statement still fails, by four mechanism fingerprints, each mapped to a prescription.
-- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean; the gate is resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest` and `t_r4_conjunction_live` in `tests/run_tests.sh`: the bundled fixture scope `verify/fixtures/r4_live_pass` reads VERDICT: PASS (exit 0), while the repo-scoped run over the `verified/` tree reads PARTIAL (exit 3) because the bare full-extraction and probe extraction products are absent repo-wide and the five-pattern net holds 2 adjudication stations (`verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`, P5 implicit-binder shape) - see the honest-boundaries register in README_EN.md.
+- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean; the gate is resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest`, `t_r4_conjunction_live`, and `t_r4_conjunction_repo_pass` in `tests/run_tests.sh`: the bundled fixture scope `verify/fixtures/r4_live_pass` reads VERDICT: PASS (exit 0), and the repo-scoped run over the `verified/` tree also reads VERDICT: PASS (exit 0) - the bare and probe extraction products live under `verified/extraction-products/` (emitted by `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 34 modules that compile), and the two former five-pattern stations (`verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`) were adjudicated false_positive (P5 implicit-binder shape) and corrected on 2026-12-24; the adjudication artifact, the coverage boundary (`cure_invariants` carries a standing baseline compile red and no extraction product), and the regeneration commands live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md` - see the honest-boundaries register in README_EN.md.
 - **N=N** - the name-table assertion: the extractor reads N statement names before the wash and asserts the washed file declares exactly those N names in the same order (exit 2 on mismatch).
 - **world** - a self-contained copy of a source tree with its own dependency closure; probes compile against a world, and multi-world (UNION v2) manifests freeze per-world md5 trees.
 
@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（104 例）/ CI 工作流占位 - test suite (105 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（例数以 tests/README.md 为正）/ CI 工作流占位 - test suite (case count: tests/README.md is the live authority) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -126,7 +126,7 @@ rocqwash/
 > the `verify/` unified entry is concluded/closed (explicit sub-verb routing `cli/rocqwash verify gate4|verify_vo|verify_gate6|retrofit`,
 > rqadapt landed the three sub-verbs on October 31, 2026; a fourth inspection pass added verify_gate6 on November 1, 2026); `certify/`
 > carries the same explicit routing `cli/rocqwash certify freeze|push_gate|frozen8` (a fifth inspection pass added
-> frozen8 on November 1, 2026) - the frozen pieces zero-change; the R4 extraction-side three sources remain open work.
+> frozen8 on November 1, 2026) - the frozen pieces zero-change; the R4 extraction-side three sources landed on 2026-12-24 (RW-UPG6 wave V-1: products under `verified/extraction-products/`, the two five-pattern stations adjudicated false_positive and corrected, coverage boundary recorded beside the products).
 > v30 addendum (November 3, 2026, probe-effort tooling round): `wash/probe_engine.py` batch closure-compatibility
 > probe (tool citation) / check (generic sense) engine + `tools/chain_graph.py` multi-ledger chain-root graph + `tools/ledger_sync.py`
 > probe × status-ledger synchronizer (E1 dedup / E3 ghost / column validation fail-loud) - generalizing the W13/W25/ledger
@@ -317,7 +317,17 @@ rocqwash/
 > repo-scoped run over `verified/` reads PARTIAL (exit 3: bare and probe extraction
 > products absent repo-wide, two five-pattern stations `verified/cure/cure_invariants.v:91`
 > and `verified/protocol/RoundSupport.v:33` standing); the suite roster in the Repository
-> Layout now reads 100 cases.
+> Layout now reads 105 cases.
+>
+> V-1 landing addendum (December 24, 2026, the RW-UPG6-20261224 wave): the repo-scoped
+> run over `verified/` reads VERDICT: PASS (exit 0) - the canonical bare and probe
+> extraction products landed under `verified/extraction-products/` (emitted by
+> `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 34 modules
+> that compile) and the two five-pattern stations were adjudicated false_positive (P5
+> implicit-binder shape) and corrected; the coverage boundary (`cure_invariants` carries a
+> standing baseline compile red and no extraction product) and the per-module evidence
+> live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md`;
+> suite case `t_r4_conjunction_repo_pass` pins the reading; the roster now reads 107 cases.
 
 ## Recursive Evolution Layer: Self-Verification, MCP, and the Capability Index
 
@@ -325,7 +335,7 @@ Since November 19, 2026 the toolchain closes its own loop: it audits its own
 tree, repairs its own failing cases, and verifies its own verifiers.
 
 - **Recursive tool family** (`tools/`): `tree_audit.py` (read-only tree health census over `.v`/`.lean` sources), `axiom_guard.py` (repo-wide axiom guard, one `Print Assumptions` verdict per theorem), `auto_round.py` (round admission, commit, ledger, rollback), `scheduler_lite.py` (TODO-SEAT threshold trigger), `repair_scope.py` (shared exclusion roster for the repair faces), `repair_weekly.py` (repair-outcome weekly distribution), `selfevolve_round.py` (one deterministic mechanical round: census → apply → verify → commit → push → CI judge).
-- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 102 non-underscore-prefixed `tools/*.py` (105 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
+- **Meta-verification layer**: `tests/test_tool_selftests.py` enumerates the selftest universe - the 103 non-underscore-prefixed `tools/*.py` (106 files minus 3 `_` helpers) - and runs every declared `--selftest`, failing loudly on a red, missing, or unexempted face; mounted in the suite as the `t_tool_selftests` case.
 - **Methodology canon**: [docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md) - the seven laws, the seven pillars, and the section 7 live walk-through of the November 19–21, 2026 chain.
 - **CI failing-case classification**: [docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5 - the 19-class table (R1–R19) behind the recursive-era CI whitepaper badge above.
 - **Per-tool contract surface**: [docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md) - one entry per tool, seven fields each (path, one-line purpose, invocation form, copyable example, imports, network face, SKIP face).
@@ -409,7 +419,7 @@ cli/rocqwash certify push_gate union-check --manifest union.json
 python3 watch/watch.py ci --runs-json runs.json
 
 # Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address - --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header - so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
-python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com
+python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com  # example value; resolve GitHub's current IP at use time
 
 # Post-push ls-remote double-read confirmation
 python3 watch/watch.py confirm --repo . --remote origin --branch main --sha <sha>
@@ -531,7 +541,9 @@ channel; its `--track main` face opts into the moving tip.
 
 Step 3's wash rests on one type-theoretic fact: `Set` and `Prop` are mutually
 exclusive sorts in Coq/Rocq, so Prop-carried statements are rewritten onto
-Set-carried predicate forms rather than edited in place (see Terms).
+Set-carried predicate forms rather than edited in place (see Terms; the
+"Semantic Boundary of the Wash" section below states what this rewrite does
+and does not claim).
 
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
@@ -542,6 +554,53 @@ Set-carried predicate forms rather than edited in place (see Terms).
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
 
 Each step must pass before the next. Any failure = honest WIP, no green-washing.
+
+## Semantic Boundary of the Wash (what is claimed, what is not)
+
+The wash claims no Prop→Set semantic equivalence. A generic Prop→Set conversion
+changes eliminability and proof-irrelevance, so "the statement means the same
+thing once carried by `Set`" is not a claim of this repository.
+
+The only claim carried is narrower: conclusion-position predicate-carrier replacement
+plus compile reachability. The five canonical mappings (Step 3
+above) rewrite the carrier of a statement whose conclusion position holds a
+predicate, and a rewrite is accepted only when the rewritten file compiles
+under the pinned Rocq 9.3.0 toolchain (Step 4). Nothing outside that pair is
+claimed. The replacement engine supports the narrow claim by construction:
+`wash/wash_engine.py` performs exact-string replacement with a count
+assertion, replays idempotently, and never guesses a target - the mapping
+ledger comes from upstream triage. A mechanism that replaces named strings
+and demands a green compile cannot silently carry an equivalence claim.
+
+Where the boundary shows - counterexamples and non-applicable conditions:
+
+- **A `QeqT` goal rejects `Qeq` rewriting** (a corollary of the Set/Prop
+  mutual exclusion; see Terms and the Core barrier note under "Why rocqwash").
+  Rewriting the carrier changes which rewrites are admissible - that is the
+  visible face of the non-equivalence.
+- **Erasure is real and reads as debt, not equivalence.** The extractor erases
+  `Prop`; the red fixture family `verify/fixtures/r4_live_red/` carries
+  `Obj.magic` stations (`bare_products/leaf.ml:1`), and the R4 gate (Step 5)
+  reports them instead of explaining them away.
+- **Non-applicable conditions**, from the six erasure clusters of
+  `verify/erasure_classifier.py` (cited here, not modified): cluster 5
+  (premise-position) erasure is legal because premises may stay logical -
+  outside the conclusion-position guarantee; cluster 6 (inner-component)
+  stations need manual review - also outside the guarantee; cluster 3
+  (neq-conclusion) is real debt that carrier replacement cannot dissolve,
+  and the classifier prescribes a statement-face rewrite to the
+  carrier-equality negation form. Clusters 1 and 4 are candidates for human
+  adjudication, not verdicts; the classifier itself is a first-pass advisor,
+  never a final verdict.
+
+**Cross-validation status (explicit, nothing pre-claimed)**: the external
+benchmark item of the same work wave measures scan recall, post-wash Rocq 9.3
+compile rate, and erasure equivalence on public Rocq projects. Its artifact
+directory `benchmark/artifacts/` was absent at this section's write time
+(2026-12-24, tree `e039b294`), so no measured number is quoted here. When the
+artifact lands, this paragraph gains its path and readings by a follow-up
+edit in the same wave; until then the cross-validation is pending and is
+tracked as gap GAP-[RWUPG6]-[10].
 
 ## Four W13 Seam Mechanisms (Generation-Gap Auto-Classification)
 

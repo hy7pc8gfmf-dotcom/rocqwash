@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 99-case suite one case at a time with a
+# Purpose.  Run the statically rostered 105-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,7 +21,7 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (99
+# Evidence.  One case per t_* function below; the per-case contract tables (105
 #   rows) live in tests/README.md; the CASES roster count is pinned by
 #   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
 #   is never written at run time.
@@ -232,8 +232,10 @@ t_dual_scan \
  t_detached_safe_derive \
  t_rwf_battery \
  t_rsi_anchors \
+ t_rsi_exec \
  t_r4_conjunction_selftest \
  t_r4_conjunction_live \
+ t_r4_conjunction_repo_pass \
  t_net_diag_selftest \
  t_net_diag_regression \
  t_prm_faces_regression \
@@ -1376,6 +1378,33 @@ t_rsi_anchors() {
   "$PY" -B "$REPO/tests/t_rsi_anchors.py"
 }
 
+t_rsi_exec() {
+  # 20261224 RW-UPG6-20261224 wave hookup (V-2): the SETCI-RSI prescription
+  # execution face (tools/rsi_exec.py, rsi-exec/1 dry-run; the V-2 item that
+  # advances U-2b's read-only rsi-state face to a callable prescription
+  # face).  The standalone case body (tests/t_rsi_exec.py) runs three
+  # stanzas, each keeping its own rc so no red masks another: (1) the
+  # face's frozen W1-W8 selftest over temp fixtures (the green full
+  # chain, the constitution-face md5 drift refusing with the typed
+  # E-ANCHOR-CONSTITUTION code, the lawful evolution-face drift logged
+  # as a lawful-growth row per the anchors.json 2026-12-20b/2026-12-23
+  # amendments, the dead-window liveness probe mock, the exactly-N
+  # over-stage refusal, evidence-on-red plus byte determinism, the
+  # repair-canon registered-not-implemented typed refusal, and the
+  # born-clean precheck); (2) the live PASS shape over the real tree:
+  # the frozen acceptance invocation (--mode dry-run --prescription
+  # push-canon) answers rc 0 PASS with the eight-anchor gate 8/8 green
+  # and the full P1-P8 + NET-HEAL step roster (the same resolve-root
+  # join as t_rsi_anchors) - the standing proof the SETCI-RSI
+  # prescriptions are callable; (3) the live refusal shape: a manifest
+  # naming an absent file refuses rc 1 with E-STAGE-MISMATCH and the
+  # receipt still lands.  The dry-run face never fires (no fire mode
+  # exists): zero network by default, spawned children ride -I -B with
+  # PYTHONDONTWRITEBYTECODE=1, writes only to caller-named temp paths
+  # outside the repository.
+  "$PY" -B "$REPO/tests/t_rsi_exec.py"
+}
+
 t_r4_conjunction_selftest() {
   # 20261222 RW-UPG3-20261222 wave hookup (U-3b): the R4 three-source
   # extraction-audit conjunction gate selftest (verify/r4_conjunction.py).
@@ -1410,9 +1439,10 @@ t_r4_conjunction_live() {
   # and print VERDICT: PASS; the paired red fixture (one Obj.magic on the
   # bare .ml face) must exit exactly 1 and print VERDICT: RED - the RED
   # fixture is what pins the gate's dual-face magic accounting externally,
-  # not decoration.  The scoped run over the repo verified/ tree stays
-  # PARTIAL (rc 3) while no extraction-product directory is supplied; this
-  # case never runs that scope and never upgrades a PARTIAL.  Stdout is
+  # not decoration.  The repo-scoped run over the verified/ tree moved to its
+  # own case t_r4_conjunction_repo_pass (20261224 wave V-1: canonical
+  # extraction products under verified/extraction-products/); this case
+  # never runs that scope.  Stdout is
   # captured in a shell variable and --out-dir is never pointed into the
   # repository (the suite's zero-write contract holds).  Zero compile, zero
   # network, zero repository writes.
@@ -1434,6 +1464,38 @@ t_r4_conjunction_live() {
   rc=$?
   [ "$rc" -eq 1 ] || { echo "dirty fixture should read RED exit 1, got $rc"; printf '%s\n' "$out"; return 1; }
   printf '%s' "$out" | grep -q 'VERDICT: RED' || { echo "dirty fixture output is missing the VERDICT: RED line"; printf '%s\n' "$out"; return 1; }
+}
+
+t_r4_conjunction_repo_pass() {
+  # 20261224 RW-UPG6-20261224 wave hookup (V-1): the repo-scoped three-source
+  # conjunction over the verified/ tree with the canonical extraction products
+  # (verified/extraction-products/bare_products and probe_products, emitted by
+  # verify/_r4_extract_emit.py under the pinned Rocq 9.3.0 coqc).  The two
+  # former five-pattern stations (verified/cure/cure_invariants.v:91,
+  # verified/protocol/RoundSupport.v:33) were adjudicated false_positive (P5
+  # implicit-binder shape) and corrected; the artifact and the per-module
+  # emission boundary live beside the products
+  # (verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md:
+  # the products cover the 34 modules that compile; cure_invariants carries a
+  # standing baseline compile red, recorded there, and carries no extraction
+  # product).  The gate reads VERDICT: PASS rc 0.  Stdout is captured in a
+  # shell variable and --out-dir never points into the repository (the
+  # suite's zero-write contract holds).  Zero compile, zero network, zero
+  # repository writes.
+  local out rc tmp
+  tmp=$(mktemp -d)
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verified" \
+        --bare-dir "$REPO/verified/extraction-products/bare_products" \
+        --probe-dir "$REPO/verified/extraction-products/probe_products" \
+        --out-dir "$tmp" 2>/dev/null)
+  rc=$?
+  rm -rf "$tmp"
+  [ "$rc" -eq 0 ] || { echo "repo-scoped run should read PASS exit 0, got $rc"; printf '%s\n' "$out"; return 1; }
+  case "$out" in
+    *"VERDICT: PASS"*) : ;;
+    *) echo "repo-scoped output is missing the VERDICT: PASS line"; printf '%s\n' "$out"; return 1 ;;
+  esac
 }
 
 t_rubric_c4_selftest() {

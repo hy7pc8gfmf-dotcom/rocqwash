@@ -40,13 +40,19 @@ caller-named temporary directory.)
 ## Honest boundary
 
 This fixture demonstrates the gate's verdict paths on bundled artifacts. It
-does not change any standing verdict: the scoped run over the repository
-`verified/` tree still reads PARTIAL (rc 3) while no extraction-product
-directory is supplied, because the bare and probe sources stay MISSING and the
-gate's conjunction law returns PARTIAL for any missing source - never PASS
-(`verify/r4_conjunction.py`, `conjoin()`). Landing real extraction products is
-what could change that reading, and only after the one open five-pattern
-station is adjudicated (wave gap GAP-[RWUPG3]-[1]).
+changes no standing verdict by itself. The standing verdict it once pointed at
+has moved: since 2026-12-24 (wave RW-UPG6 V-1) the repo-scoped run over the
+`verified/` tree reads VERDICT: PASS (rc 0) over the canonical products in
+`verified/extraction-products/` (bare 68 + probe 40 files, magic 0/0 both
+faces, five-pattern net clean across 35 files; the two former stations were
+adjudicated false_positive - P5 implicit-binder shape - and corrected). The
+coverage boundary is recorded beside those products
+(`verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md`):
+the products cover the 34 modules that compile under the pinned toolchain;
+`cure_invariants` carries a standing baseline compile red (its own gap
+registration) and therefore no extraction product. Without `--bare-dir` /
+`--probe-dir` the gate still reads PARTIAL for any missing source - never
+PASS (`verify/r4_conjunction.py`, `conjoin()`).
 
 ## Negative-sample note (P5 station shape)
 

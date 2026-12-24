@@ -115,7 +115,7 @@ rocqwash/
 > `verify/` 统一入口已conclude / close（显式子动词分派 `cli/rocqwash verify gate4|verify_vo|verify_gate6|retrofit`·
 > rqadapt 落三子动词 2026-10-31·rqsup4 四巡补 verify_gate6 20261101）；`certify/`
 > 同款显式分派 `cli/rocqwash certify freeze|push_gate|frozen8`（rqsup4 五巡补
-> frozen8 20261101）--冻结件零改动；R4 提取侧三源为待办。
+> frozen8 20261101）--冻结件零改动；R4 提取侧三源已于 20261224 落岸（RW-UPG6 V-1：`verified/extraction-products/` 产物在库·两五形站点 false_positive 裁决并修正·覆盖边界随产物记录）。
 > v30 增补（20261103·探测战役工具化轮）：`wash/probe_engine.py` 批量闭包相容
 > probe (tool citation) / check (generic sense)引擎＋`tools/chain_graph.py` 多账合并链根图＋`tools/ledger_sync.py`
 > probe×状态ledger同步器（E1 去重/E3 幽灵/列校验 fail-loud）--承 W13/W25/ledger
@@ -306,7 +306,7 @@ rocqwash/
 2026-11-19 起工具链闭合自身环路：审计自己的树、修复自己的红例、验证自己的验证器。
 
 - **递归代工具族**（`tools/`）：`tree_audit.py`（只读树健康普查·`.v`/`.lean` 源树）、`axiom_guard.py`（全仓公理守卫·逐定理一枚 `Print Assumptions` 判决）、`auto_round.py`（轮次准入/提交/账本/回滚）、`scheduler_lite.py`（TODO-SEAT 阈值触发器）、`repair_scope.py`（修复面共享排除名册）、`repair_weekly.py`（修复结果周分布）、`selfevolve_round.py`（单发确定性机械轮：survey→apply→验证→提交→push→CI 判读）。
-- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙--83 器非 `_` 前缀 `tools/*.py`（86 件减 3 件 `_` 助手）--逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
+- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙--103 器非 `_` 前缀 `tools/*.py`（106 件减 3 件 `_` 助手）--逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
 - **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)--七律、七支柱、§7 2026-11-19/21 链实录。
 - **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5--19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
 - **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)--一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
@@ -390,7 +390,7 @@ cli/rocqwash certify push_gate union-check --manifest union.json
 python3 watch/watch.py ci --runs-json runs.json
 
 # Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address - --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header - so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
-python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com
+python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com  # 示例值；使用时以 GitHub 当前 IP 为准
 
 # Post-push ls-remote double-read confirmation
 python3 watch/watch.py confirm --repo . --remote origin --branch main --sha <sha>

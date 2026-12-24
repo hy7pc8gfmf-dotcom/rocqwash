@@ -88,7 +88,7 @@ Import ListNotations.
 
 (* ============ 0. shared boolean vocabulary ========================== *)
 
-Fixpoint isnilb {A : Type} (l : list A) : bool :=
+Fixpoint isnilb {A} (l : list A) : bool :=
   match l with
   | [] => true
   | _ :: _ => false

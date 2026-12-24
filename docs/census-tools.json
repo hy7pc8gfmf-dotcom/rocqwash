@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-22T18:08:40Z",
+  "generated_at_utc": "2026-12-24T04:26:38Z",
   "method": "python -I AST word-face parse; no listed tool executed; stdlib only",
   "tools_dir": "D:/ComplexAnalysis/rocqwash/tools",
   "git_head_recorded": "01290de4f4c2be0da4a8b6859b5118126e4e919e",
-  "py_files_censused": 105,
+  "py_files_censused": 106,
   "non_py_files_present": [
    "__pycache__",
    "_abl1_4b_compile.py.zh.md",
@@ -38,7 +38,7 @@
   },
   "rescan_generation": {
    "added_this_generation": [
-    "shell_gate.py"
+    "rsi_exec.py"
    ],
    "generator": "tools/census_rescan.py v1",
    "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules",
@@ -67,6 +67,13 @@
     {
      "added_this_generation": [
       "rsi_state.py"
+     ],
+     "generator": "tools/census_rescan.py v1",
+     "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
+    },
+    {
+     "added_this_generation": [
+      "shell_gate.py"
      ],
      "generator": "tools/census_rescan.py v1",
      "method_note": "rows above the generation split keep their original generator's semantics; rows added by the generation follow census_rescan.py's documented v1 rules"
@@ -13622,6 +13629,198 @@
    },
    "selftest_flag": true,
    "selftest_token_face": true
+  },
+  {
+   "name": "rsi_exec.py",
+   "bytes": 46177,
+   "sha256": "05efd4ae6b1e7069f6fea86976be471a88cc6960efa2c34553d1c1a20ce9f19c",
+   "lines": 1019,
+   "underscore_prefix": false,
+   "has_main_guard": true,
+   "docstring": {
+    "present": true,
+    "lines": 109,
+    "head": "rsi_exec.py - the SETCI-RSI prescription execution face (rsi-exec/1, dry-run).\n\nPurpose.  The V-2 increment of the RW-UPG6-20261224 wave: the U-2b face\n  (tools/rsi_state.py) answers \"what does the SETCI-RSI subsystem look\n  like right now\" and this face answers \"is prescription X callable\n  right now, and what exactly would firing it run\".  One dry-run pass\n  takes the push-canon prescription (T2-push-canon.dwf.ts, the CANON\n  section-1 P1-P8 push eight-step - the prescription carrier per the\n  rec6-v2 adjudication; T3-observe-audit is an observation template, not\n  a prescription) over the p"
+   },
+   "argparse": {
+    "imported": true,
+    "parser_descriptions": [
+     "SETCI-RSI prescription execution face (rsi-exec/1, dry-run)"
+    ],
+    "add_argument": [
+     {
+      "flags": [
+       "--mode"
+      ],
+      "kwargs": {
+       "default": "dry-run",
+       "help": "the execution mode (only dry-run exists: the face never fires)"
+      }
+     },
+     {
+      "flags": [
+       "--repo"
+      ],
+      "kwargs": {
+       "default": ".",
+       "help": "repository root to read (default: cwd)"
+      }
+     },
+     {
+      "flags": [
+       "--prescription"
+      ],
+      "kwargs": {
+       "help": "the prescription to pre-flight (default: push-canon; repair-canon is the registered not-implemented interface)"
+      }
+     },
+     {
+      "flags": [
+       "--files"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "the exactly-N push manifest (space-separated repo-relative paths)"
+      }
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "the branch the prescription pins (default: no branch assertion)"
+      }
+     },
+     {
+      "flags": [
+       "--rx-ref"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "the Rx citation id for the commit trailer (default: the --prescription value)"
+      }
+     },
+     {
+      "flags": [
+       "--seat"
+      ],
+      "kwargs": {
+       "default": null,
+       "help": "the calling seat name carried in the receipt"
+      }
+     },
+     {
+      "flags": [
+       "--probe-net"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "fire the NET-HEAL direct ls-remote probe (requires ROCWASH_MCP_ALLOW_NET; default: the probe stays a prepared-not-fired fired step)"
+      }
+     },
+     {
+      "flags": [
+       "--require-gpg"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "refuse with E-GPG-UNAVAILABLE when no signing key is available (default: a data row)"
+      }
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "kwargs": {
+       "dest": "json_out",
+       "default": null,
+       "help": "write the rsi-exec/1 receipt to this caller-owned path (written on a refusal too)"
+      }
+     },
+     {
+      "flags": [
+       "--selftest"
+      ],
+      "kwargs": {
+       "action": "store_true",
+       "help": "run the embedded W1-W8 vectors against temp fixtures"
+      }
+     }
+    ],
+    "positionals": [],
+    "optionals": [
+     "--branch",
+     "--files",
+     "--json",
+     "--mode",
+     "--prescription",
+     "--probe-net",
+     "--repo",
+     "--require-gpg",
+     "--rx-ref",
+     "--seat",
+     "--selftest"
+    ],
+    "subcommands": [],
+    "has_subparsers": false,
+    "set_defaults_func": false
+   },
+   "usage_face": [],
+   "imports": {
+    "modules": [
+     "argparse",
+     "hashlib",
+     "json",
+     "os",
+     "shutil",
+     "subprocess",
+     "sys",
+     "tempfile"
+    ],
+    "third_party": [],
+    "local": [],
+    "guarded_conditional": []
+   },
+   "network": {
+    "transport_imports": [],
+    "adjacent_imports": [],
+    "literal_face": [],
+    "subprocess_bridge_suspect": true,
+    "zero_network": false,
+    "git_subprocess_network_face": {
+     "present": true,
+     "tokens": [
+      "git",
+      "git ls-remote"
+     ]
+    }
+   },
+   "skip_face": {
+    "markers": [
+     {
+      "kind": "env_rocwash",
+      "count": 6,
+      "samples": [
+       "ROCWASH_MCP_ALLOW_NET",
+       "ROCWASH_MCP_ALLOW_"
+      ]
+     },
+     {
+      "kind": "coq_rocq",
+      "count": 2,
+      "samples": [
+       "coq"
+      ]
+     }
+    ]
+   },
+   "selftest_flag": true,
+   "selftest_token_face": true,
+   "invocation": {
+    "form": "python tools/rsi_exec.py [--mode] [--repo] [--prescription] [--files] [--branch] [--rx-ref] [--seat] [--probe-net] [--require-gpg] [--json] [--selftest]",
+    "basis": "argparse-reconstructed"
+   }
   },
   {
    "name": "rsi_state.py",
