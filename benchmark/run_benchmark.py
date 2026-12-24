@@ -31,6 +31,20 @@ Interface.
   Metric arithmetic is float-free: integer counts and exact fractions rendered
   as reduced "num/den" strings via fractions.Fraction.
 
+  Project parameterization (2026-12-25, wave RW-UPG7-20261224, GAP cures
+  [2] and [3] of the wave gap ledger): the measured project no longer needs
+  the huffman tree shape.  The _CoqProject must declare at least one -Q
+  mapping; ALL of them are collected and applied to every compile and to
+  the M3 extraction.  The groundtruth may optionally carry three
+  per-project declarations: "repo" (the public repository URL the artifact
+  project block must name), "scan_extra_files" (extraction-driver sources
+  dual_scan additionally scans; each must exist in the tree), and
+  "extract_faces" (module names for the M3 erasure stage).  Without these
+  keys the driver keeps the legacy huffman defaults (project field composed
+  to a github URL, src/Extraction.v extra, AuxLib/Frequency faces) so the
+  landed huffman artifact stays reproducible byte-for-byte.  Metric
+  definitions, honesty rules, exit codes and schema strings are unchanged.
+
 Dependencies.  Python 3 stdlib only; the scan/, wash/ and verify/ faces are
   consumed as subprocesses from --faces-root (zero edits to those faces);
   the pinned Rocq 9.3.0 coqc runs under tools/cpu_guard.sh (thermal wrapper,
@@ -257,7 +271,11 @@ def derive_cure4_ledger(v4_report, source_path, rel):
     engine's raw-string replace with expect-count assertion stays exact).
     A fragment that never becomes balanced/unique is a fail-loud derivation
     red, never a silent skip; a non-UTF-8 file raises UnicodeDecodeError to
-    the caller for the encoding bucket."""
+    the caller for the encoding bucket.  Since RW-UPG7-20261224 the caller
+    additionally routes a derivation red into the per-file wash-fail bucket
+    (reason recorded, post copy = original copy, BENCHMARK-RED line still on
+    stderr) so a whole-tree M2 stays measurable on non-huffman station
+    shapes; the guard itself is unchanged."""
     stations = [s for s in v4_report.get("stations", [])
                 if s.get("token") == CURE4_TOKEN and s.get("cls") in CURE4_CLASSES]
     with open(source_path, "rb") as f:
@@ -512,22 +530,96 @@ def coqc_gate(coqc):
 
 
 def read_coqproject(project_dir):
+    """Parse the project _CoqProject into (order, q_map).
+
+    q_map collects ALL logical-root mappings in file order, -Q and -R alike
+    (each a {"form", "dir", "ns"} record); the pre-20261225 form kept only
+    the last -Q line, which silently miscompiled any project with more than
+    one mapping, and knew no -R at all (tarjan's recursive
+    "-R theories mathcomp.tarjan" is a live wave example).  Non-mapping
+    flags (-arg warning pairs, -I, build-tool flags) stay out of the compile
+    command line; a project whose _CoqProject declares no mapping is a
+    fail-loud input error, never a silent default layout."""
     cp = os.path.join(project_dir, "_CoqProject")
     if not os.path.exists(cp):
         fail("no _CoqProject in %s" % project_dir)
     order = []
-    q_args = ["theories", "Huffman"]
+    q_map = []
     with io_open(cp) as f:
         for line in f:
             line = line.strip()
-            if line.startswith("-Q") and len(line.split()) >= 3:
+            if len(line.split()) >= 3 and line.split()[0] in ("-Q", "-R"):
                 parts = line.split()
-                q_args = [parts[1], parts[2]]
+                q_map.append({"form": parts[0][1:], "dir": parts[1], "ns": parts[2]})
             elif line.endswith(".v") and not line.startswith("-"):
                 order.append(line)
     if not order:
         fail("_CoqProject lists no .v files")
-    return order, q_args
+    if not q_map:
+        fail("_CoqProject declares no -Q/-R mapping (per-project layout must be explicit)")
+    return order, q_map
+
+
+def flatten_q_flags(q_map):
+    """All logical-root mappings flattened into command-line flags, in file
+    order, keeping each mapping's own form (-Q or -R)."""
+    flags = []
+    for m in q_map:
+        flags += ["-" + m["form"], m["dir"], m["ns"]]
+    return flags
+
+
+def mapping_for_file(q_map, rel):
+    """The -Q mapping whose logical root holds this project file (posix-style
+    match; _CoqProject lists use forward slashes on every platform)."""
+    rel_norm = rel.replace("\\", "/")
+    for m in q_map:
+        d = m["dir"].replace("\\", "/")
+        if d == "." or rel_norm == d or rel_norm.startswith(d + "/"):
+            return m
+    return None
+
+
+def scan_extra_files(gt, project_dir):
+    """Extraction-driver source files dual_scan additionally scans, declared
+    per project in the groundtruth ("scan_extra_files", each must exist -
+    a declared-but-missing file is a fail-loud groundtruth error).  A
+    groundtruth without the key keeps the legacy huffman default
+    (src/Extraction.v when present) so the landed huffman artifact stays
+    reproducible byte-for-byte."""
+    if "scan_extra_files" in gt:
+        extras = [str(p) for p in gt["scan_extra_files"]]
+        for p in extras:
+            if not os.path.exists(os.path.join(project_dir, p)):
+                fail("groundtruth scan_extra_files entry missing in project: %s" % p)
+        return extras
+    legacy = "src/Extraction.v"
+    return [legacy] if os.path.exists(os.path.join(project_dir, legacy)) else []
+
+
+def build_dual_args(project_dir, q_map, gt, dual_json, order):
+    """dual_scan arguments: one --dir per -Q mapping (the face accepts
+    repeatable --dir/--file natively) plus per-project extraction-driver
+    files, plus (generalization) any _CoqProject-order file that is not
+    directly inside a scanned -Q dir, so nested layouts keep whole-tree
+    coverage data.  Flat layouts reproduce the pre-20261225 argument shape
+    exactly (huffman: one --dir + the legacy src/Extraction.v extra)."""
+    args = []
+    scan_dirs = set()
+    for m in q_map:
+        d = os.path.join(project_dir, m["dir"].replace("\\", "/"))
+        scan_dirs.add(os.path.normpath(d).replace("\\", "/").lower())
+        args += ["--dir", d]
+    for p in scan_extra_files(gt, project_dir):
+        args += ["--file", os.path.join(project_dir, p.replace("\\", "/"))]
+    for rel in order:
+        parent = os.path.dirname(rel.replace("\\", "/")).lower()
+        in_scan_dir = parent and any(parent == d or parent.startswith(d + "/")
+                                     for d in scan_dirs)
+        if not in_scan_dir:
+            args += ["--file", os.path.join(project_dir, rel)]
+    args += ["--out", dual_json]
+    return args
 
 
 def io_open(path, mode="r", encoding="utf-8"):
@@ -536,10 +628,10 @@ def io_open(path, mode="r", encoding="utf-8"):
     return open(path, mode, encoding=encoding, newline="")
 
 
-def copy_tree(project_dir, work_dir, name, order):
+def copy_tree(project_dir, work_dir, name, order, q_map):
     dst_root = os.path.join(work_dir, name)
-    dst_theories = os.path.join(dst_root, "theories")
-    os.makedirs(dst_theories, exist_ok=True)
+    for m in q_map:
+        os.makedirs(os.path.join(dst_root, m["dir"].replace("\\", "/")), exist_ok=True)
     copied = []
     for rel in order:
         src = os.path.join(project_dir, rel)
@@ -552,13 +644,13 @@ def copy_tree(project_dir, work_dir, name, order):
     return dst_root, copied
 
 
-def compile_tree(coqc, cpu_guard, tree_root, order, log_dir, q_args):
+def compile_tree(coqc, cpu_guard, tree_root, order, log_dir, q_map):
     os.makedirs(log_dir, exist_ok=True)
     results = []
     for rel in order:
         log_path = os.path.join(log_dir, "c_%s.log" % rel.replace("/", "_")[:-2])
         rc, out, err = run_cmd(
-            ["bash", cpu_guard, "-Direct", "--", coqc, "-Q", q_args[0], q_args[1], rel],
+            ["bash", cpu_guard, "-Direct", "--", coqc] + flatten_q_flags(q_map) + [rel],
             timeout=1800, cwd=tree_root)
         text = out + err
         with io_open(log_path, "w") as f:
@@ -569,13 +661,9 @@ def compile_tree(coqc, cpu_guard, tree_root, order, log_dir, q_args):
     return results
 
 
-def run_scan_stage(faces, project_dir, work_dir, gt, order):
-    scan_dir = os.path.join(project_dir, "theories")
+def run_scan_stage(faces, project_dir, work_dir, gt, order, q_map):
     dual_json = os.path.join(work_dir, "dual_report.json")
-    dual_args = ["--dir", scan_dir, "--out", dual_json]
-    extra = os.path.join(project_dir, "src", "Extraction.v")
-    if os.path.exists(extra):
-        dual_args += ["--file", extra]
+    dual_args = build_dual_args(project_dir, q_map, gt, dual_json, order)
     rc, out, err = run_cmd(py_cmd(faces["dual_scan"], *dual_args), timeout=1800)
     if rc != 0 or "DUAL-SCAN-DONE" not in out:
         fail("dual_scan failed rc=%d: %s" % (rc, (out + err)[-400:]))
@@ -625,12 +713,12 @@ def m1_stage(gt, mac_reports, v4_reports, dual_json):
     }
 
 
-def m2_stage(faces, coqc, project_dir, work_dir, order, q_args, v4_reports, dual_json):
+def m2_stage(faces, coqc, project_dir, work_dir, order, q_map, v4_reports, dual_json):
     with io_open(dual_json) as f:
         dual_report = json.load(f)
-    mirror_a, _ = copy_tree(project_dir, work_dir, "mirror_a_pre", order)
+    mirror_a, _ = copy_tree(project_dir, work_dir, "mirror_a_pre", order, q_map)
     pre_results = compile_tree(coqc, faces["cpu_guard"], mirror_a, order,
-                               os.path.join(work_dir, "logs_pre"), q_args)
+                               os.path.join(work_dir, "logs_pre"), q_map)
     failed_set = set(r["file"] for r in pre_results if r["status"] != "pass")
 
     wash_dir = os.path.join(work_dir, "washed")
@@ -647,6 +735,21 @@ def m2_stage(faces, coqc, project_dir, work_dir, order, q_args, v4_reports, dual
         except UnicodeDecodeError:
             per_file[rel] = {"wash": "encoding-not-utf8", "patches": 0,
                              "reason": "source not strict UTF-8; patch rewrite would not be byte-faithful"}
+            continue
+        except SystemExit:
+            # cure4 derivation red (RW-UPG7-20261224, expansion finding): the
+            # derivation's fail-loud guard fires on station shapes the
+            # huffman-tuned window heuristic cannot carry (multi-name binders
+            # like (S S' : State), section names S, repeated-line match
+            # patterns).  The BENCHMARK-RED line still prints to stderr; the
+            # file keeps its own wash-fail bucket, gets no ledger, and its
+            # post copy stays the original copy - never folded away.
+            per_file[rel] = {"wash": "wash-fail",
+                             "patches": sum(1 for s in v4.get("stations", [])
+                                            if s.get("token") == CURE4_TOKEN
+                                            and s.get("cls") in CURE4_CLASSES),
+                             "reason": "cure4 derivation red (fail-loud guard preserved as data); "
+                                       "no ledger derived, post copy = original copy"}
             continue
         if not patches:
             per_file[rel] = {"wash": "none", "patches": 0,
@@ -684,13 +787,13 @@ def m2_stage(faces, coqc, project_dir, work_dir, order, q_args, v4_reports, dual
             "washed_md5": md5_of(out_path),
         }
 
-    mirror_b, _ = copy_tree(project_dir, work_dir, "mirror_b_post", order)
+    mirror_b, _ = copy_tree(project_dir, work_dir, "mirror_b_post", order, q_map)
     for rel, info in per_file.items():
         if info.get("wash") == "applied":
             shutil.copyfile(os.path.join(work_dir, "washed", rel),
                             os.path.join(mirror_b, rel))
     post_results = compile_tree(coqc, faces["cpu_guard"], mirror_b, order,
-                                os.path.join(work_dir, "logs_post"), q_args)
+                                os.path.join(work_dir, "logs_post"), q_map)
 
     verdicts = []
     for r in post_results:
@@ -761,11 +864,10 @@ def m2_stage(faces, coqc, project_dir, work_dir, order, q_args, v4_reports, dual
     }
 
 
-def m3_stage(faces, coqc, project_dir, work_dir, order, q_args, extract_faces):
+def m3_stage(faces, coqc, project_dir, work_dir, order, q_map, extract_faces):
     mirror_a = os.path.join(work_dir, "mirror_a_pre")
     mirror_b = os.path.join(work_dir, "mirror_b_post")
     rows = []
-    ns = q_args[1]
     for module in extract_faces:
         face_rel = None
         for rel in order:
@@ -776,6 +878,13 @@ def m3_stage(faces, coqc, project_dir, work_dir, order, q_args, extract_faces):
             rows.append({"module": module, "erasure": "erasure-NOT-RUN",
                          "why": "module not in _CoqProject order"})
             continue
+        mapping = mapping_for_file(q_map, face_rel)
+        if mapping is None:
+            rows.append({"module": module, "erasure": "erasure-NOT-RUN",
+                         "why": "module file %s matches no -Q mapping in _CoqProject"
+                                % face_rel})
+            continue
+        ns = mapping["ns"]
         sides = {}
         for side, mirror in (("pre", mirror_a), ("post", mirror_b)):
             src = os.path.join(mirror, face_rel)
@@ -787,13 +896,33 @@ def m3_stage(faces, coqc, project_dir, work_dir, order, q_args, extract_faces):
             ext_dir = os.path.join(work_dir, "ext_%s_%s" % (module, side))
             os.makedirs(ext_dir, exist_ok=True)
             face_v = os.path.join(ext_dir, "bench_extract_%s.v" % module)
+            # logical name of the module under its mapping: the mapping's
+            # namespace extended by the subdirectories between the mapping
+            # dir and the file (posix components; a direct child keeps the
+            # bare namespace, reproducing the huffman shape byte-for-byte).
+            # An unresolvable name fails the extraction coqc and is recorded
+            # as erasure-NOT-RUN with its log - never invented around.
+            rel_dirs = os.path.dirname(face_rel.replace("\\", "/")).split("/")
+            map_dir = mapping["dir"].replace("\\", "/")
+            if map_dir == ".":
+                sub_dirs = [d for d in rel_dirs if d]
+            else:
+                sub_dirs = rel_dirs[len(map_dir.split("/")):]
+            from_ns = ".".join([mapping["ns"]] + [d for d in sub_dirs if d])
             with io_open(face_v, "w") as f:
                 f.write("From Coq Require Import Extraction.\n"
                         "From %s Require Import %s.\n"
-                        "Extraction Library %s.\n" % (ns, module, module))
-            q_root = os.path.relpath(os.path.join(mirror, q_args[0]), ext_dir)
-            rc, out, err = run_cmd([coqc, "-Q", q_root, ns,
-                                    os.path.basename(face_v)],
+                        "Extraction Library %s.\n" % (from_ns, module, module))
+            # all logical-root mappings of the mirror tree, rooted relative to
+            # ext_dir, so cross-module dependencies resolve; a single-mapping
+            # project (huffman) reproduces the pre-20261225 argument shape
+            # exactly
+            q_flags = []
+            for m in q_map:
+                q_root = os.path.relpath(os.path.join(mirror, m["dir"].replace("\\", "/")),
+                                         ext_dir)
+                q_flags += ["-" + m["form"], q_root, m["ns"]]
+            rc, out, err = run_cmd([coqc] + q_flags + [os.path.basename(face_v)],
                                    timeout=1800, cwd=ext_dir)
             ml = os.path.join(ext_dir, "%s.ml" % module)
             mli = os.path.join(ext_dir, "%s.mli" % module)
@@ -1064,33 +1193,35 @@ def write_artifact(out_path, md_path, artifact):
         a["m1"]["whole_tree_coverage"]["files_scanned"],
         a["m1"]["whole_tree_coverage"]["scanner_run_failures"]))
     lines.append("")
-    lines.append("## M2 - %s" % a["m2"]["metric"])
-    lines.append("- denominator: %d files (_CoqProject order)" % a["m2"]["denominator_files"])
-    lines.append("- pre-wash pass: %d (%s) · post-wash pass: %d (%s) · delta(post-pre): %s" % (
-        a["m2"]["pre_pass"], a["m2"]["pre_rate"], a["m2"]["post_pass"],
-        a["m2"]["post_rate"], a["m2"]["delta_post_minus_pre"]))
-    b = a["m2"]["buckets"]
-    lines.append("- buckets: own-fail pre %d / post %d · cascade-missing-dep-vo pre %d / post %d · wash-fail %d · encoding-not-utf8 %d (every file keeps its bucket; no NOT-RUN folding)" % (
-        b["pre_own_fail"], b["post_own_fail"], b["pre_cascade"], b["post_cascade"],
-        b["wash_fail"], b["encoding_not_utf8"]))
-    lines.append("- unwashable-target-absent: %d statements carry conclusion-position bare forms (RED names) whose canonical carrier cures need Id/NatLe/QeqT-family definitions; carrier tokens found in project: %s" % (
-        b["unwashable_target_absent_red_name_statements"],
-        b["carrier_tokens_found"] if b["carrier_tokens_found"] else "none (checked mechanically over every project file)"))
-    lines.append("- wash ledger: canonical cure4 pattern only (bare S -> Datatypes.S, derived mechanically from scan_v4 stations); Q-domain carrier cures (QeqT/QleT'/QltT/NatLe) have no in-project targets on this stdlib-only project and are recorded as unwashable-target-absent data")
-    lines.append("- per-file status:")
-    for row in a["m2"]["per_file"]:
-        lines.append("  - %s: pre=%s post=%s wash=%s patches=%d verify_vo=%s" % (
-            row["file"], row["pre"], row["post"], row["wash"], row["patches"], row["verify_vo"]))
+    if a.get("m2"):
+        lines.append("## M2 - %s" % a["m2"]["metric"])
+        lines.append("- denominator: %d files (_CoqProject order)" % a["m2"]["denominator_files"])
+        lines.append("- pre-wash pass: %d (%s) · post-wash pass: %d (%s) · delta(post-pre): %s" % (
+            a["m2"]["pre_pass"], a["m2"]["pre_rate"], a["m2"]["post_pass"],
+            a["m2"]["post_rate"], a["m2"]["delta_post_minus_pre"]))
+        b = a["m2"]["buckets"]
+        lines.append("- buckets: own-fail pre %d / post %d · cascade-missing-dep-vo pre %d / post %d · wash-fail %d · encoding-not-utf8 %d (every file keeps its bucket; no NOT-RUN folding)" % (
+            b["pre_own_fail"], b["post_own_fail"], b["pre_cascade"], b["post_cascade"],
+            b["wash_fail"], b["encoding_not_utf8"]))
+        lines.append("- unwashable-target-absent: %d statements carry conclusion-position bare forms (RED names) whose canonical carrier cures need Id/NatLe/QeqT-family definitions; carrier tokens found in project: %s" % (
+            b["unwashable_target_absent_red_name_statements"],
+            b["carrier_tokens_found"] if b["carrier_tokens_found"] else "none (checked mechanically over every project file)"))
+        lines.append("- wash ledger: canonical cure4 pattern only (bare S -> Datatypes.S, derived mechanically from scan_v4 stations); Q-domain carrier cures (QeqT/QleT'/QltT/NatLe) have no in-project targets on this stdlib-only project and are recorded as unwashable-target-absent data")
+        lines.append("- per-file status:")
+        for row in a["m2"]["per_file"]:
+            lines.append("  - %s: pre=%s post=%s wash=%s patches=%d verify_vo=%s" % (
+                row["file"], row["pre"], row["post"], row["wash"], row["patches"], row["verify_vo"]))
     lines.append("")
-    lines.append("## M3 - %s" % a["m3"]["metric"])
-    for r in a["m3"]["rows"]:
-        if r.get("erasure") == "erasure-NOT-RUN":
-            lines.append("- %s: erasure-NOT-RUN (%s) - not an equivalence failure" % (r["module"], r.get("why")))
-        else:
-            lines.append("- %s: %s · byte-identical=%s · stations pre %d / post %d · multiset equal=%s · cluster delta: %s" % (
-                r["module"], r["verdict"], r["byte_identical"], r["pre_station_count"],
-                r["post_station_count"], r["station_multiset_equal"],
-                r["cluster_delta"] if r["cluster_delta"] else "none"))
+    if a.get("m3"):
+        lines.append("## M3 - %s" % a["m3"]["metric"])
+        for r in a["m3"]["rows"]:
+            if r.get("erasure") == "erasure-NOT-RUN":
+                lines.append("- %s: erasure-NOT-RUN (%s) - not an equivalence failure" % (r["module"], r.get("why")))
+            else:
+                lines.append("- %s: %s · byte-identical=%s · stations pre %d / post %d · multiset equal=%s · cluster delta: %s" % (
+                    r["module"], r["verdict"], r["byte_identical"], r["pre_station_count"],
+                    r["post_station_count"], r["station_multiset_equal"],
+                    r["cluster_delta"] if r["cluster_delta"] else "none"))
     lines.append("")
     lines.append("## Reproduction recipe (clean Rocq 9.3 machine)")
     lines.append("1. Install Rocq 9.3.0 with benchmark/setup_rocq93.sh (port of .github/workflows/coq-verify.yml:147-161).")
@@ -1106,6 +1237,28 @@ def write_artifact(out_path, md_path, artifact):
     lines.append("- No benchmark number in this artifact is written back to README capability counts, count_guard tokens, docs/CAPABILITY-INDEX.md or any MCP roster; the artifact is standalone and self-describing.")
     with io_open(md_path, "w") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def gt_repo(gt):
+    """The public repo URL of the measured project, read from the groundtruth
+    (GAP-[RWUPG7]-[2] cure): the artifact project block must never misattribute
+    the tree it measured.  Resolution order: the groundtruth "repo" URL field
+    (new groundtruths), then a dict-shaped legacy "project" field, then the
+    string-shaped landed huffman field ("rocq-community/huffman") composed
+    under the same github convention the pre-cure hardcode used.  A
+    groundtruth none of these resolve is a fail-loud input error."""
+    repo = gt.get("repo")
+    if isinstance(repo, str) and repo:
+        return repo
+    proj = gt.get("project")
+    if isinstance(proj, dict):
+        url = proj.get("repo") or proj.get("url")
+        if isinstance(url, str) and url:
+            return url
+    if isinstance(proj, str) and proj:
+        return "https://github.com/" + proj
+    fail('groundtruth carries no resolvable repo URL (add a "repo" field with '
+         'the public repository URL)')
 
 
 def main(argv=None):
@@ -1149,7 +1302,7 @@ def main(argv=None):
     os.makedirs(work_dir, exist_ok=True)
     with io_open(args.groundtruth) as f:
         gt = json.load(f)
-    order, q_args = read_coqproject(args.project_dir)
+    order, q_map = read_coqproject(args.project_dir)
     coqc_version = coqc_gate(args.coqc)
 
     generated_at = os.environ.get("RWUPG6_NOW") or __import__("datetime").datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1157,7 +1310,8 @@ def main(argv=None):
     m1 = m2 = m3 = None
     dual_json = os.path.join(work_dir, "dual_report.json")
     if args.stage in ("all", "m1"):
-        dual_json, mac_reports, v4_reports = run_scan_stage(faces, args.project_dir, work_dir, gt, order)
+        dual_json, mac_reports, v4_reports = run_scan_stage(faces, args.project_dir, work_dir, gt,
+                                                            order, q_map)
         m1 = m1_stage(gt, mac_reports, v4_reports, dual_json)
         print("M1-DONE station_recall=%s occurrence_recall=%s token_recall=%s"
               % (m1["station_recall"], m1["occurrence_recall"], m1["token_station_recall"]))
@@ -1173,17 +1327,27 @@ def main(argv=None):
                     fail("scan_v4 rc=%d on %s: %s" % (rc, rel, e[-300:]))
                 with io_open(v4_json) as f:
                     v4_reports[rel] = json.load(f)
-            rc, out, err = run_cmd(py_cmd(faces["dual_scan"], "--dir",
-                                          os.path.join(args.project_dir, "theories"),
-                                          "--out", dual_json), timeout=1800)
+            rc, out, err = run_cmd(py_cmd(faces["dual_scan"],
+                                          *build_dual_args(args.project_dir, q_map, gt,
+                                                           dual_json, order)),
+                                   timeout=1800)
             if rc != 0 or "DUAL-SCAN-DONE" not in out:
                 fail("dual_scan failed rc=%d: %s" % (rc, (out + err)[-400:]))
-        m2 = m2_stage(faces, args.coqc, args.project_dir, work_dir, order, q_args,
+        m2 = m2_stage(faces, args.coqc, args.project_dir, work_dir, order, q_map,
                       v4_reports, dual_json)
         print("M2-DONE pre=%s post=%s delta=%s" % (m2["pre_rate"], m2["post_rate"], m2["delta_post_minus_pre"]))
     if args.stage in ("all", "m3"):
-        extract_faces = args.extract_face or ["AuxLib", "Frequency"]
-        m3 = m3_stage(faces, args.coqc, args.project_dir, work_dir, order, q_args, extract_faces)
+        # extract-face resolution (GAP-[RWUPG7]-[3] cure, per-project
+        # declaration over a huffman-named default): the CLI --extract-face
+        # list wins, else the groundtruth "extract_faces" declaration, else
+        # the legacy huffman default kept for landed-artifact parity
+        if args.extract_face:
+            extract_faces = list(args.extract_face)
+        elif isinstance(gt.get("extract_faces"), list) and gt.get("extract_faces"):
+            extract_faces = [str(m) for m in gt["extract_faces"]]
+        else:
+            extract_faces = ["AuxLib", "Frequency"]
+        m3 = m3_stage(faces, args.coqc, args.project_dir, work_dir, order, q_map, extract_faces)
         print("M3-DONE faces=%d rows=%d" % (len(m3["faces"]), len(m3["rows"])))
 
     faces_root_norm = os.path.normpath(os.path.abspath(args.faces_root))
@@ -1197,7 +1361,7 @@ def main(argv=None):
             "float_free_arithmetic": "integer counts + fractions.Fraction exact strings",
         },
         "project": {
-            "repo": "https://github.com/rocq-community/huffman",
+            "repo": gt_repo(gt),
             "pinned_sha": gt.get("pinned_sha", ""),
             "pinned_via": gt.get("pinned_via", ""),
             "fetched_via": gt.get("fetched_via", "git clone with command-level http.curloptresolve override to a live candidate IP + GIT_CONFIG_GLOBAL/SYSTEM cleared (bridge bypass per net-ops discipline)"),

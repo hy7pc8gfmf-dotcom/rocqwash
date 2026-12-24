@@ -1,0 +1,1204 @@
+{
+ "schema": "rwupg6-benchmark/1",
+ "generated_at": "2026-12-24T16:50:04Z",
+ "driver": {
+  "path": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone\\benchmark\\run_benchmark.py",
+  "launch_form": "python -I -X utf8 benchmark/run_benchmark.py --stage all ...",
+  "spawn_defense": "every python subprocess spawned as [<real interpreter>, -I, -X, utf8, ...]",
+  "float_free_arithmetic": "integer counts + fractions.Fraction exact strings"
+ },
+ "project": {
+  "repo": "https://github.com/rocq-community/stalmarck",
+  "pinned_sha": "698fb18415d10bfef07af3a3935acf551a829322",
+  "pinned_via": "GitHub API commits endpoint (read-only GET, no auth), 2026-12-24, master branch, clone HEAD == pinned sha verified after fetch",
+  "fetched_via": "git clone with GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null (bridge bypass per net-ops discipline); the direct channel was alive at fetch time (probe-guided: NETRED deep-window dead rounds logged first, direct ls-remote PASS with the same sha the API pinned before the clone was issued); no hosts file was written and no global git config was modified",
+  "clone_head_assertion": "git rev-parse HEAD after clone == 698fb18415d10bfef07af3a3935acf551a829322 == API-pinned sha (lineage assertion held; git cat-file -e <sha>^{commit} also passed)"
+ },
+ "environment": {
+  "python": "C:\\Program Files\\Python313\\python.exe",
+  "python_flags": "-I -X utf8",
+  "coqc": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe",
+  "coqc_version_line": "The Rocq Prover, version 9.3.0",
+  "coqc_version_gate": "version line must contain 9.3.0",
+  "cpu_guard": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone\\tools\\cpu_guard.sh",
+  "faces_root": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone",
+  "work_dir": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\benchmark-work\\run_stalmarck_all2",
+  "setup_recipe": "benchmark/setup_rocq93.sh (port of .github/workflows/coq-verify.yml:147-161)"
+ },
+ "m1": {
+  "metric": "M1 scan recall",
+  "groundtruth_counts": {
+   "statements": 141,
+   "hypothesis_faces": 6,
+   "labeled_station_pairs": 94,
+   "labeled_station_occurrences": 126,
+   "labeled_token_sites": 2,
+   "files": 12
+  },
+  "station_recall": "94/94",
+  "occurrence_recall": "126/126",
+  "token_station_recall": "2/2",
+  "missed_stations": [],
+  "missed_token_stations": [],
+  "scanner_class_readings_on_labeled_pairs": [
+   {
+    "file": "theories/Algorithm/LetP.v",
+    "line": 24,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/sTactic.v",
+    "line": 25,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/sTactic.v",
+    "line": 29,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/sTactic.v",
+    "line": 33,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 26,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 26,
+    "cat": "P5_lt",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 38,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 40,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 40,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 40,
+    "cat": "P5_gt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 48,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 51,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 63,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 63,
+    "cat": "P5_lt",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 71,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 73,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 73,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 73,
+    "cat": "P5_gt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 80,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "line": 83,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 30,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 30,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 36,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 55,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 55,
+    "cat": "P6_In",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 62,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 71,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 71,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 71,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 79,
+    "cat": "P5_lt",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 79,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 26,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 31,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 36,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 41,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 46,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 51,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 56,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 61,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 66,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 71,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 76,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 81,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 86,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 91,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 96,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "line": 101,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 108,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 126,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 141,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 157,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 179,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 190,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "line": 193,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 42,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 47,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 72,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 72,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 82,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 103,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 121,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 126,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 137,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 143,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 185,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 201,
+    "cat": "P6_In",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 207,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 216,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 225,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 234,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 234,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 240,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "line": 240,
+    "cat": "P6_In",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "line": 43,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "line": 64,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "line": 118,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "line": 118,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "line": 152,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 27,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 30,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 92,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 106,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 129,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 138,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 147,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "line": 207,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 101,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 101,
+    "cat": "P6_In",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 101,
+    "cat": "P8_True",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 110,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 110,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 124,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "line": 124,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "line": 28,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   }
+  ],
+  "whole_tree_coverage": {
+   "files_scanned": 36,
+   "scanner_run_failures": 0,
+   "note": "coverage rows on files outside the labeled sample are data, not recall denominators"
+  }
+ },
+ "m2": {
+  "metric": "M2 post-wash 9.3 compile rate",
+  "denominator_files": 36,
+  "pre_pass": 32,
+  "post_pass": 14,
+  "pre_rate": "32/36",
+  "post_rate": "14/36",
+  "delta_post_minus_pre": "-1/2",
+  "buckets": {
+   "pre_pass": 32,
+   "post_pass": 14,
+   "pre_own_fail": 0,
+   "pre_cascade": 4,
+   "post_own_fail": 1,
+   "post_cascade": 21,
+   "wash_fail": 3,
+   "encoding_not_utf8": 0,
+   "unwashable_target_absent_red_name_statements": 256,
+   "carrier_tokens_found": []
+  },
+  "per_file": [
+   {
+    "file": "theories/Algorithm/BoolAux.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/LetP.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/sTactic.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/OrderedListEq_ex.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/PolyListAux.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/rZ.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "706787330d72f0fc1f1db111cb02b080",
+    "washed_md5": "3d9a4654170e6865046875e44ff5c075",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/wfArray.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/addArray.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/normalize.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/triplet.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/state.v",
+    "pre": "pass",
+    "post": "own-fail",
+    "wash": "applied",
+    "patches": 3,
+    "applied": 3,
+    "source_md5": "7f4dfbf1c98bd2eea0fe441d2d6954c1",
+    "washed_md5": "aa5069d7bf73543fab7b71bb831ac177",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/unionState.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/stateDec.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/stateExtra.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/doTriplet.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/doTriplets.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/interState.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/equalBefore.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/makeTriplet.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Algorithm/ltState.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/stalmarck.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/restrictState.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/memoryImplement.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 5,
+    "applied": 5,
+    "source_md5": "d77a48b813c6eaf103a960171a0735a5",
+    "washed_md5": "ac1b778151515927419d253faf1f247f",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoDotriplet.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoDotriplets.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "wash-fail",
+    "patches": 5,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/trace.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/interImplement.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "wash-fail",
+    "patches": 4,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/interImplement2.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/interImplement2_ex.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoDilemma1.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "wash-fail",
+    "patches": 4,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoStalmarck.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "c9cb3756177e8cca53e586e28e3752a2",
+    "washed_md5": "424040b719dc0169e14ecd43562f9a0d",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoTrace.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/algoRun.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/complete.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 7,
+    "applied": 7,
+    "source_md5": "c2892f33acd3ba9375cf9b83fc797a19",
+    "washed_md5": "5269b3d0a4e86a7e1ffd99fa5dacfb08",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Algorithm/refl.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   }
+  ],
+  "compile_logs": {
+   "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\logs_pre",
+   "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\logs_post"
+  }
+ },
+ "m3": {
+  "metric": "M3 erasure equivalence",
+  "faces": [
+   "LetP",
+   "rZ",
+   "triplet"
+  ],
+  "rows": [
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 1,
+    "post_station_count": 1,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "039f3e7722c78d2cd425807fc726889a",
+    "post_ml_md5": "039f3e7722c78d2cd425807fc726889a",
+    "pre_mli_md5": "d4b86dbdb95a93205622015f9e69da2c",
+    "post_mli_md5": "d4b86dbdb95a93205622015f9e69da2c",
+    "module": "LetP",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_LetP_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_LetP_post"
+    }
+   },
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "7a9b96ee8308586d0fd3830e2f4eba6a",
+    "post_ml_md5": "7a9b96ee8308586d0fd3830e2f4eba6a",
+    "pre_mli_md5": "0eb9c412f294775954e13989bb1a2d56",
+    "post_mli_md5": "0eb9c412f294775954e13989bb1a2d56",
+    "module": "rZ",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_rZ_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_rZ_post"
+    }
+   },
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "bce3cba36c0d453fb719eb3d27dd15d9",
+    "post_ml_md5": "bce3cba36c0d453fb719eb3d27dd15d9",
+    "pre_mli_md5": "e75ab4af113a126720974d7cc92dcaf6",
+    "post_mli_md5": "e75ab4af113a126720974d7cc92dcaf6",
+    "module": "triplet",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_triplet_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_stalmarck_all2\\ext_triplet_post"
+    }
+   }
+  ],
+  "erasure_not_run": []
+ },
+ "honesty_notes": [
+  "No silent NOT-RUN folding: every file keeps its own status bucket and stays in every denominator (own-fail / cascade-missing-dep-vo / wash-fail / encoding-not-utf8).",
+  "No wash without a ledger: patches derive mechanically from scan_v4 stations via the canonical cure4 pattern (wash/cure_pack.json); a file with zero stations is recorded wash=none, never silently skipped.",
+  "Carrier cures without an in-project target (QeqT/QleT'/QltT/NatLe) are unwashable-target-absent data; the driver never invents carrier definitions in the external project.",
+  "Tactics-before-Proof 9.3 compat debt is outside the scan-triage vocabulary (statement/token faces do not see it); it is recorded as own-fail compat debt, not as a wash failure and not silently fixed.",
+  "Extraction that fails pre-wash is erasure-NOT-RUN with its reason; it is not an equivalence failure.",
+  "Wash patches are one-shot non-prefix replacements; pipeline-level idempotence holds because a re-scan of the washed tree yields zero stations and thus an empty ledger (verified in --selftest T5).",
+  "The driver is zero-network: it consumes caller-supplied checkouts; fetching/pinning stays with the operator side under net-ops discipline."
+ ],
+ "write_back_declaration": "none: no number in this artifact feeds README capability counts, count_guard tokens, CAPABILITY-INDEX or roster; standalone self-describing artifact"
+}

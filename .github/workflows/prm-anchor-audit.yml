@@ -45,6 +45,8 @@ name: PRM anchor audit
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 defaults:

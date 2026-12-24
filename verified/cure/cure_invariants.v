@@ -995,11 +995,13 @@ Proof.
     + (* f' = b' :: f'' : the head b reduces one reader step; the tail    *)
       (* law is exactly the induction hypothesis at head b'. *)
       cbn [app].
+      cbn [app] in IH.
       rewrite (c22_lines_go_cons_fold fr cur b (b' :: f'')).
+      rewrite (c22_lines_go_cons_fold fr cur b (b' :: (f'' ++ [bNL]))).
       rewrite (c22_ends_nl_cons_cons b b' f'').
       destruct (Nat.eqb bNL b) eqn:Eb.
-      * rewrite (IH b' eq_refl). rewrite app_comm_cons. reflexivity.
-      * rewrite (IH b eq_refl false (cur ++ [b])). reflexivity.
+      * rewrite (IH b' eq_refl true []). rewrite app_comm_cons. reflexivity.
+      * rewrite (IH b' eq_refl false (cur ++ [b])). reflexivity.
 Defined.
 (* GRADE: T - list induction with the head byte generalized (the IH is  *)
 (* used at a different head than the induction head); carries the       *)
@@ -1032,8 +1034,13 @@ Lemma c22_canon_go_term :
   forall r fr cur, lines_go fr cur (canon r ++ [bNL]) = [cur ++ canon r].
 Proof.
   intros r fr cur.
-  rewrite (c22_lines_go_single_chunk (canon r) (c22_canon_no_nl r) eq_refl
+  unfold canon.
+  rewrite (c22_lines_go_app_single_nl
+             [100; 200 + 2 * rid r; 101; 200 + 2 * rverdict r; 102] eq_refl
              fr cur).
+  rewrite (c22_lines_go_single_chunk
+             [100; 200 + 2 * rid r; 101; 200 + 2 * rverdict r; 102]
+             (c22_canon_no_nl r) eq_refl fr cur).
   reflexivity.
 Defined.
 (* GRADE: C - computational forward of the single-chunk law on canon.   *)
@@ -1087,7 +1094,7 @@ Theorem c22_append_read_ok :
 Proof.
   intros f r Hr. unfold read_ok.
   rewrite (c22_rows_preserved f r).
-  rewrite forallb_line_app. rewrite Hr.
+  rewrite forallb_line_app. unfold read_ok in Hr. rewrite Hr.
   cbn [forallb_line]. rewrite c22_canon_line_ok. reflexivity.
 Defined.
 (* GRADE: T - composes the row-inventory law with the fold homomorphism *)
@@ -1114,7 +1121,10 @@ Lemma c22_fused_unreadable :
   forall (w : list nat) (r : lrow),
     line_ok w = true -> isnilb w = false -> decode (w ++ canon r) = None.
 Proof.
-  intros w r Hok Hnn. unfold line_ok in Hok. unfold trim_cr1 in Hok.
+  intros w r Hok Hnn.
+  assert (Hcn : isnilb (canon r) = false)
+    by (destruct r as [rid0 rverdict0]; reflexivity).
+  unfold line_ok in Hok. unfold trim_cr1 in Hok.
   destruct (rev w) as [| b0 rest0] eqn:Er.
   - (* w = [] contradicts the nonemptiness of the flushed last line *)
     cbv beta iota in Hok.
@@ -1124,6 +1134,7 @@ Proof.
   - cbv beta iota in Hok.
     destruct (Nat.eqb b0 bCR) eqn:Eb.
     + (* w ends in a single CR (the registered C22 edge shape) *)
+      rewrite (Nat.eqb_sym bCR b0) in Hok. rewrite Eb in Hok.
       cbv beta iota in Hok.
       assert (Hw : w = rev rest0 ++ [b0])
         by (rewrite <- (rev_involutive w); rewrite Er; reflexivity).
@@ -1131,14 +1142,19 @@ Proof.
       destruct (decode (rev rest0)) as [x0 |] eqn:Ed.
       * exact (c22_decode_extends_none (rev rest0) x0 ([b0] ++ canon r)
                  Ed eq_refl).
-      * rewrite Ed in Hok. simpl in Hok. discriminate Hok.
+      * destruct (rev rest0) as [| b1 rest1] eqn:E1.
+        -- unfold canon. reflexivity.
+        -- cbv beta iota in Hok. rewrite Ed in Hok. simpl in Hok.
+           discriminate Hok.
     + (* w has no CR tail: the trim is the identity on w *)
+      rewrite (Nat.eqb_sym bCR b0) in Hok. rewrite Eb in Hok.
       cbv beta iota in Hok.
       destruct w as [| c1 t1].
       * simpl in Hnn. discriminate Hnn.
-      * destruct (decode (c1 :: t1)) as [x0 |] eqn:Ed.
-        -- exact (c22_decode_extends_none (c1 :: t1) x0 (canon r) Ed eq_refl).
-        -- rewrite Ed in Hok. simpl in Hok. discriminate Hok.
+      * cbv beta iota in Hok.
+        destruct (decode (c1 :: t1)) as [x0 |] eqn:Ed.
+        -- exact (c22_decode_extends_none (c1 :: t1) x0 (canon r) Ed Hcn).
+        -- simpl in Hok. discriminate Hok.
 Defined.
 (* GRADE: T - the CR-trim case analysis over the reversed line plus the *)
 (* extends-to-None discriminant: whatever the trailing-byte state of    *)
@@ -1156,11 +1172,12 @@ Theorem c22_naive_append_corrupts :
     read_ok (naive_append f r) = false.
 Proof.
   intros f r Hs Hr.
+  assert (Hs0 : sep_needed f = true) by exact Hs.
   apply c22_sep_true_not_ends in Hs.
   unfold read_ok, naive_append, lines_of in *.
   assert (Hx : isnilb f = false).
   { destruct f as [| b f'].
-    - simpl in Hs. discriminate Hs.
+    - simpl in Hs0. discriminate Hs0.
     - reflexivity. }
   rewrite app_assoc.
   assert (Hfc : isnilb (f ++ canon r) = false)
@@ -1178,15 +1195,14 @@ Proof.
     - apply c22_trim_noop_canon_tail.
     - apply (c22_fused_unreadable (lastl (lines_go true [] f)) r).
       + apply (forallb_line_lastl (lines_go true [] f)).
-        * exact (c22_lastl_nonl_nonnil f Hx Hs true []).
+        * exact (c22_lines_go_nonnil f Hx true []).
         * exact Hr.
       + exact (c22_lastl_nonl_nonnil f Hx Hs true []). }
   destruct (lastl (lines_go true [] f) ++ canon r) as [| c1 t2] eqn:Ef.
   - assert (Hnn2 : isnilb (lastl (lines_go true [] f) ++ canon r) = false)
-      by (apply c22_app_nonnil; exact (c22_lastl_nonl_nonnil f Hx Hs)).
+      by (apply c22_app_nonnil; exact (c22_lastl_nonl_nonnil f Hx Hs true [])).
     rewrite Ef in Hnn2. simpl in Hnn2. discriminate Hnn2.
-  - rewrite <- Ef. rewrite Hfuse. cbn [andb]. rewrite andb_false_r.
-    reflexivity.
+  - rewrite Hfuse. cbn [andb]. rewrite andb_false_r. reflexivity.
 Defined.
 (* GRADE: T - the negative control as a theorem: guard shape + junction *)
 (* laws + fusion law + the fused-unreadable face; every valid           *)
@@ -1277,14 +1293,14 @@ Proof.
   intros m dg fs Hm.
   induction fs as [| f t IH]; intros Hlook.
   - unfold verdict_of. simpl. reflexivity.
-  - unfold verdict_of. simpl.
+  - unfold verdict_of. cbn [verify_all]. unfold face_stat.
     assert (Hf : find_entry m f = Some (dg f))
-      by (apply Hlook; rewrite Nat.eqb_refl; reflexivity).
+      by (apply Hlook; cbn [memb]; rewrite Nat.eqb_refl; reflexivity).
     rewrite Hf. simpl. rewrite Nat.eqb_refl. simpl.
     assert (Hmt : forall f', memb f' t = true -> find_entry m f' = Some (dg f')).
     { intros f' Hmf'. apply Hlook. cbn [memb]. rewrite Hmf'.
       apply orb_true_r. }
-    rewrite (IH Hmt). reflexivity.
+    exact (IH Hmt).
 Defined.
 (* GRADE: T - induction over the face list threading the lookup         *)
 (* premise; each face's md5 comparison lands on FMatch and the fold     *)
