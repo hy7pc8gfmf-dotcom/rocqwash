@@ -720,6 +720,117 @@ def collect_mechanical_receipts(spool_dir):
     return found
 
 
+# stage 5b entry gate: the zeroth-step declaration validator (mount B
+# item B-2 of wave RW-UPG8-20261225, the D-7 fix).  The intake face
+# stamps every ask with a declaration template that promises a
+# mechanical rejection; until this gate the promise had no machine
+# behind it (the D-7 recon: zero parsing, zero md5 check, zero rejection
+# code repo-wide).  The gate rides the reply-consumption stage entry:
+# only seats whose reply the carrier actually consumed (disposition
+# "executed") are checked, so dry-run and skipped-honest seats - and
+# every historical wave that never lands a reply - are untouched.
+
+ZEROTH_DECL_ENV = "ROCWASH_ZEROTH_DECL_ENFORCE"
+ZEROTH_DECL_SKILLS_DIR_ENV = "ROCWASH_SKILLS_DIR"
+
+
+def _find_typed_result(results_dir, seat_name):
+    """Locate the seat's typed result (zcode-seat-result/2 writer shape:
+    <results>/<seat>.receipt.json; a suffix variant is tolerated and
+    named).  None when absent."""
+    if not os.path.isdir(results_dir):
+        return None
+    suffix = ".receipt.json"
+    for name in sorted(os.listdir(results_dir)):
+        if not name.endswith(suffix):
+            continue
+        stem = name[:-len(suffix)]
+        if stem == seat_name or stem.startswith(seat_name + "-"):
+            return os.path.join(results_dir, name)
+    return None
+
+
+def _zeroth_decl_gate(ctx, spool_dir):
+    """Enforce the zeroth-step declaration on every consumed seat reply.
+
+    Read-only: the reply text comes from the seat's typed result
+    standards field and the only disk reads are that file and the
+    SKILL.md faces under the env-pinned skills dir.  Zero network.
+
+    Env contract:
+        ROCWASH_ZEROTH_DECL_ENFORCE   "0" disables the gate entirely
+                                      (the historical-wave off switch);
+                                      any other value or absent = on
+                                      (the INPUT default: missing
+                                      declaration refusal is on)
+        ROCWASH_SKILLS_DIR            the skills directory holding
+                                      <name>/SKILL.md; absent = the
+                                      phantom and md5 checks are
+                                      unavailable and each skipped disk
+                                      check lands a named warning (a
+                                      machine-pinned default path is
+                                      deliberately absent, the path-law
+                                      v0.6(3) precedent)
+
+    A violation is a wave red (RW-C7-SEAT-ZEROTH-DECL) carrying the
+    validator's typed code; a warning lands in feedback_notes and never
+    blocks.
+    """
+    if os.environ.get(ZEROTH_DECL_ENV, "1").strip() == "0":
+        ctx["feedback_notes"].append(
+            "zeroth-decl gate disabled by %s=0 (not enforced this wave)"
+            % ZEROTH_DECL_ENV)
+        return
+    consumed = [r for r in ctx["seat_records"]
+                if r["disposition"] == "executed"]
+    if not consumed:
+        return
+    module = _load_module(
+        "rwf_zeroth_decl_check",
+        os.path.join(ctx["engine_dir"], "plugins", "zeroth_decl_check.py"))
+    skills_dir = os.environ.get(ZEROTH_DECL_SKILLS_DIR_ENV) or None
+    results_dir = os.path.join(spool_dir, "results")
+    for record in consumed:
+        seat_name = record["name"]
+        field = "phases.seats[name=%s]" % seat_name
+        typed_path = _find_typed_result(results_dir, seat_name)
+        if typed_path is None:
+            ctx["reds"].append(Red(
+                "RW-C7-SEAT-ZEROTH-DECL", field,
+                "the carrier consumed seat %r with no typed result under "
+                "%s; the zeroth-step declaration template was stamped on "
+                "its ask and no declaration came back (the D-7 fix: the "
+                "promise is machine-enforced as of this gate)"
+                % (seat_name, results_dir)))
+            continue
+        try:
+            with open(typed_path, "rb") as handle:
+                obj = json.loads(handle.read().decode("utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            ctx["reds"].append(Red(
+                "RW-C7-SEAT-ZEROTH-DECL", field + ".typed-result",
+                "typed result %s unreadable or not JSON: %s"
+                % (typed_path, _clip(exc))))
+            continue
+        standards = obj.get("standards") if isinstance(obj, dict) else None
+        if not (isinstance(standards, str) and standards.strip()):
+            ctx["reds"].append(Red(
+                "RW-C7-SEAT-ZEROTH-DECL", field + ".standards",
+                "typed result %s carries no standards text; the "
+                "zeroth-step declaration was not made (E-ZEROTH-DECL-"
+                "ABSENT)" % typed_path))
+            continue
+        document = module.enforce_reply(standards, skills_dir=skills_dir)
+        for violation in document["violations"]:
+            ctx["reds"].append(Red(
+                "RW-C7-SEAT-ZEROTH-DECL", field + ".standards",
+                "%s: %s" % (violation["code"], violation["detail"])))
+        for warning in document["warnings"]:
+            ctx["feedback_notes"].append(
+                "zeroth-decl warning for seat %r: %s: %s"
+                % (seat_name, warning["code"], warning["detail"]))
+
+
 def _parse_gate_tag(tag):
     """Parse a settled gate result_ref tag 'RC=<n>/EXPECT=<m>/<VERDICT>'."""
     rc, expect, verdict, stdout_rel = -1, -1, False, ""
@@ -1330,8 +1441,13 @@ def run_wave(spec_path, engine_dir=None, journal_path=None, dry_run=False,
                                    os.path.dirname(spec_path),
                                    invoke=not dry_run))
 
-    # stage 5b: mechanical receipts from the spool
+    # stage 5b: mechanical receipts from the spool; the reply-consumption
+    # stage entry carries the zeroth-step declaration gate (mount B B-2,
+    # the D-7 fix): every seat reply the carrier consumed is checked
+    # against the declaration template the intake face stamped on its
+    # ask; a violation is a wave red, a warning is a feedback note.
     receipts_found = collect_mechanical_receipts(spool_dir)
+    _zeroth_decl_gate(ctx, spool_dir)
 
     # stage 6: PRM close
     prm = spec["prm"]
@@ -1639,7 +1755,8 @@ def _report(tag, desc, ok, want, got_lines):
 
 
 def run_selftest():
-    """Fifteen vectors over the runner stages; rc0 iff all pass."""
+    """Runner-stage vectors (v01-v15) plus the mount-B declaration-gate
+    vectors (z1-z3); rc0 iff all pass."""
     results = []
     py = sys.executable
 
@@ -2035,6 +2152,96 @@ def run_selftest():
                                "rc1 RED named, sidecar written, then rc0",
                                second["reds"][:2] or ["no reds"]))
     finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # ---- mount B B-2 vectors z1..z3 (wave RW-UPG8-20261225): the
+    # zeroth-step declaration gate at the reply-consumption stage entry.
+    tmp = tempfile.mkdtemp(prefix="rwf_run_zgate_")
+    saved_decl_env = os.environ.pop(ZEROTH_DECL_ENV, None)
+    saved_skills_env = os.environ.pop(ZEROTH_DECL_SKILLS_DIR_ENV, None)
+    try:
+        spool = os.path.join(tmp, "spool")
+        results_dir = os.path.join(spool, "results")
+        os.makedirs(results_dir)
+        legal_decl = (
+            "zeroth step: skills loaded + cards read\n"
+            "skillsLoaded:\n"
+            "- cw-ci-sop: loaded\n"
+            "cardsRead:\n"
+            "- D:/fixture/cards/ci-card.md\n"
+            "standards: criteria adopted\n")
+
+        def _typed(seat, standards):
+            with open(os.path.join(results_dir, "%s.receipt.json" % seat),
+                      "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps({"schema": "zcode-seat-result/2",
+                                         "seat": seat, "wave_id": "w",
+                                         "state": "PASS",
+                                         "evidence": "ran",
+                                         "standards": standards,
+                                         "packet": "p.json",
+                                         "packet_sha256": "0" * 64,
+                                         "ask_sha256": "1" * 64},
+                                        ensure_ascii=True) + "\n")
+
+        def _gate_ctx(records):
+            return {"engine_dir": os.path.dirname(
+                        os.path.abspath(__file__)),
+                    "seat_records": records, "reds": [],
+                    "feedback_notes": []}
+
+        # z1 a consumed seat with a legal declaration passes clean; a
+        # consumed seat with an absent declaration is a named red.
+        _typed("good-seat", legal_decl)
+        ctx1 = _gate_ctx([{"name": "good-seat",
+                           "disposition": "executed"}])
+        _zeroth_decl_gate(ctx1, spool)
+        # z2 the absent-declaration and no-typed-result refusals.
+        _typed("mute-seat", "")
+        ctx2 = _gate_ctx([{"name": "mute-seat",
+                           "disposition": "executed"},
+                          {"name": "ghost-seat",
+                           "disposition": "executed"}])
+        _zeroth_decl_gate(ctx2, spool)
+        ok_z = (not ctx1["reds"]
+                and len(ctx2["reds"]) == 2
+                and all(r.code == "RW-C7-SEAT-ZEROTH-DECL"
+                        for r in ctx2["reds"]))
+        results.append(_report(
+            "z1+z2", "declaration gate: legal reply clean; absent "
+            "declaration and missing typed result are named reds", ok_z,
+            "0 reds for the legal reply; 2 RW-C7-SEAT-ZEROTH-DECL reds",
+            [str(len(ctx1["reds"])), str(len(ctx2["reds"])),
+             str([r.code for r in ctx2["reds"]])]))
+
+        # z3 the off-switch env and the untouched dry-run shape: skip
+        # dispositions are never checked, and ENFORCE=0 disables the gate
+        # entirely (a phantom seat passes silently by the declared off
+        # switch, loud note in feedback_notes).
+        os.environ[ZEROTH_DECL_ENV] = "0"
+        ctx3 = _gate_ctx([{"name": "ghost-seat",
+                           "disposition": "executed"}])
+        _zeroth_decl_gate(ctx3, spool)
+        os.environ.pop(ZEROTH_DECL_ENV, None)
+        ctx4 = _gate_ctx([{"name": "skipped-seat",
+                           "disposition": "skipped-honest"}])
+        _zeroth_decl_gate(ctx4, spool)
+        ok_z3 = (not ctx3["reds"]
+                 and any("disabled" in n for n in ctx3["feedback_notes"])
+                 and not ctx4["reds"]
+                 and not ctx4["feedback_notes"])
+        results.append(_report(
+            "z3", "off-switch env disables the gate; skipped-honest "
+            "seats are never checked", ok_z3,
+            "0 reds with the off-switch (named note); skipped seat "
+            "untouched",
+            [str(len(ctx3["reds"])), str(ctx3["feedback_notes"][:1]),
+             str(len(ctx4["reds"]))]))
+    finally:
+        if saved_decl_env is not None:
+            os.environ[ZEROTH_DECL_ENV] = saved_decl_env
+        if saved_skills_env is not None:
+            os.environ[ZEROTH_DECL_SKILLS_DIR_ENV] = saved_skills_env
         shutil.rmtree(tmp, ignore_errors=True)
 
     total = len(results)

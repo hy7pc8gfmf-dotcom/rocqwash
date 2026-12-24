@@ -1,0 +1,1037 @@
+DIGEST ef420718dabb95794e995aac1960bad3
+Fleaf_structure
+R1795:1798 Stdlib.Bool.Bool <> <> lib
+R1800:1803 Stdlib.Lists.List <> <> lib
+R1805:1809 Stdlib.Arith.Arith <> <> lib
+R1811:1813 Stdlib.micromega.Lia <> <> lib
+R1831:1843 leaf_registry <> <> lib
+R1853:1865 Stdlib.Lists.List ListNotations <> mod
+ind 2551:2561 <> shell_class
+constr 2576:2586 <> ContentLeaf
+constr 2592:2607 <> ExportChainLegal
+constr 2613:2624 <> ThinShellRed
+scheme 2551:2561 <> shell_class_rect
+scheme 2551:2561 <> shell_class_ind
+scheme 2551:2561 <> shell_class_rec
+scheme 2551:2561 <> shell_class_sind
+def 2639:2652 <> shell_class_of
+R2666:2668 Corelib.Init.Datatypes <> nat ind
+binder 2655:2662 <> entities:3
+R2714:2717 Corelib.Init.Datatypes <> bool ind
+binder 2683:2692 <> has_export:4
+binder 2694:2710 <> target_has_entity:5
+R2722:2732 leaf_structure <> shell_class ind
+R2742:2748 Stdlib.Arith.PeanoNat Nat eqb def
+R2750:2757 leaf_structure <> entities:3 var
+R2891:2901 leaf_structure <> ContentLeaf constr
+R2774:2783 leaf_structure <> has_export:4 var
+R2870:2881 leaf_structure <> ThinShellRed constr
+R2801:2817 leaf_structure <> target_has_entity:5 var
+R2846:2857 leaf_structure <> ThinShellRed constr
+R2824:2839 leaf_structure <> ExportChainLegal constr
+prf 2913:2939 <> content_leaf_not_thin_shell
+binder 2952:2959 <> entities:6
+binder 2961:2970 <> has_export:7
+binder 2972:2988 <> target_has_entity:8
+R3007:3014 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3003:3005 Corelib.Init.Peano <> ::nat_scope:x_'>'_x not
+R2995:3002 leaf_structure <> entities:6 var
+R3067:3070 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R3015:3028 leaf_structure <> shell_class_of def
+R3030:3037 leaf_structure <> entities:6 var
+R3039:3048 leaf_structure <> has_export:7 var
+R3050:3066 leaf_structure <> target_has_entity:8 var
+R3071:3082 leaf_structure <> ThinShellRed constr
+R3154:3167 leaf_structure <> shell_class_of def
+R3182:3188 Stdlib.Arith.PeanoNat Nat eqb def
+R3219:3228 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+prf 3322:3350 <> pure_require_forward_is_shell
+binder 3363:3370 <> entities:9
+binder 3372:3381 <> has_export:10
+binder 3383:3399 <> target_has_entity:11
+R3418:3421 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3414:3416 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3406:3413 leaf_structure <> entities:9 var
+R3440:3447 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3432:3434 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3422:3431 leaf_structure <> has_export:10 var
+R3435:3439 Corelib.Init.Datatypes <> false constr
+R3500:3502 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3448:3461 leaf_structure <> shell_class_of def
+R3463:3470 leaf_structure <> entities:9 var
+R3472:3481 leaf_structure <> has_export:10 var
+R3483:3499 leaf_structure <> target_has_entity:11 var
+R3503:3514 leaf_structure <> ThinShellRed constr
+R3587:3600 leaf_structure <> shell_class_of def
+prf 3884:3913 <> export_chain_to_empty_is_shell
+binder 3926:3933 <> entities:12
+binder 3935:3944 <> has_export:13
+binder 3946:3962 <> target_has_entity:14
+R3981:3984 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3977:3979 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3969:3976 leaf_structure <> entities:12 var
+R4010:4017 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4002:4004 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3985:4001 leaf_structure <> target_has_entity:14 var
+R4005:4009 Corelib.Init.Datatypes <> false constr
+R4070:4072 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4018:4031 leaf_structure <> shell_class_of def
+R4033:4040 leaf_structure <> entities:12 var
+R4042:4051 leaf_structure <> has_export:13 var
+R4053:4069 leaf_structure <> target_has_entity:14 var
+R4073:4084 leaf_structure <> ThinShellRed constr
+R4157:4170 leaf_structure <> shell_class_of def
+prf 4239:4264 <> legal_export_chain_verdict
+binder 4277:4284 <> entities:15
+binder 4286:4295 <> has_export:16
+binder 4297:4313 <> target_has_entity:17
+R4332:4335 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4328:4330 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4320:4327 leaf_structure <> entities:15 var
+R4353:4356 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4346:4348 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4336:4345 leaf_structure <> has_export:16 var
+R4349:4352 Corelib.Init.Datatypes <> true constr
+R4381:4388 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4374:4376 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4357:4373 leaf_structure <> target_has_entity:17 var
+R4377:4380 Corelib.Init.Datatypes <> true constr
+R4441:4443 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4389:4402 leaf_structure <> shell_class_of def
+R4404:4411 leaf_structure <> entities:15 var
+R4413:4422 leaf_structure <> has_export:16 var
+R4424:4440 leaf_structure <> target_has_entity:17 var
+R4444:4459 leaf_structure <> ExportChainLegal constr
+R4535:4548 leaf_structure <> shell_class_of def
+ind 5136:5150 <> canonical_audit
+constr 5161:5173 <> CanonicalPass
+constr 5177:5192 <> CanonicalHardRed
+scheme 5136:5150 <> canonical_audit_rect
+scheme 5136:5150 <> canonical_audit_ind
+scheme 5136:5150 <> canonical_audit_rec
+scheme 5136:5150 <> canonical_audit_sind
+def 5207:5224 <> canonical_audit_of
+R5256:5259 Corelib.Init.Datatypes <> bool ind
+binder 5227:5237 <> all_present:20
+binder 5239:5252 <> deferred_empty:21
+R5264:5278 leaf_structure <> canonical_audit ind
+R5288:5298 leaf_structure <> all_present:20 var
+R5377:5392 leaf_structure <> CanonicalHardRed constr
+R5313:5326 leaf_structure <> deferred_empty:21 var
+R5352:5367 leaf_structure <> CanonicalHardRed constr
+R5333:5345 leaf_structure <> CanonicalPass constr
+prf 5404:5432 <> missing_canonical_is_hard_red
+binder 5445:5455 <> all_present:22
+binder 5457:5470 <> deferred_empty:23
+R5496:5503 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5488:5490 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5477:5487 leaf_structure <> all_present:22 var
+R5491:5495 Corelib.Init.Datatypes <> false constr
+R5549:5551 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5504:5521 leaf_structure <> canonical_audit_of def
+R5523:5533 leaf_structure <> all_present:22 var
+R5535:5548 leaf_structure <> deferred_empty:23 var
+R5552:5567 leaf_structure <> CanonicalHardRed constr
+R5623:5640 leaf_structure <> canonical_audit_of def
+prf 5683:5711 <> deferred_nonempty_is_hard_red
+binder 5724:5734 <> all_present:24
+binder 5736:5749 <> deferred_empty:25
+R5778:5785 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5770:5772 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5756:5769 leaf_structure <> deferred_empty:25 var
+R5773:5777 Corelib.Init.Datatypes <> false constr
+R5831:5833 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5786:5803 leaf_structure <> canonical_audit_of def
+R5805:5815 leaf_structure <> all_present:24 var
+R5817:5830 leaf_structure <> deferred_empty:25 var
+R5834:5849 leaf_structure <> CanonicalHardRed constr
+R5905:5922 leaf_structure <> canonical_audit_of def
+prf 5987:6030 <> canonical_all_present_deferred_empty_is_pass
+binder 6043:6053 <> all_present:26
+binder 6055:6068 <> deferred_empty:27
+R6093:6096 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6086:6088 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6075:6085 leaf_structure <> all_present:26 var
+R6089:6092 Corelib.Init.Datatypes <> true constr
+R6118:6125 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6111:6113 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6097:6110 leaf_structure <> deferred_empty:27 var
+R6114:6117 Corelib.Init.Datatypes <> true constr
+R6171:6173 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6126:6143 leaf_structure <> canonical_audit_of def
+R6145:6155 leaf_structure <> all_present:26 var
+R6157:6170 leaf_structure <> deferred_empty:27 var
+R6174:6186 leaf_structure <> CanonicalPass constr
+R6246:6263 leaf_structure <> canonical_audit_of def
+def 6937:6946 <> mset_count
+R6953:6955 Corelib.Init.Datatypes <> nat ind
+binder 6949:6949 <> b:28
+R6968:6971 Corelib.Init.Datatypes <> list ind
+R6973:6975 Corelib.Init.Datatypes <> nat ind
+binder 6959:6964 <> blocks:29
+R6980:6982 Corelib.Init.Datatypes <> nat ind
+R6995:7000 leaf_structure <> blocks:29 var
+R7011:7012 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R7024:7027 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R7033:7033 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7062:7065 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7037:7043 Stdlib.Arith.PeanoNat Nat eqb def
+R7047:7047 leaf_structure <> b:28 var
+R7066:7075 leaf_structure <> mset_count:30 def
+R7077:7077 leaf_structure <> b:28 var
+def 7483:7493 <> msets_equal
+R7502:7505 Corelib.Init.Datatypes <> list ind
+R7507:7509 Corelib.Init.Datatypes <> nat ind
+binder 7496:7496 <> a:32
+binder 7498:7498 <> b:33
+R7514:7517 Corelib.Init.Datatypes <> bool ind
+R7524:7530 Stdlib.Lists.List <> forallb def
+R7587:7590 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R7586:7586 leaf_structure <> a:32 var
+R7591:7591 leaf_structure <> b:33 var
+binder 7537:7537 <> x:34
+R7542:7548 Stdlib.Arith.PeanoNat Nat eqb def
+R7551:7560 leaf_structure <> mset_count def
+R7562:7562 leaf_structure <> x:34 var
+R7564:7564 leaf_structure <> a:32 var
+R7568:7577 leaf_structure <> mset_count def
+R7579:7579 leaf_structure <> x:34 var
+R7581:7581 leaf_structure <> b:33 var
+def 7607:7624 <> verbatim_violation
+R7641:7644 Corelib.Init.Datatypes <> list ind
+R7646:7648 Corelib.Init.Datatypes <> nat ind
+binder 7627:7630 <> orig:35
+binder 7632:7637 <> joined:36
+R7653:7656 Corelib.Init.Datatypes <> bool ind
+R7663:7666 Corelib.Init.Datatypes <> negb def
+R7669:7679 leaf_structure <> msets_equal def
+R7681:7684 leaf_structure <> orig:35 var
+R7686:7691 leaf_structure <> joined:36 var
+prf 7702:7718 <> mset_count_pos_in
+binder 7729:7729 <> x:37
+binder 7731:7731 <> l:38
+R7752:7755 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7735:7737 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R7738:7747 leaf_structure <> mset_count def
+R7749:7749 leaf_structure <> x:37 var
+R7751:7751 leaf_structure <> l:38 var
+R7756:7757 Stdlib.Lists.List <> In def
+R7761:7761 leaf_structure <> l:38 var
+R7759:7759 leaf_structure <> x:37 var
+R7866:7872 Stdlib.Arith.PeanoNat Nat eqb def
+R7900:7909 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+prf 7993:8020 <> verbatim_equal_not_violation
+binder 8033:8036 <> orig:39
+binder 8038:8043 <> joined:40
+R8080:8083 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8073:8075 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8050:8060 leaf_structure <> msets_equal def
+R8062:8065 leaf_structure <> orig:39 var
+R8067:8072 leaf_structure <> joined:40 var
+R8076:8079 Corelib.Init.Datatypes <> true constr
+R8114:8116 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8084:8101 leaf_structure <> verbatim_violation def
+R8103:8106 leaf_structure <> orig:39 var
+R8108:8113 leaf_structure <> joined:40 var
+R8117:8121 Corelib.Init.Datatypes <> false constr
+R8164:8181 leaf_structure <> verbatim_violation def
+prf 8427:8450 <> extra_block_is_violation
+binder 8463:8466 <> orig:41
+binder 8468:8473 <> joined:42
+binder 8475:8475 <> b:43
+R8521:8528 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8499:8501 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R8482:8491 leaf_structure <> mset_count def
+R8493:8493 leaf_structure <> b:43 var
+R8495:8498 leaf_structure <> orig:41 var
+R8502:8511 leaf_structure <> mset_count def
+R8513:8513 leaf_structure <> b:43 var
+R8515:8520 leaf_structure <> joined:42 var
+R8559:8561 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8529:8546 leaf_structure <> verbatim_violation def
+R8548:8551 leaf_structure <> orig:41 var
+R8553:8558 leaf_structure <> joined:42 var
+R8562:8565 Corelib.Init.Datatypes <> true constr
+R8610:8627 leaf_structure <> verbatim_violation def
+R8630:8640 leaf_structure <> msets_equal def
+R8655:8661 Stdlib.Lists.List <> forallb def
+R8749:8752 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+binder 8668:8668 <> x:44
+R8673:8679 Stdlib.Arith.PeanoNat Nat eqb def
+R8682:8691 leaf_structure <> mset_count def
+R8693:8693 leaf_structure <> x:44 var
+R8702:8711 leaf_structure <> mset_count def
+R8713:8713 leaf_structure <> x:44 var
+binder 8668:8668 <> x:45
+R8693:8693 leaf_structure <> x:45 var
+R8713:8713 leaf_structure <> x:45 var
+R8803:8804 Stdlib.Lists.List <> In def
+R8839:8841 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R8842:8851 leaf_structure <> mset_count def
+R8884:8900 leaf_structure <> mset_count_pos_in thm
+R8932:8945 Stdlib.Lists.List <> forallb_forall thm
+R8980:8988 Stdlib.Lists.List <> in_or_app thm
+R9005:9013 Corelib.Init.Logic <> or_intror constr
+R9033:9042 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+prf 9210:9235 <> missing_block_is_violation
+binder 9248:9251 <> orig:46
+binder 9253:9258 <> joined:47
+binder 9260:9260 <> b:48
+R9306:9313 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9286:9288 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R9267:9276 leaf_structure <> mset_count def
+R9278:9278 leaf_structure <> b:48 var
+R9280:9285 leaf_structure <> joined:47 var
+R9289:9298 leaf_structure <> mset_count def
+R9300:9300 leaf_structure <> b:48 var
+R9302:9305 leaf_structure <> orig:46 var
+R9344:9346 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9314:9331 leaf_structure <> verbatim_violation def
+R9333:9336 leaf_structure <> orig:46 var
+R9338:9343 leaf_structure <> joined:47 var
+R9347:9350 Corelib.Init.Datatypes <> true constr
+R9395:9412 leaf_structure <> verbatim_violation def
+R9415:9425 leaf_structure <> msets_equal def
+R9440:9446 Stdlib.Lists.List <> forallb def
+R9534:9537 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+binder 9453:9453 <> x:49
+R9458:9464 Stdlib.Arith.PeanoNat Nat eqb def
+R9467:9476 leaf_structure <> mset_count def
+R9478:9478 leaf_structure <> x:49 var
+R9487:9496 leaf_structure <> mset_count def
+R9498:9498 leaf_structure <> x:49 var
+binder 9453:9453 <> x:50
+R9478:9478 leaf_structure <> x:50 var
+R9498:9498 leaf_structure <> x:50 var
+R9588:9589 Stdlib.Lists.List <> In def
+R9622:9624 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R9625:9634 leaf_structure <> mset_count def
+R9665:9681 leaf_structure <> mset_count_pos_in thm
+R9711:9724 Stdlib.Lists.List <> forallb_forall thm
+R9759:9767 Stdlib.Lists.List <> in_or_app thm
+R9784:9792 Corelib.Init.Logic <> or_introl constr
+R9812:9821 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+prf 9926:9955 <> identical_join_passes_verbatim
+binder 9968:9973 <> blocks:51
+R10008:10010 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9976:9993 leaf_structure <> verbatim_violation def
+R9995:10000 leaf_structure <> blocks:51 var
+R10002:10007 leaf_structure <> blocks:51 var
+R10011:10015 Corelib.Init.Datatypes <> false constr
+R10049:10066 leaf_structure <> verbatim_violation def
+R10069:10079 leaf_structure <> msets_equal def
+R10090:10103 Stdlib.Bool.Bool <> negb_false_iff thm
+R10116:10129 Stdlib.Lists.List <> forallb_forall thm
+R10154:10163 Stdlib.Lists.List <> in_app_iff thm
+R10212:10223 Stdlib.Arith.PeanoNat Nat eqb_refl thm
+R10236:10247 Stdlib.Arith.PeanoNat Nat eqb_refl thm
+def 10874:10881 <> layer_of
+R10893:10896 Corelib.Init.Datatypes <> list ind
+R10902:10904 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R10899:10901 Corelib.Init.Datatypes <> nat ind
+R10905:10907 Corelib.Init.Datatypes <> nat ind
+binder 10884:10889 <> assign:52
+R10916:10918 Corelib.Init.Datatypes <> nat ind
+binder 10912:10912 <> v:53
+R10923:10925 Corelib.Init.Datatypes <> nat ind
+R10938:10943 leaf_structure <> assign:52 var
+R10954:10955 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R10972:10975 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R10966:10966 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10968:10969 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10971:10971 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R10984:10990 Stdlib.Arith.PeanoNat Nat eqb def
+R10994:10994 leaf_structure <> v:53 var
+R11008:11015 leaf_structure <> layer_of:54 def
+R11019:11019 leaf_structure <> v:53 var
+def 11038:11052 <> same_layer_edge
+R11064:11067 Corelib.Init.Datatypes <> list ind
+R11073:11075 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R11070:11072 Corelib.Init.Datatypes <> nat ind
+R11076:11078 Corelib.Init.Datatypes <> nat ind
+binder 11055:11060 <> assign:56
+R11102:11105 Corelib.Init.Datatypes <> list ind
+R11111:11113 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R11108:11110 Corelib.Init.Datatypes <> nat ind
+R11114:11116 Corelib.Init.Datatypes <> nat ind
+binder 11094:11098 <> edges:57
+R11122:11125 Corelib.Init.Datatypes <> bool ind
+R11138:11142 leaf_structure <> edges:57 var
+R11153:11154 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R11159:11163 Corelib.Init.Datatypes <> false constr
+R11175:11178 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R11169:11169 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11171:11172 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11174:11174 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11237:11250 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R11190:11196 Stdlib.Arith.PeanoNat Nat eqb def
+R11199:11206 leaf_structure <> layer_of def
+R11208:11213 leaf_structure <> assign:56 var
+R11219:11226 leaf_structure <> layer_of def
+R11228:11233 leaf_structure <> assign:56 var
+R11251:11265 leaf_structure <> same_layer_edge:58 def
+R11267:11272 leaf_structure <> assign:56 var
+prf 11292:11321 <> same_layer_edge_present_is_red
+binder 11334:11339 <> assign:60
+binder 11341:11345 <> edges:61
+binder 11347:11347 <> u:62
+binder 11349:11349 <> v:63
+R11371:11378 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11356:11357 Stdlib.Lists.List <> In def
+R11366:11370 leaf_structure <> edges:61 var
+R11359:11359 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11361:11362 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11364:11364 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R11360:11360 leaf_structure <> u:62 var
+R11363:11363 leaf_structure <> v:63 var
+R11416:11423 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11396:11398 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11379:11386 leaf_structure <> layer_of def
+R11388:11393 leaf_structure <> assign:60 var
+R11395:11395 leaf_structure <> u:62 var
+R11399:11406 leaf_structure <> layer_of def
+R11408:11413 leaf_structure <> assign:60 var
+R11415:11415 leaf_structure <> v:63 var
+R11452:11454 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11424:11438 leaf_structure <> same_layer_edge def
+R11440:11445 leaf_structure <> assign:60 var
+R11447:11451 leaf_structure <> edges:61 var
+R11455:11458 Corelib.Init.Datatypes <> true constr
+R11610:11616 Stdlib.Arith.PeanoNat Nat eqb def
+R11619:11626 leaf_structure <> layer_of def
+R11639:11646 leaf_structure <> layer_of def
+R11813:11824 Stdlib.Arith.PeanoNat Nat eqb_refl thm
+def 12096:12114 <> edge_layer_inverted
+R12126:12129 Corelib.Init.Datatypes <> list ind
+R12135:12137 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R12132:12134 Corelib.Init.Datatypes <> nat ind
+R12138:12140 Corelib.Init.Datatypes <> nat ind
+binder 12117:12122 <> assign:64
+R12164:12167 Corelib.Init.Datatypes <> list ind
+R12173:12175 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R12170:12172 Corelib.Init.Datatypes <> nat ind
+R12176:12178 Corelib.Init.Datatypes <> nat ind
+binder 12156:12160 <> edges:65
+R12184:12187 Corelib.Init.Datatypes <> bool ind
+R12200:12204 leaf_structure <> edges:65 var
+R12215:12216 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R12221:12225 Corelib.Init.Datatypes <> false constr
+R12237:12240 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R12231:12231 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12233:12234 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12236:12236 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12306:12319 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R12252:12255 Corelib.Init.Datatypes <> negb def
+R12258:12264 Stdlib.Arith.PeanoNat Nat ltb def
+R12267:12274 leaf_structure <> layer_of def
+R12276:12281 leaf_structure <> assign:64 var
+R12287:12294 leaf_structure <> layer_of def
+R12296:12301 leaf_structure <> assign:64 var
+R12320:12338 leaf_structure <> edge_layer_inverted:66 def
+R12340:12345 leaf_structure <> assign:64 var
+prf 12365:12395 <> well_layered_edges_not_inverted
+binder 12408:12413 <> assign:68
+binder 12415:12419 <> edges:69
+R12426:12426 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12495:12503 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+binder 12434:12434 <> u:70
+binder 12436:12436 <> v:71
+R12454:12457 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R12439:12440 Stdlib.Lists.List <> In def
+R12449:12453 leaf_structure <> edges:69 var
+R12442:12442 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12444:12445 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12447:12447 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12443:12443 leaf_structure <> u:70 var
+R12446:12446 leaf_structure <> v:71 var
+R12475:12477 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R12458:12465 leaf_structure <> layer_of def
+R12467:12472 leaf_structure <> assign:68 var
+R12474:12474 leaf_structure <> u:70 var
+R12478:12485 leaf_structure <> layer_of def
+R12487:12492 leaf_structure <> assign:68 var
+R12494:12494 leaf_structure <> v:71 var
+R12536:12538 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12504:12522 leaf_structure <> edge_layer_inverted def
+R12524:12529 leaf_structure <> assign:68 var
+R12531:12535 leaf_structure <> edges:69 var
+R12539:12543 Corelib.Init.Datatypes <> false constr
+R12707:12709 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R12690:12697 leaf_structure <> layer_of def
+R12710:12717 leaf_structure <> layer_of def
+R12783:12787 Corelib.Init.Logic <> proj2 thm
+R12790:12799 Stdlib.Arith.PeanoNat Nat ltb_lt thm
+ind 13421:13432 <> band_verdict
+constr 13443:13448 <> BandIn
+constr 13452:13463 <> BandAdvisory
+scheme 13421:13432 <> band_verdict_rect
+scheme 13421:13432 <> band_verdict_ind
+scheme 13421:13432 <> band_verdict_rec
+scheme 13421:13432 <> band_verdict_sind
+def 13478:13494 <> size_band_verdict
+R13506:13508 Corelib.Init.Datatypes <> nat ind
+binder 13497:13502 <> pieces:74
+R13513:13524 leaf_structure <> band_verdict ind
+R13550:13553 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R13534:13540 Stdlib.Arith.PeanoNat Nat leb def
+R13544:13549 leaf_structure <> pieces:74 var
+R13554:13560 Stdlib.Arith.PeanoNat Nat leb def
+R13562:13567 leaf_structure <> pieces:74 var
+R13588:13599 leaf_structure <> BandAdvisory constr
+R13576:13581 leaf_structure <> BandIn constr
+prf 13611:13641 <> size_band_advisory_only_outside
+binder 13654:13659 <> pieces:75
+R13686:13693 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R13672:13675 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R13668:13670 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R13662:13667 leaf_structure <> pieces:75 var
+R13677:13679 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R13680:13685 leaf_structure <> pieces:75 var
+R13718:13720 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13694:13710 leaf_structure <> size_band_verdict def
+R13712:13717 leaf_structure <> pieces:75 var
+R13721:13732 leaf_structure <> BandAdvisory constr
+R13772:13788 leaf_structure <> size_band_verdict def
+R13857:13859 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13841:13847 Stdlib.Arith.PeanoNat Nat leb def
+R13860:13864 Corelib.Init.Datatypes <> false constr
+R13877:13886 Stdlib.Arith.PeanoNat Nat leb_gt thm
+R13957:13959 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13941:13947 Stdlib.Arith.PeanoNat Nat leb def
+R13960:13964 Corelib.Init.Datatypes <> false constr
+R13977:13986 Stdlib.Arith.PeanoNat Nat leb_gt thm
+R14011:14022 Stdlib.Bool.Bool <> andb_false_r thm
+prf 14052:14070 <> size_band_in_inside
+binder 14083:14088 <> pieces:76
+R14102:14105 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14092:14095 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R14096:14101 leaf_structure <> pieces:76 var
+R14117:14124 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R14112:14115 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R14106:14111 leaf_structure <> pieces:76 var
+R14149:14151 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14125:14141 leaf_structure <> size_band_verdict def
+R14143:14148 leaf_structure <> pieces:76 var
+R14152:14157 leaf_structure <> BandIn constr
+R14199:14215 leaf_structure <> size_band_verdict def
+R14249:14251 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14233:14239 Stdlib.Arith.PeanoNat Nat leb def
+R14252:14255 Corelib.Init.Datatypes <> true constr
+R14268:14277 Stdlib.Arith.PeanoNat Nat leb_le thm
+R14317:14319 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14301:14307 Stdlib.Arith.PeanoNat Nat leb def
+R14320:14323 Corelib.Init.Datatypes <> true constr
+R14336:14345 Stdlib.Arith.PeanoNat Nat leb_le thm
+rec 15095:15105 <> split_input
+proj 15128:15137 <> thin_shell
+proj 15150:15166 <> missing_canonical
+proj 15179:15195 <> deferred_nonempty
+proj 15208:15222 <> verbatim_broken
+proj 15235:15253 <> same_layer_edge_hit
+proj 15266:15281 <> registry_residue
+proj 15294:15309 <> live_vo_mismatch
+proj 15322:15338 <> nonbare_entry_hit
+proj 15351:15368 <> frozen_reverse_dep
+proj 15381:15393 <> oversize_band
+proj 15406:15419 <> prop_stmt_leak
+R15141:15144 Corelib.Init.Datatypes <> bool ind
+R15170:15173 Corelib.Init.Datatypes <> bool ind
+R15199:15202 Corelib.Init.Datatypes <> bool ind
+R15226:15229 Corelib.Init.Datatypes <> bool ind
+R15257:15260 Corelib.Init.Datatypes <> bool ind
+R15285:15288 Corelib.Init.Datatypes <> bool ind
+R15313:15316 Corelib.Init.Datatypes <> bool ind
+R15342:15345 Corelib.Init.Datatypes <> bool ind
+R15372:15375 Corelib.Init.Datatypes <> bool ind
+R15397:15400 Corelib.Init.Datatypes <> bool ind
+R15423:15426 Corelib.Init.Datatypes <> bool ind
+ind 15442:15455 <> split_red_code
+constr 15470:15480 <> RCThinShell
+constr 15486:15503 <> RCMissingCanonical
+constr 15509:15523 <> RCDeferredProof
+constr 15529:15544 <> RCVerbatimBroken
+constr 15550:15564 <> RCSameLayerEdge
+constr 15570:15586 <> RCRegistryResidue
+constr 15592:15607 <> RCLiveVoMismatch
+constr 15613:15626 <> RCNonbareEntry
+constr 15632:15649 <> RCFrozenReverseDep
+constr 15655:15667 <> RCPropLeakSet
+scheme 15442:15455 <> split_red_code_rect
+scheme 15442:15455 <> split_red_code_ind
+scheme 15442:15455 <> split_red_code_rec
+scheme 15442:15455 <> split_red_code_sind
+ind 15681:15693 <> split_verdict
+constr 15708:15719 <> SplitHardRed
+constr 15746:15754 <> SplitPass
+R15726:15739 leaf_structure <> split_red_code ind
+binder 15722:15722 <> c:93
+R15770:15772 Corelib.Init.Datatypes <> nat ind
+binder 15757:15766 <> advisories:94
+scheme 15681:15693 <> split_verdict_rect
+scheme 15681:15693 <> split_verdict_ind
+scheme 15681:15693 <> split_verdict_rec
+scheme 15681:15693 <> split_verdict_sind
+def 15788:15808 <> split_input_all_clean
+R15815:15825 leaf_structure <> split_input rec
+binder 15811:15811 <> i:95
+R15830:15833 Corelib.Init.Datatypes <> bool ind
+R16085:16094 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R16055:16058 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R16020:16029 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15991:15994 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15953:15962 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15925:15928 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15889:15898 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15859:15862 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R15840:15843 Corelib.Init.Datatypes <> negb def
+R15848:15857 leaf_structure <> thin_shell proj
+R15845:15845 leaf_structure <> i:95 var
+R15863:15866 Corelib.Init.Datatypes <> negb def
+R15871:15887 leaf_structure <> missing_canonical proj
+R15868:15868 leaf_structure <> i:95 var
+R15899:15902 Corelib.Init.Datatypes <> negb def
+R15907:15923 leaf_structure <> deferred_nonempty proj
+R15904:15904 leaf_structure <> i:95 var
+R15929:15932 Corelib.Init.Datatypes <> negb def
+R15937:15951 leaf_structure <> verbatim_broken proj
+R15934:15934 leaf_structure <> i:95 var
+R15963:15966 Corelib.Init.Datatypes <> negb def
+R15971:15989 leaf_structure <> same_layer_edge_hit proj
+R15968:15968 leaf_structure <> i:95 var
+R15995:15998 Corelib.Init.Datatypes <> negb def
+R16003:16018 leaf_structure <> registry_residue proj
+R16000:16000 leaf_structure <> i:95 var
+R16030:16033 Corelib.Init.Datatypes <> negb def
+R16038:16053 leaf_structure <> live_vo_mismatch proj
+R16035:16035 leaf_structure <> i:95 var
+R16059:16062 Corelib.Init.Datatypes <> negb def
+R16067:16083 leaf_structure <> nonbare_entry_hit proj
+R16064:16064 leaf_structure <> i:95 var
+R16095:16098 Corelib.Init.Datatypes <> negb def
+R16103:16120 leaf_structure <> frozen_reverse_dep proj
+R16100:16100 leaf_structure <> i:95 var
+def 16136:16149 <> advisory_count
+R16156:16163 leaf_registry <> boundary ind
+binder 16152:16152 <> b:96
+R16171:16181 leaf_structure <> split_input rec
+binder 16167:16167 <> i:97
+R16186:16188 Corelib.Init.Datatypes <> nat ind
+R16195:16195 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16230:16240 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16304:16304 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16202:16214 leaf_structure <> oversize_band proj
+R16199:16199 leaf_structure <> i:97 var
+R16268:16271 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R16244:16247 Corelib.Init.Datatypes <> negb def
+R16250:16264 leaf_registry <> boundary_is_set def
+R16266:16266 leaf_structure <> b:96 var
+R16275:16288 leaf_structure <> prop_stmt_leak proj
+R16272:16272 leaf_structure <> i:97 var
+def 16319:16337 <> split_audit_verdict
+R16344:16351 leaf_registry <> boundary ind
+binder 16340:16340 <> b:98
+R16359:16369 leaf_structure <> split_input rec
+binder 16355:16355 <> i:99
+R16374:16386 leaf_structure <> split_verdict ind
+R16399:16408 leaf_structure <> thin_shell proj
+R16396:16396 leaf_structure <> i:99 var
+R16454:16470 leaf_structure <> missing_canonical proj
+R16451:16451 leaf_structure <> i:99 var
+R16523:16539 leaf_structure <> deferred_nonempty proj
+R16520:16520 leaf_structure <> i:99 var
+R16589:16603 leaf_structure <> verbatim_broken proj
+R16586:16586 leaf_structure <> i:99 var
+R16654:16672 leaf_structure <> same_layer_edge_hit proj
+R16651:16651 leaf_structure <> i:99 var
+R16722:16737 leaf_structure <> registry_residue proj
+R16719:16719 leaf_structure <> i:99 var
+R16789:16804 leaf_structure <> live_vo_mismatch proj
+R16786:16786 leaf_structure <> i:99 var
+R16855:16871 leaf_structure <> nonbare_entry_hit proj
+R16852:16852 leaf_structure <> i:99 var
+R16920:16937 leaf_structure <> frozen_reverse_dep proj
+R16917:16917 leaf_structure <> i:99 var
+R17004:17007 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R16987:17001 leaf_registry <> boundary_is_set def
+R17003:17003 leaf_structure <> b:98 var
+R17011:17024 leaf_structure <> prop_stmt_leak proj
+R17008:17008 leaf_structure <> i:99 var
+R17070:17078 leaf_structure <> SplitPass constr
+R17081:17094 leaf_structure <> advisory_count def
+R17096:17096 leaf_structure <> b:98 var
+R17098:17098 leaf_structure <> i:99 var
+R17036:17047 leaf_structure <> SplitHardRed constr
+R17049:17061 leaf_structure <> RCPropLeakSet constr
+R16945:16956 leaf_structure <> SplitHardRed constr
+R16958:16975 leaf_structure <> RCFrozenReverseDep constr
+R16879:16890 leaf_structure <> SplitHardRed constr
+R16892:16905 leaf_structure <> RCNonbareEntry constr
+R16812:16823 leaf_structure <> SplitHardRed constr
+R16825:16840 leaf_structure <> RCLiveVoMismatch constr
+R16745:16756 leaf_structure <> SplitHardRed constr
+R16758:16774 leaf_structure <> RCRegistryResidue constr
+R16680:16691 leaf_structure <> SplitHardRed constr
+R16693:16707 leaf_structure <> RCSameLayerEdge constr
+R16611:16622 leaf_structure <> SplitHardRed constr
+R16624:16639 leaf_structure <> RCVerbatimBroken constr
+R16547:16558 leaf_structure <> SplitHardRed constr
+R16560:16574 leaf_structure <> RCDeferredProof constr
+R16478:16489 leaf_structure <> SplitHardRed constr
+R16491:16508 leaf_structure <> RCMissingCanonical constr
+R16416:16427 leaf_structure <> SplitHardRed constr
+R16429:16439 leaf_structure <> RCThinShell constr
+def 17114:17131 <> split_verdict_code
+R17138:17150 leaf_structure <> split_verdict ind
+binder 17134:17134 <> v:100
+R17155:17157 Corelib.Init.Datatypes <> nat ind
+R17170:17170 leaf_structure <> v:100 var
+R17181:17192 leaf_structure <> SplitHardRed constr
+R17205:17213 leaf_structure <> SplitPass constr
+prf 17236:17257 <> clean_components_false
+binder 17270:17270 <> i:102
+R17303:17310 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R17296:17298 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17273:17293 leaf_structure <> split_input_all_clean def
+R17295:17295 leaf_structure <> i:102 var
+R17299:17302 Corelib.Init.Datatypes <> true constr
+R17333:17336 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17325:17327 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17314:17323 leaf_structure <> thin_shell proj
+R17311:17311 leaf_structure <> i:102 var
+R17328:17332 Corelib.Init.Datatypes <> false constr
+R17366:17373 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17358:17360 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17340:17356 leaf_structure <> missing_canonical proj
+R17337:17337 leaf_structure <> i:102 var
+R17361:17365 Corelib.Init.Datatypes <> false constr
+R17403:17406 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17395:17397 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17377:17393 leaf_structure <> deferred_nonempty proj
+R17374:17374 leaf_structure <> i:102 var
+R17398:17402 Corelib.Init.Datatypes <> false constr
+R17434:17441 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17426:17428 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17410:17424 leaf_structure <> verbatim_broken proj
+R17407:17407 leaf_structure <> i:102 var
+R17429:17433 Corelib.Init.Datatypes <> false constr
+R17473:17476 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17465:17467 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17445:17463 leaf_structure <> same_layer_edge_hit proj
+R17442:17442 leaf_structure <> i:102 var
+R17468:17472 Corelib.Init.Datatypes <> false constr
+R17505:17512 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17497:17499 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17480:17495 leaf_structure <> registry_residue proj
+R17477:17477 leaf_structure <> i:102 var
+R17500:17504 Corelib.Init.Datatypes <> false constr
+R17541:17544 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17533:17535 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17516:17531 leaf_structure <> live_vo_mismatch proj
+R17513:17513 leaf_structure <> i:102 var
+R17536:17540 Corelib.Init.Datatypes <> false constr
+R17574:17581 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R17566:17568 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17548:17564 leaf_structure <> nonbare_entry_hit proj
+R17545:17545 leaf_structure <> i:102 var
+R17569:17573 Corelib.Init.Datatypes <> false constr
+R17604:17606 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R17585:17602 leaf_structure <> frozen_reverse_dep proj
+R17582:17582 leaf_structure <> i:102 var
+R17607:17611 Corelib.Init.Datatypes <> false constr
+R17642:17662 leaf_structure <> split_input_all_clean def
+R17678:17690 Stdlib.Bool.Bool <> andb_true_iff thm
+R17728:17740 Stdlib.Bool.Bool <> andb_true_iff thm
+R17778:17790 Stdlib.Bool.Bool <> andb_true_iff thm
+R17828:17840 Stdlib.Bool.Bool <> andb_true_iff thm
+R17878:17890 Stdlib.Bool.Bool <> andb_true_iff thm
+R17928:17940 Stdlib.Bool.Bool <> andb_true_iff thm
+R17978:17990 Stdlib.Bool.Bool <> andb_true_iff thm
+R18028:18040 Stdlib.Bool.Bool <> andb_true_iff thm
+R18118:18120 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18112:18115 Corelib.Init.Datatypes <> negb def
+R18121:18124 Corelib.Init.Datatypes <> true constr
+R18140:18152 Stdlib.Bool.Bool <> negb_true_iff thm
+def 18443:18463 <> split_input_clean_for
+R18470:18477 leaf_registry <> boundary ind
+binder 18466:18466 <> b:103
+R18485:18495 leaf_structure <> split_input rec
+binder 18481:18481 <> i:104
+R18500:18503 Corelib.Init.Datatypes <> bool ind
+R18533:18542 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R18510:18530 leaf_structure <> split_input_all_clean def
+R18532:18532 leaf_structure <> i:104 var
+R18543:18546 Corelib.Init.Datatypes <> negb def
+R18566:18569 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R18549:18563 leaf_registry <> boundary_is_set def
+R18565:18565 leaf_structure <> b:103 var
+R18573:18586 leaf_structure <> prop_stmt_leak proj
+R18570:18570 leaf_structure <> i:104 var
+prf 18600:18617 <> clean_split_passes
+binder 18630:18630 <> b:105
+binder 18632:18632 <> i:106
+R18667:18674 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18660:18662 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18635:18655 leaf_structure <> split_input_clean_for def
+R18657:18657 leaf_structure <> b:105 var
+R18659:18659 leaf_structure <> i:106 var
+R18663:18666 Corelib.Init.Datatypes <> true constr
+R18698:18700 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18675:18693 leaf_structure <> split_audit_verdict def
+R18695:18695 leaf_structure <> b:105 var
+R18697:18697 leaf_structure <> i:106 var
+R18701:18709 leaf_structure <> SplitPass constr
+R18712:18725 leaf_structure <> advisory_count def
+R18727:18727 leaf_structure <> b:105 var
+R18729:18729 leaf_structure <> i:106 var
+R18763:18783 leaf_structure <> split_input_clean_for def
+R18799:18811 Stdlib.Bool.Bool <> andb_true_iff thm
+R18859:18871 Stdlib.Bool.Bool <> negb_true_iff thm
+R18893:18906 Stdlib.Bool.Bool <> andb_false_iff thm
+R19064:19082 leaf_structure <> split_audit_verdict def
+R19095:19116 leaf_structure <> clean_components_false thm
+R19358:19376 leaf_structure <> split_audit_verdict def
+R19389:19410 leaf_structure <> clean_components_false thm
+R19542:19553 Stdlib.Bool.Bool <> andb_false_r thm
+prf 19738:19752 <> clean_never_red
+binder 19765:19765 <> b:107
+binder 19767:19767 <> i:108
+R19802:19809 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19795:19797 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19770:19790 leaf_structure <> split_input_clean_for def
+R19792:19792 leaf_structure <> b:107 var
+R19794:19794 leaf_structure <> i:108 var
+R19798:19801 Corelib.Init.Datatypes <> true constr
+R19854:19856 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19810:19827 leaf_structure <> split_verdict_code def
+R19830:19848 leaf_structure <> split_audit_verdict def
+R19850:19850 leaf_structure <> b:107 var
+R19852:19852 leaf_structure <> i:108 var
+R19892:19909 leaf_structure <> clean_split_passes thm
+def 20178:20190 <> with_oversize
+R20197:20200 Corelib.Init.Datatypes <> bool ind
+binder 20193:20193 <> v:109
+R20208:20218 leaf_structure <> split_input rec
+binder 20204:20204 <> i:110
+R20223:20233 leaf_structure <> split_input rec
+R20240:20246 leaf_structure <> mkSplit constr
+R20251:20260 leaf_structure <> thin_shell proj
+R20248:20248 leaf_structure <> i:110 var
+R20266:20282 leaf_structure <> missing_canonical proj
+R20263:20263 leaf_structure <> i:110 var
+R20288:20304 leaf_structure <> deferred_nonempty proj
+R20285:20285 leaf_structure <> i:110 var
+R20320:20334 leaf_structure <> verbatim_broken proj
+R20317:20317 leaf_structure <> i:110 var
+R20340:20358 leaf_structure <> same_layer_edge_hit proj
+R20337:20337 leaf_structure <> i:110 var
+R20364:20379 leaf_structure <> registry_residue proj
+R20361:20361 leaf_structure <> i:110 var
+R20395:20410 leaf_structure <> live_vo_mismatch proj
+R20392:20392 leaf_structure <> i:110 var
+R20416:20432 leaf_structure <> nonbare_entry_hit proj
+R20413:20413 leaf_structure <> i:110 var
+R20438:20455 leaf_structure <> frozen_reverse_dep proj
+R20435:20435 leaf_structure <> i:110 var
+R20468:20468 leaf_structure <> v:109 var
+R20473:20486 leaf_structure <> prop_stmt_leak proj
+R20470:20470 leaf_structure <> i:110 var
+prf 20499:20519 <> oversize_bit_is_inert
+binder 20532:20532 <> b:111
+binder 20534:20534 <> i:112
+R20606:20612 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20541:20558 leaf_structure <> split_verdict_code def
+R20561:20579 leaf_structure <> split_audit_verdict def
+R20581:20581 leaf_structure <> b:111 var
+R20584:20596 leaf_structure <> with_oversize def
+R20598:20601 Corelib.Init.Datatypes <> true constr
+R20603:20603 leaf_structure <> i:112 var
+R20613:20630 leaf_structure <> split_verdict_code def
+R20633:20651 leaf_structure <> split_audit_verdict def
+R20653:20653 leaf_structure <> b:111 var
+R20656:20668 leaf_structure <> with_oversize def
+R20670:20674 Corelib.Init.Datatypes <> false constr
+R20676:20676 leaf_structure <> i:112 var
+R20744:20756 leaf_structure <> with_oversize def
+prf 20960:20979 <> thin_shell_exact_red
+binder 20992:20992 <> b:113
+binder 20994:20994 <> i:114
+R21018:21025 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21011:21013 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21000:21009 leaf_structure <> thin_shell proj
+R20997:20997 leaf_structure <> i:114 var
+R21014:21017 Corelib.Init.Datatypes <> true constr
+R21049:21051 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21026:21044 leaf_structure <> split_audit_verdict def
+R21046:21046 leaf_structure <> b:113 var
+R21048:21048 leaf_structure <> i:114 var
+R21052:21063 leaf_structure <> SplitHardRed constr
+R21065:21075 leaf_structure <> RCThinShell constr
+R21108:21126 leaf_structure <> split_audit_verdict def
+prf 21167:21193 <> missing_canonical_exact_red
+binder 21206:21206 <> b:115
+binder 21208:21208 <> i:116
+R21241:21248 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21234:21236 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21211:21231 leaf_structure <> split_input_all_clean def
+R21233:21233 leaf_structure <> i:116 var
+R21237:21240 Corelib.Init.Datatypes <> true constr
+R21277:21284 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21270:21272 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21252:21268 leaf_structure <> missing_canonical proj
+R21249:21249 leaf_structure <> i:116 var
+R21273:21276 Corelib.Init.Datatypes <> true constr
+R21308:21310 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21285:21303 leaf_structure <> split_audit_verdict def
+R21305:21305 leaf_structure <> b:115 var
+R21307:21307 leaf_structure <> i:116 var
+R21311:21322 leaf_structure <> SplitHardRed constr
+R21324:21341 leaf_structure <> RCMissingCanonical constr
+R21377:21395 leaf_structure <> split_audit_verdict def
+R21406:21427 leaf_structure <> clean_components_false thm
+prf 21540:21562 <> prop_leak_set_exact_red
+binder 21575:21575 <> i:117
+R21608:21615 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21601:21603 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21578:21598 leaf_structure <> split_input_all_clean def
+R21600:21600 leaf_structure <> i:117 var
+R21604:21607 Corelib.Init.Datatypes <> true constr
+R21641:21648 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21634:21636 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21619:21632 leaf_structure <> prop_stmt_leak proj
+R21616:21616 leaf_structure <> i:117 var
+R21637:21640 Corelib.Init.Datatypes <> true constr
+R21675:21677 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R21649:21667 leaf_structure <> split_audit_verdict def
+R21669:21672 leaf_registry <> BSet constr
+R21674:21674 leaf_structure <> i:117 var
+R21678:21689 leaf_structure <> SplitHardRed constr
+R21691:21703 leaf_structure <> RCPropLeakSet constr
+R21737:21755 leaf_structure <> split_audit_verdict def
+R21766:21787 leaf_structure <> clean_components_false thm
+prf 22064:22099 <> main_boundary_all_clean_is_clean_for
+binder 22112:22112 <> i:118
+R22145:22152 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22138:22140 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22115:22135 leaf_structure <> split_input_all_clean def
+R22137:22137 leaf_structure <> i:118 var
+R22141:22144 Corelib.Init.Datatypes <> true constr
+R22182:22184 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22153:22173 leaf_structure <> split_input_clean_for def
+R22175:22179 leaf_registry <> BMain constr
+R22181:22181 leaf_structure <> i:118 var
+R22185:22188 Corelib.Init.Datatypes <> true constr
+R22219:22239 leaf_structure <> split_input_clean_for def
+prf 22282:22308 <> oversize_alone_advisory_one
+binder 22321:22321 <> b:119
+binder 22323:22323 <> i:120
+R22358:22365 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22351:22353 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22326:22346 leaf_structure <> split_input_clean_for def
+R22348:22348 leaf_structure <> b:119 var
+R22350:22350 leaf_structure <> i:120 var
+R22354:22357 Corelib.Init.Datatypes <> true constr
+R22390:22393 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22383:22385 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22369:22381 leaf_structure <> oversize_band proj
+R22366:22366 leaf_structure <> i:120 var
+R22386:22389 Corelib.Init.Datatypes <> true constr
+R22420:22427 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22412:22414 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22397:22410 leaf_structure <> prop_stmt_leak proj
+R22394:22394 leaf_structure <> i:120 var
+R22415:22419 Corelib.Init.Datatypes <> false constr
+R22451:22453 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22428:22446 leaf_structure <> split_audit_verdict def
+R22448:22448 leaf_structure <> b:119 var
+R22450:22450 leaf_structure <> i:120 var
+R22454:22462 leaf_structure <> SplitPass constr
+R22505:22522 leaf_structure <> clean_split_passes thm
+R22541:22554 leaf_structure <> advisory_count def
+R22573:22584 Stdlib.Bool.Bool <> andb_false_r thm
+prf 22614:22641 <> prop_leak_main_advisory_only
+binder 22654:22654 <> i:121
+R22687:22694 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22680:22682 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22657:22677 leaf_structure <> split_input_all_clean def
+R22679:22679 leaf_structure <> i:121 var
+R22683:22686 Corelib.Init.Datatypes <> true constr
+R22720:22723 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22713:22715 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22698:22711 leaf_structure <> prop_stmt_leak proj
+R22695:22695 leaf_structure <> i:121 var
+R22716:22719 Corelib.Init.Datatypes <> true constr
+R22749:22756 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22741:22743 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22727:22739 leaf_structure <> oversize_band proj
+R22724:22724 leaf_structure <> i:121 var
+R22744:22748 Corelib.Init.Datatypes <> false constr
+R22784:22786 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22757:22775 leaf_structure <> split_audit_verdict def
+R22777:22781 leaf_registry <> BMain constr
+R22783:22783 leaf_structure <> i:121 var
+R22787:22795 leaf_structure <> SplitPass constr
+R22872:22874 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R22843:22863 leaf_structure <> split_input_clean_for def
+R22865:22869 leaf_registry <> BMain constr
+R22875:22878 Corelib.Init.Datatypes <> true constr
+R22895:22930 leaf_structure <> main_boundary_all_clean_is_clean_for thm
+R22954:22971 leaf_structure <> clean_split_passes thm
+R22973:22977 leaf_registry <> BMain constr
+R22996:23009 leaf_structure <> advisory_count def
+prf 23055:23077 <> both_advisories_counted
+binder 23090:23090 <> i:122
+R23123:23130 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23116:23118 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23093:23113 leaf_structure <> split_input_all_clean def
+R23115:23115 leaf_structure <> i:122 var
+R23119:23122 Corelib.Init.Datatypes <> true constr
+R23155:23158 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23148:23150 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23134:23146 leaf_structure <> oversize_band proj
+R23131:23131 leaf_structure <> i:122 var
+R23151:23154 Corelib.Init.Datatypes <> true constr
+R23184:23191 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R23177:23179 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23162:23175 leaf_structure <> prop_stmt_leak proj
+R23159:23159 leaf_structure <> i:122 var
+R23180:23183 Corelib.Init.Datatypes <> true constr
+R23219:23221 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23192:23210 leaf_structure <> split_audit_verdict def
+R23212:23216 leaf_registry <> BMain constr
+R23218:23218 leaf_structure <> i:122 var
+R23222:23230 leaf_structure <> SplitPass constr
+R23307:23309 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23278:23298 leaf_structure <> split_input_clean_for def
+R23300:23304 leaf_registry <> BMain constr
+R23310:23313 Corelib.Init.Datatypes <> true constr
+R23330:23365 leaf_structure <> main_boundary_all_clean_is_clean_for thm
+R23389:23406 leaf_structure <> clean_split_passes thm
+R23408:23412 leaf_registry <> BMain constr
+R23431:23444 leaf_structure <> advisory_count def
+R23499:23525 leaf_structure <> content_leaf_not_thin_shell thm
+R23546:23574 leaf_structure <> pure_require_forward_is_shell thm
+R23595:23624 leaf_structure <> export_chain_to_empty_is_shell thm
+R23645:23670 leaf_structure <> legal_export_chain_verdict thm
+R23691:23719 leaf_structure <> missing_canonical_is_hard_red thm
+R23740:23768 leaf_structure <> deferred_nonempty_is_hard_red thm
+R23789:23832 leaf_structure <> canonical_all_present_deferred_empty_is_pass thm
+R23853:23869 leaf_structure <> mset_count_pos_in thm
+R23890:23917 leaf_structure <> verbatim_equal_not_violation thm
+R23938:23961 leaf_structure <> extra_block_is_violation thm
+R23982:24007 leaf_structure <> missing_block_is_violation thm
+R24028:24057 leaf_structure <> identical_join_passes_verbatim thm
+R24078:24107 leaf_structure <> same_layer_edge_present_is_red thm
+R24128:24158 leaf_structure <> well_layered_edges_not_inverted thm
+R24179:24209 leaf_structure <> size_band_advisory_only_outside thm
+R24230:24248 leaf_structure <> size_band_in_inside thm
+R24269:24290 leaf_structure <> clean_components_false thm
+R24311:24328 leaf_structure <> clean_split_passes thm
+R24349:24363 leaf_structure <> clean_never_red thm
+R24384:24404 leaf_structure <> oversize_bit_is_inert thm
+R24425:24444 leaf_structure <> thin_shell_exact_red thm
+R24465:24491 leaf_structure <> missing_canonical_exact_red thm
+R24512:24534 leaf_structure <> prop_leak_set_exact_red thm
+R24555:24590 leaf_structure <> main_boundary_all_clean_is_clean_for thm
+R24611:24637 leaf_structure <> oversize_alone_advisory_one thm
+R24658:24685 leaf_structure <> prop_leak_main_advisory_only thm
+R24706:24728 leaf_structure <> both_advisories_counted thm

@@ -287,7 +287,7 @@ UPLOAD_REASON_DIR_UNRESOLVED = "upload-dir-unresolved"
 # change_card_gen, the zero-network CHANGE card generator and
 # VERSIONS.json refresher); a roster change re-freezes
 # this value and EXPECTED_TOOLS in tests/t_mcp_face.py in the same round.
-SELFTEST_ROSTER_COUNT = 83
+SELFTEST_ROSTER_COUNT = 84
 
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
@@ -571,7 +571,201 @@ def _face_skills_get(msg_id, arguments):
             ),
             True,
         )
-    return _tool_result(msg_id, _credential_scan_or_refuse(text), False)
+    return _tool_result(
+        msg_id,
+        _credential_scan_or_refuse(text),
+        False,
+        meta={"machine_gate": _skill_machine_gate(name, path)},
+    )
+
+
+# ---- the skills_get machine-gate metadata increment (RW-UPG8 D-b).  The
+# gate dict rides the JSON-RPC result _meta extension so the SKILL.md
+# verbatim contract in content[0].text stays byte-pure (D-9: stuffing the
+# gate into the text channel would pollute the contract).  The shape
+# mirrors verify/heavy_gate/cli.py skill_gate exactly: the same hard-rule
+# codes mapped by skill name (every other skill answers the empty array,
+# never invented), the same three Coq model pins, boundary_required true,
+# and gate_tool pointing at the heavy_piece_audit skill-gate action.
+SKILL_MACHINE_GATE_HARD_RULES = {
+    "cw-leafification": [
+        "no-thin-shell",
+        "canonical-name-present",
+        "verbatim-move",
+        "registry-sync",
+        "no-cutpoint-veto",
+        "explosion-not-leafify",
+    ],
+    "cw-heavy-piece-joint": [
+        "n0-first",
+        "explosion-before-leafify",
+        "algo-switch-before-split",
+    ],
+}
+SKILL_MACHINE_GATE_MODEL_FILES = (
+    ("heavy_route", os.path.join("verified", "heavy_route", "heavy_joint.v")),
+    ("proof_grade", os.path.join("verified", "proof_grade", "proof_grade_model.v")),
+    ("leaf_audit", os.path.join("verified", "leaf_audit", "leaf_structure.v")),
+)
+
+
+def _skill_machine_gate(name, path):
+    """One machine-gate/1 dict for the skills_get result _meta: skill_md5
+    is the disk-measured digest of the same bytes the text face returned;
+    a model file missing on disk answers None (missing evidence is data,
+    never a fabricated pin); hard_rules are the per-name frozen codes and
+    the empty array everywhere else."""
+    with open(path, "rb") as handle:
+        skill_md5 = hashlib.md5(handle.read()).hexdigest()
+    model_md5 = {}
+    home = os.environ.get(HOME_ENV, "")
+    for key, rel in SKILL_MACHINE_GATE_MODEL_FILES:
+        model_path = os.path.join(home, rel)
+        if os.path.isfile(model_path):
+            with open(model_path, "rb") as handle:
+                model_md5[key] = hashlib.md5(handle.read()).hexdigest()
+        else:
+            model_md5[key] = None
+    return {
+        "schema": "machine-gate/1",
+        "skill": name,
+        "skill_md5": skill_md5,
+        "gate_schema": "machine-gate/1",
+        "model_md5": model_md5,
+        "boundary_required": True,
+        "hard_rules": list(SKILL_MACHINE_GATE_HARD_RULES.get(name, [])),
+        "gate_tool": {"name": "heavy_piece_audit", "action": "skill-gate"},
+    }
+
+
+HEAVY_PIECE_AUDIT_ACTIONS = ("route", "proof-grade", "toy-scan", "split-audit", "skill-gate")
+
+
+def _heavy_usage_refusal(msg_id, code):
+    """The D-a/D-d structured usage refusal: one isError result whose text
+    is the same JSON body the cli.py entry gate emits (schema
+    heavy-piece-audit/1, verdict USAGE, the typed code), never a crash
+    and never a guessed boundary default - the boundary flag is never
+    defaulted (Q6)."""
+    return _tool_result(
+        msg_id,
+        json.dumps(
+            {"schema": "heavy-piece-audit/1", "verdict": "USAGE", "code": code},
+            ensure_ascii=True,
+        ),
+        True,
+    )
+
+
+def _run_heavy_piece_cli(argv, home):
+    """One captured child run of verify/heavy_gate/cli.py under the D-5
+    process-tree law (the orphan-grandchild pipe precedent: a bare
+    subprocess.run(timeout) kills only the direct child, and a compile
+    grandchild still holding the stdout pipe would deadlock the drain).
+    Popen with CREATE_NEW_PROCESS_GROUP, one communicate(timeout), and on
+    expiry taskkill /F /T /PID (POSIX proc.kill) plus one bounded 60 s
+    second drain before the output is given up."""
+    timeout_s = _timeout_s()
+    creationflags = 0
+    if os.name == "nt":
+        creationflags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    try:
+        proc = subprocess.Popen(
+            argv,
+            cwd=home,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            creationflags=creationflags,
+        )
+    except OSError as exc:
+        return None, "", "tool call failed to start: {0}".format(exc)
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        kill_rc = -1
+        if os.name == "nt":
+            done = subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            kill_rc = done.returncode
+        else:
+            proc.kill()
+            kill_rc = 0
+        try:
+            out, err = proc.communicate(timeout=60)
+        except (subprocess.TimeoutExpired, ValueError):
+            out, err = b"", b""
+        return None, "", (
+            "tool call timed out after {0}s; process tree reclaimed "
+            "(taskkill /F /T rc {1}, bounded 60s second drain served or "
+            "exhausted)".format(timeout_s, kill_rc)
+        )
+    return (
+        proc.returncode,
+        out.decode("utf-8", "replace"),
+        err.decode("utf-8", "replace"),
+    )
+
+
+def _face_heavy_piece_audit(msg_id, arguments):
+    """heavy_piece_audit: the five-action heavy-transparent gate face over
+    verify/heavy_gate/cli.py (RW-UPG8 D-a).  The shared closed-schema
+    guard has already run (required action, enum values, closed key set);
+    this face then does three things and delegates.  (1) The D-d boundary
+    presence rule is enforced HERE at the MCP boundary: every action
+    except skill-gate must carry boundary main|set or the answer is the
+    structured E-BOUNDARY-REQUIRED usage error, never a defaulted
+    boundary.  (2) One controlled-argv child run of the script body (no
+    shell, -I isolated interpreter, hard timeout with the D-5 tree
+    reclaim).  (3) The child text is credential-scanned and returned in
+    the pinned two-part 'exit code: N' form with isError mirroring the
+    child exit code.  Zero network; local compile probes only."""
+    action = arguments["action"]
+    boundary = arguments.get("boundary")
+    if action != "skill-gate" and boundary not in ("main", "set"):
+        return _heavy_usage_refusal(msg_id, "E-BOUNDARY-REQUIRED")
+    home = os.environ.get(HOME_ENV, "")
+    cli_path = os.path.join(home, "verify", "heavy_gate", "cli.py")
+    if not os.path.isfile(cli_path):
+        return _tool_result(
+            msg_id,
+            "capability 'heavy_piece_audit': underlying script face not "
+            "found: {0}.  Registered with the wave that lands it; see "
+            "docs/mcp.md section 6.".format(cli_path),
+            True,
+        )
+    argv = [sys.executable, "-I", "-X", "utf8", cli_path, "--action", action]
+    if boundary is not None:
+        argv.extend(["--boundary", str(boundary)])
+    value_flags = {
+        "target": "--target",
+        "root": "--root",
+        "obs_json": "--obs-json",
+        "skill_name": "--skill-name",
+    }
+    for key, flag in value_flags.items():
+        if key in arguments:
+            argv.extend([flag, str(arguments[key])])
+    canonical = arguments.get("canonical_names")
+    if canonical:
+        argv.append("--canonical-names")
+        argv.extend(str(item) for item in canonical)
+    code, out, err = _run_heavy_piece_cli(argv, home)
+    if code is None:
+        return _tool_result(msg_id, err or "tool call failed", True)
+    chunks = []
+    if out:
+        chunks.append(out.rstrip("\r\n"))
+    if err:
+        chunks.append("[stderr] " + err.rstrip("\r\n"))
+    text = "\n".join(chunks) if chunks else "(no output)"
+    scanned = _credential_scan_or_refuse(text)
+    return _tool_result(msg_id, "exit code: {0}\n{1}".format(code, scanned), code != 0)
 
 
 def _exp_ledger_path(home):
@@ -5897,6 +6091,51 @@ TOOL_SPECS = [
             "fixture vector offline in-process."
         ),
     },
+    {
+        "name": "heavy_piece_audit",
+        "kind": "builtin",
+        "net_gated": False,
+        "fixed_args": [],
+        "arg_map": (),
+        "params": (
+            "action",
+            "target",
+            "root",
+            "boundary",
+            "obs_json",
+            "canonical_names",
+            "skill_name",
+        ),
+        "handler": _face_heavy_piece_audit,
+        "schema": _object_schema(
+            {
+                "action": {"type": "string", "enum": list(HEAVY_PIECE_AUDIT_ACTIONS), "description": "audit action; CLI flag --action"},
+                "target": {"type": "string", "description": "target .v file or module directory; CLI flag --target"},
+                "root": {"type": "string", "description": "repository root for the audit; CLI flag --root"},
+                "boundary": {"type": "string", "enum": ["main", "set"], "description": "audit boundary; required for every action except skill-gate, never defaulted (a missing boundary is the structured E-BOUNDARY-REQUIRED usage error at the MCP boundary); CLI flag --boundary"},
+                "obs_json": {"type": "string", "description": "observation JSON file path; CLI flag --obs-json"},
+                "canonical_names": {"type": "array", "items": {"type": "string"}, "description": "canonical name list for the split pre-audit; CLI flag --canonical-names"},
+                "skill_name": {"type": "string", "description": "skill directory name for the skill-gate action; CLI flag --skill-name"},
+            },
+            required=("action",),
+        ),
+        "description": (
+            "Heavy-transparent theorem-gate audit face (RW-UPG8 D-a; the "
+            "script body is verify/heavy_gate/cli.py, one controlled-argv "
+            "subprocess under the D-5 process-tree reclaim wrapper).  Five "
+            "actions: route (the B0..B7 decision preview from observation "
+            "facts), proof-grade (the proof_grade_audit face over the "
+            "corrected grade table), toy-scan (the toy_proof_scan "
+            "classification), split-audit (the 4.1-4.6 leaf canon), "
+            "skill-gate (the machine-gate/1 payload).  The boundary "
+            "argument is required for every action except skill-gate and "
+            "is never defaulted: a missing or non-enum boundary answers "
+            "the structured isError usage JSON E-BOUNDARY-REQUIRED at this "
+            "MCP boundary.  Zero network; local compile probes only; the "
+            "output passes the serve-time credential scan; the result text "
+            "keeps the pinned 'exit code: N' first line."
+        ),
+    },
 
 ]
 
@@ -6181,11 +6420,14 @@ def _error(msg_id, code, message):
     return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
 
 
-def _tool_result(msg_id, text, is_error):
-    return _result(
-        msg_id,
-        {"content": [{"type": "text", "text": text}], "isError": bool(is_error)},
-    )
+def _tool_result(msg_id, text, is_error, meta=None):
+    payload = {
+        "content": [{"type": "text", "text": text}],
+        "isError": bool(is_error),
+    }
+    if meta is not None:
+        payload["_meta"] = meta
+    return _result(msg_id, payload)
 
 
 def _deny_text(name):
@@ -6773,7 +7015,8 @@ def _selftest():
     tasks_cancel, tasks_result, plus the usage-audit registration
     increment of one: usage_audit, plus the net-diag registration
     increment of one: net_diag, plus the compile/coqchk specialization
-    increment of one: rocq_build), the
+    increment of one: rocq_build, plus the heavy-piece-audit registration
+    increment of one: heavy_piece_audit), the
     same freeze discipline as EXPECTED_TOOLS in tests/t_mcp_face.py; a
     roster change re-freezes both.
     """
@@ -8136,6 +8379,75 @@ def _selftest():
             os.environ[HOME_ENV] = saved_home_v12
         shutil.rmtree(v12_tmp, ignore_errors=True)
         shutil.rmtree(v12_empty, ignore_errors=True)
+
+    # V13 the skills_get _meta machine-gate contract (RW-UPG8 D-b/H-D2):
+    # the meta=None default keeps the payload key set exactly the legacy
+    # one (every other MCP face answers byte-identical), a meta payload
+    # adds exactly the _meta key, and over a private fixture home the
+    # skills_get text stays byte-equal to the disk SKILL.md while
+    # _meta.machine_gate.skill_md5 equals the disk md5 and the gate shape
+    # mirrors the cli.py skill_gate dict (absent model files answer None,
+    # never a fabricated pin).
+    check(
+        "V13 _tool_result meta default key set",
+        set(_tool_result(1, "x", False)["result"].keys())
+        == {"content", "isError"},
+        "meta=None must keep exactly the legacy content/isError key set",
+    )
+    check(
+        "V13 _tool_result meta adds only _meta",
+        set(_tool_result(1, "x", False, meta={"machine_gate": {}})["result"].keys())
+        == {"content", "isError", "_meta"},
+        "a meta payload must add exactly one _meta key",
+    )
+    v13_tmp = tempfile.mkdtemp(prefix="rwupg8-meta-")
+    saved_home_v13 = os.environ.get(HOME_ENV)
+    try:
+        v13_skill_dir = os.path.join(v13_tmp, "skills", "cw-leafification")
+        os.makedirs(v13_skill_dir)
+        v13_body = "# fixture skill body for the machine-gate vector\n"
+        v13_path = os.path.join(v13_skill_dir, "SKILL.md")
+        with open(v13_path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(v13_body)
+        os.environ[HOME_ENV] = v13_tmp
+        v13_resp = _face_skills_get(261, {"name": "cw-leafification"})
+        v13_payload = (v13_resp or {}).get("result", {})
+        v13_gate = v13_payload.get("_meta", {}).get("machine_gate", {})
+        with open(v13_path, "rb") as handle:
+            v13_disk_md5 = hashlib.md5(handle.read()).hexdigest()
+        check(
+            "V13 skills_get text byte-equal to disk and gate md5 match",
+            v13_payload.get("content", [{}])[0].get("text") == v13_body
+            and v13_gate.get("skill_md5") == v13_disk_md5,
+            "content[0].text must equal the disk SKILL.md bytes and "
+            "_meta.machine_gate.skill_md5 must equal the disk md5",
+        )
+        check(
+            "V13 machine-gate shape mirrors cli.py skill_gate",
+            v13_gate.get("gate_schema") == "machine-gate/1"
+            and v13_gate.get("schema") == "machine-gate/1"
+            and v13_gate.get("skill") == "cw-leafification"
+            and v13_gate.get("hard_rules")
+            == SKILL_MACHINE_GATE_HARD_RULES["cw-leafification"]
+            and v13_gate.get("boundary_required") is True
+            and v13_gate.get("gate_tool")
+            == {"name": "heavy_piece_audit", "action": "skill-gate"}
+            and set(v13_gate.get("model_md5", {}))
+            == {key for key, _rel in SKILL_MACHINE_GATE_MODEL_FILES}
+            and all(
+                value is None
+                for value in v13_gate.get("model_md5", {}).values()
+            ),
+            "the gate dict must carry the pinned hard rules, "
+            "boundary_required true, the heavy_piece_audit skill-gate "
+            "gate_tool, and None model pins in the fixture home",
+        )
+    finally:
+        if saved_home_v13 is None:
+            os.environ.pop(HOME_ENV, None)
+        else:
+            os.environ[HOME_ENV] = saved_home_v13
+        shutil.rmtree(v13_tmp, ignore_errors=True)
 
     if failures:
         for line in failures:

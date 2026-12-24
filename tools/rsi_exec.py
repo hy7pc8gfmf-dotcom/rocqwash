@@ -90,9 +90,41 @@ Receipt (rsi-exec/1, frozen fields).  schema / seat / prescription /
   E-NET-DEAD-WINDOW, E-STAGE-MISMATCH, E-GPG-UNAVAILABLE,
   E-BORN-CLEAN-FAIL, E-PRESCRIPTION-UNKNOWN.
 
+Heavy prescriptions (rsi-exec-heavy/1, the wave RW-UPG8-20261225 mount
+  C).  Three dry-run prescriptions extend the registry, never mutating
+  the two existing ones: RX_HEAVY = extract-filter-a (the A-rule
+  extraction filter), print-block-prune (the tail audit-Print block
+  removal), leafify-plan (the split pre-audit, bound to a route
+  ticket).  Each answers its own receipt schema rsi-exec-heavy/1 - the
+  push-canon P1-P8 step semantics genuinely do not transfer, so the
+  shared top-level fields (schema / seat / prescription / mode / repo /
+  rc / verdict / steps / failure_codes / evidence_paths, plus the
+  anchor_gate block for the S1 reading) stay aligned with the frozen
+  contract while the steps carry per-prescription payloads
+  (kept_program_constants, plan_diff, plan).  Common P0 precheck, in a
+  fixed order: S0 --boundary main|set is mandatory (missing or invalid
+  is the rc 2 usage error E-BOUNDARY-REQUIRED - the flag is never
+  defaulted to a guessed repo), S1 the eight-anchor K4 gate over the
+  same anchors.json face (a constitution-anchor drift is the typed
+  E-ANCHOR-CONSTITUTION rc 1; an EVOLUTION-face drift is a lawful-growth
+  row), S2 zero network and zero target writes by default (pure static
+  reads; the only spawn is the optional --verify-compile small probe,
+  which runs the pinned coqc through the D-5 process-tree wrapper:
+  direct binary with the opam bin PATH prefix, CREATE_NEW_PROCESS_GROUP,
+  and on timeout taskkill /F /T plus a bounded re-drain - never a bare
+  subprocess.run(timeout) around an opam exec wrapper, the measured
+  orphan-grandchild deadlock).  Heavy failure codes extend, never
+  mutate, the vocabulary: E-BOUNDARY-REQUIRED, E-TARGET-MISSING,
+  E-EXTRACT-KEPT-EMPTY, E-PRINT-INSIDE-PROOF, E-ROUTE-TICKET-ABSENT,
+  E-ROUTE-PRECONDITION, E-ROUTE-TICKET-STALE, E-SPLIT-THIN-SHELL,
+  E-SPLIT-CANONICAL-MISSING, E-SPLIT-LAYER-INVERT, E-COQC-UNAVAILABLE.
+  The static parse faces are approximations by construction and say so:
+  keyword classification runs on comment-masked text, and the sort
+  estimate (sort_est) is a substring estimate, never a sort proof.
+
 Dependencies.  Python 3 standard library only (argparse, hashlib,
-  json, os, shutil, subprocess, sys, tempfile).  The sandbox-stage and
-  probe legs need a git binary; the selftest stage vectors answer a
+  json, os, re, shutil, subprocess, sys, tempfile).  The sandbox-stage
+  and probe legs need a git binary; the selftest stage vectors answer a
   loud red when git is absent, never a silent skip.
 
 Evidence.  --selftest over throwaway temp fixtures (git-init fixture
@@ -108,22 +140,37 @@ Evidence.  --selftest over throwaway temp fixtures (git-init fixture
   no float token anywhere and the receipt lands on a refusal too; W7
   repair-canon (the registered-not-implemented interface) answers rc 2
   with E-PRESCRIPTION-UNKNOWN; W8 a named .v carrying Obj.magic answers
-  rc 1 with E-BORN-CLEAN-FAIL.
+  rc 1 with E-BORN-CLEAN-FAIL.  W9-W16 (the mount-C increment, byte-
+  stable W1-W8 above): W9 extract-filter-a positive PASS (kept
+  non-empty, would_execute rendered); W10 extract-filter-a target
+  missing rc 1 E-TARGET-MISSING; W11 extract-filter-a on a proof-only
+  file rc 1 E-EXTRACT-KEPT-EMPTY; W12 print-block-prune positive PASS
+  with the plan diff and target byte-identity; W13 a Print inside a
+  Proof body rc 1 E-PRINT-INSIDE-PROOF; W14 leafify-plan without a
+  ticket rc 1 E-ROUTE-TICKET-ABSENT; W15 leafify-plan with a wrong-
+  decision ticket rc 1 E-ROUTE-PRECONDITION and with a stale ticket rc 1
+  E-ROUTE-TICKET-STALE; W16 leafify-plan with a valid LeafifySplit
+  ticket rc 0 PASS (plan emitted, target byte-identity).
 """
 import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
 SCHEMA = "rsi-exec/1"
+SCHEMA_HEAVY = "rsi-exec-heavy/1"
 
 RX_PUSH = "push-canon"
 RX_REPAIR = "repair-canon"
-RX_KNOWN = (RX_PUSH, RX_REPAIR)
+# mount C (wave RW-UPG8-20261225): the three heavy dry-run
+# prescriptions; the two existing faces keep their semantics untouched.
+RX_HEAVY = ("extract-filter-a", "print-block-prune", "leafify-plan")
+RX_KNOWN = (RX_PUSH, RX_REPAIR) + RX_HEAVY
 
 RSI_ROOT = os.path.join("RSI-SetCI")
 ANCHORS_REL = os.path.join("RSI-SetCI", "system-core", "anchors.json")
@@ -162,6 +209,50 @@ E_STAGE_MISMATCH = "E-STAGE-MISMATCH"
 E_GPG_UNAVAILABLE = "E-GPG-UNAVAILABLE"
 E_BORN_CLEAN_FAIL = "E-BORN-CLEAN-FAIL"
 E_PRESCRIPTION_UNKNOWN = "E-PRESCRIPTION-UNKNOWN"
+
+# mount C heavy failure codes (extend, never mutate, the frozen seven).
+E_BOUNDARY_REQUIRED = "E-BOUNDARY-REQUIRED"
+E_TARGET_MISSING = "E-TARGET-MISSING"
+E_EXTRACT_KEPT_EMPTY = "E-EXTRACT-KEPT-EMPTY"
+E_PRINT_INSIDE_PROOF = "E-PRINT-INSIDE-PROOF"
+E_ROUTE_TICKET_ABSENT = "E-ROUTE-TICKET-ABSENT"
+E_ROUTE_PRECONDITION = "E-ROUTE-PRECONDITION"
+E_ROUTE_TICKET_STALE = "E-ROUTE-TICKET-STALE"
+E_SPLIT_THIN_SHELL = "E-SPLIT-THIN-SHELL"
+E_SPLIT_CANONICAL_MISSING = "E-SPLIT-CANONICAL-MISSING"
+E_SPLIT_LAYER_INVERT = "E-SPLIT-LAYER-INVERT"
+E_COQC_UNAVAILABLE = "E-COQC-UNAVAILABLE"
+
+# the static declaration keywords of the two constant families (the
+# A-rule classification surface; the parse is a static approximation by
+# construction and says so in every receipt that uses it)
+PROGRAM_KEYWORDS = ("Definition", "Fixpoint", "Function", "Instance",
+                    "Record", "Inductive", "CoInductive")
+PROOF_KEYWORDS = ("Theorem", "Lemma", "Corollary", "Proposition",
+                  "Example", "Remark", "Fact")
+DECL_LINE_RE = re.compile(
+    r"^(%s)\s+([A-Za-z_][A-Za-z0-9_']*)"
+    % "|".join(PROGRAM_KEYWORDS + PROOF_KEYWORDS))
+PROOF_LINE_RE = re.compile(
+    r"^(%s)\s+([A-Za-z_][A-Za-z0-9_']*)"
+    % "|".join(PROOF_KEYWORDS))
+PROGRAM_LINE_RE = re.compile(
+    r"^(%s)\s+([A-Za-z_][A-Za-z0-9_']*)"
+    % "|".join(PROGRAM_KEYWORDS))
+PRINT_LINE_RE = re.compile(r"^Print(\s+Assumptions)?\s+"
+                           r"([A-Za-z_][A-Za-z0-9_']*)\s*\.")
+PROOF_OPEN_RE = re.compile(r"^Proof\b")
+PROOF_CLOSE_RE = re.compile(r"^(Qed|Defined|Save|Abort)\b")
+REQUIRE_LINE_RE = re.compile(
+    r"^Require(\s+Export)?(\s+Import)?\s+([A-Za-z0-9_.]+)")
+SHELL_LINE_RE = re.compile(
+    r"^(Require|Import|Export|Declare(\s+ML)?)\b")
+_EXTRACT_LINE_RE = re.compile(
+    r"^Extract\s+(?:Constant|Inductive|Inlined\s+Code)\s+"
+    r"([A-Za-z_][A-Za-z0-9_'.]*)")
+_PROP_HINT_RE = re.compile(r"\b(Prop\s*[:.]|: Prop\b|\bProp\b)")
+_SET_HINT_RE = re.compile(r"\b(Set|Type|bool|nat|N|Z|Q|list|option)\b")
+_LEAF_TARGET_SIZE = 200  # the auto cut-candidate granularity (lines)
 
 CRED_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")
 
@@ -484,6 +575,620 @@ def step(step_id, verdict, reading, evidence_path=None):
     return row
 
 
+# --------------------------------------------------------------------------
+# mount C (wave RW-UPG8-20261225): the heavy dry-run prescription layer
+# --------------------------------------------------------------------------
+
+def mask_v_comments(text):
+    """Mask vernac comments and string literals with spaces (newlines
+    preserved so line numbers stay stable).  A static approximation for
+    keyword scanning: nested comments handled by depth, string bodies
+    blanked.  The masker is the ONLY text transform; it never feeds a
+    write."""
+    out = []
+    i = 0
+    n = len(text)
+    depth = 0
+    while i < n:
+        if depth == 0 and text.startswith("(*", i):
+            depth = 1
+            out.append("  ")
+            i += 2
+            continue
+        if depth > 0:
+            if text.startswith("(*", i):
+                depth += 1
+                out.append("  ")
+                i += 2
+                continue
+            if text.startswith("*)", i):
+                depth = max(0, depth - 1)
+                out.append("  ")
+                i += 2
+                continue
+            ch = text[i]
+            out.append("\n" if ch == "\n" else " ")
+            i += 1
+            continue
+        ch = text[i]
+        if ch == '"':
+            out.append('"')
+            i += 1
+            while i < n:
+                if text[i] == '"' and text[i - 1] != "\\":
+                    out.append('"')
+                    i += 1
+                    break
+                out.append("\n" if text[i] == "\n" else " ")
+                i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def classify_constants(masked_text):
+    """Static A-rule classification over comment-masked text: program
+    (kept) vs proof (excluded) constants by line-start keyword, plus a
+    substring sort estimate (sort_est) that is an approximation, never
+    a sort proof.  Returns (kept, excluded) as sorted name lists with
+    per-constant rows."""
+    kept = []
+    excluded = []
+    for line in masked_text.splitlines():
+        match = DECL_LINE_RE.match(line.strip())
+        if match is None:
+            continue
+        keyword, name = match.group(1), match.group(2)
+        if _PROP_HINT_RE.search(line) and keyword in PROOF_KEYWORDS:
+            sort_est = "prop-est"
+        elif keyword in PROOF_KEYWORDS:
+            sort_est = "prop-est"
+        elif _SET_HINT_RE.search(line):
+            sort_est = "set-est"
+        else:
+            sort_est = "unknown-static"
+        row = {"name": name, "keyword": keyword, "sort_est": sort_est}
+        if keyword in PROGRAM_KEYWORDS:
+            kept.append(row)
+        else:
+            excluded.append(row)
+    return kept, excluded
+
+
+def parse_driver_constants(driver_text):
+    """The extraction-driver listed constants (Extract Constant /
+    Inductive / Inlined Code targets).  Static line parse."""
+    names = []
+    for line in driver_text.splitlines():
+        match = _EXTRACT_LINE_RE.match(line.strip())
+        if match is not None:
+            names.append(match.group(1).rstrip("."))
+    return names
+
+
+def sha256_of_file(path):
+    return hashlib.sha256(read_bytes(path)).hexdigest()
+
+
+def run_with_tree_timeout(cmd, timeout_s, cwd=None, env=None):
+    """The D-5 process-tree wrapper: direct argv (never an opam exec
+    wrapper - the measured orphan grandchild inherits the pipes and
+    blocks the drain forever), CREATE_NEW_PROCESS_GROUP so the child
+    roots its own group, and on timeout taskkill /F /T the whole tree
+    followed by a bounded re-drain.  Returns (rc, stdout_bytes,
+    stderr_bytes, timed_out).  Windows-only tree kill; on other systems
+    the fallback kills the direct child (recorded honestly)."""
+    creation = 0
+    if hasattr(subprocess, "CREATE_NEW_PROCESS_GROUP"):
+        creation = subprocess.CREATE_NEW_PROCESS_GROUP
+    proc = subprocess.Popen(cmd, cwd=cwd, env=env,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            creationflags=creation)
+    timed_out = False
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        _kill_tree(proc.pid)
+        try:
+            # bounded re-drain: once the tree is dead the pipes hit EOF
+            # immediately; a second hang is discarded loudly
+            out, err = proc.communicate(timeout=60)
+        except subprocess.TimeoutExpired:
+            out, err = b"", b""
+    return proc.returncode, out, err, timed_out
+
+
+def _kill_tree(pid):
+    if os.name != "nt":
+        try:
+            subprocess.run(["kill", "-9", str(pid)], timeout=10,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        return
+    try:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)],
+                       timeout=10, stdout=subprocess.PIPE,
+                       stderr=subprocess.PIPE)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def _resolve_coqc():
+    """The pinned coqc resolution: the ROCWASH_COQC env var only (no
+    machine-pinned default path exists for this face - the path-law
+    v0.6(3) precedent).  None when unset or not a file."""
+    path = os.environ.get("ROCWASH_COQC")
+    if path and os.path.isfile(path):
+        return path
+    return None
+
+
+def _heavy_common(args, repo):
+    """The common P0 precheck (S0/S1/S2), fixed order.  Returns
+    (gate, steps, extras).  S0 the boundary gate (missing/invalid is a
+    usage fault handled by the caller); S1 the eight-anchor K4 gate
+    reusing the push-canon reader; S2 the zero-network / zero-target-
+    write guarantee (a dry-run performs no spawn at all; --verify-
+    compile is the one sanctioned small probe and runs through the D-5
+    tree wrapper).  Raises ExecRed on an anchor refusal (rc 1)."""
+    steps = []
+    extras = {}
+    gate, anchor_reds = measure_anchors(repo)
+    for code, detail, evidence_path in anchor_reds:
+        if code is not None:
+            # a constitution-anchor drift (or an unreadable anchors
+            # face) refuses the prescription; EVOLUTION-face rows carry
+            # code None and stay lawful-growth
+            raise ExecRed(code, detail,
+                          [evidence_path] if evidence_path else [])
+    green = sum(1 for row in gate["constitution"]
+                if row["verdict"] == "MATCH")
+    green += sum(1 for row in gate["evolution"]
+                 if row["verdict"] == "MATCH")
+    steps.append(step(
+        "S1", "verified-here",
+        "eight-anchor K4 gate re-measured live: %d/%d green "
+        "(constitution drift = refusal, EVOLUTION drift = lawful-growth)"
+        % (green, gate["declared"])))
+    target_rel = args.target
+    target_abs = os.path.join(repo, target_rel) if target_rel else None
+    if not target_rel or not os.path.isfile(target_abs):
+        raise ExecRed(E_TARGET_MISSING,
+                      "--target %r is absent or not a file under --repo"
+                      % (target_rel,),
+                      [target_rel or "<unset>"])
+    with open(target_abs, "rb") as handle:
+        before_bytes = handle.read()
+    extras["target_sha256"] = hashlib.sha256(before_bytes).hexdigest()
+    extras["target_abs"] = target_abs
+    extras["target_lines"] = before_bytes.decode("utf-8", "replace") \
+        .splitlines()
+    if args.verify_compile:
+        coqc = _resolve_coqc()
+        if coqc is None:
+            raise ExecRed(E_COQC_UNAVAILABLE,
+                          "--verify-compile given but no coqc binary is "
+                          "resolvable (set ROCWASH_COQC; this face pins "
+                          "no default path)",
+                          [target_rel])
+        probe_timeout = args.timeout_s if args.timeout_s else 60
+        rc, _out, _err, timed_out = run_with_tree_timeout(
+            [coqc, "-q", target_abs], probe_timeout)
+        extras["probe"] = {"ran": True, "rc": rc,
+                           "timed_out": timed_out,
+                           "timeout_s": probe_timeout}
+        steps.append(step(
+            "S2", "verified-here" if rc == 0 and not timed_out
+            else "red-is-data",
+            "compile probe through the D-5 tree wrapper (direct binary, "
+            "new process group, taskkill /F /T on timeout): rc=%d "
+            "timed_out=%s" % (rc, str(timed_out).lower())))
+    else:
+        steps.append(step(
+            "S2", "verified-here",
+            "default dry-run: zero network, zero target writes, zero "
+            "spawn; the optional compile probe stays prepared-not-fired "
+            "(--verify-compile with ROCWASH_COQC and --timeout-s)"))
+    return gate, steps, extras
+
+
+def _leg_extract_filter(args, repo, extras):
+    """The A-rule extraction filter dry-run: classify every constant,
+    keep the program family, exclude the proof family, require a
+    non-empty keep (no empty-keep fake green), render the driver rerun
+    command template without executing it.  Returns (steps, payload)."""
+    lines = extras["target_lines"]
+    masked = mask_v_comments("\n".join(lines))
+    kept, excluded = classify_constants(masked)
+    driver_note = None
+    driver_hits = []
+    if args.driver:
+        driver_abs = os.path.join(repo, args.driver)
+        if os.path.isfile(driver_abs):
+            driver_names = parse_driver_constants(
+                read_bytes(driver_abs).decode("utf-8", "replace"))
+            proof_names = {row["name"] for row in excluded}
+            driver_hits = sorted(set(driver_names) & proof_names)
+            driver_note = ("driver %s lists %d constant(s); %d proof "
+                           "constant(s) leak into the extraction list"
+                           % (args.driver, len(driver_names),
+                              len(driver_hits)))
+        else:
+            driver_note = ("--driver %s is not a file under --repo; the "
+                           "driver cross-check is skipped, named, never "
+                           "guessed" % args.driver)
+    steps = []
+    payload = {"kept_program_constants": kept,
+               "excluded_proof_constants": excluded}
+    if driver_note:
+        payload["driver_note"] = driver_note
+        payload["driver_proof_const_hits"] = driver_hits
+    if not kept:
+        raise ExecRed(E_EXTRACT_KEPT_EMPTY,
+                      "the A-rule filter keeps zero program constants "
+                      "(%d proof constant(s) only); an empty keep is a "
+                      "fake green and is refused"
+                      % len(excluded),
+                      [args.target])
+    steps.append(step(
+        "A1", "verified-here",
+        "static A-rule classification over comment-masked text: %d "
+        "program constant(s) kept, %d proof constant(s) excluded "
+        "(sort_est values are substring estimates, not sort proofs)"
+        % (len(kept), len(excluded)),
+        args.target))
+    rerun = ("regenerate the extraction driver keeping %d program "
+             "constant(s) and excluding %d proof constant(s), then "
+             "re-run: coqc -q <driver or target>"
+             % (len(kept), len(excluded)))
+    steps.append(step(
+        "A2", "would_execute",
+        "driver rerun template (rendered, never executed): %s" % rerun))
+    payload["would_execute"] = [rerun]
+    return steps, payload
+
+
+def _leg_print_prune(args, repo, extras):
+    """The tail audit-Print block prune dry-run: locate the trailing
+    Print / Print Assumptions block on comment-masked lines, refuse any
+    Print inside a Proof body, compute the prune interval and the line
+    delta, emit the unified-diff plan text (never a target write) and
+    the consumer-check hint.  Returns (steps, payload)."""
+    lines = extras["target_lines"]
+    masked_lines = mask_v_comments("\n".join(lines)).splitlines()
+    print_rows = []
+    inside_proof_at = None
+    depth = 0
+    proof_open_any = re.compile(r"\bProof\b")
+    proof_close_any = re.compile(r"\b(Qed|Defined|Save|Abort)\b")
+    for idx, masked in enumerate(masked_lines):
+        stripped = masked.strip()
+        # the depth tracker counts every Proof/Qed token on the line,
+        # not only line-start anchors: the same-line tactic-carry form
+        # "Proof. intro x. ... Qed." must net zero or every later Print
+        # would be misjudged as proof-internal (the pitfall-precedent
+        # card law: strict adjacency scans miss the second form)
+        opens = len(proof_open_any.findall(stripped))
+        closes = len(proof_close_any.findall(stripped))
+        depth = max(0, depth + opens - closes)
+        match = PRINT_LINE_RE.match(stripped)
+        if match is not None:
+            if depth > 0 and inside_proof_at is None:
+                inside_proof_at = idx + 1
+            print_rows.append({"line": idx + 1,
+                               "name": match.group(2),
+                               "assumptions": bool(match.group(1))})
+    if inside_proof_at is not None:
+        raise ExecRed(E_PRINT_INSIDE_PROOF,
+                      "a Print command sits inside a Proof body (first "
+                      "hit at line %d); pruning would cut proof text, "
+                      "so the face refuses instead of planning"
+                      % inside_proof_at,
+                      [args.target])
+    if not print_rows:
+        raise ExecRed(E_TARGET_MISSING,
+                      "no tail Print / Print Assumptions audit block "
+                      "found in %s; nothing to prune is reported as a "
+                      "typed refusal, never a green plan"
+                      % args.target,
+                      [args.target])
+    tail_start = None
+    for i, row in enumerate(print_rows):
+        rest = [ln for ln in masked_lines[row["line"]:]
+                if ln.strip()]
+        if all(PRINT_LINE_RE.match(ln.strip()) for ln in rest):
+            tail_start = i
+            break
+    if tail_start is None:
+        raise ExecRed(E_PRINT_INSIDE_PROOF,
+                      "no contiguous trailing Print block exists (the "
+                      "Print commands are mid-file); this face plans "
+                      "the tail audit block only, never a mid-file cut",
+                      [args.target])
+    tail_rows = print_rows[tail_start:]
+    start_line = tail_rows[0]["line"]
+    end_line = len(masked_lines)
+    pruned_count = end_line - start_line + 1
+    remaining = len(masked_lines) - pruned_count
+    diff_lines = ["@@ -%d,%d +%d,0 (prune the tail audit Print block)"
+                  % (start_line, pruned_count, remaining)]
+    for raw in lines[start_line - 1:end_line]:
+        diff_lines.append("-" + raw)
+    names = sorted({row["name"] for row in tail_rows})
+    payload = {
+        "prune_interval": [start_line, end_line],
+        "lines_before": len(masked_lines),
+        "lines_after": remaining,
+        "plan_diff": "\n".join(diff_lines),
+        "pruned_print_names": names,
+        "consumer_check_hint": (
+            "confirm no cross-file script parses the Print output of %s "
+            "before firing this prune; the block must stay zero-duty "
+            "(pure vernac printing)" % ", ".join(names)),
+    }
+    steps = [
+        step("P1", "verified-here",
+             "%d trailing Print command(s) at lines %d-%d carry zero "
+             "semantic duty (masked-text scan; none inside a Proof body)"
+             % (len(tail_rows), start_line, end_line),
+             args.target),
+        step("P2", "would_execute",
+             "prune %d line(s) (%d -> %d); plan_diff rendered to the "
+             "receipt only, the target file is never written"
+             % (pruned_count, len(masked_lines), remaining)),
+    ]
+    return steps, payload
+
+
+def _leg_leafify_plan(args, repo, extras):
+    """The leafify construction dry-run, hard-bound to a route ticket:
+    the ticket must exist, carry decision LeafifySplit, and carry an
+    observation_sha256 equal to the recomputed target sha256; then the
+    read-only split pre-audit (thin shell, canonical names, in-layer
+    edges) plans the leaves.  Returns (steps, payload)."""
+    steps = []
+    if not args.route_ticket:
+        raise ExecRed(E_ROUTE_TICKET_ABSENT,
+                      "leafify-plan requires --route-ticket; no ticket, "
+                      "no split plan (E-ROUTE-TICKET-ABSENT)",
+                      [args.target])
+    ticket_abs = os.path.join(repo, args.route_ticket)
+    if not os.path.isfile(ticket_abs):
+        raise ExecRed(E_ROUTE_TICKET_ABSENT,
+                      "--route-ticket %s is not a file under --repo; no "
+                      "ticket, no split plan" % args.route_ticket,
+                      [args.route_ticket])
+    try:
+        with open(ticket_abs, "r", encoding="utf-8") as handle:
+            ticket = json.load(handle)
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ExecRed(E_ROUTE_TICKET_STALE,
+                      "route ticket %s is not valid JSON: %s"
+                      % (args.route_ticket, exc),
+                      [args.route_ticket])
+    decision = ticket.get("decision") if isinstance(ticket, dict) else None
+    if decision != "LeafifySplit":
+        raise ExecRed(
+            E_ROUTE_PRECONDITION,
+            "ticket decision is %r, not LeafifySplit; the joint_route "
+            "precondition fails (a ticket that routes elsewhere - for "
+            "example ExtractFilterA or NoCutpointNoSplit - never "
+            "authorizes a leafify plan)" % (decision,),
+            [args.route_ticket])
+    ticket_sha = ticket.get("observation_sha256")
+    current_sha = extras["target_sha256"]
+    if not (isinstance(ticket_sha, str) and ticket_sha == current_sha):
+        raise ExecRed(
+            E_ROUTE_TICKET_STALE,
+            "ticket observation_sha256 %r does not match the recomputed "
+            "target sha256 %s; the ticket is stale against the current "
+            "bytes and must be re-issued, never trusted"
+            % (str(ticket_sha)[:16] + "..." if isinstance(ticket_sha, str)
+               else ticket_sha, current_sha[:16] + "..."),
+            [args.route_ticket, args.target])
+    steps.append(step(
+        "T1", "verified-here",
+        "route ticket verified: decision LeafifySplit, observation "
+        "sha256 matches the current target bytes (model_md5 %s)"
+        % (ticket.get("model_md5") or "<not declared>"),
+        args.route_ticket))
+    lines = extras["target_lines"]
+    masked_lines = mask_v_comments("\n".join(lines)).splitlines()
+    total = len(masked_lines)
+    if args.cut_lines:
+        try:
+            cuts = sorted(int(part) for part in
+                          re.split(r"[,;\s]+", args.cut_lines.strip())
+                          if part)
+        except ValueError as exc:
+            raise ExecRed(E_SPLIT_THIN_SHELL,
+                          "--cut-lines is not a list of integers: %s"
+                          % exc, [args.target])
+        bad = [c for c in cuts if not (0 < c < total)]
+        if bad:
+            raise ExecRed(E_SPLIT_THIN_SHELL,
+                          "--cut-lines value(s) outside the file range "
+                          "(1..%d): %s" % (total - 1, bad),
+                          [args.target])
+    else:
+        cuts = []
+        last = 0
+        for idx in range(len(masked_lines)):
+            if (idx - last) >= _LEAF_TARGET_SIZE \
+                    and not masked_lines[idx].strip():
+                cuts.append(idx)
+                last = idx
+    bounds = [1] + [c + 1 for c in cuts] + [total + 1]
+    slices = []
+    entities_by_slice = {}
+    for i in range(len(bounds) - 1):
+        start, end = bounds[i], bounds[i + 1] - 1
+        slice_lines = masked_lines[start - 1:end]
+        entities = []
+        for masked in slice_lines:
+            match = DECL_LINE_RE.match(masked.strip())
+            if match is not None:
+                entities.append(match.group(2))
+        slices.append({"start": start, "end": end,
+                       "entities": entities})
+        entities_by_slice[i] = set(entities)
+    steps.append(step(
+        "T2", "verified-here",
+        "%d candidate leaf slice(s) from %s cuts over %d lines"
+        % (len(slices), "declared" if args.cut_lines else "auto-blank",
+           total),
+        args.target))
+    for i, sl in enumerate(slices):
+        content = [ln for ln in masked_lines[sl["start"] - 1:sl["end"]]
+                   if ln.strip()]
+        if content and all(SHELL_LINE_RE.match(ln.strip())
+                           for ln in content):
+            raise ExecRed(
+                E_SPLIT_THIN_SHELL,
+                "slice %d (lines %d-%d) is a pure forwarding shell "
+                "(Require/Import/Declare lines only); a thin shell is "
+                "never a legal leaf" % (i, sl["start"], sl["end"]),
+                [args.target])
+    missing_names = []
+    if args.canonical_names:
+        present = set()
+        for names in entities_by_slice.values():
+            present |= names
+        missing_names = sorted(n for n in args.canonical_names
+                               if n not in present)
+        if missing_names:
+            raise ExecRed(
+                E_SPLIT_CANONICAL_MISSING,
+                "canonical name(s) absent from every candidate slice: "
+                "%s (a missing canonical name is a hard refusal; a "
+                "deferred re-add is not a plan)" % ", ".join(missing_names),
+                [args.target])
+        steps.append(step(
+            "T3", "verified-here",
+            "canonical name check passed: %d declared, 0 missing"
+            % len(args.canonical_names)))
+    inversions = []
+    require_edges = []
+    for i, sl in enumerate(slices):
+        for raw_idx in range(sl["start"] - 1, sl["end"]):
+            match = REQUIRE_LINE_RE.match(masked_lines[raw_idx].strip())
+            if match is None:
+                continue
+            module = match.group(3)
+            base = module.split(".")[-1]
+            edge = {"from_slice": i, "module": module}
+            require_edges.append(edge)
+            for j, names in entities_by_slice.items():
+                if j > i and base in names:
+                    inversions.append({"from_slice": i, "to_slice": j,
+                                       "module": module})
+    if inversions:
+        raise ExecRed(
+            E_SPLIT_LAYER_INVERT,
+            "in-layer dependency inversion(s): %s (a slice Requires a "
+            "name defined in a later slice; the layer order is wrong)"
+            % "; ".join("%d->%d %s" % (inv["from_slice"], inv["to_slice"],
+                                       inv["module"])
+                        for inv in inversions[:5]),
+            [args.target])
+    leaves = []
+    for i, sl in enumerate(slices):
+        leaves.append({
+            "file": "%s_leaf%d.v" % (os.path.splitext(
+                os.path.basename(args.target))[0], i),
+            "line_range": [sl["start"], sl["end"]],
+            "entities": sorted(entities_by_slice[i]),
+        })
+    payload = {
+        "plan": {
+            "leaves": leaves,
+            "require_edges_internal": [e for e in require_edges
+                                       if e.get("from_slice") is not None],
+            "would_execute_registry_steps": [
+                "register each leaf in the directory book face "
+                "(order.txt/_CoqProject rows)",
+                "re-run the four-piece gate per leaf before any "
+                "registry retire",
+                "retire the monolith only after every leaf row is "
+                "green and dual-booked",
+            ],
+        },
+        "ticket": {"decision": ticket.get("decision"),
+                   "model_md5": ticket.get("model_md5"),
+                   "observation_sha256": ticket.get("observation_sha256")},
+    }
+    steps.append(step(
+        "T4", "would_execute",
+        "plan only: %d leaf file(s) sketched, %d internal Require "
+        "edge(s); the target file is never written"
+        % (len(leaves), len(require_edges)),
+        args.target))
+    return steps, payload
+
+
+def build_receipt_heavy(args, gate, steps, rc, payload):
+    """Assemble the rsi-exec-heavy/1 receipt: the shared top-level
+    fields aligned with the frozen rsi-exec/1 contract, plus the
+    per-prescription payload.  Deterministic (sort_keys), zero floats."""
+    evidence = [ANCHORS_REL.replace(os.sep, "/")]
+    if getattr(args, "target", None):
+        evidence.append(args.target)
+    if getattr(args, "driver", None):
+        evidence.append(args.driver)
+    if getattr(args, "route_ticket", None):
+        evidence.append(args.route_ticket)
+    for row in steps:
+        ep = row.get("evidence_path")
+        if ep and ep not in evidence and not ep.startswith("git "):
+            evidence.append(ep)
+    receipt = {
+        "schema": SCHEMA_HEAVY,
+        "seat": args.seat if args.seat else "",
+        "prescription": args.prescription,
+        "mode": args.mode,
+        "repo": os.path.basename(os.path.abspath(args.repo)),
+        "anchor_gate": gate,
+        "steps": steps,
+        "verdict": "PASS" if rc == 0 else "FAIL",
+        "rc": rc,
+        "failure_codes": [],
+        "evidence_paths": sorted(set(evidence)),
+    }
+    for key in sorted(payload):
+        receipt[key] = payload[key]
+    return receipt
+
+
+def run_heavy(args, gate, steps, extras):
+    """The heavy dry-run chain for the three RX_HEAVY prescriptions.
+    The receipt is returned on a refusal too so the caller keeps the
+    evidence.  The target bytes are never written (the suite proves
+    byte-identity)."""
+    legs = {"extract-filter-a": _leg_extract_filter,
+            "print-block-prune": _leg_print_prune,
+            "leafify-plan": _leg_leafify_plan}
+    leg = legs[args.prescription]
+    try:
+        leg_steps, payload = leg(args, args.repo, extras)
+    except ExecRed as exc:
+        receipt = build_receipt_heavy(args, gate, steps + [step(
+            exc.code, "refused", exc.detail,
+            exc.evidence_paths[0] if exc.evidence_paths else None)], 1,
+            {"target_sha256": extras.get("target_sha256")})
+        receipt["failure_codes"] = [{"code": exc.code,
+                                     "detail": exc.detail,
+                                     "evidence_paths":
+                                         list(exc.evidence_paths)}]
+        return receipt, 1
+    receipt = build_receipt_heavy(args, gate, steps + leg_steps, 0,
+                                  payload)
+    return receipt, 0
+
+
 def build_steps_push(args, liveness, gpg_probe):
     """The push-canon dry-run chain: P1-P3 executed in their controlled
     local forms, NET-HEAL prepared by default, P4-P8 would_execute."""
@@ -733,6 +1438,29 @@ def run_exec(args, liveness=None, gpg_probe=None):
                                     for r in reds) else 1)
         receipt["failure_codes"] = reds
         return receipt, receipt["rc"]
+    if args.prescription in RX_HEAVY:
+        # mount C common P0, fixed order: S0 the boundary gate (the
+        # flag is never defaulted - no guessed repo), S1+S2 ride
+        # _heavy_common, then the per-prescription dry-run leg.
+        if args.boundary not in ("main", "set"):
+            receipt = build_receipt_heavy(args, gate, [], 2, {})
+            receipt["failure_codes"] = [{
+                "code": E_BOUNDARY_REQUIRED,
+                "detail": "the heavy prescriptions require --boundary "
+                          "main|set; missing or invalid is a usage "
+                          "fault (rc 2), never a defaulted repo",
+                "evidence_paths": []}]
+            return receipt, 2
+        try:
+            heavy_gate, s_steps, extras = _heavy_common(args, args.repo)
+        except ExecRed as exc:
+            receipt = build_receipt_heavy(args, gate, [], 1, {})
+            receipt["failure_codes"] = [{"code": exc.code,
+                                         "detail": exc.detail,
+                                         "evidence_paths":
+                                             list(exc.evidence_paths)}]
+            return receipt, 1
+        return run_heavy(args, heavy_gate, s_steps, extras)
     try:
         steps = build_steps_push(args, liveness, gpg_probe)
         receipt = build_receipt(args, gate, steps, 0)
@@ -829,7 +1557,9 @@ def _args(repo, **kw):
     base = dict(mode="dry-run", repo=repo, prescription=RX_PUSH,
                 files=None, branch=None, rx_ref=None, seat="",
                 probe_net=False, require_gpg=False, json_out=None,
-                selftest=False)
+                selftest=False, boundary=None, target=None, driver=None,
+                route_ticket=None, cut_lines=None, canonical_names=None,
+                verify_compile=False, timeout_s=None)
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -956,6 +1686,146 @@ def selftest():
         codes = [row["code"] for row in receipt["failure_codes"]]
         ok = rc == 1 and codes == [E_BORN_CLEAN_FAIL]
         results.append((ok, "W8 born-clean precheck", rc))
+
+        # ---- mount C heavy vectors W9-W16 (rsi-exec-heavy/1) ----
+
+        def _ticket(root, name, decision, sha):
+            path = os.path.join(root, name)
+            _w(root, name, json.dumps({
+                "schema": "route-ticket/1", "decision": decision,
+                "observation_sha256": sha,
+                "model_md5": "5df6ad6f2472c68b6e21960c9e7607c9",
+            }, indent=1, sort_keys=True) + "\n")
+            return name
+
+        def _sha(root, rel):
+            return hashlib.sha256(read_bytes(
+                os.path.join(root, rel))).hexdigest()
+
+        prog_v = ("Definition add1 (n : nat) : nat := S n.\n"
+                  "Definition dbl (n : nat) : nat := n + n.\n\n"
+                  "Theorem add1_dbl : forall n, add1 (dbl n) = S (n + n).\n"
+                  "Proof. intro n. reflexivity. Qed.\n"
+                  "Theorem ghost_lemma : forall n, dbl n = n * 2.\n"
+                  "Proof. intro n. reflexivity. Qed.\n")
+
+        # W9 extract-filter-a positive PASS: kept non-empty, would_execute
+        # rendered, receipt schema rsi-exec-heavy/1.
+        fx = _git_fixture(os.path.join(base, "w9"))
+        _w(fx, "prog.v", prog_v)
+        receipt, rc = run_exec(_args(fx, prescription="extract-filter-a",
+                                     boundary="set", target="prog.v"))
+        ok = (rc == 0 and receipt["schema"] == SCHEMA_HEAVY
+              and receipt["verdict"] == "PASS"
+              and len(receipt["kept_program_constants"]) == 2
+              and len(receipt["excluded_proof_constants"]) == 2
+              and any(s["step"] == "A2" and s["verdict"] == "would_execute"
+                      for s in receipt["steps"])
+              and any(s["step"] == "S1" and s["verdict"] == "verified-here"
+                      for s in receipt["steps"]))
+        results.append((ok, "W9 extract-filter-a positive", rc))
+
+        # W10 extract-filter-a target missing -> E-TARGET-MISSING rc 1.
+        receipt, rc = run_exec(_args(fx, prescription="extract-filter-a",
+                                     boundary="set", target="absent.v"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok = rc == 1 and codes == [E_TARGET_MISSING]
+        results.append((ok, "W10 extract target missing", rc))
+
+        # W11 a proof-only file keeps zero program constants ->
+        # E-EXTRACT-KEPT-EMPTY rc 1 (no empty-keep fake green).
+        fx11 = _git_fixture(os.path.join(base, "w11"))
+        _w(fx11, "proofs_only.v",
+           "Theorem t1 : True.\nProof. exact I. Qed.\n")
+        receipt, rc = run_exec(_args(fx11, prescription="extract-filter-a",
+                                     boundary="set", target="proofs_only.v"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok = rc == 1 and codes == [E_EXTRACT_KEPT_EMPTY]
+        results.append((ok, "W11 extract kept empty", rc))
+
+        # W12 print-block-prune positive PASS: plan_diff rendered, line
+        # delta computed, target bytes untouched.
+        fx12 = _git_fixture(os.path.join(base, "w12"))
+        prune_v = (prog_v
+                   + "\nPrint Assumptions add1_dbl.\n"
+                   + "Print Assumptions ghost_lemma.\n")
+        _w(fx12, "prune_target.v", prune_v)
+        before = read_bytes(os.path.join(fx12, "prune_target.v"))
+        receipt, rc = run_exec(_args(fx12, prescription="print-block-prune",
+                                     boundary="main",
+                                     target="prune_target.v"))
+        after = read_bytes(os.path.join(fx12, "prune_target.v"))
+        ok = (rc == 0 and receipt["schema"] == SCHEMA_HEAVY
+              and before == after
+              and receipt["prune_interval"] == [9, 10]
+              and receipt["lines_before"] == 10
+              and receipt["lines_after"] == 8
+              and receipt["plan_diff"].count("\n-") == 2
+              and sorted(receipt["pruned_print_names"])
+              == ["add1_dbl", "ghost_lemma"]
+              and "consumer_check_hint" in receipt)
+        results.append((ok, "W12 print-block-prune positive", rc))
+
+        # W13 a Print inside a Proof body -> E-PRINT-INSIDE-PROOF rc 1.
+        fx13 = _git_fixture(os.path.join(base, "w13"))
+        _w(fx13, "inside.v",
+           "Theorem t1 : True.\nProof.\nPrint Assumptions t1.\n"
+           "exact I. Qed.\n")
+        receipt, rc = run_exec(_args(fx13, prescription="print-block-prune",
+                                     boundary="main", target="inside.v"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok = rc == 1 and codes == [E_PRINT_INSIDE_PROOF]
+        results.append((ok, "W13 print inside proof refused", rc))
+
+        # W14 leafify-plan without a ticket -> E-ROUTE-TICKET-ABSENT rc 1.
+        fx14 = _git_fixture(os.path.join(base, "w14"))
+        _w(fx14, "split.v", prog_v)
+        receipt, rc = run_exec(_args(fx14, prescription="leafify-plan",
+                                     boundary="set", target="split.v"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok = rc == 1 and codes == [E_ROUTE_TICKET_ABSENT]
+        results.append((ok, "W14 leafify ticket absent", rc))
+
+        # W15 a wrong-decision ticket -> E-ROUTE-PRECONDITION; a stale
+        # ticket (sha of other bytes) -> E-ROUTE-TICKET-STALE.
+        fx15 = _git_fixture(os.path.join(base, "w15"))
+        _w(fx15, "split.v", prog_v)
+        _ticket(fx15, "ticket-extract.json", "ExtractFilterA",
+                _sha(fx15, "split.v"))
+        receipt, rc = run_exec(_args(
+            fx15, prescription="leafify-plan", boundary="set",
+            target="split.v", route_ticket="ticket-extract.json"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok_a = rc == 1 and codes == [E_ROUTE_PRECONDITION]
+        _ticket(fx15, "ticket-stale.json", "LeafifySplit",
+                "0" * 64)
+        receipt, rc = run_exec(_args(
+            fx15, prescription="leafify-plan", boundary="set",
+            target="split.v", route_ticket="ticket-stale.json"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok_b = rc == 1 and codes == [E_ROUTE_TICKET_STALE]
+        results.append((ok_a and ok_b, "W15 leafify precondition + stale",
+                        rc))
+
+        # W16 a valid LeafifySplit ticket -> rc 0 PASS with a plan and
+        # target byte-identity.
+        fx16 = _git_fixture(os.path.join(base, "w16"))
+        _w(fx16, "split.v", prog_v)
+        _ticket(fx16, "ticket.json", "LeafifySplit", _sha(fx16, "split.v"))
+        before = read_bytes(os.path.join(fx16, "split.v"))
+        receipt, rc = run_exec(_args(
+            fx16, prescription="leafify-plan", boundary="set",
+            target="split.v", route_ticket="ticket.json",
+            cut_lines="2", canonical_names=["add1", "dbl"]))
+        after = read_bytes(os.path.join(fx16, "split.v"))
+        plan = receipt.get("plan", {})
+        ok = (rc == 0 and before == after
+              and receipt["verdict"] == "PASS"
+              and len(plan.get("leaves", [])) == 2
+              and receipt.get("ticket", {}).get("decision") == "LeafifySplit"
+              and any(s["step"] == "T3" for s in receipt["steps"])
+              and len(plan.get("would_execute_registry_steps", [])) == 3)
+        results.append((ok, "W16 leafify plan positive", rc))
     finally:
         shutil.rmtree(base, ignore_errors=True)
     fails = 0
@@ -984,7 +1854,9 @@ def main(argv=None):
     ap.add_argument("--prescription", default=RX_PUSH,
                     help="the prescription to pre-flight (default: "
                          "push-canon; repair-canon is the registered "
-                         "not-implemented interface)")
+                         "not-implemented interface; the heavy dry-runs "
+                         "are extract-filter-a / print-block-prune / "
+                         "leafify-plan)")
     ap.add_argument("--files", default=None,
                     help="the exactly-N push manifest (space-separated "
                          "repo-relative paths)")
@@ -1003,6 +1875,38 @@ def main(argv=None):
     ap.add_argument("--require-gpg", action="store_true",
                     help="refuse with E-GPG-UNAVAILABLE when no signing "
                          "key is available (default: a data row)")
+    ap.add_argument("--boundary", default=None,
+                    choices=["main", "set"],
+                    help="heavy prescriptions only: the audited repo "
+                         "boundary (missing or invalid is the rc 2 "
+                         "E-BOUNDARY-REQUIRED usage fault; never "
+                         "defaulted)")
+    ap.add_argument("--target", default=None,
+                    help="heavy prescriptions only: the .v target path "
+                         "relative to --repo")
+    ap.add_argument("--driver", default=None,
+                    help="extract-filter-a only: the extraction driver "
+                         "path to cross-check (optional)")
+    ap.add_argument("--route-ticket", dest="route_ticket", default=None,
+                    help="leafify-plan only: the route-ticket JSON file "
+                         "(mandatory for that prescription)")
+    ap.add_argument("--cut-lines", dest="cut_lines", default=None,
+                    help="leafify-plan only: comma-separated candidate "
+                         "cut line numbers (default: auto candidates at "
+                         "blank-line boundaries)")
+    ap.add_argument("--canonical-names", dest="canonical_names",
+                    default=None, nargs="*",
+                    help="leafify-plan only: canonical names that must "
+                         "each appear in some candidate slice")
+    ap.add_argument("--verify-compile", dest="verify_compile",
+                    action="store_true",
+                    help="heavy prescriptions only: fire the small "
+                         "compile probe through the D-5 tree wrapper "
+                         "(needs ROCWASH_COQC; default: zero spawn)")
+    ap.add_argument("--timeout-s", dest="timeout_s", default=None,
+                    type=int,
+                    help="the --verify-compile probe timeout in seconds "
+                         "(default 60)")
     ap.add_argument("--json", dest="json_out", default=None,
                     help="write the rsi-exec/1 receipt to this "
                          "caller-owned path (written on a refusal too)")
