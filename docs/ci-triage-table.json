@@ -382,6 +382,21 @@
       "prescription": "The tool side is healthy (rc=0); the suite canary pins a hardcoded PASS-line count that a feedback-driven FACE-FIX outgrew. Cure: verify the new vectors are feedback-driven and meaningful (never padding), then update the canary count with a dated comment citing the vector additions (20261221 case: norm_lint 12->16, four U2-21 vectors, PR #252 merge head 39aca819, run 50667896669). Prevention: a wave that touches a face must run that face suite test, not only the face --selftest - battery scope (ten PRM faces) does not cover t_* canaries; the fbup2 wave battery passed while test_norm_lint red. Escalate only if the new vectors fail the meaningfulness check (then revert the vectors, not the canary).",
       "guard": "tests/test_norm_lint.py check1 count canary (sixteen, dated 20261221)",
       "escalation": "vector-meaningfulness adjudication belongs to the upgrade-line dispatcher (wave owner), not the CI seat"
-    }
+    },
+  {
+   "id": "R26",
+   "title": "fixture-commit gpg hang (the host global commit.gpgsign=true meets a cold gpg-agent: every fixture git commit in a case prompts for a passphrase with no TTY and hangs the case at zero CPU forever)",
+   "markers": [
+    "gpg.exe",
+    "--status-fd=2 -bsau",
+    "case pinned 30+ minutes with zero CPU"
+   ],
+   "precedence": 26,
+   "family": "environment",
+   "auto_repairable": true,
+   "prescription": "Dissect the hung case tree to its deepest child (CIM Descendants walk: bash -> python -> git -> gpg.exe --bsau is the signature - 30-second verdict, never theorize about bash paths first). Cure at the suite level: tests/run_tests.sh exports GIT_CONFIG_GLOBAL pointing at an empty file at startup, so every fixture commit runs unsigned and environment-independent (landed 20261224, fix/suite-isolation-parallel). Batteries that spawn faces add the same isolation on os.environ (top level, not a local env dict - the faces section inherits os.environ and a section-local dict leaks, 20261223). Prevention: a fixture commit must never depend on the host signing config; per-call -c identity flags are the only permitted form. The wall-clock compression lever rides the same change: ROCWASH_SUITE_JOBS=N runs the independent case roster N-wide with a byte-identical report (three gpg-hanging cases: 45-minute hang -> 16.6s green, 20261224).",
+   "guard": "tests/run_tests.sh GIT_CONFIG_GLOBAL startup isolation (20261224); batteries set os.environ['GIT_CONFIG_GLOBAL'] before any face spawn",
+   "escalation": "If the isolation itself breaks a case (a case that genuinely requires the host global config), the case names its need loud and the isolation gains a scoped exception - never a blanket revert."
+  }
   ]
 }
