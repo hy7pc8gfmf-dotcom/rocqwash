@@ -70,7 +70,8 @@ Derivation Chain (input → wash → verify → land → certify → push)
 
   done* = first generic per-file piece landed (wash: ledger executor · verify: four-pack ·
           seam: fingerprint probe; R4 three-source gate resident (verify/r4_conjunction.py):
-          fixture scope reads PASS; the repo-scoped run reads PARTIAL)
+          fixture scope reads PASS; the repo-scoped run reads PASS over
+          verified/extraction-products/)
 
   Unified entry: cli/rocqwash (subcommands scan / names / wash / verify / seam / certify / watch)
 ```
@@ -82,7 +83,7 @@ Derivation Chain (input → wash → verify → land → certify → push)
 | names | one or two `.v` | ordered statement-name list + N=N ordered-equality assertion | implemented |
 | wash | single `.v` + ledger JSON | washed `.v` (exact-string + count, idempotent) | implemented (`wash_engine.py`, ledger must be explicit); effort / work stream batch tool also landed |
 | compile | `.v` | `.vo` (magic `436f7121000160bc` check) | via cpu_guard |
-| verify(R4) | `.v`+`.vo` pair (± rc/log evidence) | green-verdict four-pack per-piece ledger + verdict | implemented (`verify_vo.py` four-pack); the R4 three-source gate is resident (`verify/r4_conjunction.py`): the fixture scope reads PASS and the repo-scoped run reads PARTIAL (see §4 note ②) |
+| verify(R4) | `.v`+`.vo` pair (± rc/log evidence) | green-verdict four-pack per-piece ledger + verdict | implemented (`verify_vo.py` four-pack); the R4 three-source gate is resident (`verify/r4_conjunction.py`): the fixture scope reads PASS and the repo-scoped run reads PASS over `verified/extraction-products/` (see §4 note ②) |
 | seam | single `.v` | W13 four-mechanism fingerprint candidate list + prescription mapping | implemented (`seam_probe.py`, candidates not verdicts) |
 | certify | dir / multi-world + manifest | two-tier freeze manifest freeze/check + push-window four-criteria + UNION v2 + frozen-eight registry check | implemented (`freeze_manifest.py` + `push_gate.py` + `frozen8.py`, see note ③) |
 | watch | runs evidence / remote | CI in-flight monitoring + pin-IP push (dry-run default) + ls-remote confirmation | implemented (`watch.py`, zero-route by construction) |
@@ -139,17 +140,29 @@ NOT auto-run by the unified entry (invoke directly with `python3`).
 > calling `python3 verify/verify_vo.py --v ... --vo ...` directly still works.
 >
 > Note ②: the extraction side of the full R4 three-source conjunction (bare
-> full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0) depends on
-> the `_abl1_4b_compile.py` ocamlc linker path (hardcoded opam paths) to produce its bare
-> and probe extraction products. The gate itself is resident as `verify/r4_conjunction.py`
-> with suite cases `t_r4_conjunction_selftest` and `t_r4_conjunction_live` in
-> tests/run_tests.sh: the bundled fixture scope (`verify/fixtures/r4_live_pass`) reads
-> VERDICT: PASS (exit 0), while the repo-scoped run over `verified/` reads PARTIAL
-> (exit 3) - the extraction products are absent repo-wide (the ocamlc linker dependency
-> above names the producer), and the five-pattern net holds 2 adjudication stations:
-> `verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`
-> (P5 implicit-binder shape; the RoundSupport station is the one GAP-[RWUPG3]-[8]
-> registers). `verify_vo.py` covers the four-pack segment (compiled-artifact side).
+> full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0) is produced
+> by the emission lane `verify/_r4_extract_emit.py` (a `verify/` face, outside `tools/`,
+> so the census counts do not move; landed 2026-12-24, wave RW-UPG6 V-1): it copies the
+> `verified/` sources into a throwaway world, compiles every module with the pinned Rocq
+> 9.3.0 coqc in dependency order, and emits per-module bare products (one Separate
+> Extraction command per module, every statement name) and probe products (one
+> Extraction command over the cross-module referenced subset) into
+> `verified/extraction-products/bare_products` and `probe_products`; the ocaml compile
+> leg reuses `tools/_abl1_4b_compile.py` with the pinned opam bin, run per leg because
+> Separate Extraction trims the stdlib closure per extraction event. The gate itself is
+> resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest`,
+> `t_r4_conjunction_live`, and `t_r4_conjunction_repo_pass` in tests/run_tests.sh: the
+> bundled fixture scope (`verify/fixtures/r4_live_pass`) reads VERDICT: PASS (exit 0),
+> and the repo-scoped run over `verified/` reads VERDICT: PASS (exit 0) - the two former
+> five-pattern stations `verified/cure/cure_invariants.v:91` and
+> `verified/protocol/RoundSupport.v:33` (P5 implicit-binder shape; the RoundSupport
+> station is the one GAP-[RWUPG3]-[8] registers) were adjudicated false_positive and
+> corrected on 2026-12-24 (see the ADJUDICATION artifact beside the products).
+> Coverage boundary: the products cover the 34 modules
+> that compile; `cure_invariants` carries a standing baseline compile red
+> (`cure_invariants.v:1001`, pre-existing at e039b294, outside every compile lane -
+> GAP-[RWUPG6]-[16]) and therefore no extraction product.
+> `verify_vo.py` covers the four-pack segment (compiled-artifact side).
 >
 > Note ③: `certify/` now holds three generic pieces: `freeze_manifest.py` (frozen),
 > `push_gate.py` (landed October 31, 2026 by the rqwash2 agent) and `frozen8.py` (the frozen-eight
@@ -252,6 +265,25 @@ bash tools/cpu_guard.sh [-Front 2] [-Mid 2] [-MaxWaitSec 900] [-Direct]
   premiss-carrying lemma consumption (assert-ification + dual-shore bridge); ④
   cross-line Require topology leak (statement-level multi-line awareness + driver
   idempotent resume).
+- **Semantic boundary of the wash** (added 2026-12-24; full section in
+  [`README.md`](../../README.md) "Semantic Boundary of the Wash", register entry in
+  [`README_EN.md`](../../README_EN.md) "Honest boundaries"): no Prop→Set semantic
+  equivalence is claimed - a generic conversion changes eliminability and
+  proof-irrelevance; the scope is conclusion-position predicate-carrier replacement
+  plus compile reachability (step ③ above, accepted only through
+  step ④). Machine-face mapping: `wash/wash_engine.py` (exact-string replace +
+  count assertion, idempotent replay, never guesses a target) carries the
+  narrow claim by construction; `verify/erasure_classifier.py` six clusters
+  carry the boundary conditions - cluster 2 (sorted-conclusion) is the
+  dissolved positive case, cluster 3 (neq-conclusion) is real debt outside
+  carrier replacement's reach, clusters 5 (premise-position) and 6
+  (inner-component) sit outside the conclusion-position guarantee, clusters
+  1 and 4 await human adjudication. Counterexamples: `QeqT` goals reject `Qeq`
+  rewriting (Set/Prop mutual exclusion); `Obj.magic` stations in
+  `verify/fixtures/r4_live_red/` are read as debt by the R4 gate. External
+  erasure-equivalence measurement (the benchmark artifact of the same work
+  wave) was not on disk at this sub-block's write time - cross-validation
+  pending, tracked as GAP-[RWUPG6]-[10].
 
 ## 8. Related Documents
 

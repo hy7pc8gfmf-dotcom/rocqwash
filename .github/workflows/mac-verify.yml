@@ -9,6 +9,9 @@ name: rocqwash mac-verify (advisory)
 # self-hosted face, whose roster already excludes the platform-sensitive
 # cases) and the platform-sensitive roster stays under flaky-watch
 # observation in ci.yml.
+# Uniform advisory semantics for all four advisory lanes (the three
+# ci.yml sites and this workflow) are consolidated in tests/README.md,
+# section "CI advisory lanes".
 
 on:
   push:

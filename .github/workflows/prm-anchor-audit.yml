@@ -1,0 +1,230 @@
+name: PRM anchor audit
+
+# V-3 (RW-UPG6-20261224): the PRM external-anchor controlled-audit mode
+# (--anchor-required, landed in tools/prm_score.py by the fbup wave) wired
+# as an independent workflow, same shape as rsi-anchors-gate.yml - the CI
+# suite face stays in ci.yml; this file owns the anchor audit only, so
+# network jitter on the anchor path can never touch the locally
+# reproducible suite (INPUT Direction). The tool is consumed read-only
+# through its existing CLI flags: zero edits to scoring logic, exit-code
+# table, or judge criteria; the default (flag absent) mode of the tool
+# stays zero-network everywhere else.
+#
+# Two legs, both on every run:
+#   1. RED canary: the audit command is re-run with an empty netrc, so the
+#      token read fails before any HTTP (genuinely zero-network) and the
+#      face must answer exactly rc=5 with the named ANCHOR-REQUIRED RED
+#      line and a payload that still carries the score. rc=0 there means
+#      the gate itself is broken, so the canary failing anything other
+#      than the expected red fails the job loudly.
+#   2. Online audit: the same command with a netrc built from the workflow
+#      token (chmod 600, file-only write, never echoed - the payload's
+#      token_source records the netrc path, never the token). Requires
+#      rc=0 with anchor.status=anchored and at least one consumable row:
+#      the pinned rows in .github/scripts/prm-anchor-audit-rows.json carry
+#      run ids of real completed runs of this repository (pinned 2026-12-24
+#      at e039b294ec871ea97d476fc34f297b5b9b76cca4; each row's judged label
+#      is derived from that run's own conclusion at pin time, recorded
+#      inside the fixture). A later conclusion flip lands as anchor
+#      disagreement data at rc=0 - the gate reds only on
+#      anchor-unavailable or zero consumable rows, never on disagreement.
+#
+# Blocking semantics: this gate is blocking (no continue-on-error
+# anywhere). Rationale: the K4 external-anchor law is already canon in
+# rsi-anchors-gate.yml - anchor drift or an audit gate that never touched
+# a real run is a redline stop, and agreement alone must not be the only
+# judge of the PRM score. The alternative (advisory) is allowed by the
+# item's acceptance line only as an explicit decision: it would require
+# continue-on-error: true on the audit leg plus a named-reason comment
+# right there - a silent downgrade is a redline of its own.
+#
+# Evidence: every run uploads a structured verdict artifact
+# (prm-anchor-audit-verdict/1) plus the raw canary and audit logs, so an
+# external reviewer can audit the forced-unavailable red and the anchored
+# consumption without re-running anything.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  anchor-audit:
+    name: PRM external-anchor controlled audit (--anchor-required)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        # the rows fixture, tools/prm_score.py and tools/_http_backoff.py
+        # are all in-tree files; the default shallow checkout carries
+        # everything the audit face reads
+
+      - name: RED canary (forced-unavailable anchor answers exactly rc=5)
+        id: canary
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          # pipefail keeps the exit code with the python face - the tee
+          # log rider must never own the rc (the piped-$? false-green
+          # precedent is a standing probe law)
+          set -o pipefail
+          canary_netrc="$(mktemp)"
+          : > "$canary_netrc"
+          trap 'rm -f "$canary_netrc"' EXIT
+          set +e
+          python3 -I -X utf8 tools/prm_score.py \
+            --rows .github/scripts/prm-anchor-audit-rows.json \
+            --anchor-required --anchor-source gh-actions \
+            --anchor-repo "$GITHUB_REPOSITORY" \
+            --netrc "$canary_netrc" \
+            --out prm-anchor-canary-payload.json 2>&1 | tee prm-anchor-canary.log
+          canary_rc=$?
+          set -e
+          echo "canary_rc=$canary_rc" >> "$GITHUB_OUTPUT"
+          if [ "$canary_rc" -ne 5 ]; then
+            echo "::error::PRM-ANCHOR-AUDIT-CANARY-BROKEN (forced-unavailable anchor answered rc=$canary_rc, expected exactly rc=5 - a forced red that does not red means the gate itself is broken)"
+            exit 1
+          fi
+          grep -q "ANCHOR-REQUIRED RED" prm-anchor-canary.log || {
+            echo "::error::PRM-ANCHOR-AUDIT-CANARY-UNNAMED (rc=5 reached without the named ANCHOR-REQUIRED RED stderr line)"
+            exit 1
+          }
+          python3 -I -X utf8 - <<'PY'
+          import json
+          with open("prm-anchor-canary-payload.json", encoding="utf-8") as h:
+              payload = json.load(h)
+          anchor = payload.get("anchor") or {}
+          api = anchor.get("api") or {}
+          if anchor.get("status") != "unavailable":
+              raise SystemExit("canary payload anchor.status is %r, expected unavailable" % anchor.get("status"))
+          if api.get("requests") != 0:
+              raise SystemExit("canary made %s API request(s), expected 0 - the offline RED must fail at the token read before any HTTP" % api.get("requests"))
+          if not payload.get("counts", {}).get("rows"):
+              raise SystemExit("canary payload carries no score counts - the payload must still ship as audit data")
+          print("canary payload checked: anchor status unavailable, api.requests=0, score counts still present")
+          PY
+          echo "PRM-ANCHOR-AUDIT-CANARY-RED-OK (forced-unavailable anchor answered rc=5 with the named reason and a zero-request payload)"
+
+      - name: Online audit (consume a real Actions run as the anchor)
+        id: audit
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+          PRM_ANCHOR_TOKEN: ${{ github.token }}
+        run: |
+          # pipefail keeps the exit code with the python face (same law as
+          # the canary leg)
+          set -o pipefail
+          audit_netrc="$(mktemp)"
+          chmod 600 "$audit_netrc"
+          trap 'rm -f "$audit_netrc"' EXIT
+          # the token rides into the netrc file only; it is never echoed
+          # and the payload records the netrc path, never the token
+          printf 'machine github.com\n  login x-access-token\n  password %s\n' "$PRM_ANCHOR_TOKEN" > "$audit_netrc"
+          set +e
+          python3 -I -X utf8 tools/prm_score.py \
+            --rows .github/scripts/prm-anchor-audit-rows.json \
+            --anchor-required --anchor-source gh-actions \
+            --anchor-repo "$GITHUB_REPOSITORY" \
+            --netrc "$audit_netrc" \
+            --out prm-anchor-audit-payload.json 2>&1 | tee prm-anchor-audit.log
+          audit_rc=$?
+          set -e
+          echo "audit_rc=$audit_rc" >> "$GITHUB_OUTPUT"
+          if [ "$audit_rc" -ne 0 ]; then
+            echo "::error::PRM-ANCHOR-AUDIT-RED (online anchor leg answered rc=$audit_rc - anchor-unavailable is never a pass; see the log above)"
+            exit 1
+          fi
+          python3 -I -X utf8 - <<'PY'
+          import json
+          with open("prm-anchor-audit-payload.json", encoding="utf-8") as h:
+              payload = json.load(h)
+          anchor = payload.get("anchor") or {}
+          counts = anchor.get("counts") or {}
+          if anchor.get("status") != "anchored" or not counts.get("anchored_rows"):
+              raise SystemExit("online leg landed anchor status %r with counts %s - expected anchored with at least one consumable row" % (anchor.get("status"), json.dumps(counts)))
+          print("online audit anchored: rows=%s agreement=%s" % (counts.get("anchored_rows"), counts.get("agreement")))
+          PY
+          echo "PRM-ANCHOR-AUDIT-ONLINE-GREEN (real run consumed as the anchor; payload and verdict artifact recorded)"
+
+      - name: Structured verdict (prm-anchor-audit-verdict/1 JSON)
+        if: always()
+        env:
+          CANARY_OUTCOME: ${{ steps.canary.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+          CANARY_RC: ${{ steps.canary.outputs.canary_rc }}
+          AUDIT_RC: ${{ steps.audit.outputs.audit_rc }}
+        run: |
+          python3 -I -X utf8 - <<'PY'
+          import json
+          import os
+          def anchor_facts(path):
+              try:
+                  with open(path, encoding="utf-8") as h:
+                      payload = json.load(h)
+              except (OSError, ValueError):
+                  return {}
+              anchor = payload.get("anchor") or {}
+              counts = anchor.get("counts") or {}
+              return {
+                  "anchor_status": anchor.get("status"),
+                  "anchored_rows": counts.get("anchored_rows"),
+                  "anchored_agreement": counts.get("agreement"),
+              }
+          canary = anchor_facts("prm-anchor-canary-payload.json")
+          audit = anchor_facts("prm-anchor-audit-payload.json")
+          green = (
+              os.environ["CANARY_OUTCOME"] == "success"
+              and os.environ["AUDIT_OUTCOME"] == "success"
+          )
+          doc = {
+              "schema": "prm-anchor-audit-verdict/1",
+              "gate": "prm-anchor-audit",
+              "verdict": "GREEN" if green else "RED",
+              "canary_rc": os.environ["CANARY_RC"],
+              "audit_rc": os.environ["AUDIT_RC"],
+              "canary_anchor_status": canary.get("anchor_status"),
+              "anchor_status": audit.get("anchor_status"),
+              "anchored_rows": audit.get("anchored_rows"),
+              "anchored_agreement": audit.get("anchored_agreement"),
+              "event": os.environ.get("GITHUB_EVENT_NAME", ""),
+              "ref": os.environ.get("GITHUB_REF", ""),
+              "sha": os.environ.get("GITHUB_SHA", ""),
+              "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+          }
+          with open("prm-anchor-audit-verdict.json", "w", encoding="utf-8") as h:
+              json.dump(doc, h, indent=2)
+              h.write("\n")
+          print(json.dumps(doc, indent=2))
+          PY
+
+      - name: Upload verdict artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prm-anchor-audit-verdict
+          path: |
+            prm-anchor-audit-verdict.json
+            prm-anchor-canary.log
+            prm-anchor-canary-payload.json
+            prm-anchor-audit.log
+            prm-anchor-audit-payload.json
+          if-no-files-found: warn
+
+      - name: Gate verdict
+        if: always()
+        run: |
+          if [ "${{ steps.canary.outcome }}" = "success" ] && [ "${{ steps.audit.outcome }}" = "success" ]; then
+            echo "PRM-ANCHOR-AUDIT-GREEN (canary reded at rc=5 as designed; online leg consumed a real run as the anchor; verdict artifact uploaded)"
+          else
+            echo "::error::PRM-ANCHOR-AUDIT-RED - an audit gate that cannot red or never touched a real run is a broken gate (blocking; advisory would need continue-on-error plus a named-reason comment, never silent); see the canary and audit logs above"
+            exit 1
+          fi

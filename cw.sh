@@ -255,6 +255,8 @@
 #                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
 #   rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/ (same resolve-root semantics as tests/t_rsi_anchors.py), the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data (an md5 mismatch or an absent face is reported, never guessed into green) -> tools/rsi_state.py
 #                 cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
+#   rsi-exec    RSI prescription execution face (rsi-exec/1, dry-run): pre-flights the push-canon prescription (T2-push-canon, the CANON section-1 P1-P8 push eight-step; repair-canon is the registered not-implemented interface) over the RSI-SetCI single tree - the eight-anchor md5 gate re-measured live first (a constitution-face drift is the typed E-ANCHOR-CONSTITUTION refusal; an EVOLUTION-face drift is a lawful-growth logged row, per the anchors.json amendments 2026-12-20b/2026-12-23), then the P1-P3 pre-flight legs in their controlled local forms (local head/origin reading, the byte-level born-clean token proxy, the sandbox exactly-N stage assertion with gpg signability) and P4-P8 marked would_execute with the exact fire-time command list; the face never fires (no fire mode exists; zero network by default, the NET-HEAL probe rides --probe-net behind ROCQWASH_MCP_ALLOW_NET); zero floats; red is data -> tools/rsi_exec.py
+#                 cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest
 #   help        this help (help <tool> = the tool's one-line usage hint)
 #
 # Routing contract:
@@ -527,6 +529,8 @@ Tools:
                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
   rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/, the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data -> tools/rsi_state.py
                 cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
+  rsi-exec    RSI prescription execution face (rsi-exec/1, dry-run): pre-flights the push-canon prescription (CANON section-1 P1-P8) - the eight-anchor md5 gate re-measured live first (constitution-face drift = typed E-ANCHOR-CONSTITUTION refusal; EVOLUTION-face drift = lawful-growth logged row), then the P1-P3 local pre-flight legs and P4-P8 would_execute with the fire-time command list; never fires; zero network by default; zero floats; red is data -> tools/rsi_exec.py
+                cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest
 
   help        this help (help <tool> = the tool's one-line usage hint)
 
@@ -648,6 +652,7 @@ hint_for() {  # $1=tool
     change-card-gen) echo "cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest   # CHANGE card generator and VERSIONS.json refresher (anchor-to-HEAD range plus roster/census deltas, one bilingual card with BREAKING markers; measured fields only, unmeasurable input exit 9; three frozen selftest vectors; zero network) -> tools/change_card_gen.py" ;;
     repo-sync-apply) echo "cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest   # repository alignment executor (check the net-gated offset+delta measurement, apply the elicitation-gated fast-forward pull with credential gate and rollback, verify the post-restart selftest+count_guard re-check; network faces gated ROCWASH_MCP_ALLOW_NET default deny) -> tools/repo_sync_apply.py" ;;
     rsi-state)   echo "cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest   # read-only RSI domain state face (rsi-state/1: eight-anchor md5 verdict over the RSI-SetCI single tree, ledger rows + last ts, registry E-id roster, prescription count, PRM RSI-domain rows; red is data; zero network) -> tools/rsi_state.py" ;;
+    rsi-exec)    echo "cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest   # RSI prescription execution face (rsi-exec/1 dry-run: eight-anchor md5 gate first, P1-P3 local pre-flight legs, P4-P8 would_execute with the fire-time command list, never fires; constitution anchor drift = E-ANCHOR-CONSTITUTION refusal, EVOLUTION drift = lawful-growth row; zero network by default) -> tools/rsi_exec.py" ;;
     *) return 1 ;;
   esac
 }
@@ -792,6 +797,7 @@ case "${1:-}" in
   change-card-gen) shift; run_tool change-card-gen "tools/change_card_gen.py" "$@" ;;
   repo-sync-apply) shift; run_tool repo-sync-apply "tools/repo_sync_apply.py" "$@" ;;
   rsi-state)   shift; run_tool rsi-state "tools/rsi_state.py" "$@" ;;
+  rsi-exec)    shift; run_tool rsi-exec "tools/rsi_exec.py" "$@" ;;
   help|-h|--help)
     if [ "$#" -ge 2 ]; then
       if hint_for "$2"; then

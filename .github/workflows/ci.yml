@@ -371,6 +371,15 @@ jobs:
     name: Platform-sensitive roster watch (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    # Advisory semantics (uniform block; consolidated in tests/README.md,
+    # section "CI advisory lanes"): TRIGGER - a platform-sensitive case
+    # regresses on one hosted image (these cases are excluded from the
+    # blocking roster, see the header provenance). RED-LINE - the red is
+    # recorded watch data, never a merge gate; the job-level
+    # continue-on-error below keeps the lane non-blocking, and the
+    # blocking signal stays with the selftest job. MEANING - green
+    # candidates regressions and known-red steady states are both read
+    # against the roster provenance above.
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -423,6 +432,13 @@ jobs:
       # never silently hidden.  Green rounds here are the watch evidence
       # the guard's --restore consumes; the exit contract of this step is
       # advisory (continue-on-error) by design.
+      # Advisory semantics (uniform block; consolidated in tests/README.md,
+      # section "CI advisory lanes"): TRIGGER - a quarantined case listed
+      # in tests/advisory_roster.txt runs in this observation lane.
+      # RED-LINE - step-level continue-on-error keeps it non-blocking; a
+      # red here means the quarantine is still justified (data for the
+      # guard, never a merge gate), a green round is the evidence
+      # --restore needs.
       - name: Observe advisory roster (flaky quarantine)
         id: advisory
         if: always()
@@ -443,6 +459,12 @@ jobs:
       # the roster provenance above. Red here is the expected steady state
       # and is recorded, not judged; a PASS is noteworthy (two-green
       # evidence for roster removal).
+      # Advisory semantics (uniform block; consolidated in tests/README.md,
+      # section "CI advisory lanes"): TRIGGER - a rostered known-red case
+      # runs on its documented platform face. RED-LINE - step-level
+      # continue-on-error keeps it non-blocking; red is recorded data,
+      # never a merge gate, and a PASS is the two-green evidence the
+      # roster-removal rule consumes.
       - name: Observe known-red face
         id: knownred
         if: matrix.known_red != ''

@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（105 例）` and
->   `预期 105 过`: both read 105 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（107 例）` and
+>   `预期 107 过`: both read 107 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +35,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 105 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 106 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (105 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (107 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -324,6 +324,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 105 passing / 
 | 101 | `t_exp_list_antiloop` | `tests/test_exp_list_antiloop.py` (the anti-attractor guard regression wired by the RW-UPG4-20261223 wave RT-01 increment, covering the 20261210 client-loop incident) | consecutive zero-hit `exp_list` lookups escalate from structured guidance to a session-local lock; any other tool invocation resets the run; `exp_append`'s `dedup_tag` folds the pre-append dedup lookup into one atomic call (a hit appends nothing); the in-repo `docs/exp-ledger.jsonl` is never touched (fixture rows land under the temporary `ROCQWASH_HOME`); zero network |
 | 102 | `t_exp_list_batch_filter` | `tests/test_exp_list_batch_filter.py` (the u17 batch-filter contract, wired by the RW-UPG4-20261223 wave RT-01 increment with the six-parameter schema re-pin) | the optional `batch` filter exact-matches the index row batch field and a row without the batch key never matches; the filter composes with `tag`/`type`; zero match is a legal outcome with `dedup_final` true; the no-parameter wire face stays byte-stable (pinned payload); `test_06` pins the six-parameter closed schema (`tag`,`type`,`batch`,`store`,`id`,`actor`) with `batch` typed string, not required, named in the description, and the bogus argument still answering -32602; fixture index under a temporary `ROCQWASH_HOME`, zero network, zero repository writes |
 | 103 | `t_repair_pin` | `tests/test_repair_pin.py` (the provenance v2 pin repair executor's suite hookup shell wired by the RW-UPG4-20261223 wave RT-01 increment, `tools/pin_repair.py`, the R15 class) | re-signs a drifted provenance pin only after the sync tool's zero-write plan verdicts IN-SYNC; the apply-path seed carries verbatim standing seed entries (IN-SYNC by construction) plus fixture sources in the provenance v2 form; the exit-3 path rides a synthetic single entry the standing md table cannot cover; zero network, temp-only writes |
+| 104 | `t_r4_conjunction_repo_pass` | `verify/r4_conjunction.py --scope verified --bare-dir verified/extraction-products/bare_products --probe-dir verified/extraction-products/probe_products` (the repo-scoped three-source conjunction wired as a resident gate case by the RW-UPG6-20261224 wave V-1 increment; the extraction products were emitted by `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc - a `verify/` face, so the census and MCP roster counts are unchanged) | exit 0 with `VERDICT: PASS`: bare products measured clean (68 files, magic 0 on both faces), probe products measured clean (40 files, magic 0 on both faces), and the five-pattern net over `verified/` reads zero stations across 35 `.v` files - the two former stations (`verified/cure/cure_invariants.v:91`, `verified/protocol/RoundSupport.v:33`) were adjudicated false_positive (P5 implicit-binder shape, `: Type` inside an implicit-binder annotation, conclusion sorts `bool`/`nat`) and corrected, with the artifact and the coverage boundary at `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md` (the products cover the 34 modules that compile; `cure_invariants` carries a standing baseline compile red and no extraction product); stdout captured in a shell variable and `--out-dir` pointed at a temporary directory only (the suite's zero-write contract holds); zero compile, zero network |
 
 > **Independent-battery mount note (December 13, 2026, review recommendation #1):** the engine battery
 > (`engine/selftest/battery.py` + the frozen fixtures under `engine/selftest/fixtures/`) is an
@@ -331,7 +332,7 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 105 passing / 
 > faces (`engine/rwf_run.py` / `engine/rwf_spec.py`), not a `tools/` module, so count_guard's
 > R1 tools-universe and doc_lint's tool-table check are unchanged by this mount, and the battery's
 > vector count (9, battery 1.1.0, ledged in `engine/VERSIONING.md`) is a battery-internal face -
-> it must not be conflated with the 105-case CASES roster count above.  Battery changes append a
+> it must not be conflated with the 107-case CASES roster count above.  Battery changes append a
 > row to `engine/VERSIONING.md` per the battery's own contract.
 - ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L136]
 
@@ -358,3 +359,49 @@ ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 105 passing / 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
 | 101 | `t_route_score_diff_bridge_selftest` | `verified/route_score/diff_bridge.py --selftest` (the KEEP7 route_score differential bridge wired as a resident gate case by the RW-UPG5-20261223 wave N-6 increment; the bridge lands on the verified/ face as a `.py`, so the census and MCP roster counts are unchanged) | rc 0 with the `ROUTE-SCORE-DIFF-BRIDGE-SELFTEST PASS` marker and 35 frozen vectors green across the three required classes in named form: agreement (golden positive control 35/35 plus the GRID27 transcription pin against the `prm_route.GRID27` frozen tuple, the distribution pin against `GRID27_DIST`, and the severity-ladder pin against `SCRUTINY_RANK`), disagreement (a corrupted capture line is bitten as exactly one `face_divergent` RED row - red is data, never downgraded), implementation-absent (a missing capture file yields the honest single-line JSON verdict with reason `coq_file_absent` on every row, never a guessed green); constraints bridged are the route envelope (the `route_of` decision path never reads the caller-carried `REF_FIELDS`, single form and batch restamp alike, against the kernel anchors `arb_anchor_env_route` / `arb_anchor_env_governing` of `verified/route/route_arb_theorems.v` section 7) and highest_scrutiny (the batch severity ceiling fold against `arb_anchor_governing` / `arb_anchor_empty` and the `route_decide4` SEAT-FAILED floor of `verified/route_score/route_score_seat_failed.v`); zero float, zero wall clock, zero network, zero compile, temp-only writes (the kernel capture itself is the coq-verify Proof 2b/Proof 4 CI leg) |
+
+## RW-UPG6-20261224 wave V-2 addendum (case 106)
+
+> Numbering continues from the suite current state (run_tests.sh CASES carried 105 tokens; this wave's
+> V-2 item adds the standalone case and this row in the same landing).  The V-2 item itself (the
+> SETCI-RSI prescription execution face, tools/rsi_exec.py, with the four-place `cw.sh` route
+> `rsi-exec`) lands with this case; the count-guard faces it moved (README.md selftest-universe line,
+> CAPABILITY-INDEX tree row, README-cw.md routes/targets, the census merge) were re-measured from
+> count_guard live readings in the same landing per the census sync law.
+
+| # | Case | Under test | Criteria |
+|---|------|------|------|
+| 106 | `t_rsi_exec` | `tests/t_rsi_exec.py` (the SETCI-RSI prescription execution face wired as a resident gate case by the RW-UPG6-20261224 wave V-2 increment; the face `tools/rsi_exec.py` pre-flights the push-canon prescription - T2-push-canon, the CANON section-1 P1-P8 push eight-step; repair-canon is the registered not-implemented interface - and never fires: no fire mode exists) | stanza 1 rc 0 with the `RSI-EXEC-SELFTEST PASS` marker and 8 frozen vectors green: the green full chain (P0-P3 executed legs green, P4-P8 would_execute, born-clean not-applicable on a non-.v manifest), the constitution-face md5 drift refusing rc 1 with the typed `E-ANCHOR-CONSTITUTION` code naming `CHARTER.md`, the evolution-face md5 drift staying rc 0 PASS with the `prescriptions.md` drift logged as a lawful-growth row (never a stop - the anchors.json 2026-12-20b/2026-12-23 amendments), the dead-window liveness probe mock refusing rc 1 with `E-NET-DEAD-WINDOW` (injected seam, zero network), the exactly-N stage assertion biting a named directory that recursively over-stages (`E-STAGE-MISMATCH`), evidence-on-red plus determinism (the rsi-exec/1 receipt lands on a refusal too, two green runs byte-identical, zero float tokens), the repair-canon interface refusing rc 2 with `E-PRESCRIPTION-UNKNOWN`, and the born-clean precheck biting a named .v carrying `Obj.magic` (`E-BORN-CLEAN-FAIL`); stanza 2 the live PASS shape over the real tree: the frozen acceptance invocation (`--mode dry-run --prescription push-canon`) answers rc 0 with `verdict PASS`, the eight-anchor gate 8/8 green (`RSI-SetCI/system-core/anchors.json`, the same resolve-root join as `t_rsi_anchors`), and the full P1-P8 + NET-HEAL step roster present - the standing proof the SETCI-RSI prescriptions are callable; stanza 3 the live refusal shape: a manifest naming an absent file exits exactly 1 naming `E-STAGE-MISMATCH` with the receipt still emitted; zero network by default, spawned children ride `-I -B` with `PYTHONDONTWRITEBYTECODE=1`, writes only to caller-named temp paths outside the repository |
+
+## CI advisory lanes (uniform non-blocking semantics)
+
+> The repository carries four advisory CI lanes. Each rides a
+> `continue-on-error` flag and each follows the same three-field contract:
+> **TRIGGER** (when the lane can go red), **RED-LINE** (what a red means and
+> why it does not block), and **MEANING** (what the recorded result is
+> consumed for). The same three fields are stated as comment blocks at each
+> workflow site below; this section is the consolidated, findable form. A
+> red on any advisory lane is recorded data, never a merge gate; the
+> blocking signal is carried exclusively by the blocking jobs
+> (ci.yml selftest matrix).
+
+| Lane | Site | TRIGGER (red when...) | RED-LINE (why non-blocking) | MEANING (what the result is consumed for) |
+|---|---|---|---|---|
+| Platform-sensitive roster watch (job level) | ci.yml, `flaky-watch` job | a platform-sensitive case (excluded from the blocking roster) regresses on one hosted image | job-level `continue-on-error` keeps the lane green-by-contract; the blocking signal stays with the selftest job | green-candidate regressions and known-red steady states are read against the roster provenance in the ci.yml header; a case leaves the roster only with two-green evidence |
+| Advisory roster observation (flaky quarantine) | ci.yml, step "Observe advisory roster" | a quarantined case listed in `tests/advisory_roster.txt` runs in this lane and its per-run result lands | step-level `continue-on-error`; a quarantined case is observed here, never silently hidden from the blocking suite (the suite drops it as ADVISORY-OUT) | green rounds are the watch evidence `tools/flaky_guard.py --restore` consumes; a red means the quarantine is still justified |
+| Known-red observation | ci.yml, step "Observe known-red face" | a rostered known-red case runs on its documented platform face | step-level `continue-on-error`; red is the expected steady state for documented platform faces | recorded as data; a PASS is the noteworthy event and is the two-green evidence the roster-removal rule consumes |
+| macOS hosted suite | mac-verify.yml, job "Self-test suite (macOS advisory)" | the full suite reds on the macos-15 hosted image (a platform facet, or a queue-starve cancel at the lane timeout, per the N-2 comment at that site) | job-level `continue-on-error` plus the separate-workflow routing (20261116): a slow or red mac queue can never delay or block the main pipeline | suite signal stays with ci.yml; a persistent mac-side red is diagnosed from the job log and annotations, then either fixed as a portability defect or registered here as a known platform difference with its case name |
+
+Diagnosis provenance for the macOS lane (wave RW-UPG6-20261224, 2026-12-24):
+the persistent FULL-suite red at head e039b29 was case `t_rwf_battery` -
+vector v14 (root: the `engine/plugins/task_ledger.py` selftest compared the
+default ledger path by raw string equality; on macOS the `/var` ->
+`/private/var` symlink makes Darwin `getcwd` return the physical spelling,
+so two spellings of one directory false-red) plus b12 (downstream: the
+five-plugin smoke battery reds when any face's selftest returns non-zero).
+Fixed in the same wave by comparing both sides through `os.path.realpath`
+(the criterion "default ledger is `<cwd>`/docs/task-ledger.jsonl" is
+unchanged; only the symlink spelling is forgiven). Before that fix, mac-side
+reds of this face were this defect, not new platform regressions; after it
+lands, the next full mac run is expected green, and a fresh red on that lane
+is a new finding to diagnose the same way (annotation and job log first).
