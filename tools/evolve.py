@@ -204,6 +204,15 @@ DEFAULT_GATE_WHITELIST = "docs/norm-lint-cjk-whitelist-20261113.txt"
 DEFAULT_TOP = 5
 EVIDENCE_CAP = 10          # evidence clamp entering the score formula
 NORM_TIMEOUT = 180         # norm_lint child cap (seconds)
+# CI-DUR-02 (2026-12-25, run 51777382779 red): the selftest cli leg used to
+# borrow NORM_TIMEOUT (180s) - but the leg runs the WHOLE harvest -> derive
+# -> draft pipeline as a child (`python -B evolve.py --draft-out`), not a
+# norm-lint child, and under the suite's parallel roster the box is
+# genuinely loaded (t_tool_selftests runs beside five other cases), so the
+# borrowed cap starved: "selftest cli timed out after 180s (killed)".  The
+# cap exists to bound a hang, not to enforce a quiet-box wall clock; sized
+# above the loaded-box reality (the ratchet's own probe budget is 600s).
+SELFTEST_CLI_TIMEOUT = 600  # selftest cli leg cap (whole-pipeline child)
 SENTINEL_TIMEOUT = 600     # sentinel once-round cap (network retries included)
 SUITE_TIMEOUT = 900        # run_tests.sh cap (measured run ~150s)
 AUDIT_TIMEOUT = 180        # registry_audit child cap (tmp clone included)
@@ -2143,7 +2152,7 @@ def selftest():
         # ---- [10] CLI usage contract ----
         def cli(*a):
             r, o, e = run_child([sys.executable, "-B", tool] + list(a),
-                                "selftest cli", NORM_TIMEOUT)
+                                "selftest cli", SELFTEST_CLI_TIMEOUT)
             return r, o, e
         r, _o, _e = cli("--bogus")
         _expect(r == 2, "vector10 bogus flag rc=2 (got %d)" % r, fails)
