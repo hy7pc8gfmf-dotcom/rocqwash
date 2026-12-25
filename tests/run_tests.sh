@@ -258,7 +258,8 @@ t_dual_scan \
  t_exp_list_batch_filter \
  t_repair_pin \
  t_rubric_c4_selftest \
- t_route_score_diff_bridge_selftest"
+ t_route_score_diff_bridge_selftest \
+ t_native_cwscan_parity"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1554,6 +1555,32 @@ t_route_score_diff_bridge_selftest() {
   # writes (the bridge imports the tool and reads the capture file by
   # explicit path; the kernel capture itself is the coq-verify CI leg).
   "$PY" -I -B "$REPO/verified/route_score/diff_bridge.py" --selftest
+}
+
+t_native_cwscan_parity() {
+  # 20261225 S-1 addendum (the C/C++ rewrite maturity assessment's
+  # highest-ROI item): the shared C masking kernel (scan/native/cwscan.c,
+  # built by scan/native/build_native.py, dispatched by
+  # scan/native_bridge.py) joins the gate as a resident parity case.
+  # The kernel replicates the two standing Python reference state
+  # machines 1:1 (mss = scan/mac_stmt_scan.py strip_comments_strings,
+  # tolerant; msn = names/mac_stmt_names.py strip_comments_strings,
+  # fail-loud at EOF with a byte-identical SystemExit message).  The
+  # frozen 26-vector adversarial group (nested/tricky comment shapes,
+  # string escape classes including the msn double-backslash
+  # does-not-close face, unterminated inputs on both flavors, CRLF,
+  # UTF-8 mask regions) is byte-compared engine-vs-engine on both
+  # flavors, then the whole readable repo .v corpus runs both engines
+  # (any divergence is red is data, never downgraded), then the
+  # four-mode dispatch matrix (off/auto/shadow/required) with typed
+  # refusals (NATIVE-REQUIRED on a dead lib pointer via a hermetic
+  # subprocess, SHADOW-DIVERGENCE on an injected corrupted native).
+  # Tier gate: the lib is built into a temp dir when a compiler exists
+  # (the zero-repository-write contract; $ROCWASH_CWSCAN_OUT /
+  # --out); no compiler and no lib -> exit 111 = SKIP with the loud
+  # reason.  The ABI pin 20261225 is probed at every load (stale-lib
+  # detection).  Zero network, zero .v compile, temp-only writes.
+  "$PY" -I -B "$REPO/tests/t_native_cwscan_parity.py"
 }
 
 t_net_diag_selftest() {

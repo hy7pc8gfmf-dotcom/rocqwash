@@ -263,3 +263,6 @@ engine/receipts/
 # are tree state, committed per the decision.json C1 whitelist. A blanket
 # cutover ignore line here was removed by the commit-and-push seat
 # 2026-12-12 (conflict with the C1 whitelist resolved in favor of C1).
+
+# native masking kernel build artifacts (scan/native/_build; the suite builds into temp dirs, dev builds land here)
+scan/native/_build/
