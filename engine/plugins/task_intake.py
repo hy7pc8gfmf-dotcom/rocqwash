@@ -198,8 +198,19 @@ ENV_INDEX = "ROCWASH_TASK_INTAKE_INDEX"
 
 CARD_REQUIRED = ("task_id", "goal")
 CARD_OPTIONAL = ("symptoms", "keywords", "text", "artifact_types",
-                 "read_paths", "budget", "ts_kind", "channel_hints")
+                 "read_paths", "budget", "ts_kind", "channel_hints",
+                 "heavy_class", "recipe")
 CARD_KEYS = CARD_REQUIRED + CARD_OPTIONAL
+
+# Heavy-piece managed classes (the wave RW-UPG8-20261225 mount B item
+# B-1 vocabulary, INPUT 3.3 lines 301-311).  A task order in one of
+# these classes - or carrying an explicit N4 stage tag in its matching
+# material - must bring a design recipe or the intake refuses the order
+# mechanically (no recipe, no forge).
+HEAVY_CLASS_TOKENS = ("leafify-split", "recast-leaf", "n4-forge")
+RECIPE_FIELDS = ("statement", "lemma_chain", "key_tactics")
+RECIPE_GAP_ID = "E-RECIPE-MISSING"
+N4_TAG_RE = re.compile(r"\bn4\b")
 
 FAMILY_LETTERS = ("A", "B", "C")
 FAMILY_LABELS = {
@@ -239,7 +250,16 @@ DECLARATION_TEMPLATE = (
     "skillsLoaded (actual load result per skill, misses loud), cardsRead "
     "(card paths + read dates, misses loud), standards (skill criteria "
     "adopted + card paths + dates). A missing or fabricated declaration "
-    "rejects the task order mechanically.")
+    "rejects the task order mechanically. Machine-checkable form (the "
+    "zeroth_decl_check validator, mount B B-2): under "
+    "skillsLoaded, one line per skill '- <name>: loaded' / "
+    "'- <name>: absent', each loaded line optionally carrying "
+    "skill_md5=<32 lowercase hex> measured from "
+    "<skills_dir>/<name>/SKILL.md; an explicit skill_md5 that "
+    "mismatches the disk is the hard E-SKILL-MD5-MISMATCH refusal and a "
+    "loaded skill absent from disk is the hard E-SKILL-PHANTOM refusal; "
+    "the legacy format without skill_md5 is a format-incomplete warning, "
+    "not a hard refusal.")
 
 CHANNEL_BASIS = (
     "workflow-mode.jsonl WFM-R3-01: the default channel is the workflow "
@@ -628,6 +648,90 @@ def _validate_card(card):
         raise IntakeUsageError(
             "task_card.ts_kind must match ^[a-z0-9][a-z0-9._-]*$, got %r"
             % (ts_kind,))
+    heavy_class = card.get("heavy_class")
+    if heavy_class is not None and heavy_class not in HEAVY_CLASS_TOKENS:
+        raise IntakeUsageError(
+            "task_card.heavy_class must be one of %s when present, got %r"
+            % (str(HEAVY_CLASS_TOKENS), heavy_class))
+    recipe = card.get("recipe")
+    if recipe is not None and not isinstance(recipe, dict):
+        raise IntakeUsageError(
+            "task_card.recipe must be a JSON object when present, got %s"
+            % type(recipe).__name__)
+
+
+def _is_heavy_task(task_card):
+    """True when the order names a managed heavy class or an explicit
+    N4 stage tag rides the matching material (the two trigger forms of
+    the mount-B B-1 recipe gate; INPUT 3.3 lines 301-311)."""
+    if task_card.get("heavy_class") in HEAVY_CLASS_TOKENS:
+        return True
+    return N4_TAG_RE.search(task_text(task_card)) is not None
+
+
+def _nonempty_recipe_list(value):
+    if isinstance(value, str):
+        return value != ""
+    if isinstance(value, list):
+        return bool(value) and all(isinstance(v, str) and v != ""
+                                   for v in value)
+    return False
+
+
+def check_design_recipe(task_card, block):
+    """The mount-B B-1 recipe gate (pure; INPUT 3.3 lines 301-311).
+
+    Heavy orders (heavy_class in the managed tokens, or an explicit N4
+    stage tag) must carry a non-empty recipe object with three non-empty
+    fields - statement, lemma_chain (string or a >=1-element string
+    list), key_tactics (string or list) - plus the optional
+    numeric_check (a Fraction machine-check path or the literal
+    "not-applicable" note).  Returns a list of red rows in the block
+    gaps shape {gap_id, kind, reason}; empty for every non-heavy task
+    (backward compatible: legacy vectors never carry heavy_class).
+    Missing/incomplete -> the E-RECIPE-MISSING red; the caller refuses
+    the order and dispatches no executable forge package.
+    """
+    if not _is_heavy_task(task_card):
+        return []
+    recipe = task_card.get("recipe")
+    if not isinstance(recipe, dict) or not recipe:
+        return [{
+            "gap_id": RECIPE_GAP_ID,
+            "kind": "design-recipe-missing",
+            "reason": "heavy task order (heavy_class=%r, N4-tagged=%s) "
+                      "carries no recipe object; no recipe, no forge "
+                      "(the N2 design-first law): required fields %s"
+                      % (task_card.get("heavy_class"),
+                         str(_is_heavy_task(task_card)).lower(),
+                         ", ".join(RECIPE_FIELDS)),
+        }]
+    missing = []
+    for field in RECIPE_FIELDS:
+        value = recipe.get(field)
+        if field == "statement":
+            ok = isinstance(value, str) and value != ""
+        else:
+            ok = _nonempty_recipe_list(value)
+        if not ok:
+            missing.append(field)
+    numeric = recipe.get("numeric_check")
+    numeric_bad = (numeric is not None
+                   and not (isinstance(numeric, str) and numeric != ""))
+    if missing or numeric_bad:
+        detail = ("heavy task order recipe is incomplete; missing or "
+                  "empty required field(s): %s"
+                  % (", ".join(missing) if missing else "(none)"))
+        if numeric_bad:
+            detail += ("; numeric_check must be a non-empty string (a "
+                       "Fraction machine-check path or the literal "
+                       "'not-applicable')")
+        return [{
+            "gap_id": RECIPE_GAP_ID,
+            "kind": "design-recipe-missing",
+            "reason": detail,
+        }]
+    return []
 
 
 def intake(task_card, index_path=None, ledger_path=None, top_n=6,
@@ -691,6 +795,20 @@ def intake(task_card, index_path=None, ledger_path=None, top_n=6,
         "kind": "family-mapping-provenance",
         "reason": FAMILY_PROVENANCE_NOTE,
     })
+    # mount B B-1 (wave RW-UPG8-20261225): the mechanical recipe gate.
+    # A heavy order without its design recipe refuses the order here,
+    # BEFORE the ledger row lands (a refusal cannot poison the route
+    # record - the same ordering the empty-index fault fixed at
+    # fullrepair-20261213) and before any executable forge package is
+    # dispatched.  Non-heavy tasks skip the gate entirely (the reds
+    # list is empty and nothing else in the intake path changes).
+    recipe_reds = check_design_recipe(task_card, block)
+    if recipe_reds:
+        block["gaps"].extend(recipe_reds)
+        block["status"] = "REFUSED"
+        raise IntakeUsageError(
+            "%s: %s (status REFUSED; no ledger row written, no forge "
+            "package dispatched)" % (RECIPE_GAP_ID, recipe_reds[0]["reason"]))
     channel = build_channel(task_card, text)
 
     route = channel["mode"] + (SKIP_ROUTE_SUFFIX if gap is not None else "")
@@ -1310,6 +1428,84 @@ def run_selftest():
             "v15", "dual protocol doors (run + HOOK)", ok15,
             "both getattr doors callable (runner HOOK shape)",
             [str(doors)]))
+
+        # v16 the mount-B B-1 recipe gate: a heavy order (heavy_class
+        # leafify-split) with no recipe refuses with E-RECIPE-MISSING
+        # BEFORE any ledger row lands (the refusal cannot poison the
+        # route record); a recipe-complete heavy order passes end to
+        # end; the legacy non-heavy card is untouched (zero reds).
+        heavy_card = dict(card)
+        heavy_card["task_id"] = "intake-heavy-1"
+        heavy_card["heavy_class"] = "leafify-split"
+        ledger16a = os.path.join(tmp, "ledger16a.jsonl")
+        try:
+            intake(heavy_card, index_path=fixture_path,
+                   ledger_path=ledger16a)
+            fault16, msg16 = False, "no fault raised"
+        except IntakeUsageError as exc:
+            fault16 = ("E-RECIPE-MISSING" in str(exc)
+                       and "no recipe" in str(exc))
+            msg16 = str(exc)
+        rows16a = task_ledger.read_ledger(ledger16a) \
+            if os.path.exists(ledger16a) else []
+        reds16 = check_design_recipe(heavy_card, {})
+        ok16 = (fault16 and not rows16a and len(reds16) == 1
+                and reds16[0]["gap_id"] == RECIPE_GAP_ID)
+        results.append(_report(
+            "v16", "heavy order without recipe refused (E-RECIPE-MISSING, "
+            "no ledger row)", ok16,
+            "usage fault naming E-RECIPE-MISSING; 0 ledger rows; 1 red row",
+            [str(fault16), msg16[:120], str(len(rows16a)),
+             str(len(reds16))]))
+
+        # v17 a recipe-complete heavy order passes; an incomplete recipe
+        # (empty key_tactics) still refuses naming the field.
+        heavy_ok = dict(heavy_card)
+        heavy_ok["recipe"] = {
+            "statement": "forall x, P x -> Q x",
+            "lemma_chain": ["P_iff_R", "R_to_Q"],
+            "key_tactics": ["intro", "rewrite P_iff_R", "apply R_to_Q"],
+            "numeric_check": "not-applicable",
+        }
+        r17 = intake(heavy_ok, index_path=fixture_path,
+                     ledger_path=os.path.join(tmp, "ledger17.jsonl"))
+        heavy_partial = dict(heavy_card)
+        heavy_partial["task_id"] = "intake-heavy-2"
+        heavy_partial["recipe"] = {"statement": "S",
+                                   "lemma_chain": ["L"],
+                                   "key_tactics": ""}
+        reds17 = check_design_recipe(heavy_partial, {})
+        ok17 = (r17["zeroth_step_block"]["status"] == "GREEN"
+                and len(reds17) == 1
+                and "key_tactics" in reds17[0]["reason"])
+        results.append(_report(
+            "v17", "recipe-complete heavy order passes; empty key_tactics "
+            "red names the field", ok17,
+            "GREEN block; 1 E-RECIPE-MISSING red naming key_tactics",
+            [r17["zeroth_step_block"]["status"],
+             reds17[0]["reason"][:120]]))
+
+        # v18 the N4 stage-tag trigger form and the non-heavy zero-change
+        # form: an N4-tagged goal without heavy_class is heavy; the
+        # legacy card (no heavy_class, no N4 tag, no recipe) still
+        # passes intake untouched.
+        n4_card = dict(card)
+        n4_card["task_id"] = "intake-n4-1"
+        n4_card["goal"] = "forge leaf at stage N4 without a recipe"
+        reds18a = check_design_recipe(n4_card, {})
+        legacy_reds = check_design_recipe(card, {})
+        r18 = intake(card, index_path=fixture_path,
+                     ledger_path=os.path.join(tmp, "ledger18.jsonl"))
+        ok18 = (len(reds18a) == 1
+                and reds18a[0]["gap_id"] == RECIPE_GAP_ID
+                and legacy_reds == []
+                and r18["zeroth_step_block"]["status"] == "GREEN")
+        results.append(_report(
+            "v18", "N4 stage-tag triggers the gate; non-heavy legacy card "
+            "unchanged", ok18,
+            "1 red for the N4 tag; 0 reds and GREEN for the legacy card",
+            [str(len(reds18a)), r18["zeroth_step_block"]["status"],
+             str(legacy_reds)]))
         sys.modules.pop("task_intake_dualprobe", None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

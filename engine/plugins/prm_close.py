@@ -79,9 +79,11 @@ Exit-codes.  0 chain green (adjudicated, including honest skips); 1 red
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -107,6 +109,37 @@ PRM_FACE_NAMES = ("prm_pack", "prm_route", "prm_score", "prm_ledger")
 JOURNAL_KEYS = ("step_id", "content_sha256", "result_ref", "verdict")
 JOURNAL_VERDICTS = ("pass", "red")
 DEFAULT_TIMEOUT_S = 120
+
+# mount B (wave RW-UPG8-20261225): the independent heavy gate (item B-3,
+# the D-6 fix) and the route-provenance sidecar (item B-4, the D-8
+# avoidance).  Both are opt-in through their context keys: a close that
+# declares none of them takes the legacy path byte-identically.
+ARTIFACT_KINDS = ("theorem-proof", "leafify-forge")
+HEAVY_GATE_ACTIONS = {"theorem-proof": "proof-grade",
+                      "leafify-forge": "split-audit"}
+HEAVY_BOUNDARIES = ("main", "set")
+HEAVY_GATE_REL = os.path.join("verify", "heavy_gate", "cli.py")
+ROUTE_PROV_SCHEMA = "prm-route-prov/1"
+ROUTE_PROV_ENV = "ROCWASH_ROUTE_PROV_LEDGER"
+ROUTE_PROV_DEFAULT_NAME = "prm-route-provenance.jsonl"
+ROUTE_PROV_KEYS = ("observation_sha256", "route_decision", "route_branch",
+                   "canon_md5_pins", "model_md5", "actual_gate_class",
+                   "maintainer_override_reason")
+# the score weight this plugin applies to the routed decision is the
+# constant zero (the sidecar row self-evidences it on every line; the
+# scoring face prm_score.py is never fed from here)
+SCORE_WEIGHT_APPLIED = 0.0
+# the Coq joint_route decision vocabulary folded to gate-class form
+# (verified/heavy_route heavy_joint route_dec_v2 tokens: R_Leafify ->
+# leafify-split, R_ExtractFilterA -> extract-filter-a, ...); the fold
+# also accepts the CamelCase decision tokens the route tickets carry
+ALLOWED_GATE_CLASSES = frozenset((
+    "leafify-split", "extract-filter-a", "print-block-prune",
+    "algorithm-switch", "no-cutpoint-no-split", "dualface-local",
+    "let-share-bridge", "detour-layer", "resplit-load", "pace-cap3",
+    "owner-recipe", "normal-compile", "green-freeze", "agent-recast",
+    "refuse-usage",
+))
 
 FEEDBACK_KEYS = ("call_point", "rubric_ver", "kind", "what", "evidence",
                  "suggestion", "seat", "actor", "batch")
@@ -411,6 +444,58 @@ def validate_context(context, reds):
             _one(reds, "PC-E-VERDICT-VOCAB", "verdict",
                  "verdict must be one of %s, got %r"
                  % (str(VERDICT_VOCAB), verdict))
+    # mount B B-3/B-4 keys (wave RW-UPG8-20261225): strict on every key
+    # this plugin consumes, absent means the legacy path.
+    pgr = context.get("proof_grade_required")
+    if pgr is not None and not isinstance(pgr, bool):
+        _one(reds, "PC-C7-HEAVY-SHAPE", "proof_grade_required",
+             "proof_grade_required must be a boolean when present, got %s"
+             % type(pgr).__name__)
+    artifact_kind = context.get("artifact_kind")
+    if artifact_kind is not None and artifact_kind not in ARTIFACT_KINDS:
+        _one(reds, "PC-E-HEAVY-KIND-VOCAB", "artifact_kind",
+             "artifact_kind must be one of %s when present, got %r"
+             % (str(ARTIFACT_KINDS), artifact_kind))
+    heavy_target = context.get("heavy_target")
+    if heavy_target is not None and not _nonempty_str(heavy_target):
+        _one(reds, "PC-C7-HEAVY-SHAPE", "heavy_target",
+             "heavy_target must be a non-empty path string when present")
+    heavy_boundary = context.get("heavy_boundary")
+    if (heavy_boundary is not None
+            and heavy_boundary not in HEAVY_BOUNDARIES):
+        _one(reds, "PC-E-HEAVY-BOUNDARY", "heavy_boundary",
+             "heavy_boundary must be one of %s when present, got %r"
+             % (str(HEAVY_BOUNDARIES), heavy_boundary))
+    heavy_face = context.get("heavy_audit_face")
+    if heavy_face is not None:
+        if not _nonempty_str(heavy_face):
+            _one(reds, "PC-C7-HEAVY-SHAPE", "heavy_audit_face",
+                 "heavy_audit_face must be a non-empty script path when "
+                 "present (an explicit pin is authoritative)")
+        elif not os.path.isfile(heavy_face):
+            _one(reds, "PC-E-HEAVY-FACE-MISSING", "heavy_audit_face",
+                 "declared heavy audit face does not exist: %s" % heavy_face)
+    route_prov = context.get("route_provenance")
+    if route_prov is not None:
+        if not isinstance(route_prov, dict):
+            _one(reds, "PC-C7-ROUTE-PROV-SHAPE", "route_provenance",
+                 "route_provenance must be a JSON object when present")
+        else:
+            for key in sorted(route_prov, key=str):
+                if key not in ROUTE_PROV_KEYS:
+                    _one(reds, "PC-E-ROUTE-PROV-KEY", "route_provenance.%s"
+                         % key,
+                         "unknown route_provenance key %r; the vocabulary "
+                         "is %s" % (key, str(ROUTE_PROV_KEYS)))
+            pins = route_prov.get("canon_md5_pins")
+            if pins is not None:
+                if not isinstance(pins, dict) or any(
+                        not _nonempty_str(k) or not _nonempty_str(v)
+                        for k, v in pins.items()):
+                    _one(reds, "PC-C7-ROUTE-PROV-SHAPE",
+                         "route_provenance.canon_md5_pins",
+                         "canon_md5_pins must be a non-empty-string -> "
+                         "non-empty-string object when present")
     for key in ("step_id", "wave_id", "domain", "actor", "batch",
                 "rubric_ver", "ledger", "work_dir", "journal",
                 "feedback_path"):
@@ -439,7 +524,7 @@ def _normalize(context, receipts, chain, logicals):
     action = context.get("action")
     if action is None:
         action = json.loads(json.dumps(BUILTIN_ACTION))
-    return {
+    normalized = {
         "step_id": step_id,
         "wave_id": context.get("wave_id"),
         "chain": chain,
@@ -464,6 +549,15 @@ def _normalize(context, receipts, chain, logicals):
         "feedback_path": context.get("feedback_path"),
         "timeout_s": context.get("timeout_s") or DEFAULT_TIMEOUT_S,
     }
+    # mount B keys join the bundle only when declared: the content
+    # digest pins every bundle key, so absent keys must stay absent or
+    # every legacy context would change generation (the zero-change
+    # guarantee for undeclared tasks covers the journal digest too).
+    for key in ("proof_grade_required", "artifact_kind", "heavy_target",
+                "heavy_boundary", "heavy_audit_face", "route_provenance"):
+        if context.get(key) is not None:
+            normalized[key] = context.get(key)
+    return normalized
 
 
 # --------------------------------------------------------------------------
@@ -705,6 +799,217 @@ def _sink_feedback(bundle, rows):
 
 
 # --------------------------------------------------------------------------
+# mount B (wave RW-UPG8-20261225): the independent heavy gate (B-3, the
+# D-6 fix) and the route-provenance sidecar ledger (B-4, the D-8 avoidance)
+# --------------------------------------------------------------------------
+
+def _gate_class_fold(value):
+    """Fold a gate-class or route-decision token to the canonical
+    lowercase hyphen form ("ExtractFilterA" -> "extract-filter-a",
+    "extract_filter_a" -> "extract-filter-a").  Pure string work."""
+    text = str(value).strip()
+    camel = re.sub(r"(?<=[a-z0-9])([A-Z])", r"-\1", text)
+    return camel.replace("_", "-").replace(" ", "-").lower()
+
+
+def _route_alignment(route_prov):
+    """The B-4 alignment verdict over the declared route observation:
+    maintainer_override when a non-empty reason naming approved_by is
+    present, aligned when the declared gate class folds into the Coq
+    joint_route vocabulary, misroute when a declared class falls
+    outside it, unobserved when no gate class was declared at all (a
+    missing observation is stamped, never defaulted into a misroute
+    finding - the collection iron law of the same wave)."""
+    reason = route_prov.get("maintainer_override_reason")
+    if isinstance(reason, str) and reason.strip() \
+            and "approved_by" in reason:
+        return "maintainer_override"
+    gate_class = route_prov.get("actual_gate_class")
+    if gate_class is None:
+        return "unobserved"
+    if _gate_class_fold(gate_class) in ALLOWED_GATE_CLASSES:
+        return "aligned"
+    return "misroute"
+
+
+def _append_route_provenance(bundle, work_dir, pack_md5, route):
+    """Append one prm-route-prov/1 sidecar row binding the fresh pack
+    digest to the route provenance (mount B item B-4; INPUT 3.3 lines
+    338-353).  The row reuses the already-computed pack_md5 local (zero
+    recomputation, the INPUT binding rule) and carries
+    score_weight_applied = 0.0 on every line (self-evidencing that no
+    scoring weight was touched; prm_score.py is never fed from here).
+    The ledger path resolves from the ROCWASH_ROUTE_PROV_LEDGER env var
+    and defaults to a work_dir tempfile - a suite run never writes the
+    repository docs/ tree (the file-plan lane rule 2; D-8 is avoided
+    because prm_pack.py's spec whitelist and both frozen pack_md5 pins
+    are untouched).  A failed append is a fault, never a silent skip."""
+    route_prov = bundle.get("route_provenance") or {}
+    path = os.environ.get(ROUTE_PROV_ENV) or os.path.join(
+        work_dir, ROUTE_PROV_DEFAULT_NAME)
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime(
+        "%Y-%m-%dT%H:%M:%SZ")
+    row = {
+        "schema": ROUTE_PROV_SCHEMA,
+        "ts": ts,
+        "step_id": bundle["step_id"],
+        "pack_md5": pack_md5,
+        "observation_sha256": route_prov.get("observation_sha256"),
+        "route_decision": route if route is not None
+        else route_prov.get("route_decision"),
+        "route_branch": route_prov.get("route_branch"),
+        "canon_md5_pins": route_prov.get("canon_md5_pins") or {},
+        "model_md5": route_prov.get("model_md5"),
+        "actual_gate_class": route_prov.get("actual_gate_class"),
+        "route_alignment": _route_alignment(route_prov),
+        "score_weight_applied": SCORE_WEIGHT_APPLIED,
+    }
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent and not os.path.isdir(parent):
+        os.makedirs(parent, exist_ok=True)
+    try:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, ensure_ascii=True, sort_keys=True)
+                         + "\n")
+    except OSError as exc:
+        raise PluginFault(
+            "PC-C7-ROUTE-PROV-WRITE", "route_provenance",
+            "sidecar provenance ledger append failed at %s: %s"
+            % (path, exc))
+    return {"appended": True, "path": path,
+            "alignment": row["route_alignment"]}
+
+
+def _heavy_independent_gate(bundle, work_dir, feedback):
+    """The independent GRADE hard gate (mount B item B-3; the D-6 fix).
+
+    Triggered only when the context declares proof_grade_required: true
+    or a managed artifact_kind.  Runs the heavy_piece_audit face
+    (proof-grade for theorem-proof tasks, split-audit for leafify-forge
+    tasks) over the declared .v target as a read-only subprocess through
+    the same python -I face-invocation discipline as the four PRM
+    faces.  A non-green result - or any trigger declared but
+    unsatisfiable (target missing, boundary unset, face absent) - lands
+    the violation list the caller locks the close verdict to
+    not-admitted with, ahead of any caller override.  A context that
+    declares none of the keys returns an empty list without spawning
+    anything: zero behavior change on the legacy path.
+
+    Returns the violation list (empty = the gate is green or not
+    triggered); every violation is a dict {code, detail,
+    evidence_path}.
+    """
+    triggered = (bundle.get("proof_grade_required") is True
+                 or bundle.get("artifact_kind") in ARTIFACT_KINDS)
+    if not triggered:
+        return []
+    violations = []
+    action = HEAVY_GATE_ACTIONS.get(bundle.get("artifact_kind"),
+                                    "proof-grade")
+    target = bundle.get("heavy_target")
+    boundary = bundle.get("heavy_boundary")
+    face = bundle.get("heavy_audit_face") or os.path.join(_repo_root(),
+                                                          HEAVY_GATE_REL)
+    if boundary not in HEAVY_BOUNDARIES:
+        violations.append({
+            "code": "E-HEAVY-BOUNDARY-REQUIRED",
+            "detail": "the heavy gate needs heavy_boundary main|set in "
+                      "context; the boundary flag is never defaulted "
+                      "(Q6: no guessed repo)",
+            "evidence_path": None,
+        })
+    if not _nonempty_str(target) or not os.path.isfile(target):
+        violations.append({
+            "code": "E-HEAVY-TARGET-MISSING",
+            "detail": "the heavy gate target %r is absent or not a file; "
+                      "an unsatisfiable trigger refuses, never silently "
+                      "passes" % (target,),
+            "evidence_path": target if _nonempty_str(target) else None,
+        })
+    if not os.path.isfile(face):
+        violations.append({
+            "code": "E-HEAVY-AUDIT-FACE-ABSENT",
+            "detail": "the heavy_piece_audit face script is absent: %s "
+                      "(resolution: context.heavy_audit_face, then the "
+                      "repository verify/heavy_gate/cli.py)" % face,
+            "evidence_path": face,
+        })
+    if violations:
+        feedback.append(feedback_row(
+            bundle, "other", "broken",
+            "independent heavy gate refused before the audit ran (%s)"
+            % "; ".join(v["code"] for v in violations),
+            "action=%s target=%s boundary=%s" % (action, target, boundary),
+            "declare a real .v target and heavy_boundary main|set, or "
+            "drop the proof_grade_required declaration"))
+        return violations
+    try:
+        rc, out, err, capture = _run_face(
+            face, ["--action", action, "--boundary", boundary,
+                   "--target", target],
+            work_dir, "heavy-independent-gate", bundle["timeout_s"])
+    except subprocess.TimeoutExpired:
+        violations.append({
+            "code": "E-HEAVY-AUDIT-TIMEOUT",
+            "detail": "the heavy_piece_audit face exceeded the %ds cap "
+                      "(action=%s target=%s); raise the cap or fix the "
+                      "gate, never widen it silently"
+                      % (bundle["timeout_s"], action, target),
+            "evidence_path": None,
+        })
+        feedback.append(feedback_row(
+            bundle, "other", "broken",
+            "independent heavy gate timed out (action=%s)" % action,
+            "timeout_s=%d" % bundle["timeout_s"],
+            "raise the declared timeout cap only with a reason"))
+        return violations
+    if rc == 0:
+        feedback.append(feedback_row(
+            bundle, "other", "worked",
+            "independent heavy gate green (action=%s over %s)"
+            % (action, target),
+            "face=%s" % face, "none"))
+        return []
+    # rc != 0: red is data.  The typed payload rides stdout; a red here
+    # locks the close verdict direction to not-admitted ahead of any
+    # caller override (the caller override loses to the independent
+    # gate - the T-R10 runtime form).
+    findings = None
+    try:
+        findings = json.loads(out)
+    except ValueError:
+        findings = None
+    finding_codes = []
+    if isinstance(findings, dict):
+        for key in ("hard_reds", "findings", "codes"):
+            block = findings.get(key)
+            if isinstance(block, list):
+                finding_codes = [
+                    (item.get("code") if isinstance(item, dict)
+                     else str(item)) for item in block[:8]]
+                break
+    detail = ("heavy_piece_audit %s over %s answered rc=%d (red is data): "
+              "the close verdict locks to not-admitted; finding codes %s; "
+              "first stderr line %s"
+              % (action, target, rc, finding_codes or ["<unparsable>"],
+                 _clip(err.splitlines()[0] if err.splitlines() else "", 60)))
+    violations.append({
+        "code": "E-HEAVY-INDEPENDENT-GATE-RED",
+        "detail": detail,
+        "evidence_path": capture,
+    })
+    feedback.append(feedback_row(
+        bundle, "other", "broken",
+        "independent heavy gate red (action=%s over %s)" % (action, target),
+        "rc=%d codes=%s" % (rc, finding_codes or ["<unparsable>"]),
+        "fix the flagged findings; the caller override cannot win over "
+        "this gate"))
+    return violations
+
+
+
+
+# --------------------------------------------------------------------------
 # the five-point chain
 # --------------------------------------------------------------------------
 
@@ -908,9 +1213,17 @@ def adjudicate(context):
                            "spec-declared); no ground truth to score "
                            "against, none invented"}
 
-    # verdict resolution (mechanical, documented; a caller override wins)
+    # verdict resolution.  Mount B B-3 (wave RW-UPG8-20261225; the D-6
+    # fix): the independent heavy gate runs BEFORE this resolution reads
+    # the caller override, so a caller-passed "admitted" can no longer
+    # bypass the false-green downgrade path - the caller override loses
+    # to the independent gate (the T-R10 runtime form), and a context
+    # that declares nothing takes the legacy branch byte-identically.
+    hard_refusal = _heavy_independent_gate(bundle, work_dir, feedback)
     verdict = bundle["verdict"]
-    if verdict is None and score is not None \
+    if hard_refusal:
+        verdict = "not-admitted"
+    elif verdict is None and score is not None \
             and score.get("skipped") is not True:
         summary = score.get("summary", {})
         if summary.get("false_green"):
@@ -996,6 +1309,14 @@ def adjudicate(context):
     if diverge is not None:
         raise PluginRed([diverge])
 
+    # mount B B-4 (wave RW-UPG8-20261225): the route-provenance sidecar
+    # row reuses the pack_md5 local computed at point 2 (zero
+    # recomputation, the INPUT binding rule at the former :1046 note
+    # point); the ledger lands in work_dir or the env-pinned path and
+    # never in the repository docs/ tree.
+    route_prov_info = _append_route_provenance(bundle, work_dir, pack_md5,
+                                               route)
+
     return {
         "status": "adjudicated",
         "pack_md5": pack_md5,
@@ -1008,6 +1329,19 @@ def adjudicate(context):
         "paths": {"spec": spec_path, "pack": pack_path},
         "journal": {"path": journal_path, "appended": appended,
                     "content_sha256": digest, "verdict": "pass"},
+        "heavy_gate": {
+            "triggered": bool(bundle.get("proof_grade_required") is True
+                              or bundle.get("artifact_kind")
+                              in ARTIFACT_KINDS),
+            "action": (HEAVY_GATE_ACTIONS.get(bundle.get("artifact_kind"),
+                                              "proof-grade")
+                       if (bundle.get("proof_grade_required") is True
+                           or bundle.get("artifact_kind")
+                           in ARTIFACT_KINDS) else None),
+            "target": bundle.get("heavy_target"),
+            "violations": hard_refusal,
+        },
+        "route_provenance": route_prov_info,
         "feedback_rows": feedback,
     }
 
@@ -1482,6 +1816,221 @@ def run_selftest():
         except SystemExit as exc:
             ok &= _report("v17", "usage face", exc.code == 2, "rc 2",
                           ["code=%s" % exc.code])
+
+        # ---- mount B (wave RW-UPG8-20261225) vectors hv1..hv7 ----
+        # Stub heavy-audit faces: tiny python scripts that answer the
+        # typed PASS/RED verdicts without any real audit work; the stub
+        # touches a marker file when invoked so "never spawned" is
+        # provable, not assumed.
+        target_v = os.path.join(fx.work, "target.v")
+        with open(target_v, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("Definition d := 1.\n")
+        marker = os.path.join(fx.work, "gate-invoked.marker")
+
+        def _stub_face(name, verdict_word, rc):
+            path = os.path.join(fx.work, name)
+            with open(path, "w", encoding="ascii", newline="\n") as handle:
+                handle.write(
+                    "import json, sys\n"
+                    "open(r'%s', 'w').write('invoked')\n"
+                    "print(json.dumps({'schema': 'heavy-piece-audit/1', "
+                    "'verdict': '%s'}))\n"
+                    "sys.exit(%d)\n" % (marker.replace("\\", "/"),
+                                        verdict_word, rc))
+            return path
+        stub_green = _stub_face("stub_gate_green.py", "PASS", 0)
+        stub_red = _stub_face("stub_gate_red.py", "RED", 1)
+
+        # hv1 zero-change law: no heavy declaration -> the gate never
+        # spawns, the caller override keeps winning, no extra feedback
+        # row, and the sidecar still lands in the declared work_dir
+        # (schema-pinned; the default ledger is a work_dir tempfile, so
+        # the vector pins work_dir explicitly to read it back).
+        res_hv1 = adjudicate(fx.base_context(step_id="st-hv1",
+                                             work_dir=fx.work,
+                                             heavy_audit_face=stub_green))
+        sidecar_default = os.path.join(fx.work,
+                                       ROUTE_PROV_DEFAULT_NAME)
+        ok_hv1 = (res_hv1["verdict"] == "admitted"
+                  and res_hv1["heavy_gate"]["triggered"] is False
+                  and res_hv1["heavy_gate"]["violations"] == []
+                  and not os.path.exists(marker)
+                  and os.path.isfile(sidecar_default))
+        with open(sidecar_default, "r", encoding="utf-8") as handle:
+            prov_rows_hv1 = [json.loads(ln) for ln in handle
+                             if ln.strip()]
+        last_row = prov_rows_hv1[-1] if prov_rows_hv1 else {}
+        ok_hv1 &= (last_row.get("schema") == ROUTE_PROV_SCHEMA
+                   and last_row.get("pack_md5") == res_hv1["pack_md5"]
+                   and last_row.get("score_weight_applied") == 0.0
+                   and last_row.get("route_alignment") == "unobserved"
+                   and len(last_row.get("pack_md5", "")) == 32)
+        ok &= _report(
+            "hv1", "undeclared task: gate never spawns, override stands, "
+            "sidecar row binds the pack digest at weight zero", ok_hv1,
+            "admitted, untriggered gate, no stub invocation, "
+            "prm-route-prov/1 row with pack_md5 + score 0.0 + unobserved",
+            [json.dumps(res_hv1["heavy_gate"]),
+             json.dumps(last_row),
+             "marker=%s" % os.path.exists(marker)])
+
+        # hv2 green gate: proof_grade_required with a green stub face ->
+        # verdict untouched (the caller override stands on green), the
+        # gate runs exactly once, one worked feedback row rides.
+        res_hv2 = adjudicate(fx.base_context(
+            step_id="st-hv2", proof_grade_required=True,
+            heavy_target=target_v, heavy_boundary="set",
+            heavy_audit_face=stub_green))
+        ok_hv2 = (res_hv2["verdict"] == "admitted"
+                  and res_hv2["heavy_gate"]["triggered"] is True
+                  and res_hv2["heavy_gate"]["violations"] == []
+                  and res_hv2["heavy_gate"]["action"] == "proof-grade"
+                  and os.path.exists(marker)
+                  and [r["call_point"] for r in res_hv2["feedback_rows"]]
+                  == ["prm_pack", "blind-judge", "prm_route", "prm_score",
+                      "other", "prm_ledger"])
+        os.remove(marker)
+        ok &= _report(
+            "hv2", "declared + green gate: verdict stands, face invoked, "
+            "gate row sits before the verdict-resolution ledger row", ok_hv2,
+            "admitted, triggered proof-grade, zero violations, stub "
+            "invoked, 'other' row between prm_score and prm_ledger",
+            [json.dumps(res_hv2["heavy_gate"]),
+             str([r["call_point"] for r in res_hv2["feedback_rows"]])])
+
+        # hv3 the D-6 fix itself: caller override "admitted" loses to a
+        # red independent gate -> verdict locked not-admitted, the red
+        # lands in violations and the broken row names the gate.
+        res_hv3 = adjudicate(fx.base_context(
+            step_id="st-hv3", proof_grade_required=True,
+            heavy_target=target_v, heavy_boundary="set",
+            heavy_audit_face=stub_red))
+        codes_hv3 = [v["code"] for v in
+                     res_hv3["heavy_gate"]["violations"]]
+        ok_hv3 = (res_hv3["verdict"] == "not-admitted"
+                  and codes_hv3 == ["E-HEAVY-INDEPENDENT-GATE-RED"]
+                  and any(r["kind"] == "broken" and r["call_point"] == "other"
+                          for r in res_hv3["feedback_rows"]))
+        ok &= _report(
+            "hv3", "caller override cannot bypass a red independent gate",
+            ok_hv3,
+            "not-admitted despite verdict=admitted; "
+            "E-HEAVY-INDEPENDENT-GATE-RED; broken feedback row",
+            [res_hv3["verdict"], str(codes_hv3)])
+
+        # hv4 unsatisfiable trigger: missing target file refuses without
+        # spawning the face (the marker stays absent).
+        marker_before = os.path.exists(marker)
+        res_hv4 = adjudicate(fx.base_context(
+            step_id="st-hv4", proof_grade_required=True,
+            heavy_target=os.path.join(fx.work, "absent.v"),
+            heavy_boundary="set", heavy_audit_face=stub_green))
+        codes_hv4 = [v["code"] for v in
+                     res_hv4["heavy_gate"]["violations"]]
+        ok_hv4 = (res_hv4["verdict"] == "not-admitted"
+                  and codes_hv4 == ["E-HEAVY-TARGET-MISSING"]
+                  and os.path.exists(marker) == marker_before)
+        if os.path.exists(marker):
+            os.remove(marker)
+        ok &= _report(
+            "hv4", "missing target refuses loud, face never spawned",
+            ok_hv4, "not-admitted; E-HEAVY-TARGET-MISSING; no invocation",
+            [res_hv4["verdict"], str(codes_hv4)])
+
+        # hv5 boundary is never defaulted: a triggered close without
+        # heavy_boundary refuses with E-HEAVY-BOUNDARY-REQUIRED.
+        res_hv5 = adjudicate(fx.base_context(
+            step_id="st-hv5", artifact_kind="theorem-proof",
+            heavy_target=target_v, heavy_audit_face=stub_green))
+        codes_hv5 = [v["code"] for v in
+                     res_hv5["heavy_gate"]["violations"]]
+        ok_hv5 = (res_hv5["verdict"] == "not-admitted"
+                  and codes_hv5 == ["E-HEAVY-BOUNDARY-REQUIRED"])
+        ok &= _report(
+            "hv5", "triggered without boundary refuses (Q6: never a "
+            "guessed boundary)", ok_hv5,
+            "not-admitted; E-HEAVY-BOUNDARY-REQUIRED",
+            [res_hv5["verdict"], str(codes_hv5)])
+
+        # hv6 the sidecar route context: aligned / misroute / override.
+        env_ledger = os.path.join(fx.work, "prov-env.jsonl")
+        old_prov_env = os.environ.pop(ROUTE_PROV_ENV, None)
+        try:
+            os.environ[ROUTE_PROV_ENV] = env_ledger
+            res_hv6 = adjudicate(fx.base_context(
+                step_id="st-hv6", judge_hook=None,
+                route_provenance={
+                    "observation_sha256": "a" * 64,
+                    "route_decision": "LeafifySplit",
+                    "route_branch": "B6",
+                    "canon_md5_pins": {"regulation-v2.2": "b" * 32},
+                    "model_md5": "c" * 32,
+                    "actual_gate_class": "extract-filter-a",
+                }))
+            with open(env_ledger, "r", encoding="utf-8") as handle:
+                rows6 = [json.loads(ln) for ln in handle if ln.strip()]
+            res_hv6b = adjudicate(fx.base_context(
+                step_id="st-hv6b", judge_hook=None,
+                route_provenance={
+                    "actual_gate_class": "not-a-real-class",
+                }))
+            with open(env_ledger, "r", encoding="utf-8") as handle:
+                rows6b = [json.loads(ln) for ln in handle if ln.strip()]
+            res_hv6c = adjudicate(fx.base_context(
+                step_id="st-hv6c", judge_hook=None,
+                route_provenance={
+                    "actual_gate_class": "ExtractFilterA",
+                    "maintainer_override_reason":
+                        "approved_by=maintainer, ticketed override",
+                }))
+            with open(env_ledger, "r", encoding="utf-8") as handle:
+                rows6c = [json.loads(ln) for ln in handle if ln.strip()]
+        finally:
+            if old_prov_env is not None:
+                os.environ[ROUTE_PROV_ENV] = old_prov_env
+            else:
+                os.environ.pop(ROUTE_PROV_ENV, None)
+        aligned = rows6[-1]
+        misrouted = rows6b[-1]
+        overridden = rows6c[-1]
+        ok_hv6 = (len(rows6) == 1
+                  and aligned["route_alignment"] == "aligned"
+                  and aligned["route_decision"] == "LeafifySplit"
+                  and aligned["score_weight_applied"] == 0.0
+                  and misrouted["route_alignment"] == "misroute"
+                  and overridden["route_alignment"] == "maintainer_override"
+                  and overridden["actual_gate_class"] == "ExtractFilterA"
+                  and all(r["schema"] == ROUTE_PROV_SCHEMA
+                          for r in rows6 + rows6b + rows6c))
+        ok &= _report(
+            "hv6", "sidecar alignment verdicts + env-pinned ledger path",
+            ok_hv6,
+            "aligned on extract-filter-a; misroute on the unknown class; "
+            "maintainer_override on the approved reason; env path honored",
+            [str(len(rows6)), aligned.get("route_alignment"),
+             misrouted.get("route_alignment"),
+             overridden.get("route_alignment")])
+
+        # hv7 vocabulary reds: an unknown artifact_kind and an unknown
+        # route_provenance key are context reds (fail loud at intake).
+        reds_hv7 = []
+        validate_context(fx.base_context(artifact_kind="not-a-kind"),
+                         reds_hv7)
+        n_kind = len(reds_hv7)
+        reds_hv7b = []
+        validate_context(fx.base_context(
+            route_provenance={"bogus_key": "x"}), reds_hv7b)
+        ok_hv7 = (n_kind == 1
+                  and any(r.code == "PC-E-HEAVY-KIND-VOCAB"
+                          for r in reds_hv7)
+                  and any(r.code == "PC-E-ROUTE-PROV-KEY"
+                          for r in reds_hv7b))
+        ok &= _report(
+            "hv7", "strict context reds on unknown heavy vocabulary",
+            ok_hv7, "PC-E-HEAVY-KIND-VOCAB and PC-E-ROUTE-PROV-KEY fire",
+            [str(n_kind),
+             str([r.code for r in reds_hv7]),
+             str([r.code for r in reds_hv7b])])
     finally:
         fx.cleanup()
 

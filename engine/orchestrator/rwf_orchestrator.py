@@ -62,7 +62,13 @@ Stage order (one orchestrated run)
                     mechanical slice, the compile classification that
                     carries the RT-02 row (evidence-four conjunction);
                     the other rows have no mechanical key on the plan
-                    gate shape and are never invented
+                    gate shape and are never invented.  The mount-A
+                    exception closes that boundary gap: a plan gate
+                    carrying heavy_class keys its mechanical row
+                    through gate_map_row_for_class, and a managed
+                    heavy_class additionally passes the route-ticket
+                    pre-gate in run_loop before any spawn (INPUT 3.3
+                    items 2-4; the E-ROUTE-TICKET-* codes)
     7. loop         fix-until-green over the plan's gate set:
                     round cap 3 (a budget bound feeding the valve, not a
                     blind-retry license), escalation valve at 2
@@ -168,6 +174,7 @@ import planner  # noqa: E402  (same directory, pinned above)
 import task_intake  # noqa: E402  (engine/plugins, pinned above)
 import task_ledger  # noqa: E402  (engine/plugins, pinned above)
 import prm_close  # noqa: E402  (engine/plugins, pinned above)
+import route_ticket  # noqa: E402  (same directory, pinned above)
 
 FACE = "rwf_orchestrator"
 DRIVER_VERSION = "1.0.0"
@@ -217,6 +224,15 @@ WALL_FAMILY_THRESHOLD = 2     # same fingerprint across >= 2 generations
 VO_MAGIC = bytes((0x43, 0x6F, 0x71, 0x21, 0x00, 0x01, 0x60, 0xBC))
 COMPILE_PROGRAMS = ("coqc", "coqtop", "rocq")
 PA_MARKER = "Closed under the global context"
+
+# mount A (INPUT 3.3 items 2-3; design/upgrade-ledger8.json H-A2/A3):
+# the managed heavy plan classes demand a verified route ticket before
+# the loop spawns their command; a legacy gate that names a leafify or
+# split executor without the class key is conservatively classified
+# leafify-split (anti-bypass: a false positive only demands a ticket,
+# a false negative would walk around the gate).
+MANAGED_HEAVY_CLASSES = route_ticket.MANAGED_HEAVY_CLASSES
+LEAFIFY_EXECUTOR_TOKENS = ("leafify", "split-audit")
 
 JOURNAL_DIR = os.path.join(ORCHESTRATOR_DIR, "journal")
 SPOOL_ROOT = os.path.join(ORCHESTRATOR_DIR, "spool")
@@ -703,6 +719,10 @@ BRANCH_TABLE = (
 # below); the other rows have no mechanical key on the plan gate shape
 # {name, cmd, expect_rc, capture_stderr} and are displayed, never
 # invented.
+# Mount A (INPUT 3.3 items 2-4) closes the boundary gap for heavy
+# plans: a gate carrying heavy_class keys its mechanical row through
+# gate_map_row_for_class below, and the managed heavy classes pass the
+# route-ticket pre-gate in run_loop before any spawn.
 GATE_MAP = (
     {"artifact": "compile faces (.v heavy build)",
      "gate_set": "compile measured first; leaf gates carry the "
@@ -735,6 +755,41 @@ def gate_map_row(compile_classified):
         if row["atom"] == "RT-02":
             return row
     return None
+
+
+# The mechanical heavy rows keyed by the plan gate's heavy_class
+# (mount A, INPUT 3.3 item 4): each managed row carries
+# route_ticket_required, the loop-facing key the run_loop pre-gate
+# enforces.  Rows outside this map are never invented.
+HEAVY_GATE_MAP = {
+    "leafify-split": {
+        "artifact": "compile faces (.v heavy build)",
+        "gate_set": "leafify plan gate behind a verified route ticket "
+                    "plus the evidence-four conjunction "
+                    "(RC+PA+MAGIC+MTIME)",
+        "atom": "RT-02", "anchor": "loop-contract s3.1",
+        "route_ticket_required": True},
+    "extract-filter-a": {
+        "artifact": "compile faces (.v heavy build)",
+        "gate_set": "extract A-rule filter gate plus the evidence-four "
+                    "conjunction (RC+PA+MAGIC+MTIME)",
+        "atom": "RT-02", "anchor": "loop-contract s3.1",
+        "route_ticket_required": True},
+    "algorithm-switch": {
+        "artifact": "compile faces (.v heavy build)",
+        "gate_set": "algorithm-switch gate behind a verified route "
+                    "ticket plus the evidence-four conjunction "
+                    "(RC+PA+MAGIC+MTIME)",
+        "atom": "RT-02", "anchor": "loop-contract s3.1",
+        "route_ticket_required": True},
+}
+
+
+def gate_map_row_for_class(heavy_class):
+    """The mechanical heavy row for one plan-gate heavy_class (mount
+    A, INPUT 3.3 item 4); unknown classes map to None -- mechanical
+    rows are never invented from a gate name."""
+    return HEAVY_GATE_MAP.get(heavy_class)
 
 
 def match_branches(card_symptoms):
@@ -776,6 +831,59 @@ def classify_target(gate):
         if _program_token(element) in COMPILE_PROGRAMS:
             return True
     return False
+
+
+def conservative_heavy_class(gate):
+    """The plan gate's heavy class (mount A, INPUT 3.3 item 2): the
+    explicit heavy_class key wins; a legacy gate whose cmd names a
+    leafify or split executor in any argv element is conservatively
+    classified leafify-split (anti-bypass); every other legacy gate is
+    unmanaged."""
+    heavy_class = gate.get("heavy_class")
+    if heavy_class:
+        return str(heavy_class)
+    for element in gate.get("cmd", []):
+        folded = str(element).casefold()
+        for token in LEAFIFY_EXECUTOR_TOKENS:
+            if token in folded:
+                return "leafify-split"
+    return "normal-compile"
+
+
+def route_ticket_refusal(gate, heavy_class):
+    """The mount-A pre-gate verdict for one plan gate (INPUT 3.3 item
+    3): None clears the gate to run, otherwise (code, human) with code
+    E-ROUTE-TICKET-ABSENT (no ticket on a managed gate),
+    E-ROUTE-TICKET-STALE (the ticket failed verification: stale
+    binding, wrong model hash, forged class lists, unprovable
+    freshness), or E-ROUTE-PRECONDITION (a verified ticket whose
+    decision authority does not allow this gate's heavy_class -- the
+    runtime form of explosion_never_leafify, T-R2)."""
+    if heavy_class not in MANAGED_HEAVY_CLASSES:
+        return None
+    if gate.get("route_ticket") is None:
+        return ("E-ROUTE-TICKET-ABSENT",
+                "managed heavy_class=%s gate carries no route_ticket"
+                % heavy_class)
+    ticket = gate["route_ticket"]
+    current_obs_sha = None
+    if "observation_sha256" in gate:
+        current_obs_sha = gate["observation_sha256"]
+    elif isinstance(gate.get("observation_json"), dict):
+        current_obs_sha = route_ticket.canonical_observation_sha256(
+            gate["observation_json"])
+    ok, why = route_ticket.verify_route_ticket(ticket, current_obs_sha)
+    if not ok:
+        return ("E-ROUTE-TICKET-STALE",
+                "route ticket failed verification for heavy_class=%s: "
+                "%s" % (heavy_class, why))
+    if heavy_class not in (ticket.get("allowed_gate_classes") or []):
+        return ("E-ROUTE-PRECONDITION",
+                "ticket decision %s allows gate classes %s but the "
+                "plan gate runs heavy_class=%s"
+                % (ticket.get("decision"),
+                   ticket.get("allowed_gate_classes"), heavy_class))
+    return None
 
 
 def four_evidence(gate, rc, stdout_text, work_dir):
@@ -842,21 +950,48 @@ def run_loop(plan, spool_dir, journal, dry_run=False, max_rounds=ROUND_CAP):
     atom under "gate_atom" (the RT-02 row for compile faces, None
     otherwise).  Every green verdict is proven by
     ONE round's gate set on the same board state (cross-round stitching
-    is forbidden)."""
+    is forbidden).  A managed heavy_class gate refused by the route-
+    ticket pre-gate (mount A) carries "route_refused" and the loop
+    returns before round 1 with zero spawns; the typed
+    E-ROUTE-TICKET-ABSENT / E-ROUTE-TICKET-STALE / E-ROUTE-PRECONDITION
+    reds stay on the board.  Green-path target dicts keep the legacy
+    key set exactly."""
     reds = []
     targets = []
     for p_index, phase in enumerate(plan["phases"]):
         for gate in phase.get("gates", []):
+            # mount-A pre-gate (INPUT 3.3 item 3; first line of the
+            # gate loop body): a managed heavy_class gate without a
+            # verified route ticket is refused here, typed and loud,
+            # and never reaches the spawn below.
+            step_id = "%d.gate.%s" % (p_index, _safe_name(gate["name"]))
+            refusal = route_ticket_refusal(
+                gate, conservative_heavy_class(gate))
+            if refusal is not None:
+                reds.append(Red(refusal[0], step_id, refusal[1]))
+                targets.append({"phase": phase["name"], "gate": gate,
+                                "step_id": step_id, "compile": False,
+                                "gate_atom": None, "green": False,
+                                "rounds_run": 0, "history": [],
+                                "wall_suspect": False,
+                                "route_refused": refusal[0]})
+                continue
             compiled = classify_target(gate)
             map_row = gate_map_row(compiled)
             targets.append({"phase": phase["name"], "gate": gate,
-                            "step_id": "%d.gate.%s"
-                            % (p_index, _safe_name(gate["name"])),
+                            "step_id": step_id,
                             "compile": compiled,
                             "gate_atom": map_row["atom"] if map_row
                             else None,
                             "green": False, "rounds_run": 0,
                             "history": [], "wall_suspect": False})
+    if any(t.get("route_refused") for t in targets):
+        # A route-refused gate can never turn green, so the loop stops
+        # before round 1: zero subprocess spawns, the typed pre-gate
+        # reds stay on the board (INPUT 3.3 item 5 acceptance shape).
+        return {"green": False, "rounds": 0, "targets": targets,
+                "valve_fired": False, "spiral_flags": [],
+                "wall_family": [], "reds": reds, "escalation": None}
     gates_dir = os.path.join(spool_dir, "gates")
     if not os.path.isdir(gates_dir):
         os.makedirs(gates_dir, exist_ok=True)

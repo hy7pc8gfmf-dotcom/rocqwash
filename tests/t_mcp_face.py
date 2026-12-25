@@ -636,6 +636,13 @@ EXPECTED_TOOLS = [
     # their tools/ bodies, registration order as listed)
     "prm_gt_backfill", "prm_vocab_bridge", "prm_mirror_census",
     "statement_coq_gate",
+    # RW-UPG8-20261225 heavy-transparent gate registration increment (one
+    # face: heavy_piece_audit, the five-action route/proof-grade/toy-scan/
+    # split-audit/skill-gate audit over the landed verify/heavy_gate/
+    # cli.py script body, registered as a builtin handler with the D-5
+    # subprocess wrapper; the roster re-pin surface moves 83 to 84 in the
+    # same round, registration order as listed)
+    "heavy_piece_audit",
 ]
 
 # Frozen micro-ticket vector (mu-3): the full argparse flag face of

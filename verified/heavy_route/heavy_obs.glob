@@ -1,0 +1,250 @@
+DIGEST 6bdd8556f0c08f6191c1a1317805fd2e
+Fheavy_obs
+R3087:3090 Stdlib.Bool.Bool <> <> lib
+R3092:3095 Stdlib.Lists.List <> <> lib
+R3097:3101 Stdlib.Arith.Arith <> <> lib
+R3103:3105 Stdlib.micromega.Lia <> <> lib
+R3115:3127 Stdlib.Lists.List ListNotations <> mod
+ind 3141:3150 <> provenance
+constr 3161:3173 <> MeasuredClean
+constr 3177:3190 <> MeasuredQueued
+constr 3194:3202 <> Estimated
+constr 3206:3212 <> Missing
+scheme 3141:3150 <> provenance_rect
+scheme 3141:3150 <> provenance_ind
+scheme 3141:3150 <> provenance_rec
+scheme 3141:3150 <> provenance_sind
+rec 3223:3231 <> heavy_obs
+proj 3252:3256 <> n0_ok
+proj 3266:3274 <> explosion
+proj 3284:3296 <> algo_dominant
+proj 3306:3319 <> algo_switch_ok
+proj 3331:3342 <> five_dim_red
+proj 3352:3364 <> heavy_confirm
+proj 3374:3384 <> no_cutpoint
+proj 3394:3401 <> wall_gen
+proj 3412:3421 <> leaf_green
+proj 3431:3440 <> owner_auth
+proj 3450:3458 <> time_prov
+proj 3476:3488 <> is_print_boom
+proj 3498:3510 <> map_recompute
+proj 3520:3538 <> recast_in_chain_ge1
+R3260:3263 Corelib.Init.Datatypes <> bool ind
+R3278:3281 Corelib.Init.Datatypes <> bool ind
+R3300:3303 Corelib.Init.Datatypes <> bool ind
+R3323:3326 Corelib.Init.Datatypes <> bool ind
+R3346:3349 Corelib.Init.Datatypes <> bool ind
+R3368:3371 Corelib.Init.Datatypes <> bool ind
+R3388:3391 Corelib.Init.Datatypes <> bool ind
+R3405:3407 Corelib.Init.Datatypes <> nat ind
+R3425:3428 Corelib.Init.Datatypes <> bool ind
+R3444:3447 Corelib.Init.Datatypes <> bool ind
+R3462:3471 heavy_obs <> provenance ind
+R3492:3495 Corelib.Init.Datatypes <> bool ind
+R3514:3517 Corelib.Init.Datatypes <> bool ind
+R3542:3545 Corelib.Init.Datatypes <> bool ind
+ind 3561:3568 <> Boundary
+constr 3579:3590 <> BoundaryMain
+constr 3594:3604 <> BoundarySet
+scheme 3561:3568 <> Boundary_rect
+scheme 3561:3568 <> Boundary_ind
+scheme 3561:3568 <> Boundary_rec
+scheme 3561:3568 <> Boundary_sind
+def 3619:3632 <> boundary_valid
+R3639:3644 Corelib.Init.Datatypes <> option ind
+R3646:3653 heavy_obs <> Boundary ind
+binder 3635:3635 <> b:20
+R3658:3661 Corelib.Init.Datatypes <> bool ind
+R3674:3674 heavy_obs <> b:20 var
+R3681:3684 Corelib.Init.Datatypes <> Some constr
+R3691:3694 Corelib.Init.Datatypes <> true constr
+R3698:3701 Corelib.Init.Datatypes <> None constr
+R3706:3710 Corelib.Init.Datatypes <> false constr
+rec 3725:3734 <> features14
+proj 3762:3773 <> f_print_boom
+proj 3783:3789 <> f_n0_ok
+proj 3799:3809 <> f_explosion
+proj 3819:3830 <> f_leaf_green
+proj 3842:3853 <> f_owner_auth
+proj 3863:3877 <> f_algo_dominant
+proj 3887:3902 <> f_algo_switch_ok
+proj 3914:3926 <> f_no_cutpoint
+proj 3936:3949 <> f_five_dim_red
+proj 3959:3973 <> f_heavy_confirm
+proj 3985:3994 <> f_wall_ge2
+proj 4004:4019 <> f_boundary_valid
+proj 4029:4043 <> f_map_recompute
+proj 4055:4075 <> f_recast_in_chain_ge1
+R3777:3780 Corelib.Init.Datatypes <> bool ind
+R3793:3796 Corelib.Init.Datatypes <> bool ind
+R3813:3816 Corelib.Init.Datatypes <> bool ind
+R3834:3837 Corelib.Init.Datatypes <> bool ind
+R3857:3860 Corelib.Init.Datatypes <> bool ind
+R3881:3884 Corelib.Init.Datatypes <> bool ind
+R3906:3909 Corelib.Init.Datatypes <> bool ind
+R3930:3933 Corelib.Init.Datatypes <> bool ind
+R3953:3956 Corelib.Init.Datatypes <> bool ind
+R3977:3980 Corelib.Init.Datatypes <> bool ind
+R3998:4001 Corelib.Init.Datatypes <> bool ind
+R4023:4026 Corelib.Init.Datatypes <> bool ind
+R4047:4050 Corelib.Init.Datatypes <> bool ind
+R4079:4082 Corelib.Init.Datatypes <> bool ind
+def 4099:4109 <> wall_ge2_of
+R4123:4125 Corelib.Init.Datatypes <> nat ind
+binder 4112:4119 <> wall_gen:37
+R4130:4133 Corelib.Init.Datatypes <> bool ind
+R4138:4144 Stdlib.Arith.PeanoNat Nat leb def
+R4148:4155 heavy_obs <> wall_gen:37 var
+def 4305:4319 <> features_of_obs
+R4326:4331 Corelib.Init.Datatypes <> option ind
+R4333:4340 heavy_obs <> Boundary ind
+binder 4322:4322 <> b:38
+R4348:4356 heavy_obs <> heavy_obs rec
+binder 4344:4344 <> o:39
+R4361:4370 heavy_obs <> features14 rec
+R4377:4388 heavy_obs <> mkFeatures14 constr
+R4395:4407 heavy_obs <> is_print_boom proj
+R4409:4409 heavy_obs <> o:39 var
+R4413:4417 heavy_obs <> n0_ok proj
+R4419:4419 heavy_obs <> o:39 var
+R4423:4431 heavy_obs <> explosion proj
+R4433:4433 heavy_obs <> o:39 var
+R4437:4446 heavy_obs <> leaf_green proj
+R4448:4448 heavy_obs <> o:39 var
+R4456:4465 heavy_obs <> owner_auth proj
+R4467:4467 heavy_obs <> o:39 var
+R4471:4483 heavy_obs <> algo_dominant proj
+R4485:4485 heavy_obs <> o:39 var
+R4489:4502 heavy_obs <> algo_switch_ok proj
+R4504:4504 heavy_obs <> o:39 var
+R4508:4518 heavy_obs <> no_cutpoint proj
+R4520:4520 heavy_obs <> o:39 var
+R4528:4539 heavy_obs <> five_dim_red proj
+R4541:4541 heavy_obs <> o:39 var
+R4545:4557 heavy_obs <> heavy_confirm proj
+R4559:4559 heavy_obs <> o:39 var
+R4563:4573 heavy_obs <> wall_ge2_of def
+R4576:4583 heavy_obs <> wall_gen proj
+R4585:4585 heavy_obs <> o:39 var
+R4594:4607 heavy_obs <> boundary_valid def
+R4609:4609 heavy_obs <> b:38 var
+R4613:4625 heavy_obs <> map_recompute proj
+R4627:4627 heavy_obs <> o:39 var
+R4631:4649 heavy_obs <> recast_in_chain_ge1 proj
+R4651:4651 heavy_obs <> o:39 var
+def 4740:4751 <> n0_violation
+R4822:4825 Corelib.Init.Datatypes <> bool ind
+binder 4756:4771 <> poison_token_hit:40
+binder 4773:4783 <> vm_cast_hit:41
+binder 4785:4797 <> banned_import:42
+binder 4799:4818 <> bare_prop_conclusion:43
+R4830:4833 Corelib.Init.Datatypes <> bool ind
+R4888:4891 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R4871:4874 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R4856:4859 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R4840:4855 heavy_obs <> poison_token_hit:40 var
+R4860:4870 heavy_obs <> vm_cast_hit:41 var
+R4875:4887 heavy_obs <> banned_import:42 var
+R4892:4911 heavy_obs <> bare_prop_conclusion:43 var
+def 4926:4938 <> explosion_hit
+R4984:4987 Corelib.Init.Datatypes <> bool ind
+binder 4943:4954 <> extract_boom:44
+binder 4956:4965 <> print_boom:45
+binder 4967:4980 <> reduction_boom:46
+R4992:4995 Corelib.Init.Datatypes <> bool ind
+R5028:5031 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R5014:5017 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R5002:5013 heavy_obs <> extract_boom:44 var
+R5018:5027 heavy_obs <> print_boom:45 var
+R5032:5045 heavy_obs <> reduction_boom:46 var
+def 5060:5074 <> algo_switch_hit
+R5113:5116 Corelib.Init.Datatypes <> bool ind
+binder 5077:5093 <> algo_dominant_hit:47
+binder 5095:5109 <> switch_feasible:48
+R5121:5124 Corelib.Init.Datatypes <> bool ind
+R5148:5151 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R5131:5147 heavy_obs <> algo_dominant_hit:47 var
+R5152:5166 heavy_obs <> switch_feasible:48 var
+def 5181:5196 <> no_cutpoint_hold
+R5265:5268 Corelib.Init.Datatypes <> bool ind
+binder 5201:5219 <> single_expr_compute:49
+binder 5221:5238 <> zero_require_edges:50
+binder 5240:5261 <> no_map_inner_recompute:51
+R5273:5276 Corelib.Init.Datatypes <> bool ind
+R5324:5327 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R5302:5305 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R5283:5301 heavy_obs <> single_expr_compute:49 var
+R5306:5323 heavy_obs <> zero_require_edges:50 var
+R5328:5349 heavy_obs <> no_map_inner_recompute:51 var
+def 5362:5371 <> count_true
+R5378:5381 Corelib.Init.Datatypes <> list ind
+R5383:5386 Corelib.Init.Datatypes <> bool ind
+binder 5374:5374 <> l:52
+R5391:5393 Corelib.Init.Datatypes <> nat ind
+R5406:5406 heavy_obs <> l:52 var
+R5417:5419 Corelib.Init.Datatypes <> nil constr
+R5434:5437 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5430:5433 Corelib.Init.Datatypes <> true constr
+R5443:5443 Corelib.Init.Datatypes <> S constr
+R5446:5455 heavy_obs <> count_true:53 def
+R5469:5472 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R5464:5468 Corelib.Init.Datatypes <> false constr
+R5478:5487 heavy_obs <> count_true:53 def
+def 5704:5721 <> heavy_confirm_fold
+R5767:5770 Corelib.Init.Datatypes <> bool ind
+binder 5726:5739 <> confirmed_tier:55
+binder 5741:5742 <> c1:56
+binder 5744:5745 <> c2:57
+binder 5747:5748 <> c3:58
+binder 5750:5751 <> c4:59
+binder 5753:5754 <> c5:60
+binder 5756:5757 <> c6:61
+binder 5759:5760 <> c7:62
+binder 5762:5763 <> c8:63
+R5775:5778 Corelib.Init.Datatypes <> bool ind
+R5799:5802 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R5785:5798 heavy_obs <> confirmed_tier:55 var
+R5803:5806 Corelib.Init.Datatypes <> negb def
+R5809:5815 Stdlib.Arith.PeanoNat Nat leb def
+R5820:5829 heavy_obs <> count_true def
+R5831:5831 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5834:5834 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5837:5837 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5840:5840 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5843:5843 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5846:5846 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5849:5849 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5852:5852 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5855:5855 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R5832:5833 heavy_obs <> c1:56 var
+R5835:5836 heavy_obs <> c2:57 var
+R5838:5839 heavy_obs <> c3:58 var
+R5841:5842 heavy_obs <> c4:59 var
+R5844:5845 heavy_obs <> c5:60 var
+R5847:5848 heavy_obs <> c6:61 var
+R5850:5851 heavy_obs <> c7:62 var
+R5853:5854 heavy_obs <> c8:63 var
+def 5943:5967 <> time_flag_for_eligibility
+R5975:5984 heavy_obs <> provenance ind
+binder 5970:5971 <> tp:64
+R6003:6006 Corelib.Init.Datatypes <> bool ind
+binder 5988:5999 <> elapsed_over:65
+R6011:6014 Corelib.Init.Datatypes <> bool ind
+R6027:6028 heavy_obs <> tp:64 var
+R6035:6047 heavy_obs <> MeasuredClean constr
+R6052:6063 heavy_obs <> elapsed_over:65 var
+R6072:6076 Corelib.Init.Datatypes <> false constr
+prf 6092:6127 <> queued_or_estimated_time_never_flags
+binder 6138:6139 <> tp:67
+binder 6141:6141 <> e:68
+R6163:6166 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6146:6149 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R6144:6145 heavy_obs <> tp:67 var
+R6150:6162 heavy_obs <> MeasuredClean constr
+R6197:6199 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6167:6191 heavy_obs <> time_flag_for_eligibility def
+R6193:6194 heavy_obs <> tp:67 var
+R6196:6196 heavy_obs <> e:68 var
+R6200:6204 Corelib.Init.Datatypes <> false constr
+R6236:6260 heavy_obs <> time_flag_for_eligibility def
+R6348:6383 heavy_obs <> queued_or_estimated_time_never_flags thm

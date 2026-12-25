@@ -1,0 +1,702 @@
+DIGEST 12056b4037171e2c714397fd3df9e1c8
+Fface_value_gate
+R1988:1991 Stdlib.Bool.Bool <> <> lib
+R1993:1996 Stdlib.Lists.List <> <> lib
+R1998:2002 Stdlib.Arith.Arith <> <> lib
+R2020:2036 proof_grade_model <> <> lib
+rec 2433:2446 <> extraction_sig
+proj 2467:2474 <> ml_bytes
+proj 2485:2502 <> has_witness_symbol
+proj 2514:2528 <> obj_magic_count
+R2478:2480 Corelib.Init.Datatypes <> nat ind
+R2506:2509 Corelib.Init.Datatypes <> bool ind
+R2532:2534 Corelib.Init.Datatypes <> nat ind
+def 2551:2560 <> value_gate
+R2567:2580 face_value_gate <> extraction_sig rec
+binder 2563:2563 <> e:5
+R2585:2596 proof_grade_model <> gate_verdict ind
+R2616:2620 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R2606:2613 face_value_gate <> ml_bytes proj
+R2615:2615 face_value_gate <> e:5 var
+R2648:2651 Corelib.Init.Datatypes <> negb def
+R2654:2671 face_value_gate <> has_witness_symbol proj
+R2673:2673 face_value_gate <> e:5 var
+R2716:2719 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R2699:2713 face_value_gate <> obj_magic_count proj
+R2715:2715 face_value_gate <> e:5 var
+R2744:2750 proof_grade_model <> GateRed constr
+R2727:2735 proof_grade_model <> GateGreen constr
+R2681:2687 proof_grade_model <> GateRed constr
+R2630:2636 proof_grade_model <> GateRed constr
+prf 2762:2792 <> ml_vacuous_even_with_magic_zero
+binder 2803:2803 <> e:6
+R2829:2832 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2825:2827 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2808:2822 face_value_gate <> obj_magic_count proj
+R2824:2824 face_value_gate <> e:6 var
+R2858:2861 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2851:2853 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2843:2847 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R2833:2840 face_value_gate <> ml_bytes proj
+R2842:2842 face_value_gate <> e:6 var
+R2854:2857 Corelib.Init.Datatypes <> true constr
+R2874:2876 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2862:2871 face_value_gate <> value_gate def
+R2873:2873 face_value_gate <> e:6 var
+R2877:2883 proof_grade_model <> GateRed constr
+R2916:2925 face_value_gate <> value_gate def
+prf 2967:2995 <> missing_witness_symbol_is_red
+binder 3006:3006 <> e:7
+R3039:3042 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3031:3033 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3011:3028 face_value_gate <> has_witness_symbol proj
+R3030:3030 face_value_gate <> e:7 var
+R3034:3038 Corelib.Init.Datatypes <> false constr
+R3055:3057 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3043:3052 face_value_gate <> value_gate def
+R3054:3054 face_value_gate <> e:7 var
+R3058:3064 proof_grade_model <> GateRed constr
+R3094:3103 face_value_gate <> value_gate def
+R3126:3130 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R3116:3123 face_value_gate <> ml_bytes proj
+rec 3520:3530 <> witness_sig
+proj 3551:3567 <> type_only_mention
+proj 3579:3589 <> let_binding
+R3571:3574 Corelib.Init.Datatypes <> bool ind
+R3593:3596 Corelib.Init.Datatypes <> bool ind
+def 3613:3630 <> ml_has_let_binding
+R3637:3647 face_value_gate <> witness_sig rec
+binder 3633:3633 <> w:11
+R3652:3655 Corelib.Init.Datatypes <> bool ind
+R3660:3670 face_value_gate <> let_binding proj
+R3672:3672 face_value_gate <> w:11 var
+prf 3684:3715 <> type_only_name_not_witness_value
+R3731:3744 face_value_gate <> extraction_sig rec
+binder 3727:3727 <> e:12
+R3752:3762 face_value_gate <> witness_sig rec
+binder 3748:3748 <> w:13
+R3796:3801 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3788:3790 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3768:3785 face_value_gate <> ml_has_let_binding def
+R3787:3787 face_value_gate <> w:13 var
+R3791:3795 Corelib.Init.Datatypes <> false constr
+R3876:3878 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3802:3811 face_value_gate <> value_gate def
+R3814:3818 face_value_gate <> mkExt constr
+R3821:3828 face_value_gate <> ml_bytes proj
+R3830:3830 face_value_gate <> e:12 var
+R3834:3851 face_value_gate <> ml_has_let_binding def
+R3853:3853 face_value_gate <> w:13 var
+R3857:3871 face_value_gate <> obj_magic_count proj
+R3873:3873 face_value_gate <> e:12 var
+R3879:3885 proof_grade_model <> GateRed constr
+R3928:3956 face_value_gate <> missing_witness_symbol_is_red thm
+rec 4251:4268 <> extraction_sig_ext
+proj 4290:4297 <> vl_bytes
+proj 4308:4317 <> vl_witness
+proj 4329:4340 <> obj_magic_ml
+proj 4351:4363 <> obj_magic_mli
+R4301:4303 Corelib.Init.Datatypes <> nat ind
+R4321:4324 Corelib.Init.Datatypes <> bool ind
+R4344:4346 Corelib.Init.Datatypes <> nat ind
+R4367:4369 Corelib.Init.Datatypes <> nat ind
+def 4386:4399 <> value_gate_ext
+R4406:4423 face_value_gate <> extraction_sig_ext rec
+binder 4402:4402 <> e:19
+R4428:4439 proof_grade_model <> gate_verdict ind
+R4459:4463 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R4449:4456 face_value_gate <> vl_bytes proj
+R4458:4458 face_value_gate <> e:19 var
+R4491:4494 Corelib.Init.Datatypes <> negb def
+R4497:4506 face_value_gate <> vl_witness proj
+R4508:4508 face_value_gate <> e:19 var
+R4548:4551 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R4534:4545 face_value_gate <> obj_magic_ml proj
+R4547:4547 face_value_gate <> e:19 var
+R4634:4640 proof_grade_model <> GateRed constr
+R4587:4590 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R4572:4584 face_value_gate <> obj_magic_mli proj
+R4586:4586 face_value_gate <> e:19 var
+R4613:4619 proof_grade_model <> GateRed constr
+R4598:4606 proof_grade_model <> GateGreen constr
+R4516:4522 proof_grade_model <> GateRed constr
+R4473:4479 proof_grade_model <> GateRed constr
+prf 4652:4680 <> value_gate_ext_green_all_four
+binder 4691:4691 <> e:20
+R4724:4727 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4696:4696 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4715:4718 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4707:4711 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R4697:4704 face_value_gate <> vl_bytes proj
+R4706:4706 face_value_gate <> e:20 var
+R4719:4723 Corelib.Init.Datatypes <> false constr
+R4747:4752 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4740:4742 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4728:4737 face_value_gate <> vl_witness proj
+R4739:4739 face_value_gate <> e:20 var
+R4743:4746 Corelib.Init.Datatypes <> true constr
+R4771:4774 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4767:4769 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4753:4764 face_value_gate <> obj_magic_ml proj
+R4766:4766 face_value_gate <> e:20 var
+R4794:4799 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4790:4792 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4775:4787 face_value_gate <> obj_magic_mli proj
+R4789:4789 face_value_gate <> e:20 var
+R4816:4818 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4800:4813 face_value_gate <> value_gate_ext def
+R4815:4815 face_value_gate <> e:20 var
+R4819:4827 proof_grade_model <> GateGreen constr
+R4870:4883 face_value_gate <> value_gate_ext def
+prf 4965:4994 <> value_gate_ext_bytes_under_red
+binder 5005:5005 <> e:21
+R5037:5040 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5010:5010 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5029:5032 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5021:5025 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R5011:5018 face_value_gate <> vl_bytes proj
+R5020:5020 face_value_gate <> e:21 var
+R5033:5036 Corelib.Init.Datatypes <> true constr
+R5057:5059 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5041:5054 face_value_gate <> value_gate_ext def
+R5056:5056 face_value_gate <> e:21 var
+R5060:5066 proof_grade_model <> GateRed constr
+R5096:5109 face_value_gate <> value_gate_ext def
+prf 5151:5184 <> value_gate_ext_missing_witness_red
+binder 5195:5195 <> e:22
+R5220:5223 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5212:5214 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5200:5209 face_value_gate <> vl_witness proj
+R5211:5211 face_value_gate <> e:22 var
+R5215:5219 Corelib.Init.Datatypes <> false constr
+R5240:5242 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5224:5237 face_value_gate <> value_gate_ext def
+R5239:5239 face_value_gate <> e:22 var
+R5243:5249 proof_grade_model <> GateRed constr
+R5281:5294 face_value_gate <> value_gate_ext def
+R5319:5323 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R5309:5316 face_value_gate <> vl_bytes proj
+prf 5385:5411 <> value_gate_ext_ml_magic_red
+binder 5422:5422 <> e:23
+R5446:5449 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5441:5444 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R5427:5438 face_value_gate <> obj_magic_ml proj
+R5440:5440 face_value_gate <> e:23 var
+R5466:5468 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5450:5463 face_value_gate <> value_gate_ext def
+R5465:5465 face_value_gate <> e:23 var
+R5469:5475 proof_grade_model <> GateRed constr
+R5506:5519 face_value_gate <> value_gate_ext def
+R5544:5548 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R5534:5541 face_value_gate <> vl_bytes proj
+R5584:5593 face_value_gate <> vl_witness proj
+R5643:5646 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R5629:5640 face_value_gate <> obj_magic_ml proj
+R5685:5694 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+prf 5737:5764 <> value_gate_ext_mli_magic_red
+binder 5775:5775 <> e:24
+R5800:5803 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5795:5798 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R5780:5792 face_value_gate <> obj_magic_mli proj
+R5794:5794 face_value_gate <> e:24 var
+R5820:5822 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5804:5817 face_value_gate <> value_gate_ext def
+R5819:5819 face_value_gate <> e:24 var
+R5823:5829 proof_grade_model <> GateRed constr
+R5860:5873 face_value_gate <> value_gate_ext def
+R5898:5902 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R5888:5895 face_value_gate <> vl_bytes proj
+R5938:5947 face_value_gate <> vl_witness proj
+R5997:6000 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R5983:5994 face_value_gate <> obj_magic_ml proj
+R6050:6053 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R6035:6047 face_value_gate <> obj_magic_mli proj
+R6092:6101 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+def 6607:6611 <> andb3
+R6622:6625 Corelib.Init.Datatypes <> bool ind
+binder 6614:6614 <> a:25
+binder 6616:6616 <> b:26
+binder 6618:6618 <> c:27
+R6630:6633 Corelib.Init.Datatypes <> bool ind
+R6644:6647 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6639:6642 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6638:6638 face_value_gate <> a:25 var
+R6643:6643 face_value_gate <> b:26 var
+R6648:6648 face_value_gate <> c:27 var
+prf 6658:6671 <> andb3_true_inv
+R6690:6693 Corelib.Init.Datatypes <> bool ind
+binder 6682:6682 <> a:28
+binder 6684:6684 <> b:29
+binder 6686:6686 <> c:30
+R6716:6719 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6709:6711 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6704:6707 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6699:6702 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6698:6698 face_value_gate <> a:28 var
+R6703:6703 face_value_gate <> b:29 var
+R6708:6708 face_value_gate <> c:30 var
+R6712:6715 Corelib.Init.Datatypes <> true constr
+R6728:6731 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6721:6723 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6720:6720 face_value_gate <> a:28 var
+R6724:6727 Corelib.Init.Datatypes <> true constr
+R6740:6743 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6733:6735 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6732:6732 face_value_gate <> b:29 var
+R6736:6739 Corelib.Init.Datatypes <> true constr
+R6745:6747 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6744:6744 face_value_gate <> c:30 var
+R6748:6751 Corelib.Init.Datatypes <> true constr
+prf 6907:6922 <> andb3_true_intro
+R6941:6944 Corelib.Init.Datatypes <> bool ind
+binder 6933:6933 <> a:31
+binder 6935:6935 <> b:32
+binder 6937:6937 <> c:33
+R6957:6960 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6950:6952 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6949:6949 face_value_gate <> a:31 var
+R6953:6956 Corelib.Init.Datatypes <> true constr
+R6969:6972 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6962:6964 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6961:6961 face_value_gate <> b:32 var
+R6965:6968 Corelib.Init.Datatypes <> true constr
+R6981:6984 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6974:6976 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6973:6973 face_value_gate <> c:33 var
+R6977:6980 Corelib.Init.Datatypes <> true constr
+R6996:6998 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6991:6994 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6986:6989 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R6985:6985 face_value_gate <> a:31 var
+R6990:6990 face_value_gate <> b:32 var
+R6995:6995 face_value_gate <> c:33 var
+R6999:7002 Corelib.Init.Datatypes <> true constr
+def 7087:7103 <> prop_bridge_legal
+R7168:7171 Corelib.Init.Datatypes <> bool ind
+binder 7108:7123 <> set_carried_stmt:34
+binder 7125:7144 <> set_witness_computed:35
+binder 7146:7164 <> product_has_witness:36
+R7176:7179 Corelib.Init.Datatypes <> bool ind
+R7186:7190 face_value_gate <> andb3 def
+R7192:7207 face_value_gate <> set_carried_stmt:34 var
+R7209:7228 face_value_gate <> set_witness_computed:35 var
+R7230:7248 face_value_gate <> product_has_witness:36 var
+prf 7260:7286 <> prop_bridge_legal_iff_three
+R7305:7308 Corelib.Init.Datatypes <> bool ind
+binder 7297:7297 <> a:37
+binder 7299:7299 <> b:38
+binder 7301:7301 <> c:39
+R7343:7347 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R7336:7338 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7313:7329 face_value_gate <> prop_bridge_legal def
+R7331:7331 face_value_gate <> a:37 var
+R7333:7333 face_value_gate <> b:38 var
+R7335:7335 face_value_gate <> c:39 var
+R7339:7342 Corelib.Init.Datatypes <> true constr
+R7356:7359 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7349:7351 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7348:7348 face_value_gate <> a:37 var
+R7352:7355 Corelib.Init.Datatypes <> true constr
+R7368:7371 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7361:7363 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7360:7360 face_value_gate <> b:38 var
+R7364:7367 Corelib.Init.Datatypes <> true constr
+R7373:7375 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7372:7372 face_value_gate <> c:39 var
+R7376:7379 Corelib.Init.Datatypes <> true constr
+R7412:7428 face_value_gate <> prop_bridge_legal def
+R7431:7435 face_value_gate <> andb3 def
+R7479:7492 face_value_gate <> andb3_true_inv thm
+R7535:7550 face_value_gate <> andb3_true_intro thm
+def 7582:7599 <> face_audit_verdict
+R7667:7670 Corelib.Init.Datatypes <> bool ind
+binder 7604:7611 <> bare_qle:40
+binder 7613:7623 <> bridge_used:41
+binder 7625:7635 <> set_carried:42
+binder 7637:7647 <> set_witness:43
+binder 7649:7663 <> product_witness:44
+R7675:7686 proof_grade_model <> gate_verdict ind
+R7696:7703 face_value_gate <> bare_qle:40 var
+R7728:7738 face_value_gate <> bridge_used:41 var
+R7867:7875 proof_grade_model <> GateGreen constr
+R7758:7774 face_value_gate <> prop_bridge_legal def
+R7776:7786 face_value_gate <> set_carried:42 var
+R7788:7798 face_value_gate <> set_witness:43 var
+R7800:7814 face_value_gate <> product_witness:44 var
+R7846:7852 proof_grade_model <> GateRed constr
+R7831:7839 proof_grade_model <> GateGreen constr
+R7710:7716 proof_grade_model <> GateRed constr
+prf 7887:7908 <> bare_qle_window_is_red
+binder 7919:7929 <> bridge_used:45
+binder 7931:7932 <> sc:46
+binder 7934:7935 <> sw:47
+binder 7937:7938 <> pw:48
+R7987:7989 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7943:7960 face_value_gate <> face_audit_verdict def
+R7962:7965 Corelib.Init.Datatypes <> true constr
+R7967:7977 face_value_gate <> bridge_used:45 var
+R7979:7980 face_value_gate <> sc:46 var
+R7982:7983 face_value_gate <> sw:47 var
+R7985:7986 face_value_gate <> pw:48 var
+R7990:7996 proof_grade_model <> GateRed constr
+R8044:8061 face_value_gate <> face_audit_verdict def
+prf 8154:8174 <> illegal_bridge_is_red
+binder 8185:8192 <> bare_qle:49
+binder 8194:8195 <> sc:50
+binder 8197:8198 <> sw:51
+binder 8200:8201 <> pw:52
+R8240:8245 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8232:8234 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8206:8222 face_value_gate <> prop_bridge_legal def
+R8224:8225 face_value_gate <> sc:50 var
+R8227:8228 face_value_gate <> sw:51 var
+R8230:8231 face_value_gate <> pw:52 var
+R8235:8239 Corelib.Init.Datatypes <> false constr
+R8287:8289 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8246:8263 face_value_gate <> face_audit_verdict def
+R8265:8272 face_value_gate <> bare_qle:49 var
+R8274:8277 Corelib.Init.Datatypes <> true constr
+R8279:8280 face_value_gate <> sc:50 var
+R8282:8283 face_value_gate <> sw:51 var
+R8285:8286 face_value_gate <> pw:52 var
+R8290:8296 proof_grade_model <> GateRed constr
+R8348:8365 face_value_gate <> face_audit_verdict def
+prf 8451:8471 <> legal_bridge_is_green
+binder 8482:8483 <> sc:53
+binder 8485:8486 <> sw:54
+binder 8488:8489 <> pw:55
+R8527:8532 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8520:8522 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8494:8510 face_value_gate <> prop_bridge_legal def
+R8512:8513 face_value_gate <> sc:53 var
+R8515:8516 face_value_gate <> sw:54 var
+R8518:8519 face_value_gate <> pw:55 var
+R8523:8526 Corelib.Init.Datatypes <> true constr
+R8571:8573 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8533:8550 face_value_gate <> face_audit_verdict def
+R8552:8556 Corelib.Init.Datatypes <> false constr
+R8558:8561 Corelib.Init.Datatypes <> true constr
+R8563:8564 face_value_gate <> sc:53 var
+R8566:8567 face_value_gate <> sw:54 var
+R8569:8570 face_value_gate <> pw:55 var
+R8574:8582 proof_grade_model <> GateGreen constr
+R8625:8642 face_value_gate <> face_audit_verdict def
+ind 8999:9010 <> ladder_stage
+constr 9023:9036 <> L4aExtractable
+constr 9040:9052 <> L4bExecutable
+constr 9056:9064 <> L4cUsable
+constr 9068:9080 <> L4dPerformant
+constr 9084:9102 <> L4eMeetsExpectation
+scheme 8999:9010 <> ladder_stage_rect
+scheme 8999:9010 <> ladder_stage_ind
+scheme 8999:9010 <> ladder_stage_rec
+scheme 8999:9010 <> ladder_stage_sind
+rec 9113:9127 <> ladder_evidence
+proj 9151:9156 <> l4a_ok
+proj 9168:9173 <> l4b_ok
+proj 9185:9190 <> l4c_ok
+proj 9202:9207 <> l4d_ok
+proj 9219:9224 <> l4e_ok
+R9160:9163 Corelib.Init.Datatypes <> bool ind
+R9177:9180 Corelib.Init.Datatypes <> bool ind
+R9194:9197 Corelib.Init.Datatypes <> bool ind
+R9211:9214 Corelib.Init.Datatypes <> bool ind
+R9228:9231 Corelib.Init.Datatypes <> bool ind
+def 9248:9256 <> stage_nat
+R9264:9275 face_value_gate <> ladder_stage ind
+binder 9259:9260 <> st:64
+R9280:9282 Corelib.Init.Datatypes <> nat ind
+R9295:9296 face_value_gate <> st:64 var
+R9307:9320 face_value_gate <> L4aExtractable constr
+R9329:9341 face_value_gate <> L4bExecutable constr
+R9350:9358 face_value_gate <> L4cUsable constr
+R9369:9381 face_value_gate <> L4dPerformant constr
+R9390:9408 face_value_gate <> L4eMeetsExpectation constr
+def 9434:9441 <> stage_ge
+R9450:9461 face_value_gate <> ladder_stage ind
+binder 9444:9444 <> a:66
+binder 9446:9446 <> b:67
+R9466:9469 Corelib.Init.Datatypes <> bool ind
+R9476:9482 Stdlib.Arith.PeanoNat Nat leb def
+R9485:9493 face_value_gate <> stage_nat def
+R9495:9495 face_value_gate <> b:67 var
+R9499:9507 face_value_gate <> stage_nat def
+R9509:9509 face_value_gate <> a:66 var
+def 9525:9537 <> highest_stage
+R9544:9558 face_value_gate <> ladder_evidence rec
+binder 9540:9540 <> e:68
+R9563:9574 face_value_gate <> ladder_stage ind
+R9628:9631 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9616:9619 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9604:9607 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9592:9595 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9584:9589 face_value_gate <> l4a_ok proj
+R9591:9591 face_value_gate <> e:68 var
+R9596:9601 face_value_gate <> l4b_ok proj
+R9603:9603 face_value_gate <> e:68 var
+R9608:9613 face_value_gate <> l4c_ok proj
+R9615:9615 face_value_gate <> e:68 var
+R9620:9625 face_value_gate <> l4d_ok proj
+R9627:9627 face_value_gate <> e:68 var
+R9632:9637 face_value_gate <> l4e_ok proj
+R9639:9639 face_value_gate <> e:68 var
+R9710:9713 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9698:9701 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9686:9689 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9678:9683 face_value_gate <> l4a_ok proj
+R9685:9685 face_value_gate <> e:68 var
+R9690:9695 face_value_gate <> l4b_ok proj
+R9697:9697 face_value_gate <> e:68 var
+R9702:9707 face_value_gate <> l4c_ok proj
+R9709:9709 face_value_gate <> e:68 var
+R9714:9719 face_value_gate <> l4d_ok proj
+R9721:9721 face_value_gate <> e:68 var
+R9774:9777 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9762:9765 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9754:9759 face_value_gate <> l4a_ok proj
+R9761:9761 face_value_gate <> e:68 var
+R9766:9771 face_value_gate <> l4b_ok proj
+R9773:9773 face_value_gate <> e:68 var
+R9778:9783 face_value_gate <> l4c_ok proj
+R9785:9785 face_value_gate <> e:68 var
+R9822:9825 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R9814:9819 face_value_gate <> l4a_ok proj
+R9821:9821 face_value_gate <> e:68 var
+R9826:9831 face_value_gate <> l4b_ok proj
+R9833:9833 face_value_gate <> e:68 var
+R9863:9876 face_value_gate <> L4aExtractable constr
+R9842:9854 face_value_gate <> L4bExecutable constr
+R9794:9802 face_value_gate <> L4cUsable constr
+R9730:9742 face_value_gate <> L4dPerformant constr
+R9648:9666 face_value_gate <> L4eMeetsExpectation constr
+prf 9888:9912 <> stage_reach_4b_implies_4a
+binder 9923:9923 <> e:69
+R9975:9978 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9968:9970 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9928:9935 face_value_gate <> stage_ge def
+R9938:9950 face_value_gate <> highest_stage def
+R9952:9952 face_value_gate <> e:69 var
+R9955:9967 face_value_gate <> L4bExecutable constr
+R9971:9974 Corelib.Init.Datatypes <> true constr
+R9987:9989 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9979:9984 face_value_gate <> l4a_ok proj
+R9986:9986 face_value_gate <> e:69 var
+R9990:9993 Corelib.Init.Datatypes <> true constr
+R10024:10036 face_value_gate <> highest_stage def
+R10039:10046 face_value_gate <> stage_ge def
+R10066:10071 face_value_gate <> l4a_ok proj
+R10093:10098 face_value_gate <> l4b_ok proj
+R10124:10129 face_value_gate <> l4c_ok proj
+R10152:10157 face_value_gate <> l4d_ok proj
+R10183:10188 face_value_gate <> l4e_ok proj
+prf 10256:10280 <> stage_reach_4c_implies_4b
+binder 10291:10291 <> e:70
+R10339:10342 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10332:10334 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10296:10303 face_value_gate <> stage_ge def
+R10306:10318 face_value_gate <> highest_stage def
+R10320:10320 face_value_gate <> e:70 var
+R10323:10331 face_value_gate <> L4cUsable constr
+R10335:10338 Corelib.Init.Datatypes <> true constr
+R10351:10353 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10343:10348 face_value_gate <> l4b_ok proj
+R10350:10350 face_value_gate <> e:70 var
+R10354:10357 Corelib.Init.Datatypes <> true constr
+R10388:10400 face_value_gate <> highest_stage def
+R10403:10410 face_value_gate <> stage_ge def
+R10430:10435 face_value_gate <> l4a_ok proj
+R10457:10462 face_value_gate <> l4b_ok proj
+R10488:10493 face_value_gate <> l4c_ok proj
+R10516:10521 face_value_gate <> l4d_ok proj
+R10547:10552 face_value_gate <> l4e_ok proj
+prf 10620:10644 <> stage_reach_4d_implies_4c
+binder 10655:10655 <> e:71
+R10707:10710 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10700:10702 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10660:10667 face_value_gate <> stage_ge def
+R10670:10682 face_value_gate <> highest_stage def
+R10684:10684 face_value_gate <> e:71 var
+R10687:10699 face_value_gate <> L4dPerformant constr
+R10703:10706 Corelib.Init.Datatypes <> true constr
+R10719:10721 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10711:10716 face_value_gate <> l4c_ok proj
+R10718:10718 face_value_gate <> e:71 var
+R10722:10725 Corelib.Init.Datatypes <> true constr
+R10756:10768 face_value_gate <> highest_stage def
+R10771:10778 face_value_gate <> stage_ge def
+R10798:10803 face_value_gate <> l4a_ok proj
+R10825:10830 face_value_gate <> l4b_ok proj
+R10856:10861 face_value_gate <> l4c_ok proj
+R10884:10889 face_value_gate <> l4d_ok proj
+R10915:10920 face_value_gate <> l4e_ok proj
+prf 10988:11012 <> stage_reach_4e_implies_4d
+binder 11023:11023 <> e:72
+R11081:11084 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11074:11076 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11028:11035 face_value_gate <> stage_ge def
+R11038:11050 face_value_gate <> highest_stage def
+R11052:11052 face_value_gate <> e:72 var
+R11055:11073 face_value_gate <> L4eMeetsExpectation constr
+R11077:11080 Corelib.Init.Datatypes <> true constr
+R11093:11095 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11085:11090 face_value_gate <> l4d_ok proj
+R11092:11092 face_value_gate <> e:72 var
+R11096:11099 Corelib.Init.Datatypes <> true constr
+R11130:11142 face_value_gate <> highest_stage def
+R11145:11152 face_value_gate <> stage_ge def
+R11172:11177 face_value_gate <> l4a_ok proj
+R11199:11204 face_value_gate <> l4b_ok proj
+R11230:11235 face_value_gate <> l4c_ok proj
+R11258:11263 face_value_gate <> l4d_ok proj
+R11289:11294 face_value_gate <> l4e_ok proj
+prf 11362:11380 <> stage_ge_transitive
+R11399:11410 face_value_gate <> ladder_stage ind
+binder 11391:11391 <> a:73
+binder 11393:11393 <> b:74
+binder 11395:11395 <> c:75
+R11434:11437 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11427:11429 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11415:11422 face_value_gate <> stage_ge def
+R11424:11424 face_value_gate <> a:73 var
+R11426:11426 face_value_gate <> b:74 var
+R11430:11433 Corelib.Init.Datatypes <> true constr
+R11457:11460 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11450:11452 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11438:11445 face_value_gate <> stage_ge def
+R11447:11447 face_value_gate <> b:74 var
+R11449:11449 face_value_gate <> c:75 var
+R11453:11456 Corelib.Init.Datatypes <> true constr
+R11473:11475 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11461:11468 face_value_gate <> stage_ge def
+R11470:11470 face_value_gate <> a:73 var
+R11472:11472 face_value_gate <> c:75 var
+R11476:11479 Corelib.Init.Datatypes <> true constr
+R11518:11525 face_value_gate <> stage_ge def
+R11541:11550 Stdlib.Arith.PeanoNat Nat leb_le thm
+R11565:11574 Stdlib.Arith.PeanoNat Nat leb_le thm
+R11591:11600 Stdlib.Arith.PeanoNat Nat leb_le thm
+R11633:11641 face_value_gate <> stage_nat def
+R11609:11620 Stdlib.Arith.PeanoNat Nat le_trans thm
+def 12065:12075 <> verdict_nat
+R12082:12093 proof_grade_model <> gate_verdict ind
+binder 12078:12078 <> v:76
+R12098:12100 Corelib.Init.Datatypes <> nat ind
+R12113:12113 face_value_gate <> v:76 var
+R12120:12128 proof_grade_model <> GateGreen constr
+R12137:12143 proof_grade_model <> GateRed constr
+def 12167:12178 <> row_of_value
+R12185:12202 face_value_gate <> extraction_sig_ext rec
+binder 12181:12181 <> e:78
+R12207:12209 Corelib.Init.Datatypes <> nat ind
+R12388:12392 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12340:12344 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12293:12297 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12216:12216 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12252:12257 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12230:12234 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'<=?'_x not
+R12220:12227 face_value_gate <> vl_bytes proj
+R12229:12229 face_value_gate <> e:78 var
+R12259:12262 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12292:12292 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12266:12275 face_value_gate <> vl_witness proj
+R12277:12277 face_value_gate <> e:78 var
+R12299:12302 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12339:12339 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12320:12323 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R12306:12317 face_value_gate <> obj_magic_ml proj
+R12319:12319 face_value_gate <> e:78 var
+R12346:12349 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12387:12387 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12368:12371 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'=?'_x not
+R12353:12365 face_value_gate <> obj_magic_mli proj
+R12367:12367 face_value_gate <> e:78 var
+R12395:12397 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12398:12408 face_value_gate <> verdict_nat def
+R12411:12424 face_value_gate <> value_gate_ext def
+R12426:12426 face_value_gate <> e:78 var
+def 12442:12454 <> row_of_ladder
+R12461:12475 face_value_gate <> ladder_evidence rec
+binder 12457:12457 <> e:79
+R12480:12482 Corelib.Init.Datatypes <> nat ind
+R12657:12661 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12620:12624 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12586:12588 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12550:12554 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12489:12489 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12515:12518 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12493:12498 face_value_gate <> l4a_ok proj
+R12500:12500 face_value_gate <> e:79 var
+R12520:12523 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12549:12549 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12527:12532 face_value_gate <> l4b_ok proj
+R12534:12534 face_value_gate <> e:79 var
+R12556:12559 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12585:12585 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12563:12568 face_value_gate <> l4c_ok proj
+R12570:12570 face_value_gate <> e:79 var
+R12590:12593 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12619:12619 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12597:12602 face_value_gate <> l4d_ok proj
+R12604:12604 face_value_gate <> e:79 var
+R12627:12630 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12656:12656 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12634:12639 face_value_gate <> l4e_ok proj
+R12641:12641 face_value_gate <> e:79 var
+R12664:12666 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12667:12675 face_value_gate <> stage_nat def
+R12678:12690 face_value_gate <> highest_stage def
+R12692:12692 face_value_gate <> e:79 var
+def 12708:12718 <> row_of_face
+R12744:12747 Corelib.Init.Datatypes <> bool ind
+binder 12721:12724 <> bare:80
+binder 12726:12731 <> bridge:81
+binder 12733:12734 <> sc:82
+binder 12736:12737 <> sw:83
+binder 12739:12740 <> pw:84
+R12752:12754 Corelib.Init.Datatypes <> nat ind
+R12905:12909 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12874:12878 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12846:12848 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12816:12820 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12761:12761 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12783:12786 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12765:12768 face_value_gate <> bare:80 var
+R12788:12791 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12815:12815 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12795:12800 face_value_gate <> bridge:81 var
+R12822:12825 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12845:12845 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12829:12830 face_value_gate <> sc:82 var
+R12850:12853 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12873:12873 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12857:12858 face_value_gate <> sw:83 var
+R12881:12884 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12904:12904 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12888:12889 face_value_gate <> pw:84 var
+R12912:12914 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R12915:12925 face_value_gate <> verdict_nat def
+R12928:12945 face_value_gate <> face_audit_verdict def
+R12947:12950 face_value_gate <> bare:80 var
+R12952:12957 face_value_gate <> bridge:81 var
+R12959:12960 face_value_gate <> sc:82 var
+R12962:12963 face_value_gate <> sw:83 var
+R12965:12966 face_value_gate <> pw:84 var
+R13189:13219 face_value_gate <> ml_vacuous_even_with_magic_zero thm
+R13240:13268 face_value_gate <> missing_witness_symbol_is_red thm
+R13289:13320 face_value_gate <> type_only_name_not_witness_value thm
+R13341:13354 face_value_gate <> andb3_true_inv thm
+R13375:13390 face_value_gate <> andb3_true_intro thm
+R13411:13439 face_value_gate <> value_gate_ext_green_all_four thm
+R13460:13489 face_value_gate <> value_gate_ext_bytes_under_red thm
+R13510:13543 face_value_gate <> value_gate_ext_missing_witness_red thm
+R13564:13590 face_value_gate <> value_gate_ext_ml_magic_red thm
+R13611:13638 face_value_gate <> value_gate_ext_mli_magic_red thm
+R13659:13685 face_value_gate <> prop_bridge_legal_iff_three thm
+R13706:13727 face_value_gate <> bare_qle_window_is_red thm
+R13748:13768 face_value_gate <> illegal_bridge_is_red thm
+R13789:13809 face_value_gate <> legal_bridge_is_green thm
+R13830:13854 face_value_gate <> stage_reach_4b_implies_4a thm
+R13875:13899 face_value_gate <> stage_reach_4c_implies_4b thm
+R13920:13944 face_value_gate <> stage_reach_4d_implies_4c thm
+R13965:13989 face_value_gate <> stage_reach_4e_implies_4d thm
+R14010:14028 face_value_gate <> stage_ge_transitive thm
