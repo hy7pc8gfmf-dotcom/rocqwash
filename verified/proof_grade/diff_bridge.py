@@ -365,13 +365,39 @@ def classify_capture_text(text):
 # timeout, tree-kill on expiry, and a bounded second drain.
 # ------------------------------------------------------------------
 
-CREATE_NEW_PROCESS_GROUP = 0x00000200
+CREATE_NEW_PROCESS_GROUP = 0x00000200 if os.name == "nt" else 0
+
+
+def opam_mingw_bins(coqc_path):
+    """Derive the mingw DLL search directories from the coqc path."""
+    bins = []
+    bdir = os.path.dirname(os.path.abspath(coqc_path))
+    bins.append(bdir)
+    prefix = os.path.dirname(bdir)
+    opam_root = os.path.dirname(prefix)
+    for cand in (
+        os.path.join(opam_root, ".cygwin", "root", "usr",
+                     "x86_64-w64-mingw32", "sys-root", "mingw", "bin"),
+        os.path.join(opam_root, ".cygwin", "root", "usr", "bin"),
+        os.path.join(opam_root, "lib", "stublibs"),
+    ):
+        if os.path.isdir(cand):
+            bins.append(cand)
+    return bins
 
 
 def run_coqc(coqc, args, cwd, timeout_s=900):
+    """Direct coqc.exe spawn with opam DLL PATH injection (D-5/N-2 law:
+    bare subprocess around opam exec loses the mingw DLL dirs and dies
+    with 0xC0000135) + hard tree-kill on overrun."""
+    env = dict(os.environ)
+    extra = opam_mingw_bins(coqc)
+    if extra:
+        env["PATH"] = ";".join(extra) + ";" + env.get("PATH", "")
     proc = subprocess.Popen(
         [coqc] + args, cwd=cwd, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, creationflags=CREATE_NEW_PROCESS_GROUP)
+        stderr=subprocess.PIPE, creationflags=CREATE_NEW_PROCESS_GROUP,
+        env=env)
     try:
         out, err = proc.communicate(timeout=timeout_s)
         return proc.returncode, out.decode("utf-8", "replace"), \
@@ -416,10 +442,21 @@ def run_default(args):
             (os.path.join(GRADE_DIR, "face_value_gate.v"),
              "face_value_gate"),
         ]
+        # N-2 fix: copy model files to a work build dir and compile there
+        # (prevents .vo/.glob/.aux pollution in the repo tree; the audit
+        # measured 6 tracked files overwritten per bridge run).
+        build_dir = os.path.join(work, "model_build")
+        os.makedirs(build_dir, exist_ok=True)
+        import shutil
+        for src_path, mod in compile_list:
+            dst = os.path.join(build_dir, os.path.basename(src_path))
+            shutil.copyfile(src_path, dst)
+        compile_dir = build_dir
         for src, _mod in compile_list:
+            src_in_build = os.path.join(build_dir, os.path.basename(src))
             rc, out, err = run_coqc(
                 coqc, ["-native-compiler", "no", "-q",
-                       "-Q", GRADE_DIR, "", src], REPO_ROOT)
+                       "-Q", compile_dir, "", src_in_build], compile_dir)
             if rc != 0:
                 raise SystemExit("%s: model compile red rc=%d %s - fail loud"
                                  % (PROG, rc, err[-2000:]))
@@ -427,9 +464,11 @@ def run_default(args):
                            % os.path.basename(src))
             for ln in out.splitlines():
                 capture.append("# %s\n" % ln)
+        driver_build = os.path.join(compile_dir, "vector_driver.v")
+        shutil.copyfile(driver_path, driver_build)
         rc, out, err = run_coqc(
             coqc, ["-native-compiler", "no", "-q",
-                   "-Q", GRADE_DIR, "", driver_path], REPO_ROOT)
+                   "-Q", compile_dir, "", driver_build], compile_dir)
         if rc != 0:
             raise SystemExit("%s: driver compile red rc=%d %s - fail loud "
                              "(a chk lemma disagreement is a live "

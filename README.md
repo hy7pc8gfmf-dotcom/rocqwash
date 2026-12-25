@@ -61,7 +61,7 @@ definitions: [docs/en/architecture.md](docs/en/architecture.md) and
 - **probe** - a trial compile: candidate files are compiled with `rocq c` inside a world and triaged by exit code into washable / born-clean / red-cause classes.
 - **gate4 / gate6 / gate7** - numbered checkpoints on the canonical path: gate4 = comment hygiene; gate6 = census wrapper (`verify/verify_gate6.py`); gate7 = English adaptation (CJK→0 plus the five-field header cap).
 - **W13** - the generation-gap seam probe (`seam/seam_probe.py`): classifies why a washed statement still fails, by four mechanism fingerprints, each mapped to a prescription.
-- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean; the gate is resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest`, `t_r4_conjunction_live`, and `t_r4_conjunction_repo_pass` in `tests/run_tests.sh`: the bundled fixture scope `verify/fixtures/r4_live_pass` reads VERDICT: PASS (exit 0), and the repo-scoped run over the `verified/` tree also reads VERDICT: PASS (exit 0) - the bare and probe extraction products live under `verified/extraction-products/` (emitted by `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 34 modules that compile), and the two former five-pattern stations (`verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`) were adjudicated false_positive (P5 implicit-binder shape) and corrected on 2026-12-24; the adjudication artifact, the coverage boundary (`cure_invariants` carries a standing baseline compile red and no extraction product), and the regeneration commands live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md` - see the honest-boundaries register in README_EN.md.
+- **R4** - the three-source extraction audit: bare full-extraction magic count, probe dual-face, and five-pattern grep must all come back clean; the gate is resident as `verify/r4_conjunction.py` with suite cases `t_r4_conjunction_selftest`, `t_r4_conjunction_live`, and `t_r4_conjunction_repo_pass` in `tests/run_tests.sh`: the bundled fixture scope `verify/fixtures/r4_live_pass` reads VERDICT: PASS (exit 0), and the repo-scoped run over the `verified/` tree also reads VERDICT: PASS (exit 0) - the bare and probe extraction products live under `verified/extraction-products/` (emitted by `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 35 compiled baseline modules), and the two former five-pattern stations (`verified/cure/cure_invariants.v:91` and `verified/protocol/RoundSupport.v:33`) were adjudicated false_positive (P5 implicit-binder shape) and corrected on 2026-12-24; the adjudication artifact, the coverage boundary (`cure_invariants` carries a standing baseline compile red and no extraction product), and the regeneration commands live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md` - see the honest-boundaries register in README_EN.md.
 - **N=N** - the name-table assertion: the extractor reads N statement names before the wash and asserts the washed file declares exactly those N names in the same order (exit 2 on mismatch).
 - **world** - a self-contained copy of a source tree with its own dependency closure; probes compile against a world, and multi-world (UNION v2) manifests freeze per-world md5 trees.
 
@@ -322,10 +322,11 @@ rocqwash/
 > V-1 landing addendum (December 24, 2026, the RW-UPG6-20261224 wave): the repo-scoped
 > run over `verified/` reads VERDICT: PASS (exit 0) - the canonical bare and probe
 > extraction products landed under `verified/extraction-products/` (emitted by
-> `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 34 modules
-> that compile) and the two five-pattern stations were adjudicated false_positive (P5
-> implicit-binder shape) and corrected; the coverage boundary (`cure_invariants` carries a
-> standing baseline compile red and no extraction product) and the per-module evidence
+> `verify/_r4_extract_emit.py` under the pinned Rocq 9.3.0 coqc, covering the 35 compiled
+> baseline modules; the 8 heavy-gate model modules added in the UPg8 wave are not yet in
+> extraction products) and the two five-pattern stations were adjudicated false_positive (P5
+> implicit-binder shape) and corrected; the coverage boundary (`cure_invariants` was fixed
+> on 2026-12-25 with compile rc=0, PA Closed, coqchk Axioms:none) and the per-module evidence
 > live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md`;
 > suite case `t_r4_conjunction_repo_pass` pins the reading; the roster now reads 107 cases.
 

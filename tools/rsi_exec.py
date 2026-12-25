@@ -254,6 +254,14 @@ _PROP_HINT_RE = re.compile(r"\b(Prop\s*[:.]|: Prop\b|\bProp\b)")
 _SET_HINT_RE = re.compile(r"\b(Set|Type|bool|nat|N|Z|Q|list|option)\b")
 _LEAF_TARGET_SIZE = 200  # the auto cut-candidate granularity (lines)
 
+E_FIRE_NOT_AUTHORIZED = "E-FIRE-NOT-AUTHORIZED"
+E_FIRE_RECEIPT_MISSING = "E-FIRE-RECEIPT-MISSING"
+E_FIRE_RECEIPT_STALE = "E-FIRE-RECEIPT-STALE"
+E_FIRE_ANCHOR_DRIFT = "E-FIRE-ANCHOR-DRIFT"
+REQUEST_SCHEMA = "rsi-fire-request/1"
+
+REQUEST_SCHEMA = "rsi-fire-request/1"
+
 CRED_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")
 
 
@@ -1559,9 +1567,40 @@ def _args(repo, **kw):
                 probe_net=False, require_gpg=False, json_out=None,
                 selftest=False, boundary=None, target=None, driver=None,
                 route_ticket=None, cut_lines=None, canonical_names=None,
-                verify_compile=False, timeout_s=None)
+                verify_compile=False, timeout_s=None,
+                fire_request=None)
     base.update(kw)
     return argparse.Namespace(**base)
+
+
+def fire_time_rows():
+    """The exact P4-P8 fire-time command shapes - the single source
+    both the dry-run would_execute rows and the fire-authorize
+    authorized-for-fire rows render from (one list, no drift)."""
+    return [
+        ("P4", "branch-protection dance six steps",
+         "GET repos/<owner>/<name>/branches/<branch>/protection -> PUT "
+         "relax -> git push origin HEAD:<branch> -> PUT restore -> GET "
+         "re-verify -> full evidence trail (on any failure restore "
+         "protection first, retry at most 3, single-flight lock held)"),
+        ("P5", "trust-cache write-back",
+         "vo + _X.vobuild.md5 sidecar + _build_logs land in the local "
+         "trust cache (a local face, never committed to git)"),
+        ("P6", "post-push double verify",
+         "git ls-remote origin refs/heads/<branch> equals the pushed "
+         "sha; the new furnace trigger confirmed via the api face"),
+        ("P7", "four-evidence furnace watch",
+         "gh/api reads only, never self-reported: COQCHK_ALL_PASS + "
+         "gate2 CLEAN + gate5 SELF-HIT PASS + gate7 0/0, and the "
+         "gate7_extract_baseline.json pin md5 verified unchanged in the "
+         "same reading"),
+        ("P8", "progress report + check against the answers",
+         "order rows never decreased, compiled=N re-checked by the "
+         "apply seat against the pre-push state (VERIFIED not "
+         "declared), the observation sentinel keep/discard verdict, "
+         "and the experience row appended"),
+    ]
+
 
 
 def selftest():
