@@ -319,6 +319,27 @@ jobs:
   # context (20261117 run 118: jobs=0 parse death).
   selftest-local:
     name: Self-test suite (Windows (local self-hosted))
+    # CI-DUR-01 (2026-12-25): the pipeline-duration regression, dissected
+    # per run before this cure. The regression lives entirely in this lane
+    # (hosted Windows suite steps across the same four pushes: 481/432/526/
+    # 506s - noise, no growth; this lane's suite step: 693s -> 1784s (red,
+    # t_evolve + t_tool_selftests, the documented extreme-load class) ->
+    # 745s -> 891s while desk-side parity live-fire ran concurrently).
+    # Three contributing causes, three cures in this job:
+    #   1. No fingerprint verdict gate (the hosted lanes got one in the
+    #      RED-CI-03 era; this lane re-swept everything on every push) ->
+    #      the same gate, keyed to a desk-local marker file (no cache
+    #      service dependency: the marker lives beside the persistent
+    #      runner workspace and survives across runs).
+    #   2. Serial execution (PR #264 shipped the suite's parallel roster
+    #      mode and no lane ever set the env) -> ROCWASH_SUITE_JOBS=6 on
+    #      the 16-core desk.
+    #   3. Unmanaged bidirectional desk contention (wave batteries and
+    #      seat landings collide with this lane; the 674-1822s sample band
+    #      below IS that contention) -> the desk-load census step records
+    #      advisory data per run so the band stays attributable, and the
+    #      desk-side battery drivers honor a Runner.Worker in-flight probe
+    #      (wave-side, not this file).
     # RW-PERF-01 (2026-12-23) budget re-measure, dated per the timeline-misreport
     # law. Same-host 87-case segment samples: 987s and 1822s (audit 20261222,
     # run history; the 1822s reading under extreme load), 674s (recon
@@ -343,6 +364,12 @@ jobs:
     if: github.ref == 'refs/heads/main'
     env:
       ROCWASH_PY: python
+      # CI-DUR-01 (2026-12-25): the parallel roster mode (PR #264) had zero
+      # CI wiring - every push swept the stable roster serially. 6 jobs on
+      # the 16-core desk; the parallel path keeps the CASES-order report
+      # pass (byte-identical verdict shape; the roster is never written at
+      # run time).
+      ROCWASH_SUITE_JOBS: "6"
       ROCWASH_TESTS_EXCLUDE: "t_retrofit_dryrun t_verify_vo t_push_gate t_cpu_guard_direct_smoke t_cpu_guard_direct_rc t_verify_fresh t_extract_magic t_probe_engine t_cw_entry t_registry_union t_toolchain_dyld_doctor t_contrib_intake"
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: "1"
@@ -355,14 +382,66 @@ jobs:
           # workspace every run and false-flags DRIFT (20261116 red chain)
           fetch-depth: 0
 
-      - name: Run self-test suite (stable roster)
+      - name: Desk load census (advisory data, CI-DUR-01)
+        run: |
+          echo "desk-load epoch=$(date +%s) cores=${NUMBER_OF_PROCESSORS:-?}"
+          echo "python-procs=$(tasklist 2>/dev/null | grep -ci 'python' || true) coqc-procs=$(tasklist 2>/dev/null | grep -ci 'coqc' || true)"
+
+      - name: Fingerprint gate
+        id: fp
+        run: |
+          # Same committed-tree formula as the hosted lanes (hashFiles
+          # negation patterns are dead on the runner - 2026-11-19 - so the
+          # blob listing minus the pure-prose allowlist is hashed with git
+          # itself; RED-CI-03 content-class zh exemption included verbatim).
+          FP="$( (git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$'; git ls-tree -r HEAD -- README.zh.md) | git hash-object --stdin)"
+          echo "key=ci-verdict-local-win-${FP}" >> "$GITHUB_OUTPUT"
+
+      - name: Decide mode (desk-local verdict marker; rerun/dispatch = always FULL)
+        id: mode
+        run: |
+          # Desk-local marker instead of actions/cache: the runner
+          # workspace's parent directory persists across runs on the
+          # self-hosted machine, so a one-line marker file carries the
+          # last green fingerprint with no cache-service dependency (the
+          # desk's network path to the cache service is not assumed).
+          MARKER="${{ github.workspace }}/../.ci-verdict-marker-local"
+          if [ "${{ github.run_attempt }}" != "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=FULL" >> "$GITHUB_OUTPUT"
+          elif [ -f "$MARKER" ] && grep -q "${{ steps.fp.outputs.key }}" "$MARKER"; then
+            echo "mode=ANCHORS" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=FULL" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run self-test suite (stable roster, FULL - fingerprint cold / rerun / dispatch)
+        if: steps.mode.outputs.mode == 'FULL'
         run: bash tests/run_tests.sh
+
+      - name: Count-guard live gate (FULL - six-face roster counts re-derived)
+        if: steps.mode.outputs.mode == 'FULL'
+        run: $ROCWASH_PY -I tools/count_guard.py --repo .
+
+      - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
+        if: steps.mode.outputs.mode == 'FULL'
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
+
+      - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
+        if: steps.mode.outputs.mode == 'ANCHORS'
+        env:
+          ROCWASH_TESTS_ONLY: "t_frozen8 t_frozen8_check t_frozen_call t_precedent_station t_registry_audit"
+        run: bash tests/run_tests.sh
+
+      - name: Mark verdict green (writes the desk-local marker on FULL success)
+        if: success() && steps.mode.outputs.mode == 'FULL'
+        run: echo "${{ steps.fp.outputs.key }} green $(date +%s)" > "${{ github.workspace }}/../.ci-verdict-marker-local"
 
       - name: Suite verdict
         if: always()
         run: |
+          echo "suite-wall epoch_end=$(date +%s)"
           if [ "${{ job.status }}" = "success" ]; then
-            echo "ROCQWASH-CI-ALL-GREEN (stable roster, Windows (local self-hosted); platform-sensitive cases run in flaky-watch; canonical-path cases SKIP off-machine, full sweep on the canonical machine)"
+            echo "ROCQWASH-CI-ALL-GREEN (stable roster, Windows (local self-hosted), mode=${{ steps.mode.outputs.mode }}; platform-sensitive cases run in flaky-watch; canonical-path cases SKIP off-machine, full sweep on the canonical machine)"
           else
             echo "::error::self-test suite red on Windows (local self-hosted) — see the failed step log above"
           fi
