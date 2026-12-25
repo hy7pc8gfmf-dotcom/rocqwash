@@ -382,6 +382,39 @@ jobs:
           # workspace every run and false-flags DRIFT (20261116 red chain)
           fetch-depth: 0
 
+      # CI-ISO-01 (2026-12-25, run 51709639490 red): the desk runner's
+      # global git config carries commit.gpgsign=true; run_tests.sh
+      # isolates fixture commits at its own startup (the 20261224 law),
+        # but the count-guard and ratchet gate steps spawn faces OUTSIDE
+      # that shell - and the ratchet's measure face re-runs
+      # tests/test_tool_selftests.py bare. On the desk that face reds
+      # exactly once per hostile global: tools/change_card_gen,
+      # contrib_intake, evolve, jargon_map_sync all build fixture repos
+      # whose `git commit` aborts under gpgsign (no TTY), so the fixture
+      # branch/HEAD the face asserts on never exists (evolve's literal
+      # symptom: `git show master:order.txt fatal: invalid object name
+      # 'master'`). Discriminated on the desk: bare env -> SHAPE FAULT
+      # rc 1 verbatim; GIT_CONFIG_GLOBAL=empty -> GATE PASS 9 metrics.
+      # The empty-file isolation here extends the suite law to the whole
+      # job env (the suite's own per-run export still wins inside
+      # run_tests.sh; the hosted lanes carry no gpgsign and are unaffected
+      # by the same export).
+      - name: Desk git isolation (fixture commits never gpg-sign)
+        run: |
+          : > "$RUNNER_TEMP/rw-ci-empty-global.gitconfig"
+          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/rw-ci-empty-global.gitconfig" >> "$GITHUB_ENV"
+
+      # CI-ISO-01 (2026-12-25): surface the desk's mingw cross-compiler so
+      # t_native_cwscan_parity runs its full live tier on this lane
+      # instead of the rc=111 SKIP (run 51709639490: [96/96] SKIP rc=111 -
+      # the compiler lives off PATH in the cygwin root). Safe by
+      # construction: the builder probes the pointer first and a dead
+      # pointer falls through to the PATH candidates, ending at the same
+      # loud SKIP face as before. Repo logic stays generic; the capability
+      # is an environment pointer.
+      - name: Desk compiler pointer (t_native_cwscan_parity live tier)
+        run: echo "ROCWASH_CWSCAN_CC=D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/.cygwin/root/bin/x86_64-w64-mingw32-gcc.exe" >> "$GITHUB_ENV"
+
       - name: Desk load census (advisory data, CI-DUR-01)
         run: |
           echo "desk-load epoch=$(date +%s) cores=${NUMBER_OF_PROCESSORS:-?}"
