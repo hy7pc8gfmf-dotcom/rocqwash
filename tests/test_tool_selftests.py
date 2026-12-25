@@ -11,7 +11,7 @@ Purpose.  The meta-verification layer for the tools/ selftest face: enumerate
 Interface.  python3 tests/test_tool_selftests.py [--repo DIR] [--timeout N]
   [--workers N] [--selftest] | [--prove]; suite entries via run_tests.sh
   t_tool_selftests and t_tool_probes.  --repo defaults to the repo root
-  (tests/' parent); --timeout is the per-attempt cap seconds (default 300);
+  (tests/' parent); --timeout is the per-attempt cap seconds (default 600);
   one cap overrun grants one retry; an exempted tool never runs;
   --workers is the concurrent declared-face count (default min(4, cpus);
   1 keeps the sequential form); --selftest runs the vector face; --prove
@@ -99,7 +99,17 @@ MAX_TIMEOUT_ATTEMPTS = 2
 # green tool.  The cap is an environment margin, never a quality gate, so
 # it rolls to the audit-verified 300 s; the retry-on-overrun contract and
 # every rc semantics stay untouched.
-DEFAULT_TIMEOUT = 300
+#
+# 20261225 second bump (CI-DUR-02, run 51777382779): the suite's parallel
+# roster era genuinely loads the box (this case runs beside five other
+# cases), and the same evolve.py leg needed >180 s again - its inner
+# borrowed cap starved first (fixed on the evolve face by giving the cli
+# leg its own 600 s cap), and the remaining binding constraint is this
+# outer window.  Same audit rule as 20261220: environment margin, never a
+# quality gate; the retry-on-overrun contract is unchanged, and only a
+# pathologically hung tool ever burns the window (normal selftests pass in
+# seconds).
+DEFAULT_TIMEOUT = 600
 EXCERPT_LINES = 3
 EXCERPT_WIDTH = 160
 

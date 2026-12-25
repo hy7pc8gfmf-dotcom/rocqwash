@@ -1678,17 +1678,43 @@ case "$SUITE_JOBS" in ''|*[!0-9]*) SUITE_JOBS=1 ;; esac
 if [ "$SUITE_JOBS" -gt 1 ]; then
   SUITE_PAR="$(mktemp -d "${TMPDIR:-/tmp}/rw-suite-par.XXXXXX")"
   TOTAL=0
-  for c in $CASES; do
-    TOTAL=$((TOTAL + 1))
-    (
-      if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
-        echo 0 >"$SUITE_PAR/$c.rc"
-      else
-        echo $? >"$SUITE_PAR/$c.rc"
-      fi
-    ) &
-    if [ "$((TOTAL % SUITE_JOBS))" -eq 0 ]; then wait; fi
-  done
+  # CI-DUR-02 (2026-12-25): the batch-barrier dispatch stalled on
+  # stragglers - a single slow case froze its whole batch of N while the
+  # other N-1 slots sat idle behind the barrier (run 51777382779:
+  # t_tool_selftests stretched and dragged its batch; suite step 750s
+  # serial -> 930s "parallel").  The worker-pool form keeps every one of
+  # the N slots busy until the roster drains.  `wait -n` needs bash 4.3+;
+  # older bash (the macOS advisory lane's 3.2 contract - which never sets
+  # SUITE_JOBS anyway) falls back to the batch-barrier form.  The report
+  # pass below is untouched: it reads the per-case .rc/.log files in
+  # CASES order, so the verdict shape stays byte-identical.
+  if bash -c 'true & wait -n' 2>/dev/null; then
+    for c in $CASES; do
+      TOTAL=$((TOTAL + 1))
+      while [ "$(jobs -rp | wc -l)" -ge "$SUITE_JOBS" ]; do
+        wait -n
+      done
+      (
+        if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
+          echo 0 >"$SUITE_PAR/$c.rc"
+        else
+          echo $? >"$SUITE_PAR/$c.rc"
+        fi
+      ) &
+    done
+  else
+    for c in $CASES; do
+      TOTAL=$((TOTAL + 1))
+      (
+        if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
+          echo 0 >"$SUITE_PAR/$c.rc"
+        else
+          echo $? >"$SUITE_PAR/$c.rc"
+        fi
+      ) &
+      if [ "$((TOTAL % SUITE_JOBS))" -eq 0 ]; then wait; fi
+    done
+  fi
   wait
   IDX=0
   for c in $CASES; do
