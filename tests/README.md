@@ -1,6 +1,6 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 105 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 108 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
@@ -19,8 +19,8 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（107 例）` and
->   `预期 107 过`: both read 107 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（108 例）` and
+>   `预期 108 过`: both read 108 and must stay in step with the roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,7 +35,7 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 106 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 108 passing / 1 failing / EXIT 1
 ```
 
 ## Coverage (107 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
@@ -405,3 +405,13 @@ unchanged; only the symlink spelling is forgiven). Before that fix, mac-side
 reds of this face were this defect, not new platform regressions; after it
 lands, the next full mac run is expected green, and a fresh red on that lane
 is a new finding to diagnose the same way (annotation and job log first).
+
+## S-1 native masking kernel addendum (case 108)
+
+> Numbering continues from the suite current state (run_tests.sh CASES carried
+> 107 tokens; the S-1 item of the 20261225 C/C++ rewrite maturity assessment
+> adds the standalone parity case and this row in the same landing).  The
+> count-guard faces it moved (the two doc_lint check-2 anchor shapes above and
+> the FAIL_PROBE expectation) were bumped in the same commit.
+
+| 108 | `t_native_cwscan_parity` | `tests/t_native_cwscan_parity.py` (the shared C masking kernel's resident parity case, wired by the S-1 addendum; the kernel `scan/native/cwscan.c` builds via `scan/native/build_native.py` and dispatches via `scan/native_bridge.py` - all three faces live under `scan/`, so the census and MCP roster counts are unchanged) | byte-exact parity between the C kernel and both standing Python reference state machines (`mss` = `scan/mac_stmt_scan.py` strip_comments_strings, tolerant; `msn` = `names/mac_stmt_names.py` strip_comments_strings, fail-loud at EOF with a byte-identical SystemExit message) over the frozen 26-vector adversarial group (nested/tricky comment shapes, the `msn` double-backslash does-not-close face, unterminated inputs on both flavors, CRLF, UTF-8 mask regions) plus the whole readable repo `.v` corpus on both flavors (any divergence is red is data, never downgraded), plus the four-mode dispatch matrix (`off`/`auto`/`shadow`/`required`) with typed refusals (`NATIVE-REQUIRED` on a dead lib pointer via a hermetic subprocess, `SHADOW-DIVERGENCE` on an injected corrupted native); tier-gated: the lib builds into a temp dir when a compiler exists (zero-repository-write contract, `$ROCWASH_CWSCAN_OUT`/`--out`), no compiler and no lib answers the loud rc=111 SKIP; the ABI pin 20261225 is probed at every load (stale-lib detection); measured on the desk box: 48.1x mss speedup over the reference at 122 MB/s native; zero network, zero `.v` compile, temp-only writes |
