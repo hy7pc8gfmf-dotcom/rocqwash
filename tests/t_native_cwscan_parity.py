@@ -237,23 +237,31 @@ def main():
     fails = []
     nb = _load_bridge()
     if not nb.native_available():
-        # tier gate: try building into a temp dir (zero repository writes)
+        # tier gate: try building into a temp dir (zero repository writes).
+        # --out takes the DIRECTORY form so the builder appends the
+        # platform lib name (libcwscan.dll/.so/.dylib); the file form was
+        # the 20261225 CI red (a basename starting with "libcwscan" is
+        # used verbatim, the built file carried no extension, and the
+        # candidate discovery below found nothing -> rc=0 fell into the
+        # fail branch on both hosted lanes).
         tmp = tempfile.mkdtemp(prefix="rw-cwscan-build-")
         env = dict(os.environ)
-        env["ROCWASH_CWSCAN_OUT"] = os.path.join(tmp, "libcwscan-built")
+        env["ROCWASH_CWSCAN_OUT"] = tmp
         r = subprocess.run(
-            [sys.executable, "-I", "-B", BUILDER, "--force",
-             "--out", os.path.join(tmp, "libcwscan-built")],
+            [sys.executable, "-I", "-B", BUILDER, "--force", "--out", tmp],
             capture_output=True, text=True, encoding="utf-8",
             errors="replace", env=env, timeout=300)
         out = (r.stdout or "") + (r.stderr or "")
         built = None
-        for cand in ("libcwscan-built.dll", "libcwscan-built.so",
-                     "libcwscan-built.dylib"):
-            p = os.path.join(tmp, cand)
-            if os.path.exists(p):
-                built = p
-                break
+        if r.returncode == 0:
+            cands = [os.path.join(tmp, n) for n in nb.LIB_CANDIDATE_NAMES]
+            cands += [os.path.join(tmp, f)
+                      for f in sorted(os.listdir(tmp))
+                      if f.startswith("libcwscan")]
+            for cand in cands:
+                if os.path.exists(cand):
+                    built = cand
+                    break
         if built is None:
             if r.returncode == 5:
                 print("T-NATIVE-CWSCAN-PARITY SKIP (rc=111): %s"
