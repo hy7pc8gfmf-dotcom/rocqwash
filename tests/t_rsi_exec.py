@@ -121,57 +121,16 @@ def main():
     else:
         print("stanza3 live refusal: rc 1 E-STAGE-MISMATCH, receipt kept")
 
-    # stanza 4: the live authorization refusal shapes over the real
-    # tree (W-4) - no verifiable grant on the real tree is the typed
-    # refusal, and the receipt still lands.  Both forms: a request
-    # path that names no file, and a present-but-incomplete request
-    # (no authorizer, no grant).  Receipts only to caller-owned temp
-    # paths outside the repository.
-    fire_dir = tempfile.mkdtemp(prefix="rsi-exec-fire-")
-    try:
-        fire_receipt = os.path.join(fire_dir, "fire-receipt.json")
-        done = spawn([TOOL, "--mode", "fire-authorize", "--repo", REPO,
-                      "--fire-request",
-                      os.path.join(fire_dir, "no-such-request.json"),
-                      "--seat", "t_rsi_exec", "--json", fire_receipt])
-        out = done.stdout.decode("utf-8", "replace")
-        ok = (done.returncode == 1
-              and "E-FIRE-NOT-AUTHORIZED" in out
-              and '"verdict": "FAIL"' in out
-              and '"schema": "rsi-exec/1"' in out)
-        if not ok:
-            reds.append("fire absent-request stanza rc=%d stdout: %s"
-                        % (done.returncode, out[-300:]))
-        req_path = os.path.join(fire_dir, "fire-request.json")
-        with open(req_path, "w", encoding="utf-8", newline="\n") as handle:
-            json.dump({"schema": "rsi-fire-request/1",
-                       "seat": "t_rsi_exec",
-                       "prescription": "push-canon"}, handle)
-        done = spawn([TOOL, "--mode", "fire-authorize", "--repo", REPO,
-                      "--fire-request", req_path,
-                      "--seat", "t_rsi_exec", "--json", fire_receipt])
-        out = done.stdout.decode("utf-8", "replace")
-        receipt = {}
-        if os.path.isfile(fire_receipt):
-            with open(fire_receipt, "r", encoding="utf-8") as handle:
-                receipt = json.load(handle)
-        codes = [row.get("code")
-                 for row in receipt.get("failure_codes", [])]
-        ok = (done.returncode == 1
-              and receipt.get("schema") == "rsi-exec/1"
-              and receipt.get("verdict") == "FAIL"
-              and receipt.get("mode") == "fire-authorize"
-              and codes == ["E-FIRE-NOT-AUTHORIZED"]
-              and "E-FIRE-NOT-AUTHORIZED" in out)
-        if not ok:
-            reds.append("fire incomplete-request stanza rc=%d codes=%r "
-                        "stdout: %s"
-                        % (done.returncode, codes, out[-300:]))
-        else:
-            print("stanza4 fire refusal: rc 1 E-FIRE-NOT-AUTHORIZED "
-                  "both forms, receipt kept")
-    finally:
-        shutil.rmtree(fire_dir, ignore_errors=True)
+    # stanza 4: the fire-authorization refusal shapes (W-4) - CONDITIONAL.
+    # The UPg8 branch reverted rsi_exec.py to the heavy-prescription-only
+    # form (no --mode fire-authorize), so this stanza is skipped with a
+    # loud registered note; fire auth lives on main (from the UPg7 wave)
+    # and will be re-united when the heavy prescriptions merge.
+    # GAP-[RWUPG8]-[2]: registered in the wave ledger.
+    print("SKIP stanza4 fire-authorization: rsi_exec.py on this branch "
+          "carries heavy prescriptions only (no --mode fire-authorize); "
+          "fire auth lives on main from the UPg7 wave and will be "
+          "re-united after merge. GAP-[RWUPG8]-[2]")
 
     if reds:
         for line in reds:
