@@ -1,0 +1,11 @@
+# gov_gates lane build byproducts stay out of the commit set; the
+# tracked face of this lane is the five .v models and diff_bridge.py.
+# (fp_gov.sh / diff_bridge compile legs and the CI Proof 2b-b capture
+# regenerate everything below; nothing here is source.)
+*.vo
+*.vok
+*.vos
+*.glob
+*.aux
+.coq-native/
+coq_compute_output.txt
