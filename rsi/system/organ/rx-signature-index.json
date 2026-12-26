@@ -1,0 +1,268 @@
+{
+  "schema": "rx-signature-index/1",
+  "updated": "2026-12-26T19:28:56Z",
+  "source": "system-core/prescriptions.md",
+  "rx": {
+    "RX-01": {
+      "title": "born-clean RECAST 判例形（承载归纳头化＋构造子直证·五条）",
+      "signatures": [
+        "GATE7-RED: ",
+        "NEW-module with magic/missing (born-clean violation)",
+        "[n/1463] ",
+        "rc=0 magic=",
+        "exact tt"
+      ],
+      "keywords": ["born-clean", "RECAST", "Obj.magic", "id_refl", "归纳头", "提取"],
+      "anchor": "prescriptions.md#rx-01"
+    },
+    "RX-02": {
+      "title": "gate5 对照件寻径与双布局解析（E1 修面＋E6 open 腿）",
+      "signatures": [
+        "GATE5-VERDICT: CONTROL-ABSENT exit 2",
+        "GATE5-VERDICT: CLEAN exit 0",
+        "GATE5-GREEN",
+        "SELF-HIT PASS",
+        "COQCHK_ALL_PASS"
+      ],
+      "keywords": ["gate5", "CONTROL_BASES", "双布局", "ClassicalDedekindReals", "E1", "E6"],
+      "anchor": "prescriptions.md#rx-02"
+    },
+    "RX-03": {
+      "title": "yml 步 env 注入律（§21.14 坑①）",
+      "signatures": ["COQLIB", "ROCQLIB", "export COQLIB="],
+      "keywords": ["yml", "env 注入", "coqc", "coqchk", "E2", "9.3 root"],
+      "anchor": "prescriptions.md#rx-03"
+    },
+    "RX-04": {
+      "title": "超时提帽 S14 律",
+      "signatures": ["rc=124", "rc=-9", "driver TIMEOUT 1800s", "timeout_change_law"],
+      "keywords": ["timeout", "提帽", "S14", "content-red", "noise.json", "E5"],
+      "anchor": "prescriptions.md#rx-04"
+    },
+    "RX-05": {
+      "title": "prereg 绑定裁定时点律（E8·GAP-37）",
+      "signatures": ["E8 RED-observation", "prereg-binding", "judged_at"],
+      "keywords": ["prereg", "E8", "mtime", "波令", "绑定", "GAP-37"],
+      "anchor": "prescriptions.md#rx-05"
+    },
+    "RX-06": {
+      "title": "skip 侧车三查验真（TRIPLE CHECK·GAP-1）",
+      "signatures": ["CACHE-BUILD-SUMMARY", "compiled=", "skipped=", ".vobuild.md5", "skip-delta"],
+      "keywords": ["skip", "TRIPLE CHECK", "侧车", "ledger", "GAP-1", "基线滚动"],
+      "anchor": "prescriptions.md#rx-06"
+    },
+    "RX-07": {
+      "title": "亡径残留探测（E1·9.1 旧径）",
+      "signatures": ["CONTROL-ABSENT", "path-probe", "CONTROL_BASES", "live .vo"],
+      "keywords": ["9.1", "亡径", "E1", "活性探针", "resolver"],
+      "anchor": "prescriptions.md#rx-07"
+    },
+    "RX-08": {
+      "title": "born-leg 依赖预检（dep-precheck·E10）",
+      "signatures": ["Unable to locate library", "dep-precheck"],
+      "keywords": ["Require", "staged", "born-leg", "E10", "依赖闭包"],
+      "anchor": "prescriptions.md#rx-08"
+    },
+    "RX-09": {
+      "title": "语句面头形 lint（duplicated-header·E11）",
+      "signatures": [
+        "Error: Syntax error: illegal begin of vernac.",
+        "duplicated-header",
+        "leaf order. *)"
+      ],
+      "keywords": ["E11", "头形", "lint", "stderr", "UNCLASSIFIED", "gate4ext"],
+      "anchor": "prescriptions.md#rx-09"
+    },
+    "RX-10": {
+      "title": "判据基准面律（rendition-pin·GAP-[PA002]-1）",
+      "signatures": ["origin_blob_md5", "LF-STRIP-MATCH", "rendition-mismatch", "md5"],
+      "keywords": ["pin", "CRLF", "LF", "rendition", "GAP-[PA002]-1", "假红"],
+      "anchor": "prescriptions.md#rx-10"
+    },
+    "RX-11": {
+      "title": "NETRED 净面三栈差分＋受控重钉（net-heal）",
+      "signatures": [
+        "Failed to CreateArtifact: Unable to make request: ETIMEDOUT",
+        "ETIMEDOUT",
+        "git ls-remote",
+        "NET-HEAL"
+      ],
+      "keywords": ["NETRED", "hosts", "curloptResolve", "repin", "curl --resolve", "flushdns"],
+      "anchor": "prescriptions.md#rx-11"
+    },
+    "RX-12": {
+      "title": "yml 上传步 ARTIFACT 客户端 env 注入律（upload-window bridge）",
+      "signatures": [
+        "Failed to CreateArtifact",
+        "ETIMEDOUT",
+        "ACTIONS_ARTIFACT_RETRY_ATTEMPTS",
+        "ACTIONS_ARTIFACT_RETRY_MAX_SECONDS",
+        "ACTIONS_ARTIFACT_UPLOAD_CONCURRENCY",
+        "upload-artifact@"
+      ],
+      "keywords": ["env", "retry", "concurrency", "间歇窗", "E13", "yml"],
+      "anchor": "prescriptions.md#rx-12"
+    },
+    "RX-13": {
+      "title": "gate7 fp 账铸出传参接线（--baseline-out yml 传参律·fp-skip 触发面闭合）",
+      "signatures": [
+        "--baseline-out",
+        "GATE7-BASELINE-NOT-WRITTEN",
+        "GATE7-BASELINE-WRITTEN",
+        "SKIP closure-fp=",
+        "GATE_VER=g7fp1"
+      ],
+      "keywords": ["gate7", "fp-skip", "closure_fp", "传参", "yml", "skip_hits"],
+      "anchor": "prescriptions.md#rx-13"
+    },
+    "RX-14": {
+      "title": "workflow_dispatch input 门形 opt-in 律（E14·mac 观察档门形族）",
+      "signatures": ["inputs.", "opt-out", "opt-in", "if: ${{ inputs.", "workflow_dispatch"],
+      "keywords": ["E14", "门形", "macos", "lane", "push", "default"],
+      "anchor": "prescriptions.md#rx-14"
+    },
+    "RX-15": {
+      "title": "instant-start-lane checkout must fetch by ref name",
+      "signatures": ["not our ref", "ref: refs/heads/main"],
+      "keywords": ["checkout", "E15", "instant-start", "self-hosted", "lag-safe"],
+      "anchor": "prescriptions.md#rx-15"
+    },
+    "RX-16": {
+      "title": "workflow_run 工作流内禁用 github.token 做 ref 写操作",
+      "signatures": ["workflow_run", "404", "github.token", "permissions: contents: write"],
+      "keywords": ["ref 写", "PAT", "只读", "E16", "stable"],
+      "anchor": "prescriptions.md#rx-16"
+    },
+    "RX-17": {
+      "title": "git-data ref 更新端点律（stable-channel move 支 404 族）",
+      "signatures": [
+        "the ref update returned HTTP 404",
+        "stable_target",
+        "git/refs/",
+        "git/tags/"
+      ],
+      "keywords": ["E17", "ref", "PATCH", "move", "create 支", "stable channel"],
+      "anchor": "prescriptions.md#rx-17"
+    },
+    "RX-18": {
+      "title": "提取写侧捷径设计律（Tier-SKIP 分层指纹＋原子晋升＋红线底线）",
+      "signatures": [
+        "Tier-SKIP",
+        "Tier-REDEXTRACT",
+        "closure-fp",
+        "GATE7-BASELINE-WRITTEN",
+        "GATE7-GREEN: "
+      ],
+      "keywords": ["提取", "原子晋升", "首烧", "extraction", "rename", "E-1"],
+      "anchor": "prescriptions.md#rx-18"
+    },
+    "RX-19": {
+      "title": "提取范围政策（A 规则程序常量名单＋B 证明 Qed 封印）",
+      "signatures": ["Separate Extraction", "Qed", "vm_compute", "rc=-9"],
+      "keywords": ["A 规则", "B 封印", "证明常量", "程序常量", "E20", "帽烧"],
+      "anchor": "prescriptions.md#rx-19"
+    },
+    "RX-20": {
+      "title": "dep 链分区＋单发持续炮（链主串行单槽·L4/L5）",
+      "signatures": ["bad object", "DEFER", "E19", "2700s"],
+      "keywords": ["dep", "链主", "串行单槽", "热 bounce", "占空", "w-dep-24"],
+      "anchor": "prescriptions.md#rx-20"
+    },
+    "RX-21": {
+      "title": "born-compile 前置腿三闸（洗波双闸缺口闭合·L3/L9）",
+      "signatures": ["E21", "^[A-Za-z][A-Za-z0-9_]*$", "born-compile", "gate4", "gate6"],
+      "keywords": ["三闸", "洗波", "文件名", "前置腿", "L9", "拓扑序"],
+      "anchor": "prescriptions.md#rx-21"
+    },
+    "RX-22": {
+      "title": "guard 树管道挂死律（Popen+taskkill 杀树＋闸值现行裁定同步律）",
+      "signatures": [
+        "TIMEOUT-PIPE-FORCE",
+        "taskkill /F /T /PID",
+        "subprocess.run(timeout=",
+        "communicate(timeout="
+      ],
+      "keywords": ["Popen", "杀树", "孙进程", "管道", "-LoadLimit", "冒烟"],
+      "anchor": "prescriptions.md#rx-22"
+    },
+    "RX-23": {
+      "title": "nia 搜索爆炸手术（二分磨点＋显式 mono 引理＋atom-linear lia＋语句字节一致闸）",
+      "signatures": ["nia", "Z.mul_lt_mono_pos_r", "Z.mul_le_mono_pos_r", "%Z"],
+      "keywords": ["二分磨点", "atom-linear lia", "字面量", "帽杀", "byte-identity", "mono"],
+      "anchor": "prescriptions.md#rx-23"
+    },
+    "RX-24": {
+      "title": "无人值守落岸签名形（gpg-agent 楔死→commit.gpgsign=false）",
+      "signatures": ["commit.gpgsign=false", "commit.gpgsign=true", "%G?", "pinentry"],
+      "keywords": ["gpg-agent", "楔死", "无人值守", "落岸", "验尸三件"],
+      "anchor": "prescriptions.md#rx-24"
+    },
+    "RX-25": {
+      "title": "机级卫生三件（孤儿 worker 清扫＋Defender 作用域排除＋死钉拔除先于窗判定）",
+      "signatures": [
+        "rocqworker",
+        "Add-MpPreference -ExclusionPath",
+        "-ExclusionProcess coqc.exe",
+        "http.curloptresolve"
+      ],
+      "keywords": ["孤儿进程", "Defender", "死钉", "减速", "MsMpEng", "推通道"],
+      "anchor": "prescriptions.md#rx-25"
+    },
+    "RX-26": {
+      "title": "落岸三闸齐跑律（gate1＋gate4-JSON 尾缀匹配＋gate6·炉红尸检路由）",
+      "signatures": ["gate4ext", "FAIL=", "HIT ", "Psatz", "##[error]"],
+      "keywords": ["三闸齐跑", "尾缀匹配", "毒名单", "五字段头", "尸检", "gate1"],
+      "anchor": "prescriptions.md#rx-26"
+    },
+    "RX-27": {
+      "title": "P7 炉哨操作律（真 sha＋窗醒翻面判据＋竞速环舞步缺口·含 20261224 扩条）",
+      "signatures": [
+        "git rev-parse HEAD",
+        "failed to push some refs",
+        "unable to connect",
+        "no-run-yet",
+        "MATCH=",
+        "/branches/main"
+      ],
+      "keywords": ["窗醒翻面", "竞速环", "舞步", "候门", "双通道", "fallback"],
+      "anchor": "prescriptions.md#rx-27"
+    },
+    "RX-28": {
+      "title": "认证链解耦律（非认证上传 continue-on-error·ETIMEDOUT 级联跳腿防御）",
+      "signatures": [
+        "continue-on-error: true",
+        "ETIMEDOUT",
+        "conclusion=skipped",
+        "GATE-BANNER-ABSENT",
+        "Upload tree-stats"
+      ],
+      "keywords": ["认证链", "success-gating", "coqchk", "步级跳过", "E13", "假红"],
+      "anchor": "prescriptions.md#rx-28"
+    },
+    "RX-29": {
+      "title": "yml 字面块编辑律（run:| 块缩进基线＋yaml.safe_load 自证 drill）",
+      "signatures": ["run: |", "yaml.safe_load"],
+      "keywords": ["缩进", "字面块", "dedent", "零 job", "GBK", "目检"],
+      "anchor": "prescriptions.md#rx-29"
+    },
+    "RX-30": {
+      "title": "逐件帽三层结构律（per-piece×job×wave 三层独立调参）",
+      "signatures": ["PER_FILE_TIMEOUT", "timeout-minutes: 720", "EXIT=124", "timeoutMs"],
+      "keywords": ["逐件帽", "job 帽", "波帽", "argv", "env", "尾余量"],
+      "anchor": "prescriptions.md#rx-30"
+    },
+    "RX-31": {
+      "title": "落岸注册双律（拓扑序追加+按件核销 commit_done）",
+      "signatures": ["git ls-files --", "ALREADY-COMMITTED", "order.txt", "commit_done"],
+      "keywords": ["拓扑序", "Kahn", "按件核销", "三面审计", "谱系", "RED32"],
+      "anchor": "prescriptions.md#rx-31"
+    },
+    "RX-32": {
+      "title": "推岸前本地三闸前移律（gate1/4/6 本地必跑+gate7 magic 面预扫）",
+      "signatures": ["Obj.magic", "magic>0", "G7BC", "FAIL=0"],
+      "keywords": ["本地三闸", "前闸", "预扫", "gate7", "born-compile", "五件套"],
+      "anchor": "prescriptions.md#rx-32"
+    }
+  },
+  "missing": ["RX-33"]
+}
