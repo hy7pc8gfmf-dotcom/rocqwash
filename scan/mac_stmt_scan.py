@@ -30,6 +30,15 @@ Unicode 名道/implyM 守卫/属性前缀道/混合面判据全部原样继承�
 """
 import os, re, sys, json, io, hashlib, argparse
 
+try:
+    import native_bridge
+except ImportError:
+    # 脚本直调时 sys.path[0]=scan/，本应可直接导入；-spec 装载（如
+    # native_bridge._load_ref 以模块名 _rwscan_ref_mss 执行本文件）时
+    # sys.path 不含 scan/——追加本文件所在目录再导入（单实例：经 sys.modules 复用）
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import native_bridge
+
 # ---------------- 词面注册表（v3 冻结继承·15 位判例登记） ----------------
 VOCAB_NOTE = "词表登记册见 v3 原器 attn_set1557_scan.py VOCAB（15 位·S02 十+S03 三+S03 Instance 二+S12 一）——本 Mac 形不再复制，判例登记以 v3 为正本。"
 
@@ -101,8 +110,10 @@ BARE_CATS = ("P1_Qlt", "P1_Qle", "P2_==", "P4_bareeq", "P5_le", "P5_lt", "P5_ge"
 
 
 # ---------------- 状态机（v3 1:1 冻结继承） ----------------
-def strip_comments_strings(text):
-    """状态机剥嵌套注释与字符串字面量；被剥区域替换为空格保持行号（E364 T8/T3）"""
+def _strip_comments_strings_py(text):
+    """状态机剥嵌套注释与字符串字面量；被剥区域替换为空格保持行号（E364 T8/T3）。
+    纯 Python 参考体——S-1 桥（scan/native_bridge.py）的 reference 面绑定此名，
+    公开名已改为四模式分派入口，绑公开名会递归。"""
     out = []
     i, n = 0, len(text)
     depth = 0
@@ -124,6 +135,14 @@ def strip_comments_strings(text):
             continue
         out.append(c); i += 1
     return "".join(out)
+
+
+def strip_comments_strings(text):
+    """S-1 内核接入面（scan/native_bridge.py 四模式分派·定稿 §5.1 第 3 条）：
+    默认 ROCWASH_NATIVE_SCAN=off 走上方纯 Python 参考体，逐字节保持原语义；
+    auto/shadow/required 仅在显式指派（env 或调用方传参）时启用——本波合入
+    默认行为零变化。mss 为宽容口径（EOF 未闭合容忍，与参考体一致）。"""
+    return native_bridge.strip(text, "mss")
 
 
 def stmt_end(clean, start_idx):

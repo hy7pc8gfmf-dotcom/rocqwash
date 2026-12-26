@@ -1,6 +1,6 @@
 # tests/: rocqwash self-test suite
 
-> Purpose.  The repository's self-test suite: 108 statically rostered cases (the
+> Purpose.  The repository's self-test suite: 112 statically rostered cases (the
 >   `CASES` roster in `tests/run_tests.sh`) covering every tool family with
 >   positive and negative judgments; the per-case tables below are the evidence
 >   surface for each roster entry, and the live count is always the roster.
@@ -19,8 +19,10 @@
 > Evidence.  Every case below cites the tool face it drives and the exact
 >   criteria it asserts.  `tools/doc_lint.py` check 2 pins the roster count;
 >   its two count-anchor shapes are kept verbatim as data faces (backticked,
->   so the normalization lint's masking applies): `覆盖面（108 例）` and
->   `预期 108 过`: both read 108 and must stay in step with the roster.
+>   so the normalization lint's masking applies): `覆盖面（112 例）` and
+>   `预期 112 过`: both read 112 and must stay in step with the roster.
+>   `tools/count_guard.py` R7 (the GOV-WAVE-20261225 B-4 increment) pins
+>   this file's title and `Coverage (N cases)` header to the same roster.
 >
 > Exit-codes.  Suite level: 0 = all green (SKIP not counted red), 1 = any red;
 >   a case exits 111 = SKIP when the canonical environment is absent; the
@@ -35,10 +37,10 @@ bash tests/run_tests.sh          # all green EXIT 0; any red EXIT 1; idempotent 
 Suite self-check (verifies the "any red EXIT 1" contract; injects one always-red case):
 
 ```bash
-ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 108 passing / 1 failing / EXIT 1
+ROCQWASH_TESTS_FAIL_PROBE=1 bash tests/run_tests.sh   # expected: 112 passing / 1 failing / EXIT 1
 ```
 
-## Coverage (107 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
+## Coverage (112 cases): the live count is the CASES roster in tests/run_tests.sh (sync after adding a case)
 
 | # | Case | Under test | Criteria |
 |---|------|------|------|
@@ -415,3 +417,24 @@ is a new finding to diagnose the same way (annotation and job log first).
 > the FAIL_PROBE expectation) were bumped in the same commit.
 
 | 108 | `t_native_cwscan_parity` | `tests/t_native_cwscan_parity.py` (the shared C masking kernel's resident parity case, wired by the S-1 addendum; the kernel `scan/native/cwscan.c` builds via `scan/native/build_native.py` and dispatches via `scan/native_bridge.py` - all three faces live under `scan/`, so the census and MCP roster counts are unchanged) | byte-exact parity between the C kernel and both standing Python reference state machines (`mss` = `scan/mac_stmt_scan.py` strip_comments_strings, tolerant; `msn` = `names/mac_stmt_names.py` strip_comments_strings, fail-loud at EOF with a byte-identical SystemExit message) over the frozen 26-vector adversarial group (nested/tricky comment shapes, the `msn` double-backslash does-not-close face, unterminated inputs on both flavors, CRLF, UTF-8 mask regions) plus the whole readable repo `.v` corpus on both flavors (any divergence is red is data, never downgraded), plus the four-mode dispatch matrix (`off`/`auto`/`shadow`/`required`) with typed refusals (`NATIVE-REQUIRED` on a dead lib pointer via a hermetic subprocess, `SHADOW-DIVERGENCE` on an injected corrupted native); tier-gated: the lib builds into a temp dir when a compiler exists (zero-repository-write contract, `$ROCWASH_CWSCAN_OUT`/`--out`), no compiler and no lib answers the loud rc=111 SKIP; the ABI pin 20261225 is probed at every load (stale-lib detection); measured on the desk box: 48.1x mss speedup over the reference at 122 MB/s native; zero network, zero `.v` compile, temp-only writes |
+
+## GOV-WAVE-20261225 wave B-4 addendum (cases 109-112)
+
+> Numbering continues from the suite current state (run_tests.sh CASES carried
+> 108 tokens; this wave's B-4 closing package adds the four heavy-gate cases
+> and these rows in the same landing per the count single-mover law).  The
+> doc_lint check-2 anchor shapes, the FAIL_PROBE expectation, this title, and
+> the Coverage header all moved to 112 in the same commit; count_guard R7 now
+> pins the last two mechanically (the 107-vs-108 header lag this wave found
+> on landing is the face that motivated the check).  The five packages behind
+> these rows (A-1..A-3 in clone-a, B-1..B-3 in clone-b) carry their own
+> receipts; t_split_audit_regression (A-3's case file) stays off this roster
+> by the wave's own mount ruling - its hookup belongs to the PR-B follow-up
+> commit and is registered as GAP-[GOV] in the B-4 receipt.
+
+| # | Case | Under test | Criteria |
+|---|------|------|------|
+| 109 | `t_prm_heavy_gates` | `tests/t_prm_heavy_gates.py` (the PRM heavy-gate regression suite wired by the GOV-WAVE-20261225 wave B-2; `engine/plugins/prm_close.py` + `task_intake.py` + `zeroth_decl_check.py` + `engine/rwf_run.py`) | live in-process vectors over temp fixtures: the ledger-driven managed gate cannot be switched off by the close caller's `proof_grade_required=False`; a caller `verdict=admitted` override cannot win against an independent red gate; a clean leafify-forge split closes without the standing `E-ORIG-MISSING` deadlock; an incomplete split spec answers the local `E-HEAVY-SPLIT-SPEC-INCOMPLETE` with zero face subprocesses; the parser reads `hard_reds[*].code` then the top-level string `code` then the exit-code tail and never emits `<unparsable>`; the intake recipe_profile required-field sets (n4-forge / leafify-split / filter-only) and the tactic/lemma name shapes; the zeroth-declaration `skill_md5` mismatch refusing; temp-only writes, zero network, zero compile |
+| 110 | `t_heavy_route_ticket` | `tests/t_heavy_route_ticket.py` (the route-ticket refusal suite wired by the GOV-WAVE-20261225 wave B-3; `engine/orchestrator/route_ticket.py` + `rwf_orchestrator.py`) | the absent/stale/class-mismatch ticket refusals answer before round 1 with zero child spawns; the explicit `heavy_class` label no longer overrides the cmd-scan verdict (the `normal-compile` label over a leafify cmd answers `E-CLASS-MISLABEL`, 0 spawn); the executor-token families cover leafify, extract-filter-a, and algorithm-switch cmds; a forged decision token outside the vocabulary is refused at issuance; an `InsufficientEvidence` route JSON cannot authorize a ticket; zero network, temp-only writes |
+| 111 | `t_rsi_heavy_exec` | `tests/t_rsi_heavy_exec.py` (the heavy prescription dry-run case wired by the GOV-WAVE-20261225 wave B-4 mount; `tools/rsi_exec.py`) | six stanzas resident: the three heavy prescriptions (extract-filter-a / print-block-prune / leafify-plan) all require the explicit `--boundary main\|set`; the leafify-plan ticket verification distinguishes `E-ROUTE-TICKET-ABSENT` / `E-ROUTE-PRECONDITION` / `E-ROUTE-TICKET-STALE`; the heavy selftest vectors W9-W16 stay green beside the restored fire-authorization face; zero network, temp-only writes |
+| 112 | `t_mcp_heavy_gate` | `tests/t_mcp_heavy_gate.py` (the MCP heavy-gate contract case wired by the GOV-WAVE-20261225 wave B-4 mount; `tools/mcp_server.py` heavy_piece_audit + skills_get) | one stdio server session per vector group: the roster face (84 specs), the structured `E-BOUNDARY-REQUIRED` refusal and the enum-guard envelope, the skills_get byte-pure text plus `_meta.machine_gate` pair (machine-gate/2 with `gate_spec_sha256` and `requires_route_ticket_for` measured from disk), the joint/empty hard-rule pins, the meta=None zero-change key set, the skill-gate loop closure, the split-audit argument pass-through agreeing with the direct CLI run, and the `model_md5` follow-the-bytes check (a changed model file moves the pin); temp fixture homes only, zero network |

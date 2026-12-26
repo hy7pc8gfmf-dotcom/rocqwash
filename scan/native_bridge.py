@@ -30,7 +30,23 @@ scan/native/_build/libcwscan.{dll,so,dylib}.  The ABI pin
 (rw_strip_version() == 20261225) is checked at load; a mismatched lib is
 treated as absent for "auto" and fatal for "shadow"/"required"
 (stale-lib detection - a rebuild changes semantics without touching this
-file, so the pin is the only guard).
+file, so the pin is the only guard).  Load failures are memoized under
+the candidate's (path, mtime) key: the same unchanged file is not
+re-probed on every call, while a rebuild (new mtime) is picked up on
+the next call without restarting the process.
+
+Failure faces.  "auto" degrades on execution-layer faults only: encode
+or decode errors, OSError/ValueError around the call, and the kernel
+answering a negative rc (typed internally as _NativeExecFault) all fall
+back to the reference, engine "python".  The msn semantic rejection
+(unterminated comment/string at EOF, the kernel's err != 0) is raised
+OUTSIDE that fallback guard: a semantic rejection is data the reference
+fails loud on too, and auto must never swallow it.  "required"/"shadow"
+fail loud on every fault (SystemExit NATIVE-FAIL / SHADOW-DIVERGENCE);
+shadow compares both sides as unified (status, payload) tuples, so a
+kernel that lies about the EOF-unclosed status is caught even when the
+masked outputs coincide (the status channel is the msn semantic face;
+the tolerant mss contract pins it clean on both sides).
 
 bridge_last_engine() -> "native" | "python"
   which engine produced the most recent strip() result (the parity suite
@@ -43,6 +59,7 @@ import ctypes
 import importlib.util
 import os
 import platform
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,11 +76,22 @@ UNTERMINATED_MSG = ("FAIL-LOUD: unterminated comment/string at EOF "
 _refs = {}
 _lib = None
 _lib_error = None
+_lib_key = None
 _last_engine = None
 
 
+class _NativeExecFault(Exception):
+    """Typed internal execution fault: the kernel loaded but answered a
+    negative rc (NATIVE-FAIL family).  Deliberately distinct from the
+    msn semantic rejection (UNTERMINATED): an execution fault may fall
+    back to the reference in auto mode, a semantic rejection never may."""
+
+
 def _load_ref(flavor):
-    """Import the standing reference implementation (no duplication)."""
+    """Import the standing reference implementation (no duplication).
+    Binds the pure-Python body (_strip_comments_strings_py): the public
+    strip_comments_strings name now dispatches back into this bridge,
+    so binding it would recurse."""
     if flavor in _refs:
         return _refs[flavor]
     path = os.path.abspath(REF_SOURCES[flavor])
@@ -71,7 +99,9 @@ def _load_ref(flavor):
         "_rwscan_ref_%s" % flavor, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    fn = mod.strip_comments_strings
+    fn = getattr(mod, "_strip_comments_strings_py", None)
+    if fn is None:
+        fn = mod.strip_comments_strings
     _refs[flavor] = fn
     return fn
 
@@ -86,15 +116,24 @@ def _lib_candidates():
 
 
 def _load_native():
-    """Memoized loader.  Returns the lib or None (reason in _lib_error)."""
-    global _lib, _lib_error
+    """Memoized loader keyed by the candidate's (path, mtime): the same
+    unchanged file answers from the memo (success or typed failure
+    reason), a rebuilt file (new mtime) is re-probed on the next call.
+    Returns the lib or None (reason in _lib_error)."""
+    global _lib, _lib_error, _lib_key
     if _lib is not None:
         return _lib
-    if _lib_error is not None:
-        return None
     for cand in _lib_candidates():
         if not os.path.exists(cand):
             continue
+        try:
+            key = (cand, os.path.getmtime(cand))
+        except OSError as e:
+            _lib_error = "stat failed at %s: %s" % (cand, e)
+            _lib_key = None
+            return None
+        if _lib_key == key and _lib_error is not None:
+            return None  # same unchanged file, already failed
         try:
             lib = ctypes.CDLL(cand)
             lib.rw_strip_version.restype = ctypes.c_int
@@ -104,6 +143,7 @@ def _load_native():
                 _lib_error = ("stale ABI at %s: lib=%d want=%d (rebuild "
                               "via scan/native/build_native.py)"
                               % (cand, v, ABI_PIN))
+                _lib_key = key
                 return None
             for name in ("rw_mss_strip", "rw_msn_strip"):
                 f = getattr(lib, name)
@@ -113,13 +153,16 @@ def _load_native():
                               ctypes.POINTER(ctypes.c_int)]
             _lib = lib
             _lib_error = None
+            _lib_key = key
             return _lib
         except OSError as e:
             _lib_error = "load failed at %s: %s" % (cand, e)
+            _lib_key = key
             return None
     _lib_error = ("native kernel not found (looked in: %s) - build it "
                   "with: python -B scan/native/build_native.py"
                   % ", ".join(_lib_candidates()))
+    _lib_key = None
     return None
 
 
@@ -143,10 +186,24 @@ def _run_native(text, flavor):
     fn = getattr(lib, "rw_mss_strip" if flavor == "mss" else "rw_msn_strip")
     written = fn(data, n, buf, n, ctypes.byref(err))
     if written < 0:
-        raise SystemExit("NATIVE-FAIL: rw_%s_strip rc=%d on %d bytes"
-                         % (flavor, written, n))
+        raise _NativeExecFault(
+            "rw_%s_strip rc=%d on %d bytes" % (flavor, written, n))
     out = buf.raw[:written].decode("utf-8")
     return out, err.value
+
+
+def _run_ref_status(text, flavor):
+    """(status, payload) face of the reference: status 0 = clean, else
+    the EOF-unclosed state carried by the msn reference's fail-loud
+    SystemExit message (state=%d).  A SystemExit without that face is
+    not a status answer and propagates."""
+    try:
+        return 0, _load_ref(flavor)(text)
+    except SystemExit as e:
+        m = re.search(r"state=(\d+)", str(e))
+        if m is None:
+            raise
+        return int(m.group(1)), ""
 
 
 def _hex_quote(s):
@@ -169,8 +226,21 @@ def strip(text, flavor="mss", dispatch=None):
 
     if d == "auto":
         if native_available():
-            out, err = _run_native(text, flavor)
+            try:
+                out, err = _run_native(text, flavor)
+            except (UnicodeError, ValueError, OSError,
+                    ctypes.ArgumentError, _NativeExecFault):
+                # execution-layer fault (encode/decode, broken call,
+                # kernel negative rc): the acceleration layer degrades
+                # to the reference, the semantics never do
+                out = ref(text)
+                _last_engine = "python"
+                return out
             if flavor == "msn" and err != 0:
+                # semantic rejection, raised OUTSIDE the fallback guard
+                # (auto_native_semantic_err_never_bypassed): an
+                # unterminated comment/string is data, and the
+                # reference fails loud on it too
                 raise SystemExit(UNTERMINATED_MSG % err)
             _last_engine = "native"
             return out
@@ -181,8 +251,32 @@ def strip(text, flavor="mss", dispatch=None):
     if d == "shadow":
         if not native_available():
             raise SystemExit("SHADOW-UNAVAILABLE: %s" % _lib_error)
-        nat, nat_err = _run_native(text, flavor)
-        py = ref(text)
+        try:
+            nat, nat_err = _run_native(text, flavor)
+        except _NativeExecFault as e:
+            raise SystemExit("NATIVE-FAIL: %s" % e)
+        py_status, py = _run_ref_status(text, flavor)
+        # the status channel exists where the reference defines one
+        # (msn, fail-loud on EOF-unclosed); the mss contract is
+        # tolerant, so the kernel's informational mss err is not a
+        # semantic status and the tuple compares with status pinned 0
+        nat_status = nat_err if flavor == "msn" else 0
+        py_cmp = py_status if flavor == "msn" else 0
+        if nat_status != py_cmp:
+            # a status lie the plain string compare cannot see (both
+            # outputs exist): the kernel reported a different
+            # EOF-unclosed verdict than the reference - fail loud
+            raise SystemExit(
+                "SHADOW-DIVERGENCE flavor=%s status: native=%s "
+                "python=%s - red is data, never downgraded"
+                % (flavor, UNTERMINATED_MSG % nat_err,
+                   UNTERMINATED_MSG % py_status))
+        if nat_status != 0:
+            # both sides agree the input is EOF-unclosed (statuses
+            # equal, payloads not comparable); the standing msn face is
+            # fail-loud, so shadow re-raises the same typed message
+            # instead of silently returning masked text
+            raise SystemExit(UNTERMINATED_MSG % nat_status)
         if nat != py:
             k = next((i for i, (a, b) in enumerate(zip(nat, py))
                       if a != b), min(len(nat), len(py)))
@@ -191,19 +285,16 @@ def strip(text, flavor="mss", dispatch=None):
                 "native=%r python=%r (hex n=%s p=%s) - red is data, never "
                 "downgraded" % (flavor, k, nat[k:k + 8], py[k:k + 8],
                                 _hex_quote(nat), _hex_quote(py)))
-        if flavor == "msn" and nat_err != 0:
-            # the reference raised before this line on the same input;
-            # reaching here means native reported EOF-unclosed where the
-            # reference did not - a divergence the string compare cannot
-            # see (both outputs exist) - fail loud on it too
-            raise SystemExit(UNTERMINATED_MSG % nat_err)
         _last_engine = "native"
         return nat
 
     if d == "required":
         if not native_available():
             raise SystemExit("NATIVE-REQUIRED: %s" % _lib_error)
-        out, err = _run_native(text, flavor)
+        try:
+            out, err = _run_native(text, flavor)
+        except _NativeExecFault as e:
+            raise SystemExit("NATIVE-FAIL: %s" % e)
         if flavor == "msn" and err != 0:
             raise SystemExit(UNTERMINATED_MSG % err)
         _last_engine = "native"

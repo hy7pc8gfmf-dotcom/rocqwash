@@ -106,7 +106,7 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（例数以 tests/README.md 为正）/ CI 工作流占位 - test suite (case count: tests/README.md is the live authority) / CI placeholder
+├── tests/  workflows/    # 自测套件（112 例）/ CI 工作流占位 - test suite (112 cases) / CI placeholder; the live count is the CASES roster, tests/README.md is the authority
 └── README.md  LICENSE  .gitignore
 ```
 
@@ -328,7 +328,7 @@ rocqwash/
 > implicit-binder shape) and corrected; the coverage boundary (`cure_invariants` was fixed
 > on 2026-12-25 with compile rc=0, PA Closed, coqchk Axioms:none) and the per-module evidence
 > live in `verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md`;
-> suite case `t_r4_conjunction_repo_pass` pins the reading; the roster now reads 107 cases.
+> suite case `t_r4_conjunction_repo_pass` pins the reading; the roster now reads 112 cases.
 
 ## Recursive Evolution Layer: Self-Verification, MCP, and the Capability Index
 

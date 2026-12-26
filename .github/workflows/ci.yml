@@ -194,14 +194,16 @@ jobs:
         if: steps.mode.outputs.mode == 'FULL'
         run: bash tests/run_tests.sh
 
-      - name: Count-guard live gate (FULL - six-face roster counts re-derived)
+      - name: Count-guard live gate (FULL - seven-face roster counts re-derived)
         if: steps.mode.outputs.mode == 'FULL'
         run: $ROCWASH_PY -I tools/count_guard.py --repo .
         # rc 0 pass (R6 census declared-lag is rc-neutral inside the tool);
         # rc 1 drift / rc 2 missing-face both fail the step red.  The task
         # brief allowed rc 1 through; that would make the gate toothless
         # (drift red is the whole point), so this wiring passes only rc 0 -
-        # deviation recorded on the PR.
+        # deviation recorded on the PR.  The hosted lane keeps the FULL-only
+        # condition; the all-modes + run-on-suite-red form is the self-hosted
+        # selftest-local lane's (GOV-WAVE-20261225 B-4).
 
       - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
         if: steps.mode.outputs.mode == 'FULL'
@@ -451,12 +453,19 @@ jobs:
         if: steps.mode.outputs.mode == 'FULL'
         run: bash tests/run_tests.sh
 
-      - name: Count-guard live gate (FULL - six-face roster counts re-derived)
-        if: steps.mode.outputs.mode == 'FULL'
+      # GOV-WAVE-20261225 B-4 (D-9 family): the measurement gates run even
+      # when the suite step above reds, so one CI run exposes every gate's
+      # own verdict instead of the first failure masking the rest as
+      # skipped; the count guard additionally runs in every mode (a
+      # 0.2 s face - an ANCHORS prose-only replay that edits a README
+      # count must still be caught).  !cancelled() keeps a user cancel
+      # authoritative while a red step no longer short-circuits the gates.
+      - name: Count-guard live gate (all modes - seven-face roster counts re-derived)
+        if: ${{ !cancelled() }}
         run: $ROCWASH_PY -I tools/count_guard.py --repo .
 
       - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
-        if: steps.mode.outputs.mode == 'FULL'
+        if: ${{ !cancelled() && steps.mode.outputs.mode == 'FULL' }}
         run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
 
       - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)

@@ -35,6 +35,16 @@ design/upgrade-ledger8.json H-A1..H-A4).  Three stanzas:
     algorithm-switch carry route_ticket_required) and maps unknown
     classes to None.
 
+  stanza 4 - the work-order V15-V18 anti-bypass additions: an explicit
+    heavy_class label contradicting the executor scan refuses the gate
+    with E-CLASS-MISLABEL and zero spawns (V15, plus the agreeing-label
+    and label-vs-ticket precedence guards), the extract-filter-a and
+    algorithm-switch executor families are conservatively recognized
+    without a class key (V16, name-field scan included), a forged
+    decision token is refused at issue and at verify and through the
+    loop (V17), and an InsufficientEvidence route stage can never
+    authorize a ticket (V18).
+
 The rc=1 shape of the refusal examples rides the standing exit-code
 contract of the orchestrator (a loop that did not reach green is a run
 red, exit code 1): this case asserts the run_loop-level facts (green
@@ -305,12 +315,204 @@ def stanza3():
         json.dumps(list(rwf_orchestrator.MANAGED_HEAVY_CLASSES)))
 
 
+def stanza4(work):
+    # a LeafifySplit ticket minted in this stanza's scope (V15c/V17/V18
+    # reuse it as the forging base).
+    ticket_ls, payload_ls = leafify_ticket("LeafifySplit")
+
+    # V15: the D-7 bypass hole -- an explicit non-managed label over a
+    # leafify cmd used to switch the anti-bypass scan off; the
+    # contradictory declaration now refuses the gate, zero spawns.
+    marker15 = os.path.join(work, "marker-absent-15.txt")
+    gate15 = {"name": "leafify-plan-forge",
+              "cmd": spawn_marker_cmd(marker15)
+                     + ["tools/leafify_run.py"],
+              "expect_rc": 0, "capture_stderr": True,
+              "heavy_class": "normal-compile"}
+    r15 = run_loop_quiet(make_plan(gate15), work, "v15")
+    check(
+        not r15["green"] and r15["rounds"] == 0
+        and "E-CLASS-MISLABEL" in codes(r15)
+        and not os.path.exists(marker15)
+        and not any(c.startswith("OR-E-GATE-SPAWN") for c in codes(r15)),
+        "V15 mislabeled leafify gate: E-CLASS-MISLABEL, zero spawns",
+        "green=%s rounds=%d codes=%s marker=%s"
+        % (r15["green"], r15["rounds"], codes(r15),
+           os.path.exists(marker15)))
+    check(
+        rwf_orchestrator.conservative_heavy_class(gate15)
+        == "leafify-split",
+        "V15 conservative class not suppressed by the label",
+        rwf_orchestrator.conservative_heavy_class(gate15))
+    check(
+        rwf_orchestrator.heavy_class_mislabel(gate15) is not None
+        and rwf_orchestrator.heavy_class_mislabel(gate15)[0]
+        == "E-CLASS-MISLABEL",
+        "V15 mislabel face names the code",
+        str(rwf_orchestrator.heavy_class_mislabel(gate15)))
+
+    # V15b: an agreeing label is not a mislabel -- the gate proceeds to
+    # the ticket demand instead (no false-positive refusal).
+    marker15b = os.path.join(work, "marker-absent-15b.txt")
+    gate15b = {"name": "leafify-plan-forge",
+               "cmd": spawn_marker_cmd(marker15b)
+                      + ["tools/leafify_run.py"],
+               "expect_rc": 0, "capture_stderr": True,
+               "heavy_class": "leafify-split"}
+    r15b = run_loop_quiet(make_plan(gate15b), work, "v15b")
+    check(
+        "E-CLASS-MISLABEL" not in codes(r15b)
+        and "E-ROUTE-TICKET-ABSENT" in codes(r15b)
+        and not os.path.exists(marker15b),
+        "V15b agreeing label not a mislabel: ticket demand instead",
+        "codes=%s marker=%s" % (codes(r15b), os.path.exists(marker15b)))
+
+    # V15c: the mislabel verdict outranks a verified ticket -- the
+    # declaration fault is independent of any ticket authority.
+    marker15c = os.path.join(work, "marker-absent-15c.txt")
+    ticket15c, payload15c = leafify_ticket("LeafifySplit")
+    gate15c = {"name": "leafify-plan-forge",
+               "cmd": spawn_marker_cmd(marker15c)
+                      + ["tools/leafify_run.py"],
+               "expect_rc": 0, "capture_stderr": True,
+               "heavy_class": "normal-compile",
+               "route_ticket": ticket15c,
+               "observation_sha256":
+                   route_ticket.canonical_observation_sha256(payload15c)}
+    r15c = run_loop_quiet(make_plan(gate15c), work, "v15c")
+    check(
+        "E-CLASS-MISLABEL" in codes(r15c)
+        and "E-ROUTE-PRECONDITION" not in codes(r15c)
+        and not os.path.exists(marker15c),
+        "V15c mislabel outranks a verified ticket",
+        "codes=%s marker=%s" % (codes(r15c), os.path.exists(marker15c)))
+
+    # V16: extract-filter-a executor named in cmd without a class key
+    # -> conservatively managed, refused without a ticket.
+    marker16 = os.path.join(work, "marker-absent-16.txt")
+    gate16 = {"name": "filter-stage",
+              "cmd": spawn_marker_cmd(marker16)
+                     + ["--executor", "extract_filter_a"],
+              "expect_rc": 0, "capture_stderr": True}
+    r16 = run_loop_quiet(make_plan(gate16), work, "v16")
+    check(
+        not r16["green"] and "E-ROUTE-TICKET-ABSENT" in codes(r16)
+        and "E-CLASS-MISLABEL" not in codes(r16)
+        and not os.path.exists(marker16),
+        "V16 extract-filter-a executor recognized: ticket demand, "
+        "zero spawns",
+        "codes=%s marker=%s" % (codes(r16), os.path.exists(marker16)))
+    check(
+        rwf_orchestrator.conservative_heavy_class(gate16)
+        == "extract-filter-a",
+        "V16 extract-filter-a conservative class",
+        rwf_orchestrator.conservative_heavy_class(gate16))
+
+    # V16b: the algorithm-switch family (series-rec executor), same
+    # conservative recognition.
+    marker16b = os.path.join(work, "marker-absent-16b.txt")
+    gate16b = {"name": "series-stage",
+               "cmd": spawn_marker_cmd(marker16b)
+                      + ["--rec", "series-rec"],
+               "expect_rc": 0, "capture_stderr": True}
+    r16b = run_loop_quiet(make_plan(gate16b), work, "v16b")
+    check(
+        rwf_orchestrator.conservative_heavy_class(gate16b)
+        == "algorithm-switch"
+        and "E-ROUTE-TICKET-ABSENT" in codes(r16b)
+        and not os.path.exists(marker16b),
+        "V16b algorithm-switch executor recognized: ticket demand, "
+        "zero spawns",
+        "class=%s codes=%s marker=%s"
+        % (rwf_orchestrator.conservative_heavy_class(gate16b),
+           codes(r16b), os.path.exists(marker16b)))
+
+    # V16c: the gate name alone (no cmd hit) triggers the scan --
+    # the cw-leafification token lives in the leafify family.
+    marker16c = os.path.join(work, "marker-absent-16c.txt")
+    gate16c = {"name": "run-cw-leafification-pass",
+               "cmd": spawn_marker_cmd(marker16c),
+               "expect_rc": 0, "capture_stderr": True}
+    r16c = run_loop_quiet(make_plan(gate16c), work, "v16c")
+    check(
+        rwf_orchestrator.conservative_heavy_class(gate16c)
+        == "leafify-split"
+        and "E-ROUTE-TICKET-ABSENT" in codes(r16c)
+        and not os.path.exists(marker16c),
+        "V16c name-field scan hit: ticket demand, zero spawns",
+        "class=%s codes=%s marker=%s"
+        % (rwf_orchestrator.conservative_heavy_class(gate16c),
+           codes(r16c), os.path.exists(marker16c)))
+
+    # V17: a decision token outside the pinned vocabulary -- issue
+    # refuses (typed fault), verify refuses a hand-forged ticket, and
+    # through the loop the forged ticket verifies stale, zero spawns.
+    fault_code = None
+    try:
+        route_ticket.issue_route_ticket(
+            {"schema": "route-preview/1", "decision": "DualFaceBypass",
+             "branch": "B1"}, route_ticket.MODEL_MD5_PIN)
+    except route_ticket.RouteTicketFault as fault:
+        fault_code = fault.code
+    check(
+        fault_code == "E-ROUTE-TICKET-UNISSUABLE",
+        "V17 forged decision refused at issue",
+        str(fault_code))
+    forged17 = dict(ticket_ls)
+    forged17["decision"] = "DualFaceBypass"
+    ok17, why17 = route_ticket.verify_route_ticket(
+        forged17, route_ticket.canonical_observation_sha256(payload_ls))
+    check(
+        not ok17 and "outside the pinned route vocabulary" in why17,
+        "V17 forged decision refused at verify", why17)
+    marker17 = os.path.join(work, "marker-absent-17.txt")
+    gate17 = {"name": "leafify-plan-forge",
+              "cmd": spawn_marker_cmd(marker17),
+              "expect_rc": 0, "capture_stderr": True,
+              "heavy_class": "leafify-split",
+              "route_ticket": forged17,
+              "observation_sha256":
+                  route_ticket.canonical_observation_sha256(payload_ls)}
+    r17 = run_loop_quiet(make_plan(gate17), work, "v17")
+    check(
+        not r17["green"] and "E-ROUTE-TICKET-STALE" in codes(r17)
+        and not os.path.exists(marker17),
+        "V17 forged decision through the loop: E-ROUTE-TICKET-STALE, "
+        "zero spawns",
+        "codes=%s marker=%s" % (codes(r17), os.path.exists(marker17)))
+
+    # V18: an InsufficientEvidence route stage never authorizes a
+    # ticket -- issue refuses (the route stage did not decide), and a
+    # hand-forged InsufficientEvidence ticket object fails verification
+    # (the token is outside the pinned vocabulary).
+    fault18 = None
+    try:
+        route_ticket.issue_route_ticket(
+            {"schema": "route-preview/1",
+             "decision": "InsufficientEvidence", "branch": "B1"},
+            route_ticket.MODEL_MD5_PIN)
+    except route_ticket.RouteTicketFault as fault:
+        fault18 = fault.code
+    check(
+        fault18 == "E-ROUTE-TICKET-UNISSUABLE",
+        "V18 InsufficientEvidence issues no ticket", str(fault18))
+    forged18 = dict(ticket_ls)
+    forged18["decision"] = "InsufficientEvidence"
+    ok18, why18 = route_ticket.verify_route_ticket(
+        forged18, route_ticket.canonical_observation_sha256(payload_ls))
+    check(
+        not ok18 and "outside the pinned route vocabulary" in why18,
+        "V18 forged InsufficientEvidence ticket fails verification",
+        why18)
+
+
 def main():
     work = tempfile.mkdtemp(prefix="t-heavy-route-ticket-")
     try:
         stanza1()
         stanza2(work)
         stanza3()
+        stanza4(work)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     fails = 0

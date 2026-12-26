@@ -765,16 +765,20 @@ def _zeroth_decl_gate(ctx, spool_dir):
                                       declaration refusal is on)
         ROCWASH_SKILLS_DIR            the skills directory holding
                                       <name>/SKILL.md; absent = the
-                                      phantom and md5 checks are
-                                      unavailable and each skipped disk
-                                      check lands a named warning (a
-                                      machine-pinned default path is
-                                      deliberately absent, the path-law
-                                      v0.6(3) precedent)
+                                      validator's own resolution chain
+                                      applies (env, then the running
+                                      repository's own skills/ tree, a
+                                      repo-relative derivation - the
+                                      skill_md5 reconciliation is
+                                      therefore default-on; no
+                                      machine-pinned absolute path, the
+                                      path-law v0.6(3) precedent)
 
     A violation is a wave red (RW-C7-SEAT-ZEROTH-DECL) carrying the
     validator's typed code; a warning lands in feedback_notes and never
-    blocks.
+    blocks.  A red here is a wave rc 1 (run_wave returns RC_RED on any
+    red): the consumed reply is refused into the rework direction, never
+    waved through.
     """
     if os.environ.get(ZEROTH_DECL_ENV, "1").strip() == "0":
         ctx["feedback_notes"].append(
@@ -788,7 +792,8 @@ def _zeroth_decl_gate(ctx, spool_dir):
     module = _load_module(
         "rwf_zeroth_decl_check",
         os.path.join(ctx["engine_dir"], "plugins", "zeroth_decl_check.py"))
-    skills_dir = os.environ.get(ZEROTH_DECL_SKILLS_DIR_ENV) or None
+    skills_dir = module.resolve_skills_dir(
+        os.environ.get(ZEROTH_DECL_SKILLS_DIR_ENV))
     results_dir = os.path.join(spool_dir, "results")
     for record in consumed:
         seat_name = record["name"]
