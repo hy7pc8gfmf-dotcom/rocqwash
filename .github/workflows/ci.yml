@@ -217,7 +217,7 @@ jobs:
         # from its 2026-12-20 wiring (HEAD 53b9748) because the seq-1
         # head (20261126) was stale on one rate face; the head was
         # re-measured and moved forward before this step went blocking.
-        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo . --probe-timeout 600
         # U-5 (proposal 20261220): the ratchet joins the gate beside the
         # count-guard step above. rc 0 = every one of the nine metrics flat
         # or above the docs/capability-ratchet.jsonl head (growth is green -
@@ -466,7 +466,7 @@ jobs:
 
       - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
         if: ${{ !cancelled() && steps.mode.outputs.mode == 'FULL' }}
-        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo .
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo . --probe-timeout 600
 
       - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
         if: steps.mode.outputs.mode == 'ANCHORS'
