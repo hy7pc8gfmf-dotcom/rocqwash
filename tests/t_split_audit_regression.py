@@ -32,16 +32,25 @@ split_audit) and pins the post-fix expectation of every fixture:
        RETIREMENT-REGISTRY-RESIDUE (exact stem match); and the twin
        f09b with Foo.v listed proves the exact match still fires
   f10  boundary main, frozen-pending-retire, clean split,
-       nonexistent receipts and consumers paths             ->
+       ONE order book, nonexistent receipts and consumers   ->
        ready_for_set_inflow is False with the file-presence keys
-       explicitly False (the dropped-conjunct bypass is gone)
+       explicitly False and the thin book set is the
+       REGISTRY-DUAL-BOOK-INCOMPLETE red (true migration needs both
+       books of each kind, so registry_migrated stays False)
+  f10b control: the same clean split with BOTH order books and BOTH
+       _CoqProject books carrying only the new leaf         ->
+       registry_migrated True while the absent receipts and census
+       keep the inflow False (migration and inflow are distinct)
   f11  receipts file present but {"leaves": []}, consumers file
        present but garbage JSON                             -> receipts not
        green, census not valid, inflow stays False
   f12  receipts present with one rc=1 leaf entry            -> receipts
-       not green; and the twin f12b with an all-green receipt, a valid
-       consumers census and the migrated registry proves the inflow
-       conjunction is reachable (no rubber stamp in either direction)
+       not green; and the twin f12b with a REAL compiled .vo on disk
+       (magic bytes, matching dual SHA, .vo mtime >= .v mtime, kernel
+       Closed PA evidence), a dual-book migrated registry and a
+       consumer census module whose .v exists proves the disk-verified
+       inflow conjunction is reachable (no rubber stamp in either
+       direction)
 
 Stanza 2 drives the CLI subprocess face for the route contract: a
 Main-exempt observation (a bare `Parameter` hit) refuses at
@@ -55,11 +64,13 @@ Exit-codes.  0 = every vector holds; 1 = any red (every red named on
 stdout).
 """
 
+import hashlib
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "verify", "heavy_gate"))
@@ -287,7 +298,10 @@ def stanza_fixtures(vectors):
                         and "RETIREMENT-REGISTRY-RESIDUE" in codes,
                         "got": codes})
 
-        # f10 inflow with nonexistent receipts and consumers paths.
+        # f10 inflow with nonexistent receipts and consumers paths and
+        # a single order book: the thin book set cannot verify the dual
+        # exit, so the true-migration red fires and the conjunct that
+        # used to read True off the status name alone stays False.
         order_live = _write(os.path.join(tmp, "order3.txt"), "leaf.v\n")
         args = cli._argpack(orig=orig(), leaves=[leaf("leaf.v", BODY)],
                             boundary="main", orig_status="frozen-pending-retire",
@@ -299,6 +313,7 @@ def stanza_fixtures(vectors):
         payload, err = cli.split_audit(args)
         inflow = (payload or {}).get("ready_for_set_inflow", {})
         conds = inflow.get("conditions") or {}
+        codes = _codes(payload or {"hard_reds": []})
         vectors.append({"id": "f10:absent-receipt-file-never-inflow",
                         "ok": err is None
                         and inflow.get("ready_for_set_inflow") is False
@@ -306,8 +321,37 @@ def stanza_fixtures(vectors):
                         and conds.get("gate_receipts_green") is False
                         and conds.get("consumers_census_file_present") is False
                         and conds.get("consumers_census_valid") is False
+                        and conds.get("split_audit_clean") is False
+                        and conds.get("registry_migrated") is False
+                        and "REGISTRY-DUAL-BOOK-INCOMPLETE" in codes,
+                        "got": {"ready": inflow.get("ready_for_set_inflow"),
+                                "conditions": conds, "codes": codes}})
+
+        # f10b control: both books of both kinds carry only the new
+        # leaf, so the migration conjunct turns True while the absent
+        # receipts and census keep the inflow itself False.
+        order_a = _write(os.path.join(tmp, "order4a.txt"), "leaf.v\n")
+        order_b = _write(os.path.join(tmp, "order4b.txt"), "leaf.v\n")
+        proj_a = _write(os.path.join(tmp, "proj_a.txt"), "leaf.v\n")
+        proj_b = _write(os.path.join(tmp, "proj_b.txt"), "leaf.v\n")
+        args = cli._argpack(orig=orig(), leaves=[leaf("leaf.v", BODY)],
+                            boundary="main", orig_status="frozen-pending-retire",
+                            order_txt=[order_a, order_b],
+                            coqproject=[proj_a, proj_b],
+                            gate_receipts=os.path.join(tmp, "no", "such",
+                                                       "receipts.json"),
+                            consumers_json=os.path.join(tmp, "no", "such",
+                                                        "consumers.json"))
+        payload, err = cli.split_audit(args)
+        inflow = (payload or {}).get("ready_for_set_inflow", {})
+        conds = inflow.get("conditions") or {}
+        vectors.append({"id": "f10b:dual-books-migrate-without-inflow",
+                        "ok": err is None
+                        and inflow.get("ready_for_set_inflow") is False
                         and conds.get("split_audit_clean") is True
-                        and conds.get("registry_migrated") is True,
+                        and conds.get("registry_migrated") is True
+                        and conds.get("gate_receipts_green") is False
+                        and conds.get("consumers_census_valid") is False,
                         "got": {"ready": inflow.get("ready_for_set_inflow"),
                                 "conditions": conds}})
 
@@ -352,18 +396,39 @@ def stanza_fixtures(vectors):
                              .get("ready_for_set_inflow")) is False,
                         "got": conds})
 
-        # f12b control: green receipt + valid census + migrated registry
-        # -> the inflow conjunction is reachable.
+        # f12b control: the full disk-verified chain is reachable.  The
+        # receipt entry now names a REAL .vo (magic bytes, matching dual
+        # SHA, .vo mtime >= .v mtime) plus kernel Closed PA evidence, the
+        # registry is dual-book migrated, and the census module's .v
+        # exists under the consumer root.
+        leaf_path = os.path.join(tmp, "leaf.v")
+        leaf_body = BODY
+        leaf_vo = os.path.join(tmp, "leaf.vo")
+        with open(leaf_vo, "wb") as fh:
+            fh.write(bytes.fromhex(observe.MAGIC) + b"fixture-vo-payload")
+        past = time.time() - 600
+        os.utime(leaf_path, (past, past))
+        os.utime(leaf_vo, (past + 60, past + 60))
+
+        def _sha(path):
+            with open(path, "rb") as fh:
+                return hashlib.sha256(fh.read()).hexdigest()
+
         receipts = _write(os.path.join(tmp, "green_receipts.json"), json.dumps(
-            {"leaves": [{"rc": 0, "pa_closed": True,
-                         "vo_magic": observe.MAGIC,
-                         "mtime_vo_gt_v": True}]}))
+            {"leaves": [{"rc": 0,
+                         "vo_path": leaf_vo, "src_path": leaf_path,
+                         "vo_sha256": _sha(leaf_vo),
+                         "src_sha256": _sha(leaf_path),
+                         "pa_closed": True,
+                         "pa_output": "Closed under the global context"}]}))
+        _write(os.path.join(tmp, "consumer_mod.v"), BODY)
         consumers = _write(os.path.join(tmp, "good_consumers.json"), json.dumps(
             {"consumers": [{"module": "consumer_mod",
                             "minimal_deps": ["leaf"]}]}))
-        args = cli._argpack(orig=orig(), leaves=[leaf("leaf.v", BODY)],
+        args = cli._argpack(orig=orig(), leaves=[leaf_path],
                             boundary="main", orig_status="frozen-pending-retire",
-                            order_txt=[order_live],
+                            order_txt=[order_a, order_b],
+                            coqproject=[proj_a, proj_b],
                             gate_receipts=receipts, consumers_json=consumers)
         payload, err = cli.split_audit(args)
         inflow = (payload or {}).get("ready_for_set_inflow", {})
@@ -371,8 +436,12 @@ def stanza_fixtures(vectors):
                         "ok": err is None
                         and inflow.get("ready_for_set_inflow") is True
                         and all(v is True for v in
-                                (inflow.get("conditions") or {}).values()),
-                        "got": inflow})
+                                (inflow.get("conditions") or {}).values())
+                        and (payload or {}).get("release_verdict")
+                        == "RelSetInflowAuthorized",
+                        "got": {"inflow": inflow,
+                                "release": (payload or {})
+                                .get("release_verdict")}})
 
 
 def stanza_route(vectors):

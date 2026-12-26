@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""count_guard.py - the seven-face roster count reconciler (check-only).
+"""count_guard.py - the eight-face roster count reconciler (check-only).
 
 Purpose.  One read-only check that re-derives every standing tool-count
   face from its sources and fails loudly on cross-face inequality - the
   standing machine gate for external evaluation #2 finding P0-1: the
   suite roster and the README-cw title were guarded, while the README.md
   selftest-universe line, the CAPABILITY-INDEX tree row, the MCP roster
-  pair, and the disk itself had no gate and drifted silently.  The seven
-  groups R1-R7 are specified at the CHECKS table; R6's unequal census is
+  pair, and the disk itself had no gate and drifted silently.  The eight
+  groups R1-R8 are specified at the CHECKS table; R6's unequal census is
   the declared-lag verdict (rc-neutral, anchor-pinned, no token-swap);
   R7 (the GOV-WAVE-20261225 B-4 increment) re-derives the tests/run_tests.sh
   static CASES count and pins the two tests/README.md suite faces (the
   title's "N statically rostered cases" and the "Coverage (N cases)"
   header) to it - the 108-vs-107 documentation lag that shipped once must
-  stay machine-caught.
+  stay machine-caught.  R8 (the TG-WAVE-20261226 W1-B2 increment) bans
+  the retired `standing baseline compile red` phrase from the three doc
+  faces that once carried it (README.md, README_EN.md,
+  docs/en/architecture.md): the claim went stale when the
+  cure_invariants baseline compile red was cured, the three faces were
+  cleaned in the same landing, and the banned-phrase regex keeps the
+  stale wording from creeping back.
 
 Interface.  python3 -I tools/count_guard.py [--repo DIR] [--json OUT]
   [--selftest]: per-check lines, the red list (both faces named with
@@ -24,17 +30,19 @@ Interface.  python3 -I tools/count_guard.py [--repo DIR] [--json OUT]
   V1 clean fixture rc 0; V2 drift injection rc 1; V3 missing-face rc 2
   (a blind guard alarms, never skips); V4 declared-lag rc 0; V5 roster
   break rc 1; V6 wall-clock budget; V8 suite-count drift rc 1 (the R7
-  increment).  Zero network, zero subprocesses.
+  increment); V9 banned-phrase injection rc 1 (the R8 increment).  Zero
+  network, zero subprocesses.
 
 Dependencies.  Python 3 stdlib only; routes and registry come from
   doc_lint.parse_cw_sh and repair_scope.doc_count_derive (robust
   candidate search); an unresolvable source is a missing-face.
 
-Evidence.  --selftest V1..V8 (V7 pins the docs/mcp.md tokens, V8 pins
-  the R7 suite-count faces); dogfood - red on the merge commit iff the
-  merge's own count-face sync was forgotten.
+Evidence.  --selftest V1..V9 (V7 pins the docs/mcp.md tokens, V8 pins
+  the R7 suite-count faces, V9 pins the R8 banned-phrase faces);
+  dogfood - red on the merge commit iff the merge's own count-face sync
+  was forgotten.
 
-Exit-codes.  0 all seven green (declared-lag rc-neutral); 1 drift; 2
+Exit-codes.  0 all eight green (declared-lag rc-neutral); 1 drift; 2
   missing-face (outranks drift when both fire).
 """
 
@@ -91,6 +99,20 @@ SUITE_CASES_RX = re.compile(r'(?ms)^CASES="(.*?)"')
 # same precedent as MCPMD_REL below)
 SUITE_RUN_REL = "tests/run_tests.sh"
 SUITE_README_REL = "tests/README.md"
+# the R8 increment: the retired coverage-boundary phrase and the three
+# doc faces it once lived on.  The claim went stale when the
+# cure_invariants baseline compile red was cured (the ADJUDICATION
+# artifact's coverage addendum carries that record); the three faces
+# were cleaned in the same landing and this regex keeps the wording from
+# coming back.  Literal forward-slash relative paths (the same platform
+# label discipline as SUITE_RUN_REL above).
+BANNED_PHRASE = "standing baseline compile red"
+BANNED_PHRASE_RX = re.compile(re.escape(BANNED_PHRASE))
+# literal forward-slash relative paths: the R8 red lines and the V9
+# assertion string-match these labels, so they must read docs/en/... on
+# every platform (the same label discipline as SUITE_RUN_REL above; the
+# read path joins repo root with the string and works either way)
+BANNED_FACES = ("README.md", "README_EN.md", "docs/en/architecture.md")
 
 CAP_INDEX_REL = os.path.join("docs", "CAPABILITY-INDEX.md")
 CENSUS_REL = os.path.join("docs", "census-tools.json")
@@ -428,6 +450,28 @@ def _check_r7(ctx):
     return _row("R7", "suite-count", "red" if red else "ok", line, red)
 
 
+def _check_r8(ctx):
+    repo = ctx["repo"]
+    red = []
+    face_lines = []
+    for rel in BANNED_FACES:
+        lines = _read_lines(repo, rel)
+        hits = [(i + 1, ln) for i, ln in enumerate(lines)
+                if BANNED_PHRASE_RX.search(ln)]
+        face_lines.append("%s hits=%d" % (rel, len(hits)))
+        for no, _ln in hits:
+            red.append("RED banned-phrase: %s:%d carries the retired"
+                       " coverage phrase `%s` (the cure is recorded in"
+                       " the ADJUDICATION artifact's coverage addendum;"
+                       " rewrite the boundary sentence, never re-paste"
+                       " the stale claim)"
+                       % (rel, no, BANNED_PHRASE))
+    line = ("R8 banned-phrase: `%s` over %s -> %s"
+            % (BANNED_PHRASE, ", ".join(face_lines),
+               "RED x%d" % len(red) if red else "ok"))
+    return _row("R8", "banned-phrase", "red" if red else "ok", line, red)
+
+
 CHECKS = (
     ("R1", "tools-count", _check_r1),
     ("R2", "tree-face", _check_r2),
@@ -436,11 +480,12 @@ CHECKS = (
     ("R5", "targets-face", _check_r5),
     ("R6", "census-lag", _check_r6),
     ("R7", "suite-count", _check_r7),
+    ("R8", "banned-phrase", _check_r8),
 )
 
 
 def run_checks(repo):
-    """The six checks over one repo root -> the finalized report dict.
+    """The eight checks over one repo root -> the finalized report dict.
     No printing, no writing - pure read."""
     repo = os.path.abspath(repo)
     rep = {"schema": SCHEMA, "repo": repo, "checks": [], "red": [],
@@ -575,6 +620,17 @@ def _fixture(root, nu=3, nh=2, roster=1, const=None, cen=None, routes=2,
        " (the CASES roster in tests/run_tests.sh).\n\n"
        "## Coverage (%d cases): the live count is the CASES roster in"
        " tests/run_tests.sh\n" % (cases_n, cases_n))
+    # the R8 faces: all three doc faces present and clean, so the
+    # banned-phrase check reads a real (green) face on every vector and
+    # V9 can inject the phrase into one of them.
+    _w(root, "README_EN.md",
+       "# fixture en readme\n\n"
+       "- The coverage boundary lives in the adjudication artifact's"
+       " coverage addendum.\n")
+    _w(root, os.path.join("docs", "en", "architecture.md"),
+       "# fixture architecture\n\n"
+       "> Coverage boundary: the products cover the modules that"
+       " compile; the cure note lives in the artifact.\n")
     _w(root, "docs/census-tools.json",
        json.dumps({"meta": {"py_files_censused": cen}}, sort_keys=True)
        + "\n")
@@ -704,6 +760,23 @@ def selftest():
                     for r in rep["red"])
         ok = rc == 1 and named and len(rep["red"]) == 1
         results.append((ok, "V8 suite-count drift", rc, rep))
+
+        # V9 banned-phrase injection: the retired coverage phrase comes
+        # back on one doc face - exactly one R8 red line names that
+        # file:line while every other face agrees.
+        fx = os.path.join(base, "v9")
+        os.makedirs(fx)
+        _fixture(fx)
+        _w(fx, os.path.join("docs", "en", "architecture.md"),
+           "# fixture architecture\n\n"
+           "> Coverage boundary: the products cover the modules that"
+           " compile; cure_invariants carries a standing baseline"
+           " compile red and therefore no extraction product.\n")
+        rep, rc = _vector(fx)
+        named = any(r.startswith("RED banned-phrase:")
+                    and "docs/en/architecture.md:" in r for r in rep["red"])
+        ok = rc == 1 and named and len(rep["red"]) == 1
+        results.append((ok, "V9 banned-phrase injection", rc, rep))
     finally:
         shutil.rmtree(base, ignore_errors=True)
     elapsed = time.time() - t0

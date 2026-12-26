@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""t_count_guard.py - roster case shell for the seven-face count reconciler.
+"""t_count_guard.py - roster case shell for the eight-face count reconciler.
 
 Purpose.  One case of the tests/run_tests.sh suite (20261126 roster hookup,
   WorkBuddy count-face finding): keeps tools/count_guard.py's own vector
@@ -11,10 +11,11 @@ Purpose.  One case of the tests/run_tests.sh suite (20261126 roster hookup,
   tools/repair_scope.py carry that face.
 Interface.  python -B tests/t_count_guard.py.  Two checks:
   C1 the tool's --selftest exits 0 with the frozen word face
-     COUNT-GUARD-SELFTEST PASS and eight [PASS] vector lines, no [FAIL]
+     COUNT-GUARD-SELFTEST PASS and nine [PASS] vector lines, no [FAIL]
      (the V8 suite-count vector joined at the GOV-WAVE-20261225 B-4 R7
-     increment);
-  C2 the tool's --help usage face exits 0 and names the seven groups.
+     increment; the V9 banned-phrase vector joined at the
+     TG-WAVE-20261226 W1-B2 R8 increment);
+  C2 the tool's --help usage face exits 0 and names the eight groups.
 Dependencies.  Python 3 stdlib only; spawns the inspected tool with the
   same interpreter in -I mode; zero network, zero files written.
 Evidence.  Every check asserts an exit code and an output word face on
@@ -30,8 +31,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(REPO, "tools", "count_guard.py")
 SELFTEST_FACE = "COUNT-GUARD-SELFTEST PASS"
-VECTOR_COUNT = 8
-GROUPS = ("R1", "R2", "R3", "R4", "R5", "R6", "R7")
+VECTOR_COUNT = 9
+GROUPS = ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8")
 
 failures = []
 
@@ -60,7 +61,7 @@ if n_pass != VECTOR_COUNT or n_fail != 0:
     failures.append("C1 vector face want %d PASS / 0 FAIL, got %d / %d"
                     % (VECTOR_COUNT, n_pass, n_fail))
 
-# C2: the tool's contract face names the seven groups R1-R7 (the docstring
+# C2: the tool's contract face names the eight groups R1-R8 (the docstring
 # carries the group spec; --help is flag-only by design).
 with io.open(TOOL, encoding="utf-8") as fh:
     doc = fh.read()

@@ -27,8 +27,11 @@ own rc so no red masks another:
     body;
   stanza 6 - leafify-plan: the three ticket refusals (E-ROUTE-TICKET-
     ABSENT, E-ROUTE-PRECONDITION on a wrong decision, E-ROUTE-TICKET-
-    STALE on a stale observation hash) and the valid-ticket PASS with
-    the leaf plan and target byte-identity.
+    STALE on a stale observation hash) and the valid-ticket PASS - the
+    ticket minted in-process through the real issue_route_ticket bridge
+    (W1-B1 stop-bleed form; the fixture repo stages the heavy_route
+    model family verbatim so the bridge's recomputed composite matches
+    the pin) - with the leaf plan and target byte-identity.
 
 Every spawned child rides sys.executable with -I -B and
 PYTHONDONTWRITEBYTECODE=1 (no __pycache__ fallout).  Zero network;
@@ -49,6 +52,14 @@ import tempfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 TOOL = os.path.join(REPO, "tools", "rsi_exec.py")
+
+# the TG-WAVE-20261226 W1-B1 stop-bleed bridge mints the real stanza-6
+# valid ticket in-process (the hand-minted replica retired with the
+# work order 4.3 reversal it pinned)
+_ORCH_DIR = os.path.join(REPO, "engine", "orchestrator")
+if _ORCH_DIR not in sys.path:
+    sys.path.insert(0, _ORCH_DIR)
+import route_ticket  # noqa: E402  (path pinned three lines above)
 
 PROG_V = ("Definition add1 (n : nat) : nat := S n.\n"
           "Definition dbl (n : nat) : nat := n + n.\n\n"
@@ -275,10 +286,23 @@ def main():
     receipt = receipt_of(done.stdout)
     ok_c = done.returncode == 1 \
         and codes(receipt) == ["E-ROUTE-TICKET-STALE"]
-    write(fx, "ticket.json", json.dumps(
-        {"schema": "route-ticket/1", "decision": "LeafifySplit",
-         "observation_sha256": current_sha,
-         "model_md5": "5df6ad6f2472c68b6e21960c9e7607c9"}, indent=1) + "\n")
+    # the valid ticket mints through the real issue_route_ticket bridge
+    # (the W1-B1 stop-bleed form): the observation binding rides the
+    # minted route-preview payload carried inside the ticket, the file
+    # binding rides target_source_sha256, and the model pin is the
+    # bridge's measured composite - so the fixture repo stages the
+    # heavy_route model family verbatim (the bridge recomputes the
+    # composite from the --repo copy).
+    for rel in route_ticket.MODEL_FAMILY_FILES:
+        with open(os.path.join(REPO, rel), "rb") as handle:
+            write(fx, rel, handle.read().decode("utf-8"))
+    real = route_ticket.issue_route_ticket(
+        {"schema": "route-preview/1", "decision": "LeafifySplit",
+         "branch": "B6", "boundary": "set"},
+        route_ticket.MODEL_MD5_PIN,
+        target_source_sha256=current_sha)
+    write(fx, "ticket.json",
+          json.dumps(real, indent=1, sort_keys=True) + "\n")
     before = sha256_of(os.path.join(fx, "split.v"))
     done = spawn([TOOL, "--mode", "dry-run", "--repo", fx,
                   "--prescription", "leafify-plan",

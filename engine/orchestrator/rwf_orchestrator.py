@@ -915,9 +915,20 @@ def route_ticket_refusal(gate, heavy_class):
     E-ROUTE-TICKET-ABSENT (no ticket on a managed gate),
     E-ROUTE-TICKET-STALE (the ticket failed verification: stale
     binding, wrong model hash, forged class lists, unprovable
-    freshness), or E-ROUTE-PRECONDITION (a verified ticket whose
-    decision authority does not allow this gate's heavy_class -- the
-    runtime form of explosion_never_leafify, T-R2)."""
+    freshness, decision-vs-expected mismatch), or E-ROUTE-PRECONDITION
+    (a verified ticket whose decision authority does not allow this
+    gate's heavy_class -- the runtime form of explosion_never_leafify,
+    T-R2).
+
+    The current observation binding is always recomputed from the
+    gate's inline observation_json (the work-order 20261226 section 4.3
+    fixture-2 fix): an externally supplied observation_sha256 string
+    is never trusted, and a gate that presents no observation_json
+    refuses every ticket (freshness unprovable, fail closed).  The
+    expected decision is read from that same observation payload - the
+    route stage's own computed output - and verify_route_ticket
+    refuses any ticket whose decision disagrees with it, so a ticket
+    never outruns the decision it was minted from."""
     if heavy_class not in MANAGED_HEAVY_CLASSES:
         return None
     if gate.get("route_ticket") is None:
@@ -926,12 +937,16 @@ def route_ticket_refusal(gate, heavy_class):
                 % heavy_class)
     ticket = gate["route_ticket"]
     current_obs_sha = None
-    if "observation_sha256" in gate:
-        current_obs_sha = gate["observation_sha256"]
-    elif isinstance(gate.get("observation_json"), dict):
+    expected_decision = None
+    obs_json = gate.get("observation_json")
+    if isinstance(obs_json, dict):
         current_obs_sha = route_ticket.canonical_observation_sha256(
-            gate["observation_json"])
-    ok, why = route_ticket.verify_route_ticket(ticket, current_obs_sha)
+            obs_json)
+        declared = obs_json.get("decision")
+        if isinstance(declared, str) and declared:
+            expected_decision = declared
+    ok, why = route_ticket.verify_route_ticket(
+        ticket, current_obs_sha, expected_decision)
     if not ok:
         return ("E-ROUTE-TICKET-STALE",
                 "route ticket failed verification for heavy_class=%s: "

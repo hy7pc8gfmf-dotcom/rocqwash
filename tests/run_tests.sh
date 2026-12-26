@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 112-case suite one case at a time with a
+# Purpose.  Run the statically rostered 114-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -264,7 +264,9 @@ t_dual_scan \
  t_prm_heavy_gates \
  t_heavy_route_ticket \
  t_rsi_heavy_exec \
- t_mcp_heavy_gate"
+ t_mcp_heavy_gate \
+ t_heavy_gates_v3 \
+ t_split_release_v3"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1282,7 +1284,12 @@ t_tool_selftests() {
   # in-file "# selftest-exempt: <basis>" registration.  Any red, missing, or
   # unregistered selftest fails with the tool names listed, so a tool
   # self-proof absence stays visible on every suite run and on both CI
-  # faces.  Per-tool subprocess cap 300 seconds (the 20261220 bump, PRM-REM-20261220: DEFAULT_TIMEOUT in tests/test_tool_selftests.py); zero network; zero writes
+  # faces.  Per-tool subprocess cap 1800 seconds (the 20261226 third bump,
+  # TG-WAVE-20261226 W1-B2: DEFAULT_TIMEOUT in tests/test_tool_selftests.py;
+  # the 20261220 bump set 300, the 20261225 CI-DUR-02 bump set 600); the
+  # concurrent declared-face pool defaults to one face (the same increment)
+  # so the suite's own ROCWASH_SUITE_JOBS pool stays the only parallelism;
+  # zero network; zero writes
   # (python -B child runs; offline vector faces only).
   "$PY" -B "$REPO/tests/test_tool_selftests.py"
 }
@@ -1509,9 +1516,10 @@ t_r4_conjunction_repo_pass() {
   # implicit-binder shape) and corrected; the artifact and the per-module
   # emission boundary live beside the products
   # (verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md:
-  # the products cover the 34 modules that compile; cure_invariants carries a
-  # standing baseline compile red, recorded there, and carries no extraction
-  # product).  The gate reads VERDICT: PASS rc 0.  Stdout is captured in a
+  # the products cover the 35 modules that compile; the former cure_invariants
+  # baseline compile red was cured after the landing and the coverage addendum
+  # in the artifact carries the record).  The gate reads VERDICT: PASS rc 0.
+  # Stdout is captured in a
   # shell variable and --out-dir never points into the repository (the
   # suite's zero-write contract holds).  Zero compile, zero network, zero
   # repository writes.
@@ -1747,11 +1755,45 @@ t_mcp_heavy_gate() {
   "$PY" -B "$REPO/tests/t_mcp_heavy_gate.py"
 }
 
+t_heavy_gates_v3() {
+  # 20261226 TG-WAVE-20261226 wave W1-A1 mount: the heavy_gates_v3 model
+  # family shell (tests/t_heavy_gates_v3.py) - the generated Print
+  # Assumptions driver freshness plus its Closed-count contract, the
+  # generator selftest, the differential bridge selftest with the
+  # bridge-mode label, the fail-closed hard gate on a missing capture
+  # (E-COQ-GATE-NATIVE-UNAVAILABLE, rc=1, never a Python fallback), and
+  # - when the pinned Rocq 9.3.0 toolchain is present - the four-piece
+  # kernel battery (coqc rc=0 + .vo magic 436f7121000160bc + coqchk
+  # Axioms:<none> + the PA Closed count equal to the generator pin).
+  # The in-tree compile legs refresh the untracked .vo/.glob build
+  # residue under verified/heavy_gates_v3/ (tracked bytes untouched);
+  # the toolchain-absent face exits 111 = SKIP with the loud reason;
+  # the standing capture differential (check 7) reads the capture file
+  # when present and prints one NOTE data line when absent, never a
+  # fake pass.  Zero network.
+  "$PY" -B "$REPO/tests/t_heavy_gates_v3.py"
+}
+
+t_split_release_v3() {
+  # 20261226 TG-WAVE-20261226 wave W1-A3 mount: the split-audit
+  # attack-and-legit matrix (tests/t_split_release_v3.py) over the
+  # true-migration semantics - the work-order 4.1 forged end-to-end
+  # fixture collapsing to RelRed with --require-set-inflow rc=1, the
+  # 4.5 dropped-Section-Variable/Ltac escape going CONTEXT-ITEM-MISMATCH
+  # red while the legal Section unwrap stays green, the 4.2 slim F1-F4
+  # matrix (no-pin/unpinned-bridge refusals, the legal pin+md5+PA form
+  # passing all eight conjuncts), the disk-verified receipt triplet and
+  # the consumer-census forms, and the dual-registration transitional
+  # red against the real dual-book migration pass.  In-process judgment
+  # stanzas plus CLI subprocess stanzas; temp-only writes, zero network.
+  "$PY" -B "$REPO/tests/t_split_release_v3.py"
+}
+
 # ---------- summary execution ----------
 
 echo "== rocqwash tests/ self-test suite (repo=${REPO}) =="
 # ---------- case execution: serial (default) or parallel (opt-in) ----------
-#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 112 cases are
+#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 114 cases are
 #   mutually independent (each a selftest with temp-only writes and no
 #   fixed ports), so the parallel form compresses the wall time ~Nx on an
 #   idle multi-core host while the report stays byte-identical to the

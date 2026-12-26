@@ -158,10 +158,10 @@ NOT auto-run by the unified entry (invoke directly with `python3`).
 > `verified/protocol/RoundSupport.v:33` (P5 implicit-binder shape; the RoundSupport
 > station is the one GAP-[RWUPG3]-[8] registers) were adjudicated false_positive and
 > corrected on 2026-12-24 (see the ADJUDICATION artifact beside the products).
-> Coverage boundary: the products cover the 35 compiled baseline modules
-> that compile; `cure_invariants` carries a standing baseline compile red
-> (`cure_invariants.v:1001`, pre-existing at e039b294, outside every compile lane -
-> GAP-[RWUPG6]-[16]) and therefore no extraction product.
+> Coverage boundary: the products cover the 35 modules that compile (the
+> former `cure_invariants` baseline compile red - pre-existing at e039b294 -
+> was cured after the landing; the coverage addendum in the ADJUDICATION
+> artifact carries the boundary record and the cure note).
 > `verify_vo.py` covers the four-pack segment (compiled-artifact side).
 >
 > Note ③: `certify/` now holds three generic pieces: `freeze_manifest.py` (frozen),

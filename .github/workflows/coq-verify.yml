@@ -160,6 +160,28 @@ jobs:
             bridge_model: native_bridge_gate
             bridge_vfaces_expect: 786
             non_compilable: ""
+          # Heavy transparent-theorem native-gate lane (wave
+          # TG-WAVE-20261226, package W1-A1): the three heavy_gates_v3
+          # models (grade_token_bridge with the mask_comments_strings
+          # state machine, joint_heavy_gate, split_release_gate) plus the
+          # all_gates merge shim and the GENERATED zz_pa_check.v PA
+          # driver (regenerate via verify/heavy_gates_v3/gen_pa_check.py,
+          # never edit by hand).  98 theorem faces discovered (86
+          # Theorem/Lemma + 12 Example); the native-capture differential
+          # (rw_coq_gates.exe over 120,239 standing vectors) runs its
+          # offline selftest here and the full 20k capture differential
+          # stands in tests/t_heavy_gates_v3.py.
+          - lane: heavy_gates_v3
+            src_dir: verified/heavy_gates_v3
+            ext_deps: ""
+            compile_list: "grade_token_bridge.v joint_heavy_gate.v split_release_gate.v all_gates.v zz_pa_check.v"
+            q_roots: "verified/heavy_gates_v3"
+            vo_expect: 5
+            pa_expected: 98
+            diff_bridge_mode: native-capture
+            bridge_model: ""
+            bridge_vfaces_expect: 0
+            non_compilable: ""
     steps:
       - uses: actions/checkout@v5
 
@@ -823,6 +845,33 @@ jobs:
               exit 1
             fi
             echo "PROOF4-GREEN: differential bridge all vectors byte-equal on the exact-decimal face (zero float compare)"
+            printf "0" > verify_state/proof4_bridge.txt
+          '
+
+      - name: Proof 4 native-capture differential bridge (heavy_gates_v3)
+        if: matrix.diff_bridge_mode == 'native-capture'
+        run: |
+          opam exec -- bash -c '
+            set -e
+            if [ ! -f "verify/heavy_gates_v3/diff_bridge.py" ]; then
+              echo "BRIDGE-RED: verify/heavy_gates_v3/diff_bridge.py absent (construction seat has not landed it) - fail loud"
+              exit 1
+            fi
+            set +e
+            python3 verify/heavy_gates_v3/diff_bridge.py --selftest > verify_state/proof4_bridge.log 2>&1
+            RC=$?
+            set -e
+            cat verify_state/proof4_bridge.log
+            echo "diff_bridge --selftest rc=$RC"
+            if [ "$RC" -ne 0 ]; then
+              echo "BRIDGE-RED: differential bridge selftest rc=$RC - red is data, never downgraded"
+              exit 1
+            fi
+            if ! grep -q "bridge-mode" verify_state/proof4_bridge.log; then
+              echo "BRIDGE-RED: bridge output carries no bridge-mode label - differential runs must never masquerade as theorems (proof 4 dual-mode discipline)"
+              exit 1
+            fi
+            echo "PROOF4-GREEN: native-capture differential bridge selftest green (the full 20k capture differential stands in tests/t_heavy_gates_v3.py)"
             printf "0" > verify_state/proof4_bridge.txt
           '
 
