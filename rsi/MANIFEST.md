@@ -1,7 +1,6 @@
 # MANIFEST - rsi/ (402 files)
 
 | file | md5 |
-|---|---|
 | README.md | 8a93c6bde5a567fc3bc600a5b10d37d2 |
 | handoff-package/MANIFEST.md | 7c1e858fee1f02d38ec43111a9b08dbe |
 | handoff-package/QUICKSTART-CI推送席.md | a05428f51874bf4755a837852a6d8279 |
@@ -395,7 +394,24 @@
 | system/judge/pack-spec-template.json | 1e817b0e9b30985560fe4c5545ec0d7a |
 | system/ledger.jsonl | da3c1a1dc2d8ecae919e978306566bf7 |
 | system/noise.json | acc1dac590269d52e1c85b0dd14925dd |
+| system/organ/CHARTER.md | 3ff2d2f1d65fbba06eb0defbb4b5ace9 |
+| system/organ/README.md | fa99a381b7caefdb2564fd5a263d73c2 |
+| system/organ/SHARED-BRIEF-ADVERSARY-20261227.md | 4bd753d83438981e84530f8e58c7608f |
+| system/organ/SHARED-BRIEF-CENSUS-20261227.md | cabaa2fc55d8a819c207d5e3ff4a7962 |
+| system/organ/SHARED-BRIEF-ORGAN-20261227.md | b52dba8bce8685f6db8d64e1d1c8f0ef |
+| system/organ/adversary/HARDENING-BACKLOG-20261227.md | 7cb93d1a98b5a03cb97092972eb5e40a |
+| system/organ/adversary/REPORT-RED-BLUE-20261227.md | 04d7a3fc60e0f604471cef3bb53b8789 |
+| system/organ/artifacts.json | 8e09aee2431df6cbde97a0fa3d8c69af |
+| system/organ/census_build.py | 6dd7a7b9db0b6d42187bc28a04f0f7c1 |
+| system/organ/census_query.py | 16840784f8df4b4f9a0dcd92d7ad8d75 |
+| system/organ/check_organ.py | 9cac362b841cb00159babf88d1c5b6d7 |
+| system/organ/constraints.json | a9adaf92f9e34bb690ad7d79b6ab8f14 |
+| system/organ/flights.json | 0a0ba6a26a06b4f59d82b231d08feb16 |
+| system/organ/repo_pulse.py | abeb4eebe0cfbc95be36c12352b82027 |
+| system/organ/rx-signature-index.json | d665d6e6a9324f7731609570faeb6f1f |
+| system/organ/rx-usage-weights.json | e376de58502014f9002a1ef8cdb5ea70 |
 | system/prescriptions.md | e8c4bf69b74ddd641e29df4a285485c0 |
+| system/wf-setci-rsi-adversary-20261227.dwf.ts | 2426df2f1a35240a296b755ad690142c |
 | system/wf-setci-rsi-canon-001.dwf.ts | cb14c4a4b6910cbf4794e8d39c00b4cb |
 | system/wf-setci-rsi-integ-001.dwf.ts | 1742b60851f71019a481aaa74175edc4 |
 | system/wf-setci-rsi-integ-002.dwf.ts | 0214686731ff932a600afcb47cbc8fae |
@@ -403,4 +419,5 @@
 | system/wf-setci-rsi-mint-20261216.dwf.ts | 8f4b80f56b6920573abcb58db450332d |
 | system/wf-setci-rsi-obs-001.dwf.ts | fa23101bf293e102b839b702481c386e |
 | system/wf-setci-rsi-obs-002.dwf.ts | 73545e9c86ffa868ab4cf414b45e8e87 |
+| system/wf-setci-rsi-organ-20261227.dwf.ts | d2d2eee8c5ec666399aefc74346d8f14 |
 | system/wf-setci-rsi.dwf.ts | b139c9352bfc625911e580e36a6dbf24 |

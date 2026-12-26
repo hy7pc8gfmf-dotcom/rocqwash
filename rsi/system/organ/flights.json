@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-27",
+  "source": "_session-handoff-20261225 (manually maintained registry; mechanical process census is a separate block in the pulse volume)",
+  "flights": [
+    {
+      "name": "B wave dwfrun-9bc43a1c (SETCI-RSI-RED47-001)",
+      "status": "stopped (provider cap 1310); 7/12 seats settled with cache",
+      "expect": "auto-resume 2026-12-28 19:05; DO NOT manual Resume; P0 neutralized (preserve sources synced to HEAD bytes)",
+      "action": "wait"
+    },
+    {
+      "name": "planb4_u4c3_freezewin_fold40",
+      "status": "GAP (open wound; 6 vm_compute kernel fold40 recompute, >5400s no output, no downstream deps)",
+      "expect": "surgery wave after landing batch pushes (fold split 40->4x10 or precompute carrier)",
+      "action": "queued"
+    }
+  ]
+}
