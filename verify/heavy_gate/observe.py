@@ -1,12 +1,21 @@
-"""observe: read-only collector for the heavy gate, schema heavy-observation/1.
+"""observe: read-only collector for the heavy gate, schema heavy-observation/2.
 
-Design canon: section 3.1 of the heavy transparent-theorem gate upgrade
-document (wave RW-UPG8-20261225).  The collector never writes into the
-target tree: the compile leg places every artifact with an explicit
--output path inside a caller-side temp directory that is removed on
-exit.  CLI: --target <file_or_dir> --boundary main|set [--driver <x.v>]
-[--obs-json OUT] [--coqc EXE] [--compile-timeout-s N] [--no-compile]
-[--log-dir DIR] [--selftest].
+Design canon: sections 3.1 and 4.1.1 of the heavy transparent-theorem
+gate upgrade document (wave RW-UPG8-20261225).  The collector never
+writes into the target tree: the compile leg places every artifact with
+an explicit -output path inside a caller-side temp directory that is
+removed on exit.  CLI: --target <file_or_dir> --boundary main|set
+[--driver <x.v>] [--obs-json OUT] [--coqc EXE] [--compile-timeout-s N]
+[--no-compile] [--log-dir DIR] [--selftest].
+
+The /1 schema stays readable through normalize_observation(); the v2
+fields (boundary_hint, time_provenance enum, driver_names/driver_md5,
+coqc_path/coqc_sha256/rocq_version, forbidden_hits boundary_class) are
+additive and null-honest (iron law 1).  The forbidden-token scan runs on
+the comment/string-masked text with word-boundary matching (work-order
+4.1.1), and the default coqc binary resolves through the ROCWASH_COQC
+environment, PATH, the opam switch bin and the legacy literal in that
+order, every probe existence-checked.
 
 The three collection iron laws are enforced by construction:
   1. Missing evidence is emitted as the explicit string "Missing" or a
@@ -27,6 +36,7 @@ enters the emitted JSON).
 """
 import argparse
 import ctypes
+import hashlib
 import json
 import os
 import re
@@ -39,14 +49,76 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proof_parse  # noqa: E402  (sibling module, same directory)
 
-SCHEMA = "heavy-observation/1"
+SCHEMA = "heavy-observation/2"
+SCHEMA_V1 = "heavy-observation/1"
 MAGIC = "436f7121000160bc"
-DEFAULT_COQC = r"D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe"
+TIME_PROVENANCE_VALUES = ("MeasuredClean", "MeasuredQueued", "Estimated",
+                          "Missing")
+COQC_ENV_VAR = "ROCWASH_COQC"
+_OPAM_ROOT_DEFAULT = r"D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root"
+_LEGACY_COQC = _OPAM_ROOT_DEFAULT + "/default/bin/coqc.exe"
 
-FORBIDDEN_TOKENS = (
-    "Axiom", "Admitted", "Parameter", "Conjecture", "Abort",
-    "excluded_middle", "classic", "vm_cast_no_check",
-    "native_cast_no_check", "Classical", "Reals", "Lra")
+# N0 red-line tokens split by boundary class (work-order 3.2 item 5):
+# the main boundary keeps only the constructivity-breaking tokens hard;
+# Main-stock declaration keywords (Parameter, Conjecture, Abort, Reals,
+# Lra) ride as exemptable hits so legacy faces stay advisory there.
+HARD_FORBIDDEN_TOKENS = ("Axiom", "Admitted", "vm_cast_no_check",
+                         "native_cast_no_check", "Classical",
+                         "excluded_middle", "classic")
+MAIN_EXEMPT_TOKENS = ("Parameter", "Conjecture", "Abort", "Reals", "Lra")
+FORBIDDEN_TOKENS = HARD_FORBIDDEN_TOKENS + MAIN_EXEMPT_TOKENS
+_MAIN_EXEMPT_SET = frozenset(MAIN_EXEMPT_TOKENS)
+
+
+def resolve_coqc(explicit=None):
+    """Work-order 4.1.1 resolution chain for the proof kernel binary:
+    explicit --coqc argument, ROCWASH_COQC environment, PATH lookup,
+    opam switch bin, legacy literal.  Every probe is existence-checked;
+    returns (path_or_None, chain) with the tried probes for provenance."""
+    probes = []
+    if explicit:
+        probes.append(("explicit", explicit))
+    probes.append(("env:" + COQC_ENV_VAR, os.environ.get(COQC_ENV_VAR)))
+    probes.append(("path-which", shutil.which("coqc")))
+    opam_root = os.environ.get("OPAMROOT") or _OPAM_ROOT_DEFAULT
+    probes.append(("opam-switch-bin",
+                   os.path.join(opam_root, "default", "bin", "coqc.exe")))
+    probes.append(("legacy-literal", _LEGACY_COQC))
+    chain = []
+    for label, cand in probes:
+        chain.append({"probe": label, "path": cand})
+        if cand and os.path.isfile(cand):
+            return cand, chain
+    return None, chain
+
+
+DEFAULT_COQC, _COQC_CHAIN = resolve_coqc()
+_COQC_META_CACHE = {}
+
+
+def _coqc_meta(coqc):
+    """(sha256, rocq_version) for the resolved coqc binary, computed once
+    per path; any failure stays null (iron law 1: honest nulls)."""
+    if not coqc or not os.path.isfile(coqc):
+        return None, None
+    if coqc not in _COQC_META_CACHE:
+        sha = None
+        version = None
+        try:
+            with open(coqc, "rb") as fh:
+                sha = hashlib.sha256(fh.read()).hexdigest()
+        except OSError:
+            sha = None
+        try:
+            out = subprocess.run([coqc, "--version"], capture_output=True,
+                                 text=True, timeout=20)
+            match = re.search(r"version\s+(\d+\.\d+(?:\.\d+)?)",
+                              out.stdout or "")
+            version = match.group(1) if match else None
+        except (OSError, subprocess.SubprocessError):
+            version = None
+        _COQC_META_CACHE[coqc] = (sha, version)
+    return _COQC_META_CACHE[coqc]
 
 REQUIRE_RE = re.compile(
     r"\bRequire\s+(?:(?:Export|Import)\s+)?(?:From\s+[\w.]+\s+)?"
@@ -244,21 +316,59 @@ def run_with_tree_timeout(cmd, timeout_s, poll_s=0.25, cwd=None):
 
 
 # ---------------------------------------------------------------- laws 1+2
-def scan_forbidden(text, comment_spans):
-    """Iron law 2: every hit, one array entry each, with line and whether
-    the hit line sits inside a comment (the scan face has no comment
-    exemption, so comment hits are still hits)."""
-    spans = comment_spans or []
+def scan_forbidden(text, comment_spans=None):
+    """Iron law 2 over the MASKED text with word-boundary token matching
+    (work-order 4.1.1: a comment or string mention can no longer poison
+    the scan, and a plural or suffixed identifier never matches).  Every
+    hit is one record with line, token and its boundary class;
+    `comment_spans` is accepted for call compatibility and no longer
+    drives the verdict."""
+    masked, _spans = proof_parse.strip_comments_strings(text)
     hits = []
-    offset = 0
-    for idx, line in enumerate(text.splitlines(), start=1):
+    for idx, line in enumerate(masked.splitlines(), start=1):
         for token in FORBIDDEN_TOKENS:
-            if token in line:
-                in_comment = any(s <= offset < e for s, e in spans)
+            if re.search(r"\b%s\b" % re.escape(token), line):
                 hits.append({"line": idx, "token": token,
-                             "in_comment": bool(in_comment)})
-        offset += len(line) + 1
+                             "boundary_class": "main_exempt"
+                             if token in _MAIN_EXEMPT_SET else "hard"})
     return hits
+
+
+def normalize_observation(obs):
+    """Read-only /1 -> v2 field normalization (the /1 schema stays
+    parseable).  Returns (schema, normalized files); /1 records gain
+    honest nulls for the new fields and their forbidden_hits entries get
+    the 'legacy' boundary class."""
+    schema = obs.get("schema")
+    files = []
+    for rec in obs.get("files", []):
+        rec = dict(rec)
+        rec.setdefault("boundary_hint", obs.get("boundary"))
+        tokens = dict(rec.get("tokens", {}))
+        hits = []
+        for hit in tokens.get("forbidden_hits", []):
+            if not isinstance(hit, dict):
+                # Early /1 producers emitted bare token strings; wrap them
+                # so the compat layer never crashes on its own history.
+                hit = {"token": str(hit)}
+            hit = dict(hit)
+            hit.setdefault("boundary_class", "legacy")
+            hits.append(hit)
+        tokens["forbidden_hits"] = hits
+        rec["tokens"] = tokens
+        compile_rec = dict(rec.get("compile", {}))
+        compile_rec.setdefault("coqc_path", None)
+        compile_rec.setdefault("coqc_sha256", None)
+        compile_rec.setdefault("rocq_version", None)
+        if compile_rec.get("time_prov") not in TIME_PROVENANCE_VALUES:
+            compile_rec["time_prov"] = "Missing"
+        rec["compile"] = compile_rec
+        driver = dict(rec.get("driver", {}))
+        driver.setdefault("driver_names", driver.get("listed_constants", []))
+        driver.setdefault("driver_md5", None)
+        rec["driver"] = driver
+        files.append(rec)
+    return schema, files
 
 
 def constant_families(text):
@@ -329,14 +439,18 @@ def collect_file(src_path, boundary, driver_path, coqc, timeout_s,
     proof_names, def_names = constant_families(text)
 
     driver = {"present": bool(driver_path), "listed_constants": [],
-              "proof_const_in_list": []}
+              "proof_const_in_list": [], "driver_names": [],
+              "driver_md5": None}
     if driver_path:
         if os.path.isfile(driver_path):
-            with open(driver_path, "r", encoding="utf-8", errors="replace") as fh:
-                driver_text = fh.read()
+            with open(driver_path, "rb") as fh:
+                driver_bytes = fh.read()
+            driver_text = driver_bytes.decode("utf-8", errors="replace")
             driver_masked, _sp = proof_parse.strip_comments_strings(driver_text)
             listed = [m.group(1) for m in SEPARATE_EXTRACTION_RE.finditer(driver_masked)]
             driver["listed_constants"] = listed
+            driver["driver_names"] = listed
+            driver["driver_md5"] = hashlib.md5(driver_bytes).hexdigest()
             driver["proof_const_in_list"] = [c for c in listed if c in proof_names]
         else:
             driver["present"] = False
@@ -389,11 +503,13 @@ def collect_file(src_path, boundary, driver_path, coqc, timeout_s,
         guard = {"duty_pct": None, "cpu_delta_positive": None}
 
     rows = proof_parse.parse_file_text(text)
+    coqc_sha, coqc_version = _coqc_meta(coqc)
     file_rec = {
         "path": src_path.replace("\\", "/"),
         "bytes": os.path.getsize(src_path),
         "lines": text.count("\n") + (0 if text.endswith("\n") or not text else 1),
         "size_prov": "MeasuredDisk",
+        "boundary_hint": boundary,
         "compile": {
             "ran": compile_out is not None,
             "rc": rc,
@@ -402,6 +518,9 @@ def collect_file(src_path, boundary, driver_path, coqc, timeout_s,
             "lane_contaminated": False,
             "time_prov": time_prov,
             "phase": compile_out["phase"] if compile_out else "build-theorem",
+            "coqc_path": coqc,
+            "coqc_sha256": coqc_sha,
+            "rocq_version": coqc_version,
         },
         "tokens": {
             "forbidden_hits": scan_forbidden(text, comment_spans),
@@ -476,10 +595,64 @@ def _selftest(coqc, timeout_s):
                              do_compile=bool(coqc and os.path.isfile(coqc)))
         rec = obs["files"][0]
         vectors.append(_check("schema_key", obs["schema"] == SCHEMA))
-        vectors.append(_check("law2_hit_array",
-                              len(rec["tokens"]["forbidden_hits"]) == 1
-                              and rec["tokens"]["forbidden_hits"][0]["token"] == "Axiom"
-                              and rec["tokens"]["forbidden_hits"][0]["in_comment"] is True))
+        vectors.append(_check(
+            "law2_comment_masked_word_boundary",
+            rec["tokens"]["forbidden_hits"] == [],
+            "comment-only 'Axiom' mention must not poison the scan"))
+        vectors.append(_check(
+            "schema_v2_fields",
+            rec["boundary_hint"] == "set"
+            and rec["compile"]["time_prov"] in TIME_PROVENANCE_VALUES
+            and "driver_names" in rec["driver"]
+            and "driver_md5" in rec["driver"]
+            and "coqc_path" in rec["compile"]
+            and "coqc_sha256" in rec["compile"]
+            and "rocq_version" in rec["compile"]))
+        if coqc and os.path.isfile(coqc):
+            vectors.append(_check(
+                "compile_provenance_v2",
+                rec["compile"]["coqc_path"] == coqc
+                and isinstance(rec["compile"]["coqc_sha256"], str)
+                and rec["compile"]["rocq_version"] is not None
+                and rec["compile"]["time_prov"] == "MeasuredClean"))
+        hit_file = os.path.join(workdir, "hit.v")
+        hit_text = (
+            "Parameter stock_number : Type.\n"
+            "Definition Axioms_note (n : nat) := n.\n"
+            "Theorem t_hit : True. Proof. exact I. Qed.\n")
+        with open(hit_file, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(hit_text)
+        obs_hit = collect_target(hit_file, "set", None, coqc, timeout_s,
+                                 do_compile=False)
+        hits = obs_hit["files"][0]["tokens"]["forbidden_hits"]
+        vectors.append(_check(
+            "law2_word_boundary_hits",
+            len(hits) == 1 and hits[0]["token"] == "Parameter"
+            and hits[0]["boundary_class"] == "main_exempt",
+            str(hits)))
+        resolved, chain = resolve_coqc(
+            coqc if coqc and os.path.isfile(coqc) else None)
+        vectors.append(_check(
+            "coqc_resolution_chain",
+            bool(chain) and all("probe" in step for step in chain)
+            and (resolved is None or os.path.isfile(resolved))))
+        v1_obs = {"schema": SCHEMA_V1, "boundary": "main", "files": [{
+            "path": "x.v",
+            "tokens": {"forbidden_hits": [{"line": 3, "token": "Axiom",
+                                           "in_comment": False}]},
+            "compile": {"ran": True, "rc": 0,
+                        "time_prov": "MeasuredClean"},
+            "driver": {"listed_constants": ["t_a"]}}]}
+        norm_schema, norm_files = normalize_observation(v1_obs)
+        n0 = norm_files[0]
+        vectors.append(_check(
+            "v1_compat_normalize",
+            norm_schema == SCHEMA_V1
+            and n0["tokens"]["forbidden_hits"][0]["boundary_class"] == "legacy"
+            and n0["driver"]["driver_names"] == ["t_a"]
+            and n0["driver"]["driver_md5"] is None
+            and n0["boundary_hint"] == "main"
+            and n0["compile"]["time_prov"] == "MeasuredClean"))
         vectors.append(_check("stmt_full_untruncated",
                               rec["proofs"][0]["stmt_full"] == long_stmt
                               and len(rec["proofs"][0]["stmt_full"]) > 200
@@ -523,7 +696,7 @@ def _check(name, ok, detail=""):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="heavy-gate collector (heavy-observation/1)")
+    parser = argparse.ArgumentParser(description="heavy-gate collector (heavy-observation/2)")
     parser.add_argument("--target")
     parser.add_argument("--boundary", choices=("main", "set"))
     parser.add_argument("--driver")
@@ -539,6 +712,14 @@ def main(argv=None):
         payload, code = _selftest(args.coqc, args.compile_timeout_s)
         print(json.dumps(payload, ensure_ascii=True, indent=1))
         return code
+    if not args.no_compile and not (args.coqc and os.path.isfile(args.coqc)):
+        # Work-order 3.2.1: a requested compile leg with no proof kernel
+        # is a typed red, never a silent skip that would read as green.
+        _resolved, chain = resolve_coqc(args.coqc)
+        print(json.dumps({"schema": SCHEMA, "verdict": "RED",
+                          "code": "E-COQC-UNAVAILABLE",
+                          "resolution_chain": chain}, ensure_ascii=True))
+        return 1
     if not args.target:
         print(json.dumps({"schema": SCHEMA, "verdict": "USAGE",
                           "code": "E-TARGET-MISSING"}))
