@@ -16,10 +16,11 @@ Purpose.  The meta-verification layer for the tools/ selftest face: enumerate
 Interface.  python3 tests/test_tool_selftests.py [--repo DIR] [--timeout N]
   [--workers N] [--selftest] | [--prove]; suite entries via run_tests.sh
   t_tool_selftests and t_tool_probes.  --repo defaults to the repo root
-  (tests/' parent); --timeout is the per-attempt cap seconds (default 600);
+  (tests/' parent); --timeout is the per-attempt cap seconds (default 1800);
   one cap overrun grants one retry; an exempted or validly-covered tool
   never runs here; --workers is the concurrent declared-face count (default
-  min(4, cpus); 1 keeps the sequential form); --selftest runs the vector
+  1, the 20261226 W1-B2 inner-layer governance; --workers N raises the pool
+  for a standalone diagnostic run); --selftest runs the vector
   face; --prove runs the planted-fault probe proof face over PROBE_ROSTER.
 Dependencies.  Python 3 standard library only; one subprocess per declared
   face with python -B (an overrunning run is started once more; declared
@@ -135,16 +136,25 @@ MAX_TIMEOUT_ATTEMPTS = 2
 # quality gate; the retry-on-overrun contract is unchanged, and only a
 # pathologically hung tool ever burns the window (normal selftests pass in
 # seconds).
-DEFAULT_TIMEOUT = 600
+#
+# 20261226 third bump (TG-WAVE-20261226 W1-B2, the work order Wave-1
+# acceptance's inner-layer timeout governance): the roster grew to 114
+# cases and the suite runs at ROCWASH_SUITE_JOBS=6, so this case now
+# shares the box with five sibling cases that themselves spawn native
+# toolchain children; the cap is still an environment margin, so it
+# triples (600 -> 1800) and the declared-face pool below defaults to one
+# (the suite's own worker pool stays the only parallelism).  The
+# retry-on-overrun contract and every rc semantics stay untouched.
+DEFAULT_TIMEOUT = 1800
 EXCERPT_LINES = 3
 EXCERPT_WIDTH = 160
 
-# Declared faces run concurrently: the cap is an environment margin per
-# attempt, so the pool stays at or under the machine's cpu count (never a
-# source of contention-driven overruns) and at most 4 - the selftests are
-# single-threaded children, and four cover the wall-time win without
-# crowding a small hosted runner.  --workers 1 keeps the sequential form.
-DEFAULT_WORKERS = min(4, os.cpu_count() or 1)
+# Declared faces run sequentially by default: the 20261226 W1-B2 inner-layer
+# governance pins the default pool at one face, because the suite itself
+# already fans cases out (ROCWASH_SUITE_JOBS) and a nested pool doubles the
+# contention the per-attempt cap then has to absorb.  --workers N still
+# raises the pool explicitly for a standalone diagnostic run.
+DEFAULT_WORKERS = 1
 
 # The vector face (--selftest): its own small cap and stub sleep, so a real
 # cap overrun is exercised without inflating the runtime; the stub sleep
@@ -615,9 +625,9 @@ def main(argv=None):
                     help="per-attempt subprocess cap in seconds (default %d)"
                          % DEFAULT_TIMEOUT)
     ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
-                    help="concurrent declared-face faces (default min(4,"
-                         " cpus) = %d); 1 keeps the sequential form"
-                         % DEFAULT_WORKERS)
+                    help="concurrent declared-face faces (default %d; the"
+                         " suite's own ROCWASH_SUITE_JOBS pool stays the"
+                         " only parallelism)" % DEFAULT_WORKERS)
     ap.add_argument("--selftest", action="store_true",
                     help="run this meta layer's own vector face (retry"
                          " semantics over tempfile slow stubs) instead of"
