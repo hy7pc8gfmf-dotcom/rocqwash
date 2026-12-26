@@ -37,7 +37,20 @@ each keeping its own rc so no red masks another):
   stanza 5 - the fake-merge tripwire: the four E-FIRE-* codes and the
     two restored fire functions must each keep a real (non-definition)
     reference in the face source - a constants-only or orphan-function
-    residue answers zero references and fails the case.
+    residue answers zero references and fails the case;
+  stanza 6 - the work-order 20261226 section 4.3 route-ticket
+    stop-bleed over a real fixture repo: a genuinely issued
+    LeafifySplit ticket (mount-A bridge, pinned model md5, separated
+    target_source_sha256 binding) passes the leafify-plan leg with the
+    plan emitted and target byte-identity; the forged replica with
+    model_md5 "0"*32 refuses rc 1 E-ROUTE-TICKET-STALE (the bridge
+    recomputes the model composite, never trusting the ticket); the
+    section 4.3 mixed-domain stamp (target file bytes hand-stamped
+    into the observation field) refuses rc 1 E-ROUTE-TICKET-STALE
+    inside the observation domain; and the legacy route-ticket/1 shape
+    without the separated binding refuses rc 1
+    E-ROUTE-TICKET-LEGACY-LEAFIFY - the observation-JSON domain is
+    never compared against file bytes again.
 
 The dry-run face never fires; fire-authorize is a check that renders
 the command list, never an execution: zero network, writes only to
@@ -45,7 +58,7 @@ caller-named temp paths outside the repository.  Spawned children ride
 sys.executable with -I -B and PYTHONDONTWRITEBYTECODE=1 (no
 __pycache__ fallout - the rec6-v7 GAP-2 observation).
 
-Exit-codes.  0 = all five stanzas green; 1 = any red (every red named
+Exit-codes.  0 = all six stanzas green; 1 = any red (every red named
 on stdout).
 """
 import hashlib
@@ -59,6 +72,12 @@ import tempfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 TOOL = os.path.join(REPO, "tools", "rsi_exec.py")
+
+# the mount-A ticket bridge mints the real stanza-6 tickets in-process
+_ORCH_DIR = os.path.join(REPO, "engine", "orchestrator")
+if _ORCH_DIR not in sys.path:
+    sys.path.insert(0, _ORCH_DIR)
+import route_ticket  # noqa: E402  (path pinned three lines above)
 
 
 def spawn(argv, **kw):
@@ -99,6 +118,169 @@ def _receipt_branch(doc):
                 return rest[:idx]
         return None
     return None
+
+
+PROG_V = ("Definition add1 (n : nat) : nat := S n.\n"
+          "Definition dbl (n : nat) : nat := n + n.\n\n"
+          "Theorem add1_dbl : forall n, add1 (dbl n) = S (n + n).\n"
+          "Proof. intro n. reflexivity. Qed.\n")
+
+
+def _write(root, rel, text):
+    path = os.path.join(root, rel)
+    parent = os.path.dirname(path)
+    if parent and not os.path.isdir(parent):
+        os.makedirs(parent)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+def _ticket_repo(base):
+    """A minimal fixture repo with agreeing constitution anchors, the
+    split target, and the heavy_route model family copied from the
+    real tree (the bridge recomputes the pinned model composite from
+    the --repo copy)."""
+    fx = os.path.join(base, "rsi-ticket-fx")
+    os.makedirs(fx)
+    subprocess.run(["git", "init", "-q", fx], timeout=60,
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                   check=True)
+    charter = "charter fixture bytes\n"
+    contract = "contract fixture bytes\n"
+    pins = {"CHARTER.md": hashlib.md5(charter.encode()).hexdigest(),
+            "system-core/contract.json":
+                hashlib.md5(contract.encode()).hexdigest()}
+    _write(fx, os.path.join("RSI-SetCI", "CHARTER.md"), charter)
+    _write(fx, os.path.join("RSI-SetCI", "system-core", "contract.json"),
+           contract)
+    _write(fx, os.path.join("RSI-SetCI", "system-core", "anchors.json"),
+           json.dumps({"schema": "setci-rsi-anchors/1",
+                       "minted": "2026-12-26",
+                       "amendments": [{"date": "2026-12-26",
+                                       "reason": "fixture"}],
+                       "anchors": pins},
+                      indent=2, sort_keys=True) + "\n")
+    _write(fx, "split.v", PROG_V)
+    for rel in route_ticket.MODEL_FAMILY_FILES:
+        with open(os.path.join(REPO, rel), "rb") as handle:
+            _write(fx, rel, handle.read().decode("utf-8"))
+    return fx
+
+
+def _sha_of(path):
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def _leafify(argv_extra, fx):
+    return spawn([TOOL, "--mode", "dry-run", "--repo", fx,
+                  "--prescription", "leafify-plan",
+                  "--boundary", "set", "--target", "split.v"]
+                 + argv_extra)
+
+
+def stanza6(base):
+    reds = []
+    fx = _ticket_repo(base)
+    target_abs = os.path.join(fx, "split.v")
+    file_sha = _sha_of(target_abs)
+    payload = {"schema": "route-preview/1", "decision": "LeafifySplit",
+               "branch": "B6", "boundary": "set"}
+    real = route_ticket.issue_route_ticket(
+        payload, route_ticket.MODEL_MD5_PIN,
+        target_source_sha256=file_sha)
+    _write(fx, "ticket-real.json",
+           json.dumps(real, indent=1, sort_keys=True) + "\n")
+
+    # (a) a genuinely issued ticket passes the leafify leg: rc 0, plan
+    # emitted, target byte-identity (the two sha domains stay
+    # separate - the observation binding rides the minted payload, the
+    # file binding rides target_source_sha256).
+    before = _sha_of(target_abs)
+    done = _leafify(["--route-ticket", "ticket-real.json",
+                     "--cut-lines", "2",
+                     "--canonical-names", "add1", "dbl"], fx)
+    after = _sha_of(target_abs)
+    doc = _stdout_receipt(done.stdout.decode("utf-8", "replace"))
+    plan = doc.get("plan", {})
+    ok = (done.returncode == 0 and doc.get("verdict") == "PASS"
+          and len(plan.get("leaves", [])) == 2
+          and doc.get("ticket", {}).get("decision") == "LeafifySplit"
+          and before == after)
+    if not ok:
+        reds.append("stanza6a real issued ticket rc=%d verdict=%r "
+                    "leaves=%r identity=%s stdout tail: %s"
+                    % (done.returncode, doc.get("verdict"),
+                       plan.get("leaves"), before == after,
+                       done.stdout.decode("utf-8", "replace")[-300:]))
+    else:
+        print("stanza6a real issued ticket: rc 0 PASS, 2 leaves, "
+              "target byte-identity")
+
+    # (b) the section 4.3 forged fixture: a hand-built replica ticket
+    # with model_md5 "0"*32 refuses - the bridge recomputes the model
+    # composite from the repo and never trusts the ticket.
+    forged = dict(real)
+    forged["model_md5"] = "0" * 32
+    _write(fx, "ticket-forged.json",
+           json.dumps(forged, indent=1, sort_keys=True) + "\n")
+    done = _leafify(["--route-ticket", "ticket-forged.json",
+                     "--cut-lines", "2",
+                     "--canonical-names", "add1", "dbl"], fx)
+    doc = _stdout_receipt(done.stdout.decode("utf-8", "replace"))
+    codes = [row.get("code") for row in doc.get("failure_codes", [])]
+    ok = (done.returncode == 1
+          and codes == ["E-ROUTE-TICKET-STALE"])
+    if not ok:
+        reds.append("stanza6b forged model md5 rc=%d codes=%s"
+                    % (done.returncode, codes))
+    else:
+        print("stanza6b forged model_md5 zero ticket: rc 1 "
+              "E-ROUTE-TICKET-STALE")
+
+    # (c1) the section 4.3 mixed-domain stamp: the observation-JSON
+    # field hand-stamped with the target file bytes refuses inside the
+    # observation domain (E-ROUTE-TICKET-STALE) - the two domains are
+    # never compared against each other again.
+    legacy = dict(real)
+    legacy["observation_sha256"] = file_sha
+    _write(fx, "ticket-legacy.json",
+           json.dumps(legacy, indent=1, sort_keys=True) + "\n")
+    done = _leafify(["--route-ticket", "ticket-legacy.json",
+                     "--cut-lines", "2",
+                     "--canonical-names", "add1", "dbl"], fx)
+    doc = _stdout_receipt(done.stdout.decode("utf-8", "replace"))
+    codes = [row.get("code") for row in doc.get("failure_codes", [])]
+    ok = (done.returncode == 1
+          and codes == ["E-ROUTE-TICKET-STALE"])
+    if not ok:
+        reds.append("stanza6c1 mixed-domain stamp rc=%d codes=%s"
+                    % (done.returncode, codes))
+    else:
+        print("stanza6c1 mixed-domain stamp (file bytes in the "
+              "observation field): rc 1 E-ROUTE-TICKET-STALE")
+
+    # (c2) a consistent ticket with the separated binding stripped (a
+    # pure route-ticket/1 legacy shape) refuses leafify execution with
+    # E-ROUTE-TICKET-LEGACY-LEAFIFY.
+    unbound = {k: v for k, v in real.items()
+               if k != "target_source_sha256"}
+    _write(fx, "ticket-unbound.json",
+           json.dumps(unbound, indent=1, sort_keys=True) + "\n")
+    done = _leafify(["--route-ticket", "ticket-unbound.json",
+                     "--cut-lines", "2",
+                     "--canonical-names", "add1", "dbl"], fx)
+    doc = _stdout_receipt(done.stdout.decode("utf-8", "replace"))
+    codes = [row.get("code") for row in doc.get("failure_codes", [])]
+    ok = (done.returncode == 1
+          and codes == ["E-ROUTE-TICKET-LEGACY-LEAFIFY"])
+    if not ok:
+        reds.append("stanza6c2 legacy unbound ticket rc=%d codes=%s"
+                    % (done.returncode, codes))
+    else:
+        print("stanza6c2 legacy shape without the separated binding: "
+              "rc 1 E-ROUTE-TICKET-LEGACY-LEAFIFY")
+    return reds
 
 
 def main():
@@ -306,6 +488,13 @@ def main():
     else:
         print("stanza5 tripwire: fire codes and functions carry real "
               "non-definition references")
+
+    # stanza 6: the route-ticket stop-bleed over a real fixture repo.
+    tmpdir = tempfile.mkdtemp(prefix="rsi-exec-ticket-")
+    try:
+        reds.extend(stanza6(tmpdir))
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
 
     if reds:
         for line in reds:

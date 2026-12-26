@@ -199,11 +199,16 @@ Evidence.  --selftest over throwaway temp fixtures (git-init fixture
   with the plan diff and target byte-identity; W13 a Print inside a
   Proof body rc 1 E-PRINT-INSIDE-PROOF; W14 leafify-plan without a
   ticket rc 1 E-ROUTE-TICKET-ABSENT; W15 leafify-plan with a wrong-
-  decision ticket rc 1 E-ROUTE-PRECONDITION and with a stale ticket rc 1
-  E-ROUTE-TICKET-STALE; W16 leafify-plan with a valid LeafifySplit
-  ticket rc 0 PASS (plan emitted, target byte-identity; the W9 vector
+  decision ticket rc 1 E-ROUTE-PRECONDITION, with a stale target
+  binding rc 1 E-ROUTE-TICKET-STALE, and with the work-order section 4.3
+  forged fixture (model_md5 "0"*32) rc 1 E-ROUTE-TICKET-STALE (bridge
+  verification first, never a local re-implementation); W16 leafify-plan
+  with a valid LeafifySplit ticket rc 0 PASS (plan emitted, target
+  byte-identity; the W9 vector
   also asserts the boundary gate: a heavy prescription without
-  --boundary answers rc 2 E-BOUNDARY-REQUIRED).  The fire vectors
+  --boundary answers rc 2 E-BOUNDARY-REQUIRED); W16b the legacy
+  route-ticket/1 shape (no separated target_source_sha256 binding)
+  rc 1 E-ROUTE-TICKET-LEGACY-LEAFIFY.  The fire vectors
   W17-W21 (the fire-authorization restore, byte-stable W1-W16 above):
   W17 an unauthorized fire request (no authorizer, no grant
   statement, or a request seat different from the calling seat)
@@ -225,6 +230,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+# The mount-A ticket bridge (engine/orchestrator/route_ticket.py) is
+# the single ticket authority: the leafify leg verifies every ticket
+# through it (work-order 20261226 section 4.3; never a local re-implementation).
+_FACE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_FACE_ORCH = os.path.join(_FACE_ROOT, "engine", "orchestrator")
+if _FACE_ORCH not in sys.path:
+    sys.path.insert(0, _FACE_ORCH)
+import route_ticket  # noqa: E402  (path pinned two lines above)
 
 SCHEMA = "rsi-exec/1"
 SCHEMA_HEAVY = "rsi-exec-heavy/1"
@@ -282,6 +296,10 @@ E_PRINT_INSIDE_PROOF = "E-PRINT-INSIDE-PROOF"
 E_ROUTE_TICKET_ABSENT = "E-ROUTE-TICKET-ABSENT"
 E_ROUTE_PRECONDITION = "E-ROUTE-PRECONDITION"
 E_ROUTE_TICKET_STALE = "E-ROUTE-TICKET-STALE"
+# the legacy route-ticket/1 shape (no separated target_source_sha256
+# binding) is refused for leafify execution (work-order 20261226 section 4.3:
+# the observation-JSON domain is never compared against file bytes).
+E_ROUTE_TICKET_LEGACY_LEAFIFY = "E-ROUTE-TICKET-LEGACY-LEAFIFY"
 E_SPLIT_THIN_SHELL = "E-SPLIT-THIN-SHELL"
 E_SPLIT_CANONICAL_MISSING = "E-SPLIT-CANONICAL-MISSING"
 E_SPLIT_LAYER_INVERT = "E-SPLIT-LAYER-INVERT"
@@ -1020,10 +1038,14 @@ def _leg_print_prune(args, repo, extras):
 
 def _leg_leafify_plan(args, repo, extras):
     """The leafify construction dry-run, hard-bound to a route ticket:
-    the ticket must exist, carry decision LeafifySplit, and carry an
-    observation_sha256 equal to the recomputed target sha256; then the
-    read-only split pre-audit (thin shell, canonical names, in-layer
-    edges) plans the leaves.  Returns (steps, payload)."""
+    the ticket must exist, carry decision LeafifySplit, verify through
+    the mount-A bridge (vocabulary, expected decision, model md5 equal
+    to the recomputed heavy_route composite, observation stamp bound
+    to the minted payload), and carry a target_source_sha256 equal to
+    the recomputed target file sha256 (the separated file-bytes
+    domain); then the read-only split pre-audit (thin shell, canonical
+    names, in-layer edges) plans the leaves.  Returns (steps,
+    payload)."""
     steps = []
     if not args.route_ticket:
         raise ExecRed(E_ROUTE_TICKET_ABSENT,
@@ -1053,22 +1075,70 @@ def _leg_leafify_plan(args, repo, extras):
             "example ExtractFilterA or NoCutpointNoSplit - never "
             "authorizes a leafify plan)" % (decision,),
             [args.route_ticket])
-    ticket_sha = ticket.get("observation_sha256")
-    current_sha = extras["target_sha256"]
-    if not (isinstance(ticket_sha, str) and ticket_sha == current_sha):
+    # The ticket verifies through the mount-A bridge before anything
+    # else (work-order 20261226 section 4.3): the model md5 must equal the
+    # composite recomputed from this repo's heavy_route model family
+    # (a hand-typed "0"*32 model md5 never passes), the decision must
+    # match this leg's own precondition, and the observation stamp
+    # must canonically bind the payload the ticket was minted from.
+    # The observation-JSON domain and the file-bytes domain are then
+    # checked separately: the ticket's observation_sha256 is never
+    # compared against the target file sha.
+    try:
+        model_md5 = route_ticket.model_md5_measured(repo)
+    except OSError as exc:
         raise ExecRed(
             E_ROUTE_TICKET_STALE,
-            "ticket observation_sha256 %r does not match the recomputed "
-            "target sha256 %s; the ticket is stale against the current "
-            "bytes and must be re-issued, never trusted"
-            % (str(ticket_sha)[:16] + "..." if isinstance(ticket_sha, str)
-               else ticket_sha, current_sha[:16] + "..."),
+            "the heavy_route model family is not measurable under "
+            "--repo (%s); a ticket never verifies against an "
+            "unmeasurable model closure (fail closed)" % (exc,),
+            [args.route_ticket])
+    carried = ticket.get("observation_json")
+    if isinstance(carried, dict) and carried.get("decision") != decision:
+        raise ExecRed(
+            E_ROUTE_TICKET_STALE,
+            "ticket %s carries a minting payload whose decision is %r, "
+            "not the ticket decision %s; a ticket never outruns the "
+            "payload it was issued from" % (args.route_ticket,
+                                            carried.get("decision"),
+                                            decision),
+            [args.route_ticket])
+    current_obs_sha = route_ticket.canonical_observation_sha256(carried) \
+        if isinstance(carried, dict) else None
+    ok, why = route_ticket.verify_route_ticket(
+        ticket, current_obs_sha, "LeafifySplit",
+        expected_model_md5=model_md5)
+    if not ok:
+        raise ExecRed(
+            E_ROUTE_TICKET_STALE,
+            "route ticket %s failed bridge verification: %s"
+            % (args.route_ticket, why),
+            [args.route_ticket])
+    current_sha = extras["target_sha256"]
+    target_binding = ticket.get("target_source_sha256")
+    if not isinstance(target_binding, str) or not target_binding:
+        raise ExecRed(
+            E_ROUTE_TICKET_LEGACY_LEAFIFY,
+            "ticket %s carries no target_source_sha256 binding (the "
+            "legacy route-ticket/1 shape); leafify execution demands "
+            "the separated file-bytes domain - re-issue the ticket "
+            "bound to the current target bytes" % args.route_ticket,
+            [args.route_ticket, args.target])
+    if target_binding != current_sha:
+        raise ExecRed(
+            E_ROUTE_TICKET_STALE,
+            "ticket target_source_sha256 %s... does not match the "
+            "recomputed target sha256 %s...; the ticket is stale "
+            "against the current bytes and must be re-issued, never "
+            "trusted" % (target_binding[:16], current_sha[:16]),
             [args.route_ticket, args.target])
     steps.append(step(
         "T1", "verified-here",
-        "route ticket verified: decision LeafifySplit, observation "
-        "sha256 matches the current target bytes (model_md5 %s)"
-        % (ticket.get("model_md5") or "<not declared>"),
+        "route ticket verified through the mount-A bridge: decision "
+        "LeafifySplit matches the expected decision, model_md5 equals "
+        "the recomputed heavy_route composite, the observation stamp "
+        "binds the minted payload, and target_source_sha256 equals the "
+        "current target bytes (the two sha domains stay separate)",
         args.route_ticket))
     lines = extras["target_lines"]
     masked_lines = mask_v_comments("\n".join(lines)).splitlines()
@@ -2083,13 +2153,30 @@ def selftest():
 
         # ---- mount C heavy vectors W9-W16 (rsi-exec-heavy/1) ----
 
-        def _ticket(root, name, decision, sha):
-            path = os.path.join(root, name)
-            _w(root, name, json.dumps({
-                "schema": "route-ticket/1", "decision": decision,
-                "observation_sha256": sha,
-                "model_md5": "5df6ad6f2472c68b6e21960c9e7607c9",
-            }, indent=1, sort_keys=True) + "\n")
+        def _stage_model_family(root):
+            """Copy the real tree's heavy_route model family into the
+            fixture repo so the bridge recomputes the pinned composite
+            (a leafify fixture without a measurable model closure
+            refuses fail-closed, which the positive vectors must not
+            hit)."""
+            for rel in route_ticket.MODEL_FAMILY_FILES:
+                src = os.path.join(_FACE_ROOT, rel)
+                with open(src, "rb") as handle:
+                    _w(root, rel, handle.read().decode("utf-8"))
+
+        def _ticket(root, name, decision, target_sha):
+            """Mint one real bridge ticket (route-preview payload,
+            pinned model md5, separated target binding) into the
+            fixture repo."""
+            payload = {"schema": "route-preview/1", "decision": decision,
+                       "branch": route_ticket.DECISION_GATE_CLASSES[
+                           decision]["branch"],
+                       "boundary": "set"}
+            ticket = route_ticket.issue_route_ticket(
+                payload, route_ticket.MODEL_MD5_PIN,
+                target_source_sha256=target_sha)
+            _w(root, name, json.dumps(ticket, indent=1, sort_keys=True)
+               + "\n")
             return name
 
         def _sha(root, rel):
@@ -2189,9 +2276,13 @@ def selftest():
         results.append((ok, "W14 leafify ticket absent", rc))
 
         # W15 a wrong-decision ticket -> E-ROUTE-PRECONDITION; a stale
-        # ticket (sha of other bytes) -> E-ROUTE-TICKET-STALE.
+        # target binding (bound sha of other bytes) ->
+        # E-ROUTE-TICKET-STALE; the work-order section 4.3 forged fixture (a
+        # hand-typed ticket with model_md5 "0"*32) -> refused, never
+        # accepted.
         fx15 = _git_fixture(os.path.join(base, "w15"))
         _w(fx15, "split.v", prog_v)
+        _stage_model_family(fx15)
         _ticket(fx15, "ticket-extract.json", "ExtractFilterA",
                 _sha(fx15, "split.v"))
         receipt, rc = run_exec(_args(
@@ -2199,20 +2290,40 @@ def selftest():
             target="split.v", route_ticket="ticket-extract.json"))
         codes = [row["code"] for row in receipt["failure_codes"]]
         ok_a = rc == 1 and codes == [E_ROUTE_PRECONDITION]
-        _ticket(fx15, "ticket-stale.json", "LeafifySplit",
-                "0" * 64)
+        _ticket(fx15, "ticket-stale.json", "LeafifySplit", "0" * 64)
         receipt, rc = run_exec(_args(
             fx15, prescription="leafify-plan", boundary="set",
             target="split.v", route_ticket="ticket-stale.json"))
         codes = [row["code"] for row in receipt["failure_codes"]]
         ok_b = rc == 1 and codes == [E_ROUTE_TICKET_STALE]
-        results.append((ok_a and ok_b, "W15 leafify precondition + stale",
-                        rc))
+        forged = {"schema": "route-ticket/1", "decision": "LeafifySplit",
+                  "branch": "B6",
+                  "observation_sha256": _sha(fx15, "split.v"),
+                  "model_md5": "0" * 32,
+                  "allowed_gate_classes": ["leafify-split", "verify-four"],
+                  "forbidden_gate_classes": ["extract-filter-a",
+                                             "generic-recast"],
+                  "target_source_sha256": _sha(fx15, "split.v"),
+                  "observation_json": {
+                      "schema": "route-preview/1",
+                      "decision": "LeafifySplit", "branch": "B6",
+                      "boundary": "set"}}
+        _w(fx15, "ticket-forged.json",
+           json.dumps(forged, indent=1, sort_keys=True) + "\n")
+        receipt, rc = run_exec(_args(
+            fx15, prescription="leafify-plan", boundary="set",
+            target="split.v", route_ticket="ticket-forged.json"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok_c = rc == 1 and codes == [E_ROUTE_TICKET_STALE]
+        results.append((ok_a and ok_b and ok_c,
+                        "W15 leafify precondition + stale + forged "
+                        "model md5 refused", rc))
 
         # W16 a valid LeafifySplit ticket -> rc 0 PASS with a plan and
         # target byte-identity.
         fx16 = _git_fixture(os.path.join(base, "w16"))
         _w(fx16, "split.v", prog_v)
+        _stage_model_family(fx16)
         _ticket(fx16, "ticket.json", "LeafifySplit", _sha(fx16, "split.v"))
         before = read_bytes(os.path.join(fx16, "split.v"))
         receipt, rc = run_exec(_args(
@@ -2228,6 +2339,24 @@ def selftest():
               and any(s["step"] == "T3" for s in receipt["steps"])
               and len(plan.get("would_execute_registry_steps", [])) == 3)
         results.append((ok, "W16 leafify plan positive", rc))
+
+        # W16b the legacy route-ticket/1 shape (the target binding
+        # stripped) refuses leafify execution with
+        # E-ROUTE-TICKET-LEGACY-LEAFIFY - the observation-JSON domain
+        # is never compared against file bytes again.
+        with open(os.path.join(fx16, "ticket.json"),
+                  encoding="utf-8") as handle:
+            legacy = json.load(handle)
+        legacy.pop("target_source_sha256", None)
+        _w(fx16, "ticket-legacy.json",
+           json.dumps(legacy, indent=1, sort_keys=True) + "\n")
+        receipt, rc = run_exec(_args(
+            fx16, prescription="leafify-plan", boundary="set",
+            target="split.v", route_ticket="ticket-legacy.json"))
+        codes = [row["code"] for row in receipt["failure_codes"]]
+        ok = rc == 1 and codes == [E_ROUTE_TICKET_LEGACY_LEAFIFY]
+        results.append((ok, "W16b legacy ticket shape refused for "
+                            "leafify", rc))
 
         # ---- fire-authorization vectors W17-W21 (the M-0 restore;
         # byte-stable W1-W16 above; renumbered from the #265 originals) ----

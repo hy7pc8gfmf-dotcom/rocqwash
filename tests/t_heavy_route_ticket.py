@@ -43,7 +43,25 @@ design/upgrade-ledger8.json H-A1..H-A4).  Three stanzas:
     without a class key (V16, name-field scan included), a forged
     decision token is refused at issue and at verify and through the
     loop (V17), and an InsufficientEvidence route stage can never
-    authorize a ticket (V18).
+    authorize a ticket (V18);
+
+  stanza 5 - the work-order 20261226 section 4.3 attack fixtures, reversed
+    and standing (W1-B1): the pinned vocabulary equals the Coq
+    tok_of_route set parsed from heavy_joint.v (13 tokens, the
+    hand-added DualFaceComputeModel row removed), the fourteen-token
+    legacy self-sign batch is blocked at issue (bare self-assert
+    payloads carry no route-stage schema) and at the loop pre-gate
+    (the measured fixture form with an external observation_sha256 and
+    no observation_json refuses with zero spawns for every token),
+    the external observation_sha256 override is dead (the presented
+    observation_json is recomputed and the mismatch refuses), a ticket
+    never outruns the expected decision read from the presented
+    observation, an observation-less gate refuses its ticket (fail
+    closed), and Refuse* verdicts issue no production ticket.  The
+    documented residual boundary: a caller who can both mint a ticket
+    and present a matching observation still passes the pre-gate
+    until the Wave-2 native route_gate recomputation replaces the
+    caller-supplied expected decision (work-order section 7.7 step 5).
 
 The rc=1 shape of the refusal examples rides the standing exit-code
 contract of the orchestrator (a loop that did not reach green is a run
@@ -59,6 +77,7 @@ stdout).
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -164,8 +183,7 @@ def stanza2(work):
              "expect_rc": 0, "capture_stderr": True,
              "heavy_class": "leafify-split",
              "route_ticket": ticket2,
-             "observation_sha256":
-                 route_ticket.canonical_observation_sha256(payload2)}
+             "observation_json": payload2}
     r2 = run_loop_quiet(make_plan(gate2), work, "ex2")
     check(
         not r2["green"] and r2["rounds"] == 0
@@ -186,8 +204,7 @@ def stanza2(work):
              "expect_rc": 0, "capture_stderr": True,
              "heavy_class": "leafify-split",
              "route_ticket": ticket3,
-             "observation_sha256":
-                 route_ticket.canonical_observation_sha256(payload3)}
+             "observation_json": payload3}
     r3 = run_loop_quiet(make_plan(gate3), work, "ex3")
     legacy_keys = ("escalation", "green", "reds", "rounds",
                    "spiral_flags", "targets", "valve_fired",
@@ -202,14 +219,16 @@ def stanza2(work):
         % (r3["green"], os.path.exists(marker3), codes(r3),
            sorted(r3.keys())))
 
-    # staleness: same ticket, mismatched current observation binding.
+    # staleness: same ticket, the gate presents a changed observation.
     marker4 = os.path.join(work, "marker-absent-4.txt")
+    changed = dict(payload3)
+    changed["evidence"] = "re-observed after the target moved"
     gate4 = {"name": "leafify-plan-forge",
              "cmd": spawn_marker_cmd(marker4),
              "expect_rc": 0, "capture_stderr": True,
              "heavy_class": "leafify-split",
              "route_ticket": ticket3,
-             "observation_sha256": "f" * 64}
+             "observation_json": changed}
     r4 = run_loop_quiet(make_plan(gate4), work, "ex4")
     check(
         not r4["green"] and "E-ROUTE-TICKET-STALE" in codes(r4)
@@ -226,8 +245,7 @@ def stanza2(work):
              "expect_rc": 0, "capture_stderr": True,
              "heavy_class": "leafify-split",
              "route_ticket": wrong,
-             "observation_sha256":
-                 route_ticket.canonical_observation_sha256(payload3)}
+             "observation_json": payload3}
     r5 = run_loop_quiet(make_plan(gate5), work, "ex5")
     check(
         not r5["green"] and "E-ROUTE-TICKET-STALE" in codes(r5)
@@ -377,8 +395,7 @@ def stanza4(work):
                "expect_rc": 0, "capture_stderr": True,
                "heavy_class": "normal-compile",
                "route_ticket": ticket15c,
-               "observation_sha256":
-                   route_ticket.canonical_observation_sha256(payload15c)}
+               "observation_json": payload15c}
     r15c = run_loop_quiet(make_plan(gate15c), work, "v15c")
     check(
         "E-CLASS-MISLABEL" in codes(r15c)
@@ -461,9 +478,10 @@ def stanza4(work):
     forged17 = dict(ticket_ls)
     forged17["decision"] = "DualFaceBypass"
     ok17, why17 = route_ticket.verify_route_ticket(
-        forged17, route_ticket.canonical_observation_sha256(payload_ls))
+        forged17, route_ticket.canonical_observation_sha256(payload_ls),
+        "LeafifySplit")
     check(
-        not ok17 and "outside the pinned route vocabulary" in why17,
+        not ok17 and "outside the Coq tok_of_route vocabulary" in why17,
         "V17 forged decision refused at verify", why17)
     marker17 = os.path.join(work, "marker-absent-17.txt")
     gate17 = {"name": "leafify-plan-forge",
@@ -471,8 +489,7 @@ def stanza4(work):
               "expect_rc": 0, "capture_stderr": True,
               "heavy_class": "leafify-split",
               "route_ticket": forged17,
-              "observation_sha256":
-                  route_ticket.canonical_observation_sha256(payload_ls)}
+              "observation_json": payload_ls}
     r17 = run_loop_quiet(make_plan(gate17), work, "v17")
     check(
         not r17["green"] and "E-ROUTE-TICKET-STALE" in codes(r17)
@@ -499,11 +516,197 @@ def stanza4(work):
     forged18 = dict(ticket_ls)
     forged18["decision"] = "InsufficientEvidence"
     ok18, why18 = route_ticket.verify_route_ticket(
-        forged18, route_ticket.canonical_observation_sha256(payload_ls))
+        forged18, route_ticket.canonical_observation_sha256(payload_ls),
+        "LeafifySplit")
     check(
-        not ok18 and "outside the pinned route vocabulary" in why18,
+        not ok18 and "outside the Coq tok_of_route vocabulary" in why18,
         "V18 forged InsufficientEvidence ticket fails verification",
         why18)
+
+
+def stanza5(work):
+    """The work-order 20261226 section 4.3 attack fixtures, reversed and
+    standing: the vocabulary is the Coq tok_of_route single source, the
+    fourteen-token legacy self-sign batch is blocked at issue and at
+    the loop pre-gate, the external observation_sha256 override is
+    dead, and a ticket never outruns the expected decision."""
+
+    # W1-B1 vocabulary single source: the pinned table equals the Coq
+    # tok_of_route token set parsed from the model source (13 tokens;
+    # the hand-added DualFaceComputeModel row is gone).
+    joint_path = os.path.join(REPO, "verified", "heavy_route",
+                              "heavy_joint.v")
+    with open(joint_path, "r", encoding="utf-8") as handle:
+        joint_src = handle.read()
+    block = joint_src[joint_src.index("Definition tok_of_route"):]
+    block = block[:block.index("end.") + 4]
+    coq_tokens = sorted(set(re.findall(r'"([A-Za-z0-9]+)"', block)))
+    py_tokens = sorted(route_ticket.DECISION_GATE_CLASSES)
+    check(
+        len(py_tokens) == 13 and py_tokens == coq_tokens
+        and "DualFaceComputeModel" not in py_tokens,
+        "W1B1 vocabulary equals the Coq tok_of_route set (13 tokens, "
+        "no DualFaceComputeModel)",
+        "py=%s coq=%s" % (py_tokens, coq_tokens))
+
+    # The fourteen legacy tokens: the thirteen Coq tokens plus the
+    # removed DualFaceComputeModel.  (a) the bare self-assert payload
+    # (the section 4.3 fixture shape, no route-stage schema) issues no ticket
+    # for any of them; (b) a schema-bearing self-signed ticket through
+    # the section 4.3 measured pre-gate form (external observation_sha256
+    # only, no observation_json) refuses with zero spawns for every
+    # one; (c) a hand-built DualFaceComputeModel replica ticket refuses
+    # at verify (outside the vocabulary).
+    legacy_tokens = sorted(route_ticket.DECISION_GATE_CLASSES) \
+        + ["DualFaceComputeModel"]
+    check(len(legacy_tokens) == 14,
+          "W1B1 legacy batch has the fourteen historical tokens",
+          str(len(legacy_tokens)))
+    issue_blocked = 0
+    for token in legacy_tokens:
+        try:
+            route_ticket.issue_route_ticket(
+                {"decision": token,
+                 "note": "caller just asserts %s with zero observation "
+                         "evidence" % token},
+                route_ticket.MODEL_MD5_PIN)
+        except route_ticket.RouteTicketFault:
+            issue_blocked += 1
+    check(issue_blocked == 14,
+          "W1B1 bare self-assert payload issues no ticket (14/14)",
+          "%d/14 refused at issue" % issue_blocked)
+
+    loop_blocked = 0
+    details = []
+    for index, token in enumerate(legacy_tokens):
+        marker = os.path.join(work, "marker-ss-%d.txt" % index)
+        if token == "DualFaceComputeModel" or token.startswith("Refuse"):
+            # Issue refuses these tokens outright (outside the Coq
+            # vocabulary, or a B0 refusal) - the pre-gate probe rides
+            # a hand-built replica of what a forger would present; the
+            # pinned authority row supplies the class lists where the
+            # token still has one.
+            row = route_ticket.DECISION_GATE_CLASSES.get(token)
+            branch = row["branch"] if row else "B1"
+            ticket = {"schema": "route-ticket/1",
+                      "decision": token, "branch": branch,
+                      "allowed_gate_classes": list(row["allowed"])
+                      if row else ["verify-four"],
+                      "forbidden_gate_classes": list(row["forbidden"])
+                      if row else ["leafify-split", "generic-recast",
+                                   "extract-filter-a",
+                                   "algorithm-switch"],
+                      "model_md5": route_ticket.MODEL_MD5_PIN}
+            payload = {"schema": "route-preview/1", "decision": token,
+                       "branch": branch, "boundary": "set"}
+        else:
+            ticket, payload = leafify_ticket(token)
+        gate = {"name": "self-sign-probe-%s" % token,
+                "cmd": spawn_marker_cmd(marker),
+                "expect_rc": 0, "capture_stderr": True,
+                "heavy_class": "leafify-split",
+                "route_ticket": ticket,
+                "observation_sha256":
+                    route_ticket.canonical_observation_sha256(payload)}
+        result = run_loop_quiet(make_plan(gate), work,
+                                "ss-%d" % index)
+        refused = (not result["green"] and "E-ROUTE-TICKET-STALE"
+                   in codes(result) and not os.path.exists(marker))
+        loop_blocked += 1 if refused else 0
+        if not refused:
+            details.append("%s:%s" % (token, codes(result)))
+    check(loop_blocked == 14,
+          "W1B1 the measured self-sign fixture refuses at the loop "
+          "pre-gate with zero spawns (14/14)",
+          "%d/14 refused; escapes=%s" % (loop_blocked, details or "none"))
+
+    # The section 4.3 fixture-2 override: the ticket binds payload A while the
+    # gate presents observation B plus the ticket's own sha in the
+    # external observation_sha256 key.  The external key is ignored
+    # (the branch is deleted), the presented payload is recomputed, and
+    # the mismatch refuses.
+    ticket_a, payload_a = leafify_ticket("LeafifySplit")
+    payload_b = {"schema": "route-preview/1", "decision": "LeafifySplit",
+                 "branch": "B6", "boundary": "set",
+                 "totally": "different", "bytes": 10}
+    marker_ov = os.path.join(work, "marker-absent-ov.txt")
+    gate_ov = {"name": "hash-override-forge",
+               "cmd": spawn_marker_cmd(marker_ov),
+               "expect_rc": 0, "capture_stderr": True,
+               "heavy_class": "leafify-split",
+               "route_ticket": ticket_a,
+               "observation_json": payload_b,
+               "observation_sha256":
+                   route_ticket.canonical_observation_sha256(payload_a)}
+    result_ov = run_loop_quiet(make_plan(gate_ov), work, "ov")
+    check(
+        not result_ov["green"]
+        and "E-ROUTE-TICKET-STALE" in codes(result_ov)
+        and not os.path.exists(marker_ov),
+        "W1B1 external observation_sha256 override is dead: the "
+        "presented payload is recomputed and refuses",
+        "codes=%s marker=%s" % (codes(result_ov),
+                                os.path.exists(marker_ov)))
+
+    # A ticket never outruns the expected decision: the gate presents
+    # an ExtractFilterA observation while the ticket claims LeafifySplit
+    # (the decision-mismatch stop-bleed).
+    ticket_ls, payload_ls = leafify_ticket("LeafifySplit")
+    payload_ef = {"schema": "route-preview/1",
+                  "decision": "ExtractFilterA", "branch": "B1",
+                  "boundary": "set"}
+    ticket_ef, _ = leafify_ticket("ExtractFilterA")
+    marker_dm = os.path.join(work, "marker-absent-dm.txt")
+    gate_dm = {"name": "decision-mismatch-forge",
+               "cmd": spawn_marker_cmd(marker_dm),
+               "expect_rc": 0, "capture_stderr": True,
+               "heavy_class": "leafify-split",
+               "route_ticket": ticket_ls,
+               "observation_json": payload_ef}
+    result_dm = run_loop_quiet(make_plan(gate_dm), work, "dm")
+    ok_dm = (not result_dm["green"]
+             and "E-ROUTE-TICKET-STALE" in codes(result_dm)
+             and not os.path.exists(marker_dm))
+    unit_dm = route_ticket.verify_route_ticket(
+        ticket_ef, route_ticket.canonical_observation_sha256(payload_ef),
+        "LeafifySplit")
+    check(
+        ok_dm and not unit_dm[0] and "decision mismatch" in unit_dm[1],
+        "W1B1 ticket-vs-expected decision mismatch refuses (loop and "
+        "unit)",
+        "loop codes=%s unit why=%s" % (codes(result_dm), unit_dm[1]))
+
+    # A gate that presents no observation_json refuses every ticket
+    # (freshness unprovable, fail closed; the missing-observation
+    # refusal precedes any spawn).
+    marker_no = os.path.join(work, "marker-absent-noobs.txt")
+    gate_no = {"name": "no-observation-forge",
+               "cmd": spawn_marker_cmd(marker_no),
+               "expect_rc": 0, "capture_stderr": True,
+               "heavy_class": "leafify-split",
+               "route_ticket": ticket_ls}
+    result_no = run_loop_quiet(make_plan(gate_no), work, "noobs")
+    check(
+        not result_no["green"]
+        and "E-ROUTE-TICKET-STALE" in codes(result_no)
+        and not os.path.exists(marker_no),
+        "W1B1 observation-less gate refuses its ticket (fail closed)",
+        "codes=%s marker=%s" % (codes(result_no),
+                                os.path.exists(marker_no)))
+
+    # Refuse* verdicts issue no production ticket at the unit face.
+    refused_issue = 0
+    for token in ("RefuseN0", "RefuseUsage"):
+        try:
+            route_ticket.issue_route_ticket(
+                {"schema": "route-preview/1", "decision": token,
+                 "branch": "B0", "boundary": "set"},
+                route_ticket.MODEL_MD5_PIN)
+        except route_ticket.RouteTicketFault as fault:
+            refused_issue += 1 if "refusal" in fault.human else 0
+    check(refused_issue == 2,
+          "W1B1 Refuse* verdicts issue no production ticket (2/2)",
+          "%d/2 refused" % refused_issue)
 
 
 def main():
@@ -513,6 +716,7 @@ def main():
         stanza2(work)
         stanza3()
         stanza4(work)
+        stanza5(work)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     fails = 0
