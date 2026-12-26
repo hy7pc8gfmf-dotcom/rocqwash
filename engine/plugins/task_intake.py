@@ -65,7 +65,24 @@ Task card contract (strict shape; unknown keys are usage faults)
       "ts_kind":       optional string matching ^[a-z0-9][a-z0-9._-]*$
                         (default "runtime-utc"; a KIND token, never a
                         timestamp value),
-      "channel_hints": optional, list of strings (exception-check hints)
+      "channel_hints": optional, list of strings (exception-check hints),
+      "heavy_class":   optional, one of HEAVY_CLASS_TOKENS (a managed
+                        heavy order triggers the design-recipe gate),
+      "recipe":        optional, JSON object (the design recipe the gate
+                        validates; see check_design_recipe),
+      "recipe_profile": optional, one of RECIPE_PROFILES -- the explicit
+                        profile naming the required-field set ("n4-forge"
+                        | "leafify-split" | "filter-only"); when absent
+                        the profile is derived from heavy_class, the
+                        managed route tokens, or the N4 stage tag,
+      "route_decision": optional string, the upstream orchestrator/
+                        classification route decision token; a managed
+                        heavy token (ExtractFilterA / PrintBlockPrune /
+                        LeafifySplit / AlgorithmSwitch and their folded
+                        gate-class forms) also triggers the recipe gate,
+      "prescription":  optional string, same role and vocabulary as
+                        route_decision (the two names are accepted
+                        spellings of one field)
     }
 
 Zeroth-step four-gate block (gate order fixed)
@@ -199,7 +216,8 @@ ENV_INDEX = "ROCWASH_TASK_INTAKE_INDEX"
 CARD_REQUIRED = ("task_id", "goal")
 CARD_OPTIONAL = ("symptoms", "keywords", "text", "artifact_types",
                  "read_paths", "budget", "ts_kind", "channel_hints",
-                 "heavy_class", "recipe")
+                 "heavy_class", "recipe", "recipe_profile",
+                 "route_decision", "prescription")
 CARD_KEYS = CARD_REQUIRED + CARD_OPTIONAL
 
 # Heavy-piece managed classes (the wave RW-UPG8-20261225 mount B item
@@ -211,6 +229,55 @@ HEAVY_CLASS_TOKENS = ("leafify-split", "recast-leaf", "n4-forge")
 RECIPE_FIELDS = ("statement", "lemma_chain", "key_tactics")
 RECIPE_GAP_ID = "E-RECIPE-MISSING"
 N4_TAG_RE = re.compile(r"\bn4\b")
+
+# Recipe-gate upgrade (the RW-GOVGATES-20261225 wave B-2 face, work
+# order 4.3.1).  Three profiles name the required-field sets: the full
+# three-field set for N4 forging and leafify splitting, the reduced set
+# for pure certificate-filter / print-strip orders (whose lemma_chain is
+# exempt so a filter task is never stalled by an inapplicable field).
+RECIPE_PROFILES = ("n4-forge", "leafify-split", "filter-only")
+NUMERIC_NA_PREFIX = "not-applicable"
+# The managed route-decision tokens (upstream orchestrator decision
+# vocabulary; CamelCase tickets and folded gate-class spellings) that
+# force the recipe gate without any card-side heavy_class.  Each maps
+# to its recipe profile; AlgorithmSwitch forges real mathematics, so it
+# takes the full n4-forge set.
+MANAGED_ROUTE_PROFILES = {
+    "extractfiltera": "filter-only",
+    "extract-filter-a": "filter-only",
+    "printblockprune": "filter-only",
+    "print-block-prune": "filter-only",
+    "leafifysplit": "leafify-split",
+    "leafify-split": "leafify-split",
+    "algorithmswitch": "n4-forge",
+    "algorithm-switch": "n4-forge",
+}
+# The canonical tactic vocabulary (mirrors proof_parse.TAC_KIND_MAP of
+# verify/heavy_gate/proof_parse.py:36-44, the grading face's own table,
+# read as the parsing canon; engine plugins stay stdlib-standalone so
+# the table is folded here instead of imported) plus the explicitly
+# registered whitelist tactic "intro" (the intros-family singular the
+# frozen recipe vectors spell).
+TAC_KIND_MAP = {
+    "vm_compute": "vm_compute", "reflexivity": "reflexivity",
+    "exact": "exact", "lia": "lia", "Lqa": "Lqa", "omega": "omega",
+    "intuition": "intuition", "induction": "induction", "elim": "induction",
+    "destruct": "destruct", "rewrite": "rewrite", "apply": "apply",
+    "unfold": "unfold", "contradiction": "contradiction",
+    "assert": "assert", "have": "assert", "exists": "exists",
+    "intros": "intros", "auto": "auto", "assumption": "assumption",
+}
+TAC_WHITELIST = ("intro",)
+# Coq identifier / qualified name grammar (work order 4.3.1)
+COQ_IDENT_RE = re.compile(
+    r"^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$")
+# subcodes riding the reason field of an E-RECIPE-MISSING row (the
+# gap_id stays stable for existing consumers)
+RECIPE_SUB_STATEMENT = "E-RECIPE-INVALID-STATEMENT"
+RECIPE_SUB_LEMMA = "E-RECIPE-INVALID-LEMMA"
+RECIPE_SUB_TACTIC = "E-RECIPE-INVALID-TACTIC"
+RECIPE_SUB_NUMERIC = "E-RECIPE-NUMERIC-PATH"
+RECIPE_SUB_DRIVER = "E-RECIPE-DRIVER-MISSING"
 
 FAMILY_LETTERS = ("A", "B", "C")
 FAMILY_LABELS = {
@@ -653,6 +720,17 @@ def _validate_card(card):
         raise IntakeUsageError(
             "task_card.heavy_class must be one of %s when present, got %r"
             % (str(HEAVY_CLASS_TOKENS), heavy_class))
+    profile = card.get("recipe_profile")
+    if profile is not None and profile not in RECIPE_PROFILES:
+        raise IntakeUsageError(
+            "task_card.recipe_profile must be one of %s when present, got "
+            "%r" % (str(RECIPE_PROFILES), profile))
+    for key in ("route_decision", "prescription"):
+        value = card.get(key)
+        if value is not None and not (isinstance(value, str) and value != ""):
+            raise IntakeUsageError(
+                "task_card.%s must be a non-empty string when present, got "
+                "%r" % (key, value))
     recipe = card.get("recipe")
     if recipe is not None and not isinstance(recipe, dict):
         raise IntakeUsageError(
@@ -660,13 +738,45 @@ def _validate_card(card):
             % type(recipe).__name__)
 
 
+def _recipe_profile(task_card):
+    """(profile, source) for the design-recipe gate; profile None means
+    the order is not heavy and the gate does not apply.
+
+    Sources, in precedence order: an explicit recipe_profile (the
+    dispatching ask names the required set itself), the managed
+    heavy_class token, the managed route-decision token
+    (route_decision / prescription - the third trigger form, so an
+    upstream ExtractFilterA/LeafifySplit/AlgorithmSwitch classification
+    can never shed the gate by omitting the card-side labels), and the
+    N4 stage tag in the matching material."""
+    explicit = task_card.get("recipe_profile")
+    if explicit is not None:
+        return explicit, "recipe_profile"
+    heavy_class = task_card.get("heavy_class")
+    if heavy_class in ("n4-forge", "recast-leaf"):
+        return "n4-forge", "heavy_class"
+    if heavy_class == "leafify-split":
+        return "leafify-split", "heavy_class"
+    route = task_card.get("route_decision")
+    route_key = "route_decision"
+    if not (isinstance(route, str) and route != ""):
+        route = task_card.get("prescription")
+        route_key = "prescription"
+    if isinstance(route, str):
+        folded = route.strip().lower().replace("_", "-").replace(" ", "-")
+        profile = MANAGED_ROUTE_PROFILES.get(folded)
+        if profile is not None:
+            return profile, route_key
+    if N4_TAG_RE.search(task_text(task_card)) is not None:
+        return "n4-forge", "n4-tag"
+    return None, "not-heavy"
+
+
 def _is_heavy_task(task_card):
-    """True when the order names a managed heavy class or an explicit
-    N4 stage tag rides the matching material (the two trigger forms of
-    the mount-B B-1 recipe gate; INPUT 3.3 lines 301-311)."""
-    if task_card.get("heavy_class") in HEAVY_CLASS_TOKENS:
-        return True
-    return N4_TAG_RE.search(task_text(task_card)) is not None
+    """True when the design-recipe gate applies: a managed heavy class,
+    a managed route decision, an explicit recipe_profile, or an N4
+    stage tag in the matching material (the three trigger forms)."""
+    return _recipe_profile(task_card)[0] is not None
 
 
 def _nonempty_recipe_list(value):
@@ -678,60 +788,197 @@ def _nonempty_recipe_list(value):
     return False
 
 
-def check_design_recipe(task_card, block):
-    """The mount-B B-1 recipe gate (pure; INPUT 3.3 lines 301-311).
+def _statement_prop_form(value):
+    """(None, '') when the statement holds the n4-forge shape; else
+    (RECIPE_SUB_STATEMENT, reason).  The shape: a non-empty string with
+    balanced parentheses that is not pure tactic text (a statement made
+    only of canonical tactic words reads as tactic text, never a
+    proposition - the work order 4.3.1 rule)."""
+    if not isinstance(value, str) or not value.strip():
+        return RECIPE_SUB_STATEMENT, "statement is missing or empty"
+    if value.count("(") != value.count(")"):
+        return RECIPE_SUB_STATEMENT, "statement parentheses are unbalanced"
+    words = re.findall(r"[A-Za-z_][A-Za-z0-9_']*", value)
+    canon = {c.lower() for c in TAC_KIND_MAP} | {c.lower()
+                                                 for c in TAC_WHITELIST}
+    if words and all(w.lower() in canon for w in words):
+        return (RECIPE_SUB_STATEMENT,
+                "statement is pure tactic text, not a proposition")
+    return None, ""
 
-    Heavy orders (heavy_class in the managed tokens, or an explicit N4
-    stage tag) must carry a non-empty recipe object with three non-empty
-    fields - statement, lemma_chain (string or a >=1-element string
-    list), key_tactics (string or list) - plus the optional
-    numeric_check (a Fraction machine-check path or the literal
-    "not-applicable" note).  Returns a list of red rows in the block
-    gaps shape {gap_id, kind, reason}; empty for every non-heavy task
-    (backward compatible: legacy vectors never carry heavy_class).
-    Missing/incomplete -> the E-RECIPE-MISSING red; the caller refuses
-    the order and dispatches no executable forge package.
+
+def _lemma_chain_problem(value, profile):
+    """(subcode or None, reason) for the lemma_chain field under the
+    profile's required set."""
+    if profile == "filter-only":
+        # exempt: absent, empty, or the explicit not-applicable note
+        if value is None or value == "" or value == []:
+            return None, ""
+        if isinstance(value, str):
+            if value.strip().startswith(NUMERIC_NA_PREFIX):
+                return None, ""
+            return (RECIPE_SUB_LEMMA,
+                    "lemma_chain on a filter-only order must be empty or "
+                    "the 'not-applicable: <reason>' note, got %r" % value)
+        if isinstance(value, list):
+            bad = [v for v in value if not (isinstance(v, str)
+                                            and COQ_IDENT_RE.match(v))]
+            if bad:
+                return (RECIPE_SUB_LEMMA,
+                        "lemma_chain entries are not Coq qualified "
+                        "identifiers: %s" % ", ".join(map(repr, bad[:4])))
+            return None, ""
+        return (RECIPE_SUB_LEMMA,
+                "lemma_chain must be a string or a list of strings, got %s"
+                % type(value).__name__)
+    # n4-forge / leafify-split: a non-empty list, every entry a Coq
+    # qualified identifier (work order 4.3.1 regex)
+    if not isinstance(value, list) or not value \
+            or any(not isinstance(v, str) or v == "" for v in value):
+        return (RECIPE_SUB_LEMMA,
+                "lemma_chain must be a non-empty list of strings")
+    bad = [v for v in value if not COQ_IDENT_RE.match(v)]
+    if bad:
+        return (RECIPE_SUB_LEMMA,
+                "lemma_chain entries are not Coq qualified identifiers: %s"
+                % ", ".join(map(repr, bad[:4])))
+    return None, ""
+
+
+def _key_tactics_problem(value, required):
+    """(subcode or None, reason) for key_tactics: each item's first word
+    must be a canonical tactic (TAC_KIND_MAP) or a registered whitelist
+    tactic."""
+    if not _nonempty_recipe_list(value):
+        if not required and (value is None or value == "" or value == []):
+            return None, ""
+        return (RECIPE_SUB_TACTIC,
+                "key_tactics must be a non-empty string or list of "
+                "strings")
+    items = [value] if isinstance(value, str) else list(value)
+    canon = set(TAC_KIND_MAP) | set(TAC_WHITELIST)
+    bad = [item for item in items
+           if not isinstance(item, str)
+           or not re.match(r"[A-Za-z_][A-Za-z0-9_']*", item.strip())
+           or item.strip().split(None, 1)[0] not in canon]
+    if bad:
+        return (RECIPE_SUB_TACTIC,
+                "key_tactics entries must open with a canonical tactic "
+                "(TAC_KIND_MAP or the registered whitelist %s); offending "
+                "entries: %s"
+                % (", ".join(TAC_WHITELIST),
+                   ", ".join(map(repr, bad[:4]))))
+    return None, ""
+
+
+def _numeric_check_problem(value):
+    """(subcode or None, reason) for numeric_check: the literal
+    'not-applicable[: reason]' note, or a path that must already exist
+    on disk (preflight existence, before any execution)."""
+    if value is None:
+        return None, ""
+    if not isinstance(value, str) or value == "":
+        return (RECIPE_SUB_NUMERIC,
+                "numeric_check must be a non-empty string")
+    if (value.strip() == NUMERIC_NA_PREFIX
+            or value.strip().startswith(NUMERIC_NA_PREFIX + ":")):
+        return None, ""
+    if not os.path.isfile(value):
+        return (RECIPE_SUB_NUMERIC,
+                "numeric_check path does not exist on disk (preflight "
+                "existence): %r" % value)
+    return None, ""
+
+
+def check_design_recipe(task_card, block):
+    """The design-recipe gate (mount B B-1; profile-aware as of the
+    RW-GOVGATES-20261225 wave, work order 4.3.1).
+
+    Heavy orders (a managed heavy_class, a managed route decision, an
+    explicit recipe_profile, or an N4 stage tag) must carry a recipe
+    object satisfying the profile's required set:
+      n4-forge / leafify-split - statement (non-empty, balanced
+        parentheses, proposition form, never tactic-only text),
+        lemma_chain (non-empty list of Coq qualified identifiers),
+        key_tactics (each item opens with a canonical tactic);
+      filter-only - statement (the target module/certificate names) and
+        a driver / target_files list; lemma_chain is exempt (absent,
+        empty, or the 'not-applicable: <reason>' note).
+    numeric_check (both sets): the not-applicable note or an existing
+    JSON/text file path (preflight existence).
+    Returns a list of red rows in the block gaps shape; every row keeps
+    gap_id "E-RECIPE-MISSING" (stable for existing consumers) and names
+    a subcode (E-RECIPE-INVALID-STATEMENT / E-RECIPE-INVALID-LEMMA /
+    E-RECIPE-INVALID-TACTIC / E-RECIPE-NUMERIC-PATH /
+    E-RECIPE-DRIVER-MISSING) plus the profile.  Empty for every
+    non-heavy task.  The caller refuses the order and dispatches no
+    executable forge package.
     """
-    if not _is_heavy_task(task_card):
+    profile, source = _recipe_profile(task_card)
+    if profile is None:
         return []
     recipe = task_card.get("recipe")
     if not isinstance(recipe, dict) or not recipe:
         return [{
             "gap_id": RECIPE_GAP_ID,
             "kind": "design-recipe-missing",
-            "reason": "heavy task order (heavy_class=%r, N4-tagged=%s) "
-                      "carries no recipe object; no recipe, no forge "
+            "subcode": RECIPE_GAP_ID,
+            "profile": profile,
+            "trigger": source,
+            "reason": "heavy task order (heavy_class=%r, profile=%s via "
+                      "%s) carries no recipe object; no recipe, no forge "
                       "(the N2 design-first law): required fields %s"
-                      % (task_card.get("heavy_class"),
-                         str(_is_heavy_task(task_card)).lower(),
-                         ", ".join(RECIPE_FIELDS)),
+                      % (task_card.get("heavy_class"), profile, source,
+                         "statement + driver/target_files"
+                         if profile == "filter-only"
+                         else ", ".join(RECIPE_FIELDS)),
         }]
-    missing = []
-    for field in RECIPE_FIELDS:
-        value = recipe.get(field)
-        if field == "statement":
-            ok = isinstance(value, str) and value != ""
-        else:
-            ok = _nonempty_recipe_list(value)
-        if not ok:
-            missing.append(field)
-    numeric = recipe.get("numeric_check")
-    numeric_bad = (numeric is not None
-                   and not (isinstance(numeric, str) and numeric != ""))
-    if missing or numeric_bad:
-        detail = ("heavy task order recipe is incomplete; missing or "
-                  "empty required field(s): %s"
-                  % (", ".join(missing) if missing else "(none)"))
-        if numeric_bad:
-            detail += ("; numeric_check must be a non-empty string (a "
-                       "Fraction machine-check path or the literal "
-                       "'not-applicable')")
-        return [{
-            "gap_id": RECIPE_GAP_ID,
-            "kind": "design-recipe-missing",
-            "reason": detail,
-        }]
-    return []
+    reds = []
+    if profile == "filter-only":
+        statement = recipe.get("statement")
+        if not (isinstance(statement, str) and statement != ""):
+            reds.append((RECIPE_SUB_STATEMENT,
+                         "filter-only recipe needs statement (the target "
+                         "module/certificate names)"))
+        driver = recipe.get("driver")
+        targets = recipe.get("target_files")
+        if not _nonempty_recipe_list(driver) \
+                and not _nonempty_recipe_list(targets):
+            reds.append((RECIPE_SUB_DRIVER,
+                         "filter-only recipe needs a non-empty driver or "
+                         "target_files list"))
+        sub, reason = _lemma_chain_problem(recipe.get("lemma_chain"),
+                                           profile)
+        if sub is not None:
+            reds.append((sub, reason))
+        sub, reason = _key_tactics_problem(recipe.get("key_tactics"),
+                                           required=False)
+        if sub is not None:
+            reds.append((sub, reason))
+    else:
+        sub, reason = _statement_prop_form(recipe.get("statement"))
+        if sub is not None:
+            reds.append((RECIPE_SUB_STATEMENT, reason))
+        sub, reason = _lemma_chain_problem(recipe.get("lemma_chain"),
+                                           profile)
+        if sub is not None:
+            reds.append((sub, reason))
+        sub, reason = _key_tactics_problem(recipe.get("key_tactics"),
+                                           required=True)
+        if sub is not None:
+            reds.append((sub, reason))
+    sub, reason = _numeric_check_problem(recipe.get("numeric_check"))
+    if sub is not None:
+        reds.append((sub, reason))
+    return [{
+        "gap_id": RECIPE_GAP_ID,
+        "kind": "design-recipe-missing",
+        "subcode": sub,
+        "profile": profile,
+        "trigger": source,
+        "reason": "heavy task order recipe (%s profile via %s) is "
+                  "invalid: %s" % (profile, source, reason)
+    } for sub, reason in reds]
 
 
 def intake(task_card, index_path=None, ledger_path=None, top_n=6,
@@ -1506,6 +1753,138 @@ def run_selftest():
             "1 red for the N4 tag; 0 reds and GREEN for the legacy card",
             [str(len(reds18a)), r18["zeroth_step_block"]["status"],
              str(legacy_reds)]))
+
+        # v19 the third trigger form: a card with no heavy_class and no
+        # N4 tag whose route_decision names a managed token still hits
+        # the gate; a filter-only order with the reduced recipe passes
+        # intake (lemma_chain exempt via the not-applicable note).
+        route_card = dict(card)
+        route_card["task_id"] = "intake-route-1"
+        route_card["route_decision"] = "ExtractFilterA"
+        reds19a = check_design_recipe(route_card, {})
+        filter_card = dict(route_card)
+        filter_card["recipe"] = {
+            "statement": "certificate filter targets: mod_a, mod_b",
+            "driver": "filter-driver-a",
+            "lemma_chain": "not-applicable: certificate filter",
+        }
+        r19 = intake(filter_card, index_path=fixture_path,
+                     ledger_path=os.path.join(tmp, "ledger19.jsonl"))
+        reds19b = check_design_recipe(filter_card, {})
+        ok19 = (len(reds19a) == 1 and reds19a[0]["gap_id"] == RECIPE_GAP_ID
+                and reds19a[0]["profile"] == "filter-only"
+                and reds19a[0]["trigger"] == "route_decision"
+                and reds19b == []
+                and r19["zeroth_step_block"]["status"] == "GREEN")
+        results.append(_report(
+            "v19", "managed route_decision triggers the gate; the "
+            "filter-only reduced recipe passes", ok19,
+            "1 E-RECIPE-MISSING (filter-only via route_decision) without "
+            "a recipe; GREEN with the reduced recipe",
+            [str(len(reds19a)),
+             reds19a[0]["reason"][:100] if reds19a else "(none)",
+             r19["zeroth_step_block"]["status"], str(reds19b)]))
+
+        # v20 the subcodes: a full-set recipe with a fabricated tactic
+        # name lands E-RECIPE-INVALID-TACTIC, a malformed lemma name
+        # lands E-RECIPE-INVALID-LEMMA (gap_id stays E-RECIPE-MISSING).
+        bad_tactic = dict(heavy_ok)
+        bad_tactic["task_id"] = "intake-badtac-1"
+        bad_tactic["recipe"] = dict(heavy_ok["recipe"])
+        bad_tactic["recipe"]["key_tactics"] = ["nonexistent_tactic_xyz"]
+        reds20a = check_design_recipe(bad_tactic, {})
+        bad_lemma = dict(heavy_ok)
+        bad_lemma["task_id"] = "intake-badlemma-1"
+        bad_lemma["recipe"] = dict(heavy_ok["recipe"])
+        bad_lemma["recipe"]["lemma_chain"] = ["has space", "ok_name"]
+        reds20b = check_design_recipe(bad_lemma, {})
+        tactic_text = dict(heavy_ok)
+        tactic_text["task_id"] = "intake-tactictext-1"
+        tactic_text["recipe"] = dict(heavy_ok["recipe"])
+        tactic_text["recipe"]["statement"] = "intros. rewrite. reflexivity."
+        reds20c = check_design_recipe(tactic_text, {})
+        ok20 = (len(reds20a) == 1
+                and reds20a[0]["subcode"] == RECIPE_SUB_TACTIC
+                and reds20a[0]["gap_id"] == RECIPE_GAP_ID
+                and len(reds20b) == 1
+                and reds20b[0]["subcode"] == RECIPE_SUB_LEMMA
+                and len(reds20c) == 1
+                and reds20c[0]["subcode"] == RECIPE_SUB_STATEMENT
+                and "tactic" in reds20c[0]["reason"])
+        results.append(_report(
+            "v20", "fabricated tactic / malformed lemma / tactic-text "
+            "statement each refuse with their subcode", ok20,
+            "E-RECIPE-INVALID-TACTIC, E-RECIPE-INVALID-LEMMA, "
+            "E-RECIPE-INVALID-STATEMENT under gap_id E-RECIPE-MISSING",
+            [reds20a[0]["subcode"], reds20b[0]["subcode"],
+             reds20c[0]["subcode"]]))
+
+        # v21 the numeric_check preflight: an existing JSON path passes,
+        # a missing path refuses naming it, the not-applicable note
+        # passes.
+        numeric_path = os.path.join(tmp, "fraction_check.json")
+        with open(numeric_path, "w", encoding="utf-8", newline="\n") as h:
+            h.write("{}\n")
+        ok_num = dict(heavy_ok)
+        ok_num["task_id"] = "intake-numok-1"
+        ok_num["recipe"] = dict(heavy_ok["recipe"])
+        ok_num["recipe"]["numeric_check"] = numeric_path
+        reds21a = check_design_recipe(ok_num, {})
+        bad_num = dict(ok_num)
+        bad_num["recipe"] = dict(ok_num["recipe"])
+        bad_num["recipe"]["numeric_check"] = os.path.join(tmp,
+                                                          "missing.json")
+        reds21b = check_design_recipe(bad_num, {})
+        ok21 = (reds21a == []
+                and len(reds21b) == 1
+                and reds21b[0]["subcode"] == RECIPE_SUB_NUMERIC
+                and "missing.json" in reds21b[0]["reason"])
+        results.append(_report(
+            "v21", "numeric_check preflight existence (existing path "
+            "passes, missing path refuses, note passes)", ok21,
+            "0 reds on the real path; 1 E-RECIPE-NUMERIC-PATH on the "
+            "missing path",
+            [str(reds21a), reds21b[0]["reason"][:100] if reds21b
+             else "(none)"]))
+
+        # v22 the explicit recipe_profile: it overrides the derived
+        # profile (an N4-tagged order the dispatcher profiles as
+        # filter-only takes the reduced set), an unknown profile value
+        # is a card usage fault, and the prescription spelling triggers
+        # like route_decision.
+        explicit_card = dict(card)
+        explicit_card["task_id"] = "intake-explicit-1"
+        explicit_card["goal"] = "strip prints at stage N4"
+        explicit_card["recipe_profile"] = "filter-only"
+        explicit_card["recipe"] = {
+            "statement": "print-strip targets: mod_c",
+            "driver": "strip-driver",
+        }
+        r22 = intake(explicit_card, index_path=fixture_path,
+                     ledger_path=os.path.join(tmp, "ledger22.jsonl"))
+        presc_card = dict(card)
+        presc_card["task_id"] = "intake-presc-1"
+        presc_card["prescription"] = "LeafifySplit"
+        reds22b = check_design_recipe(presc_card, {})
+        profile22 = _recipe_profile(presc_card)
+        try:
+            _validate_card(dict(card, recipe_profile="not-a-profile"))
+            fault22 = False
+        except IntakeUsageError:
+            fault22 = True
+        ok22 = (r22["zeroth_step_block"]["status"] == "GREEN"
+                and profile22 == ("leafify-split", "prescription")
+                and len(reds22b) == 1
+                and reds22b[0]["profile"] == "leafify-split"
+                and fault22)
+        results.append(_report(
+            "v22", "explicit recipe_profile wins; unknown profile is a "
+            "usage fault; prescription spells the same trigger", ok22,
+            "GREEN on the profiled filter-only N4 card; leafify-split "
+            "via prescription; usage fault on the unknown profile",
+            [r22["zeroth_step_block"]["status"], str(profile22),
+             reds22b[0]["profile"] if reds22b else "(none)",
+             str(fault22)]))
         sys.modules.pop("task_intake_dualprobe", None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

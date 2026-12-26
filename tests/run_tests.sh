@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 105-case suite one case at a time with a
+# Purpose.  Run the statically rostered 112-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,10 +21,11 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (105
-#   rows) live in tests/README.md; the CASES roster count is pinned by
-#   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
-#   is never written at run time.
+# Evidence.  One case per t_* function below; the per-case contract tables
+#   live in tests/README.md; the CASES roster count is pinned by
+#   tools/doc_lint.py check 2 against the tests/README.md count lines and by
+#   count_guard R7 against the tests/README.md title and Coverage header; the
+#   roster is never written at run time.
 #
 # Exit-codes.  0 = all green (SKIP not counted red); 1 = any red (the failing
 #   case's log excerpt prints: first 120 lines, FAIL-detail lines (up to 60), last 20); 2 = selection error; case rc 111 = SKIP.
@@ -259,7 +260,11 @@ t_dual_scan \
  t_repair_pin \
  t_rubric_c4_selftest \
  t_route_score_diff_bridge_selftest \
- t_native_cwscan_parity"
+ t_native_cwscan_parity \
+ t_prm_heavy_gates \
+ t_heavy_route_ticket \
+ t_rsi_heavy_exec \
+ t_mcp_heavy_gate"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -1395,29 +1400,41 @@ t_rsi_anchors() {
 }
 
 t_rsi_exec() {
-  # 20261224 RW-UPG6-20261224 wave hookup (V-2): the SETCI-RSI prescription
-  # execution face (tools/rsi_exec.py, rsi-exec/1 dry-run; the V-2 item that
-  # advances U-2b's read-only rsi-state face to a callable prescription
-  # face).  The standalone case body (tests/t_rsi_exec.py) runs three
-  # stanzas, each keeping its own rc so no red masks another: (1) the
-  # face's frozen W1-W8 selftest over temp fixtures (the green full
+  # 20261224 RW-UPG6-20261224 wave hookup (V-2), comment re-synced by the
+  # GOV-WAVE-20261225 B-4 mount (the B-1 fire-authorization restoration
+  # extended the case body; the runner invocation is unchanged): the
+  # SETCI-RSI prescription execution face (tools/rsi_exec.py; the V-2
+  # item that advances U-2b's read-only rsi-state face to a callable
+  # prescription face, now with the restored fire-authorization layer).
+  # The standalone case body (tests/t_rsi_exec.py) runs five stanzas,
+  # each keeping its own rc so no red masks another: (1) the face's
+  # frozen W1-W21 selftest over temp fixtures (W1-W8 the green full
   # chain, the constitution-face md5 drift refusing with the typed
   # E-ANCHOR-CONSTITUTION code, the lawful evolution-face drift logged
   # as a lawful-growth row per the anchors.json 2026-12-20b/2026-12-23
   # amendments, the dead-window liveness probe mock, the exactly-N
   # over-stage refusal, evidence-on-red plus byte determinism, the
   # repair-canon registered-not-implemented typed refusal, and the
-  # born-clean precheck); (2) the live PASS shape over the real tree:
-  # the frozen acceptance invocation (--mode dry-run --prescription
-  # push-canon) answers rc 0 PASS with the eight-anchor gate 8/8 green
-  # and the full P1-P8 + NET-HEAL step roster (the same resolve-root
-  # join as t_rsi_anchors) - the standing proof the SETCI-RSI
-  # prescriptions are callable; (3) the live refusal shape: a manifest
-  # naming an absent file refuses rc 1 with E-STAGE-MISMATCH and the
-  # receipt still lands.  The dry-run face never fires (no fire mode
-  # exists): zero network by default, spawned children ride -I -B with
-  # PYTHONDONTWRITEBYTECODE=1, writes only to caller-named temp paths
-  # outside the repository.
+  # born-clean precheck; W9-W16 the heavy prescription group with the
+  # boundary-required contract; W17-W21 the restored fire-authorization
+  # group: the unsigned seat refusing rc 1 with E-FIRE-NOT-AUTHORIZED
+  # and a full JSON receipt, the schema-failed request, the missing or
+  # cross-branch stale prior dry-run receipt, the constitution anchor
+  # drift, and the valid request authorizing with the AUTH step);
+  # (2) the live PASS shape over the real tree: the frozen acceptance
+  # invocation (--mode dry-run --prescription push-canon) answers rc 0
+  # PASS with the eight-anchor gate 8/8 green and the full P1-P8 +
+  # NET-HEAL step roster (the same resolve-root join as t_rsi_anchors) -
+  # the standing proof the SETCI-RSI prescriptions are callable;
+  # (3) the live refusal shape: a manifest naming an absent file refuses
+  # rc 1 with E-STAGE-MISMATCH and the receipt still lands; (4) the fire
+  # domain-refusal contract over the real tree (--mode fire-authorize
+  # without a request answers rc 1 with E-FIRE-NOT-AUTHORIZED and a
+  # parseable JSON receipt, never the argparse rc 2 shape); (5) the
+  # static anti-fake-merge scan (the four E_FIRE_* constants carry real
+  # reference sites beyond their definitions).  Zero network by default,
+  # spawned children ride -I -B with PYTHONDONTWRITEBYTECODE=1, writes
+  # only to caller-named temp paths outside the repository.
   "$PY" -B "$REPO/tests/t_rsi_exec.py"
 }
 
@@ -1662,11 +1679,79 @@ t_repair_pin() {
   "$PY" -B "$REPO/tests/test_repair_pin.py"
 }
 
+t_prm_heavy_gates() {
+  # 20261225 GOV-WAVE-20261225 wave B-2 mount: the PRM heavy-gate
+  # regression suite (tests/t_prm_heavy_gates.py) over the three repaired
+  # PRM faces (engine/plugins/prm_close.py ledger-driven applicability +
+  # leafify-forge argument forwarding with the local preflight, the
+  # parser's hard_reds[*].code -> top-level "code" -> exit-code-tail
+  # reading order that never emits <unparsable>, task_intake.py's
+  # recipe_profile required-field sets, zeroth_decl_check.py's skill_md5
+  # reconciliation) plus engine/rwf_run.py's consumption of the zeroth
+  # declaration check.  Every vector is a live in-process face run over
+  # temp fixtures: the caller-side proof_grade_required=False cannot
+  # switch the managed gate off, a clean leafify-forge split closes
+  # without the standing E-ORIG-MISSING deadlock, the typed codes
+  # survive the PRM parse, and an incomplete split spec answers the
+  # local E-HEAVY-SPLIT-SPEC-INCOMPLETE with zero face subprocesses.
+  # Temp-only writes, zero network, zero compile.
+  "$PY" -B "$REPO/tests/t_prm_heavy_gates.py"
+}
+
+t_heavy_route_ticket() {
+  # 20261225 GOV-WAVE-20261225 wave B-3 mount (the case body was cast
+  # earlier with 14 vectors and stayed off the roster; this mount wires
+  # it and the B-3 orchestrator increment extended it): the route-ticket
+  # refusal suite (tests/t_heavy_route_ticket.py) over
+  # engine/orchestrator/route_ticket.py and rwf_orchestrator.py's
+  # conservative_heavy_class - the absent/stale/class-mismatch refusals
+  # answering before round 1 with zero child spawns, the explicit
+  # heavy_class label no longer overriding the cmd-scan verdict
+  # (E-CLASS-MISLABEL), the executor-token families (leafify /
+  # extract-filter-a / algorithm-switch), the forged decision token
+  # refused at issuance, and the InsufficientEvidence route JSON
+  # disqualified as a ticket-issuance authority.  Zero network,
+  # zero spawns by contract, temp-only writes.
+  "$PY" -B "$REPO/tests/t_heavy_route_ticket.py"
+}
+
+t_rsi_heavy_exec() {
+  # 20261225 GOV-WAVE-20261225 wave B-4 mount: the heavy prescription
+  # dry-run case (tests/t_rsi_heavy_exec.py, cast in the SETCI-RSI heavy
+  # wave and run manually since; this roster hookup makes its six
+  # stanzas resident): extract-filter-a / print-block-prune /
+  # leafify-plan all require the explicit --boundary main|set, the
+  # leafify-plan ticket verification distinguishes E-ROUTE-TICKET-ABSENT
+  # / E-ROUTE-PRECONDITION / E-ROUTE-TICKET-STALE, and the heavy
+  # selftest vectors W9-W16 stay green beside the restored fire face.
+  # Zero network, zero spawns beyond the tool's own dry-run children,
+  # temp-only writes.
+  "$PY" -B "$REPO/tests/t_rsi_heavy_exec.py"
+}
+
+t_mcp_heavy_gate() {
+  # 20261225 GOV-WAVE-20261225 wave B-4 mount (the case body was cast in
+  # RW-UPG8 with nine vectors and stayed off the roster; the B-4
+  # machine-gate/2 and split-audit schema increment extended it): the
+  # MCP heavy-gate contract case (tests/t_mcp_heavy_gate.py) - the
+  # roster face, the structured E-BOUNDARY-REQUIRED refusal, the enum
+  # guard envelope, the skills_get byte-pure text plus _meta.machine_gate
+  # pair (now the machine-gate/2 shape with gate_spec_sha256 and
+  # requires_route_ticket_for), the joint/empty hard-rule pins, the
+  # meta=None zero-change contract, the skill-gate loop closure, the
+  # split-audit argument pass-through agreeing with the direct CLI run,
+  # and the model_md5 follow-the-bytes check (a changed model file moves
+  # the pin - no static hardcoded md5).
+  # One stdio server session per vector group, temp fixture homes only;
+  # zero network.
+  "$PY" -B "$REPO/tests/t_mcp_heavy_gate.py"
+}
+
 # ---------- summary execution ----------
 
 echo "== rocqwash tests/ self-test suite (repo=${REPO}) =="
 # ---------- case execution: serial (default) or parallel (opt-in) ----------
-#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 107 cases are
+#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 112 cases are
 #   mutually independent (each a selftest with temp-only writes and no
 #   fixed ports), so the parallel form compresses the wall time ~Nx on an
 #   idle multi-core host while the report stays byte-identical to the

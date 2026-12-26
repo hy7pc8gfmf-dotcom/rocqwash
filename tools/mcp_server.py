@@ -153,6 +153,7 @@ Exit-codes.  0 green (selftest pass, --help, stdin end of file); 1 selftest
 
 
 import argparse
+import ast
 import atexit
 import base64
 import collections
@@ -579,14 +580,19 @@ def _face_skills_get(msg_id, arguments):
     )
 
 
-# ---- the skills_get machine-gate metadata increment (RW-UPG8 D-b).  The
+# ---- the skills_get machine-gate metadata increment (RW-UPG8 D-b; the
+# GOV-WAVE-20261225 B-4 increment carries it to machine-gate/2).  The
 # gate dict rides the JSON-RPC result _meta extension so the SKILL.md
 # verbatim contract in content[0].text stays byte-pure (D-9: stuffing the
-# gate into the text channel would pollute the contract).  The shape
-# mirrors verify/heavy_gate/cli.py skill_gate exactly: the same hard-rule
-# codes mapped by skill name (every other skill answers the empty array,
-# never invented), the same three Coq model pins, boundary_required true,
-# and gate_tool pointing at the heavy_piece_audit skill-gate action.
+# gate into the text channel would pollute the contract).  The v1 shape
+# mirrored verify/heavy_gate/cli.py skill_gate (the same hard-rule codes
+# mapped by skill name, the same three Coq model pins, boundary_required
+# true, gate_tool pointing at the heavy_piece_audit skill-gate action);
+# v2 adds the gate_spec_sha256 pin (the decision-table source pair
+# measured from disk - the pin moves with the bytes, so a stale spec
+# hash can never pass for the current gate) and requires_route_ticket_for
+# (AST-read from route_ticket.py's MANAGED_HEAVY_CLASSES single source,
+# never hand-copied).
 SKILL_MACHINE_GATE_HARD_RULES = {
     "cw-leafification": [
         "no-thin-shell",
@@ -607,14 +613,60 @@ SKILL_MACHINE_GATE_MODEL_FILES = (
     ("proof_grade", os.path.join("verified", "proof_grade", "proof_grade_model.v")),
     ("leaf_audit", os.path.join("verified", "leaf_audit", "leaf_structure.v")),
 )
+# The gate spec pair: sha256 over cli.py bytes then route_ticket.py bytes
+# concatenated in this pinned order (both under the server home).
+HEAVY_GATE_SPEC_FILES = (
+    os.path.join("verify", "heavy_gate", "cli.py"),
+    os.path.join("engine", "orchestrator", "route_ticket.py"),
+)
+ROUTE_TICKET_REL = os.path.join("engine", "orchestrator", "route_ticket.py")
+
+
+def _route_ticket_managed_classes(path):
+    """The route-ticket-managed heavy classes, AST-read from
+    route_ticket.py's MANAGED_HEAVY_CLASSES single source.  None when the
+    file is missing or the constant shape drifts - missing evidence is
+    data, never a fabricated list."""
+    try:
+        with open(path, "rb") as handle:
+            tree = ast.parse(handle.read())
+    except (OSError, SyntaxError, ValueError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if (isinstance(target, ast.Name)
+                        and target.id == "MANAGED_HEAVY_CLASSES"):
+                    try:
+                        value = ast.literal_eval(node.value)
+                    except (ValueError, SyntaxError):
+                        return None
+                    if isinstance(value, (tuple, list)):
+                        return [str(item) for item in value]
+                    return None
+    return None
+
+
+def _gate_spec_sha256(home):
+    """sha256 over the decision-table source pair (the HEAVY_GATE_SPEC_FILES
+    bytes concatenated in the pinned order); None when either file is
+    missing on disk."""
+    parts = []
+    for rel in HEAVY_GATE_SPEC_FILES:
+        path = os.path.join(home, rel)
+        if not os.path.isfile(path):
+            return None
+        with open(path, "rb") as handle:
+            parts.append(handle.read())
+    return hashlib.sha256(b"".join(parts)).hexdigest()
 
 
 def _skill_machine_gate(name, path):
-    """One machine-gate/1 dict for the skills_get result _meta: skill_md5
+    """One machine-gate/2 dict for the skills_get result _meta: skill_md5
     is the disk-measured digest of the same bytes the text face returned;
-    a model file missing on disk answers None (missing evidence is data,
-    never a fabricated pin); hard_rules are the per-name frozen codes and
-    the empty array everywhere else."""
+    a model file or the spec pair missing on disk answers None (missing
+    evidence is data, never a fabricated pin); hard_rules are the
+    per-name frozen codes and the empty array everywhere else."""
     with open(path, "rb") as handle:
         skill_md5 = hashlib.md5(handle.read()).hexdigest()
     model_md5 = {}
@@ -626,14 +678,18 @@ def _skill_machine_gate(name, path):
                 model_md5[key] = hashlib.md5(handle.read()).hexdigest()
         else:
             model_md5[key] = None
+    managed = _route_ticket_managed_classes(os.path.join(home,
+                                                         ROUTE_TICKET_REL))
     return {
-        "schema": "machine-gate/1",
+        "schema": "machine-gate/2",
         "skill": name,
         "skill_md5": skill_md5,
-        "gate_schema": "machine-gate/1",
+        "gate_schema": "machine-gate/2",
         "model_md5": model_md5,
+        "gate_spec_sha256": _gate_spec_sha256(home),
         "boundary_required": True,
         "hard_rules": list(SKILL_MACHINE_GATE_HARD_RULES.get(name, [])),
+        "requires_route_ticket_for": managed,
         "gate_tool": {"name": "heavy_piece_audit", "action": "skill-gate"},
     }
 
@@ -747,14 +803,23 @@ def _face_heavy_piece_audit(msg_id, arguments):
         "root": "--root",
         "obs_json": "--obs-json",
         "skill_name": "--skill-name",
+        "orig": "--orig",
+        "equiv_pin_path": "--equiv-pins",
     }
     for key, flag in value_flags.items():
         if key in arguments:
             argv.extend([flag, str(arguments[key])])
-    canonical = arguments.get("canonical_names")
-    if canonical:
-        argv.append("--canonical-names")
-        argv.extend(str(item) for item in canonical)
+    list_flags = {
+        "canonical_names": "--canonical-names",
+        "leaves": "--leaves",
+        "order_txt": "--order-txt",
+        "coqproject": "--coqproject",
+    }
+    for key, flag in list_flags.items():
+        items = arguments.get(key)
+        if items:
+            argv.append(flag)
+            argv.extend(str(item) for item in items)
     code, out, err = _run_heavy_piece_cli(argv, home)
     if code is None:
         return _tool_result(msg_id, err or "tool call failed", True)
@@ -6105,6 +6170,11 @@ TOOL_SPECS = [
             "obs_json",
             "canonical_names",
             "skill_name",
+            "orig",
+            "leaves",
+            "order_txt",
+            "coqproject",
+            "equiv_pin_path",
         ),
         "handler": _face_heavy_piece_audit,
         "schema": _object_schema(
@@ -6116,6 +6186,11 @@ TOOL_SPECS = [
                 "obs_json": {"type": "string", "description": "observation JSON file path; CLI flag --obs-json"},
                 "canonical_names": {"type": "array", "items": {"type": "string"}, "description": "canonical name list for the split pre-audit; CLI flag --canonical-names"},
                 "skill_name": {"type": "string", "description": "skill directory name for the skill-gate action; CLI flag --skill-name"},
+                "orig": {"type": "string", "description": "original pre-split .v file for the split-audit action; CLI flag --orig"},
+                "leaves": {"type": "array", "items": {"type": "string"}, "description": "post-split leaf .v file paths for the split-audit action; CLI flag --leaves"},
+                "order_txt": {"type": "array", "items": {"type": "string"}, "description": "order.txt registry file paths for the split-audit retirement double-book; CLI flag --order-txt"},
+                "coqproject": {"type": "array", "items": {"type": "string"}, "description": "_CoqProject registry file paths for the split-audit retirement double-book; CLI flag --coqproject"},
+                "equiv_pin_path": {"type": "string", "description": "slim-equiv pin JSON file path for the split-audit action; CLI flag --equiv-pins"},
             },
             required=("action",),
         ),
@@ -6126,12 +6201,14 @@ TOOL_SPECS = [
             "actions: route (the B0..B7 decision preview from observation "
             "facts), proof-grade (the proof_grade_audit face over the "
             "corrected grade table), toy-scan (the toy_proof_scan "
-            "classification), split-audit (the 4.1-4.6 leaf canon), "
-            "skill-gate (the machine-gate/1 payload).  The boundary "
-            "argument is required for every action except skill-gate and "
-            "is never defaulted: a missing or non-enum boundary answers "
-            "the structured isError usage JSON E-BOUNDARY-REQUIRED at this "
-            "MCP boundary.  Zero network; local compile probes only; the "
+            "classification), split-audit (the 4.1-4.6 leaf canon; the "
+            "GOV-WAVE-20261225 B-4 increment wires the full split-spec "
+            "argument set orig/leaves/order_txt/coqproject/equiv_pin_path), "
+            "skill-gate (the cli.py payload).  The boundary argument is "
+            "required for every action except skill-gate and is never "
+            "defaulted: a missing or non-enum boundary answers the "
+            "structured isError usage JSON E-BOUNDARY-REQUIRED at this MCP "
+            "boundary.  Zero network; local compile probes only; the "
             "output passes the serve-time credential scan; the result text "
             "keeps the pinned 'exit code: N' first line."
         ),
@@ -8380,14 +8457,16 @@ def _selftest():
         shutil.rmtree(v12_tmp, ignore_errors=True)
         shutil.rmtree(v12_empty, ignore_errors=True)
 
-    # V13 the skills_get _meta machine-gate contract (RW-UPG8 D-b/H-D2):
+    # V13 the skills_get _meta machine-gate contract (RW-UPG8 D-b/H-D2;
+    # carried to machine-gate/2 by the GOV-WAVE-20261225 B-4 increment):
     # the meta=None default keeps the payload key set exactly the legacy
     # one (every other MCP face answers byte-identical), a meta payload
     # adds exactly the _meta key, and over a private fixture home the
     # skills_get text stays byte-equal to the disk SKILL.md while
     # _meta.machine_gate.skill_md5 equals the disk md5 and the gate shape
-    # mirrors the cli.py skill_gate dict (absent model files answer None,
-    # never a fabricated pin).
+    # extends the cli.py skill_gate dict with the v2 pins (absent model
+    # files, spec pair, and route-ticket source answer None - never a
+    # fabricated pin, never a hand-copied class list).
     check(
         "V13 _tool_result meta default key set",
         set(_tool_result(1, "x", False)["result"].keys())
@@ -8423,9 +8502,9 @@ def _selftest():
             "_meta.machine_gate.skill_md5 must equal the disk md5",
         )
         check(
-            "V13 machine-gate shape mirrors cli.py skill_gate",
-            v13_gate.get("gate_schema") == "machine-gate/1"
-            and v13_gate.get("schema") == "machine-gate/1"
+            "V13 machine-gate/2 shape extends cli.py skill_gate",
+            v13_gate.get("gate_schema") == "machine-gate/2"
+            and v13_gate.get("schema") == "machine-gate/2"
             and v13_gate.get("skill") == "cw-leafification"
             and v13_gate.get("hard_rules")
             == SKILL_MACHINE_GATE_HARD_RULES["cw-leafification"]
@@ -8437,10 +8516,13 @@ def _selftest():
             and all(
                 value is None
                 for value in v13_gate.get("model_md5", {}).values()
-            ),
+            )
+            and v13_gate.get("gate_spec_sha256") is None
+            and v13_gate.get("requires_route_ticket_for") is None,
             "the gate dict must carry the pinned hard rules, "
             "boundary_required true, the heavy_piece_audit skill-gate "
-            "gate_tool, and None model pins in the fixture home",
+            "gate_tool, and None model/spec/ticket pins in the fixture "
+            "home (missing evidence is data)",
         )
     finally:
         if saved_home_v13 is None:

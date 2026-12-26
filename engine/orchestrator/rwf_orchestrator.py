@@ -227,12 +227,21 @@ PA_MARKER = "Closed under the global context"
 
 # mount A (INPUT 3.3 items 2-3; design/upgrade-ledger8.json H-A2/A3):
 # the managed heavy plan classes demand a verified route ticket before
-# the loop spawns their command; a legacy gate that names a leafify or
-# split executor without the class key is conservatively classified
-# leafify-split (anti-bypass: a false positive only demands a ticket,
-# a false negative would walk around the gate).
+# the loop spawns their command.  A legacy gate whose cmd / name /
+# gate_atom names a managed executor without the class key is
+# conservatively classified into that executor's family (anti-bypass:
+# a false positive only demands a ticket, a false negative would walk
+# around the gate).  Families are scanned in tuple order and the first
+# token hit anywhere wins.
 MANAGED_HEAVY_CLASSES = route_ticket.MANAGED_HEAVY_CLASSES
-LEAFIFY_EXECUTOR_TOKENS = ("leafify", "split-audit")
+EXECUTOR_CLASS_FAMILIES = (
+    ("leafify-split",
+     ("leafify", "split-audit", "cw-leafification")),
+    ("extract-filter-a",
+     ("extract-filter-a", "extract_filter_a", "extract-filter")),
+    ("algorithm-switch",
+     ("algorithm-switch", "algo_switch", "series-rec", "let-share")),
+)
 
 JOURNAL_DIR = os.path.join(ORCHESTRATOR_DIR, "journal")
 SPOOL_ROOT = os.path.join(ORCHESTRATOR_DIR, "spool")
@@ -833,20 +842,70 @@ def classify_target(gate):
     return False
 
 
+def scan_executor_class(gate):
+    """The conservative executor-family scan (mount A, INPUT 3.3 item
+    3): case-folded substring match of the family token tables over
+    every cmd argv element plus the gate name and gate_atom.  Returns
+    the managed class of the first family whose token hits anywhere
+    (EXECUTOR_CLASS_FAMILIES tuple order is the verdict order), or None
+    when no managed executor is named."""
+    texts = [str(element).casefold() for element in gate.get("cmd", [])]
+    for key in ("name", "gate_atom"):
+        value = gate.get(key)
+        if value:
+            texts.append(str(value).casefold())
+    for cls, tokens in EXECUTOR_CLASS_FAMILIES:
+        for token in tokens:
+            folded = token.casefold()
+            for text in texts:
+                if folded in text:
+                    return cls
+    return None
+
+
+def heavy_class_mislabel(gate):
+    """The plan-declaration contradiction check (mount A anti-bypass,
+    work-order D-7): when the executor scan finds a managed class and
+    the plan wrote an explicit heavy_class label that disagrees with
+    it, the declaration itself is contradictory -- refusing the gate
+    outright is more auditable than silently correcting the label.
+    Returns (code, human) for the pre-gate (E-CLASS-MISLABEL, zero
+    spawns), or None when the label is absent/blank or agrees with the
+    scan.  A scan-detected managed class is never suppressed by any
+    label value: the former behavior (an explicit heavy_class key
+    unconditionally winning over the cmd scan) let a scheduler switch
+    the anti-bypass scan off by writing heavy_class='normal-compile'
+    over a leafify cmd."""
+    cmd_cls = scan_executor_class(gate)
+    if cmd_cls is None:
+        return None
+    tag = gate.get("heavy_class")
+    if tag is None or not str(tag).strip():
+        return None
+    if str(tag) == cmd_cls:
+        return None
+    return ("E-CLASS-MISLABEL",
+            "plan labels heavy_class=%s but the gate names a %s "
+            "executor; the contradictory declaration refuses the gate "
+            "(no silent relabel, zero spawns)" % (tag, cmd_cls))
+
+
 def conservative_heavy_class(gate):
     """The plan gate's heavy class (mount A, INPUT 3.3 item 2): the
-    explicit heavy_class key wins; a legacy gate whose cmd names a
-    leafify or split executor in any argv element is conservatively
-    classified leafify-split (anti-bypass); every other legacy gate is
-    unmanaged."""
+    executor scan is authoritative -- a scan-detected managed class is
+    never suppressed by the explicit heavy_class label (the D-7 bypass
+    hole).  A scanned-label conflict is refused by heavy_class_mislabel
+    in the pre-gate; this classifier still answers the conservative
+    managed class for it.  A gate whose cmd/name/gate_atom names no
+    managed executor keeps the explicit label (the legitimate
+    wrapper-script declaration); with neither, the gate is unmanaged
+    normal-compile."""
+    cmd_cls = scan_executor_class(gate)
+    if cmd_cls is not None:
+        return cmd_cls
     heavy_class = gate.get("heavy_class")
     if heavy_class:
         return str(heavy_class)
-    for element in gate.get("cmd", []):
-        folded = str(element).casefold()
-        for token in LEAFIFY_EXECUTOR_TOKENS:
-            if token in folded:
-                return "leafify-split"
     return "normal-compile"
 
 
@@ -954,8 +1013,11 @@ def run_loop(plan, spool_dir, journal, dry_run=False, max_rounds=ROUND_CAP):
     ticket pre-gate (mount A) carries "route_refused" and the loop
     returns before round 1 with zero spawns; the typed
     E-ROUTE-TICKET-ABSENT / E-ROUTE-TICKET-STALE / E-ROUTE-PRECONDITION
-    reds stay on the board.  Green-path target dicts keep the legacy
-    key set exactly."""
+    reds stay on the board, and so does E-CLASS-MISLABEL: an explicit
+    heavy_class label that contradicts the executor scan refuses the
+    gate outright (work-order D-7; the contradictory declaration is
+    refused, never silently relabeled).  Green-path target dicts keep
+    the legacy key set exactly."""
     reds = []
     targets = []
     for p_index, phase in enumerate(plan["phases"]):
@@ -963,8 +1025,20 @@ def run_loop(plan, spool_dir, journal, dry_run=False, max_rounds=ROUND_CAP):
             # mount-A pre-gate (INPUT 3.3 item 3; first line of the
             # gate loop body): a managed heavy_class gate without a
             # verified route ticket is refused here, typed and loud,
-            # and never reaches the spawn below.
+            # and never reaches the spawn below.  The mislabel check
+            # runs first: a label contradicting the executor scan is a
+            # plan-declaration fault, independent of any ticket.
             step_id = "%d.gate.%s" % (p_index, _safe_name(gate["name"]))
+            mislabel = heavy_class_mislabel(gate)
+            if mislabel is not None:
+                reds.append(Red(mislabel[0], step_id, mislabel[1]))
+                targets.append({"phase": phase["name"], "gate": gate,
+                                "step_id": step_id, "compile": False,
+                                "gate_atom": None, "green": False,
+                                "rounds_run": 0, "history": [],
+                                "wall_suspect": False,
+                                "route_refused": mislabel[0]})
+                continue
             refusal = route_ticket_refusal(
                 gate, conservative_heavy_class(gate))
             if refusal is not None:

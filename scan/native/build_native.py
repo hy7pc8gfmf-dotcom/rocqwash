@@ -7,9 +7,11 @@ the first available compiler:
 
   Windows : $ROCWASH_CWSCAN_CC | x86_64-w64-mingw32-gcc (native, preferred
             - the ctypes consumer is Windows Python, so a cygwin-flavored
-            libgcc/cygwin1.dll dependency is unwanted) | gcc | clang | cl
+            libgcc/cygwin1.dll dependency is unwanted) | gcc | clang
   Linux   : $ROCWASH_CWSCAN_CC | cc | gcc | clang
   macOS   : $ROCWASH_CWSCAN_CC | cc | clang
+  (the MSVC `cl` candidate is removed: its flag shape and export surface
+  were never exercised end to end, so it advertised an undelivered build.)
 
 Freshness.  The lib is rebuilt when absent, when its mtime predates the
 source's, or with --force.  --check additionally probes the ABI pin
@@ -22,13 +24,12 @@ Usage:
   python -B scan/native/build_native.py --force    # rebuild unconditionally
   python -B scan/native/build_native.py --selftest # frozen vector group
 
-Exit-codes.  0 built/fresh; 4 fresh-check says stale (mtime or ABI);
-5 compiler not found (candidates probed are listed - fail loud, no
-silent degradation); 6 compile failed (compiler stderr tail printed);
-2 usage; selftest 0/1.
+Exit-codes.  0 built/fresh; 4 stale (mtime or ABI); 5 no compiler
+(fail loud, no silent degradation); 6 compile failed; 2 usage; selftest 0/1.
 
-Writes only under scan/native/_build/ (never in the source tree).
-"""
+Writes only the resolved lib output (scan/native/_build/ by default);
+a --out / $ROCWASH_CWSCAN_OUT override (suite tier) redirects that one
+file elsewhere, never into the source tree."""
 import argparse
 import ctypes
 import os
@@ -49,7 +50,7 @@ OUT_OVERRIDE = None  # set from --out (main); env ROCWASH_CWSCAN_OUT also read
 LIB_NAME = {"Windows": "libcwscan.dll", "Darwin": "libcwscan.dylib"}
 LIB_NAME_DEFAULT = "libcwscan.so"
 
-WIN_CANDIDATES = ("x86_64-w64-mingw32-gcc", "gcc", "clang", "cl")
+WIN_CANDIDATES = ("x86_64-w64-mingw32-gcc", "gcc", "clang")
 POSIX_CANDIDATES = ("cc", "gcc", "clang")
 
 SELFTEST_VECTORS = (

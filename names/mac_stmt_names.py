@@ -35,6 +35,15 @@ import os
 import re
 import sys
 
+try:
+    import native_bridge
+except ImportError:
+    # 脚本直调（python3 names/mac_stmt_names.py）时 sys.path[0]=names/，
+    # 追加同层 scan/ 目录再导入（单实例：经 sys.modules 复用）
+    sys.path.insert(0, os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), os.pardir, "scan"))
+    import native_bridge
+
 TARGET_KINDS = {"Definition", "Lemma", "Theorem", "Corollary", "Fixpoint",
                 "CoFixpoint", "Proposition", "Instance", "Example",
                 "Frobnicate"}  # F2 20261116: Frobnicate statement name recognized (ticket batch-3 F2, three-anchor sync)
@@ -57,7 +66,10 @@ IDENT_RE = re.compile(r"[^\W\d][\w']*", re.UNICODE)
 
 
 # ---------------------------------------------------------------- state machine
-def strip_comments_strings(src):
+def _strip_comments_strings_py(src):
+    """注释（嵌套）/字符串掩码为空格·保行号保长度；EOF 未闭合 fail-loud（E364 T8）。
+    纯 Python 参考体——S-1 桥（scan/native_bridge.py）的 reference 面绑定此名，
+    公开名已改为四模式分派入口，绑公开名会递归。"""
     """注释（嵌套）/字符串掩码为空格·保行号保长度；EOF 未闭合 fail-loud（E364 T8）。"""
     out = list(src)
     i, n = 0, len(src)
@@ -112,6 +124,15 @@ def strip_comments_strings(src):
     if state != NORMAL:
         raise SystemExit("FAIL-LOUD: unterminated comment/string at EOF (state=%d)" % state)
     return ''.join(out)
+
+
+def strip_comments_strings(src):
+    """S-1 内核接入面（scan/native_bridge.py 四模式分派·定稿 §5.1 第 3 条）：
+    默认 ROCWASH_NATIVE_SCAN=off 走上方纯 Python 参考体，逐字节保持原语义；
+    auto/shadow/required 仅在显式指派（env 或调用方传参）时启用——本波合入
+    默认行为零变化。msn 口径的 EOF 未闭合语义拒绝（state≠0）不受 auto 回退
+    吞并（native 侧 err≠0 在回退护栏外抛出，消息与本参考体逐字节同形）。"""
+    return native_bridge.strip(src, "msn")
 
 
 def line_of(text, pos):

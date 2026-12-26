@@ -39,9 +39,27 @@ What it only warns about (registered, never a hard refusal)
                             a warning, never a hard refusal)
     W-SKILLS-DIR-UNSET      no skills dir was resolvable, so a declared
                             skill_md5 could not be checked against the
-                            disk (the limitation is named, never silent)
+                            disk (the limitation is named, never silent;
+                            unreachable since the skills-dir resolution
+                            chain below unless the caller passes an
+                            explicit skills_dir that is not a directory)
     W-CARD-UNDECLARED       the reply reads a card outside the caller's
                             expected_cards list (advisory)
+
+Skills-dir resolution chain (the RW-GOVGATES-20261225 wave: the
+skill_md5 reconciliation is default-enforced, no longer dependent on the
+caller passing a directory)
+--------------------------------------------------------------------
+    resolve_skills_dir(explicit) tries, in order:
+      1. the explicit argument (CLI --skills-dir or the caller's pin),
+      2. the ROCWASH_SKILLS_DIR environment variable,
+      3. the running repository's own skills/ tree, derived from this
+         module's location (engine/plugins -> engine -> repo root) -
+         a repo-relative derivation, never a machine-pinned absolute
+         path (the path-law v0.6(3) precedent).
+    The first entry that is an existing directory wins; when none
+    resolves the result is None and the skipped disk checks land the
+    named warning (never a guessed pass).
 
 Declaration grammar (the machine-readable shape the template stamps)
 --------------------------------------------------------------------
@@ -219,6 +237,32 @@ def parse_declaration(reply_text):
 def _md5_of_file(path):
     with open(path, "rb") as handle:
         return hashlib.md5(handle.read()).hexdigest()
+
+
+SKILLS_DIR_ENV = "ROCWASH_SKILLS_DIR"
+
+
+def resolve_skills_dir(explicit=None):
+    """The skills-dir resolution chain: explicit pin, then the
+    ROCWASH_SKILLS_DIR environment variable, then the running
+    repository's own skills/ tree derived from this module's location
+    (a repo-relative derivation, never a machine-pinned absolute path).
+    Returns the first entry that is an existing directory, else None
+    (the caller then sees the named W-SKILLS-DIR-UNSET limitation, never
+    a guessed pass)."""
+    candidates = []
+    if isinstance(explicit, str) and explicit != "":
+        candidates.append(explicit)
+    env_dir = os.environ.get(SKILLS_DIR_ENV)
+    if isinstance(env_dir, str) and env_dir != "":
+        candidates.append(env_dir)
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    candidates.append(os.path.join(repo_root, "skills"))
+    for candidate in candidates:
+        if os.path.isdir(candidate):
+            return candidate
+    return None
 
 
 def validate_declaration(parsed, expected_skills=None, skills_dir=None,
@@ -543,6 +587,62 @@ def selftest():
                                "refused " + E_CARD_MISSING + " + "
                                + W_CARD_UNDECLARED,
                                [_codes(doc), _codes(doc, "warnings")]))
+
+        # V9 the resolution chain (the RW-GOVGATES-20261225 default-on
+        # md5 reconciliation): an env-pinned dir wins over the repo
+        # derivation; a bogus explicit pin falls through to the env
+        # dir; a declared md5 mismatch is a hard refusal through the
+        # resolved dir even when the caller passed no directory.
+        old_env = os.environ.pop(SKILLS_DIR_ENV, None)
+        try:
+            os.environ[SKILLS_DIR_ENV] = skills_dir
+            got = resolve_skills_dir(None)
+            got_bogus = resolve_skills_dir(os.path.join(base, "no-such"))
+            reply = _legal_reply(("0" * 32), md5_two)
+            doc = enforce_reply(reply, expected_skills=None,
+                                skills_dir=resolve_skills_dir(None),
+                                expected_cards=None)
+        finally:
+            if old_env is not None:
+                os.environ[SKILLS_DIR_ENV] = old_env
+            else:
+                os.environ.pop(SKILLS_DIR_ENV, None)
+        ok = (got == skills_dir
+              and got_bogus == skills_dir
+              and doc["verdict"] == "refused"
+              and _codes(doc) == [E_SKILL_MD5_MISMATCH]
+              and not doc["warnings"])
+        results.append(_report("V9", "skills-dir chain resolves (env "
+                               "over repo derivation) and the md5 "
+                               "reconciliation stays hard through it", ok,
+                               "env dir picked; bogus pin falls through; "
+                               "refused " + E_SKILL_MD5_MISMATCH
+                               + " with zero warnings",
+                               [str(got), str(got_bogus), _codes(doc),
+                                _codes(doc, "warnings")]))
+
+        # V10 the repo derivation tail of the chain: with no explicit
+        # pin and no env var the running repository's own skills/ tree
+        # resolves (this module lives in engine/plugins -> repo/skills).
+        old_env = os.environ.pop(SKILLS_DIR_ENV, None)
+        try:
+            got_repo = resolve_skills_dir(None)
+        finally:
+            if old_env is not None:
+                os.environ[SKILLS_DIR_ENV] = old_env
+            else:
+                os.environ.pop(SKILLS_DIR_ENV, None)
+        ok = (got_repo is not None
+              and os.path.isdir(got_repo)
+              and os.path.basename(got_repo) == "skills"
+              and os.path.isfile(os.path.join(got_repo, "cw-ci-sop",
+                                              "SKILL.md")))
+        results.append(_report("V10", "repo-derived skills dir is the "
+                               "chain's tail (repo-relative, never a "
+                               "machine-pinned path)", ok,
+                               "an existing directory under the running "
+                               "repository",
+                               [str(got_repo)]))
     finally:
         import shutil
         shutil.rmtree(base, ignore_errors=True)
@@ -583,6 +683,10 @@ def main(argv=None):
         sys.stderr.write("FAULT zeroth-decl-check: --reply-file is "
                          "required (or use --selftest)\n")
         return 2
+    # the md5 reconciliation is default-on: an unset --skills-dir falls
+    # through the resolution chain (env, then the repository's own
+    # skills/ tree) instead of degrading to the unchecked warning path
+    args.skills_dir = resolve_skills_dir(args.skills_dir)
     try:
         with open(args.reply_file, "r", encoding="utf-8",
                   errors="replace") as handle:

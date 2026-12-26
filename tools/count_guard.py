@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""count_guard.py - the six-face roster count reconciler (check-only).
+"""count_guard.py - the seven-face roster count reconciler (check-only).
 
 Purpose.  One read-only check that re-derives every standing tool-count
   face from its sources and fails loudly on cross-face inequality - the
   standing machine gate for external evaluation #2 finding P0-1: the
   suite roster and the README-cw title were guarded, while the README.md
   selftest-universe line, the CAPABILITY-INDEX tree row, the MCP roster
-  pair, and the disk itself had no gate and drifted silently.  The six
-  groups R1-R6 are specified at the CHECKS table; R6's unequal census is
-  the declared-lag verdict (rc-neutral, anchor-pinned, no token-swap).
+  pair, and the disk itself had no gate and drifted silently.  The seven
+  groups R1-R7 are specified at the CHECKS table; R6's unequal census is
+  the declared-lag verdict (rc-neutral, anchor-pinned, no token-swap);
+  R7 (the GOV-WAVE-20261225 B-4 increment) re-derives the tests/run_tests.sh
+  static CASES count and pins the two tests/README.md suite faces (the
+  title's "N statically rostered cases" and the "Coverage (N cases)"
+  header) to it - the 108-vs-107 documentation lag that shipped once must
+  stay machine-caught.
 
 Interface.  python3 -I tools/count_guard.py [--repo DIR] [--json OUT]
   [--selftest]: per-check lines, the red list (both faces named with
@@ -18,16 +23,18 @@ Interface.  python3 -I tools/count_guard.py [--repo DIR] [--json OUT]
   the caller-owned path; nothing else is ever written.  --selftest:
   V1 clean fixture rc 0; V2 drift injection rc 1; V3 missing-face rc 2
   (a blind guard alarms, never skips); V4 declared-lag rc 0; V5 roster
-  break rc 1; V6 wall-clock budget.  Zero network, zero subprocesses.
+  break rc 1; V6 wall-clock budget; V8 suite-count drift rc 1 (the R7
+  increment).  Zero network, zero subprocesses.
 
 Dependencies.  Python 3 stdlib only; routes and registry come from
   doc_lint.parse_cw_sh and repair_scope.doc_count_derive (robust
   candidate search); an unresolvable source is a missing-face.
 
-Evidence.  --selftest V1..V7 (V7 pins the docs/mcp.md tokens); dogfood -
-  red on the merge commit iff the merge's own count-face sync was forgotten.
+Evidence.  --selftest V1..V8 (V7 pins the docs/mcp.md tokens, V8 pins
+  the R7 suite-count faces); dogfood - red on the merge commit iff the
+  merge's own count-face sync was forgotten.
 
-Exit-codes.  0 all six green (declared-lag rc-neutral); 1 drift; 2
+Exit-codes.  0 all seven green (declared-lag rc-neutral); 1 drift; 2
   missing-face (outranks drift when both fire).
 """
 
@@ -72,6 +79,18 @@ CW_TARGETS_RX = re.compile(r"(\d+) routes onto (\d+) target scripts")
 # sweep can no longer silently lag a roster advance)
 MCPMD_TITLE_RX = re.compile(r"the (\d+)-capability schema table")
 MCPMD_SEC_RX = re.compile(r"apply to all (\d+) capabilities equally")
+# tests/README.md suite-count faces (the R7 increment): the title's
+# "N statically rostered cases" and the "Coverage (N cases)" header; the
+# header is exactly the face that lagged the roster at 107-vs-108 once
+SUITE_TITLE_RX = re.compile(r"(\d+) statically rostered cases")
+SUITE_COVERAGE_RX = re.compile(r"Coverage \((\d+) cases\)")
+SUITE_CASES_RX = re.compile(r'(?ms)^CASES="(.*?)"')
+# literal forward-slash relative paths: the R7 red lines and the V8
+# assertion string-match these labels, so they must read tests/... on
+# every platform (os.path.join would hand Windows a backslash label; the
+# same precedent as MCPMD_REL below)
+SUITE_RUN_REL = "tests/run_tests.sh"
+SUITE_README_REL = "tests/README.md"
 
 CAP_INDEX_REL = os.path.join("docs", "CAPABILITY-INDEX.md")
 CENSUS_REL = os.path.join("docs", "census-tools.json")
@@ -377,6 +396,38 @@ def _check_r6(ctx):
     return _row("R6", "census-lag", "ok", line, lag=lag)
 
 
+def _check_r7(ctx):
+    repo = ctx["repo"]
+    run_text = _read_text(repo, SUITE_RUN_REL)
+    m = SUITE_CASES_RX.search(run_text)
+    if m is None:
+        raise MissingFace('missing face token (the CASES=" block) in %s'
+                          % SUITE_RUN_REL)
+    cases_line = run_text.count("\n", 0, m.start()) + 1
+    # backslash continuations inside the bash quoted string are restored
+    # to whitespace before tokenizing (the same reading discipline as the
+    # doc_lint count check; a literal backslash is never a case name)
+    cases_n = len(m.group(1).replace("\\\n", " ").split())
+    readme_lines = _read_lines(repo, SUITE_README_REL)
+    faces = []
+    for rx, what in ((SUITE_TITLE_RX, "the title `N statically rostered "
+                      "cases` token"),
+                     (SUITE_COVERAGE_RX, "the `Coverage (N cases)` header")):
+        no, fm = _find(readme_lines, rx, SUITE_README_REL, what)
+        faces.append((what, "%s:%d" % (SUITE_README_REL, no), int(fm.group(1))))
+    red = []
+    for what, face, v in faces:
+        if v != cases_n:
+            red.append("RED suite-count: %s %s=%d vs CASES=%d (%s:%d)"
+                       % (face, what, v, cases_n, SUITE_RUN_REL, cases_line))
+    line = ("R7 suite-count: %s:%d CASES=%d == %s title=%d == coverage=%d"
+            " -> %s"
+            % (SUITE_RUN_REL, cases_line, cases_n, SUITE_README_REL,
+               faces[0][2], faces[1][2],
+               "RED x%d" % len(red) if red else "ok"))
+    return _row("R7", "suite-count", "red" if red else "ok", line, red)
+
+
 CHECKS = (
     ("R1", "tools-count", _check_r1),
     ("R2", "tree-face", _check_r2),
@@ -384,6 +435,7 @@ CHECKS = (
     ("R4", "route-face", _check_r4),
     ("R5", "targets-face", _check_r5),
     ("R6", "census-lag", _check_r6),
+    ("R7", "suite-count", _check_r7),
 )
 
 
@@ -516,6 +568,13 @@ def _fixture(root, nu=3, nh=2, roster=1, const=None, cen=None, routes=2,
        % (const, specs))
     _w(root, "tests/t_mcp_face.py",
        "EXPECTED_TOOLS = [\n%s]\n" % expects)
+    cases_n = len("case_a case_b".split())
+    _w(root, "tests/README.md",
+       "# fixture tests readme\n\n"
+       "> The repository's self-test suite: %d statically rostered cases"
+       " (the CASES roster in tests/run_tests.sh).\n\n"
+       "## Coverage (%d cases): the live count is the CASES roster in"
+       " tests/run_tests.sh\n" % (cases_n, cases_n))
     _w(root, "docs/census-tools.json",
        json.dumps({"meta": {"py_files_censused": cen}}, sort_keys=True)
        + "\n")
@@ -625,6 +684,26 @@ def selftest():
                     for r in rep["red"])
         ok = rc == 1 and named and len(rep["red"]) == 2
         results.append((ok, "V7 mcp.md token drift", rc, rep))
+
+        # V8 suite-count drift: the tests/README.md Coverage header lags
+        # the CASES roster by one (the shipped 107-vs-108 face) while
+        # every other face agrees - exactly one R7 red line names the
+        # stale header with both values.
+        fx = os.path.join(base, "v8")
+        os.makedirs(fx)
+        _fixture(fx)
+        _w(fx, "tests/README.md",
+           "# fixture tests readme\n\n"
+           "> The repository's self-test suite: 2 statically rostered cases"
+           " (the CASES roster in tests/run_tests.sh).\n\n"
+           "## Coverage (3 cases): the live count is the CASES roster in"
+           " tests/run_tests.sh\n")
+        rep, rc = _vector(fx)
+        named = any(r.startswith("RED suite-count:")
+                    and "tests/README.md:" in r and "=3" in r and "CASES=2" in r
+                    for r in rep["red"])
+        ok = rc == 1 and named and len(rep["red"]) == 1
+        results.append((ok, "V8 suite-count drift", rc, rep))
     finally:
         shutil.rmtree(base, ignore_errors=True)
     elapsed = time.time() - t0
@@ -645,7 +724,7 @@ def selftest():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="six-face roster count reconciler (check-only)")
+        description="seven-face roster count reconciler (check-only)")
     ap.add_argument("--repo", default=".",
                     help="repository root to check (default: cwd)")
     ap.add_argument("--json", dest="json_out", default=None,

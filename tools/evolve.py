@@ -31,6 +31,15 @@ Exit-codes.  0 = harvest/derive/draft completed (adverse signals are data);
 """
 # Extended contract (help face; kept below the five-field block so the
 #   header stays within the 30-line budget of the annotation standard):
+# selftest-covered-by: t_evolve
+#   The meta enumerator (tests/test_tool_selftests.py) re-runs this
+#   engine's --selftest beside the dedicated rostered case t_evolve
+#   (tests/test_evolve.py drives the same face and reds on its failure),
+#   and the duplicated heavy leg was the 20261225 suite-duration red
+#   family's binding face.  The marker registers the coverage instead of
+#   a second full run: the enumerator validates that t_evolve is on the
+#   CASES roster and really drives this tool's --selftest, and answers a
+#   loud red when the marker names a case that does not.
 # --draft-out PATH      the task-brief draft (markdown). Required for a
 #                       normal run: no draft means the spawn-gate deliverable
 #                       is missing. The parent directory must exist (fail
@@ -645,6 +654,14 @@ def harvest_norm(repo_root, jargon_map, baseline_path, tmpdir):
     """
     if not os.path.isdir(repo_root):
         fail("repo root missing: %s" % repo_root, 9)
+    # Preflight before any child work: the baseline ledger must exist and
+    # carry the schema before the scan subprocess is spawned.  A missing
+    # or malformed baseline answers rc 9 with zero scan children (the
+    # 20261225 CI face paid a full-tree scan plus a selftest cap overrun
+    # for a baseline path that never existed - the check used to run
+    # after run_child below).
+    baseline = load_json(baseline_path, "norm-lint baseline")
+    require_schema(baseline, NORM_SCHEMA, "norm-lint baseline")
     out_json = os.path.join(tmpdir, "norm_current.json")
     cmd = [sys.executable, "-B", NORM_TOOL, "--tree", repo_root,
            "--jargon-map", jargon_map, "--json", out_json]
@@ -653,8 +670,6 @@ def harvest_norm(repo_root, jargon_map, baseline_path, tmpdir):
         fail("norm-lint scan failed rc=%d: %s" % (rc, clip(err or _out)), 9)
     current = load_json(out_json, "norm-lint scan report")
     require_schema(current, NORM_SCHEMA, "norm-lint scan report")
-    baseline = load_json(baseline_path, "norm-lint baseline")
-    require_schema(baseline, NORM_SCHEMA, "norm-lint baseline")
     frozen = frozen_surfaces()
     cur_raw = norm_counts(current)
     base_raw = norm_counts(baseline)
@@ -1660,6 +1675,14 @@ def main():
         ensure_parent(args.draft_out, "--draft-out")
         if args.json:
             ensure_parent(args.json, "--json")
+        # Baseline existence preflight ahead of run_pipeline: a non-empty
+        # --baseline naming an absent file answers rc 9 here, before the
+        # pipeline's clean-HEAD archive extraction (git archive) or any
+        # scan child is spawned (the missing_baseline_rc9_and_zero_scan
+        # preflight law; the 20261225 CI red paid a full-tree scan and a
+        # selftest cap overrun for an absent baseline).
+        if args.baseline and not os.path.isfile(args.baseline):
+            fail("baseline ledger missing: %s" % args.baseline, 9)
         report = run_pipeline(args)
     except EvolveError as e:
         print("FAIL-LOUD: %s" % e, file=sys.stderr)

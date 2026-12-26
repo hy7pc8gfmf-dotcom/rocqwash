@@ -156,6 +156,7 @@ GENESIS_PREV_DIGEST = "genesis"
 
 ROSTER_RX = re.compile(r"roster (\d+) specs")
 META_SUMMARY_RX = re.compile(r"\[SUMMARY\] pass=(\d+) skip=(\d+) exempt=(\d+)"
+                             r"(?: covered=(\d+))?"
                              r" fail=(\d+) total=(\d+)")
 REPAIR_RX = re.compile(r"repair_action_rate=([0-9.]+)")
 CALIBRATION_RX = re.compile(r"calibration: ledger_present=(\w+) entries=(\d+)"
@@ -1122,10 +1123,18 @@ def selftest():
           parse_roster("MCP-SERVER-SELFTEST PASS (roster 56 specs, name map "
                        "complete, schema validation green)") == 56)
 
-    # v5  the meta SUMMARY parser (the pass field is the reading)
+    # v5  the meta SUMMARY parser (the pass field is the reading); the bare
+    # shape and the covered-by extension shape (the enumerator appends
+    # ` covered=%d` between exempt and fail since the covered-by mechanism)
+    # must both parse, so the gate cannot stay green on the canned line
+    # while reding on the live emitter
     check("v5", "meta summary parse",
           parse_meta_pass("[SUMMARY] pass=70 skip=2 exempt=0 fail=0 total=72 "
                           "universe=tools/*.py") == 70)
+    check("v5", "meta summary parse with the covered field",
+          parse_meta_pass("[SUMMARY] pass=99 skip=3 exempt=0 covered=1 "
+                          "fail=0 total=103 "
+                          "universe=tools/*.py") == 99)
 
     # v6  the repair-rate parser
     check("v6", "repair parse",

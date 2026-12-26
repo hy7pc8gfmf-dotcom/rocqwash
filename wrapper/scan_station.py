@@ -43,8 +43,8 @@ CANONICAL_REL = "scan/mac_stmt_scan.py"
 # the identification card through PINNED_NOTE).  If the canonical copy is ever revised under the
 # freeze authority, the pin must be re-measured against the live copy; this wrapper never edits
 # the canonical copy, nor any in-service file beyond the pin itself.
-PINNED_MD5 = "56ff0fb371f9684cc865023f6f5d0f4a"
-PINNED_NOTE = "20261031 rqadapt 适配时嵌记"
+PINNED_MD5 = "7b013019d39fed6affb572de8998e32a"
+PINNED_NOTE = "20261226 rt-GOV-1 重钉重测（prior 56ff0fb371f9684cc865023f6f5d0f4a=世代七冻结·初嵌 20261031 rqadapt 适配时嵌记）"
 
 
 def _clean_mode():
