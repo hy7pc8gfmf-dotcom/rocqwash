@@ -57,6 +57,15 @@ def run(cmd, cwd=None, timeout=1200):
                     env[k] = v
     except OSError:
         pass
+    # CI-ISO-2 (20261226, self-hosted red at main 434d06e): the frozen
+    # host-env snapshot was captured in an ELEVATED desk session and
+    # carries __COMPAT_LAYER=RunAsAdmin - injected verbatim it forces
+    # elevation for every spawned child, and the non-elevated runner
+    # service account answers [WinError 740] on each spawn (coqc /
+    # gen_pa_check / diff_bridge all failed that way).  Elevation-
+    # forcing compat vars must never ride a constructed env.
+    for k in ("__COMPAT_LAYER",):
+        env.pop(k, None)
     try:
         r = subprocess.run(cmd, cwd=cwd, env=env, timeout=timeout,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

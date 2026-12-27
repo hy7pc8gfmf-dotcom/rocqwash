@@ -288,22 +288,43 @@ def _spawn(repo, args, timeout, isolated=True):
     of its own subprocess-driven parity vectors mis-resolves, and the card
     is the face of record)."""
     argv = [sys.executable] + (["-I"] if isolated else []) + ["-B"] + args
+    creationflags = 0
+    if os.name == "nt":
+        creationflags = subprocess.CREATE_NEW_PROCESS_GROUP
     try:
-        proc = subprocess.run(
-            argv, cwd=repo,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+        proc = subprocess.Popen(
+            argv, cwd=repo, creationflags=creationflags,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     except OSError as exc:
         raise ShapeError("source face spawn failed (%s): %s"
                          % (args[0], exc))
+    # CI-ISO-3 (20261226, self-hosted hang at main 434d06e): the probe
+    # grandchild (net_probe --selftest under a dead network window)
+    # inherits the stdout pipe and keeps it open after the direct child
+    # dies - subprocess.run(timeout=...) then blocks in communicate
+    # forever (the 24h ratchet hang).  Popen + bounded wait + a real
+    # TREE kill (taskkill /F /T) closes the whole process tree.
+    try:
+        out, err = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        kill = None
+        if os.name == "nt":
+            kill = subprocess.run(["taskkill", "/F", "/T", "/PID",
+                                   str(proc.pid)], capture_output=True)
+        if kill is None or kill.returncode != 0:
+            proc.kill()
+        try:
+            proc.communicate(timeout=30)
+        except (subprocess.SubprocessError, OSError):
+            pass
         raise ShapeError("source face timed out after %ss: %s"
                          % (timeout, args[0]))
     if proc.returncode != 0:
         raise ShapeError("source face exited rc %d: %s (stderr: %s)"
                          % (proc.returncode, args[0],
-                            proc.stderr.decode("utf-8", errors="replace")
+                            (err or b"").decode("utf-8", errors="replace")
                             .strip()[:200]))
-    return proc.stdout.decode("utf-8", errors="replace")
+    return out.decode("utf-8", errors="replace")
 
 
 def _sibling(name):
