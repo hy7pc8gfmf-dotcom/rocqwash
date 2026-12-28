@@ -215,3 +215,18 @@ grep -cE '\$\{[A-Za-z_]+(%%|#|:-|:[0-9])' wf-*.ts
 ## EN summary
 
 This SOP turns a work order or effort into an outgoing package that CreateWorkflow runs directly: a `.dwf.ts` script, an order markdown, a README, and a data face. Survey first: nothing is minted without a survey. The four-family constraint base (comment normalization, internationalization, English-facing, step-zero passes, Prop-leak prevention, cache hit-rate modes) is the forced floor, with constraints derived from six precedent packages on top. Four mint self-checks and a memory-sync duty close the sequence before handoff.
+
+## 关联索引（xlink·文档交联）
+
+> 技能夹账号级修订段（20261229·SKILL-XLINK-RESTORE-20261229 波 P4 技能席·pilot mcp-calling 先例逐字·SHARED-BRIEF-XLINK-20261228 §5+§8 授权·追加式落形·既有 217 行零字节改动）。坐标一律 roots.json 别名形（§8·2·解析唯一入口=xlink_query 读 roots.json·人读行禁绝对路径）。
+
+①`vlt:templates/WAVE-ORDER-CANON-20261228.md`（canon-chain·seed）——任务流正典模板 verbatim 存照（第零步三道·§〇.5 正典文档名册 #13 简报体例/#14 工作流脚本正典/#15 系统区触发寻址·§五-§九 RSI/PRM/证据链/诚实纪律浓缩）。
+②`vlt:templates/README.md`＋`vlt:templates/T1-repair-redfurnace.dwf.ts`…`T5-promote-singlefile.dwf.ts`（hub-map·seed）——五类通用波模板同构库（`__TOKEN__` 定装行规则·派发前四闸·铸波先复用后铸造·名册 #15 系统区）。
+③`vlt:waves/wf-setci-rsi.dwf.ts`＋`vlt:waves/`（hub-map·seed）——30+ 历史波脚本同构复用库（wf-setci-rsi-* 族·同构波先查后铸·名册 #15 系统区）。
+④`vlt:docs/CANON.md`·`vlt:docs/USAGE.md`（canon-chain·seed）——RSI-SetCI 系统区正典两卷（templates/waves 家址章程）。
+⑤名册 #14＝`工作流脚本设计与席位提示词正典-20261206.md`（depends·seed·按名册软寻址以精确文件名引用——正驻 attn 跨线资产分析与工单区·roots.json 无对应别名根·禁硬地址）；其逐字可拷约束块正本＝`knowledge:skills/cw-wf-dispatch/references/constraint-blocks.md`（随夹分发·十五节）。
+⑥经验域热点（index-only 零触·§8·3）：`knowledge:cards/E-STAGING-1642-DUPDISPATCH-RECURRENCE-20261018.md`——重复派发复发经验卡（本技能 §三.1 撞单闸同域最近邻）。
+⑦查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related <doc>`｜`--backlinks <doc>`｜`--hotspots <doc>`｜`--tree "<症状>"`——xlink 查询 CLI（坐标解析唯一入口）。
+
+候选对齐注：本修订段系 12 技能夹交联波之一（cw-wf-dispatch 席·只修 zcode master）；尾索引 auto 块与三址镜像（knowledge/CI/Compile）归 P5 driver 在 build 注入之后同步（§5 次序铁律·本席禁自同步）。
+canon lag 注：repo `skills/cw-wf-dispatch/` 现为旧快照（12-14/15 代）——回刷归 P3 落岸席 ② 车厢（zcode 基点字节·取用时点盘面为准），本席不越权写 repo。

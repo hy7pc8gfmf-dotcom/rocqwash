@@ -1,14 +1,11 @@
 ---
 name: coq-toy-replacement
-description: >-
-  Method for replacing toy-level theorem proofs in Coq/Rocq repositories with substantive implementations. Use when a repository must be scanned for toy proofs (TOY_STRONG or TOY_LIGHT: single-step tactics, bare reflexivity, definitional closes), graded, and replaced while statement text, declaration order, and the Require set stay unchanged. Covers three canonical micro-knife replacement forms, the four irreducible classes and how they are recorded, compile-path selection, gold-standard proxy screening, the four-evidence quality acceptance, and an environment pitfall table. Fits Rocq/Coq 9.1.0 work, constructive Set-layer proofs, and piece-by-piece same-name replacement.
-descriptionZh: >-
-  Coq/Rocq 玩具级定理非平凡替换方法论。当需要在 Coq/Rocq 代码库中扫描、筛选并替换玩具级（TOY_STRONG/TOY_LIGHT）定理证明为非平凡实现时使用。覆盖微刀正体三式、不可化四类定谳、编译通路选择、金标代理筛分工法、质量验收四证、环境坑卡体系。适用于 Rocq/Coq 9.1.0 环境、Set 层构造性证明、逐件同名替换工作流。
-descriptionEn: >-
-  Method for replacing toy-level theorem proofs in Coq/Rocq repositories with substantive implementations. Use when a repository must be scanned for toy proofs (TOY_STRONG or TOY_LIGHT: single-step tactics, bare reflexivity, definitional closes), graded, and replaced while statement text, declaration order, and the Require set stay unchanged. Covers three canonical micro-knife replacement forms, the four irreducible classes and how they are recorded, compile-path selection, gold-standard proxy screening, the four-evidence quality acceptance, and an environment pitfall table. Fits Rocq/Coq 9.1.0 work, constructive Set-layer proofs, and piece-by-piece same-name replacement.
+description: "Coq/Rocq 玩具级定理非平凡替换方法论。当需要在 Coq/Rocq 代码库中扫描、筛选并替换玩具级（TOY_STRONG/TOY_LIGHT）定理证明为非平凡实现时使用。覆盖微刀正体三式、不可化四类定谳、编译通路选择、金标代理筛分工法、质量验收四证、环境坑卡体系、C/M/T 证明分级（GRADE 标注）与玩具七闸 TG1-TG7。适用于 Rocq/Coq 9.3 现役环境（vo 魔数 60bc·旧 9.1.0/901 字面仅存照）、Set 层构造性证明、逐件同名替换工作流。"
 ---
 
 # Coq/Rocq 玩具级定理非平凡替换方法论
+
+> 修订卷 20261213：环境换代 9.1→9.3 现役（vo 魔数 60bc·旧 9.1 字面存照）＋新正典承继（C/M/T 分级·GRADE 标注·玩具七闸 TG1-TG7·KPI 律，见白皮书 §二/§三）；TOY_STRONG/TOY_LIGHT 检测正形不变。
 
 ## 核心理念
 
@@ -32,6 +29,17 @@ ADMITTED   = 红线另案（出现即标记）
 **判级双判例**（防误判/防漏判）：
 - 单句全显式 apply / 单 exact 确定性洞 = **已实质**，不烧刀
 - 裸 `reflexivity` / 裸 `apply id_refl` = **真玩具**，可微刀化
+
+**C/M/T 证明分级**（20261213 新正典承继·白皮书 §二；TOY_STRONG/TOY_LIGHT 检测正形不变，分级叠加其上）：
+- **C 级**（Computational Witness）：`vm_compute` / `reflexivity` / exact 计算闭 = 锚值证书面——证书面有价，**不计定理 KPI**
+- **M 级**（Mechanical Arithmetic）：`lia` / `Lqa` / `omega` 算术闭 = 算术推理面——**不计定理 KPI**
+- **T 级**（Theorem-Property）：induction / rewrite 链 / 结构推理 = 真正建立性质——**唯 T 级计非平凡定理 KPI**
+
+**GRADE 强制标注**（白皮书 §二.三）：每个编译成功 Thm 紧邻 `Qed.` 前插 `(* GRADE: T *)`（或 M 或 C）；缺失 = 红·与实际 tactic 不匹配 = 红。
+
+**KPI 律**（白皮书 §二.四/§七）：T 级计数 = 非平凡产出唯一真实指标；C/M/T 比例如实申报，PR 随附 GRADE 分布，禁拔高 T 级比例。
+
+**玩具七闸指针**（TG1-TG7·波内预演闸，白皮书 §三）：TG1 零毒／TG2 Prop 泄露／TG3 玩具 reflexivity（命中标 C 禁计 T）／TG4 玩具 lia-only（命中标 M 禁计 T）／TG5 工程价值（Definitions 消费计数 ≥1·0 消费 = TOY 红）／TG6 循环论证／TG7 分级标注（GRADE 缺失或不匹配 = 红）。TG3/TG4 检测算法承继本方法论 TOY_STRONG/TOY_LIGHT 正形。**编号消歧**：TG 系波内预演闸，禁与 CI gate1-7 真闸混写。
 
 ## 第二步：筛分与定性
 
@@ -149,7 +157,7 @@ assert new_body in text_after               # 同文断言
 | 单行 `Proof.…Qed.` | 驱程补 inline 闭合解析 |
 | 模内件 Print Assumptions | 限定名 `Module.定理名` |
 | `-Q . 文件名` | 文件名吃进 -Q 静默空转，正确形 `-Q . ""` |
-| opam 默认 switch 901 陷阱 | env.sh source 后确认 9.1.0 |
+| opam switch 代际陷阱 | env.sh source 后确认现役 9.3（vo 魔数 60bc）；旧 901/9.1.0 字面仅存照不续用 |
 | CRLF 保真 | `newline=''` 读写+字节写回 |
 | 跨日 /tmp 易失 | 工池资产落持久区 |
 | 长编进程 | setsid 脱进程组 |
@@ -160,7 +168,8 @@ assert new_body in text_after               # 同文断言
 - 总册 `消融50/T244-ToyR战役总册.md`：全役滚动记录+五态终计+候裁决
 - 白皮书 `融合工艺白皮书-同事成果融入规范-v1.0-20260924.md`：三融合法+闭包精算+冻结名单
 - 批量落刀器：各席工池 `/tmp/toyr_work_*/` 下 make_toyr 系/knife 系/手术脚本
+- 分级审计正典 `跨线资产/分析与工单/白皮书-证明体分级审计与玩具级防线-v1.0-20261213.md`：C/M/T 分级正形＋玩具七闸（TG1-TG7）＋零容忍执行律＋MCP 候选工具（proof_grade_audit / toy_proof_scan）
 
 ## EN summary
 
-This skill grades toy-level theorem proofs in a Rocq/Coq repository and replaces them with substantive bodies. Replacement goes through three canonical micro-knife forms while statement text, declaration order, and the Require set stay unchanged. Four irreducible classes are recorded as such instead of being forced into longer proofs. Acceptance rests on four machine-checked evidences, including Print Assumptions output and a byte-level same-text comparison. An environment pitfall table carries the known Rocq 9.1.0 traps.
+This skill grades toy-level theorem proofs in a Rocq/Coq repository and replaces them with substantive bodies. Replacement goes through three canonical micro-knife forms while statement text, declaration order, and the Require set stay unchanged. Four irreducible classes are recorded as such instead of being forced into longer proofs. Acceptance rests on four machine-checked evidences, including Print Assumptions output and a byte-level same-text comparison. The environment canon is Rocq/Coq 9.3 (vo magic `43 6f 71 21 00 01 60 bc`); the legacy 9.1.0/901 literals are archived for reference only and must not be reused. Proofs are graded C/M/T (computational witness / mechanical arithmetic / theorem-property) with mandatory GRADE annotations; only T-level proofs count toward the theorem KPI. The seven toy gates TG1-TG7 (in-wave rehearsal gates, distinct from CI gate1-7) bind detection and grading.
