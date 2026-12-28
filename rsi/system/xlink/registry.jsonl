@@ -1,0 +1,102 @@
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:白皮书-PRM调用与理解-20261212.md", "to": "pkg:faces/prm_pack.py", "kind": "depends", "note": "白皮书§4四face详解·pack=v1.2严格键校验"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:白皮书-PRM调用与理解-20261212.md", "to": "pkg:faces/prm_route.py", "kind": "depends", "note": "四face之二·verdict路由"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:白皮书-PRM调用与理解-20261212.md", "to": "pkg:faces/prm_score.py", "kind": "depends", "note": "四face之三·评分"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:白皮书-PRM调用与理解-20261212.md", "to": "pkg:faces/prm_ledger.py", "kind": "depends", "note": "四face之四·台账"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:白皮书-PRM调用与理解-20261212.md", "to": "pkg:install/INSTALL.md", "kind": "entry-point", "note": "安装手册·selftest rc0验收"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:README.md", "to": "pkg:白皮书-PRM调用与理解-20261212.md", "kind": "entry-point", "note": "包入口→调用理解单一正本"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:install/INSTALL.md", "to": "pkg:faces/prm_pack.py", "kind": "depends", "note": "验收首面·selftest十向量"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:VERSIONING.md", "to": "pkg:lineage/README-v1.1.md", "kind": "lineage", "note": "版本三件套↔沿革卷"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:VERSIONING.md", "to": "pkg:CHANGELOG.md", "kind": "lineage", "note": "版本↔变更账"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:RELEASE-NOTES.md", "to": "pkg:CHANGELOG.md", "kind": "lineage", "note": "发布注↔变更账"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:rsi/README.md", "to": "vlt:organ/CHARTER.md", "kind": "source-system", "note": "rsi包↔organ章程"}
+{"ts": "2026-12-28T00:00:00Z", "from": "pkg:rsi/README.md", "to": "vlt:docs/USAGE.md", "kind": "source-system", "note": "rsi包↔用法正典"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "pkg:白皮书-PRM调用与理解-20261212.md", "kind": "entry-point", "note": "黏性入口→PRM正本白皮书"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "vlt:docs/USAGE.md", "kind": "canon-chain", "note": "三执行律契约面"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "repo:docs/mcp.md", "kind": "canon-chain", "note": "MCP契约正典·origin/main版注"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "vlt:organ/SHARED-BRIEF-CENSUS-20261227.md", "kind": "depends", "note": "organ census波令"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "vlt:organ/census_query.py", "kind": "depends", "note": "census查询面·向量配方同源"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "vlt:xlink/SHARED-BRIEF-XLINK-20261228.md", "kind": "canon-chain", "note": "xlink正典本件"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:organ/CHARTER.md", "to": "vlt:docs/CANON.md", "kind": "canon-chain", "note": "organ章程→正典CANON"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:docs/CANON.md", "to": "vlt:system-core/prescriptions.md", "kind": "canon-chain", "note": "R4修法唯一来源处方库"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:docs/CANON.md", "to": "vlt:system-core/contract.json", "kind": "canon-chain", "note": "裁决序contract次位"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:docs/CANON.md", "to": "vlt:system-core/errors/registry.json", "kind": "canon-chain", "note": "E类注册表·处方素材源"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:system-core/prescriptions.md", "to": "vlt:system-core/anchors.json", "kind": "canon-chain", "note": "处方↔锚面正典链"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:organ/CHARTER.md", "to": "vlt:organ/constraints.json", "kind": "canon-chain", "note": "OC约束在册"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:organ/CHARTER.md", "to": "vlt:organ/README.md", "kind": "canon-chain", "note": "organ域入口"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:organ/SHARED-BRIEF-CENSUS-20261227.md", "to": "vlt:organ/census_build.py", "kind": "depends", "note": "census波令→构建面"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:organ/census_build.py", "to": "vlt:organ/census_query.py", "kind": "depends", "note": "census构建→查询双面"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:docs/CAPABILITY-INDEX.md", "to": "pkg:白皮书-PRM调用与理解-20261212.md", "kind": "depends", "note": "面名册→调用正本"}
+
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:xlink/SHARED-BRIEF-XLINK-20261228.md", "to": "knowledge:xlink/INDEX.md", "kind": "canon-chain", "note": "正典→总索引(v2家址§8)"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:xlink/SHARED-BRIEF-XLINK-20261228.md", "to": "knowledge:xlink/registry.jsonl", "kind": "canon-chain", "note": "正典→L0种子边册"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:xlink/SHARED-BRIEF-XLINK-20261228.md", "to": "vlt:xlink/xlink_build.py", "kind": "depends", "note": "正典§4→铸造面合同"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:xlink/SHARED-BRIEF-XLINK-20261228.md", "to": "knowledge:xlink/ptree.jsonl", "kind": "canon-chain", "note": "正典§9→问题树面"}
+{"ts": "2026-12-28T00:00:00Z", "from": "vlt:docs/USAGE.md", "to": "repo:docs/exp-ledger.jsonl", "kind": "source-system", "note": "经验账单节点入口边§8"}
+{"ts": "2026-12-28T00:00:00Z", "from": "skl:SKILL.md", "to": "knowledge:skills/rocqwash-mcp-calling/SKILL.md", "kind": "source-system", "note": "分发镜像同md5双宿主纪律"}
+{"ts": "2026-12-28T00:00:00Z", "from": "knowledge:docs/CI认证全流程工艺白皮书-v1.0-20260923.md", "to": "vlt:docs/CANON.md", "kind": "source-system", "note": "CI SOP白皮书↔SetCI正典链"}
+{"ts": "2026-12-28T00:00:00Z", "from": "attnexp:INDEX.md", "to": "vlt:docs/USAGE.md", "kind": "source-system", "note": "跨线工单经验索引入口边"}
+{"ts": "2026-12-28T00:00:00Z", "from": "knowledge:检索索引.md", "to": "knowledge:INDEX.md", "kind": "depends", "note": "检索大卷(novec)↔知识总索引"}
+{"ts":"2026-12-28T15:18:15Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"knowledge:cards/E-CI-FINALCERT-SEVENFURNACE-20261212.md","kind":"source-system","note":"同族卡·判例⑩ PRM pack→盲判→route 全链"}
+{"ts":"2026-12-28T15:18:15Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"knowledge:cards/E-CI-SET-REGREEN-GAUNTLET-20261205.md","kind":"source-system","note":"同族卡·重铸假绿/scoped 假绿词面命中"}
+{"ts":"2026-12-28T15:18:15Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"knowledge:cards/E-CI-DOCSTRING-BUDGET-VECTORCOUNT-DRIFT-20261214.md","kind":"source-system","note":"同族卡·管道假绿+向量计数漂移同域"}
+{"ts":"2026-12-28T15:18:15Z","from":"skl:SKILL.md","to":"knowledge:skills/rocqwash-net-ops/SKILL.md","kind":"depends","note":"依赖技能·网络红入口（SKILL Dependencies）"}
+{"ts":"2026-12-28T15:18:15Z","from":"skl:SKILL.md","to":"repo:docs/agent-contract.md","kind":"canon-chain","note":"权威链第一节·契约正本"}
+{"ts":"2026-12-28T15:18:15Z","from":"skl:SKILL.md","to":"repo:docs/CAPABILITY-INDEX.md","kind":"canon-chain","note":"权威链第三节·活名册"}
+{"ts":"2026-12-28T15:18:15Z","from":"skl:SKILL.md","to":"repo:docs/exp-ledger.jsonl","kind":"entry-point","note":"黏性环记账入口·exp_append 落账"}
+{"ts":"2026-12-28T15:18:15Z","from":"pkg:rsi/README.md","to":"pkg:rsi/system/CHARTER.md","kind":"lineage","note":"E12 冻结快照宪章·活正本迁仓内 RSI-SetCI"}
+{"ts":"2026-12-28T15:18:15Z","from":"vlt:docs/CANON.md","to":"repo:RSI-SetCI/docs/CANON.md","kind":"lineage","note":"vault v1.1↔仓内活正本 v1.3·落岸同源"}
+{"ts":"2026-12-28T15:18:15Z","from":"vlt:xlink/SHARED-BRIEF-XLINK-20261228.md","to":"attnexp:workflow-ask-zeroth-step-law.md","kind":"source-system","note":"第零步三道律卡·缺申报机械拒收同源"}
+{"ts":"2026-12-28T15:18:15Z","from":"vlt:docs/USAGE.md","to":"pkg:白皮书-PRM调用与理解-20261212.md","kind":"depends","note":"依附 PRM 五点链·USAGE §0 判定环"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"pkg:lineage/whitepaper-PRM-v1.2-20261212.md","kind":"lineage","note":"v1.2增节原件归档·防双正本（白皮书卷头注）"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"pkg:rubric/PRM-rubric-R-PRM-1.3-20261212.md","kind":"depends","note":"判据规约现行注R-PRM-1.3（卷头注）"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:rubric/PRM-rubric-R-PRM-1.3-20261212.md","to":"pkg:rubric/PRM-rubric-R-PRM-1.4-r2-20261220.md","kind":"lineage","note":"判据表沿革·INSTALL注沿革件存rubric/"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/prm_route.py","kind":"depends","note":"逐面验收节·selftest rc0"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/prm_score.py","kind":"depends","note":"逐面验收·自检向量PASS行"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/prm_ledger.py","kind":"depends","note":"逐面验收·追加/幂等/state向量"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/numeric_probe.py","kind":"depends","note":"v1.4并拷面·53向量验收"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/chain_graph.py","kind":"depends","note":"UP1 typed ledger·七查验收"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:faces/_http_backoff.py","kind":"depends","note":"route/score stdlib兄弟依赖·单装必拷"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:install/INSTALL.md","to":"pkg:rubric/PRM-rubric-R-PRM-1.4-r1-草案-20261213.md","kind":"depends","note":"r2出库注现行判读R-PRM-1.4r1"}
+{"ts":"2026-12-28T16:35:59Z","from":"skl:SKILL.md","to":"repo:skills/rocqwash-mcp-calling/SKILL.md","kind":"source-system","note":"分发镜像→仓内正本·md5一致纪律"}
+{"ts":"2026-12-28T16:35:59Z","from":"repo:skills/rocqwash-mcp-calling/SKILL.md","to":"skl:SKILL.md","kind":"source-system","note":"仓内正本→账号级分发镜像"}
+{"ts":"2026-12-28T16:35:59Z","from":"repo:skills/rocqwash-net-ops/SKILL.md","to":"knowledge:skills/rocqwash-net-ops/SKILL.md","kind":"source-system","note":"正本→知识库分发镜像"}
+{"ts":"2026-12-28T16:35:59Z","from":"repo:docs/mcp.md","to":"repo:docs/agent-contract.md","kind":"canon-chain","note":"权威链上游·契约正本"}
+{"ts":"2026-12-28T16:35:59Z","from":"repo:docs/mcp.md","to":"repo:docs/CAPABILITY-INDEX.md","kind":"canon-chain","note":"权威链下游·活名册"}
+{"ts":"2026-12-28T16:35:59Z","from":"skl:SKILL.md","to":"repo:docs/census.md","kind":"canon-chain","note":"organ census正典文档面"}
+{"ts":"2026-12-28T16:35:59Z","from":"repo:docs/census.md","to":"vlt:organ/census_build.py","kind":"source-system","note":"census文档↔构建面·向量配方同源"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:docs/USAGE.md","to":"vlt:docs/CANON.md","kind":"canon-chain","note":"用法正典↔正典同卷姐妹件"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:docs/SETCI-RSI-ANCH-INHERIT-001-20261228.md","to":"vlt:system-core/anchors.json","kind":"depends","note":"锚炉施工正本→锚注册表面"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:rsi/system/CHARTER.md","to":"vlt:organ/CHARTER.md","kind":"source-system","note":"E12冻结宪章↔organ活章程"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:MANIFEST-md5.txt","to":"vlt:xlink/xlink_build.py","kind":"canon-chain","note":"VLT md5台账↔xlink机械面注册(§8.1)"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:xlink/xlink_build.py","to":"vlt:xlink/xlink_query.py","kind":"depends","note":"同族双面·build铸query查"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:xlink/xlink_query.py","to":"vlt:xlink/roots.json","kind":"depends","note":"解析唯一入口读roots(§8.2)"}
+{"ts":"2026-12-28T16:35:59Z","from":"vlt:xlink/SHARED-BRIEF-XLINK-20261228.md","to":"vlt:xlink/xlink_query.py","kind":"depends","note":"正典§4查询合同面"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:xlink/INDEX.md","to":"knowledge:xlink/index.json","kind":"canon-chain","note":"人读总索引↔机读索引同址"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:xlink/INDEX.md","to":"knowledge:xlink/vectors.json","kind":"canon-chain","note":"总索引↔向量面同址"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:MANIFEST.tsv","to":"knowledge:xlink/INDEX.md","kind":"canon-chain","note":"md5治理台账↔xlink数据面注册(§8.4)"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"knowledge:cards/E-CI-WAVE4-LANDING-SAGA-20261218.md","kind":"source-system","note":"同族卡·PRM词面真命中(grep实证)"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:白皮书-PRM调用与理解-20261212.md","to":"knowledge:cards/E-CI-PROOFGRADING-TOYGATES-20261213.md","kind":"source-system","note":"同族卡·PRM词面真命中(grep实证)"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:skills/cw-ci-sop/SKILL.md","to":"knowledge:docs/CI认证全流程工艺白皮书-v1.0-20260923.md","kind":"source-system","note":"CI SOP技能↔CI工艺白皮书同族"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:skills/cw-dispatch-protocol/SKILL.md","to":"attnexp:thermal-and-dispatch-discipline.md","kind":"source-system","note":"调度协议技能↔温控调度律卡同族"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:skills/cw-crossline-assets/SKILL.md","to":"attnexp:INDEX.md","kind":"canon-chain","note":"跨线资产纪律↔跨线经验索引入口"}
+{"ts":"2026-12-28T16:35:59Z","from":"attnexp:experience-card-discipline.md","to":"repo:docs/exp-ledger.jsonl","kind":"canon-chain","note":"经验卡纪律↔经验账单节点"}
+{"ts":"2026-12-28T16:35:59Z","from":"attnexp:net-zenodo-zombie-pin-health-tuple-crash-20261214.md","to":"knowledge:skills/rocqwash-net-ops/SKILL.md","kind":"source-system","note":"网络红律卡↔网络运维入口技能"}
+{"ts":"2026-12-28T16:35:59Z","from":"knowledge:docs/network-resilience-dualpin-hosts-ipool-whitepaper-v1.0.md","to":"knowledge:skills/rocqwash-net-ops/SKILL.md","kind":"source-system","note":"网络白皮书↔网络运维技能同族"}
+{"ts":"2026-12-28T16:35:59Z","from":"attnexp:INDEX.md","to":"knowledge:INDEX.md","kind":"canon-chain","note":"跨线经验索引↔知识总索引"}
+{"ts":"2026-12-28T16:35:59Z","from":"pkg:rsi/MANIFEST.md","to":"pkg:MANIFEST.txt","kind":"lineage","note":"rsi子包清单↔包根清单"}
+{"ts":"2026-12-28T17:06:09Z","from":"pkg:docs/CAPABILITY-INDEX.md","to":"pkg:白皮书-PRM调用与理解-20261212.md","kind":"depends","note":"面名册→调用正本·代正line28(vlt址无此件·supersede)"}
+{"ts":"2026-12-28T22:55:42Z","from":"knowledge:skills/cw-leafification/SKILL.md","to":"ciroot:whitepapers/heavy-artifact-leafification-whitepaper-v2.0.md","kind":"canon-chain","note":"正典规程 CI-12 名册条目·重件判定/叶面化三律/禁薄壳/工程价值闸（SKILL.md 交联段①）"}
+{"ts":"2026-12-28T22:55:42Z","from":"knowledge:skills/cw-leafification/SKILL.md","to":"ciroot:cards/E-CI-BORNEDGE-GRADECANON-MAGICCURE-20261217.md","kind":"depends","note":"CI-114 卡·提取面 magic 载体特化与 GRADE CLEAN4B（§5 提取双面 magic 0/0 同域·交联段③）"}
+{"ts":"2026-12-28T22:55:42Z","from":"knowledge:skills/cw-leafification/SKILL.md","to":"ciroot:docs/extraction-cert-explosion-whitepaper-v1.0-20261221.md","kind":"depends","note":"提取爆炸误诊史·§11 叶化前提=尺寸先测（交联段④）"}
+{"ts":"2026-12-28T22:55:42Z","from":"knowledge:skills/cw-leafification/SKILL.md","to":"ciroot:CI_Set.md","kind":"canon-chain","note":"§十三 D-W3/RX-35 aux_c 三叶拆分判例（§12）＋§七 D5 gate7 帽族（§10·交联段⑤）"}
+{"ts":"2026-12-28T22:55:42Z","from":"knowledge:skills/cw-leafification/SKILL.md","to":"knowledge:cards/E-STAGING-919-B6KERNEL-OOM重件单发-锁名sed瑕疵-20261004.md","kind":"source-system","note":"knowledge:cards 经验域热点·§4 发射序重件单叶独占/OOM 亡体形近邻（交联段⑦·index-only）"}
+{"ts": "2026-12-28T22:56:47Z", "from": "knowledge:skills/cw-wf-dispatch/SKILL.md", "to": "vlt:templates/WAVE-ORDER-CANON-20261228.md", "kind": "canon-chain", "note": "任务流正典模板存照·第零步三道与名册寻址"}
+{"ts": "2026-12-28T22:56:47Z", "from": "knowledge:skills/cw-wf-dispatch/SKILL.md", "to": "vlt:templates/README.md", "kind": "depends", "note": "五类通用波模板索引·先复用后铸造(名册#15)"}
+{"ts": "2026-12-28T22:56:47Z", "from": "knowledge:skills/cw-wf-dispatch/SKILL.md", "to": "vlt:waves/wf-setci-rsi.dwf.ts", "kind": "depends", "note": "waves 同构复用库代表波脚本(名册#15)"}
+{"ts": "2026-12-28T22:56:47Z", "from": "knowledge:skills/cw-wf-dispatch/SKILL.md", "to": "vlt:docs/USAGE.md", "kind": "canon-chain", "note": "RSI-SetCI 系统区正典卷(templates/waves 章程)"}
+{"ts": "2026-12-28T22:56:47Z", "from": "knowledge:skills/cw-wf-dispatch/SKILL.md", "to": "knowledge:cards/E-STAGING-1642-DUPDISPATCH-RECURRENCE-20261018.md", "kind": "source-system", "note": "撞单闸同域经验卡(index-only 零触)"}
+{"ts":"2026-12-28T22:57:13Z","from":"knowledge:skills/cw-recursive-sop/SKILL.md","to":"repo:docs/recursive-evolution-whitepaper-v1.0-20261121.md","kind":"entry-point","note":"基座白皮书正本·SKILL基座节指认（P4交联席 batch=SKILL-XLINK-RESTORE-20261229）"}
+{"ts":"2026-12-28T22:57:13Z","from":"knowledge:skills/cw-recursive-sop/SKILL.md","to":"vlt:docs/CANON.md","kind":"canon-chain","note":"Set CI推送八步/修复七步正典v1.1+RSIREV·递归环裁决面"}
+{"ts":"2026-12-28T22:57:13Z","from":"knowledge:skills/cw-recursive-sop/SKILL.md","to":"vlt:docs/USAGE.md","kind":"canon-chain","note":"五步递归自改进环调用正典·PRM五点链依附"}
+{"ts":"2026-12-28T22:57:13Z","from":"knowledge:skills/cw-recursive-sop/SKILL.md","to":"vlt:docs/HANDOVER-SETCI-RSI-CHAIN-20261220.md","kind":"source-system","note":"InfraRSI arXiv:2611.11558论文锚行·方法论源"}
+{"ts":"2026-12-28T22:57:13Z","from":"knowledge:skills/cw-recursive-sop/SKILL.md","to":"vlt:templates/WAVE-ORDER-CANON-20261228.md","kind":"canon-chain","note":"任务流正典模板存照·RSI五环全相=递归链操作化"}

@@ -1,11 +1,31 @@
 ---
 name: cw-recursive-sop
 description: >-
-  Execution SOP for recursive evolution: it turns the networking, loop turnover, self-correction, and safe progression of a recursive chain into a reusable operating procedure, applicable to the recursive-evolution adaptation and operation of any project or repository. Encodes the three necessary conditions (a meta-verification layer, chain self-adjudication without waiting for candidate orders, and same-round experience write-back to canon), the seven iron laws (continue on completion, escalation interception for five classes, cap control, queue-exit receipts, write-back, optional watch, self-continuation), the seven methodological pillars (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template. Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-verifiers work is requested.
+  Execution SOP for recursive evolution: turns the networking, loop turnover, self-correction, and
+  safe progression of a recursive chain into a reusable operating procedure for any project or
+  repository. Encodes the three necessary conditions (meta-verification layer, chain self-
+  adjudication without waiting for candidate orders, same-round experience write-back to canon),
+  seven iron laws (continue on completion, escalation interception for five classes, cap control,
+  queue-exit receipts, write-back, optional watch, self-continuation), seven methodological pillars
+  (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-
+  blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for
+  parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template.
+  Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-
+  verifiers work is requested.
 descriptionZh: >-
   递归式演进的执行级 SOP。把递归链的组网、转环、自纠与安全推进固化为可复用的操作规程，适用于任何项目或仓库的递归式演进改造与运行。覆盖三个必要条件（元验证层、递归链自裁决、经验同轮回写）、七条硬性要求、七根方法支柱、并行安全的三档层律、修复轮的自动修复剖析责任，以及一个 CreateWorkflow 阶段模板。凡涉及递归式演进、自裁决推进、递归链或验证器的验证器时加载。
 descriptionEn: >-
-  Execution SOP for recursive evolution: it turns the networking, loop turnover, self-correction, and safe progression of a recursive chain into a reusable operating procedure, applicable to the recursive-evolution adaptation and operation of any project or repository. Encodes the three necessary conditions (a meta-verification layer, chain self-adjudication without waiting for candidate orders, and same-round experience write-back to canon), the seven iron laws (continue on completion, escalation interception for five classes, cap control, queue-exit receipts, write-back, optional watch, self-continuation), the seven methodological pillars (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template. Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-verifiers work is requested.
+  Execution SOP for recursive evolution: turns the networking, loop turnover, self-correction, and
+  safe progression of a recursive chain into a reusable operating procedure for any project or
+  repository. Encodes the three necessary conditions (meta-verification layer, chain self-
+  adjudication without waiting for candidate orders, same-round experience write-back to canon),
+  seven iron laws (continue on completion, escalation interception for five classes, cap control,
+  queue-exit receipts, write-back, optional watch, self-continuation), seven methodological pillars
+  (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-
+  blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for
+  parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template.
+  Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-
+  verifiers work is requested.
 ---
 
 # cw-recursive-sop: ConstructiveWorld 递归式演进执行 SOP
@@ -107,3 +127,22 @@ Phase 5: 回执＋递归输出（下一轮队列·自续环驱动）
 ## EN summary
 
 An execution SOP for recursive improvement chains: once a round closes, the next ticket is taken without waiting. Five escalation classes suspend the chain instead of letting it continue in a broken state. A meta-verification layer checks the checkers, and every round writes its lessons back to the canon before the next round starts. Caps, completion records, and optional watchers keep long chains accountable, and a CreateWorkflow phase template ships with the SOP.
+
+## description 迁入存照（20261215 压缩前全文）
+
+Execution SOP for recursive evolution: it turns the networking, loop turnover, self-correction, and safe progression of a recursive chain into a reusable operating procedure, applicable to the recursive-evolution adaptation and operation of any project or repository. Encodes the three necessary conditions (a meta-verification layer, chain self-adjudication without waiting for candidate orders, and same-round experience write-back to canon), the seven iron laws (continue on completion, escalation interception for five classes, cap control, queue-exit receipts, write-back, optional watch, self-continuation), the seven methodological pillars (contract-first parallelism, multi-flight lineage, meta-verification layer, red-must-emit, double-blind cross-confirmation, cap cross-check, self-continuation), the three-tier layer law for parallel safety, the repair-round self-healing autopsy law, and a CreateWorkflow phase template. Load whenever recursive evolution, self-adjudicated progression, recursive chains, or verifier-of-verifiers work is requested.
+
+## 关联索引（xlink·文档交联）
+
+> 账号级修订段（20261229·用户令·SHARED-BRIEF-RESTORE-20261229 §5 P4 授权·追加式落形·既有 133 行零字节改动）。坐标一律 roots.json 别名形（解析唯一入口=xlink_query 读 roots.json·人读行禁绝对路径）。
+
+①`repo:docs/recursive-evolution-whitepaper-v1.0-20261121.md`（entry-point·seed）——基座白皮书正本（本 SKILL「基座白皮书」节指认·递归演进方法论源）。
+②`vlt:docs/CANON.md`（canon-chain·seed）——Set CI 推送八步/修复七步正典 v1.1＋RSIREV 修订块（递归环裁决面·元验证层同构）。
+③`vlt:docs/USAGE.md`（canon-chain·seed）——五步递归自改进环调用正典（init→doctor→run→report→apply·PRM 五点链依附·§0 InfraRSI 锚行）。
+④`vlt:docs/HANDOVER-SETCI-RSI-CHAIN-20261220.md`（source-system·seed）——InfraRSI arXiv:2611.11558 论文锚行（五步工作流＋防 reward-hacking 固定契约＋两级经验环·hub-map 指认锚）。
+⑤`vlt:templates/WAVE-ORDER-CANON-20261228.md`（canon-chain·seed）——任务流正典模板 verbatim 存照（§五 RSI 五环全相工作流令＝递归链操作化·§〇.5 名册 #15 系统区）。
+⑥查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related knowledge:skills/cw-recursive-sop/SKILL.md`｜`--backlinks knowledge:skills/cw-recursive-sop/SKILL.md`｜`--hotspots knowledge:skills/cw-recursive-sop/SKILL.md`——xlink 查询 CLI（机械面落岸 vlt:xlink/）。
+⑦经验域热点（index-only 零触）：`knowledge:cards/E-STAGING-1487-LOOPTHROTTLE-LOST-20261007.md`——循环尾节流丢失→查询风暴卡（cards 2,617 零直引本技能·取环控/转环域最近邻）。
+
+候选对齐注：本席＝十二技能交联波 P4 席之一（batch=SKILL-XLINK-RESTORE-20261229·pilot mcp-calling 先例逐字）；机械尾块（xlink:auto-v1）归 P5 driver 注入·本席不预置。
+canon lag 注：镜像面 `knowledge:skills/cw-recursive-sop/SKILL.md` 与 CI/Compile 平面式同步归 P5 driver（注入后三步镜像·次序铁律）·本席只修 zcode master·禁自同步。

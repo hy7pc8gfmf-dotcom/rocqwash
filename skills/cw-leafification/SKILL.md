@@ -32,22 +32,6 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 
 **处方**：先算法换道（例：幂级数除法长除→线性递推 c_j=(a_j−Σb_i·c_{j−i})/b₀·Fraction 域 max 8 位·缩数 ~1750×＋提速 ~100×·三 bite 机验 PASS——正典《技术文档-幂级数除法线性递推与二项式闭式-20261213》attn\跨线资产\分析与工单\）；换道不可行再回拆叶序。
 
-### 1.2 提取/归约爆炸鉴别（先于一切拆分判断·20261225 定稿回灌）
-
-**适用时机**：任何拆分/提拎/算法换道判断之前先过本节——提取/归约爆炸（小源文件＋stderr 0 字节＋确定性同帽超时）与编译慢同貌，误入拆分序＝白拆。判决树五步短路，任一步确诊即跳出拆分序按确诊条处置：
-
-| 步 | 查什么 | 确诊线 |
-| --- | --- | --- |
-| ① 尺寸 | 源文件体量 | 非重件下行 **<120KB**；快速初筛 **<20KB 只是充分条件非必要条件**——低尺度凭③⑤照样爆炸，<20KB 不构成排除 |
-| ② stderr | 编译/提取 stderr 字节数 | **stderr 0 字节＋确定性同帽超时**＝爆炸签名非编译慢（判死双检查活性是另一回事：爆炸的特征是零 stderr 不是无输出） |
-| ③ driver 名单 | `Separate Extraction` 名单 | 名单含**证明常量**（Theorem/Lemma/Corollary/Proposition/Example 体内语义）＝确诊提取爆炸；`Theorem`/`Example` 体内对巨型 N 项直接 `reflexivity`/`vm_compute` 且无外层隔离同样归约爆炸（D-4 读数：小源文件＋零 stderr＋同帽超时三联征不限于提取腿） |
-| ④ guard 占空 | 温控守卫日志占空 | 占空正常仍超帽＝内核归约在进行非进程未跑——爆炸类占空可正常，禁以「守卫说在算」排除爆炸 |
-| ⑤ 尾 Print 块 | 文件尾审计块 | 文件尾 `Print Assumptions`/`Print` 块（零语义承载）对巨型 N 项内核打印同样炸帽＝Build 腿零 stderr 帽墙 |
-
-**确诊处置**：
-- **③ 确诊 → A 规则（名单过滤）＋验证**：证明常量移出提取名单只留程序常量。**Set 承载 Qed 证明仍可被提取——禁止把「改 Qed」当成不提取的手段**（证明项可提取性与收尾关键字无关）。
-- **⑤ 确诊 → 摘除审计 Print 块**（零语义承载）并按需导出审计；`Defined` vm_compute 证明项封印按律 5 豁免与消费者核验规则执行（摘除前先查消费者脚本是否解析这些 Print 输出）。
-- 两类确诊都**禁入拆分序**：拆叶/提拎/温控全治标——爆炸是路由问题不是体量问题。
 
 ## 2. 拆绕决策树（一叶仍红的判定序·每步只判一是非）
 
@@ -120,3 +104,38 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 ## 9. 诚实边界
 
 全部阈值是单战役/单件回归实证（KB70·pn2/pn5·qwall_cp89·P1-B），非机制推导；「同墙族跨代复发⟹陈述形态嫌疑」是判别规则非因果证明——改层裁决仍须逐案读上游规格本意。在飞结果不预记；先读盘面与账面，再读规程与本文。
+
+
+## 10. dated 路由增补（20261221·wave SETCI-RSI-EXTRACT-DESIGN-001）
+
+- gate7 提取面 1800s 帽族八件（LW3FamScale/LW3JointFill/cwb_skirt_b27/32/33/34/40/42·CI_Set §七 D5）：**Tier-SKIP 先行**（closure-fp 基线跳过·写侧捷径·RX-18·CI_Set §八 E-1）；叶化＝fp 恒变件（基线不收敛）时的结构根治后手。判据＝跳过机器活后仍帽烧 → 叶化候令升格（帽烧响红进 triage·禁静默吞）。锚：卡 E-CI-EXTRACTION-TIERSKIP-ATOMICPROMO-20261221·cw-ci-sop §6·J。
+
+
+## 11. dated 前提校验增补（20261222·证书面提取爆炸病·派发席双例实弹）
+
+- **叶化前提=文件尺寸先测**（≥120KB/2500 行确诊线）：**提取重件级效果（30min 帽烧/干磨/每炉复发）不构成叶化前提**——小文件（10-15KB）可因证明常量误入 Separate Extraction 名单产生提取爆炸（白皮书 `extraction-cert-explosion-whitepaper-v1.0-20261221.md` §2 误诊史·八重件实测推翻叶化全案）。
+- 症状→先走判决树（cw-ci-sop §4 禁忌 26·卡 E-CI-EXTRACTION-CERT-EXPLOSION-20261221）：小文件+零 stderr+确定性超时+名单含证明常量=提取爆炸病→A 规则名单过滤（非叶化）；真重提取件（名单纯程序常量仍磨）→本技能叶化轨道照旧。
+
+## 12. dated 判例增补（20261229·aux_c 三叶拆分·墙链+fold40 收官批·EXP-20261228-0001）
+
+- **拆刀位=实测电池定，线性外推禁**：fz 桥点成本非单调（pt39 29.2min＞pt40 16.4min·n↑ 次数↑ 但系数结构可反直觉）——候选刀位先跑本地 del-vo 电池（帽=CI 帽 2700s×0.8 安全线），全叶过线才落刀（c1={37,38} 724s/c2={39} 1750s/c3={40} 987s 全过·aux_c 单叶 4308s 必炸 CI 帽案）。
+- **语句面零丢失机检形**：桥逐段 verbatim 迁移+Lemma multiset 等集断言（36/36）——机检断言代替人眼逐桥比对；桥名不动仅换消费者 Require 行=改动面最小形。
+- **退役双册同步**：被拆母件退役=git rm+order.txt 删行+_CoqProject 裸基名删行三件同批（禁忌 23 在拆分场景的重申）。
+- **险绿记账义务**：实测离 CI 帽 <10min 的绿叶必须记 GAP 险绿账（b 叶 {33..36} 38.4min/帽 45min 案·下波轮换重验或预拆）。
+- 详 CI_Set.md §十三 D-W3·prescriptions RX-35。
+
+
+## 关联索引（xlink·文档交联）
+
+> 技能席修订段（20261229·SKILL-XLINK-RESTORE-20261229 P4 十二技能交联·SHARED-BRIEF-RESTORE-20261229 §5＋wf 脚本 HUB 授权·追加式落形·既有 125 行零字节改动）。坐标一律 roots.json 别名形（解析唯一入口=`vlt:xlink/xlink_query.py` 读 `vlt:xlink/roots.json`·人读行禁绝对路径）。
+
+①`ciroot:whitepapers/heavy-artifact-leafification-whitepaper-v2.0.md`（canon-chain·seed）——重件识别与叶子化拆分技术规程 v2.0＝CI-12 名册条目（重件判定/叶面化三律/禁薄壳/工程价值闸·本技能蒸馏底本）。
+②`knowledge:docs/重件识别与叶子化拆分技术规程-v2.0-20261205.md`（canon-chain·seed）——本技能正典单源（内容 v2.2·文件名按路径稳定惯例保持 v2.0 名·修订链见该件 §0 头）。
+③`ciroot:cards/E-CI-BORNEDGE-GRADECANON-MAGICCURE-20261217.md`（depends·seed）——CI-114 卡：Born 边律/GRADE CLEAN4B/提取面 magic 载体特化术（§5 提取双面 magic 0/0 同域判例·提取秒表 1368s→8.1s）。
+④`ciroot:docs/extraction-cert-explosion-whitepaper-v1.0-20261221.md`＋`ciroot:cards/E-CI-EXTRACTION-CERT-EXPLOSION-20261221.md`（depends·seed）——提取爆炸病档案与卡（§11 叶化前提=文件尺寸先测·小文件误诊史八重件实测推翻叶化全案）。
+⑤`ciroot:cards/E-CI-EXTRACTION-TIERSKIP-ATOMICPROMO-20261221.md`＋`ciroot:CI_Set.md`（depends·seed）——§10 gate7 帽族 Tier-SKIP 先行路由锚（RX-18·CI_Set §八 E-1）；CI_Set §十三 D-W3/RX-35 aux_c 三叶拆分判例（§12·拆刀位实测电池/险绿 GAP 账）。
+⑥查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related`｜`--backlinks`｜`--hotspots`——xlink 查询 CLI（总索引 `knowledge:xlink/INDEX.md`·排查树 `--tree "<症状>"`）。
+⑦经验域热点（index-only 零触）：`knowledge:cards/E-STAGING-919-B6KERNEL-OOM重件单发-锁名sed瑕疵-20261004.md`——OOM 重件单发亡体形（§4 发射序「重件单叶独占温控守卫」同域·delta-CPU 判活≠能完赛·判死双检物证分账）。
+
+候选对齐注：本波十二技能夹并组交联（各席 hub-map 席内自铸·SHARED-BRIEF §5）；姊妹夹 cw-heavy-piece-joint 同规程同卡（联合判定入口→本夹施工面）。
+canon lag 注：zcode master=本席唯一写面（镜像三步与 repo `repo:skills/` 回刷归 P5 driver/P3 ②车厢·禁自同步）——repo 侧现=旧快照，本修订 lag 候 P3 回刷＋P5 注入 xlink:auto 块＋四址矩阵对齐。

@@ -55,3 +55,17 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## EN summary
 
 One shared document area carries assets across sessions, future sessions, and dispatchers, with its charter at the area root. Cards are searched before work, deduplicated four ways, backfilled into the index in the same round, and corrected through dated blocks rather than silent retirement. Union discipline runs in three directions: incoming packages merge over the local tree with backups and md5 checks, updated skills and cards are replicated into return packages, and corrections flow back as dated revisions. Five language gates with registration-based exemptions bind deliverable surfaces.
+
+## 关联索引（xlink·文档交联）
+
+> 候对齐修订段（20261229·pilot=rocqwash-mcp-calling 账号级修订先例逐字·SHARED-BRIEF-RESTORE-20261229 §5 P4 授权·追加式落形·既有 57 行零字节改动）。坐标一律 roots.json 别名形（SHARED-BRIEF-XLINK-20261228 §8·2·解析唯一入口=xlink_query 读 roots.json·禁绝对路径）。
+
+①`attnexp:INDEX.md`（entry-point·seed）＋同库律卡 `attnexp:five-gate-language-discipline-20261115.md`（canon-chain·seed）——跨线经验卡库症状表入口＋五闸语言律卡（本文件 §四 承载件）。
+②`vlt:docs/USAGE.md`（depends·seed）——RSI-SetCI 系统区全量调用方式（hub-map 指定热点）。
+③`knowledge:skills/cw-crossline-assets/SKILL.md`（canon-chain·seed）——本技能 knowledge 镜像节点（P5 四址同步目标·zcode master=本文件为基点）。
+④`knowledge:cards/E-STAGING-CROSSLINEAGE-NAMECLASH-20260930.md`（source-system·seed·经验域 index-only 零触）——跨线族经验卡：跨谱系合体撞名普查律（多谱系装配/孤立绿→合体首编场景）。
+⑤`knowledge:cards/E-CI-SET-UNION-LANDING-COQCHK-PARALLEL-20261204.md`（source-system·seed·经验域 index-only 零触）——并集落岸族经验卡：回传包并集落岸与双供给 lane 同域判例。
+⑥查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related knowledge:skills/cw-crossline-assets/SKILL.md`｜`--backlinks <doc>`｜`--hotspots <doc>`——xlink 查询 CLI（机械面 vlt:xlink/·数据面 knowledge:xlink/·总索引 knowledge:xlink/INDEX.md）。
+
+候选对齐注：本段=pilot 账号级修订先例（rocqwash-mcp-calling）的候对齐落形·其余技能夹各自同波对齐（SHARED-BRIEF-RESTORE-20261229 §5）。
+注：文末机械尾索引块（xlink:auto-v1）归 P5 driver xlink_build.py 注入·镜像三址（knowledge/CI/Compile）同步亦归 driver——本席只修 zcode master（次序铁律=注入后同步·r4 冷读镜像缺块教训）。
