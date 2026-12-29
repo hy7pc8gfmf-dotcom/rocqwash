@@ -101,6 +101,15 @@ Evidence.  --selftest on frozen in-process vectors (anchor vectors are
   --anchor-source rc2; default (flag absent) reruns byte-identical to the
   pre-audit face.
 
+Release-wave battery clause (U3-3, the K45 cure).  The six-face release
+  battery - the five in-repo PRM faces (prm_pack, prm_route, prm_score,
+  prm_ledger, verify_prm_install) plus the server face selftest - is the
+  mandatory wave-out gate: every release-package landing reruns all six
+  selftests and records rc0 per face before the package ships.  A rerun a
+  seat chose to do once is not a gate; the red this cures (K45) is a
+  release wave shipping a face untouched with its selftest unrun in-wave,
+  green only because a later roll reran it voluntarily.
+
 Exit-codes.  0 score emitted (a false green is calibration data: rc0 with
   zero_tolerance_ok false; an anchor-unavailable outcome is likewise data:
   the anchor block reports status unavailable with the reason and a null

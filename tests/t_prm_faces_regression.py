@@ -85,13 +85,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS_DIR = os.path.join(ROOT, "tools")
 
 SCHEMA_ANCHORS = {
-    # Line pins re-measured at PRM-FBUP2-20261221 (the wave-1 pins rotted:
-    # route L53/score L82/pack L128/ledger L75 predate the docstring
-    # increments and were already stale at clone HEAD 3f9990b).
+    # Line pins re-measured at PRM-FBUP3-20261229 (the fbup2 pins rotted the
+    # same way their fbup1 predecessors did: the fbup3 face features shifted
+    # score +9 / pack +16 / ledger +4; route stayed put).
     "route": ("prm_route.py", 249, 'SCHEMA = "rocqwash-prm-route/1"'),
-    "score": ("prm_score.py", 213, 'SCHEMA = "rocqwash-prm-score/1"'),
-    "pack": ("prm_pack.py", 138, 'SCHEMA = "rocqwash-prm-pack/1"'),
-    "ledger": ("prm_ledger.py", 148, 'SCHEMA = "rocqwash-prm-ledger/1"'),
+    "score": ("prm_score.py", 222, 'SCHEMA = "rocqwash-prm-score/1"'),
+    "pack": ("prm_pack.py", 154, 'SCHEMA = "rocqwash-prm-pack/1"'),
+    "ledger": ("prm_ledger.py", 152, 'SCHEMA = "rocqwash-prm-ledger/1"'),
 }
 
 PASS_MARKS = {

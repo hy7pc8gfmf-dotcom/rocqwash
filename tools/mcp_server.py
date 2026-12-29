@@ -997,7 +997,12 @@ def _face_exp_list(msg_id, arguments):
         "count=0 confirms absence under the given filter. Do NOT re-list "
         "with tag variants. If you intend to add an entry, call exp_append "
         "now -- it is idempotent (a repeat append returns the existing id "
-        "and writes nothing), so pre-append dedup lookups are unnecessary."
+        "and writes nothing), so pre-append dedup lookups are unnecessary. "
+        "This face reads the card index only: rows appended by exp_append "
+        "land in the docs/exp-ledger.jsonl ledger store, so a count=0 here "
+        "is not proof a batch row is absent - read that store back with "
+        "exp_list store=ledger (id/batch/actor filters), the two-store "
+        "split is the standing shape (U3-6)."
     )
     with _EXP_LOOP_LOCK:
         if len(rows) == 0:
@@ -4498,7 +4503,17 @@ TOOL_SPECS = [
             "numbers fail to parse lands an honest UNPARSED row, "
             "including an integer literal over the interpreter digit "
             "limit (the typed basis names the limit and the measured "
-            "digit counts).  One "
+            "digit counts).  Worked claim-emission examples (U3-24): "
+            "claims may be derived from frozen evidence - re-express a "
+            "cited recorded quantity as a rational-bound row (6/6 PASS "
+            "recipe, zb54:8) - or from this face's own constants (the "
+            "frozen selftest group's vector count, emitted as one "
+            "selftest-count claim row: 13/13 PASS zero float, zb54:24); "
+            "both variants pass the probe unmodified, and a hand-typed "
+            "denominator with slipped zeros earns an honest FAIL row, "
+            "not a face correction (the power-of-ten guard proposal "
+            "stays a registered decision, GAP-B-7, pending its owner's "
+            "design review - not implemented here).  One "
             "JSON report line: per-claim verdicts (PASS / FAIL / PLANNED "
             "/ UNPARSED) with the exact executed comparison recorded in "
             "each row basis, counts wrapped {value, basis}, and the "
@@ -4560,16 +4575,21 @@ TOOL_SPECS = [
             "json) immediately after the call returns, and a caller that "
             "can collide passes out=<caller-named dir> to land the whole "
             "batch under its own root.  Statement grammar scope: the "
-            "block matcher is Lean-gated (lowercase theorem/def "
-            "declarations); Coq/Rocq capital-Theorem blocks land honest "
-            "UNPARSED rows by design today - the grammar acceptance is "
-            "deferred, never silently, and Coq-domain casts should route "
-            "to the in-roster Coq-domain face vacgen_coq_generate, which "
-            "parses the same statement faces over --from-v (statement_"
-            "coq_gate serves the per-statement Coq gate check); the "
-            "vacgen_coq from-v enumeration itself does not yet enumerate "
-            "Definition:Prop heads - that residue is GAP-[PRMFBUP2]-[29], "
-            "registered, not silently dropped.  The from-statements block "
+            "block matcher is case-insensitive (the U2-13 cure): the "
+            "lowercase theorem/def spellings and the capital-Theorem "
+            "Coq faces (Theorem/Lemma/Example/Corollary) cast exactly "
+            "alike over the theorem/lemma/def/abbrev/example/instance/"
+            "axiom/opaque/corollary head set, with the "
+            "C4.2 front gate: only theorem-face heads (theorem/lemma/"
+            "example/instance/corollary) reach the classifier and every "
+            "other head front-rejects as the honest non-theorem-declaration "
+            "marker; a Coq Definition block lands an honest UNPARSED row "
+            "here, and Coq-domain batch enumeration rides the in-roster "
+            "Coq-domain face vacgen_coq_generate over --from-v "
+            "(statement_coq_gate serves the per-statement Coq gate check), "
+            "whose enumeration now covers Prop-valued Definition heads - "
+            "the U3-9 cure of GAP-[PRMFBUP2]-[29], landed, not deferred.  "
+            "The from-statements block "
             "grammar casts only declarations carrying a top-level := body "
             "(the value-bearing form): a statement-only block lands an "
             "honest UNPARSED row, never a fabricated skeleton.  "
@@ -4620,7 +4640,10 @@ TOOL_SPECS = [
             "Lean domain - dual-domain coverage, the sibling CLIs share no "
             "code path).  The batch face enumerates line-start Rocq "
             "assertion statements in the --from-v .v file or *.v directory "
-            "walk (.git skipped), splits each statement into premise and "
+            "walk (.git skipped) plus Prop-valued Definition heads (the "
+            "U3-9 cure of GAP-[PRMFBUP2]-[29]: Definition name : Prop := "
+            "body enumerates and decomposes at its pre-assign Prop type "
+            "face; a non-Prop definition never enumerates), splits each statement into premise and "
             "conclusion faces, classifies every face against the data-driven "
             "taxonomy table (zero family knowledge in-engine), and reports "
             "the Coq-L3 coverage per statement and per batch, with honest "
@@ -5716,7 +5739,7 @@ TOOL_SPECS = [
         ),
         "schema": _object_schema(
             {
-                "spec": {"type": "string", "description": "pack spec json: chain, post_deltas, action, evidence (file/line/text), optional evidence_md5 pins, resolve logical-to-path map, optional emit_paths renames (tool-required unless selftest); CLI flag --spec"},
+                "spec": {"type": "string", "description": "pack spec json: chain (chain_id/chain_type/round required; step_no optional - a spec may omit it), post_deltas, action (diff_hunks/auth_span required; recipe_step_ref optional - a spec may omit it), evidence (file/line/text), optional evidence_md5 pins, resolve logical-to-path map, optional emit_paths renames (tool-required unless selftest); CARRIER FORM: a path to the caller-written spec file - an inline JSON string is opened as a relative path and exits 9 spec-unreadable, so write the spec to disk first; CLI flag --spec"},
                 "out": {"type": "string", "description": "emit the verified pack json to this caller-named path; CLI flag --out"},
                 "rubric_ver": {"type": "string", "description": "rubric version stamped into the pack (default R-PRM-1.2); CLI flag --rubric-ver"},
                 "selftest": {"type": "boolean", "description": "run the frozen fixture group in-process and exit (takes no other flag); bare CLI flag --selftest"},
@@ -5737,10 +5760,18 @@ TOOL_SPECS = [
             "pack is the judge's sole permitted input and carries no ground "
             "truth and no local paths.  The pack md5 is the calibration "
             "ledger's content key and is deterministic across reruns of the "
-            "same spec bytes.  rc 0 emits the pack and one summary JSON "
-            "line; rc 1 names every red quote or pin on stderr and writes "
-            "no out (fail loud, never a partial pack); rc 2 usage.  "
-            "--selftest runs the frozen fixture group offline in-process."
+            "same spec bytes.  CARRIER FORM (U3-23): --spec is a path to a "
+            "caller-written spec file - an inline JSON string is opened as "
+            "a relative path and exits 9 spec-unreadable; write the spec "
+            "to disk first.  Blindness leak watch (U3-25): an evidence "
+            "quote whose text carries a machine-path face (drive-letter, "
+            "UNC, or unix-home absolute) prints one PACK-WARN line naming "
+            "the evidence index - the quote still verifies verbatim and "
+            "the pack still emits; the caller decides whether to re-quote.  "
+            "rc 0 emits the pack and one summary JSON line; rc 1 names "
+            "every red quote or pin on stderr and writes no out (fail "
+            "loud, never a partial pack); rc 2 usage.  --selftest runs "
+            "the frozen fixture group offline in-process."
         ),
     },
     {
@@ -5854,7 +5885,14 @@ TOOL_SPECS = [
             "--anchor-source re-check and the U2-3 --anchor-required "
             "audit mode whose unavailable/zero-anchored-rows answers rc5 "
             "with the payload still shipped) stays CLI-side, exactly "
-            "like the rest of the anchor option family.  Output: one "
+            "like the rest of the anchor option family.  Release-wave "
+            "battery clause (U3-3, the K45 cure): the six-face release "
+            "battery - the five in-repo PRM faces (prm_pack, prm_route, "
+            "prm_score, prm_ledger, verify_prm_install) plus the server "
+            "face selftest - is the mandatory wave-out gate, rerun rc0 "
+            "on every release-package landing; a voluntary rerun is not "
+            "a gate, and shipping a release face with its selftest "
+            "unrun in-wave is exactly the red K45 records.  Output: one "
             "JSON line {schema, metric_rubric, "
             "counts, per_label, summary[, per_route]}.  rc 0 emits the "
             "score line; rc 9 names every offending row on stderr and "
@@ -5884,7 +5922,7 @@ TOOL_SPECS = [
         ),
         "schema": _object_schema(
             {
-                "append": {"type": "string", "description": "caller-written round record json to append: exactly the eight fields round, rubric_ver, domain, pilot_n (non-negative integer), metrics (json object, finite numbers only), verdict (admitted|not-admitted|pending), actor, batch - any deviation exits 9 before any write; CLI flag --append"},
+                "append": {"type": "string", "description": "caller-written round record json to append: exactly the eight fields round, rubric_ver, domain, pilot_n (non-negative integer), metrics (json object, finite numbers only), verdict (admitted|not-admitted|pending), actor, batch - any deviation exits 9 before any write; CARRIER FORM (U3-23): a path to the caller-written record file - an inline JSON string is read as a path and exits 9, so write the record to disk first; CLI flag --append"},
                 "read": {"type": "boolean", "description": "read ledger rows back, one compact json per line (combine with --domain to filter; zero matches are data, never an error); bare CLI flag --read"},
                 "state": {"type": "boolean", "description": "report {domain, admission_state, last_round} for one domain, where admission_state is the verdict of the last matching row in file order (requires --domain); bare CLI flag --state"},
                 "stats": {"type": "boolean", "description": "fold the ledger into one aggregate line {domains, rows, total_domains} over the per-domain admission states (an optional --domain narrows; zero match exits 9); bare CLI flag --stats"},
@@ -5901,7 +5939,10 @@ TOOL_SPECS = [
             "rocqwash-prm-ledger/1): the single append/read port of "
             "docs/prm-calibration-ledger.jsonl, one JSON object per line, "
             "append-only.  --append validates one caller-written "
-            "calibration-round record (the actor rides every row verbatim "
+            "calibration-round record - the --append value is a path to "
+            "the record file (an inline JSON string is read as a path and "
+            "exits 9; write the record to disk first, the U3-23 carrier "
+            "form) (the actor rides every row verbatim "
             "per the blind-eval law, and the content fingerprint over the "
             "carrier fields - byte-identical to the tools/exp_port.py "
             "seen-set contract - keeps a rerun at zero new rows while a "

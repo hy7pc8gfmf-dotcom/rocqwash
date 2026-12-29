@@ -30,7 +30,11 @@ Purpose.  Single append/read port of the PRM calibration-round ledger (one
 Interface.  `prm_ledger.py --append P | --read [--domain D] | --state
   --domain D [--ledger P] | --stats [--domain D] | --stale-pending
   [--threshold-days N] [--now STAMP] [--domain D] [--ledger P] |
-  --selftest`.  Exactly one action flag per run.
+  --selftest`.  Exactly one action flag per run.  Carrier form (U3-23/U3-4):
+  P is a path to the caller-written record file - an inline JSON string is
+  read as a path and exits 9 naming the resolved location, so write the
+  record to disk first (the WX01-07 rc9 receipt shape; the face now states
+  the carrier form instead of teaching it only through the refusal).
 
 Dependencies.  Python 3 standard library only; zero network; zero subprocess;
   plain JSONL with one-process-at-a-time discipline; the fingerprint helper
