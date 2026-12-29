@@ -46,9 +46,11 @@ FIXTURE = {
 }
 
 # Byte pin: the exact no-parameter payload text over the fixture above,
-# captured from the pre-batch implementation and re-proven byte-identical
-# on the post-batch face (json.dumps sort_keys form, 919 chars).  Any
-# drift in the without-parameter face breaks this pin loudly.
+# re-captured at PRM-FBUP3-20261229 (the U3-6 two-store split note extended
+# the face hint; the fbup2-era pin predated that sentence and broke loudly -
+# same pin-rot family as the face schema line pins, refresh is dated).
+# json.dumps sort_keys form, 1211 chars.  Any drift in the without-parameter
+# face breaks this pin loudly.
 NO_PARAM_BYTES = (
     '{"count": 4, "dedup_final": true, "entries": [{"batch": "u17", "id": "EXP-B1-A", '
     '"path": "experience/EXP-B1-A.md", "tags": ["alpha"], "type": "tool-lesson"}, '
@@ -60,7 +62,11 @@ NO_PARAM_BYTES = (
     'result is final data, not a progress signal: count=0 confirms absence under the '
     'given filter. Do NOT re-list with tag variants. If you intend to add an entry, '
     'call exp_append now -- it is idempotent (a repeat append returns the existing id '
-    'and writes nothing), so pre-append dedup lookups are unnecessary.", "schema": '
+    'and writes nothing), so pre-append dedup lookups are unnecessary. This face '
+    'reads the card index only: rows appended by exp_append land in the '
+    'docs/exp-ledger.jsonl ledger store, so a count=0 here is not proof a batch row '
+    'is absent - read that store back with exp_list store=ledger (id/batch/actor '
+    'filters), the two-store split is the standing shape (U3-6).", "schema": '
     '"rocqwash-exp-list/1", "total": 4, "unparsable_entries": 0}'
 )
 
