@@ -653,3 +653,17 @@ Cycle-3 entry, kept as written: the version anchor then at the top (5829f6d) lag
 **(d) U2-15 划入本块的计数面残留读数**：冻结向量计数面按面各异——两世代 census 采集仍读 "run the frozen 42-vector group in-process and exit; takes no other flag"（clone `docs/census-tools.json:8974`·家址 `:8562`），而 clone 活常量读 `SELFTEST_VECTOR_COUNT = 70`（`tools/numeric_probe.py:98`·铸块时点实测；U2-15 cert 记录的是装配时点树上的 57@:73，impl2-faces 自检向量本轮中途落岸已把常量推进——残留类＝采集对活的漂移，在全部已测世代下都成立：采集 42 对活 53（家址 argparse help）/57（装配时点）/70（铸块时点））、clone argparse help 已无计数词（"run the frozen vector group"）、家址树 argparse help 仍读 "53-vector"。`docs/mcp.md` 计数行仍读 "68 entries"（:54）与 "exactly 74 tools"（:284）对两活名册（家址 79／clone 83·均本会话复测）；该文件的 dated 勘误属 U2-15 文档半边、本轮 ask 未枚举——在此登记、不在此投。
 
 来源锚同 .md 面块：ops T1-R1/T1-R2/T1-R3·反馈行 ZB57:2/ZB57:13/ZB97:13/ZB98:11/ZB99:1/zt123:1/zt120:5/ZB101:1·ledger U2-15·gaps.md GAP-[PRMFBUP]-[12]。铸块 2026-12-21·impl2-docs·分支 `feat/prm-fbup2-20261221`·测量全部本会话一手。*append-only——下一世代读数落新 dated 块，禁改本块。*
+
+## 勘误登记，2026-12-29（波 PRM-FBUP3-20261229·append-only dated 块）
+
+> 范围＝仅本波 ops 失配命中行——census／名册计数面失配族（fb3-cluster-ops O-6·24 行·治理行 `pi-red32-028-wave-return-20261227:prm-feedback.jsonl:18`·gaps.md unified-13），外加 fb3-b10 GAP-1 跨条目登记（73 行·unified-37）与 fb3-schema-audit curated C3 佐证。上方 2026-12-20 与 2026-12-21 两块逐字节保留；以下读数全部本会话（2026-12-29）一手·波 clone `feat/prm-fbup3-20261229`·HEAD `3535ebed9e271f5d58acc0d2f3a89c22d5434789`。
+
+**(a) 服务侧 census 世代（O-6 核心·本会话复鸣）。** `capability_index` 面服务的 census 仍是家址 88 行件（`D:/ComplexAnalysis/rocqwash/docs/census-tools.json`·`generated_at_utc` 2026-11-29T22:36:04Z·`git_head_recorded` `01290de4...`·零 `prm_*` 行·statement 行仅 `statement_identity.py`）：`mode=summary` 渲染 88 行、零 `prm_*` 行、无 `statement_probes`／`rocq_build` 行；本会话经 MCP 面复鸣 typed 拒答——`tool=prm_pack` 与 `tool=statement_probes` 各答 exit code 2："no census entry for '<face>' (88 tools in D:\ComplexAnalysis\rocqwash\docs\census-tools.json; pass the census name)"。会话名册六面俱在（`prm_pack`／`prm_ledger`／`prm_route`／`prm_score`／`statement_probes`／`rocq_build`），家址树自身现存 103 个 `tools/*.py`（本会话活数）：服务侧 census 落后自家树 15 件·PRM 族世代在内。普查缺席≠服务缺席；`--tool` 拒答文本的 census 范围指针（2026-12-20 块保留的 option-B 措辞）仍保留给 face lane——file-plan W-6 点名·本块不代投。
+
+**(b) clone census 世代与其冻结 pin（U3-7）。** 波 clone `docs/census-tools.json` 读 106 文件行（`generated_at_utc` 2026-12-24T04:26:38Z）·九件 PRM 族工具文件全在；clone 树 HEAD 实数 106 个 `tools/*.py`（行集对树·相等）。其 `git_head_recorded` pin 冻结在 `01290de4...`（该件最后改于 #263·`736c1cb`·2026-12-24）而树 HEAD 读 `3535ebed9e27...`：pin 滞后在此点名·禁静默覆写——U3-7 的 bound 把对账落成指针集，`census_rescan --merge` 刷新本身留归 census lane（file-plan W-6·本席四任务 ask 未枚举·升级卷 §11 以 IN-FLIGHT 登记）。
+
+**(c) 结构类性质未变（交叉引用保留）。** 2026-12-21 块 (b) 的解释逐字节成立：in-server `builtin`／`task` 面、verify 树面、面名≠文件名映射类按构造无自有 py-file census 行。本波增量仅是四面 PRM 现已在会话名册而在册 census 全无 `prm_*` 行；消费者按黏性律对在册名册判类、不按普查判类；census 吸纳-vs-标注政策仍留 GAP-[PRMFBUP]-[12] 归 census owner。
+
+来源锚：ops O-6（`mined/dispositions/fb3-cluster-ops.json`·波 PRM-FBUP3-20261229·治理行 pi-red32-028:18）；fb3-b10 GAP-1 登记（73 行·unified-37）；fb3-schema-audit curated C3＋claim-9；ledger `design/upgrade-ledger3.json` U3-7；gaps.md unified-13／unified-37 与承袭 GAP-[PRMFBUP]-[12]。铸块 2026-12-29·impl3-docs·分支 `feat/prm-fbup3-20261229`；读数全部本会话一手。
+
+*append-only——下一个世代读数落新 dated 块，禁改本块。*

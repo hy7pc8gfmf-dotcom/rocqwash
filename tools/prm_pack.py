@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.7, U2-2 rubric_ver admission guard merged onto the UPG-21 pointer + cross-copy guard) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.8, U3-23 carrier-form line + U3-25 blindness-leak watch + U3-15 optional-key markings, on the v1.7 U2-2 rubric_ver admission guard) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -14,15 +14,31 @@ Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   stamp; and an implicit run that omits --rubric-ver names the built-in
   default it is about to stamp on stderr before stamping it (the corpus
   caught packs silently carrying the default while the wave pin differed).
+  U3-23/U3-25/U3-15 (PRM-FBUP3-20261229): (a) carrier form - --spec is a
+  path to the caller-written spec file; an inline JSON string opens as a
+  relative path and exits 9 (spec unreadable), so write the spec to disk
+  first (three waves re-derived this through typed refusals; the face now
+  states it); (b) blindness-leak watch - an evidence quote whose verified
+  line carries a machine-path face (drive-letter / UNC / unix-home; the
+  registered vocabulary sits at MACHINE_PATH_RE) prints one PACK-WARN line
+  naming the evidence index and the pattern family (never the path value)
+  and rides the summary "warnings" key (absent when empty; the quote still
+  verifies verbatim, the pack still emits, pack md5 bytes unchanged - a
+  warning family, never a red); (c) the spec schema marks chain.step_no and
+  action.recipe_step_ref optional - the face accepts a spec omitting them
+  (pi-red32-023-pack:1 accepted the omission while the docs marked them
+  required; now marked as the behavior already is).
 
-Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`,
+Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`
+  (SPEC is a path to the spec json file - an inline JSON string is read as
+  a path and exits 9, the U3-23 carrier form),
   or the batch form `--spec-dir DIR`: every top-level `*.json` in DIR is
   packed to `DIR/_packs/<name>.pack.json` with one summary line per pack;
   subdirectories (including packs/outputs and _packs itself) are never
   scanned, so reruns are idempotent.
-  Spec json fields: chain{chain_id,chain_type,step_no,round,step_id?,step_kind?},
+  Spec json fields: chain{chain_id,chain_type,step_no?,round,step_id?,step_kind?},
   post_deltas{wound_closed,gates_delta,ledger_delta,artifact_delta},
-  action{diff_hunks,recipe_step_ref,auth_span}, pre_state (optional passthrough),
+  action{diff_hunks,recipe_step_ref?,auth_span}, pre_state (optional passthrough),
   evidence[{file,line|volume_line,text,note?}], evidence_md5[{file,md5}]
   (required pins since v1.2), resolve{logical: absolute_path},
   emit_paths{logical: emitted_path} (optional).  v1.2 strict spec top-level
@@ -446,6 +462,9 @@ def build_pack(spec, rubric_ver):
         "evidence_verified": sum(1 for e in evidence_out if e["verify"] == "ok"),
         "evidence_drift": sum(1 for e in evidence_out if e["verify"] == "drift"),
         "md5_pins": len(spec.get("evidence_md5", []) or []),
+        # U3-25: the blindness-leak watch rides the stats, never the pack
+        # body - the pack md5 bytes stay unchanged.
+        "path_leak_warnings": path_leak_warnings(evidence_out),
     }
     return pack, stats
 
@@ -490,6 +509,45 @@ def _emit_warnings(warnings):
     return warnings
 
 
+# U3-25 (PRM-FBUP3-20261229): blindness-leak watch.  The pack body carries
+# no local paths by construction - but a verified quote rides its SOURCE
+# line verbatim, and that line can embed a machine path (the
+# pi-red32-029-prm-pack:3 leak: a coqc.exe command line inside a verified
+# quote; the face answered GREEN while a seat-side scan caught it).  This
+# is the face-teeth version of the three-wave blind-pack grep practice
+# (017-pack:1).  It is a warning family, never a red: the quote still
+# verifies and the pack still emits; the caller decides whether to
+# re-quote.  The pattern vocabulary is pinned here (registered): Windows
+# drive-letter faces, UNC share faces, and unix home-absolute faces.
+# Warnings ride the run summary "warnings" key (absent when empty) - the
+# pack md5 bytes are unchanged by design.
+MACHINE_PATH_RE = re.compile(
+    r"\b[A-Za-z]:[/\\][^\s\"']{0,120}"              # drive-letter face
+    r"|\\\\[A-Za-z0-9_.-]+\\[^\s\"']{0,120}"        # unc share face
+    r"|/(?:home|Users|root)/[A-Za-z0-9_.-]{1,64}"   # unix home-absolute face
+)
+
+
+def path_leak_warnings(evidence_out):
+    """One warning message per evidence quote whose verified line carries a
+    machine-path face (U3-25).  The message names the evidence index and
+    the pattern family only - never the path value - so the warning
+    itself stays blindness-safe."""
+    out = []
+    for i, item in enumerate(evidence_out):
+        m = MACHINE_PATH_RE.search(item.get("text", ""))
+        if m:
+            head = m.group(0)
+            family = ("drive-letter" if len(head) > 1 and head[1] == ":"
+                      else "unc" if head.startswith("\\\\")
+                      else "unix-home")
+            out.append(
+                "evidence %d quote carries a machine-path face (%s); the "
+                "quote verified verbatim - re-quote or accept the leak"
+                % (i, family))
+    return out
+
+
 def _write_json(path, payload):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
@@ -510,6 +568,7 @@ def run(spec_path, out_path, rubric_ver):
         pack, stats = build_pack(spec, rubric_ver)
     except PackRed as red:
         return _fail(red.messages)
+    warnings = warnings + _emit_warnings(stats.get("path_leak_warnings", []))
     payload = json.dumps(pack, ensure_ascii=False, indent=1)
     digest = hashlib.md5(payload.encode("utf-8")).hexdigest()
     if out_path:
@@ -576,6 +635,7 @@ def run_dir(dir_path, rubric_ver):
             print(json.dumps(summary, ensure_ascii=False))
             all_green = False
             continue
+        warnings = warnings + _emit_warnings(stats.get("path_leak_warnings", []))
         _write_json(out_path, pack)
         summary = {
             "spec": name,
@@ -1082,6 +1142,73 @@ def _selftest():
     check(
         "V17 implicit default pack bytes identical",
         open(out17_def, "rb").read() == pack17_exp_bytes,
+    )
+
+    # V18 (v1.8 U3-25): an evidence quote whose verified source line
+    # carries a machine-path face prints one PACK-WARN naming the evidence
+    # index and the pattern family (never the path value), rides the
+    # summary "warnings" key, and the pack still emits rc 0 with the pack
+    # body unchanged by the watch (the leak rides the quote text, exactly
+    # the pi-red32-029-prm-pack:3 leak shape).  Negative control: a clean
+    # quote set stays warning-free.
+    leak_line = "ran D:/tools/coqc.exe -q fixture.v"
+    src18 = os.path.join(work, "vol18.md")
+    with open(src18, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(["# header", leak_line, "clean tail line"]))
+    spec18 = dict(spec)
+    spec18["evidence"] = [
+        {"file": "vol18", "volume_line": "L2", "text": "D:/tools/coqc.exe"},
+    ]
+    spec18["evidence_md5"] = spec["evidence_md5"]
+    spec18["resolve"] = {"vol18": src18, "probe": probe}
+    spec_path18 = os.path.join(work, "spec18.json")
+    json.dump(spec18, open(spec_path18, "w", encoding="utf-8"))
+    out18 = os.path.join(work, "pack18.json")
+    buf_out18 = io.StringIO()
+    buf_err18 = io.StringIO()
+    old_out18, old_err18 = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = buf_out18, buf_err18
+    try:
+        rc18 = run(spec_path18, out18, DEFAULT_RUBRIC_VER)
+    finally:
+        sys.stdout, sys.stderr = old_out18, old_err18
+    summary18 = [json.loads(l) for l in buf_out18.getvalue().splitlines() if l.strip()]
+    check(
+        "V18 leak warns and pack still emits",
+        rc18 == 0 and os.path.isfile(out18)
+        and "PACK-WARN: evidence 0 quote carries a machine-path face "
+            "(drive-letter)" in buf_err18.getvalue()
+        and bool(summary18) and bool(summary18[0].get("warnings"))
+        and "drive-letter" in summary18[0]["warnings"][0]
+        and "D:/tools" not in summary18[0]["warnings"][0],
+        "rc=%s err=%r" % (rc18, buf_err18.getvalue().strip().splitlines()[:1]),
+    )
+    pack18 = json.load(open(out18, encoding="utf-8"))
+    check(
+        "V18 leak rides quote verbatim in pack body",
+        pack18["evidence"][0]["text"] == leak_line
+        and "warnings" not in json.dumps(pack18),
+        pack18["evidence"][0]["text"][:40],
+    )
+    spec18n = dict(spec)
+    spec18n["evidence"] = [
+        {"file": "vol18", "volume_line": "L3", "text": "clean tail line"},
+    ]
+    spec18n["resolve"] = {"vol18": src18, "probe": probe}
+    spec_path18n = os.path.join(work, "spec18n.json")
+    json.dump(spec18n, open(spec_path18n, "w", encoding="utf-8"))
+    out18n = os.path.join(work, "pack18n.json")
+    buf_err18n = io.StringIO()
+    old_err18n = sys.stderr
+    sys.stderr = buf_err18n
+    try:
+        rc18n = run(spec_path18n, out18n, DEFAULT_RUBRIC_VER)
+    finally:
+        sys.stderr = old_err18n
+    check(
+        "V18 clean quotes stay warning-free",
+        rc18n == 0 and "PACK-WARN" not in buf_err18n.getvalue(),
+        "rc=%s err=%r" % (rc18n, buf_err18n.getvalue().strip().splitlines()[:1]),
     )
 
     print("prm_pack selftest:", "PASS" if ok else "RED")
