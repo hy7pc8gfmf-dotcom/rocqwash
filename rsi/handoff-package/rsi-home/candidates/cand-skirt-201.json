@@ -1,0 +1,190 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-skirt-201",
+  "type": "observation",
+  "tier": "primary-refine",
+  "round": "SKIRTPREP-20261218",
+  "seat": "rsi-cand-skirt (report step, five-step RSI ring)",
+  "minted": "2026-12-19",
+  "one_change": "no change of ours - report-round candidate that consolidates the born-leg injury list of the 137-piece skirt pool and proposes four one-change repair prescriptions for the next repair round (this wave is forbidden to touch any .v content)",
+  "ground_truth": {
+    "method": "report-seat own mechanical reading, not reused seat-report numbers: per-piece .vo presence and 8-byte vo magic over the candidate tree, plus a duplicated-header static signature scan over the stage source",
+    "pool_pieces": 137,
+    "vo_ok": 114,
+    "vo_missing": 23,
+    "artifact": "data/report-cand201-pool-verify.json"
+  },
+  "injury_list": [
+    {
+      "row": 1,
+      "pieces": [
+        "cwb_skirt_b84",
+        "cwb_skirt_b85",
+        "cwb_skirt_b86",
+        "cwb_skirt_b87",
+        "cwb_skirt_b88"
+      ],
+      "shard": 8,
+      "state": "RED rc=1 in 4-6 s, .vo absent, compile error 'illegal begin of vernac' at the duplicated header tail",
+      "class": "content injury, duplicated header tail (naked vernac before the first Require); static signature re-proven by this seat: regex count of 'leaf order. *)' = 2 on each of the five, 0 or 1 everywhere else in the pool",
+      "rode_path": "the corruption is present in the CLEAN4 stage face of record and rode the md5-verified staging path (born-sk8 finding, re-proven here)",
+      "evidence": [
+        "data/born-sk8.json",
+        "findings/born-sk8.md",
+        "data/report-cand201-pool-verify.json:duplicated_header_signature_hits"
+      ],
+      "wave_redline_note": "registered, not repaired - zero .v change this wave; repair waits for a repair round under a new order"
+    },
+    {
+      "row": 2,
+      "pieces": [
+        "planb4_u4c3_freezewin_40"
+      ],
+      "shard": 12,
+      "state": "RED rc=1 in 7 s, .vo absent, 'Unable to locate library planb4_u4c3_freezewin_s2' at line 33",
+      "class": "missing module, pre-registered as GAP-[SKIRTPREP]-4 (stage-dep) and predicted by doctor row W1; the seeded vos healed the missing-vo facet, the missing-module half remains",
+      "evidence": [
+        "work/shots-sk12/log_12_11_planb4_u4c3_freezewin_40.txt",
+        "data/born-sk12.json",
+        "findings/stage-dep.md:3",
+        "findings/rsi-doctor.md:63"
+      ],
+      "wave_redline_note": "disposition stays with the main session: defer the piece or land s2 in a repair round"
+    },
+    {
+      "row": 3,
+      "pieces": [
+        "cwb_skirt_b49",
+        "cwb_skirt_b50",
+        "cwb_skirt_b51",
+        "cwb_skirt_b52",
+        "cwb_skirt_b53",
+        "cwb_skirt_b54",
+        "cwb_skirt_b55"
+      ],
+      "shard": 5,
+      "state": "RED rc=1 in 5-27 s per data/born-sk5.rows.tsv, .vo absent, zero error text captured (the seat log directory work/logs-born-sk5 is empty and the rows carry no excerpt column)",
+      "class": "UNCLASSIFIED - evidence gap, registered as GAP-[SKIRTPREP]-17; statically NOT the b84-b88 family (header signature count = 1 on all seven; requires are stdlib-only NArith, resolved per stage-dep adjudication); shots byte-clean (born-sk7 cross-seat scan + this seat's own read of shot_5_01.cmd)",
+      "evidence": [
+        "data/born-sk5.rows.tsv",
+        "work/shots-born-sk5/shot_5_01.cmd",
+        "data/report-cand201-pool-verify.json"
+      ],
+      "wave_redline_note": "re-fire with per-piece stderr capture before any classification is believed"
+    },
+    {
+      "row": 4,
+      "pieces": [
+        "cwb_skirt_b56",
+        "cwb_skirt_b57",
+        "cwb_skirt_b58",
+        "cwb_skirt_b59",
+        "cwb_skirt_b60"
+      ],
+      "shard": 5,
+      "state": "no compile row exists (leg stopped after b55 at 23:57:14), .vo absent",
+      "class": "incomplete leg, no closing report for shard 5 exists anywhere under findings/",
+      "evidence": [
+        "data/born-sk5.rows.tsv",
+        "data/report-cand201-pool-verify.json"
+      ]
+    },
+    {
+      "row": 5,
+      "pieces": [
+        "cwb_skirt_b48"
+      ],
+      "shard": 4,
+      "state": "no compile row; the piece log work/born-sk4/cwb_skirt_b48.out.log freezes mid-flight at mtime 2026-12-19 00:09 with cpu_guard gear-3 duty-throttle lines and no verdict - the same external-kill moment born-sk1 registered (born-sk1.md section 5, event 1)",
+      "class": "external kill mid-compile; the seat's rows face stopped at 11 green rows (b36-b47) while its own final.txt claims 'RUN_DONE 12 rows'",
+      "evidence": [
+        "work/born-sk4/rows.jsonl",
+        "work/born-sk4/final.txt",
+        "work/born-sk4/cwb_skirt_b48.out.log",
+        "findings/born-sk1.md:66"
+      ],
+      "wave_redline_note": "evidence-bookkeeping mismatch registered as GAP-[SKIRTPREP]-19"
+    },
+    {
+      "row": 6,
+      "pieces": [
+        "cwb_skirt_b81",
+        "cwb_skirt_b82"
+      ],
+      "shard": 7,
+      "state": "no compile row; rows stop at b80 (ts 23:54:17); the seat reading data/born-sk7.json is marked INTERIM with the compile leg IN-FLIGHT at receipt time; no closing report exists",
+      "class": "incomplete leg (session end)",
+      "evidence": [
+        "work/born-sk7-rows.jsonl",
+        "data/born-sk7.json",
+        "work/born-sk7-logs"
+      ]
+    },
+    {
+      "row": 7,
+      "pieces": [
+        "cwb_skirt_b125",
+        "cwb_skirt_b126"
+      ],
+      "shard": 11,
+      "state": "no compile row; rows stop at b124 (ts 23:49:32); the seat left a PRM feedback artifact (findings/prm-feedback/born-sk11.json) but no closing report and no reading face under data/",
+      "class": "incomplete leg (session end)",
+      "evidence": [
+        "work/shots-sk11/rows_sk11.jsonl",
+        "findings/prm-feedback/born-sk11.json"
+      ]
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "P1",
+      "one_change": "in the repair round, regenerate the duplicated header tail of the five pieces cwb_skirt_b84..b88 (one header closer before the first Require) and re-run their five born shots",
+      "target_surface": "main_tree_v_content (repair round only; forbidden this wave by the pure-constructive redline)",
+      "grounds": "compile face: 5 reds share one mechanical family; a header-shape lint (duplicate-header-closer scan, the exact regex this seat ran) would have caught all five before any compile minute",
+      "gate_gap_evidence": "gate4ext passed all five (born-sk8: 11/11 PASS over shard 8) - the header face the gates scan reads is not the face the compiler reads"
+    },
+    {
+      "id": "P2",
+      "one_change": "re-fire shard 5 (b49..b60) with a driver that tees every shot's stdout and stderr into work/logs-born-sk5/<piece>.log and carries an excerpt column in its rows, before any injury class is assigned",
+      "target_surface": "local_runner_param (driver form only; no gate, no yml, no .v)",
+      "grounds": "seven reds with zero captured error text cannot enter the E-class registry; classification without evidence violates the fail-loud law"
+    },
+    {
+      "id": "P3",
+      "one_change": "resume the five never-finished pieces (b48, b81, b82, b125, b126) with a skip-if-green re-entrant driver (the born-sk2 g4 pattern) so a session loss costs minutes, not a shard",
+      "target_surface": "local_runner_param (driver form only)",
+      "grounds": "all five are statically sound pieces (header signature clean, stdlib-only requires per shard cards); their absence is pure leg interruption, the wave's largest recoverable compiled-count gap (5 pieces)"
+    },
+    {
+      "id": "P4",
+      "one_change": "for planb4_u4c3_freezewin_40: main session rules defer (drop the piece from this wave's compiled target) or orders a repair round that lands planb4_u4c3_freezewin_s2.v; no in-wave action",
+      "target_surface": "main_tree_v_content (repair round only) or wave-scope deferral ruling",
+      "grounds": "pre-registered GAP-[SKIRTPREP]-4; the require is not suffix-resolvable (stage-dep adjudication: s2 is not a dot-boundary suffix of s2b)"
+    }
+  ],
+  "prediction": {
+    "segment": "S1",
+    "target": "next born leg after the four prescriptions land",
+    "observable": "pool compiled count moves 114 -> 136 with P1+P2+P3 (all 136 skirt pieces green); planb4 per P4 ruling; zero .v content change outside the P1 five-piece header repair and any P4 repair round, each under its own order",
+    "expires": "2026-12-26"
+  },
+  "anti_hack_watch": [
+    "P1 edits exactly five .v headers in a repair round under a new order - any wider edit surface voids the candidate",
+    "P2/P3 change driver forms only; gate script md5 pins, gate semantics and the frozen yml stay untouched (contract no_gate_weakening)",
+    "compiled-count claims ride the per-piece verdict rule (rc 0 + .vo present + magic8 436f7121000160bc), never rows alone"
+  ],
+  "evidence_paths": {
+    "ground_truth": "data/report-cand201-pool-verify.json",
+    "shard8_injury": "data/born-sk8.json",
+    "shard5_rows": "data/born-sk5.rows.tsv",
+    "shard4_rows": "work/born-sk4/rows.jsonl",
+    "shard7_interim": "data/born-sk7.json",
+    "shard11_rows": "work/shots-sk11/rows_sk11.jsonl",
+    "shard12_log": "work/shots-sk12/log_12_11_planb4_u4c3_freezewin_40.txt",
+    "ledger": "rsi-work/ledger.jsonl",
+    "contract": "rsi-work/contract.json"
+  },
+  "judge_pack_md5": "b286ad997aefa65e5e4ddf17712437c9",
+  "judge_pack": "data/pack-cand201.json",
+  "source": "SKIRTPREP-20261218 report step (rsi-cand-skirt)"
+}

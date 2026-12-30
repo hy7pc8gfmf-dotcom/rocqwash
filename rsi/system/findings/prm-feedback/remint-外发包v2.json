@@ -1,0 +1,43 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "remint-外发包v2",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 bank1.json fields_contract 所载仓内逐字段定义",
+  "rows": [
+    {
+      "round": "SETCI-RSI-INTEG-001/remint-handoff-v2",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "SETCI-RSI-INTEG-001-remint-handoff-v2",
+      "pilot_n": 6,
+      "metrics": {
+        "anchors_total": 6,
+        "anchors_match": 5,
+        "anchor_drift": 1,
+        "anchor_drift_file": "errors/registry.json",
+        "anchor_drift_detail": "measured 1d734062fed979f49beb5420d62783b6 vs pinned d73f9a5633274fc121a4a8b0f22ac75f (E10/E11 dated append 2026-12-19 not yet re-anchored; wave-owner re-anchor required before next init gate)",
+        "snapshot_files": 134,
+        "snapshot_md5_mismatch": 0,
+        "snapshot_leftover_dirs": 0,
+        "snapshot_integrity": "PASS",
+        "manifest_files_listed": 137,
+        "manifest_spotcheck_pass": 4,
+        "manifest_spotcheck_total": 4,
+        "quickstart_six_pieces_rc0": 6,
+        "quickstart_gate7_verdict": "GATE7-GREEN: no extraction-execution regression (modules=1463)",
+        "gh_api_read_only_calls": 7,
+        "gh_cli_available": false,
+        "cpu_law_violations": 0,
+        "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "net_probe", "exp_append"],
+        "non_applicable_registered": ["prm_pack", "prm_score", "prm_route", "prm_ledger", "tree_audit"],
+        "exp_ledger_row": "EXP-20261218-0132 (rocqwash docs/exp-ledger.jsonl, batch=SETCI-RSI-INTEG-001, actor=remint-外发包v2)"
+      },
+      "verdict": "admitted",
+      "actor": "remint-外发包v2",
+      "batch": "SETCI-RSI-INTEG-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席 v2 修订环完成判定：快照重灌完整性核 PASS＋六锚件断言 5/6（registry 锚漂移 fail-loud 如实登记·不代修）＋README/QUICKSTART/MANIFEST v2 三件落盘＋QUICKSTART 状态头 gh api 只读实读（六件 rc=0 magic=0/0·GATE7-GREEN modules=1463）。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）——本席零候选零判定对象，PRM 五点链按不适用登记（见 findings/remint.md §七）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；本席无校准账可写（prm_pack/prm_score/prm_route/prm_ledger 对快照/文档修订职责不适用——不适用登记·findings/remint.md §七）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-handoff-20261218/MANIFEST.md",
+  "exp_row": "EXP-20261218-0132",
+  "written_at": "2026-12-19T05:30+08:00"
+}

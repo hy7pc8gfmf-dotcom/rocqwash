@@ -1,0 +1,72 @@
+{
+ "schema": "prm-feedback/1",
+ "wave": "SETCI-RSI-INTEG-002",
+ "seat": "survey-分家普查",
+ "leg": "cross-home branch census with fingerprint double-gate (read-only): ledger reflow list (92 raw -> 14 backflow) + new candidates + E12-c preregistration census + noise face inventory + snapshot timestamps",
+ "round": "r1",
+ "batch": "SETCI-RSI-INTEG-002",
+ "base": "live ledger 12 rows (md5 9ddbcd04a1c28047a229cbf98b4c17be) unchanged by this seat; branch homes snapshot 2026-12-19T08:12:05Z (16:12+08)",
+ "verdict": "census-complete-snapshot-inflight-possible",
+ "counts": {
+  "homes_scanned": 9,
+  "ledger_rows_total_branch": 92,
+  "gate1_fingerprint_hits_excluded": 78,
+  "gate1_live_clusters": 12,
+  "gate2_batch_cross_home_dups": 0,
+  "ts_shifted_copies_fp8": 0,
+  "rows_to_integrate": 14,
+  "rows_schema_9field_ok": 92,
+  "rows_with_prov": 9,
+  "rows_without_prov": 5,
+  "new_candidates_files": 3,
+  "new_candidates_distinct": 2,
+  "cand_variant_stale": 1,
+  "new_class_preregistrations": 1,
+  "new_class_prereg_sites": 2,
+  "nonclass_prereg_new": 1,
+  "nonclass_prereg_carried_INTEG001": 2,
+  "new_distills": 0,
+  "noise_faces": 3,
+  "new_noise_faces": 1,
+  "live_ledger_rows": 12,
+  "live_home_writes_by_this_seat": 3,
+  "live_home_protected_face_writes": 0
+ },
+ "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "prm_ledger(x2 reads)", "exp_append"],
+ "exp_ledger_id": "EXP-20261219-0028",
+ "prm_independent_read": {
+  "push_rsi_admitted_claim": "VERIFIED independently: prm_ledger --read --domain SETCI-PUSH-RSI-20261219 -> 1/274 matched, id=PRM-SETCI-PUSH-RSI-20261219-SETCI-PUSH-RSI-2-7653addc, verdict=admitted, ts=2026-12-19T03:07:09Z",
+  "wave_domain": "prm_ledger --state --domain SETCI-RSI-INTEG-002 -> exit 9 (unrecorded; INTEG-002 has no admission round yet)"
+ },
+ "not_applicable_registrations": [
+  {"face": "prm_pack", "reason": "read-only census seat, no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "reflow/judge seats carry their own packs; this receipt rides prm_feedback={path,count}"},
+  {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same"},
+  {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route (the wave's only judged row, push-rsi oj, was already routed full-audit by its own seat)", "substitute": "same"},
+  {"face": "prm_ledger --append", "reason": "census seat is not an admission face; the ledger's read faces were consumed live instead", "substitute": "independent read results recorded under prm_independent_read"},
+  {"face": "tree_audit", "reason": "zero .v/.lean tree face consumed by this census (objects are ledger/candidates/findings/bank/noise metadata; zero-CPU law)", "substitute": "per-home tree_audit receipts on disk (e.g. _setci-uploadfix-20261219/rsi-work/data/tree_audit-rsiwork-uploadfix-doctor.json exit 0 all-zero)"}
+ ],
+ "cli_face_registrations": [
+  "python -I parsing of ledger.jsonl/noise.json/registry.json/prereg JSON + md5 fingerprinting + mtime snapshots = parsing face, not a rocqwash tool CLI live call",
+  "find/grep/ls/wc directory census and word-face search = CLI-face registered; gh api: zero calls"
+ ],
+ "exp_search_result": "symptom strings 回流整合/cross-home/分家 via exp_list full 26-row index: zero hits for the second consecutive wave (honest no-hit registration; consumed card ENG-report-slice-truncation-kills-pending-items from INTEG-001 census)",
+ "observations": [
+  "fingerprint double-gate: 92 raw -> gate1 (live 12-row fp9 set) 78 hits forming exactly 12 clusters (live rows 1-2 carried by 9/9 homes, rows 3-12 by 6 homes each; single ts per cluster = byte-faithful copies) -> gate2 zero in-batch dups -> M=14 -> backflow M'=14",
+  "skirtland-rsi aggregation nest confirmed: 12/13 rows are verbatim copies of live rows 1-12; only L13 (skirtland-init, SKIRTLAND-RSI-20261219, 15:40:32+08) is its own and IS in the reflow list",
+  "E12-c upload-channel-etimedout pre-registered at two homes independently (push-rsi findings/rsi-doctor.md:31,101 + uploadfix findings/rsi-doctor.md:70-87 structured block; same case runs #84/#85 steps16/18 upload red with all gates success); no registry contains E12 (all md5 1d734062 == live, E1..E11); adjudication belongs to doctor/registry-int seats per growth law",
+  "new candidates: cand-prsi-401 (finalized, push-rsi rsi-work/candidates) + cand-prsi-draft (draft precursor at push-rsi HOME-LEVEL data/ face, outside rsi-work; same byte-spine) + cand-res87-301 (res87 report candidate); cand-101 stale variant (eafa25c1/11015B) retained in inv119 rsi-work vs live finalized face (2f6c8f4c/11083B)",
+  "zero new distills: bank/distill-integration-20261219.md md5 5fea8284 identical across live + 5 skirtland-family homes; 4 old homes never received it (asymmetry registered)",
+  "noise faces three versions: v1 690ac5e5 (4 old homes, zero refresh), v2 ef0b34e3 (live current + 4 homes), v3 cbba73da (uploadfix only, doctor_wave_20261219 +13 rows = 6684d20 failed-furnace refresh); noise write is doctor-exclusive - reflow must not refresh live noise from branch copies",
+  "append-only discipline: the INTEG-001 feedback file findings/prm-feedback/survey-分家普查.json is preserved untouched; this receipt is a NEW file (-integ002 suffix)"
+ ],
+ "deliverables": [
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/integ-inventory-002.json",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/survey-integ-002.md",
+  "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/survey-分家普查-integ002.json"
+ ],
+ "prm_feedback": {
+  "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/survey-分家普查-integ002.json",
+  "count": 5
+ },
+ "updated": "2026-12-19"
+}

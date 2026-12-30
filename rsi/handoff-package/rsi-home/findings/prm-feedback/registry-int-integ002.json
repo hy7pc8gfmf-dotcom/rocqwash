@@ -1,0 +1,63 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-002",
+  "seat": "registry-int",
+  "leg": "registry new-class adjudication (append-only authority = errors/registry.json dated blocks): read ten homes' findings preregistration sections (nine surveyed + post-snapshot g7fp), adjudicate E12 onward + any unregistered face, append E12, hold non-classes in findings",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-002",
+  "base": "pre-append errors/registry.json md5 1d734062fed979f49beb5420d62783b6 (7373B, E1..E11, re-measured this session at work start); post-append md5 494af4e9f06acc25f916ebeb4881dd0f (10146B, E1..E12); byte-prefix proof True (E1-E11 bytes verbatim)",
+  "verdict": "E12-real-class-registered-2-nonclass-faces-held-no-E13plus",
+  "counts": {
+    "prereg_sites_read": 2,
+    "new_class_preregistrations_adjudicated": 1,
+    "classes_registered": 1,
+    "registry_classes_before": 11,
+    "registry_classes_after": 12,
+    "held_not_registered": 2,
+    "homes_swept": 10,
+    "case_members_independently_verified": 2
+  },
+  "mcp_faces_consumed": [
+    "mcp__rocqwash__skills_get (rocqwash-mcp-calling full text, step-zero gate 1)",
+    "mcp__rocqwash__capability_index (mode=summary, step-zero gate 1)",
+    "mcp__rocqwash__exp_list (full 26-row index, symptom strings 回流整合/cross-home/分家 zero hits, honest no-hit registration)",
+    "mcp__rocqwash__prm_ledger (--state --domain SETCI-RSI-INTEG-002, exit 9 typed: no rounds recorded at adjudication time, honestly registered)",
+    "mcp__rocqwash__exp_append (batch=SETCI-RSI-INTEG-002, actor=registry-int, dedup_tag miss, id=EXP-20261219-0033)"
+  ],
+  "exp_ledger_id": "EXP-20261219-0033",
+  "prm_independent_read": {
+    "face": "mcp__rocqwash__prm_ledger --state --domain SETCI-RSI-INTEG-002",
+    "result": "exit 9, no rounds recorded for the domain at 2026-12-19 evening (typed data: INTEG-002 has no admission round yet at this seat's reading time; cross-check of push-rsi domain admitted verdict cited from survey seat prm_independent_read, not re-read)",
+    "not_applicable_reason": "this seat's write-authority face is errors/registry.json, not the calibration ledger; no admission loop of its own;prm_pack/prm_score/prm_route inapplicable - no candidate claim, no judged rows, no verdict triple of this seat"
+  },
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "registry adjudication seat, no candidate claim to pack; PRM five-point chain belongs to candidate/judge/apply seats"},
+    {"face": "prm_score", "reason": "no blind-judged rows of this seat to score"},
+    {"face": "prm_route", "reason": "no verdict x grade x confidence triple produced by this seat"},
+    {"face": "tree_audit", "reason": "object under audit is a JSON registry + findings markdown, zero .v/.lean tree faces consumed; substitute form: sibling receipts already on disk (e.g. _setci-uploadfix rsi-work/data/tree_audit-rsiwork-uploadfix-doctor.json exit 0) + g7fp init tree_audit files=0 negative"},
+    {"face": "skills self-check three-reading count check (mcp_server --selftest / t_mcp_face suite)", "reason": "zero-CPU law forbids compile/extract/test CPU work in this seat; honestly registered as not run"}
+  ],
+  "cli_face_registrations": [
+    "python -I read-only parsing (registry JSON parse-back, md5 fingerprints, byte-prefix append-only proof, ledger/grep cross-checks) = parsing action, not a rocqwash tool CLI live call",
+    "grep/find/ls/wc/md5sum = directory and text census, CLI-face registered; gh api: zero calls this seat",
+    "Edit-tool single write to errors/registry.json = this seat's exclusive named write-authority face (dated append only)"
+  ],
+  "exp_search_result": "exp_list full 26-row index read against 回流整合/cross-home/分家: zero hits (honest no-hit registration; third consecutive wave registering no-hit)",
+  "observations": [
+    "verbatim first-action glob D:/ComplexAnalysis/attn/*rsi-work/findings/*.md returned zero matches: rsi-work is a second-level segment (attn/<home>/rsi-work), single-star pattern cannot reach it; corrected form D:/ComplexAnalysis/attn/*/rsi-work/findings/*.md recovers the file set; honestly registered",
+    "survey census snapshot 2026-12-19T08:12:05Z lists 9 homes; this seat found 10 rsi-work homes on disk (newest = _m2s317-g7fp-20261219, minted after the snapshot per its rsi-init.md:11 first-write 16:29); g7fp carries no prereg (init-only) so the survey's 9-home census stays valid for prereg purposes; snapshot discipline honestly registered",
+    "E12-c was pre-registered independently at two sites with two different proposed signature types (upload-channel-audit vs channel-probe); adjudicated registered form merges both: channel-probe executable legs (exercised this wave) + upload-channel-audit S14/non-blocking/remedy-landing discipline folded into the check text",
+    "append-only verified mechanically: 7373B prefix of the post-append file reconstructs pre-append md5 1d734062fed979f49beb5420d62783b6 exactly (True)"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json (E12 dated append, append-only verified)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/registry-int-002.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/registry-int-integ002.json"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/registry-int-integ002.json",
+    "count": 5,
+    "count_basis": "5 distinct MCP faces consumed in 5 calls (skills_get, capability_index, exp_list, prm_ledger, exp_append) - INTEG-002 receipt convention"
+  },
+  "updated": "2026-12-19"
+}

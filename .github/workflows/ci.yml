@@ -17,8 +17,8 @@ name: rocqwash CI
 #                   the platform-sensitive roster on Linux and Windows:
 #                   green candidates run blocking-for-the-lane, known-red
 #                   items run in their own observation lane (expected red
-#                   on Windows-hosted, run #100 scoreboard). The lane goes
-#                   red only on a green-candidate regression; a known-red
+#                   on Windows-hosted, run #100 scoreboard). The lane itself
+#                   stays green (job-level continue-on-error); a known-red
 #                   item turning green is the two-green evidence for
 #                   roster removal (failure-rate target < 5%).
 # Roster provenance (space-separated case names, kept in one place per
@@ -91,6 +91,9 @@ defaults:
   run:
     shell: bash
 
+permissions:
+  contents: read
+
 jobs:
   selftest:
     name: Self-test suite (${{ matrix.label }})
@@ -120,11 +123,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          # E13 (20261220): the default checkout fetches the run SHA by id
+          # and races the server-side replication window ("not our ref",
+          # runs 50478393365/50601985420); the cure is a materialized ref.
+          # RED-CI-01 (20261223): the former unconditional pin
+          # refs/heads/main made every event type (push, pull_request,
+          # workflow_dispatch) test main bytes - GitHub recorded those runs
+          # under PR coordinates and the automerge gate consumed them, so
+          # supply PR bytes were never tested before merge. The ref now
+          # materializes per event: pull_request checks out the merge ref
+          # refs/pull/<n>/merge (the PR content), workflow_dispatch the
+          # dispatched ref (selfheal's dispatch@branch head-CI leg becomes
+          # truthful), push@main refs/heads/main (byte-identical to the
+          # former pin). Ref materialization keeps the lag-safety class of
+          # the E13 cure; a by-sha fetch stays banned (the E13 race class).
+          ref: "${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}"
           # full history: the frozen8 check's git-anchor assertion (HEAD must
           # be a descendant of the freeze commit) needs the freeze commit
           # object; the default depth-1 fetch re-shallows the cached runner
           # workspace every run and false-flags DRIFT (20261116 red chain)
           fetch-depth: 0
+
+      - name: Bytes-tested record (HEAD + event)
+        run: echo "bytes-tested event=${{ github.event_name }} head=$(git rev-parse HEAD)"
 
       - name: Fingerprint gate
         id: fp
@@ -137,7 +158,18 @@ jobs:
           # allowlist, hashed with git itself (portable across hosted
           # Linux/Windows/macOS; content-addressed via blob SHAs, EOL-immune,
           # and blind to untracked leftovers in the runner workspace).
-          FP="$(git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$' | git hash-object --stdin)"
+          # RED-CI-03 (20261223): the .zh.md exemption moved from path class
+          # to content class - the always-in tail re-adds README.zh.md, the
+          # one gate-read zh face (count_guard reads its roster tokens), so
+          # a zh-only push on a guarded face changes the fingerprint and
+          # reaches FULL/count_guard instead of replaying the ANCHORS
+          # verdict across a guarded-token rollback. Pure-prose zh faces
+          # (unread by every gate; census 20261223: count_guard reads
+          # README.zh.md only, doc_lint/norm_lint skip *.zh.md archives)
+          # keep their cache stability. Cache keys embed the fingerprint,
+          # so this formula change self-invalidates old keys - no cache
+          # migration needed.
+          FP="$( (git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$'; git ls-tree -r HEAD -- README.zh.md) | git hash-object --stdin)"
           echo "key=ci-verdict-${{ matrix.label }}-${FP}" >> "$GITHUB_OUTPUT"
 
       - name: Verdict cache (fingerprint-keyed)
@@ -162,14 +194,42 @@ jobs:
         if: steps.mode.outputs.mode == 'FULL'
         run: bash tests/run_tests.sh
 
-      - name: Count-guard live gate (FULL - six-face roster counts re-derived)
+      - name: Count-guard live gate (FULL - seven-face roster counts re-derived)
         if: steps.mode.outputs.mode == 'FULL'
         run: $ROCWASH_PY -I tools/count_guard.py --repo .
         # rc 0 pass (R6 census declared-lag is rc-neutral inside the tool);
         # rc 1 drift / rc 2 missing-face both fail the step red.  The task
         # brief allowed rc 1 through; that would make the gate toothless
         # (drift red is the whole point), so this wiring passes only rc 0 -
-        # deviation recorded on the PR.
+        # deviation recorded on the PR.  The hosted lane keeps the FULL-only
+        # condition; the all-modes + run-on-suite-red form is the self-hosted
+        # selftest-local lane's (GOV-WAVE-20261225 B-4).
+
+      - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
+        if: steps.mode.outputs.mode == 'FULL'
+        # blocking since the seq-2 forward append: the ledger head moved
+        # forward once (window 155d8058..e33b948; the head line in
+        # docs/capability-ratchet.jsonl is the value of record) and the
+        # advisory flag is dropped. A later red here is the ratchet
+        # working - the cure is a forward re-append from fresh readings,
+        # never a threshold change and never a history edit (the chain
+        # digest rejects both). History: the step rode continue-on-error
+        # from its 2026-12-20 wiring (HEAD 53b9748) because the seq-1
+        # head (20261126) was stale on one rate face; the head was
+        # re-measured and moved forward before this step went blocking.
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo . --probe-timeout 600
+        # U-5 (proposal 20261220): the ratchet joins the gate beside the
+        # count-guard step above. rc 0 = every one of the nine metrics flat
+        # or above the docs/capability-ratchet.jsonl head (growth is green -
+        # the ratchet only rolls forward); rc 1 = a metric strictly below
+        # the baseline, i.e. an actual capability regression turns the step
+        # red; rc 2 = usage/IO fault, fail loud, never an advisory
+        # downgrade. The R6 census declared-lag stays rc-neutral where it
+        # belongs - inside the count_guard face above - and no README token
+        # is ever rewritten by this step (U-5 exclusion: no auto-rewrite).
+        # The six count-carrier faces are the token regressions U-5 means
+        # (the v14 token-rollback class); the two rate faces are judged by
+        # the same gate and are blocking since the seq-2 re-baseline.
 
       - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
         if: steps.mode.outputs.mode == 'ANCHORS'
@@ -190,23 +250,128 @@ jobs:
             echo "::error::self-test suite red on ${{ matrix.label }} — see the failed step log above"
           fi
 
+  # Mirror-wait lane (E13 mirror-lag cure, split out of selftest-local by
+  # RW-PERF-01 on 2026-12-23): a mirror-lag failure is an environment red and
+  # surfaces in this job, a suite failure is a code red and surfaces in the
+  # dependent selftest-local job; neither job carries continue-on-error, so
+  # neither signal can swallow the other. No checkout step: the wait logic
+  # references only ${GITHUB_SHA} and absolute runner-host paths. Timeout
+  # 15min = 900s over the worst-case wait (600s first poll + one in-place
+  # feed + 120s second poll = ~720s). The moved step comment predates the
+  # split - "the checkout below" now refers to the checkout in the dependent
+  # selftest-local job.
+  mirror-wait:
+    name: Mirror carry wait (E13, Windows (local self-hosted))
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+    # N-2 (20261223): two decidable shapes of this check. (a) skipped on a
+    # pull_request cycle is the designed main-only face - the guard below;
+    # the bridge-resolved checkout cannot serve PR refs (R6(c) class, see
+    # the job comment above). (b) a mid-cycle conclusion null is a
+    # transient local-runner claim stall (runner offline or busy; the job
+    # bounds at timeout-minutes: 15 once claimed, and the stall always
+    # ends in an explicit conclusion or a rerun) - judge this check only
+    # at cycle completion, never rerun from a null snapshot alone.
+    if: github.ref == 'refs/heads/main'
+    steps:
+      # E13 mirror-lag cure (20261222): the checkout below fetches the run
+      # SHA through the file:// mirror; after an automerge the mirror can
+      # lag main by minutes and checkout dies with not-our-ref (runs
+      # 50667896669/51050840843). Wait up to 10 minutes for the mirror to
+      # carry the run SHA; the 2-min feed poller (schtasks
+      # rocqwash-feed-mirror -> _feed_mirror_rocqwash.py v3, dual-ref)
+      # closes the gap from the other side. On timeout, run one in-place
+      # feed, wait 2 more minutes, then fail fast before the doomed
+      # checkout (actionable message instead of the cryptic signature).
+      - name: Wait for mirror to carry the run SHA
+        run: |
+          for i in $(seq 1 60); do
+            if git -C "D:/ComplexAnalysis/rocqwash" cat-file -e "${GITHUB_SHA}^{commit}" 2>/dev/null; then
+              echo "MIRROR-READY (poll $i): mirror carries ${GITHUB_SHA}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "MIRROR-LAG: mirror lacks ${GITHUB_SHA} after 10 min - running in-place feed (v3 dual-ref)"
+          python -I -X utf8 "D:/ComplexAnalysis/attn/_feed_mirror_rocqwash.py" || true
+          for i in $(seq 1 12); do
+            if git -C "D:/ComplexAnalysis/rocqwash" cat-file -e "${GITHUB_SHA}^{commit}" 2>/dev/null; then
+              echo "MIRROR-READY after in-place feed (poll $i)"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::mirror still lacks ${GITHUB_SHA} after in-place feed + 2 min - aborting before the doomed checkout (feed manually: python -I -X utf8 D:/ComplexAnalysis/attn/_feed_mirror_rocqwash.py)"
+          exit 1
+
   # Local self-hosted lane (runner LIVE-ROCQWASH, D:\actions-runner-rocqwash):
   # the same stable roster executed on this machine instead of a cloud
   # runner, so a long suite is not bound by the hosted runner's job
   # duration wall and a flaky hosted runner cannot block the signal.
-  # Main-line evidence only: a PR or branch-dispatch checkout would fetch
-  # refs the bridge (the desk dev tree) does not carry (R6(c) class), so
-  # this face runs on main refs exclusively - PR validation is fully
-  # covered by the hosted faces above. Kept as its own job (not a matrix
+  # Main-line evidence only: the local face's bridge-resolved checkout
+  # cannot serve PR or branch refs (R6(c) class), so this face runs on
+  # main refs exclusively. PR content is tested by the hosted faces
+  # above, which since RED-CI-01 (20261223) check out per-event refs
+  # (pull_request: refs/pull/<n>/merge; workflow_dispatch: the dispatched
+  # ref; push@main: refs/heads/main). A PR whose diff touches only
+  # fingerprint-excluded prose shares main's verdict-cache key and may
+  # take the ANCHORS skip - that is counted-tree equivalence by design,
+  # not a skip of PR content. Kept as its own job (not a matrix
   # entry) because GitHub job-level `if` does not accept the matrix
   # context (20261117 run 118: jobs=0 parse death).
   selftest-local:
     name: Self-test suite (Windows (local self-hosted))
+    # CI-DUR-01 (2026-12-25): the pipeline-duration regression, dissected
+    # per run before this cure. The regression lives entirely in this lane
+    # (hosted Windows suite steps across the same four pushes: 481/432/526/
+    # 506s - noise, no growth; this lane's suite step: 693s -> 1784s (red,
+    # t_evolve + t_tool_selftests, the documented extreme-load class) ->
+    # 745s -> 891s while desk-side parity live-fire ran concurrently).
+    # Three contributing causes, three cures in this job:
+    #   1. No fingerprint verdict gate (the hosted lanes got one in the
+    #      RED-CI-03 era; this lane re-swept everything on every push) ->
+    #      the same gate, keyed to a desk-local marker file (no cache
+    #      service dependency: the marker lives beside the persistent
+    #      runner workspace and survives across runs).
+    #   2. Serial execution (PR #264 shipped the suite's parallel roster
+    #      mode and no lane ever set the env) -> ROCWASH_SUITE_JOBS=6 on
+    #      the 16-core desk.
+    #   3. Unmanaged bidirectional desk contention (wave batteries and
+    #      seat landings collide with this lane; the 674-1822s sample band
+    #      below IS that contention) -> the desk-load census step records
+    #      advisory data per run so the band stays attributable, and the
+    #      desk-side battery drivers honor a Runner.Worker in-flight probe
+    #      (wave-side, not this file).
+    # RW-PERF-01 (2026-12-23) budget re-measure, dated per the timeline-misreport
+    # law. Same-host 87-case segment samples: 987s and 1822s (audit 20261222,
+    # run history; the 1822s reading under extreme load), 674s (recon
+    # rec4-wiring, 2026-12-23, wave load), 842s (impl4-batchD-perf
+    # measurement run, 2026-12-23, concurrent seat landings mid-run;
+    # integer-epoch per-line log in the seat receipt RW-UPG4-20261223),
+    # 713s (impl4-batchC measurement run, 2026-12-23, the 91-case segment
+    # after the four RT-01-rostered faces joined the roster, epochs
+    # 1797963081->1797963794, concurrent seat landings mid-run; one
+    # misaligned-read artifact from the mid-run edit, case verdicts
+    # unaffected; integer-epoch log in the seat receipt impl4-batchC).
+    # Decision rule (audit disposition: set the number
+    # after measurement): timeout >= 1.2 x (worst segment + checkout bound +
+    # step overhead) = 1.2 x (1822 + 60 + 60) = 2330s floor. The 20min budget
+    # (blame 10da5cba, 2026-11-22) fails the rule outright (1822s > 1200s),
+    # and the 30min letter value fails it too (1800s < 1822s), so the landed
+    # value is 40min = 2400s. The in-job mirror wait moved to the mirror-wait
+    # job above, so this job no longer pays the ~720s worst-case wait.
+    needs: [mirror-wait]
     runs-on: [self-hosted, Windows, X64]
-    timeout-minutes: 20
+    timeout-minutes: 40
     if: github.ref == 'refs/heads/main'
     env:
       ROCWASH_PY: python
+      # CI-DUR-01 (2026-12-25): the parallel roster mode (PR #264) had zero
+      # CI wiring - every push swept the stable roster serially. 6 jobs on
+      # the 16-core desk; the parallel path keeps the CASES-order report
+      # pass (byte-identical verdict shape; the roster is never written at
+      # run time).
+      ROCWASH_SUITE_JOBS: "6"
       ROCWASH_TESTS_EXCLUDE: "t_retrofit_dryrun t_verify_vo t_push_gate t_cpu_guard_direct_smoke t_cpu_guard_direct_rc t_verify_fresh t_extract_magic t_probe_engine t_cw_entry t_registry_union t_toolchain_dyld_doctor t_contrib_intake"
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: "1"
@@ -219,14 +384,106 @@ jobs:
           # workspace every run and false-flags DRIFT (20261116 red chain)
           fetch-depth: 0
 
-      - name: Run self-test suite (stable roster)
+      # CI-ISO-01 (2026-12-25, run 51709639490 red): the desk runner's
+      # global git config carries commit.gpgsign=true; run_tests.sh
+      # isolates fixture commits at its own startup (the 20261224 law),
+        # but the count-guard and ratchet gate steps spawn faces OUTSIDE
+      # that shell - and the ratchet's measure face re-runs
+      # tests/test_tool_selftests.py bare. On the desk that face reds
+      # exactly once per hostile global: tools/change_card_gen,
+      # contrib_intake, evolve, jargon_map_sync all build fixture repos
+      # whose `git commit` aborts under gpgsign (no TTY), so the fixture
+      # branch/HEAD the face asserts on never exists (evolve's literal
+      # symptom: `git show master:order.txt fatal: invalid object name
+      # 'master'`). Discriminated on the desk: bare env -> SHAPE FAULT
+      # rc 1 verbatim; GIT_CONFIG_GLOBAL=empty -> GATE PASS 9 metrics.
+      # The empty-file isolation here extends the suite law to the whole
+      # job env (the suite's own per-run export still wins inside
+      # run_tests.sh; the hosted lanes carry no gpgsign and are unaffected
+      # by the same export).
+      - name: Desk git isolation (fixture commits never gpg-sign)
+        run: |
+          : > "$RUNNER_TEMP/rw-ci-empty-global.gitconfig"
+          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/rw-ci-empty-global.gitconfig" >> "$GITHUB_ENV"
+
+      # CI-ISO-01 (2026-12-25): surface the desk's mingw cross-compiler so
+      # t_native_cwscan_parity runs its full live tier on this lane
+      # instead of the rc=111 SKIP (run 51709639490: [96/96] SKIP rc=111 -
+      # the compiler lives off PATH in the cygwin root). Safe by
+      # construction: the builder probes the pointer first and a dead
+      # pointer falls through to the PATH candidates, ending at the same
+      # loud SKIP face as before. Repo logic stays generic; the capability
+      # is an environment pointer.
+      - name: Desk compiler pointer (t_native_cwscan_parity live tier)
+        run: echo "ROCWASH_CWSCAN_CC=D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/.cygwin/root/bin/x86_64-w64-mingw32-gcc.exe" >> "$GITHUB_ENV"
+
+      - name: Desk load census (advisory data, CI-DUR-01)
+        run: |
+          echo "desk-load epoch=$(date +%s) cores=${NUMBER_OF_PROCESSORS:-?}"
+          echo "python-procs=$(tasklist 2>/dev/null | grep -ci 'python' || true) coqc-procs=$(tasklist 2>/dev/null | grep -ci 'coqc' || true)"
+
+      - name: Fingerprint gate
+        id: fp
+        run: |
+          # Same committed-tree formula as the hosted lanes (hashFiles
+          # negation patterns are dead on the runner - 2026-11-19 - so the
+          # blob listing minus the pure-prose allowlist is hashed with git
+          # itself; RED-CI-03 content-class zh exemption included verbatim).
+          FP="$( (git ls-tree -r HEAD | grep -v -e 'docs/ci-whitepaper-recursive-era-v1-.*\.md$' -e '\.zh\.md$'; git ls-tree -r HEAD -- README.zh.md) | git hash-object --stdin)"
+          echo "key=ci-verdict-local-win-${FP}" >> "$GITHUB_OUTPUT"
+
+      - name: Decide mode (desk-local verdict marker; rerun/dispatch = always FULL)
+        id: mode
+        run: |
+          # Desk-local marker instead of actions/cache: the runner
+          # workspace's parent directory persists across runs on the
+          # self-hosted machine, so a one-line marker file carries the
+          # last green fingerprint with no cache-service dependency (the
+          # desk's network path to the cache service is not assumed).
+          MARKER="${{ github.workspace }}/../.ci-verdict-marker-local"
+          if [ "${{ github.run_attempt }}" != "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=FULL" >> "$GITHUB_OUTPUT"
+          elif [ -f "$MARKER" ] && grep -q "${{ steps.fp.outputs.key }}" "$MARKER"; then
+            echo "mode=ANCHORS" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=FULL" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run self-test suite (stable roster, FULL - fingerprint cold / rerun / dispatch)
+        if: steps.mode.outputs.mode == 'FULL'
         run: bash tests/run_tests.sh
+
+      # GOV-WAVE-20261225 B-4 (D-9 family): the measurement gates run even
+      # when the suite step above reds, so one CI run exposes every gate's
+      # own verdict instead of the first failure masking the rest as
+      # skipped; the count guard additionally runs in every mode (a
+      # 0.2 s face - an ANCHORS prose-only replay that edits a README
+      # count must still be caught).  !cancelled() keeps a user cancel
+      # authoritative while a red step no longer short-circuits the gates.
+      - name: Count-guard live gate (all modes - seven-face roster counts re-derived)
+        if: ${{ !cancelled() }}
+        run: $ROCWASH_PY -I tools/count_guard.py --repo .
+
+      - name: Capability ratchet gate (FULL - nine metrics re-derived vs ledger head)
+        if: ${{ !cancelled() && steps.mode.outputs.mode == 'FULL' }}
+        run: $ROCWASH_PY -I -B tools/capability_ratchet.py --gate --baseline docs/capability-ratchet.jsonl --repo . --probe-timeout 600
+
+      - name: Run anchor tier (ANCHORS - fingerprint unchanged since last green)
+        if: steps.mode.outputs.mode == 'ANCHORS'
+        env:
+          ROCWASH_TESTS_ONLY: "t_frozen8 t_frozen8_check t_frozen_call t_precedent_station t_registry_audit"
+        run: bash tests/run_tests.sh
+
+      - name: Mark verdict green (writes the desk-local marker on FULL success)
+        if: success() && steps.mode.outputs.mode == 'FULL'
+        run: echo "${{ steps.fp.outputs.key }} green $(date +%s)" > "${{ github.workspace }}/../.ci-verdict-marker-local"
 
       - name: Suite verdict
         if: always()
         run: |
+          echo "suite-wall epoch_end=$(date +%s)"
           if [ "${{ job.status }}" = "success" ]; then
-            echo "ROCQWASH-CI-ALL-GREEN (stable roster, Windows (local self-hosted); platform-sensitive cases run in flaky-watch; canonical-path cases SKIP off-machine, full sweep on the canonical machine)"
+            echo "ROCQWASH-CI-ALL-GREEN (stable roster, Windows (local self-hosted), mode=${{ steps.mode.outputs.mode }}; platform-sensitive cases run in flaky-watch; canonical-path cases SKIP off-machine, full sweep on the canonical machine)"
           else
             echo "::error::self-test suite red on Windows (local self-hosted) — see the failed step log above"
           fi
@@ -235,6 +492,15 @@ jobs:
     name: Platform-sensitive roster watch (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    # Advisory semantics (uniform block; consolidated in tests/README.md,
+    # section "CI advisory lanes"): TRIGGER - a platform-sensitive case
+    # regresses on one hosted image (these cases are excluded from the
+    # blocking roster, see the header provenance). RED-LINE - the red is
+    # recorded watch data, never a merge gate; the job-level
+    # continue-on-error below keeps the lane non-blocking, and the
+    # blocking signal stays with the selftest job. MEANING - green
+    # candidates regressions and known-red steady states are both read
+    # against the roster provenance above.
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -274,7 +540,7 @@ jobs:
           # local self-hosted face (20261116 red evidence)
           fetch-depth: 0
 
-      - name: Run green candidates (regressions here fail the lane)
+      - name: Run green candidates (a regression surfaces as the watch-verdict warning)
         id: candidates
         run: bash tests/run_tests.sh
 
@@ -287,6 +553,13 @@ jobs:
       # never silently hidden.  Green rounds here are the watch evidence
       # the guard's --restore consumes; the exit contract of this step is
       # advisory (continue-on-error) by design.
+      # Advisory semantics (uniform block; consolidated in tests/README.md,
+      # section "CI advisory lanes"): TRIGGER - a quarantined case listed
+      # in tests/advisory_roster.txt runs in this observation lane.
+      # RED-LINE - step-level continue-on-error keeps it non-blocking; a
+      # red here means the quarantine is still justified (data for the
+      # guard, never a merge gate), a green round is the evidence
+      # --restore needs.
       - name: Observe advisory roster (flaky quarantine)
         id: advisory
         if: always()
@@ -307,6 +580,12 @@ jobs:
       # the roster provenance above. Red here is the expected steady state
       # and is recorded, not judged; a PASS is noteworthy (two-green
       # evidence for roster removal).
+      # Advisory semantics (uniform block; consolidated in tests/README.md,
+      # section "CI advisory lanes"): TRIGGER - a rostered known-red case
+      # runs on its documented platform face. RED-LINE - step-level
+      # continue-on-error keeps it non-blocking; red is recorded data,
+      # never a merge gate, and a PASS is the two-green evidence the
+      # roster-removal rule consumes.
       - name: Observe known-red face
         id: knownred
         if: matrix.known_red != ''
@@ -325,7 +604,7 @@ jobs:
           echo "known-red observation lane: $k"
           echo "advisory-quarantine observation lane: $a"
           if [ "$c" != "success" ]; then
-            echo "::warning::green-candidate regression on ${{ matrix.label }} (blocking for this watch lane)"
+            echo "::warning::green-candidate regression on ${{ matrix.label }} (advisory lane: the lane conclusion stays green; this warning is the regression signal)"
           fi
           if [ "$k" = "success" ]; then
             echo "NOTE: known-red item(s) went GREEN on ${{ matrix.label }} — two-green evidence, roster-removal candidate"

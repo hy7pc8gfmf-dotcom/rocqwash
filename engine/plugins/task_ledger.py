@@ -666,11 +666,19 @@ def run_selftest():
             "rc0, one settled row", [msg, str(len(entries))]))
 
         # v14 default path resolution mirrors the PRM ledger default.
+        # Both sides compare through os.path.realpath: macOS mounts /var
+        # as a symlink to /private/var and Darwin getcwd returns the
+        # physical spelling, so raw string equality compares two
+        # spellings of one directory and false-reds on macOS (the
+        # mac-verify advisory red: case t_rwf_battery, vectors v14 root
+        # + b12 downstream). Normalization forgives only the symlink
+        # spelling; a wrong default leaf or a wrong cwd base still reds.
         saved = os.getcwd()
         try:
             os.chdir(tmp)
             resolved = resolve_ledger(None)
-            ok14 = resolved == os.path.join(tmp, "docs", "task-ledger.jsonl")
+            ok14 = os.path.realpath(resolved) == os.path.realpath(
+                os.path.join(tmp, "docs", "task-ledger.jsonl"))
             got14 = [resolved]
         finally:
             os.chdir(saved)

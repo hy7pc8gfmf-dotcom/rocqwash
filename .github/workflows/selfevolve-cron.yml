@@ -46,6 +46,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          # default-deny network gate opt-in (red-sec-001; tools/
+          # selfevolve_round.py closes the push/PR/dispatch stations unless
+          # this is exactly "1" - this hosted cadence is the registered
+          # unattended station)
+          ROCWASH_SELFEVOLVE_ALLOW_NET: "1"
         run: python3 tools/selfevolve_round.py
 
       - name: Round reports

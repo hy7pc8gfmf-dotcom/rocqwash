@@ -1,0 +1,742 @@
+{
+ "schema": "rwupg6-benchmark/1",
+ "generated_at": "2026-12-24T04:52:12Z",
+ "driver": {
+  "path": "D:\\ComplexAnalysis\\attn\\_rw-upg6-20261224\\clone\\benchmark\\run_benchmark.py",
+  "launch_form": "python -I -X utf8 benchmark/run_benchmark.py --stage all ...",
+  "spawn_defense": "every python subprocess spawned as [<real interpreter>, -I, -X, utf8, ...]",
+  "float_free_arithmetic": "integer counts + fractions.Fraction exact strings"
+ },
+ "project": {
+  "repo": "https://github.com/rocq-community/huffman",
+  "pinned_sha": "cc7d4cc41ef623f85b417e723cd8e4c2e5be1f6a",
+  "pinned_via": "GitHub API commits endpoint (read-only), 2026-12-24, clone HEAD == pinned sha verified",
+  "fetched_via": "git clone with GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null (bridge bypass per net-ops discipline) plus command-level http.curloptresolve=github.com:443:140.82.116.3 (a curl --resolve measured candidate, 200-streak 3/3; the global config pin 20.200.245.247 was dead at fetch time, 21s connect timeout twice, while the API face answered 200 in 1.3s - split signature, dead-pin family; no hosts file was written and no global git config was modified)",
+  "clone_head_assertion": "git rev-parse HEAD after clone == cc7d4cc41ef623f85b417e723cd8e4c2e5be1f6a == API-pinned sha (lineage assertion held)"
+ },
+ "environment": {
+  "python": "C:\\Program Files\\Python313\\python.exe",
+  "python_flags": "-I -X utf8",
+  "coqc": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe",
+  "coqc_version_line": "The Rocq Prover, version 9.3.0",
+  "coqc_version_gate": "version line must contain 9.3.0",
+  "cpu_guard": "D:\\ComplexAnalysis\\attn\\_rw-upg6-20261224\\clone\\tools\\cpu_guard.sh",
+  "faces_root": "D:\\ComplexAnalysis\\attn\\_rw-upg6-20261224\\clone",
+  "work_dir": "D:\\ComplexAnalysis\\attn\\_rw-upg6-20261224\\benchmark-work\\run_all",
+  "setup_recipe": "benchmark/setup_rocq93.sh (port of .github/workflows/coq-verify.yml:147-161)"
+ },
+ "m1": {
+  "metric": "M1 scan recall",
+  "groundtruth_counts": {
+   "statements": 59,
+   "hypothesis_faces": 6,
+   "labeled_station_pairs": 51,
+   "labeled_station_occurrences": 71,
+   "labeled_token_sites": 8,
+   "files": 9
+  },
+  "station_recall": "51/51",
+  "occurrence_recall": "71/71",
+  "token_station_recall": "8/8",
+  "missed_stations": [],
+  "missed_token_stations": [],
+  "scanner_class_readings_on_labeled_pairs": [
+   {
+    "file": "theories/AuxLib.v",
+    "line": 37,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 37,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 46,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 53,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 71,
+    "cat": "P5_lt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 91,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 91,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 108,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 108,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/AuxLib.v",
+    "line": 108,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Ordered.v",
+    "line": 69,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Ordered.v",
+    "line": 86,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Ordered.v",
+    "line": 99,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 32,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 44,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 57,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 67,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 144,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 187,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 187,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 201,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 55,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 70,
+    "cat": "P5_le",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 79,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 95,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 112,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 88,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 88,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 88,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 121,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 121,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 135,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 152,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 170,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 200,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 218,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 238,
+    "cat": "P3_not",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 238,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 238,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 247,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 247,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 247,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 247,
+    "cat": "P6_In",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 271,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 281,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 294,
+    "cat": "P6_In",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Weight.v",
+    "line": 30,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/BTree.v",
+    "line": 32,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/ISort.v",
+    "line": 32,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/ISort.v",
+    "line": 33,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "line": 30,
+    "cat": "H_P4_bareeq",
+    "pos": null,
+    "cls": "EXEMPT"
+   }
+  ],
+  "whole_tree_coverage": {
+   "files_scanned": 23,
+   "scanner_run_failures": 0,
+   "note": "coverage rows on files outside the labeled sample are data, not recall denominators"
+  }
+ },
+ "m2": {
+  "metric": "M2 post-wash 9.3 compile rate",
+  "denominator_files": 23,
+  "pre_pass": 13,
+  "post_pass": 13,
+  "pre_rate": "13/23",
+  "post_rate": "13/23",
+  "delta_post_minus_pre": "0",
+  "buckets": {
+   "pre_pass": 13,
+   "post_pass": 13,
+   "pre_own_fail": 2,
+   "pre_cascade": 8,
+   "post_own_fail": 2,
+   "post_cascade": 8,
+   "wash_fail": 0,
+   "encoding_not_utf8": 0,
+   "unwashable_target_absent_red_name_statements": 126,
+   "carrier_tokens_found": []
+  },
+  "per_file": [
+   {
+    "file": "theories/AuxLib.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "4b75dc6a80fe5aee81d381d33e3e2d25",
+    "washed_md5": "036a0f994b09189baa3e200bf4319e55",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/UniqueKey.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Frequency.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 6,
+    "applied": 6,
+    "source_md5": "b1fc65017bc0eddf5068c93dd6832a8d",
+    "washed_md5": "d46cec9a63ab7df07c53320a8b8e89d9",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Code.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Ordered.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/ISort.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Weight.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/BTree.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "6d9202fca03d09c6b730915e50e43760",
+    "washed_md5": "6df57e0c1c494f52905ef7128f8459e5",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Cover.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "6cb26e451d1443845ed2c02f9ee99d59",
+    "washed_md5": "32bd2753a678dfec719aceafc9b0f170",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/OrderedCover.v",
+    "pre": "own-fail",
+    "post": "own-fail",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/WeightTree.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Prod2List.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/HeightPred.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 10,
+    "applied": 10,
+    "source_md5": "071d904b873b171acf31a3991a20ddd0",
+    "washed_md5": "7b80667132373d751669aba9427ed728",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/SubstPred.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/CoverMin.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/SameSumLeaves.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/OneStep.v",
+    "pre": "own-fail",
+    "post": "own-fail",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Build.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/PBTree.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/PBTree2BTree.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Restrict.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Huffman.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "src/Extraction.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   }
+  ],
+  "compile_logs": {
+   "pre": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\logs_pre",
+   "post": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\logs_post"
+  }
+ },
+ "m3": {
+  "metric": "M3 erasure equivalence",
+  "faces": [
+   "AuxLib",
+   "Frequency"
+  ],
+  "rows": [
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 1,
+    "post_station_count": 1,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "9fe1d31ff6a2cc0357bfbfc70d23e28d",
+    "post_ml_md5": "9fe1d31ff6a2cc0357bfbfc70d23e28d",
+    "pre_mli_md5": "a48804d1bdd6b5530ff9dd563756d280",
+    "post_mli_md5": "a48804d1bdd6b5530ff9dd563756d280",
+    "module": "AuxLib",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\ext_AuxLib_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\ext_AuxLib_post"
+    }
+   },
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "2e13525a12575b4960ff8264b873e380",
+    "post_ml_md5": "2e13525a12575b4960ff8264b873e380",
+    "pre_mli_md5": "5201dc9f17e916f226a6f6bd4611c401",
+    "post_mli_md5": "5201dc9f17e916f226a6f6bd4611c401",
+    "module": "Frequency",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\ext_Frequency_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg6-20261224/benchmark-work/run_all\\ext_Frequency_post"
+    }
+   }
+  ],
+  "erasure_not_run": []
+ },
+ "honesty_notes": [
+  "No silent NOT-RUN folding: every file keeps its own status bucket and stays in every denominator (own-fail / cascade-missing-dep-vo / wash-fail / encoding-not-utf8).",
+  "No wash without a ledger: patches derive mechanically from scan_v4 stations via the canonical cure4 pattern (wash/cure_pack.json); a file with zero stations is recorded wash=none, never silently skipped.",
+  "Carrier cures without an in-project target (QeqT/QleT'/QltT/NatLe) are unwashable-target-absent data; the driver never invents carrier definitions in the external project.",
+  "Tactics-before-Proof 9.3 compat debt is outside the scan-triage vocabulary (statement/token faces do not see it); it is recorded as own-fail compat debt, not as a wash failure and not silently fixed.",
+  "Extraction that fails pre-wash is erasure-NOT-RUN with its reason; it is not an equivalence failure.",
+  "Wash patches are one-shot non-prefix replacements; pipeline-level idempotence holds because a re-scan of the washed tree yields zero stations and thus an empty ledger (verified in --selftest T5).",
+  "The driver is zero-network: it consumes caller-supplied checkouts; fetching/pinning stays with the operator side under net-ops discipline."
+ ],
+ "write_back_declaration": "none: no number in this artifact feeds README capability counts, count_guard tokens, CAPABILITY-INDEX or roster; standalone self-describing artifact"
+}

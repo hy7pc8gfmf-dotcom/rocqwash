@@ -62,6 +62,13 @@ permissions:
 jobs:
   selfheal:
     runs-on: ubuntu-latest
+    # N-2 (20261223): the guard below makes the trigger decidable. skipped ==
+    # the triggering rocqwash CI run concluded cancelled == the self-heal
+    # queue governor's desk intent (MAX_QUEUED_RUNS trims the oldest queued
+    # ci.yml runs); cancelled runs are recorded as desk intent and NEVER
+    # revived (20261115 order, reconcile leg). failure and success of the
+    # trigger run pass the guard (failure = triage + rerun-failed-jobs for
+    # transient-infra only; success = automerge-only pass).
     if: >-
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'failure' ||

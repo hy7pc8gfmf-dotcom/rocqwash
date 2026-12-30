@@ -280,8 +280,17 @@ def find_top_colon(code):
     return -1
 
 
+# U2-13 (PRM-FBUP2-20261221): the declaration-word set is case-insensitive
+# and gains the Coq corollary head, so capitalized Coq statement blocks
+# (Theorem/Lemma/Example/Corollary) no longer land 100% UNPARSED at the
+# statement face (zt117:1 27/27, zt118:3 8/8, ZB57:17 blocks literally
+# beginning with Lemma).  The captured keyword is lowercased at both
+# capture sites, so every downstream lowercase-tuple comparison
+# (THEOREM_HEAD_KWS, head_candidates, decompose_decl) keeps its exact
+# semantics; corollary joins the theorem-face gate set.
 DECL_LINE_RE = re.compile(
-    r"^[ \t]*(theorem|lemma|def|abbrev|example|instance|axiom|opaque)[ \t]+([^\s(:\[{]+)"
+    r"^[ \t]*(theorem|lemma|def|abbrev|example|instance|axiom|opaque|corollary)[ \t]+([^\s(:\[{]+)",
+    re.IGNORECASE,
 )
 
 IMPORT_LINE_RE = re.compile(r"^[ \t]*(?:public\s+)?import\s+\S")
@@ -293,7 +302,9 @@ IMPORT_LINE_RE = re.compile(r"^[ \t]*(?:public\s+)?import\s+\S")
 # `non-theorem-declaration` - they are never classified, never fire
 # `recognized`.  `class`/`structure` never match DECL_LINE_RE at all, so they
 # cannot become heads either way; the gate set follows the repair directive.
-THEOREM_HEAD_KWS = ("theorem", "lemma", "example", "instance")
+# corollary joins the theorem-face gate set at PRM-FBUP2-20261221 (U2-13):
+# a Coq Corollary head is a theorem-face and reaches the classifier.
+THEOREM_HEAD_KWS = ("theorem", "lemma", "example", "instance", "corollary")
 
 
 def looks_like_type(t):
@@ -509,7 +520,7 @@ def scan_decls(code_lines):
     for idx, code in code_lines:
         dm = DECL_LINE_RE.match(code)
         if dm:
-            decls.append({"kw": dm.group(1), "name": dm.group(2), "line0": idx})
+            decls.append({"kw": dm.group(1).lower(), "name": dm.group(2), "line0": idx})
     return decls
 
 
@@ -674,7 +685,7 @@ def decompose_head(src):
                 continue
         dm = DECL_LINE_RE.match(code)
         if dm:
-            decls.append({"kw": dm.group(1), "name": dm.group(2), "line0": idx})
+            decls.append({"kw": dm.group(1).lower(), "name": dm.group(2), "line0": idx})
     if not decls:
         raise ParseError("no theorem/lemma/def declaration found in the statement face")
     scope_binders = collect_variable_commands(code_lines)
@@ -691,7 +702,7 @@ def decompose_head(src):
     if head["kw"] not in THEOREM_HEAD_KWS:
         raise ParseError(
             "non-theorem-declaration: head '%s %s' (line %d) carries no "
-            "theorem-face keyword (theorem/lemma/example/instance); C4.2 "
+            "theorem-face keyword (theorem/lemma/example/instance/corollary); C4.2 "
             "front gate - def/class/axiom/structure/abbrev/opaque heads are "
             "front-rejected before classification and never fire `recognized`"
             % (head["kw"], head["name"], head["line0"] + 1))

@@ -1,0 +1,1 @@
+{"schema": "rocqwash-prm-route/1", "verdict": "MATCH", "grade": "G1", "confidence": "HIGH", "ref": {"chain_id": "SETCI-RSI-MINT-20261216", "step_no": "4", "pack_md5": "736f33a396703c91834fcdd2e02e947a", "pack_ref": "data/pack-mint.json"}, "route": "release", "basis": "clean MATCH at HIGH confidence"}

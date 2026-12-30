@@ -1,0 +1,1317 @@
+{
+ "schema": "rwupg6-benchmark/1",
+ "generated_at": "2026-12-24T16:51:41Z",
+ "driver": {
+  "path": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone\\benchmark\\run_benchmark.py",
+  "launch_form": "python -I -X utf8 benchmark/run_benchmark.py --stage all ...",
+  "spawn_defense": "every python subprocess spawned as [<real interpreter>, -I, -X, utf8, ...]",
+  "float_free_arithmetic": "integer counts + fractions.Fraction exact strings"
+ },
+ "project": {
+  "repo": "https://github.com/rocq-community/atbr",
+  "pinned_sha": "a98b6d45250058d4db5f1f014a657db842cc2257",
+  "pinned_via": "GitHub API commits endpoint (read-only GET, no auth), 2026-12-24, master branch (repo relocated from coq-community/atbr with a 301 Moved Permanently), clone HEAD == pinned sha verified after fetch",
+  "fetched_via": "git clone with GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null (bridge bypass per net-ops discipline); the direct channel was alive at fetch time (probe-guided: NETRED deep-window dead rounds logged first, direct ls-remote PASS with the same sha the API pinned before the clone was issued); no hosts file was written and no global git config was modified",
+  "clone_head_assertion": "git rev-parse HEAD after clone == a98b6d45250058d4db5f1f014a657db842cc2257 == API-pinned sha (lineage assertion held; git cat-file -e <sha>^{commit} also passed)"
+ },
+ "environment": {
+  "python": "C:\\Program Files\\Python313\\python.exe",
+  "python_flags": "-I -X utf8",
+  "coqc": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/bin/coqc.exe",
+  "coqc_version_line": "The Rocq Prover, version 9.3.0",
+  "coqc_version_gate": "version line must contain 9.3.0",
+  "cpu_guard": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone\\tools\\cpu_guard.sh",
+  "faces_root": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\clone",
+  "work_dir": "D:\\ComplexAnalysis\\attn\\_rw-upg7-20261224\\benchmark-work\\run_atbr_all",
+  "setup_recipe": "benchmark/setup_rocq93.sh (port of .github/workflows/coq-verify.yml:147-161)"
+ },
+ "m1": {
+  "metric": "M1 scan recall",
+  "groundtruth_counts": {
+   "statements": 163,
+   "hypothesis_faces": 33,
+   "labeled_station_pairs": 96,
+   "labeled_station_occurrences": 126,
+   "labeled_token_sites": 10,
+   "files": 10
+  },
+  "station_recall": "96/96",
+  "occurrence_recall": "126/126",
+  "token_station_recall": "10/10",
+  "missed_stations": [],
+  "missed_token_stations": [],
+  "scanner_class_readings_on_labeled_pairs": [
+   {
+    "file": "theories/Functors.v",
+    "line": 32,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Functors.v",
+    "line": 35,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Functors.v",
+    "line": 35,
+    "cat": "P3_exists",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Functors.v",
+    "line": 54,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Functors.v",
+    "line": 59,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 44,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 51,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 51,
+    "cat": "P5_lt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 60,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 60,
+    "cat": "P5_le",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 67,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 67,
+    "cat": "P5_lt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 72,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 72,
+    "cat": "P5_le",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 87,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Force.v",
+    "line": 87,
+    "cat": "P5_lt",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 32,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 32,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 35,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 35,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 39,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 39,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 42,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 42,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 50,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 53,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 53,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 56,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 56,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 59,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 59,
+    "cat": "P4_bareeq",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 62,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 65,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 68,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 71,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 74,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Graph.v",
+    "line": 80,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/MxFunctors.v",
+    "line": 77,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/MxFunctors.v",
+    "line": 85,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/MxFunctors.v",
+    "line": 91,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/MxFunctors.v",
+    "line": 97,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Converse.v",
+    "line": 30,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Converse.v",
+    "line": 47,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Converse.v",
+    "line": 54,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Converse.v",
+    "line": 77,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Converse.v",
+    "line": 131,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 79,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 110,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 125,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 141,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 143,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 145,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 145,
+    "cat": "P5_le",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 147,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 147,
+    "cat": "P5_lt",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 182,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 184,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 198,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 198,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 200,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 200,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 203,
+    "cat": "P3_and",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 203,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 205,
+    "cat": "P3_or",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 205,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 208,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 210,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 212,
+    "cat": "P3_not",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 212,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "line": 219,
+    "cat": "P4_bareeq",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 40,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 44,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 50,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 56,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 62,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 75,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 274,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 277,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 284,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 293,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 300,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 307,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "line": 310,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 74,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 82,
+    "cat": "P9_proper",
+    "pos": "conclusion",
+    "cls": "CAPTURE"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 99,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 108,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 113,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 132,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 182,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 190,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 204,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 261,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 269,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 272,
+    "cat": "P2_==",
+    "pos": "conclusion",
+    "cls": "RED"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "line": 280,
+    "cat": "P2_==",
+    "pos": "premise",
+    "cls": "EXEMPT"
+   }
+  ],
+  "whole_tree_coverage": {
+   "files_scanned": 45,
+   "scanner_run_failures": 0,
+   "note": "coverage rows on files outside the labeled sample are data, not recall denominators"
+  }
+ },
+ "m2": {
+  "metric": "M2 post-wash 9.3 compile rate",
+  "denominator_files": 45,
+  "pre_pass": 15,
+  "post_pass": 12,
+  "pre_rate": "15/45",
+  "post_rate": "12/45",
+  "delta_post_minus_pre": "-1/15",
+  "buckets": {
+   "pre_pass": 15,
+   "post_pass": 12,
+   "pre_own_fail": 1,
+   "pre_cascade": 29,
+   "post_own_fail": 3,
+   "post_cascade": 30,
+   "wash_fail": 3,
+   "encoding_not_utf8": 0,
+   "unwashable_target_absent_red_name_statements": 460,
+   "carrier_tokens_found": []
+  },
+  "per_file": [
+   {
+    "file": "theories/Common.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/BoolView.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "7ba4d288d94addd4c79eb1a0aa0d8c88",
+    "washed_md5": "d3d17a0a84d196154fbb2389044c15b7",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/MyFSets.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "31f8b01e457eaad409dbac68ed8cc99a",
+    "washed_md5": "bc0aa839d4e706ffc1b0244bbb5a5b78",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/MyFSetProperties.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "4d7329da672dd8814a43473ce1f38166",
+    "washed_md5": "90c5515511393de629f6448925c49f4d",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/MyFMapProperties.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Numbers.v",
+    "pre": "pass",
+    "post": "own-fail",
+    "wash": "applied",
+    "patches": 10,
+    "applied": 10,
+    "source_md5": "8cecbb8ae347c4392c8e080ca7c168cf",
+    "washed_md5": "e2a16641f7bf23a0586d04c1e9031e59",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Utils_WF.v",
+    "pre": "pass",
+    "post": "own-fail",
+    "wash": "applied",
+    "patches": 10,
+    "applied": 10,
+    "source_md5": "fd4d8830e67de336d3ed8aaccf4e7824",
+    "washed_md5": "5181946fd232be21a796677baf83b88c",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Force.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 3,
+    "applied": 3,
+    "source_md5": "8688fe8030b9fb6f5118de7ab96e6188",
+    "washed_md5": "fb04b2d72e7247588646b72bb399ec50",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/DisjointSets.v",
+    "pre": "pass",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 13,
+    "applied": 13,
+    "source_md5": "34b1e7d7d15ca26f48f223427759ae4f",
+    "washed_md5": "7fc14b1390b019cf4004c1aa599f2038",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Classes.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Reification.v",
+    "pre": "own-fail",
+    "post": "own-fail",
+    "wash": "wash-fail",
+    "patches": 6,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Functors.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Graph.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/SemiLattice.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 6,
+    "applied": 6,
+    "source_md5": "24f745589c6a7e25cbf104a61620c921",
+    "washed_md5": "34935e8d930d6a2489c6ddf62b307dda",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/Monoid.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "b23da21ce3be89c7f6c8be4fb3bd4118",
+    "washed_md5": "11bf961188c74436e069b69bd2458796",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/SemiRing.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 3,
+    "applied": 3,
+    "source_md5": "359b50cde5d6ddd7b030fae884a6b287",
+    "washed_md5": "d22ed15638045caa3b12b340c7ff3d58",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/KleeneAlgebra.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Converse.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Model_Relations.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 5,
+    "applied": 5,
+    "source_md5": "ab91498dc0c2f92b845e3c3ce142584e",
+    "washed_md5": "560b141fb1b03fe46e6fba0616290bb7",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Model_StdRelations.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "33abe601ab540088a5826572b3502604",
+    "washed_md5": "e1836daa1da12428024d39fd069729c3",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Model_Languages.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "51d4bef3c2d183d291e668dd77000c80",
+    "washed_md5": "30a56581b683264ac75ac715e2819e12",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Model_RegExp.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "caa2e8e5283be2690357cf62d8321b3d",
+    "washed_md5": "02360828b324a4c44bd06b0c1cf6d19f",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Model_MinPlus.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/StrictStarForm.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/MxGraph.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "applied",
+    "patches": 7,
+    "applied": 7,
+    "source_md5": "e9082f734f8b294042c2d29fa15a3fce",
+    "washed_md5": "e77b24041ff15a893d17d59cbe217865",
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/MxSemiLattice.v",
+    "pre": "pass",
+    "post": "pass",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "PASS"
+   },
+   {
+    "file": "theories/MxSemiRing.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/MxKleeneAlgebra.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "wash-fail",
+    "patches": 5,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/MxFunctors.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 1,
+    "applied": 1,
+    "source_md5": "e039571ec3201081aa0c14ee54b50fce",
+    "washed_md5": "68bd4c38db2980e48ae68689c96b30cd",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_Definitions.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_StateSetSets.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_CheckLabels.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_Construction.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "wash-fail",
+    "patches": 7,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_Epsilon.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_Determinisation.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 4,
+    "applied": 4,
+    "source_md5": "325dc1f33f893c8447072fca62eb8791",
+    "washed_md5": "b7a12f650988d338869a2e6ac7f0ffed",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_Merge.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "3b824d2524a3782ecbd7dc163b1078d4",
+    "washed_md5": "a606888f7eb860c2eaa2e0eb4343c49f",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_DFA_Language.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DKA_DFA_Equiv.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 2,
+    "applied": 2,
+    "source_md5": "edb8cc0eb566e2e66880db9d82413a91",
+    "washed_md5": "579494c9b91902d31bea934d2ff5091a",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/DecideKleeneAlgebra.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/StrictKleeneAlgebra.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/ATBR.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/ATBR_Matrices.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/Examples.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 7,
+    "applied": 7,
+    "source_md5": "f83d674825ad994aaad43113ea333f90",
+    "washed_md5": "9b6936fb8562a627ecb4201a2c317048",
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/ChurchRosser.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "none",
+    "patches": 0,
+    "applied": null,
+    "source_md5": null,
+    "washed_md5": null,
+    "verify_vo": "NOT-RUN"
+   },
+   {
+    "file": "theories/ChurchRosser_Points_vs_Algebraic.v",
+    "pre": "cascade-missing-dep-vo",
+    "post": "cascade-missing-dep-vo",
+    "wash": "applied",
+    "patches": 6,
+    "applied": 6,
+    "source_md5": "e5c95f4d4c6c82e1079fd15abb16f3d2",
+    "washed_md5": "2326f614b55aabba8ffe5f2aa78c9481",
+    "verify_vo": "NOT-RUN"
+   }
+  ],
+  "compile_logs": {
+   "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\logs_pre",
+   "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\logs_post"
+  }
+ },
+ "m3": {
+  "metric": "M3 erasure equivalence",
+  "faces": [
+   "Common",
+   "Force",
+   "BoolView"
+  ],
+  "rows": [
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "68eaa24b33713a9aadf596cdc7e2ef70",
+    "post_ml_md5": "68eaa24b33713a9aadf596cdc7e2ef70",
+    "pre_mli_md5": "fffba65b67d09970885123cdb139f956",
+    "post_mli_md5": "fffba65b67d09970885123cdb139f956",
+    "module": "Common",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_Common_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_Common_post"
+    }
+   },
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "ab4e146a5a0e5c0eef4d86d3a89860b4",
+    "post_ml_md5": "ab4e146a5a0e5c0eef4d86d3a89860b4",
+    "pre_mli_md5": "31e1916d7676d490652d27fa5ee50e19",
+    "post_mli_md5": "31e1916d7676d490652d27fa5ee50e19",
+    "module": "Force",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_Force_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_Force_post"
+    }
+   },
+   {
+    "verdict": "ERASURE-EQUAL/byte-identical",
+    "byte_identical": true,
+    "pre_station_count": 0,
+    "post_station_count": 0,
+    "station_multiset_equal": true,
+    "cluster_delta": {},
+    "pre_ml_md5": "2d6cbb70f90d587ba0f4aaa6956bbcf7",
+    "post_ml_md5": "2d6cbb70f90d587ba0f4aaa6956bbcf7",
+    "pre_mli_md5": "07dceab9c29fd989be2293f91cf25874",
+    "post_mli_md5": "07dceab9c29fd989be2293f91cf25874",
+    "module": "BoolView",
+    "ext_dirs": {
+     "pre": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_BoolView_pre",
+     "post": "D:/ComplexAnalysis/attn/_rw-upg7-20261224/benchmark-work/run_atbr_all\\ext_BoolView_post"
+    }
+   }
+  ],
+  "erasure_not_run": []
+ },
+ "honesty_notes": [
+  "No silent NOT-RUN folding: every file keeps its own status bucket and stays in every denominator (own-fail / cascade-missing-dep-vo / wash-fail / encoding-not-utf8).",
+  "No wash without a ledger: patches derive mechanically from scan_v4 stations via the canonical cure4 pattern (wash/cure_pack.json); a file with zero stations is recorded wash=none, never silently skipped.",
+  "Carrier cures without an in-project target (QeqT/QleT'/QltT/NatLe) are unwashable-target-absent data; the driver never invents carrier definitions in the external project.",
+  "Tactics-before-Proof 9.3 compat debt is outside the scan-triage vocabulary (statement/token faces do not see it); it is recorded as own-fail compat debt, not as a wash failure and not silently fixed.",
+  "Extraction that fails pre-wash is erasure-NOT-RUN with its reason; it is not an equivalence failure.",
+  "Wash patches are one-shot non-prefix replacements; pipeline-level idempotence holds because a re-scan of the washed tree yields zero stations and thus an empty ledger (verified in --selftest T5).",
+  "The driver is zero-network: it consumes caller-supplied checkouts; fetching/pinning stays with the operator side under net-ops discipline."
+ ],
+ "write_back_declaration": "none: no number in this artifact feeds README capability counts, count_guard tokens, CAPABILITY-INDEX or roster; standalone self-describing artifact"
+}

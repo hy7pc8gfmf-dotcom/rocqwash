@@ -1,0 +1,42 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "map-obs",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——本席照 doc-obs-历史噪声 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-001/mapping-filing",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "setci-rsi-mapping-filing",
+      "pilot_n": 3,
+      "metrics": {
+        "candidates_mapped": 3,
+        "furnace77_linked": 1,
+        "ledger_row_appended": 1,
+        "ledger_schema": "setci-rsi-ledger-row/1",
+        "ledger_frozen_fields": 9,
+        "ledger_keys_ok": true,
+        "wall_ms_compiled_backfill_pending": 2,
+        "probe_http_code": 200,
+        "probe_status": "completed",
+        "probe_conclusion": "success",
+        "probe_attempt": null,
+        "probe_head_sha7": "4297fe2",
+        "probe_head_sha_match": true,
+        "cand003_qualified_furnace_found": 0,
+        "cand001_deferred": 1,
+        "anonymous_api_gets": 1,
+        "mcp_face_calls": 7,
+        "mcp_faces_distinct": 5,
+        "self_set_judgement": 0
+      },
+      "verdict": "admitted",
+      "actor": "map-obs",
+      "batch": "SETCI-RSI-OBS-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席映射建档环完成判定：映射表 data/obs-map-001.json 落盘（炉#77↔ledger 行1↔cand-002/003/001 三方挂接）＋ledger 首行按 GAP-5 冻结九字段落账（0→195 bytes·keys_ok=True）＋#77 现势只读探完成（completed/success·head 4297fe2 与波令核符·HTTP 200 匿名只读）。非候选准入、非认证绿判、非 cand-002 keep/discard 判定（对答案属波主/判定席·依附 PRM）——零自设评判。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：映射建档席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（doc-obs-历史噪声/bank1 判例同形——建档无评分对象）。tree_audit 不适用（本波零编译·零树面新增·波令原文同判）。net_diag/net_probe 不适用（唯一匿名 GET HTTP 200·网络零红）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/obs-map-001.json + D:/ComplexAnalysis/attn/_setci-rsi-20261216/ledger.jsonl(行1·setci-rsi-ledger-row/1·keys_ok=True)",
+  "exp_row": "EXP-20261216-0059 (exp_append batch=SETCI-RSI-OBS-001·actor=map-obs·ledger=D:/ComplexAnalysis/rocqwash/docs/exp-ledger.jsonl)",
+  "written_at": "2026-12-17T04:58:30+08:00"
+}

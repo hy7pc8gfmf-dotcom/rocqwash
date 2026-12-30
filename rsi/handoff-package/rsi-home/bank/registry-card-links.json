@@ -1,0 +1,94 @@
+{
+  "schema": "setci-rsi-registry-card-links/1",
+  "minted": "2026-12-16",
+  "seat": "bank1-经验卡链",
+  "batch": "SETCI-RSI-MINT-20261216",
+  "written_at": "2026-12-16T23:22+08:00",
+  "source_registry": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json (schema setci-rsi-error-registry/1, E1-E7 all exp_card=pending-link at read time; bank seat has no write right on errors/ - this file is the link face, registry.json itself stays untouched)",
+  "search_faces_used": [
+    "mcp__rocqwash__exp_list (full index, count=26, unparsable_entries=0, read 2026-12-16)",
+    "mcp__rocqwash__exp_get (thermal-family candidate ENG-guard-command-must-be-cmd-form, full text verified)"
+  ],
+  "search_strings": {
+    "task_strings": ["gate5 对照组", "9.1 亡径", "env 注入", "超时帽", "protection 舞步", "non-fast-forward"],
+    "seat_symptom_strings": ["RSI", "冻结面 pin", "温控探测", "模板校验"]
+  },
+  "verdict": "ZERO-HIT: all ten search strings return zero exact matches against the 26-card rocqwash experience index (read live via exp_list 2026-12-16); per registry.json growth_law ('Every case chains to its experience card id') no hit card exists for any of E1-E7, so all seven links honestly stay pending. This is absence data, not a tool failure.",
+  "string_hit_table": [
+    {"string": "gate5 对照组", "exact_hits": 0, "note": "no card mentions gate5, control group, or CONTROL-ABSENT"},
+    {"string": "9.1 亡径", "exact_hits": 0, "note": "no card mentions Coq 9.1 legacy base dead path"},
+    {"string": "env 注入", "exact_hits": 0, "note": "no card on missing COQLIB/ROCQLIB env injection into yml steps"},
+    {"string": "超时帽", "exact_hits": 0, "note": "no card on timeout caps / rc=124; scheduling-family cards exist but treat a different lesion"},
+    {"string": "protection 舞步", "exact_hits": 0, "note": "no card on protection dance six steps; also no E1-E7 case carries a protection-class lesion (dance payloads are §1 anchor material, not registry cases)"},
+    {"string": "non-fast-forward", "exact_hits": 0, "note": "no card on push rejection / blind push"},
+    {"string": "RSI", "exact_hits": 0, "note": "no card on recursive self-improvement loop"},
+    {"string": "冻结面 pin", "exact_hits": 0, "note": "ENG-donor-pin-not-consume uses 'pin' for axiom-donor interface pinning - a different lesion from frozen-surface md5 pinning; not a hit"},
+    {"string": "温控探测", "exact_hits": 0, "note": "only thermal-family card is ENG-guard-command-must-be-cmd-form; exp_get full text confirms its lesion is the -Command cmd-form quoting of the thermal wrapper, NOT thermal probing (sentinel freshness / capacity probing); not a hit"},
+    {"string": "模板校验", "exact_hits": 0, "note": "no card on template static verification / type-strip parse"}
+  ],
+  "links": [
+    {
+      "id": "E1",
+      "name": "dead-path-legacy-91",
+      "searched_by": ["gate5 对照组", "9.1 亡径"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "coq-family cards ENG-coqc-loadpath-ambiguity-mirror (loadpath ambiguity, not dead path) and ENG-stale-vo-digest-cascade (stale vo digest, not missing control .vo) are family-adjacent but treat different lesions - not linked"
+    },
+    {
+      "id": "E2",
+      "name": "yml-env-injection-missing",
+      "searched_by": ["env 注入"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "ENG-guard-command-must-be-cmd-form mentions 'env references do not expand' but its lesion is cmd.exe quoting of the thermal wrapper -Command string, not a missing env injection in a yml step - not linked"
+    },
+    {
+      "id": "E3",
+      "name": "inline-python-missing-import",
+      "searched_by": ["(no task string maps to this case; full-index card-by-card scan)"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "no python/import/ast card exists in the 26-card index at all"
+    },
+    {
+      "id": "E4",
+      "name": "inline-def-syntax",
+      "searched_by": ["(no task string maps to this case; full-index card-by-card scan)"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "no workflow inline-def / .dwf.ts syntax card exists in the index"
+    },
+    {
+      "id": "E5",
+      "name": "timeout-cap-too-low",
+      "searched_by": ["超时帽"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "scheduling/performance family exists (ENG-exclusive-window-serial-access, ENG-heavy-piece-split-into-leaves, ENG-cold-build-four-shortcuts) but none carries a timeout-cap / rc=124 lesion - not linked"
+    },
+    {
+      "id": "E6",
+      "name": "dual-layout-control-vo",
+      "searched_by": ["(no task string maps to this case; full-index card-by-card scan)"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "ENG-coqc-loadpath-ambiguity-mirror is the closest (coqc loadpath family) but ambiguity (same target, multiple paths, must disambiguate) differs from dual layout (one target may live in either of two layouts, must probe both) - not linked"
+    },
+    {
+      "id": "E7",
+      "name": "blind-push-non-fast-forward",
+      "searched_by": ["non-fast-forward"],
+      "linked_card": null,
+      "link_status": "pending (no hit card; exp_card stays pending-link)",
+      "nearest_family_notes": "ENG-ci-green-align-then-verify-on-new-anchor (tags git/alignment: align AFTER green) and ENG-canonical-first-release-claim (check before claiming) are discipline-adjacent, but neither states the push-law lesion (fetch origin immediately before push; non-fast-forward re-aligns, never blind-retries) - not linked"
+    }
+  ],
+  "bank_note": "The seven registry lesions (gate5 control dead path / env injection / inline py import / inline def syntax / timeout cap / dual-layout control vo / blind push) are a NEW disease family of this wave's set-ci pipeline: the rocqwash 26-card ledger carries no lesson card for any of them. Distillation route per bank/README.md: fold into bank/distill-<date>.md at wave close, or mint fresh cards via exp_append under batch=SETCI-RSI-20261216.",
+  "evidence_paths": {
+    "registry_read": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json",
+    "wave_order_read": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/WAVE-ORDER.md",
+    "exp_index_read": "rocqwash experience/_index.json via mcp__rocqwash__exp_list (26 entries)",
+    "candidate_full_text": "rocqwash experience/ENG-guard-command-must-be-cmd-form.md via mcp__rocqwash__exp_get"
+  }
+}

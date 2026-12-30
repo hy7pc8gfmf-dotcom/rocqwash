@@ -1,0 +1,38 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "lit2-InfraRSI仓库深读",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——对表 findings/prm-feedback/net0.json 同形",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216/lit2-repo-read",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "infrarsi-repo-deep-read",
+      "pilot_n": 15,
+      "metrics": {
+        "fetch_attempts": 15,
+        "fetch_success": 9,
+        "fetch_failures": 6,
+        "web_reader_success": 6,
+        "webfetch_success": 1,
+        "webfetch_failures": 4,
+        "websearch_success": 3,
+        "net_probe_param_errors": 2,
+        "net_probe_timeout": 1,
+        "ghproxy_fallback_domains_dead": 2,
+        "sections_delivered": 7,
+        "improvements_extracted": 5,
+        "schema_fields_documented": 5,
+        "guardrails_documented": 12,
+        "unverified_source_files": 7
+      },
+      "verdict": "admitted",
+      "actor": "lit2-InfraRSI仓库深读",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席产出件按验收面落盘完成：bank/infrarsi-repo-notes.md 五问全答（①五步实现形②防劫持护栏 12 条③经验库 schema 五面④对表改进 5 条⑤NETRED 15 次登记）+ exp_append 已记账。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属 oj1 收口席，本席未写校准账（prm_pack/prm_score/prm_route/prm_ledger 四面不适用登记见 bank/infrarsi-repo-notes.md §六）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/bank/infrarsi-repo-notes.md",
+  "exp_row": "EXP-20261216-0036",
+  "written_at": "2026-12-16T23:50+08:00"
+}

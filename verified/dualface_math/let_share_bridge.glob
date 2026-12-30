@@ -1,0 +1,167 @@
+DIGEST c6b3efc17f3963c72cbcbc30b4823cf5
+Flet_share_bridge
+R1541:1546 Stdlib.ZArith.ZArith <> <> lib
+R1548:1551 Stdlib.Lists.List <> <> lib
+R1553:1557 Stdlib.Arith.Arith <> <> lib
+R1559:1561 Stdlib.micromega.Lia <> <> lib
+R1571:1583 Stdlib.Lists.List ListNotations <> mod
+def 1704:1714 <> zeta_bridge
+binder 1717:1717 <> A:1
+binder 1719:1719 <> B:2
+R1734:1734 let_share_bridge <> A:1 var
+binder 1730:1730 <> e:3
+R1743:1746 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1742:1742 let_share_bridge <> A:1 var
+R1747:1747 let_share_bridge <> B:2 var
+binder 1738:1738 <> f:4
+R1754:1754 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R1772:1775 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R1764:1764 let_share_bridge <> e:3 var
+binder 1759:1759 <> x:5
+R1769:1769 let_share_bridge <> f:4 var
+R1771:1771 let_share_bridge <> x:5 var
+R1776:1776 let_share_bridge <> f:4 var
+R1778:1778 let_share_bridge <> e:3 var
+R1783:1789 Corelib.Init.Logic <> eq_refl constr
+ind 1803:1806 <> expr
+constr 1818:1823 <> EConst
+constr 1839:1842 <> EAdd
+constr 1869:1872 <> EVar
+constr 1890:1893 <> ELet
+R1828:1831 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1827:1827 Corelib.Numbers.BinNums <> Z ind
+R1832:1835 let_share_bridge <> expr:6 ind
+R1850:1853 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1846:1849 let_share_bridge <> expr:6 ind
+R1858:1861 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1854:1857 let_share_bridge <> expr:6 ind
+R1862:1865 let_share_bridge <> expr:6 ind
+R1879:1882 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1876:1878 Corelib.Init.Datatypes <> nat ind
+R1883:1886 let_share_bridge <> expr:6 ind
+R1901:1904 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1897:1900 let_share_bridge <> expr:6 ind
+R1909:1912 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1905:1908 let_share_bridge <> expr:6 ind
+R1913:1916 let_share_bridge <> expr:6 ind
+scheme 1803:1806 <> expr_rect
+scheme 1803:1806 <> expr_ind
+scheme 1803:1806 <> expr_rec
+scheme 1803:1806 <> expr_sind
+def 1928:1931 <> eval
+R1940:1943 Corelib.Init.Datatypes <> list ind
+R1945:1945 Corelib.Numbers.BinNums <> Z ind
+binder 1934:1936 <> env:8
+R1953:1956 let_share_bridge <> expr ind
+binder 1949:1949 <> e:9
+R1961:1966 Corelib.Init.Datatypes <> option ind
+R1968:1968 Corelib.Numbers.BinNums <> Z ind
+R1981:1981 let_share_bridge <> e:9 var
+R1992:1997 let_share_bridge <> EConst constr
+R2004:2007 Corelib.Init.Datatypes <> Some constr
+R2015:2018 let_share_bridge <> EVar constr
+R2025:2033 Stdlib.Lists.List <> nth_error def
+R2035:2037 let_share_bridge <> env:8 var
+R2045:2048 let_share_bridge <> EAdd constr
+R2075:2078 let_share_bridge <> eval:10 def
+R2080:2082 let_share_bridge <> env:8 var
+R2063:2066 let_share_bridge <> eval:10 def
+R2068:2070 let_share_bridge <> env:8 var
+R2091:2094 Corelib.Init.Datatypes <> Some constr
+R2099:2102 Corelib.Init.Datatypes <> Some constr
+R2109:2112 Corelib.Init.Datatypes <> Some constr
+R2116:2118 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R2132:2135 Corelib.Init.Datatypes <> None constr
+R2145:2148 let_share_bridge <> ELet constr
+R2166:2169 let_share_bridge <> eval:10 def
+R2171:2173 let_share_bridge <> env:8 var
+R2182:2185 Corelib.Init.Datatypes <> Some constr
+R2192:2195 let_share_bridge <> eval:10 def
+R2199:2202 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R2203:2205 let_share_bridge <> env:8 var
+R2215:2218 Corelib.Init.Datatypes <> None constr
+R2223:2226 Corelib.Init.Datatypes <> None constr
+prf 2248:2268 <> zeta_eval_consistency
+binder 2279:2279 <> v:12
+binder 2281:2281 <> b:13
+binder 2283:2285 <> env:14
+R2307:2309 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2288:2291 let_share_bridge <> eval def
+R2293:2295 let_share_bridge <> env:14 var
+R2298:2301 let_share_bridge <> ELet constr
+R2303:2303 let_share_bridge <> v:12 var
+R2305:2305 let_share_bridge <> b:13 var
+R2316:2319 let_share_bridge <> eval def
+R2321:2323 let_share_bridge <> env:14 var
+R2325:2325 let_share_bridge <> v:12 var
+R2332:2335 Corelib.Init.Datatypes <> Some constr
+R2342:2345 let_share_bridge <> eval def
+R2349:2352 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R2353:2355 let_share_bridge <> env:14 var
+R2358:2358 let_share_bridge <> b:13 var
+R2362:2365 Corelib.Init.Datatypes <> None constr
+R2370:2373 Corelib.Init.Datatypes <> None constr
+def 2622:2639 <> shared_heavy_calls
+R2646:2648 Corelib.Init.Datatypes <> nat ind
+binder 2642:2642 <> k:15
+R2653:2655 Corelib.Init.Datatypes <> nat ind
+def 2676:2695 <> unshared_heavy_calls
+R2702:2704 Corelib.Init.Datatypes <> nat ind
+binder 2698:2698 <> k:16
+R2709:2711 Corelib.Init.Datatypes <> nat ind
+R2724:2724 let_share_bridge <> k:16 var
+R2731:2731 Corelib.Init.Datatypes <> O constr
+R2736:2736 Corelib.Init.Datatypes <> O constr
+R2740:2740 Corelib.Init.Datatypes <> S constr
+R2747:2747 Corelib.Init.Datatypes <> S constr
+R2750:2769 let_share_bridge <> unshared_heavy_calls:17 def
+prf 2788:2804 <> unshared_calls_eq
+binder 2815:2815 <> k:19
+R2840:2842 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2818:2837 let_share_bridge <> unshared_heavy_calls def
+R2839:2839 let_share_bridge <> k:19 var
+R2843:2843 let_share_bridge <> k:19 var
+prf 2937:2965 <> let_share_reduces_heavy_calls
+binder 2976:2976 <> k:20
+R2991:2996 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2981:2984 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R2985:2985 let_share_bridge <> k:20 var
+R3018:3020 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R2998:3015 let_share_bridge <> shared_heavy_calls def
+R3017:3017 let_share_bridge <> k:20 var
+R3021:3040 let_share_bridge <> unshared_heavy_calls def
+R3042:3042 let_share_bridge <> k:20 var
+R3077:3094 let_share_bridge <> shared_heavy_calls def
+R3105:3121 let_share_bridge <> unshared_calls_eq thm
+def 3241:3254 <> unshared_units
+R3263:3265 Corelib.Init.Datatypes <> nat ind
+binder 3257:3257 <> k:21
+binder 3259:3259 <> L:22
+R3270:3272 Corelib.Init.Datatypes <> nat ind
+R3279:3281 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R3278:3278 let_share_bridge <> k:21 var
+R3282:3282 let_share_bridge <> L:22 var
+def 3301:3312 <> shared_units
+R3321:3323 Corelib.Init.Datatypes <> nat ind
+binder 3315:3315 <> k:23
+binder 3317:3317 <> L:24
+R3328:3330 Corelib.Init.Datatypes <> nat ind
+R3337:3339 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R3336:3336 let_share_bridge <> L:24 var
+R3340:3340 let_share_bridge <> k:23 var
+R3411:3421 let_share_bridge <> zeta_bridge def
+R3442:3462 let_share_bridge <> zeta_eval_consistency thm
+prf 3473:3498 <> let_share_never_more_calls
+binder 3509:3509 <> k:25
+R3524:3529 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3514:3517 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R3518:3518 let_share_bridge <> k:25 var
+R3551:3554 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R3531:3548 let_share_bridge <> shared_heavy_calls def
+R3550:3550 let_share_bridge <> k:25 var
+R3555:3574 let_share_bridge <> unshared_heavy_calls def
+R3576:3576 let_share_bridge <> k:25 var
+R3611:3628 let_share_bridge <> shared_heavy_calls def
+R3639:3655 let_share_bridge <> unshared_calls_eq thm
+R3687:3715 let_share_bridge <> let_share_reduces_heavy_calls thm
+R3736:3761 let_share_bridge <> let_share_never_more_calls thm

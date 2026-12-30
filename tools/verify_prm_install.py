@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify_prm_install.py (v1.0) - one-shot install verifier for the PRM faces.
+"""verify_prm_install.py (v1.2) - one-shot install verifier for the PRM faces.
 
 Purpose.  One command answers "is this PRM kit complete, working, and the
   bytes I think they are?" on any machine: run --selftest on the four faces
   (prm_pack / prm_route / prm_score / prm_ledger), md5 every face, compare
   against a MANIFEST when one is available, and print one JSON verdict plus
-  a per-face table.  Phase-2 component of the task-coordination system
+  a per-face table.  v1.1 adds the reverse manifest leg: every *.py file
+  on disk in the faces dir (helpers included - _http_backoff.py is
+  imported at runtime by prm_score) must carry a MANIFEST row, so a
+  manifest-driven re-pack cannot silently drop a runtime dependency.
+  v1.2 (PRM-FBUP2-20261221 U2-20): subprocess captures pass
+  encoding='utf-8', errors='replace' (a GBK-locale 0xaf byte can no longer
+  kill the reader thread exactly when a red-face stderr tail matters), and
+  the manifest auto-detect climbs at most five parent levels
+  nearest-manifest-wins (the wave layout puts MANIFEST.txt two levels
+  above PRM/faces; the short climb answered VERIFIED at manifest=none,
+  checking zero md5s - ZB96:30).
+  Phase-2 component of the task-coordination system
   (download != installed; this face closes the install-verification gap).
 
 Interface.  `python -I verify_prm_install.py [--faces-dir DIR]
@@ -20,25 +31,35 @@ Interface.  `python -I verify_prm_install.py [--faces-dir DIR]
   manifest was used); 1 DRIFT or FAIL (every problem named on stderr; an
   explicit manifest that is empty, unreadable, or parses to no usable entry
   is itself a DRIFT - every face is reported absent, never a silent
-  skip-of-all-md5-checks); 2 usage error.
+  skip-of-all-md5-checks; the same bite covers a disk .py with no manifest
+  row, named file by file); 2 usage error.
 
 Dependencies.  Python 3 standard library only; zero network; zero
   subprocess-spawning of anything outside this kit (face selftests run via
   sys.executable -I in-process subprocess, which is the verification job).
 
-Evidence.  --selftest builds a temporary stub kit and proves seven scenarios:
+Evidence.  --selftest builds temporary stub kits and proves twelve scenarios:
   four green faces without manifest (VERIFIED), four green faces with a
   matching manifest (VERIFIED + manifest bites counted), one face with a red
   selftest (FAIL named), a manifest md5 mismatch (DRIFT named), a missing
   face (FAIL named), an explicit empty manifest (DRIFT, every face absent),
-  and an uppercase MANIFEST.JSON with all-zero digests (DRIFT, every face
-  MISMATCH).
+  an uppercase MANIFEST.JSON with all-zero digests (DRIFT, every face
+  MISMATCH), the v1.1 reverse-leg pair: a disk file missing from the
+  manifest (DRIFT, the file named) and a fully listed disk (VERIFIED,
+  reverse leg silent), and the v1.2 U2-20 trio: a non-GBK red stub whose
+  stderr tail still rides the FAIL line (0xaf/0xfe bytes decode with
+  replacement, never crash), a manifest two levels above the faces dir
+  detected and biting through the bounded climb, and the same climb
+  staying silent when no manifest exists anywhere (manifest=none is
+  honest data, never a fake VERIFIED-with-checks).
 """
 
 import argparse
 import hashlib
+import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -56,12 +77,26 @@ def _md5_file(path):
 
 
 def _find_manifest(faces_dir):
-    """Auto-detect a manifest in faces_dir or its parent; return path or None."""
-    for base in (faces_dir, os.path.dirname(faces_dir)):
+    """Auto-detect a manifest: nearest-wins bounded upward climb (U2-20).
+
+    v1.1 climbed faces_dir plus one parent only; the wave package layout
+    puts MANIFEST.txt two levels above PRM/faces, so the short climb
+    detected no manifest and the verifier silently md5-checked nothing
+    while answering VERIFIED (ZB96:30 'verdict=VERIFIED manifest=none').
+    The climb now walks up at most five parent levels (faces_dir through
+    the package root), nearest manifest wins, and the first hit stops
+    the walk - a distant repo-root manifest can never shadow the kit's
+    own; explicit --manifest keeps winning over auto-detect."""
+    base = os.path.abspath(faces_dir)
+    for _ in range(6):
         for name in MANIFEST_NAMES:
             cand = os.path.join(base, name)
             if os.path.isfile(cand):
                 return cand
+        parent = os.path.dirname(base)
+        if parent == base:
+            break
+        base = parent
     return None
 
 
@@ -152,6 +187,13 @@ def verify(faces_dir, manifest_path):
             [sys.executable, "-I", path, "--selftest"],
             capture_output=True,
             text=True,
+            # U2-20: the capture must survive a GBK-locale console - a
+            # 0xaf byte in a red-face stderr tail used to kill the reader
+            # thread exactly when the tail mattered (ZB61:3 VERIFIED rc0
+            # beside a UnicodeDecodeError traceback).  utf-8 + replace:
+            # the tail always rides, mangled bytes render as U+FFFD.
+            encoding="utf-8",
+            errors="replace",
             timeout=600,
         )
         entry["rc"] = proc.returncode
@@ -161,6 +203,27 @@ def verify(faces_dir, manifest_path):
                 "selftest red: %s rc=%s %s" % (name, proc.returncode, tail)
             )
         face_results[name] = entry
+
+    # Reverse manifest leg (v1.1, PRM-FBUP-20261220 UPG-7): when a manifest
+    # is in play, every *.py on disk in the faces dir must carry a manifest
+    # row - the zt107/zt110 packages shipped 29-row manifests with zero
+    # _http_backoff.py hits while prm_score imports it at runtime, so a
+    # manifest-driven re-pack would silently drop the dependency.  Fail
+    # loud naming each unlisted disk file; byte-listed kits stay silent.
+    if manifest_used:
+        for name in sorted(os.listdir(faces_dir)):
+            if not name.endswith(".py"):
+                continue
+            if not os.path.isfile(os.path.join(faces_dir, name)):
+                continue
+            hit = manifest_table.get(name) or next(
+                (v for k, v in manifest_table.items() if k.endswith(name)),
+                None,
+            )
+            if hit is None:
+                problems.append(
+                    "manifest has no row for disk file: %s" % name
+                )
 
     exit_code = 0
     verdict = "VERIFIED"
@@ -292,13 +355,112 @@ def _selftest():
         problems8[:2],
     )
 
+    # S9 (v1.1 reverse manifest leg, UPG-7): a disk .py missing from the
+    # manifest must DRIFT rc1 naming the file - the zt107/zt110 shipped
+    # manifests omitted the runtime-imported _http_backoff.py while it sat
+    # on disk, and this leg is the class lock.
+    kit9 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s9_")), [stub_ok] * 4)
+    open(os.path.join(kit9, "_http_backoff.py"), "w", encoding="utf-8").write(
+        stub_ok
+    )
+    rows9 = [(_md5_file(os.path.join(kit9, n)), "kit/%s" % n) for n in FACES]
+    kit9 = build_kit(kit9, [stub_ok] * 4, rows9)
+    rc9, data9, problems9 = verify(kit9, os.path.join(kit9, "MANIFEST.txt"))
+    check("S9 rc", rc9 == 1, "rc=%s" % rc9)
+    check("S9 verdict DRIFT", data9["verdict"] == "DRIFT", data9["verdict"])
+    check(
+        "S9 unlisted disk file named",
+        any(
+            "manifest has no row for disk file: _http_backoff.py" in p
+            for p in problems9
+        ),
+        problems9[:2],
+    )
+
+    # S10 (v1.1 reverse-leg negative control): the same kit with the helper
+    # row present must verify clean - the reverse leg stays silent on a
+    # fully listed disk.
+    kit10 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s10_")), [stub_ok] * 4)
+    open(os.path.join(kit10, "_http_backoff.py"), "w", encoding="utf-8").write(
+        stub_ok
+    )
+    rows10 = [
+        (_md5_file(os.path.join(kit10, n)), "kit/%s" % n)
+        for n in FACES + ("_http_backoff.py",)
+    ]
+    kit10 = build_kit(kit10, [stub_ok] * 4, rows10)
+    rc10, data10, problems10 = verify(kit10, os.path.join(kit10, "MANIFEST.txt"))
+    check("S10 rc", rc10 == 0, "rc=%s" % rc10)
+    check("S10 verdict VERIFIED", data10["verdict"] == "VERIFIED", data10["verdict"])
+    check(
+        "S10 reverse leg silent",
+        not any("no row for disk file" in p for p in problems10),
+        problems10[:2],
+    )
+
+    # S11 (v1.2 U2-20 non-GBK stub vector): a red face whose selftest
+    # prints non-UTF-8/non-GBK bytes must still FAIL loudly with the
+    # tail carried (replacement chars), never crash the capture thread.
+    stub_nongbk_red = (
+        "import sys\n"
+        "sys.stderr.buffer.write(b'\\xaf\\xfe tail-rides\\n')\n"
+        "sys.exit(1)\n"
+    )
+    kit11 = build_kit(
+        os.path.join(tempfile.mkdtemp(prefix="vpi_s11_")),
+        [stub_ok, stub_ok, stub_ok, stub_nongbk_red],
+    )
+    rc11, data11, problems11 = verify(kit11, None)
+    check("S11 rc", rc11 == 1, "rc=%s" % rc11)
+    check("S11 verdict FAIL", data11["verdict"] == "FAIL", data11["verdict"])
+    check(
+        "S11 non-GBK tail rides",
+        any(
+            "selftest red: prm_ledger" in p and "tail-rides" in p
+            for p in problems11
+        ),
+        problems11[:2],
+    )
+
+    # S12 (v1.2 U2-20 bounded auto-detect vector): a manifest two levels
+    # above the faces dir is now detected and bites - the wave layout
+    # (ZB96:30) that checked zero md5s at manifest=none.
+    kit12 = build_kit(os.path.join(tempfile.mkdtemp(prefix="vpi_s12_")), [stub_ok] * 4)
+    pkg12 = os.path.join(kit12, "PRM", "faces")
+    os.makedirs(pkg12, exist_ok=True)
+    for n in FACES:
+        shutil.move(os.path.join(kit12, n), os.path.join(pkg12, n))
+    rows12 = [(_md5_file(os.path.join(pkg12, n)), "kit/%s" % n) for n in FACES]
+    with open(os.path.join(kit12, "MANIFEST.txt"), "w", encoding="utf-8") as f:
+        for md5, rel in rows12:
+            f.write("%s  %s\n" % (md5, rel))
+    s12_out = io.StringIO()   # main() prints the verdict json to stdout
+    old_out12 = sys.stdout
+    sys.stdout = s12_out
+    try:
+        rc12 = main(["--faces-dir", pkg12])   # the auto-detect path
+    finally:
+        sys.stdout = old_out12
+    data12 = json.loads(s12_out.getvalue())
+    check("S12 rc", rc12 == 0, "rc=%s" % rc12)
+    check("S12 manifest detected two levels up",
+          data12["manifest"] == os.path.join(kit12, "MANIFEST.txt"),
+          str(data12["manifest"]))
+    check(
+        "S12 manifest bites",
+        all(v.get("manifest") == "match" for v in data12["faces"].values()),
+    )
+
     print("verify_prm_install selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
 
 
 def main(argv=None):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError):
+            pass   # in-process capture streams carry no reconfigure
     here = os.path.dirname(os.path.abspath(__file__))
     parser = argparse.ArgumentParser(description="one-shot install verifier for the PRM faces")
     parser.add_argument("--faces-dir", default=here, help="directory holding the four faces (default: this script's dir)")

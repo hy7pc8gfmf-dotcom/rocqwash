@@ -631,7 +631,13 @@ def selftest():
     check(_delete_ref(scratch, remote, "lane-aa"), "v8 cleanup lane-aa")
 
     # v9 race tie-break: earlier ts wins even when the foreign lane sorts later
-    aa2 = _selftest_forge(scratch, remote, "lane-aa2", good % ("lane-aa2", "x222", now + 30, DEFAULT_TTL, "branch"), now + 30)
+    # N-4 fix (20261225): use fresh time at this execution point (not the
+    # selftest-start `now`), so parallel-suite load shifting the start
+    # cannot push the v9 "future" claim into the past (30s margin was
+    # 3s under load; the audit measured rc=1 deterministically under
+    # ROCWASH_SUITE_JOBS=6).  Same fix for now+1 below.
+    t_v9 = time.time()
+    aa2 = _selftest_forge(scratch, remote, "lane-aa2", good % ("lane-aa2", "x222", t_v9 + 30, DEFAULT_TTL, "branch"), t_v9 + 30)
     check(cmd_claim(remote, "lane-mm", "hhhh", DEFAULT_TTL, journal, "branch") == 0, "v9 earlier (ts,lane) wins over lexically smaller lane")
     check(cmd_verify(remote, "lane-mm", "hhhh", journal, "branch") == 0, "v9 winner verifies ok")
     check(cmd_release(remote, "lane-mm", journal) == 0, "v9 release lane-mm")
@@ -658,7 +664,8 @@ def selftest():
     # wrong expect refuses the tip update, correct expect passes atomically
     _selftest_forge(scratch, remote, "lane-keep", good % ("lane-keep", "k111", now, DEFAULT_TTL, "branch"), now)
     tip = dict(_scan(remote))["lane-keep"]
-    sha_new = _commit_object(scratch, good % ("lane-keep", "k222", now + 1, DEFAULT_TTL, "branch"), now + 1)
+    t_now_local = time.time()
+    sha_new = _commit_object(scratch, good % ("lane-keep", "k222", t_now_local + 1, DEFAULT_TTL, "branch"), t_now_local + 1)
     check(_push_update(scratch, remote, "lane-keep", sha_new, "1" * 40) is False,
           "v13 renewal CAS refused on wrong expect")
     check(dict(_scan(remote))["lane-keep"] == tip, "v13 tip unchanged after CAS refusal")

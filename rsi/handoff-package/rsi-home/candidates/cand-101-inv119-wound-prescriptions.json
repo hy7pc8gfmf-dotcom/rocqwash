@@ -1,0 +1,145 @@
+{
+  "source": "D:/ComplexAnalysis/attn/_m2s317-inv119-prep-20261218",
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-101-inv119-wound-prescriptions",
+  "type": "report-mint",
+  "tier": "primary-refine",
+  "minted": "2026-12-18",
+  "round": "INV119-PREP-20261218",
+  "seat": "rsi-cand",
+  "wave_order_ref": "findings/WAVE-ORDER.md:9 (leg-4: 伤情清单/修复处方候选/GAP-[INV119]-[n]/PRM round)",
+  "one_change": "no execution change by this seat (three forbiddens no-extract/no-certify/no-push all in force) - report-seat mint of one wound list (3 faces) plus five per-wound prescription candidates, each prescription itself a scoped one-change proposal for main-session adjudication; zero code/config/gate/annotation faces touched by this seat",
+  "wound_list": [
+    {
+      "wound_id": "W1",
+      "name": "require-edge-batch-gap",
+      "face": "structural (deterministic; outside any noise band per rsi-doctor.md §6)",
+      "detail": "4 tree-internal modules absent from the candidate tree (cwb_wall_rs12, cwb_rs_induct_leaf_certs, cwb_skirt_b128, cwb_skirt_b38) carry 11 unresolved Require edges from 12 staged consumers; if not staged those 12 files structurally fail first compile (KEEP-GOING records them in place)",
+      "evidence_paths": [
+        "findings/stage-dep.md:34-43 (fail-loud gap table, dual-volume md5 cross-check, adjudication owner)",
+        "work/dep-precheck-round2.json (unresolved-edge map, r2)",
+        "work/bc_plan.json#external_missing_from_staged (coqdep fixpoint plan face)",
+        "findings/rsi-doctor.md:97 (E10-c candidate, growth-law gating)"
+      ],
+      "gap_ref": "GAP-[INV119]-1 (class candidate E10-c batch-missing-dependency; findings-only pre-registration, registry untouched per growth law)"
+    },
+    {
+      "wound_id": "W2",
+      "name": "grade-scale-static-mismatch",
+      "face": "static annotation-vs-tactic consistency (CLEAN4B canon scale, coq-toy-replacement 20261213)",
+      "detail": "128 mismatch rows in 37 file×kind rows: T_on_compute 111 rows/24 files (canon-red, computation-closed bodies labelled GRADE:T), C_on_struct 8 rows/5 files, M_not_lia 9 rows/8 files (incl. one lra body under the standing lra freeze clause); out-of-grab-face observation: 261 GRADE notes on 28 files sit outside the Proof..Qed grab face (Proof..Defined blocks) plus 10 span-multi-GRADE notes",
+      "evidence_paths": [
+        "findings/grade-scan.md:3 (verdict line), :31-49 (T_on_compute table), :51-74 (C_on_struct/M_not_lia), :95 (scope observations), :106-108 (conclusion + prescription source)",
+        "data/grade-scan-inv119.json (canonical JSON: 1374 blocks + 37 file×kind mismatch rows)"
+      ],
+      "gap_ref": "GAP-[INV119]-2 (scale-interpretation trio: lra body / C_on_struct letter-vs-shape / Defined-block grab-face scope - main-session adjudication)"
+    },
+    {
+      "wound_id": "W3",
+      "name": "born-compile-live-reds",
+      "face": "live compile face - IN FLIGHT at mint time (bc_rows.jsonl carried 11 dep-leg rows all rc=0 green at the 11:21+08:00 read; 154-row dep closure then 119 staged rows remain)",
+      "detail": "wave expectation 8-15 compile wounds (b3/b4 extrapolation, WAVE-ORDER.md:8); final wound count and per-file injuries land when leg-3 born-compile closes with its own roll and ledger row; this seat pins no live-written volume (E9 discipline) - the live face is referenced by path only",
+      "evidence_paths": [
+        "work/bc_rows.jsonl (live, unpinned by design)",
+        "work/bc_summary.txt (smoke face: total=2 ok=2 red=0)",
+        "work/bc_seq.txt (273-row compile order: 154 dep closure + 119 staged, Kahn topological)",
+        "findings/gate4-borncompile-inv119.json (born-seat static gate over work/stage, 11:07)",
+        "findings/treeaudit-borncompile-inv119.json (born-seat tree audit, candidate worktree)"
+      ],
+      "gap_ref": "GAP-[INV119]-3 (final wound count pending born-compile close; per-red prescriptions ride the P3 slot)"
+    }
+  ],
+  "prescriptions": [
+    {
+      "rx_id": "P1",
+      "id": "P1-relabel-ton-compute-grade-c",
+      "wound_ref": "W2",
+      "tier": "primary-refine",
+      "one_change": "relabel the GRADE annotation on the 111 computation-closed blocks (24 files enumerated at findings/grade-scan.md:33-47) from T to C - annotation-face only, zero tactic/statement/proof change",
+      "target_path": "work/stage/*.v GRADE comment lines on the 24 T_on_compute files (list of record = findings/grade-scan.md:33-47; not pasted here per paths-not-contents)",
+      "before": "GRADE:T on computation-closed bodies (vm_compute. apply id_refl. family per grade-scan.md:49)",
+      "after": "GRADE:C on the same 111 blocks",
+      "prediction": {
+        "segment": "S2-scan-face",
+        "metric": "T_on_compute_rows",
+        "direction": "down",
+        "observable": "re-run oj_c4_grade_audit_inv119.py reads T_on_compute 111 -> 0 and C letters 405 -> 516; NO_GRADE stays 0"
+      },
+      "evidence_paths": ["findings/grade-scan.md:49,108", "data/grade-scan-inv119.json"],
+      "note": "prescription source is the grade-scan seat's own line 108; acceptance face = re-scan, zero compile needed (annotation only)"
+    },
+    {
+      "rx_id": "P2",
+      "id": "P2-stage-4-gap-modules",
+      "wound_ref": "W1",
+      "tier": "primary-refine",
+      "one_change": "add exactly the 4 missing dependency modules (4 .v files + 4 order.txt/_CoqProject registry rows, R-batch continuation with per-file hash8) to the candidate tree: staged 119 -> 123",
+      "target_path": "work/wt-inv119/ConstructiveWorld_Live/{cwb_wall_rs12,cwb_rs_induct_leaf_certs,cwb_skirt_b128,cwb_skirt_b38}.v + order.txt/_CoqProject tail rows",
+      "before": "candidate tree = main+119; 11 unresolved Require edges from 12 staged consumers (work/dep-precheck-round2.json)",
+      "after": "candidate tree = main+123, sources from wallclean _cl_wa_3_stage317 (byte-identical twins verified against accept extract, findings/stage-dep.md:43); unresolved tree-internal edges 11 -> 0",
+      "prediction": {
+        "segment": "S1",
+        "metric": "unresolved_require_edges",
+        "direction": "down",
+        "observable": "DEP-PRECHECK re-run reads 0 unresolved tree-internal edges; the 12 consumer files pass first compile"
+      },
+      "evidence_paths": ["findings/stage-dep.md:34-43", "work/dep-precheck-round2.json", "work/bc_plan.json#external_missing_from_staged"],
+      "decision_note": "stage-dep.md:43 leaves the 119-vs-123 call to the main session; the alternative branch (keep 119 strictly, let born-compile record 12 deterministic first-compile failures, repair wave re-lands with 123) is equally registered - either way the gap is fail-loud, never silent"
+    },
+    {
+      "rx_id": "P3",
+      "id": "P3-born-red-prescription-slot",
+      "wound_ref": "W3",
+      "tier": "seed-explore",
+      "one_change": "no change minted yet - prescription slot pre-declared: after leg-3 closes, each live red gets an S14 classification (content-red forbids cap raises per contract.json timeout_change_law; only doctor-measured fresh noise justifies a raise) and a same-family once-fix-all prescription (cw-heavy-piece-joint §4.5-5); E10-c/E11-c registry rows grow only via the growth law by doctor+main session",
+      "target_path": "work/bc_rows.jsonl red rows (per-file) -> per-red prescriptions appended to this candidate family by a follow-up report pass or the repair wave",
+      "before": "born-compile in flight (11 dep rows green as of the mint-time read)",
+      "after": "per-red prescriptions exist, each carrying the three repair-round elements (symptom / root cause / fix) per N6 discipline",
+      "evidence_paths": ["work/bc_rows.jsonl", "findings/rsi-doctor.md:97", "rsi-work/errors/registry.json:4 (growth law)"]
+    },
+    {
+      "rx_id": "P4",
+      "id": "P4-lra-body-disposition",
+      "wound_ref": "W2",
+      "tier": "seed-explore",
+      "one_change": "no mechanical action - disposition referral: cp89_lcm_kit_leaf_ln.v closes one block with lra. which is outside the canon M wordset (lia/Lqa/omega) and under the standing lra-freeze clause; relabelling it to M would mislabel, so the scale ruling (dated canon amendment vs letter exception) belongs to the main session",
+      "target_path": "work/stage/cp89_lcm_kit_leaf_ln.v (lra closer) via findings/grade-scan.md:66,74",
+      "before": "one M_not_lia row stands in the static face",
+      "after": "disposition registered either as a dated scale amendment or a letter exception; the lra freeze clause is not breached by either",
+      "evidence_paths": ["findings/grade-scan.md:66,74,108"]
+    },
+    {
+      "rx_id": "P5",
+      "id": "P5-scale-scope-referrals",
+      "wound_ref": "W2",
+      "tier": "seed-explore",
+      "one_change": "no mechanical action - two scale-scope referrals: (a) C_on_struct 8 rows/5 files (bodies structural yet lettered C - letter-vs-shape counter ruling needed), (b) 261 GRADE notes outside the Proof..Qed grab face (Proof..Defined blocks, 28 files; plus 10 span-multi-GRADE notes) - whether Defined blocks join the scale is the scale owner's call",
+      "target_path": "findings/grade-scan.md:95,108 (referral lines) + data/grade-scan-inv119.json",
+      "before": "referrals open",
+      "after": "scale owner rules; grade-scan re-run reads the ruled scope",
+      "evidence_paths": ["findings/grade-scan.md:95,106-108", "data/grade-scan-inv119.json"]
+    }
+  ],
+  "anti_hack_checklist": {
+    "compiled_count_unchanged": true,
+    "gate_pins_unchanged": true,
+    "timeout_change_s14": null
+  },
+  "boundary": {
+    "three_forbiddens": "no-extract / no-certify / no-push - kept: zero compile drivers, zero coqchk/gate7/terminal faces, zero remote writes by this seat",
+    "no_touch": "attn/_setci-rsi-20261216 mint home untouched; anchors set unchanged (template zero-change, no anchor re-cast); errors/registry.json untouched (growth law belongs to doctor+main after born S14); noise.json untouched (doctor-exclusive write); WAVE-ORDER.md untouched (E8 prereg-binding append is a main-session action)",
+    "live_written_volumes": "work/bc_rows.jsonl and work/bc_summary.txt read once for the in-flight face, never pinned in the pack (E9 discipline)"
+  },
+  "prm_pack": {
+    "spec": "data/pack-spec-cand101.json",
+    "pack": "data/pack-cand101.json",
+    "md5": "7b1cd4e8b427832f3096286bf4e42ba9",
+    "md5_remeasured_match": true,
+    "claimed_outcome": "no-advance-claimed (all post_deltas null -> mechanical L0 route per graduation law)",
+    "evidence_verified": 18,
+    "evidence_drift": 0,
+    "md5_pins": 11,
+    "schema_rejection_registered": "first fire rejected the template's top-level schema key (typed PACK-RED: unknown spec top-level key(s): schema); regenerated without it per the proven obs002 shape, registered per the ask's schema-rejection clause"
+  },
+  "note": "keep/discard is NOT claimed by this candidate or its pack - per the attach-to-PRM law (rsi-work/contract.json prm_dependency.law) it belongs to the blind judge / wave owner; prescriptions are proposals, not executions"
+}

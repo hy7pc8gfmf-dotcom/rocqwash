@@ -42,6 +42,11 @@ Exit-codes.  0 PASS (zero red files); 1 red; 2 usage error; 9 fail-loud
 #   --coqchk / ROCWASH_COQCHK); --out DIR receives
 #   axiom-guard-report.json (stdout summary only without it); --selftest
 #   runs the frozen offline vectors and exits.
+# Window ceiling (PRM-FBUP-20261220 UPG-8): a multi-file repository cannot
+#   finish inside the 60s synchronous harness call window (a 10-.v scratch
+#   repo timed out at the window while the server later completed the same
+#   run) - long axiom workloads ride the task slow lane, never a wider
+#   window; window widening is harness-side authority.
 # Evidence detail: write face = caller-named --out report plus private
 #   temp workdir (removed unless --keep); thermal: no embedded guard,
 #   wrap guarded runs in tools/cpu_guard.sh (compile children stay in

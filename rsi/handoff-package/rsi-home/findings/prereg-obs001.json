@@ -1,0 +1,9 @@
+{
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "pack_md5": "14305479da94d0eaf950c79272d795a6",
+  "judged_at": "2026-12-16T21:20:32Z",
+  "ground_truth": null,
+  "rationale": "obs_map 直证 #77 success；cand-002 四读数 3 逐字＋1 语义变体；噪声地板 74.1% 出自真实炉史＋映射入账。判 MATCH·G2·MED：gate5/gate7 行级 403 未直证、语义变体存变数。"
+}

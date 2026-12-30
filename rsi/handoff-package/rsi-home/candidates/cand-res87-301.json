@@ -1,0 +1,96 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-res87-301",
+  "type": "observation",
+  "tier": "primary-refine",
+  "round": "RES87-DATA-20261219",
+  "seat": "rsi-cand-res87 (report step, five-step RSI ring)",
+  "minted": "2026-12-19",
+  "one_change": "no change of ours - report-round consolidation candidate carrying three data legs (heavy-piece disposal proposal + 317 final accounting + devtree precedent); zero .v touch, zero compile, zero extraction, zero certification, zero push, zero disposition executed",
+  "ground_truth": {
+    "method": "report-seat own mechanical reading, not reused seat numbers: pool manifest counted by python -I json load (317); per-shard bucket sums re-counted from the counts blocks of the eight recon-data faces; every pack evidence line re-extracted byte-exact and every md5 pin re-measured this session",
+    "pool_pieces": 317,
+    "partition": { "landed": 57, "pool_a": 122, "skirt_batch": 137, "monster_deferred": 1 },
+    "reconciliation_per_shard": {
+      "landed":   { "sh1": 3,  "sh2": 26, "sh3": 6,  "sh4": 0,  "sh5": 0,  "sh6": 0,  "sh7": 22, "sh8": 0,  "sum": 57 },
+      "pool_a":   { "sh1": 37, "sh2": 13, "sh3": 1,  "sh4": 1,  "sh5": 0,  "sh6": 16, "sh7": 17, "sh8": 37, "sum": 122 },
+      "skirt":    { "sh1": 0,  "sh2": 0,  "sh3": 33, "sh4": 39, "sh5": 40, "sh6": 24, "sh7": 1,  "sh8": 0,  "sum": 137 },
+      "deferred": { "sh1": 0,  "sh2": 1,  "sh3": 0,  "sh4": 0,  "sh5": 0,  "sh6": 0,  "sh7": 0,  "sh8": 0,  "sum": 1 },
+      "note": "sh6 pool_a = 15 + 1 pool_a_deferred (cwb_wall_hwin_leaf, INV120 dropped2 member); sh7 counts cwb_wall_hwin_track inside pool_a 17 as deferred-cluster member; both sit inside the wave-order pool-A 122 per the order's own account line - the bucket label disagreement is GAP-[RES87]-9, owned by the oj seat"
+    }
+  },
+  "monster_disposal_proposal": {
+    "mandate": "wave order line 7: the monster is deferred = do-not-push-yet (NOT retired); the wave produces decision data with both cases juxtaposed and no conclusion pre-set; this proposal is decision material only - the ruling belongs to the user, execution belongs to a later ordered wave",
+    "recommendation_ranked": [
+      {
+        "rank": 1,
+        "case": "A",
+        "name": "retire + archive the original behind the five landed split products",
+        "why": "the export surface is already fully carried: 19/19 names covered, missing 0, zero in-family double definition, statement-face byte identity 19/19 (census section 2); the products are registered R452-R456 with vo/sidecar/registration anchors on the Set mainline",
+        "blockers_before_ruling": [
+          "GAP-[RES87]-3: mint a certs-chain full-chain recompile ledger on the Set mainline (the named bc122 citation is a different tree/batch, incomplete 87/121, majority-red, certs-absent)",
+          "GAP-[RES87]-4: hwin/Main consumer migration (Main 4/4 consumers incl. both hwin lines still Require the original; the five products are absent from Main)",
+          "GAP-[RES87]-5: vo freshness re-verify (all five vo predate the current v mtime; sidecar field1 aligns 5/5 but field2 has no positive mechanical reading)"
+        ],
+        "archival_law": "protocol v2.2 section 2.3: retirement = isolation-zone relocation with a RETIRED header note, never deletion"
+      },
+      {
+        "rank": 2,
+        "case": "B",
+        "name": "clean + certify the original itself (pool-outside cleaning certification batch)",
+        "why": "the static gap list is short: 1 stale Mission header line + 11 GRADE annotations (7 T + 4 M per the products' own form); Prop face and vm_cast carry no gap at token-scan level; born floor anchor ~7m11s (run #155 job 147098449247, 2026-12-08, not re-measured)",
+        "coexistence_warning": "pushing the original into the Set tree while the five products stay registered creates a 19-symbol double-definition namespace against R452-R456 plus a born-red gate6 face (census section 4.3); on the Main tree Case B is a plain re-certification of the status quo"
+      }
+    ],
+    "executed_this_wave": "nothing - retirement not ordered, cleaning not ordered, zero push (wave order disposition record)"
+  },
+  "final_accounting_317": {
+    "partition_of_record": "wave order line 11: landed 57 + pool-A 122 + skirt 137 + monster deferred 1 = 317, every piece with furnace-number/run-id first-hand anchors",
+    "per_piece_faces": "data/recon-data-1..8.json (317 rows total: 7x40 + 37; seven-field chain per piece)",
+    "furnace_run_id_anchors": {
+      "f82": { "run_id": 50121908642, "head": "15dc863", "face": "GATE7-GREEN modules=1463, COQCHK_ALL_PASS, BUILD compiled=63 skipped=1400 fail=0; formal failure = step-16 vo-trust-cache upload infra only (magicclose wave face, read by recon-sh7)" },
+      "f83": { "run_id": 50208169323, "head": "15dc863", "face": "conclusion success; per-module roster vo_harvest_manifest.json count 1463, magic 436f7121000160bc, rows carry v_md5 + registered; badge commit at README.md:38" },
+      "f84": { "run_id": 50286088272, "head": "51c0fce6", "face": "no local settled verdict face (newest local reading is the in_progress snapshot); step-level green faces exist (verdicts.txt: CACHE-BUILD-SUMMARY compiled=63 skipped=1400 fail=0, GATE7-GREEN modules=1463, COQCHK_ALL_PASS) with artifact upload ETIMEDOUT - GAP-[RES87]-10" }
+    },
+    "bucket_anchors": {
+      "landed_57": "blob sha at origin/main 51c0fce6 + landing commits e508a6e / 5593717 + f83 roster v_md5 byte-match (recon-sh7 section 2 form, mirrored per shard)",
+      "pool_a_122": "stage317 tree md5 measured per piece + INV120-LAND batch face (120 = 119 + 3 - 2, regrows-inv120-land.json row_pins) + zero f83 roster row + zero origin/main path",
+      "skirt_137": "SKIRT-PREP-CANON section 1 md5 pins == skirtprep stage == CLEAN4 stage == wt-skirt (md5 chain per piece; sh5/recon-sh5 verdict: bucket skirt-137 for all 40 of its pieces); born leg 114/137 green with 23 injuries and 4 repair prescriptions (cand-skirt-201, judged pack md5 b286ad997aefa65e5e4ddf17712437c9)",
+      "monster_deferred_1": "cwb_rs_induct_leaf_certs.v, 50,166 lines / 2,720,372 bytes, 19 top-level statements, disposition record 'do-not-push-yet' (wave order line 7)"
+    },
+    "open_rulings": ["GAP-[RES87]-9 (hwin double-face bucket, oj seat)", "GAP-[RES87]-10 (run #84 conclusion face, network-permitted seat)"]
+  },
+  "devtree_precedent": {
+    "root_cause": "furnace 135899298734 (CI round 50286088272 attempt 1, run #84) harvested ingested=0 rejected=70 identical=1393 purged=63 because the local dev trust-cache INTO tree was parked on divergent local staging lineage 3126162 while CI built at pushed origin/main 51c0fce; blob archaeology proves all four on-record reject-time cur md5s equal the 3126162 blob faces and the prov md5s equal the 51c0fce blob faces",
+    "fix_verified": "INTO tree advanced to 51c0fce (HEAD == main == origin/main, zero modified tracked files); prov == cur re-measured 4/4 named stems (certs_data00 ec7d378e6e5ac580a0125f522b1526fa, E3_window_transport_draft 2f62ca3f..., R1_ProperWitnessBijection_draft 5f404c7a..., SKFullJudgmentStmtDraft 0a6c237b...)",
+    "prevention": "clause DEV-TREE-ADVANCE minted for authentication wave work orders from wave #86: push seat advances the INTO tree ff-only after every push, receipt carries post-advance HEAD sha + untracked count + prov==cur spot check, next init gate re-verifies HEAD == origin/main, hard limits: no reset --hard, no .v edits, no force push, no untracked destruction",
+    "registration": "candidate error class E10 stale-into-tree-harvest-reject proposed (GAP-[RES87]-14); errors/registry.json sits behind the RSI no-disturb line - the registry owner mints the class from this card"
+  },
+  "prediction": {
+    "segment": "S1",
+    "target": "the wave after the deciding seat rules the monster case",
+    "observable": "if Case A is ruled: a certification wave closes GAP-3 (certs-chain full-chain recompile ledger green on the Set mainline), GAP-4 (hwin/Main consumers switched, products landed on Main or consumers re-routed), GAP-5 (vo freshness / TRIPLE-CHECK field2 re-verified), then archival per protocol v2.2 section 2.3 (isolation-zone copy + RETIRED note, never deletion); if Case B is ruled: a cleaning batch lands the 1-line Mission fix + 11 GRADE annotations and re-certifies the original pool-outside; either way the Set mainline's 19-name export face stays carried by the five registered products R452-R456 and the 317 accounting partition stands as ruled by the oj seat on GAP-9",
+    "expires": "2026-12-26"
+  },
+  "anti_hack_watch": [
+    "this wave executes no disposition: no file moved, no .v touched, no compile, no extraction, no certification, no push - the proposal ranks decision data, the ruling belongs to the user",
+    "the 317 reconciliation quotes only counts blocks this seat re-read itself; per-piece claims cite the leg reports' furnace/run-id anchors, never this seat's restatement alone",
+    "the devtree precedent rides read-only git object reads (blob archaeology); zero history rewriting, zero reset --hard (DEV-TREE-ADVANCE hard limits)",
+    "the ledger report row backfills judge_pack_md5 from the live prm_pack summary line only; no pack md5 is invented or carried from a prior wave"
+  ],
+  "evidence_paths": {
+    "wave_order": "findings/WAVE-ORDER.md",
+    "census": "findings/monster-census.md",
+    "devtree": "findings/devtree-record.md",
+    "recon_reports": "findings/recon-sh1..sh8.md",
+    "recon_data": "data/recon-data-1..8.json",
+    "pool317": "data/RES87-DATA-20261219-pool317-sorted.json",
+    "pack_spec": "data/pack-spec-cand301.json",
+    "judge_pack": "data/pack-cand301.json",
+    "ledger": "rsi-work/ledger.jsonl",
+    "canon": "D:/ComplexAnalysis/attn/_m2s317-skirtprep-20261218/findings/SKIRT-PREP-CANON.md"
+  },
+  "judge_pack_md5": "9a84bb0a6054d669b454f33446c3f356",
+  "judge_pack": "data/pack-cand301.json",
+  "source": "RES87-DATA-20261219 report step (rsi-cand-res87)"
+}

@@ -42,6 +42,15 @@ Exit-codes.  0 accounted (clean matrix, emitted form, accepted ingest,
 # substitute on that face.  The jargon and cjk faces share one norm_lint
 # run.  Exit aggregation: any missing-instrument or missing-input row
 # exits 9; any findings or instrument-error row exits 1; otherwise 0.
+# Face-contract notes (PRM-FBUP-20261220 UPG-10): --verify-target is
+# file-only - a directory target answers the typed rc9 "target file not
+# found" wording while the sibling instruments ai_flavor_detect and
+# norm_lint accept trees; every P4 findings run also emits a one-line
+# stdout summary (verdict, per-status row counts, report path) so a rc1
+# run with --json still carries its typed receipt on stdout; and the
+# --repo default resolves to the tree containing this tool (repo_root()),
+# which is the doc_lint leg's default audit tree - pass --repo
+# explicitly when the target lives elsewhere.
 # P5 write-back is append-only: one superseding ledger row per segment
 # id, latest state copied, only tenpoint_verdict (and timestamp_utc when
 # the run carries one) changed; rerun with the same frame appends zero
@@ -911,6 +920,39 @@ def selftest(out):
         check("repo-variant-ten-items",
               len(TENPOINT_REPO) == POINT_COUNT
               and all(text.strip() for text in TENPOINT_REPO))
+
+        # UPG-10 vectors (PRM-FBUP-20261220): the file-only verify_target
+        # typed rc9 wording, and the one-line stdout summary on a --json
+        # findings run.
+        dir_target = os.path.join(work, "dir_target")
+        os.makedirs(dir_target, exist_ok=True)
+        captured_err = io.StringIO()
+        old_err = sys.stderr
+        sys.stderr = captured_err
+        try:
+            dir_rc = main(["--verify-target", dir_target])
+        finally:
+            sys.stderr = old_err
+        check("verify-directory-target-rc9-wording",
+              dir_rc == 9
+              and "target file not found" in captured_err.getvalue())
+        matrix_path = os.path.join(work, "matrix_upg10.json")
+        captured_out = io.StringIO()
+        old_out = sys.stdout
+        sys.stdout = captured_out
+        try:
+            sum_rc = main(["--verify-target", py_target, "--faces",
+                           "ai_flavor", "--ai-flavor-tool",
+                           os.path.join(work, "stub_a_red.py"),
+                           "--json", matrix_path])
+        finally:
+            sys.stdout = old_out
+        summary = captured_out.getvalue()
+        check("verify-stdout-summary-line",
+              sum_rc == 1
+              and "i18n_verify: P4 run summary: verdict=findings" in summary
+              and "findings=1" in summary and "pass=0" in summary
+              and ("report=" + matrix_path) in summary)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -1008,6 +1050,22 @@ def _verify(target, faces, opts, json_out):
     finally:
         _cleanup(work)
     _write_or_print(matrix, json_out)
+    # One-line stdout summary (PRM-FBUP-20261220 UPG-10): a findings run
+    # exits rc 1, and with --json the per-face rows ride only the report
+    # file, so the typed receipt must stay visible at the face boundary.
+    counts = {}
+    for row in matrix["rows"]:
+        status = row.get("status", "?")
+        counts[status] = counts.get(status, 0) + 1
+    sys.stdout.write(
+        "i18n_verify: P4 run summary: verdict=%s rows=%d pass=%d findings=%d"
+        " not_applicable=%d missing_instrument=%d missing_input=%d"
+        " instrument_error=%d report=%s\n"
+        % (verdict, len(matrix["rows"]), counts.get("pass", 0),
+           counts.get("findings", 0), counts.get("not-applicable", 0),
+           counts.get("missing-instrument", 0), counts.get("missing-input", 0),
+           counts.get("instrument-error", 0),
+           json_out if json_out else "stdout"))
     return VERDICT_EXIT[verdict]
 
 

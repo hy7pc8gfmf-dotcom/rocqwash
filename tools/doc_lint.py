@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""doc_lint.py - the docs-vs-implementation consistency three-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).
-Purpose.  Runs the three checks (purely local, zero network, zero
+"""doc_lint.py - the docs-vs-implementation consistency four-check tool (docs <-> tools reconciliation; guards against documentation drift; rocqwash tools/).
+Purpose.  Runs the four checks (purely local, zero network, zero
   compiles, stdlib only, zero new engines - every parsing rule anchored
   to the current on-disk lines) and reports whether the documentation
   and the implementation agree.  Read-only by construction: nothing is
@@ -17,9 +17,10 @@ Dependencies.  Python 3 standard library only; the only subprocesses are
   local real --help runs (zero network, zero compiles, zero sleeps);
   every path parameterized; offline-testable by nature (the --selftest
   uses all-tmp mini-repo fixtures).
-Evidence.  --selftest seven vectors (V1-V7: the consistent mini repo /
+Evidence.  --selftest ten vectors (V1-V10: the consistent mini repo /
   the three drift rows / the CLI codes / the JSON idempotence / the
-  derived help cap); the enumeration is in the extended contract.
+  derived help cap / the tests-wiring orphan / the fully-wired repo /
+  the wiring exemption); the enumeration is in the extended contract.
 Exit-codes.  0 consistent; 1 drift (data, reported loudly); 2 usage
   error; 9 missing; the per-case detail is in the extended contract.
 """
@@ -110,6 +111,21 @@ import tempfile
 # wrapper/work-stream files etc.) flags are outside this check - counted into
 # out_of_scope honestly (cli/rocqwash is the pre-v29 routing layer; its flags
 # belong to the sub-tools, cli/rocqwash:8-11 routing contract).
+# check 4, the tests wiring: every top-level tests/*.py face is invoked by
+#   tests/run_tests.sh through an invocation literal (the line-initial
+#   "$PY" -B "$REPO/tests/<stem>.py" shape, python3 accepted as the
+#   interpreter token too) or registered in WIRING_EXEMPTS; one drift row
+#   per orphan file, wording mirroring check 1's missing-route row.
+#   Comment citations never count: the invocation regex is line-initial,
+#   so a #-leading line that merely mentions the path (the
+#   run_tests.sh:518 comment-citation form) is not a wiring.  This is the
+#   audit RT-01 / section-3 item 1 root: four regression faces existed
+#   with zero roster wiring and no gate saw them.  WIRING_EXEMPTS starts
+#   as an empty tuple beside the check-2 anchor constants; the exemption
+#   mechanism rides the check_tests_wiring(repo, exemptions=...) parameter
+#   face (the same code path the shipped constant feeds), so the --selftest
+#   exemption vector proves the mechanism without shipping a real exempt
+#   name.
 # argparse wrap repair: break_on_hyphens splits tokens as "--on-red-<LF>arg"
 # (evidenced by the cw_sentinel --help output) - repaired via
 # (--tok)-\n<ws>(cont) before token extraction; the registry_union --help:14
@@ -119,12 +135,13 @@ import tempfile
 # traded for zero false positives).
 # Former-header detail (carried out of the header on the RIS-15 budget cure,
 # verbatim in substance):
-# Checks rows: kind in {tool_table,count,flag}, status in {ok,drift}, and a
-#   single-line detail (clipped at 300 chars).  Parsing rules invent no
-#   shapes.
-# Evidence (the V1-V7 enumeration): V1 a consistent mini repo (2 routes, all
+# Checks rows: kind in {tool_table,count,flag,wiring}, status in {ok,drift},
+#   and a single-line detail (clipped at 300 chars).  Parsing rules invent
+#   no shapes.
+# Evidence (the V1-V10 enumeration): V1 a consistent mini repo (2 routes, all
 #   four places present; count 2 agreeing in all three spots; every cited
-#   flag proven) -> rc 0, verdict consistent, zero drift checks; V2 a
+#   flag proven; zero tests/*.py so the wiring check answers its ok row)
+#   -> rc 0, verdict consistent, zero drift checks; V2 a
 #   missing tool-table row (the hint_for b line dropped) -> rc 1,
 #   tool_table drift pointing at cw.sh:hint; V3 a count drift
 #   (tests/README.md coverage changed to 3) -> rc 1, count drift, value 3
@@ -136,8 +153,16 @@ import tempfile
 #   = the measured registry size + the margin: the cap auto-follows a new
 #   tools/ registration with zero manual steps; under an explicit smaller
 #   cap the over-cap report face keeps its semantics: help not run,
-#   citations unproven, rc 1).  Suite membership tests/test_doc_lint.py.
-# Exit-code detail: 0 = consistent (zero drift across the three checks); 1 =
+#   citations unproven, rc 1); V8 a tests-wiring orphan (the mini repo
+#   gains tests/test_extra.py with no run_tests.sh invocation literal)
+#   -> rc 1, one wiring drift row naming the file, the other three checks
+#   zero drift; V9 the fully-wired mini repo (the same face with the
+#   line-initial invocation literal present) -> rc 0 with the wiring ok
+#   row; V10 the wiring exemption honored (check_tests_wiring called with
+#   exemptions=("tests/test_extra.py",) answers zero drift rows while the
+#   no-exemption call answers the orphan row; the shipped WIRING_EXEMPTS
+#   stays the empty tuple).  Suite membership tests/test_doc_lint.py.
+# Exit-code detail: 0 = consistent (zero drift across the four checks); 1 =
 #   drift (any row drifted; a failing result is data, not a tool failure;
 #   reported loudly on stdout); 2 = usage error (argparse / --help-cap < 1);
 #   9 = missing (--repo directory missing / an audited-repo required input
@@ -202,6 +227,13 @@ COUNT_PATTERNS = (
      "test suite (N cases)"),
 )
 CASES_RE = re.compile(r'(?ms)^CASES="(.*?)"')
+
+# ---- check 4: tests-wiring shapes (the invocation-literal anchor is
+# line-initial so a comment citation never counts; KEEP, data face) ----
+WIRING_INVOKE_RE = re.compile(
+    r'^[ \t]*(?:"\$PY"|python3)\s+-B\s+"\$REPO/tests/([A-Za-z0-9_]+)\.py"',
+    re.M)
+WIRING_EXEMPTS = ()  # registered tests/*.py faces with no roster wiring (empty at the RT-01 landing; a name here must carry its own dated basis)
 
 # ---- check 3: doc scanning regexes ----
 FLAG_RE = re.compile(r"--[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -496,6 +528,53 @@ def check_counts(repo):
                                               " drift)"
                                               % (label, val, cases_n))})
     return checks, cases_n
+
+
+# ---- check 4: the tests wiring ----
+
+def check_tests_wiring(repo, exemptions=None):
+    """Check 4: every top-level tests/*.py face is invoked by
+    tests/run_tests.sh through an invocation literal (the line-initial
+    "$PY" -B "$REPO/tests/<stem>.py" shape) or registered in the
+    exemptions tuple (default: the shipped WIRING_EXEMPTS) -> checks.
+    One drift row per orphan file, wording mirroring check 1's
+    missing-route row; comment citations never count (the regex is
+    line-initial, so the run_tests.sh:518 comment-citation form is not a
+    wiring)."""
+    if exemptions is None:
+        exemptions = WIRING_EXEMPTS
+    checks = []
+    tests_dir = os.path.join(repo, "tests")
+    if not os.path.isdir(tests_dir):
+        raise MissingInput("the audited repo lacks the tests/ directory: %s"
+                           % tests_dir)
+    rt_rel = "tests/run_tests.sh"
+    rt_path = os.path.join(repo, "tests", "run_tests.sh")
+    if not os.path.isfile(rt_path):
+        raise MissingInput("the audited repo lacks %s: %s" % (rt_rel, rt_path))
+    rt_text = read_text(rt_path, rt_rel)
+    wired = set(WIRING_INVOKE_RE.findall(rt_text))
+    files = sorted(fn for fn in os.listdir(tests_dir)
+                   if fn.endswith(".py") and not fn.startswith("_"))
+    for fn in files:
+        stem = fn[:-3]
+        rel = "tests/" + fn
+        if stem in wired or rel in exemptions:
+            continue
+        checks.append({"kind": "wiring", "target": rel, "status": "drift",
+                       "detail": clip("a tests/ face (the top-level tests/*.py"
+                                      " definition) has no run_tests.sh"
+                                      " invocation literal and no wiring"
+                                      " exemption (a missing wiring)")})
+    if not checks:
+        checks.append({"kind": "wiring", "target": "tests/run_tests.sh + tests/",
+                       "status": "ok",
+                       "detail": clip("wiring agrees (%d invocation stems cover"
+                                      " all %d top-level tests/*.py faces;"
+                                      " %d exempt registered)"
+                                      % (len(wired), len(files),
+                                         len(exemptions)))})
+    return checks, wired, files
 
 
 # ---- check 3: the flags ----
@@ -946,7 +1025,7 @@ def _refs_for(ctx, files, tool_rel):
 # ---- main flow ----
 
 def run(args):
-    """Main flow: value validation (2) -> audited-repo prechecks (9) -> checks 1/2/3 one by one -> the report (0/1)."""
+    """Main flow: value validation (2) -> audited-repo prechecks (9) -> checks 1/2/3/4 one by one -> the report (0/1)."""
     if args.help_cap is not None and args.help_cap < 1:
         raise UsageError("--help-cap must be >= 1, got %d" % args.help_cap)
     repo = args.repo
@@ -957,7 +1036,7 @@ def run(args):
         if not os.path.isfile(os.path.join(repo, req)):
             raise MissingInput("an audited-repo required input is missing: %s"
                                % req)
-    print("=== DOC-LINT (docs-vs-implementation consistency, three checks) === repo=%s"
+    print("=== DOC-LINT (docs-vs-implementation consistency, four checks) === repo=%s"
           % os.path.basename(os.path.abspath(repo)))
 
     # check 1: the tool table
@@ -972,6 +1051,12 @@ def run(args):
     cnt_checks, cases_n = check_counts(repo)
     print("[count] CASES=%d checks=%d" % (cases_n, len(cnt_checks)))
 
+    # check 4: the tests wiring
+    wiring_checks, wired_stems, tests_files = check_tests_wiring(repo)
+    print("[wiring] stems=%d faces=%d drift=%d"
+          % (len(wired_stems), len(tests_files),
+             sum(1 for c in wiring_checks if c["status"] == "drift")))
+
     # check 3: the flags
     help_cap = args.help_cap
     if help_cap is None:
@@ -982,11 +1067,11 @@ def run(args):
           % (len(files), len(ctx.help_order), len(registry_rel),
              help_cap, flag_drift))
 
-    checks = tt_checks + cnt_checks + flag_checks
+    checks = tt_checks + cnt_checks + wiring_checks + flag_checks
     drift_n = sum(1 for c in checks if c["status"] == "drift")
     verdict = "drift" if drift_n else "consistent"
     counts = {}
-    for kind in ("tool_table", "count", "flag"):
+    for kind in ("tool_table", "count", "flag", "wiring"):
         counts[kind] = {
             "ok": sum(1 for c in checks
                       if c["kind"] == kind and c["status"] == "ok"),
@@ -1062,9 +1147,13 @@ ap.parse_args()
 '''
 
 
-def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
+def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False,
+                   wiring=None):
     """tmp 迷你仓 fixture（形制 1:1 仿真仓四处：头注表/usage heredoc/hint_for/
-    case 分派＋CASES 块＋三计数行＋doc 面）。落盘即返（None）。"""
+    case 分派＋CASES 块＋三计数行＋doc 面）。落盘即返（None）。
+    wiring=None（默认）不加 tests/*.py 夹具；"unwired" 加 tests/test_extra.py
+    且 run_tests.sh 无其调用字面量（V8 孤儿向量）；"wired" 加夹具且带
+    "$PY" -B "$REPO/tests/test_extra.py" 行首调用字面量（V9 全接线向量）。"""
     os.makedirs(os.path.join(root, "tools"))
     for name, body in (("tool_a.py", MINI_TOOL_A), ("tool_b.py", MINI_TOOL_B)):
         with io.open(os.path.join(root, "tools", name), "w",
@@ -1127,6 +1216,12 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
                  newline="\n") as fh:
         fh.write(cw)
     os.makedirs(os.path.join(root, "tests"))
+    extra_fn = ""
+    if wiring == "wired":
+        extra_fn = ("\n"
+                    "t_extra() {\n"
+                    "  \"$PY\" -B \"$REPO/tests/test_extra.py\"\n"
+                    "}\n")
     with io.open(os.path.join(root, "tests", "run_tests.sh"), "w",
                  encoding="utf-8", newline="\n") as fh:
         fh.write(
@@ -1139,7 +1234,13 @@ def make_mini_repo(root, hint_drop=None, count_drift=False, phantom=False):
             "t_b\"\n"
             "t_a() { python3 -B \"$REPO/tools/tool_a.py\" --help >/dev/null; }\n"
             "t_b() { python3 -B \"$REPO/tools/tool_b.py\" --help >/dev/null; }\n"
+            + extra_fn +
             "for c in $CASES; do \"$c\" || exit 1; done\n")
+    if wiring in ("unwired", "wired"):
+        with io.open(os.path.join(root, "tests", "test_extra.py"), "w",
+                     encoding="utf-8", newline="\n") as fh:
+            fh.write('"""test_extra.py - the wiring-vector fixture face'
+                     ' (parsed by doc_lint check 4, never executed)."""\n')
     n = "3" if count_drift else "2"
     with io.open(os.path.join(root, "tests", "README.md"), "w",
                  encoding="utf-8", newline="\n") as fh:
@@ -1207,6 +1308,16 @@ def selftest():
         zero manual steps; an explicit smaller cap keeps the over-cap
         report face: help not run, citations unproven, the effective cap
         named in the message)
+    V8  a tests-wiring orphan (the mini repo gains tests/test_extra.py
+        with no run_tests.sh invocation literal) -> rc 1; one wiring drift
+        row naming the file, the other three checks zero drift
+    V9  the fully-wired mini repo (the same face with the line-initial
+        "$PY" -B "$REPO/tests/test_extra.py" invocation literal present)
+        -> rc 0, verdict consistent, the wiring ok row present
+    V10 the wiring exemption honored: check_tests_wiring with
+        exemptions=("tests/test_extra.py",) answers zero drift rows while
+        the default call answers the orphan row; the shipped
+        WIRING_EXEMPTS stays the empty tuple
     """
     tmp = tempfile.mkdtemp(prefix="rocqwash_doclint_self_")
     here = os.path.dirname(os.path.abspath(__file__))
@@ -1233,7 +1344,7 @@ def selftest():
         assert rep["drift_total"] == 0, rep["drift_total"]
         assert all(c["status"] == "ok" for c in rep["checks"]), rep["checks"]
         kinds = sorted(set(c["kind"] for c in rep["checks"]))
-        assert kinds == ["count", "flag", "tool_table"], kinds
+        assert kinds == ["count", "flag", "tool_table", "wiring"], kinds
         assert rep["counts"]["tool_table"]["drift"] == 0, rep["counts"]
         assert rep["counts"]["count"]["drift"] == 0, rep["counts"]
         assert rep["counts"]["flag"]["drift"] == 0, rep["counts"]
@@ -1374,13 +1485,61 @@ def selftest():
         assert hit, rep["checks"]
         assert rep["counts"]["flag"]["drift"] >= 1, rep["counts"]
 
+        # ---- V8 a tests-wiring orphan (tests/test_extra.py, no invocation) ----
+        v8 = os.path.join(tmp, "v8")
+        make_mini_repo(v8, wiring="unwired")
+        j8 = os.path.join(tmp, "v8.json")
+        p = run(["--repo", v8, "--json", j8])
+        assert p.returncode == 1, p.stdout[-1200:]
+        rep = json.loads(io.open(j8, encoding="utf-8").read())
+        hit = [c for c in rep["checks"] if c["kind"] == "wiring"
+               and c["status"] == "drift"
+               and c["target"] == "tests/test_extra.py"
+               and "missing wiring" in c["detail"]]
+        assert hit, rep["checks"]
+        assert rep["counts"]["wiring"]["drift"] == 1, rep["counts"]
+        # the drift is confined to the wiring domain (nothing cascades)
+        assert rep["counts"]["tool_table"]["drift"] == 0, rep["counts"]
+        assert rep["counts"]["count"]["drift"] == 0, rep["counts"]
+        assert rep["counts"]["flag"]["drift"] == 0, rep["counts"]
+
+        # ---- V9 the fully-wired mini repo (the invocation literal present) ----
+        v9 = os.path.join(tmp, "v9")
+        make_mini_repo(v9, wiring="wired")
+        j9 = os.path.join(tmp, "v9.json")
+        p = run(["--repo", v9, "--json", j9])
+        assert p.returncode == 0, p.stdout[-1200:]
+        rep = json.loads(io.open(j9, encoding="utf-8").read())
+        assert rep["verdict"] == "consistent", rep["verdict"]
+        ok_row = [c for c in rep["checks"] if c["kind"] == "wiring"
+                  and c["status"] == "ok"]
+        assert ok_row and "cover all 1 top-level" in ok_row[0]["detail"], \
+            rep["checks"]
+
+        # ---- V10 the wiring exemption honored (the parameter face; the
+        # shipped constant stays the empty tuple) ----
+        assert WIRING_EXEMPTS == (), WIRING_EXEMPTS
+        v10 = os.path.join(tmp, "v10")
+        make_mini_repo(v10, wiring="unwired")
+        exempt_checks, wired10, files10 = check_tests_wiring(
+            v10, exemptions=("tests/test_extra.py",))
+        assert files10 == ["test_extra.py"], files10
+        assert not any(c["status"] == "drift" for c in exempt_checks), \
+            exempt_checks
+        plain_checks, _, _ = check_tests_wiring(v10)
+        assert any(c["status"] == "drift" and c["target"]
+                   == "tests/test_extra.py" for c in plain_checks), \
+            plain_checks
+
         print("DOC-LINT-SELFTEST PASS: the consistent repo with zero drift /"
               " the missing tool-table row (hint) / the count drift (3 vs 2) /"
               " the phantom flag (--bogus-flag) / the CLI codes + the cap value"
               " validation / the JSON idempotence byte-identical / the derived"
               " help cap (default = registry + margin, a new registration"
-              " auto-follows, the over-cap face preserved): all seven vectors"
-              " pass")
+              " auto-follows, the over-cap face preserved) / the tests-wiring"
+              " orphan row / the fully-wired repo at zero wiring drift / the"
+              " wiring exemption honored (the shipped constant empty): all ten"
+              " vectors pass")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1396,11 +1555,13 @@ def main():
         sys.exit(selftest())
     ap = argparse.ArgumentParser(
         prog=PROG,
-        description="the docs-vs-implementation consistency three-check tool:"
+        description="the docs-vs-implementation consistency four-check tool:"
                     " the tool-table check (cw.sh four-place mutual inspection +"
                     " the tools/ generic-entry reconciliation) + the count check"
                     " (CASES vs tests/README.md vs README.md) + the flag check"
-                    " (doc-cited flags vs real --help output, capped)"
+                    " (doc-cited flags vs real --help output, capped) + the"
+                    " tests-wiring check (every top-level tests/*.py invoked by"
+                    " tests/run_tests.sh or exemption-registered)"
                     " (schema rocqwash-doclint/1)")
     ap.add_argument("--repo", default=os.path.dirname(
         os.path.dirname(os.path.abspath(__file__))), metavar="DIR",

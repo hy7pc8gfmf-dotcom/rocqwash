@@ -1,0 +1,37 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "tmpl1-模板静态校验席",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——同波 net0.json 先例形（tmpl2 M11 指认的仓内唯一逐字段定义）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-MINT-20261216/template-static-verify",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "wf-setci-rsi-dwf-ts-static-verify",
+      "pilot_n": 1,
+      "metrics": {
+        "parse_canonical_wrap_then_strip_ok": 1,
+        "parse_named_command_verbatim_ok": 0,
+        "parse_bare_file_strip_ok": 0,
+        "banned_word_faces_total": 0,
+        "phase_count": 6,
+        "seat_names_unique_ok": 1,
+        "world_run_literal_sites": 3,
+        "world_run_nonliteral": 0,
+        "odd_quote_lines": 0,
+        "bash_expansion_hits": 0,
+        "dryrun_success_path_pass": 1,
+        "dryrun_failure_path_pass": 1,
+        "deviation_count": 1,
+        "ladder_level": 2
+      },
+      "verdict": "admitted",
+      "actor": "tmpl1",
+      "batch": "SETCI-RSI-MINT-20261216"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席机械验收放行：cw-wf-dispatch §五指名五查全 0 全绿（command grep＋python -I 双证）＋§五正形解析 PARSE-OK（exit 0）＋§五头尾件法成对桩 dryrun 双路径 pass（exit 0×2）→ 模板可进波级语义/契约审读。非候选准入、非认证绿判（contract.json green_claim_law：四证只在 apply）。deviation_count=1＝交付相（:159）无 ask/world.run（§五②括注偏差·非空相有 artifact.file 实质工作·不定红）；parse_named_command_verbatim_ok=0 为命令形红（new Function 无类型剥离×interface 词面·非模板体红）——两项均全量存档 data/template-verify.json deviations/parse 节。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属 oj1 收口席，本席未写校准账（prm_pack/prm_score/prm_route/prm_ledger 不适用登记见 findings/tmpl1.md §五）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/template-verify.json",
+  "exp_row": "EXP-20261216-0040",
+  "written_at": "2026-12-16T23:53+08:00"
+}

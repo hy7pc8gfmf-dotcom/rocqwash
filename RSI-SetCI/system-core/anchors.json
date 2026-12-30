@@ -58,16 +58,20 @@
     {
       "date": "2026-12-20d",
       "reason": "Rx-C promotion: contract.json gate7_extract_baseline.json pin re-faced to origin-blob LF md5 (3502b4a3151d7b1f8c6c5fdb2d40d279, commit af6f04c) - hard-stop face refreshed"
+    },
+    {
+      "date": "2026-12-23",
+      "reason": "single-tree convergence amendment (RW-UPG4-20261223; audit rows RED-RSI-001/002/003/004 + AUDIT-MASTER-20261222.md section-3 item 7): (1) three pinned faces copied in from the living home attn/_setci-rsi-20261216 - CHARTER.md (20dd6ee6), candidates/README.md (a2a7dcf9), judge/pack-spec-template.json (1e817b0e) - md5 pre-verified byte-equal to their pins, so those three pins carry over unchanged; (2) path re-face to the RSI-SetCI root layout (the official resolve root is the anchors-file-directory join, tests/t_rsi_anchors.py): CANON.md -> docs/CANON.md re-pinned to 32eb02dd (the RSIREV-appended live face; clears the docs/CANON.md:52 recompute deferral self-record), wf-setci-rsi.dwf.ts -> waves/wf-setci-rsi.dwf.ts (pin b139c935 verified unchanged on the live bytes), contract.json -> system-core/contract.json (pin 6aa045ef unchanged), errors/registry.json -> system-core/errors/registry.json re-pinned to bf342f2c, prescriptions.md -> system-core/prescriptions.md re-pinned to 9cc69828 - the two EVOLUTION re-pins fold in the RSIREV dated appends (registry E19/E20/E21, prescriptions RX-19/20/21) as lawful under the 2026-12-20b EVOLUTION law; (3) operative CANON constitutional identity restated: hard-stop faces = six (contract.json, CHARTER.md, wf-setci-rsi.dwf.ts, candidates/README.md, judge/pack-spec-template.json, CANON.md), agreeing with docs/HANDOVER-SETCI-RSI-20261220.md:41 and templates/T3-observe-audit.dwf.ts:34; this file's own 2026-12-20b five-face wording (CANON absent) was an under-listing and is corrected by this entry; (4) topology adjudication: single-tree single-gate converges on RSI-SetCI as the measured canon; rsi/system and rsi/handoff-package stay as frozen E12-era provenance snapshots behind the dated pointer line in rsi/README.md, never deleted; (5) home-repo precedence: the in-repo gate measures in-repo bytes only; the living home keeps its own anchor law and neither side propagates pins to the other; (6) token hygiene: 2026-12-23 is a fresh unique amendment token (the duplicated 2026-12-20b token in this history is noted as a past racing-writer incident; all fourteen prior entries stay byte-untouched, append-only)"
     }
   ],
   "anchors": {
-    "contract.json": "6aa045ef0fab186c1b9a3be9c5de548b",
+    "system-core/contract.json": "6aa045ef0fab186c1b9a3be9c5de548b",
     "CHARTER.md": "20dd6ee613e0e412b8249b7169d3e538",
-    "errors/registry.json": "92d3b2a38755da370abfd243e3b9bb3e",
-    "wf-setci-rsi.dwf.ts": "b139c9352bfc625911e580e36a6dbf24",
+    "system-core/errors/registry.json": "bf342f2c0390f45461fe58ef0e4d805a",
+    "waves/wf-setci-rsi.dwf.ts": "b139c9352bfc625911e580e36a6dbf24",
     "candidates/README.md": "a2a7dcf91b53eebc78f1abac7c81eb4c",
     "judge/pack-spec-template.json": "1e817b0e9b30985560fe4c5545ec0d7a",
-    "CANON.md": "164d48ef0a9e47fbded352df731e162a",
-    "prescriptions.md": "bf495855983c63a1b0e88551cd32c4ff"
+    "docs/CANON.md": "32eb02ddebeffe75b29d8b7aa6523f74",
+    "system-core/prescriptions.md": "9cc69828e6fb4719618dd99744556c09"
   }
 }

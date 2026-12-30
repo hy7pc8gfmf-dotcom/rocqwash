@@ -1,0 +1,42 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "rx-librarian",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 mod-forensics 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-CANON-001/rx-librarian-prescription-library-mint",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "setci-rsi-canon-001-prescription-library",
+      "pilot_n": 10,
+      "metrics": {
+        "prescriptions_full_chain_total": 10,
+        "must_include_required": 7,
+        "must_include_covered": 7,
+        "status_furnace_verified": 4,
+        "status_removal_red_verified": 2,
+        "status_provisional": 4,
+        "reserve_classes_total": 4,
+        "e_registry_classes_full": ["E1", "E2", "E5", "E6", "E8", "E10", "E11"],
+        "e_registry_classes_reserve": ["E3", "E4", "E7", "E9"],
+        "e_registry_coverage": "11/11 classes placed (full chain or reserve row), no silent omission",
+        "entry_format": "precedent three-stage chain (lesion->prescription->verification) + applicable signature + forbidden-moves list + source anchors",
+        "canon_sections_implemented": ["CANON.md:26 R4 citation duty", "CANON.md:33-34 admission law", "CANON.md:29 R7 promotion path"],
+        "transcribed_not_direct_read_faces": ["run#81 job log L1428-1429/L1430/L1460-1463/L1475", "watch-obs-77.md L4575/L5005/L5006/L4549-4553/L3068", "setgate-b3.md:256-258", "rsi-doctor.md:6,68,45,56", "stage-dep.md:34-43", "doc-obs.md:9"],
+        "transcription_discipline": "every transcribed anchor marked 转引 and cross-verified by two independent seat readings (mod-forensics-002 + advisory-obs001/002)",
+        "material_files_read_full": 12,
+        "material_files_spot_checked": 3,
+        "compile_or_extract_or_attest_runs": 0,
+        "pushes_or_reruns": 0,
+        "self_set_judgement": 0
+      },
+      "verdict": "admitted",
+      "actor": "rx-librarian",
+      "batch": "SETCI-RSI-CANON-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席处方库铸造解析环完成且读数作为数据收账：10 条全链处方（必收 7 条全数入列）＋4 候补类，E1-E11 覆盖 11/11 无静默缺类；状态构成炉验 4＋移除即复红形 2＋PROVISIONAL 4（准入律 CANON.md:34 双支机械执行）。非认证绿判、非候选准入、非任何修法执行、非处方医学有效性终判——处方条目的验证腿如实标注；依附 PRM·零自设评判·终判权在波主。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：处方库建设席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（mod-forensics.json §not_a_ledger_append 同形）。tree_audit 不适用（零编译·零树动作）。net_diag/net_probe 不适用（零网络动作·全素材在盘）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/prescriptions.md（10 条全链处方·素材锚内嵌每条出处锚节）＋findings/rx-librarian.md §二素材锚全表（12 件全文读＋3 件抽查·逐件读法与关键行号）",
+  "exp_row": "exp_append batch=SETCI-RSI-CANON-001·actor=rx-librarian·dedup_tag=setci-rsi-canon-001-rx-librarian-prescriptions（本席实弹·幂等）",
+  "written_at": "2026-12-19T00:00:00+08:00"
+}

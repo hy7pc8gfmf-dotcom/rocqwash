@@ -1,0 +1,121 @@
+{
+ "schema": "rocqwash-prm-pack/1",
+ "rubric_ver": "R-PRM-1.2",
+ "chain": {
+  "chain_id": "SETCI-RSI-INTEG-001",
+  "chain_type": "setci-rsi-integration-closeout",
+  "step_no": 1,
+  "round": 1,
+  "step_id": "CP1-integ-pack",
+  "step_kind": "integration-closeout"
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-INTEG-001",
+  "mint_date": "2026-12-19",
+  "set_head_at_mint": "51c0fce"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "claimed_outcome": "no-advance-claimed",
+ "claimed_facets": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER-INTEG-001.md 使命/验收（findings/WAVE-ORDER-INTEG-001.md:4,7）",
+  "auth_span": "SETCI-RSI-INTEG-001 CP1 integration-closeout pack. Claim under judgement: the cross-home integration wave landed complete per the wave-order acceptance line - (1) ledger backflow: live ledger.jsonl now 12 rows = 2 originals (furnace-49815017981 / furnace-50003738686) byte-untouched + 10 integrated sibling rows (inv119 x4 / skirtprep x4 / monsterclean x1 / res87 x1), every integrated row carrying the optional prov field {source_home, integrated_at=2026-12-19T04:39:39+08:00} per the dated contract amendment 2026-12-19, 9-field schema preserved, append-only, zero pollution of the 2 pre-existing rows; (2) new candidates entered the live candidates/ dir: cand-101-inv119-wound-prescriptions (wound inventory 3 faces W1/W2/W3 + prescriptions P1-P5) and cand-skirt-201 (born leg 114/137, 7 injury rows + prescriptions P1-P4), each carrying a source field naming its sibling-home report step; (3) E10-c/E11-c findings-only pre-registrations adjudicated by the registry-int seat into registry classes E10 batch-missing-dependency and E11 v-statement-face-compile-error (true-class standard = case materialized + executable doctor signature; dated append 2026-12-19, registry md5 d73f9a56... -> 1d734062...); (4) noise refreshed by doc-int (exclusive noise writer) as a dated integ_wave_20261219 block: floor_refresh all-furnace wall r/m 95.7% (n=9, new member #84 403.2min infra-red), success-only 21.1% (n=4), gate7 step 49.6% CV 16.7% (n=8, new member 9801s longest-ever gate7 step), old 74.1% kept verbatim append-only, both freshness readings < 7d fresh; (5) bank distill-integration-20261219 minted (4 cross-home lessons + drift registrations, exp card EXP-20261218-0125); (6) handoff package v2 re-minted: README-HANDOFF v2 revision block, QUICKSTART v2 status header (gh api read-only: six pieces rc=0 magic=0/0 at run 50286088272 with GATE7-GREEN modules=1463, failure = two artifact-upload ETIMEDOUT infra steps), MANIFEST v2 recompute 137 files, rsi-home snapshot 134 files INTEGRITY PASS. Known drifts ride the pack honestly (fail-loud, no fixes): wave order said 9 new rows, census counted 10 (skirtfix-init appended in flight at 04:28:38 - snapshot discipline, counted as found); cand-res87-301 landed after the integration snapshot and is NOT integrated (routed to the next wave); monsterclean init row lacks the origin reading (distill section 3); registry anchor drift d73f9a56 -> 1d734062 awaits the wave owner's dated re-anchor before the next wave init gate (anchors.json untouched by this wave's seats). keep/discard is NOT claimed by this pack - per the attach-to-PRM law it belongs to the blind judge / wave owner; post_deltas stay null so claimed_outcome=no-advance-claimed (mechanical L0 route)."
+ },
+ "evidence": [
+  {
+   "file": "survey_integ",
+   "line": 8,
+   "text": "**4 家分家实扫确认（inv119-prep-20261218 / skirtprep-20261218 / monsterclean-20261219 / res87-data-20261219）；回流清单 10 行（剔 OBS001/002 复制 8 行后·含普查中在飞追加的 skirtfix-init 1 行）；新候选 2 件（cand-101·cand-skirt-201）；新类预注册 2 件（E10-c/E11-c·inv119 findings-only·registry 五家同 md5 未动）；新蒸馏 0 件；分家 noise 零新样本（五家 noise.json 同 md5）。**",
+   "verify": "ok",
+   "note": "inventory 判定行（survey-integ §判定行·4 家分家实扫·回流清单 10 行·新候选 2·新类预注册 2·零蒸馏零噪声）"
+  },
+  {
+   "file": "inventory",
+   "line": 10,
+   "text": "    \"in_flight_note\": \"兄弟席在飞：skirtprep 家 ledger 于普查进行中（04:28:38）追加 skirtfix-init-20261218 行＝快照读数 9 新行→复检读数 10 新行；monsterclean 根层 04:16 仍落 prereg-fcast-mclean.json；回流席（ledger-int/cand-int）整合时必须重读各家 ledger 与 candidates/，本清单为快照非终态\"",
+   "verify": "ok",
+   "note": "inventory 在飞快照纪律行（integ-inventory-001 census_window.in_flight_note·首扫 9 新行→复检 10 新行·skirtfix-init 在飞 04:28:38 追加·清单为快照非终态）"
+  },
+  {
+   "file": "ledger",
+   "line": 3,
+   "text": "{\"run_id\": \"rsi-init-local-20261218\", \"cand_id\": null, \"round\": \"INV119-PREP-20261218\", \"wall_ms\": null, \"compiled\": null, \"keep\": null, \"judge_pack_md5\": null, \"verdict\": \"init: anchors 6/6 md5-match anti-hijack PASS; frozen main head 15dc8630c30191650639d0e2e61868da0bde7283 (origin/main, WAVE-ORDER concur); three forbiddens in force this wave: no-extract / no-certify / no-push\", \"ts\": \"2026-12-18T10:32:30+08:00\", \"prov\": {\"source_home\": \"_m2s317-inv119-prep-20261218\", \"integrated_at\": \"2026-12-19T04:39:39+08:00\"}}",
+   "verify": "ok",
+   "note": "ledger 回流行样例（行 3/12·inv119 init 行·9 字段 schema＋prov={source_home, integrated_at} 全带·integrated_at=2026-12-19T04:39:39+08:00·append-only 落账）"
+  },
+  {
+   "file": "cand_skirt",
+   "line": 189,
+   "text": "  \"source\": \"SKIRTPREP-20261218 report step (rsi-cand-skirt)\"",
+   "verify": "ok",
+   "note": "新候选 source 字段行（cand-skirt-201 末键 source=SKIRTPREP-20261218 report step·候选带 source 入册＝契约 2026-12-19 修正案落地面）"
+  },
+  {
+   "file": "registry",
+   "line": 83,
+   "text": "      \"status\": \"registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E10-c pre-registration inv119 findings/rsi-doctor.md:20; case materialized skirtprep born-leg 2026-12-18/19)\",",
+   "verify": "ok",
+   "note": "registry 审判判语行·E10 batch-missing-dependency（registry-int 席 2026-12-19 dated append·真类标准＝有病案＋有可执行 doctor 签名·E10-c 预注册转正）"
+  },
+  {
+   "file": "registry",
+   "line": 91,
+   "text": "      \"status\": \"registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E11-c pre-registration inv119 findings/rsi-doctor.md:21; case materialized skirtprep born-leg shard 8 2026-12-18)\",",
+   "verify": "ok",
+   "note": "registry 审判判语行·E11 v-statement-face-compile-error（同上 dated append·born shard 8 b84-b88 病案＋statement-scan 签名）"
+  },
+  {
+   "file": "noise",
+   "line": 576,
+   "text": "    \"verdict_line\": \"判定：噪声地板刷新（SETCI-RSI-INTEG-001·doc-int·读窗 2026-12-18T20:59:26Z）——全炉墙钟 r/m=95.7%（n=9·新员 #84 403.2min 基础设施红）；成功炉 21.1%（n=4·本窗无新员·#85 在飞）；gate7 步 r/m=49.6%/CV=16.7%（n=8·新员 #84 9801s 史最长步）；分家四 noise 面＝逐字节同活家（md5 690ac5e5…）零增量·采信 doctor 席 fresh 1.24d 读数；新鲜度双读 2.0d/0.12d 均 <7d fresh（stale-after 2026-12-23T20:55Z／2026-12-25T18:13:16Z）。\"",
+   "verify": "ok",
+   "note": "noise 新地板判定行（doc-int 独占写·integ_wave_20261219 块 verdict_line·全炉 r/m 95.7% n=9／成功炉 21.1% n=4／gate7 步 49.6% CV=16.7% n=8·旧 74.1% append-only 保留·双读 fresh <7d）"
+  },
+  {
+   "file": "distill",
+   "line": 1,
+   "text": "# distill-integration-20261219 · 跨家整合蒸馏（SETCI-RSI-INTEG-001 · 2026-12-19）",
+   "verify": "ok",
+   "note": "distill 头行（bank/distill-integration-20261219.md L1·跨家整合蒸馏·SETCI-RSI-INTEG-001 落盘件）"
+  },
+  {
+   "file": "readme_v2",
+   "line": 3,
+   "text": "## 修订块（v1 2026-12-18 → v2 2026-12-19）",
+   "verify": "ok",
+   "note": "README v2 修订块头行（外发包 v2 修订块起始·v1 2026-12-18 → v2 2026-12-19·remint 席重写）"
+  },
+  {
+   "file": "readme_v2",
+   "line": 8,
+   "text": "> - **ledger 行数**：2 行（v1）→ **12 行**＝2 原行（furnace-49815017981／furnace-50003738686·零污染逐字节未动）＋**10 回流行**（行 3-12·9 字段 schema 全守＋prov={source_home, integrated_at} 全带·integrated_at 一律 2026-12-19T04:39:39+08:00·ledger-int 席 append-only 落账）。",
+   "verify": "ok",
+   "note": "README v2 修订块·ledger 行数修订行（2 行→12 行＝2 原＋10 回流 prov 全带·零污染逐字节未动）"
+  },
+  {
+   "file": "manifest",
+   "line": 3,
+   "text": "> Full md5 table, package integrity credential, 137 files (v1: 119). MANIFEST.md itself is not listed (self-reference; v1 convention). Verify any file against this table to detect a corrupted handoff. v2 recompute covers the refreshed rsi-home snapshot (134 files, live-home current state 2026-12-19, work/__pycache__ excluded) plus the v2-rewritten README-HANDOFF.md and QUICKSTART-CI推送席.md; USAGE.md unchanged from v1.",
+   "verify": "ok",
+   "note": "MANIFEST 计数行（v2 重算·137 件全量 md5＝rsi-home 134 件活家址现势＋v2 重写 README/QUICKSTART·USAGE 沿 v1）"
+  },
+  {
+   "file": "wave_order",
+   "line": 7,
+   "text": "> **验收**：inventory 齐＋9 行回流（prov 全带）＋新候选入册＋E10/E11 审判有据＋noise 刷新＋distill 落盘＋**外发包 v2 三件齐（README v2/快照字节核/MANIFEST 重算）**＋PRM admitted（或如实 non-admitted）。",
+   "verify": "ok",
+   "note": "WAVE-ORDER 验收行（本波验收条款·inventory 齐＋9 行回流＋候选入册＋E10/E11 审判有据＋noise 刷新＋distill 落盘＋外发包 v2 三件齐＋PRM admitted）"
+  }
+ ]
+}

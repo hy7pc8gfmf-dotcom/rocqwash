@@ -1,0 +1,63 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "oj1-obs001（CP④⑤判定收口席·工作流席名 oj1-obs001）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——与 oj-mint.json/pack1-obs001.json/fcast1.json 同形",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-001-ojobs001-cp4cp5",
+      "rubric_ver": "R-PRM-1.0",
+      "domain": "SETCI-RSI-OBS-001",
+      "pilot_n": 1,
+      "metrics": {
+        "rows_total": 1,
+        "rows_decided": 1,
+        "agreement": 1.0,
+        "false_green": 0,
+        "false_cut": 0,
+        "refusal_rate": 0.0,
+        "zero_tolerance_ok": 1,
+        "route_spot_check": 1,
+        "prereg_forecast_agree": 1,
+        "prereg_grade_divergence": 0,
+        "prereg_route_predict_present": 0,
+        "prereg_ts_before_label_ruling": 1,
+        "prereg_ts_after_measured_red": 1,
+        "signature_items": 4,
+        "signature_verbatim_hits": 3,
+        "signature_semantic_variant_hits": 1,
+        "noise_floor_pct": 74.1,
+        "noise_floor_recomputed_pct": 74.1,
+        "noise_wall_n": 8,
+        "mapping_ledger_rows": 1,
+        "mapping_ledger_bytes": 195,
+        "pack_evidence_items": 13,
+        "pack_evidence_verify_ok": 13,
+        "pack_md5_rematch_ok": 1,
+        "gaps_registered_total": 6,
+        "exp_bank_rows": 2
+      },
+      "verdict": "admitted",
+      "actor": "oj-obs001",
+      "batch": "SETCI-RSI-OBS-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted＝观测首圈校准准入环按 prm_score 如实：单行盲判 rows（verdict=MATCH·grade=G2·confidence=MED·label=true·route=seat-path，rows=data/score-rows-obs001.json，本席于 05:26+08 自铸·mint 判例 data/score-rows-mint.json 同形；rows 文件在席开工时不存在＝本席按判例铸造，工单表述漂移见 GAP-[OBS001]-[4]）→ prm_score rc 0（agreement=1.0·false_green=0·false_cut=0·refusal_rate=0.0·zero_tolerance_ok=true·metric_rubric=R-PRM-1.0·per_route seat-path 齐）→ prm_route rc 0 spot-check（MATCH+G2+MED·冻结表·四信封 chain_id=SETCI-RSI-OBS-001/step_no=4/pack_md5=14305479da94d0eaf950c79272d795a6/pack_ref=data/pack-obs001.json）→ prm_ledger --append rc 0 id=PRM-SETCI-RSI-OBS-001-SETCI-RSI-OBS-00-80afa87b → --state 复读 admission_state=admitted。admitted 指本波收口校准轮准入，非候选认证绿判（contract.json green_claim_law：四证只在 apply；本波零编译零 apply）；cand-002 keep/discard 终裁权在波主（attach-to-PRM 律·discard 同样计胜条款备知）——本席判读为 keep 方向成立。",
+  "score_rows_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/score-rows-obs001.json",
+  "score_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/score-obs001.json",
+  "route_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/route-obs001.json",
+  "ledger_round_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/ledger-round-obs001.json",
+  "ledger_append_id": "PRM-SETCI-RSI-OBS-001-SETCI-RSI-OBS-00-80afa87b",
+  "ledger_path": "D:\\ComplexAnalysis\\rocqwash\\docs\\prm-calibration-ledger.jsonl",
+  "state_reread": {"admission_state": "admitted", "domain": "SETCI-RSI-OBS-001", "last_round": "SETCI-RSI-OBS-001-ojobs001-cp4cp5"},
+  "prereg_alignment": {
+    "prereg_file": "findings/prereg-obs001.json（fcast1·judged_at=2026-12-16T21:20:32Z＝2026-12-17T05:20:32+08）",
+    "forecast_agrees": "MATCH＝本席盲判 MATCH 一致（prereg_forecast_agree=1）",
+    "grade_divergence": "无（prereg G2/MED＝本席 G2/MED·prereg_grade_divergence=0）",
+    "route_prediction": "prereg 无 predicted_route 字段（fcast1 回执形未含）→ prereg_route_divergence 不可算·如实登记不补值（prereg_route_predict_present=0）",
+    "e8_law": "E8 律（工单原文：prereg 先于本席 label 裁定·registry E8 类 law clarified 2026-12-17）＝过：prereg judged_at 05:20:32+08 ＜ 本席 label 裁定 05:24:27+08（本席 date 实测）→ prereg_ts_before_label_ruling=1。附如实登记：prereg 晚于实测件 mtime（noise 04:49/map 04:57/ledger 04:57/watch 05:11/pack 05:15，本席 stat 实测）＝prereg_ts_after_measured_red=1——按 E8 澄清律此非红线（label 盲性保留·label 由本席裁定晚于 prereg；pack 引实测件为设计使然），mint GAP-37 同类已立案不重复产票"
+  },
+  "label_mechanical_ruling": "三合取全过＝true：①cand-002 对答案命中全签名 4/4（watch-obs-77.md:33-40 命中表：结论 success 逐字·CONTROL-ABSENT 逐字 0 命中·gate7 五件 0/0 逐字·gate5 SELF-HIT PASS 语义面三行齐 L4575/L5005/L5006＝字面变体如实登记）②噪声地板真实数据出处（noise.json:167 noise_floor_pct=74.1·observation_wave 8 炉真样本带 run_id+data_source·本席复算 wall_n=8 mean=249.675 range=184.9 r/m=74.057%→74.1% 符·#76 红炉地板 CONTROL-ABSENT exit2 在册）③映射表在 ledger（ledger.jsonl 1 行 195B 本席 wc 实证·行=cand-002↔furnace-49815017981·obs-map-001.json:18-35 冻结九字段记录在案）",
+  "gap_account": "GAP-[OBS001]-[1..6] 全表见 findings/_oj-obs001.md §四（全数 confirmed：census 普查落后活名册／noise 归因面自相矛盾／cand-002 字面签名非日志词表／rows 文件工单铸造责任漂移／#77 gate7 rc=-9 超时新样本转办／GBK 乱码行解析须锚 ASCII）",
+  "exp_bank_rows": [{"id": "EXP-20261216-0081", "topic": "观测首圈跑通＋对答案工法＋日志词表教训"}, {"id": "EXP-20261216-0082", "topic": "shadow 方案撤回判例（影子执行仍烧第二份 CPU）"}],
+  "written_at": "2026-12-17T05:33+08:00"
+}

@@ -131,6 +131,13 @@ WALLCLOCK_KEY_RX = re.compile(
 
 INJ_TIMEOUT_SEC = 60   # per-scenario subprocess wall-clock cap (timeout = failing; guards against a canned-mismatch spin)
 
+# The tool's own --selftest leg keeps a dedicated wider cap: the selftest
+# runs the whole frozen vector set in one child (an order of magnitude
+# heavier than one canned scenario), and the 20261225 suite red showed the
+# 60 s scenario cap expiring on the selftest leg first (a heavy leg and a
+# light leg must not share one environment-margin constant).
+SELFTEST_TIMEOUT_SEC = 300
+
 
 # ---- small shared helpers ---------------------------------------------------
 
@@ -680,7 +687,8 @@ def guard(section, fails, fn):
 
 def sec_selftest(fails):
     def _go():
-        rc, out = run([sys.executable, "-B", PUSHCI, "--selftest"])
+        rc, out = run([sys.executable, "-B", PUSHCI, "--selftest"],
+                      timeout=SELFTEST_TIMEOUT_SEC)
         assert rc == 0, "pushci --selftest expected rc=0, observed %d\n%s" % (rc, out[-900:])
         assert "PUSHCI-SELFTEST PASS" in out, \
             "stdout missing the frozen marker\n%s" % out[-900:]

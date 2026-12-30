@@ -1,0 +1,119 @@
+{
+  "schema": "setci-rsi-template-verify/1",
+  "seat": "tmpl1（模板静态校验席）",
+  "batch": "SETCI-RSI-MINT-20261216",
+  "target": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/wf-setci-rsi.dwf.ts",
+  "target_bytes": 14120,
+  "target_lines": 175,
+  "node_runtime": "v24.22.1（D:/actions-runner-set/externals/node24/bin/node.exe·本机 PATH 无 node·勘位实测）",
+  "spec_source": "cw-wf-dispatch SKILL.md §五铸包自检（C:/Users/Live/.zcode/skills/cw-wf-dispatch/SKILL.md:170-189）＋波令 WAVE-ORDER.md:23",
+  "parse": {
+    "named_command_verbatim": {
+      "command": "node --input-type=module -e \"import{readFileSync}from'fs';const s=readFileSync('D:/ComplexAnalysis/attn/_setci-rsi-20261216/wf-setci-rsi.dwf.ts','utf8');new Function('return (async()=>{'+s+'\\n})')();console.log('PARSE-OK')\"",
+      "result": "FAIL",
+      "exit": 1,
+      "stderr_verbatim_head": "SyntaxError: Unexpected identifier 'Standards'（指向包裹后 :15＝模板 :13 interface Standards）",
+      "cause": "new Function 编译纯 JS·无类型剥离；模板 :13-38 interface 词面／:81,94,111,127,132,137,151 泛型 ask<T>／:106 let kept: CandOut[]／:174 as any 皆 TS 专属语法",
+      "pre_note": "同命令在 Git Bash 缺省 PATH 下 exit 127（node: command not found）——勘得 node24 于 actions-runner externals 后逐字重发方得上记实测"
+    },
+    "bare_file_strip": {
+      "command": "node wf-setci-rsi.dwf.ts（§五文件形类型剥离加载）",
+      "result": "FAIL",
+      "exit": 1,
+      "stderr_verbatim_head": "SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Return statement is not allowed here（模板 :78 顶层 return·裸文件剥离拒）",
+      "cause": "模板是依赖宿主 async 包裹的片段（顶层 return×3：:78/:100/:165）；§五原文明令「包进 async function 体（允许顶层 return）」——剥离须在包裹之后"
+    },
+    "canonical_wrap_then_strip": {
+      "command": "stripTypeScriptTypes('(async()=>{'+s+'\\n})', {mode:'strip'}) → new Function('return '+j)()",
+      "result": "PARSE-OK",
+      "exit": 0,
+      "note": "§五 mint 自检正形（先包裹后剥离再 Function·node v24.22.1 node:module stripTypeScriptTypes）——模板本体在正形下解析干净"
+    }
+  },
+  "five_checks": {
+    "spec": "cw-wf-dispatch §五①②③⑦（本席指命五查口径：禁词普查全0／phase 计数与席名唯一／world.run 命令名全字面量／引号平衡 odd=0／bash 式参数展开=0）",
+    "banned_words": {
+      "verbatim_combined_grep_count": 0,
+      "verbatim_command": "command grep -cE \"^import |^export |Date\\.now|Math\\.random|require\\(|[^.a-zA-Z]fetch\\(|process\\.|\\bfs\\.|world\\.run\\(\\\"test\\\"\" wf-setci-rsi.dwf.ts",
+      "per_face": { "import": 0, "export": 0, "Date.now": 0, "Math.random": 0, "require(": 0, "fetch(": 0, "process.": 0, "fs.": 0 },
+      "world_run_test_literal": { "double_quote": 0, "single_quote_extra_rigor": 0 },
+      "cross_check": "python -I 正则全零复证·command grep 与 python -I 双证一致（§三.12 两正形并用）"
+    },
+    "phase_and_seats": {
+      "phase_count": 6,
+      "phases": [
+        "init 契约闸与登记册预检（:63）",
+        "doctor 环境在场与噪声基线（:87）",
+        "run 种子候选并发计量（S1+S2·不碰 S3）（:103）",
+        "report 盲判审计（PRM 依附·CP①②④⑤）（:126）",
+        "apply 晋升终验（S3 四证）与跨波蒸馏（:144）",
+        "交付（:159）"
+      ],
+      "seat_names_literal_unique": ["init-charter（:81）", "doctor-baseline（:94）", "packcaster-rsi（:127）", "fcast-rsi（:132）", "oj-rsi（:137）", "apply-rsi（:151）"],
+      "seat_names_dynamic": "候选席-r<round>-<i>（:111·round1×2＋round2×2·构造唯一·实名席=缓存键 §二.4①）",
+      "phase_coverage_deviation": "§五②括注「每个含 ≥1 ask/world.run」：交付相（:159）仅 artifact.file（:161）＋终态 return，无 ask/world.run——非空相、有实质工作（primary artifact 发布），登记为偏差（deviation_count=1），不定红"
+    },
+    "world_run_literals": {
+      "sites": [":65 world.run(\"python\",…)", ":88 world.run(\"python\",…)", ":148 world.run(\"python\",…)"],
+      "all_first_args_literal": true,
+      "nonliteral_count": 0,
+      "dryrun_side_proof": "桩跑 worldRunCmds=[python,python,python]"
+    },
+    "quote_balance": { "odd_lines": 0, "command": "awk '{n=gsub(/\"/,\"\\\"\"); if(n%2==1) bad++} END{print \"odd=\"bad+0}'（§五③逐字）" },
+    "bash_expansion": {
+      "verbatim_combined": 0,
+      "verbatim_command": "command grep -cE '\\$\\{[A-Za-z_]+(%%|#|:-|:[0-9])'（§五⑦逐字）",
+      "variants": { "dollar_curly_%%": 0, "dollar_curly_#": 0, "dollar_curly_:-": 0, "dollar_curly_:[0-9]": 0 },
+      "backticks_extra_rigor": 0
+    }
+  },
+  "dryrun": {
+    "method": "§五头尾件法·成对桩：findings/tmpl1-dryrun-head.ts（facade 七件桩·phase/log/report/artifact/files/world/agent·零 spawn 零写盘零网络）＋模板本体＋findings/tmpl1-dryrun-tail.ts → findings/tmpl1-dryrun.ts（245 行拼接件全文在盘）·node v24.22.1 类型剥离加载·argv 传模式",
+    "exemplar_scaffold": "§五点名范例 attn/_rqw_iter4_20261122/rsi_dryrun_head.txt＋rsi_dryrun_tail.txt 不在场（实测 ls：该目录仅 _rwq 外二件；实际目录内容见本席 findings/tmpl1.md）——按 §五文本自建头尾件",
+    "success_path": {
+      "mode": "success（正控）",
+      "exit": 0,
+      "pass": true,
+      "calls": { "phases": 6, "worldRun": 3, "asks": 10, "reports": 4, "glob": 1, "artifactFile": 1 },
+      "ask_sequence": ["init-charter", "doctor-baseline", "候选席-r1-0", "候选席-r1-1", "候选席-r2-0", "候选席-r2-1", "packcaster-rsi", "fcast-rsi", "oj-rsi", "apply-rsi"],
+      "final": { "ok": true, "wave": "SETCI-RSI-ITER", "nStar": 2, "kept": 2, "admitted": 1, "voided": 0, "applied": 1 }
+    },
+    "failure_path": {
+      "mode": "fail-init（负控·首闸红）",
+      "exit": 0,
+      "pass": true,
+      "branch": { "ok": false, "wave": "SETCI-RSI-ITER", "reason": "init 契约闸未过（冻结面 pin 漂移或登记册签名失灵——fail-loud 零动作）", "asks_fired": 0, "side_effects": 0 }
+    }
+  },
+  "ladder": {
+    "level": 2,
+    "declaration": "停在 L2（可用级·桩面）——§〇·九阶梯如实申报",
+    "l1_extraction": "达成于 §五正形：wrap→strip→Function＝PARSE-OK（exit 0）。ask 指命命令字面＝未过（逐字 stderr 存档·两因：new Function 无类型剥离×interface 词面；裸文件剥离拒顶层 return）——命令形红，非模板体红",
+    "l2_usable": "达成：五查全 0 全绿（grep＋python 双证）＋dryrun 成对桩全绿（成功路径正控＋init 闸失败路径负控·fail-loud 分支实证）",
+    "l3_l4": "未申报：负控全量语料／幂等／性能帽／Acceptance 复现非本席帽内（真实 CreateWorkflow runtime 执行未跑）",
+    "caveat": "L2 为 §五定义的 stub facade 空跑形，非真实宿主运行时执行——如 §五 dryrun 本义"
+  },
+  "deviations": [
+    {
+      "id": "D1",
+      "face": "§五②括注",
+      "finding": "交付相（:159）无 ask/world.run，仅 artifact.file（:161）＋终态 return（:165-174）",
+      "severity": "deviation（非空相有实质工作·不定红）",
+      "evidence": "grep -n 'phase(' 六相清单＋本席 Read :159-174"
+    },
+    {
+      "id": "D2",
+      "face": "ask 指命解析命令形",
+      "finding": "指命命令在含 TS 专属语法的片段上必炸（new Function 无剥离）；裸文件剥离亦拒顶层 return——§五正形（先包裹后剥离）为本机唯一过形",
+      "severity": "command-form red（模板本体 §五正形解析过）",
+      "evidence": "本文件 parse 三形逐字记录"
+    }
+  ],
+  "not_run": [
+    "真实 CreateWorkflow 宿主 runtime 执行（非本席帽内）",
+    "prm_pack/prm_score/prm_route/prm_ledger 实弹（CP①②④⑤ 专席 pack1/fcast1/oj1·不适用登记见 findings/tmpl1.md）",
+    "同目录 wf-setci-rsi-mint-20261216.dwf.ts（外波模板·非本席指命目标·未查）"
+  ],
+  "mcp_faces_consumed": ["capability_index(mode=summary)", "skills_get(rocqwash-mcp-calling)", "skills_get(rocqwash-net-ops)", "exp_list", "exp_get(ENG-report-slice-truncation-kills-pending-items)", "net_probe(api.github.com·1 轮 all-up)", "tree_audit(wave 根·rc0)", "exp_append(见 prm-feedback/tmpl1.json exp_row)"],
+  "written_at": "2026-12-16T23:53+08:00"
+}

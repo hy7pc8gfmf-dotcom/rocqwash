@@ -1,0 +1,103 @@
+{
+  "schema": "setci-rsi-error-registry/1",
+  "minted": "2026-12-16",
+  "growth_law": "new furnace red -> S14 classification -> new class registered here -> doctor preflight grows. Append-only: cases are never edited or deleted; corrections carry a dated block. Every case chains to its experience card id.",
+  "classes": [
+    {
+      "id": "E1",
+      "name": "dead-path-legacy-91",
+      "case": "gate5 CONTROL-ABSENT: ClassicalDedekindReals.vo not found via 9.1 legacy base (furnace 49742630566)",
+      "doctor_signature": {"type": "path-probe", "check": "first CONTROL_BASES entry resolves to a live .vo", "paths": ["D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq/user-contrib/Stdlib/Reals/ClassicalDedekindReals.vo"]},
+      "status": "fixed 20261216 commit 4297fe2",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E2",
+      "name": "yml-env-injection-missing",
+      "case": "gate5 step ran without COQLIB/ROCQLIB injection so find_control missed the 9.3 root (whitepaper 21.14 pit 1)",
+      "doctor_signature": {"type": "yml-scan", "check": "every gate step that invokes coqc/coqchk/gate5 declares COQLIB and ROCQLIB env pointing at the live 9.3 root"},
+      "status": "fixed 20261216 commit 4297fe2 (yml +4 lines)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E3",
+      "name": "inline-python-missing-import",
+      "case": "batch list inline python used os without importing it (PRB1 first run)",
+      "doctor_signature": {"type": "ast-parse", "check": "every inline python block in a workflow script parses under py_compile/ast with no undefined-name finding"},
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E4",
+      "name": "inline-def-syntax",
+      "case": "workflow anti-collision gate inline def caused a script error (PRB4 first run)",
+      "doctor_signature": {"type": "ast-parse", "check": "inline def blocks compile before dispatch; type-strip parse of the .dwf.ts is clean"},
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E5",
+      "name": "timeout-cap-too-low",
+      "case": "certs_face19 rc=124 timeout (b3 frozen at 2804bab)",
+      "doctor_signature": {"type": "timeout-audit", "check": "long-leaf steps carry the graded cap (<=50 items 240s / >50 items 600s or measured ambient + margin); any raise carries an S14 classification"},
+      "status": "open-class (b3 pending)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E6",
+      "name": "dual-layout-control-vo",
+      "case": "control specimen exists in two layouts (lib/coq/user-contrib/Stdlib/Reals AND lib/rocq-stdlib/rocq.d/Reals) - resolver must try both",
+      "doctor_signature": {"type": "path-probe", "check": "both layouts probed; resolver order recorded in the gate script config"},
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E7",
+      "name": "blind-push-non-fast-forward",
+      "case": "push without re-fetching origin hit non-fast-forward rejection (PRB4 window runs)",
+      "doctor_signature": {"type": "push-law", "check": "every push path fetches origin immediately before push (align-first three-point); non-fast-forward re-aligns, never blind-retries"},
+      "status": "open-class",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E8",
+      "name": "prereg-binding-law-misread",
+      "case": "GAP-37 (mint 20261216): CP2 prereg timestamp was checked against measured-face mtimes - an impossible order, since the pack quotes those very faces; label-blindness held (label ruled after prereg), mtime-blindness did not",
+      "doctor_signature": {"type": "order-law", "check": "every wave order states the prereg binding moment explicitly: prereg must precede the judge's label ruling, not the machine-face mtimes"},
+      "status": "law clarified 2026-12-17 (dated correction block, registry append-only)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E9",
+      "name": "unguarded-read-of-live-written-file",
+      "case": "OBS001 gate crash 2026-12-17: the anti-collision gate opened _THERMAL_LEVEL with a bare open() and hit the sentinel writer's write window (Windows sharing conflict / BOM), failing the whole gate although anchors had passed",
+      "doctor_signature": {"type": "read-guard", "check": "every gate/seat read of a live-written shared file (_THERMAL_LEVEL, ledgers, registries) is wrapped in try/except with utf-8-sig and degrades to an informational reading, never a gate failure, unless the file is the very object under test"},
+      "status": "fixed 2026-12-17 (OBS001 gate patched, dated correction block)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E10",
+      "name": "batch-missing-dependency",
+      "case": "born-leg batch red: a staged piece Requires a tree-external module absent from the batch - skirtprep born shard 12 planb4_u4c3_freezewin_40.v line 33 rc=1 'Error: Unable to locate library planb4_u4c3_freezewin_s2 (while searching for a .vos file).' red .vo absent (GAP-[SKIRTPREP]-4, cand-skirt-201 injury row 2); inv119 W1 deterministic gap 4 modules/11 edges (cwb_wall_rs12 x7, cwb_rs_induct_leaf_certs x2, cwb_skirt_b128 x1, cwb_skirt_b38 x1) would structurally fail 12 staged consumers at first compile (stage-dep.md:34-43, GAP-[INV119]-1); same-origin precedent furnace 49014783946 DEP-PRECHECK kill",
+      "doctor_signature": {"type": "dep-precheck", "check": "before first compile, every non-stdlib Require target of the staged batch resolves to a live module in the staged+main-tree name set; unresolved edges fail-loud list (module, edge count, consumer files); executable without compile (Require tokenizer + name-set closure, work/dep_precheck_round2.py py_compile PASS form)"},
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E10-c pre-registration inv119 findings/rsi-doctor.md:20; case materialized skirtprep born-leg 2026-12-18/19)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E11",
+      "name": "v-statement-face-compile-error",
+      "case": "born-leg statement-face red: five pieces cwb_skirt_b84..b88 (skirtprep born shard 8) rc=1 'Error: Syntax error: illegal begin of vernac.' at duplicated header tail - naked vernac before the first Require (b84 line 25, b85-b88 line 24), every red .vo confirmed absent; gate4ext had passed 11/11 on the same pieces - the header face the gates scan reads is not the face the compiler reads (born-sk8, cand-skirt-201 injury row 1)",
+      "doctor_signature": {"type": "statement-scan", "check": "before compile, duplicated-header-closer signature scan over the staged pool (a piece whose header-closer signature count exceeds 1 = red flag; data/report-cand201-pool-verify.json form); every statement-face compile red carries a captured stderr excerpt and an S14 classification content-red vs ambient-red; content-red forbids timeout-cap raises (contract timeout_change_law); no excerpt = UNCLASSIFIED, re-fire with stderr tee before any class is believed"},
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-001, adjudicated from E11-c pre-registration inv119 findings/rsi-doctor.md:21; case materialized skirtprep born-leg shard 8 2026-12-18)",
+      "exp_card": "pending-link"
+    },
+    {
+      "id": "E12",
+      "name": "upload-channel-etimedout",
+      "case": "artifact-upload steps of the furnace red after every certification step concluded success, twice independently: run 50286088272 (#84, push, 2026-12-18, wall 403.2min) step16 'Upload vo trust cache' failure 64s + step18 'Upload coqchk logs' failure 22s with gate7/gate5/coqchk/gate2 all success (push-rsi rsi-work/noise.json:447-448 integ face furnace_window[5], source jobs-api job 155104319815); run 50368629723 (#85, workflow_dispatch, 2026-12-18T19:11:41Z->2026-12-19T00:39:44Z, wall 328.1min) step16 failure 23s + step18 failure 22s with gate7/coqchk/gate5/gate2 all success, window-flip evidence step12 'Upload tree-stats' success 2h before step16 red (uploadfix rsi-work/data/furnace-50368629723-run.json + -jobs.json, step faces read by registry-int this session); companion three-lane probe of the same window: api.github.com 200x2 / github.com:443 split / artifacts.github.com getaddrinfo-failed x2 = DNS-unresolved (uploadfix rsi-work/data/net-probe-uploadfix-doctor.json); same shape twice = recurring channel injury, not a one-off",
+      "doctor_signature": {"type": "channel-probe", "check": "upload-step red (CreateArtifact/FinalizeArtifact ETIMEDOUT) with all certification steps green = ambient-red candidate; before any verdict three-lane per-domain probes api.github.com / github.com:443 / artifacts.github.com each independently (net_probe >=2 stable rounds; no cross-domain inference - api up != git up != artifacts up) plus a runs/jobs API read-only step-face re-verify; step-level window-flip evidence (same run: an upload step success earlier, failure later) recorded - deep-window shape, disposition distinct from constant-dead; S14 classification infrastructure-red vs content-red mandatory with captured step timings; infrastructure-red upload reds never count against gate/certification verdicts and never justify a timeout-cap raise or a content-side change as a 'fix' (contract timeout_change_law applies by family); while the upload red window is not healed (any lane DNS-unresolved or split across two stable rounds) dispatch/rerun is gated; executable without compile: mcp__rocqwash__net_probe + anonymous curl GET runs/jobs API"},
+      "status": "registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-002, adjudicated from E12-c pre-registration at two independent sites: _setci-push-rsi-20261219 findings/rsi-doctor.md:31-37 (proposed type upload-channel-audit) and _setci-uploadfix-20261219 findings/rsi-doctor.md:74-96 (structured JSON type channel-probe, exp card EXP-20261219-0006); no registered class E1-E11 covers the injury; case materialized furnace runs #84/#85 2026-12-18/19)",
+      "exp_card": "pending-link"
+    }
+  ]
+}

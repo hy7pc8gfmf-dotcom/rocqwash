@@ -1,0 +1,60 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "pack1-CP1组包（波 SETCI-RSI-CANON-001·席名沿 pack1-obs001/002/integ001 惯例加波后缀·pack1.json 为 mint 波原件不覆盖）",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch（contract.json prm_dependency.feedback『PRM eight-field feedback』；照 pack1-integ001.json 判例落反馈环盘面件）",
+  "rows": [
+    {
+      "round": "SETCI-RSI-CANON-001/cp1-canon-pack",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "prm-pack-canon-closeout",
+      "pilot_n": 11,
+      "metrics": {
+        "evidence_entries": 11,
+        "evidence_verified": 11,
+        "evidence_drift": 0,
+        "md5_pins": 6,
+        "source_volumes": 6,
+        "spec_writer_anchor_reds": 0,
+        "spec_writer_recheck_ok": 11,
+        "spec_bytes": 12177,
+        "spec_md5": "408ec98c137f62a527f0b805d297ed13",
+        "spec_determinism_rerun_same_md5": 1,
+        "pack_rc": 0,
+        "pack_bytes": 11339,
+        "pack_md5": "a98c0236bbe36aa25b157b3e4f46f301",
+        "pack_md5_remeasured": "a98c0236bbe36aa25b157b3e4f46f301",
+        "pack_md5_rematch_ok": 1,
+        "md5sum_cli_second_channel_ok": 1,
+        "blindness_local_path_leaks": 0,
+        "byte_offsets_python_located": 11,
+        "evidence_hand_copied": 0,
+        "ask_evidence_categories_covered": 5,
+        "evidence_entries_min8_met": 1,
+        "claimed_outcome_no_advance": 1,
+        "anchor_drift_registered": "errors/registry.json 494af4e9f06acc25f916ebeb4881dd0f vs anchors.json pin 1d734062fed979f49beb5420d62783b6 (E12 dated append 16:37 postdates 2026-12-19c re-anchor 16:20; wave-owner dated re-anchor required) — 继承漂移如实入包 auth_span 不代修",
+        "prescriptions_8th_anchor_pending": 1,
+        "v3_package_pieces_skipped_registered": 1,
+        "mcp_live_calls_ok": 7
+      },
+      "verdict": "admitted",
+      "actor": "pack1",
+      "batch": "SETCI-RSI-CANON-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指组包面收件判定：prm_pack MCP 面 rc 0、11/11 证据行逐字-at-line 全 ok 零漂移、6 源卷 md5 pin 全符（canon/prescriptions/contract 三卷与 anchors.json:28/:34＋canon-critique.md:14＋remint-canon.md:20/:30 双录逐字互证·写手内建 fail-loud 断言）、写手 python 字节定位零手抄（11 行锚定互证零锚红·两跑 spec md5 一致＝408ec98c137f62a527f0b805d297ed13）、包 md5 三通道一致（prm_pack 摘要行＝python 复测＝md5sum CLI 第二通道）＝a98c0236bbe36aa25b157b3e4f46f301、盲性检漏零本地路径泄漏（写手证据行预扫＋出包后包面复扫均 0）→ 包可入下游盲判。非候选 keep 判定、非正典/处方/对抗审内容终判（终判权在盲判/波主·依附 PRM·零自设评判）；post_deltas 全 null＝组包步诚实无晋级主张（claimed_outcome=no-advance-claimed·机械 L0 路）；漂移（registry 锚 494af4e9 vs 1d734062／prescriptions 第八锚待钉 CONF-9/MISS-4／v3 包件越序 v4 直上／noise INTEG-002 刷新未落盘／USAGE.md 未改版）按快照制以实读为准·全部如实入包 auth_span 不代修。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append；准入环 --append 属判定收口席，本席未写校准账（prm_score/prm_route/prm_ledger 不适用登记见本席回执：本包 no-advance-claimed 走机械 L0 路·无盲判 rows·无 verdict×grade×confidence 三元组·无 admission 轮；tree_audit 不适用＝零 .v 树面消费零编译）",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-canon001.json",
+  "pack_spec_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/pack-spec-canon001.json",
+  "pack_md5": "a98c0236bbe36aa25b157b3e4f46f301",
+  "pack_md5_remeasured": "a98c0236bbe36aa25b157b3e4f46f301",
+  "ask_evidence_categories": {
+    "CANON 正典律行": ["canon L3（正典律总行）", "canon L26（R4 处方引用行）", "canon L34（§三准入律行）"],
+    "处方库判例链首条": ["prescriptions L31（RX-01 链头）", "prescriptions L37（病灶态）", "prescriptions L54（验证态）"],
+    "对抗审判定行": ["canon_critique L8（判定：CANON v1 骨架成立＋31 处发现）"],
+    "包 v4 MANIFEST 计数行": ["manifest_v4 L3（175 files v4 重算）"],
+    "contract canonical_law 行": ["contract L52（canonical_law）", "contract L31（amendment 2026-12-19b）"],
+    "授权锚（波令验收行·integ001 判例同构）": ["wave_order L6"]
+  },
+  "exp_row": "见回执（exp_append batch=SETCI-RSI-CANON-001 actor=pack1）",
+  "written_at": "2026-12-19T17:00+08:00"
+}

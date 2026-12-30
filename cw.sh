@@ -163,6 +163,14 @@
 #               cw.sh prm-score --rows FILE [--out FILE] | --selftest
 #   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
 #               cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+#   prm-gt-backfill  PRM ground-truth backfill face (byte-surgical single-token replacement of the ground_truth null token with the typed GT object; JSON round-trip verified, forecast subtree zero-touch, md5 re-pin; the standardized GT backfill the R-PRM-1.5 rubric mandates) -> tools/prm_gt_backfill.py
+#               cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest
+#   prm-vocab-bridge  PRM route-to-ledger vocabulary bridge (MATCH/MISMATCH/INSUFFICIENT auto-translated to admitted/not-admitted/pending with the mapping logged, zero silent rewording; the ZT22/ZT38 first-shot refusal cure) -> tools/prm_vocab_bridge.py
+#               cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest
+#   prm-mirror-census  PRM mirror-face census pre-flight (eight expected faces present/absent tri-state report with per-face md5; absence known at wave start, not discovered mid-wave) -> tools/prm_mirror_census.py
+#               cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest
+#   statement-coq-gate  Coq/Rocq statement-face grammar gate (Theorem/Lemma/Corollary/Proposition/Definition statement extraction from .v files plus the toy-proof scan; the ZB31 statement-probes 12/12 UNPARSEABLE cure) -> tools/statement_coq_gate.py
+#               cw.sh statement-coq-gate --file FILE [--verbose] | --selftest
 #   ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
 #               cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
 #   count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
@@ -245,6 +253,10 @@
 #                 cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest
 #   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
 #                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
+#   rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/ (same resolve-root semantics as tests/t_rsi_anchors.py), the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data (an md5 mismatch or an absent face is reported, never guessed into green) -> tools/rsi_state.py
+#                 cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
+#   rsi-exec    RSI prescription execution face (rsi-exec/1, dry-run): pre-flights the push-canon prescription (T2-push-canon, the CANON section-1 P1-P8 push eight-step; repair-canon is the registered not-implemented interface) over the RSI-SetCI single tree - the eight-anchor md5 gate re-measured live first (a constitution-face drift is the typed E-ANCHOR-CONSTITUTION refusal; an EVOLUTION-face drift is a lawful-growth logged row, per the anchors.json amendments 2026-12-20b/2026-12-23), then the P1-P3 pre-flight legs in their controlled local forms (local head/origin reading, the byte-level born-clean token proxy, the sandbox exactly-N stage assertion with gpg signability) and P4-P8 marked would_execute with the exact fire-time command list; the face never fires (no fire mode exists; zero network by default, the NET-HEAL probe rides --probe-net behind ROCQWASH_MCP_ALLOW_NET); zero floats; red is data -> tools/rsi_exec.py
+#                 cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest
 #   help        this help (help <tool> = the tool's one-line usage hint)
 #
 # Routing contract:
@@ -425,6 +437,14 @@ Tools:
   cw.sh prm-score --rows FILE [--out FILE] | --selftest
   verify-prm-install  one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py
   cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest
+  prm-gt-backfill  PRM ground-truth backfill face (byte-surgical single-token replacement of the ground_truth null token with the typed GT object; JSON round-trip verified, forecast subtree zero-touch, md5 re-pin; the standardized GT backfill the R-PRM-1.5 rubric mandates) -> tools/prm_gt_backfill.py
+  cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest
+  prm-vocab-bridge  PRM route-to-ledger vocabulary bridge (MATCH/MISMATCH/INSUFFICIENT auto-translated to admitted/not-admitted/pending with the mapping logged, zero silent rewording; the ZT22/ZT38 first-shot refusal cure) -> tools/prm_vocab_bridge.py
+  cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest
+  prm-mirror-census  PRM mirror-face census pre-flight (eight expected faces present/absent tri-state report with per-face md5; absence known at wave start, not discovered mid-wave) -> tools/prm_mirror_census.py
+  cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest
+  statement-coq-gate  Coq/Rocq statement-face grammar gate (Theorem/Lemma/Corollary/Proposition/Definition statement extraction from .v files plus the toy-proof scan; the ZB31 statement-probes 12/12 UNPARSEABLE cure) -> tools/statement_coq_gate.py
+  cw.sh statement-coq-gate --file FILE [--verbose] | --selftest
   ci-knowledge-validate knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py
   cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest
   count-faces-gen count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py
@@ -507,6 +527,10 @@ Tools:
                 cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest
   repo-sync-apply  repository alignment executor: check / apply / verify (check is the net-gated measurement: git fetch with the ghproxy fallback transport per the pushci convention, then the offset object {current, latest, behind, newFaces} - any network failure answers the typed NET-BLOCKED object with zero side effects; apply is the controlled fast-forward pull behind the server-side elicitation gate (identifier target_sha verbatim) with the three typed pre-refusals DIVERGED / DIRTY-TREE / NET-BLOCKED, then the credential gate bash tests/run_tests.sh under ROCWASH_SYNC_TEST_TIMEOUT (default 900 s) with the automatic reset --hard rollback on any gate red or timeout; verify is the post-restart re-check: the server selftest plus count_guard; every outcome one append-only JSONL audit line at ROCWASH_APPLY_LOG; zero network without the ROCWASH_MCP_ALLOW_NET opt-in) -> tools/repo_sync_apply.py
                 cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest
+  rsi-state   read-only RSI domain state face (rsi-state/1): the eight-anchor md5 verdict re-measured live against the post-adjudication single tree RSI-SetCI/, the RSI ledger row count + last row timestamp, the error-registry class roster (E-ids), the prescription count, and the RSI-domain rows in the PRM calibration ledger; zero network, read-only, zero floats; red is data -> tools/rsi_state.py
+                cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest
+  rsi-exec    RSI prescription execution face (rsi-exec/1, dry-run): pre-flights the push-canon prescription (CANON section-1 P1-P8) - the eight-anchor md5 gate re-measured live first (constitution-face drift = typed E-ANCHOR-CONSTITUTION refusal; EVOLUTION-face drift = lawful-growth logged row), then the P1-P3 local pre-flight legs and P4-P8 would_execute with the fire-time command list; never fires; zero network by default; zero floats; red is data -> tools/rsi_exec.py
+                cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest
 
   help        this help (help <tool> = the tool's one-line usage hint)
 
@@ -584,6 +608,10 @@ hint_for() {  # $1=tool
     prm-route) echo "cw.sh prm-route [--verdict {MATCH,MISMATCH,INSUFFICIENT}] [--grade {G1,G2,G3}] [--confidence {HIGH,MED,LOW}] [--out FILE] | --selftest   # PRM routing face (deterministic verdict/grade/confidence to route row) -> tools/prm_route.py" ;;
     prm-score) echo "cw.sh prm-score --rows FILE [--out FILE] | --selftest   # PRM calibration scorer face (rows json array to calibration score json) -> tools/prm_score.py" ;;
     verify-prm-install) echo "cw.sh verify-prm-install [--faces-dir DIR] [--manifest FILE] | --selftest   # one-shot install verifier for the PRM faces (four-face selftest battery plus MANIFEST md5 comparison) -> tools/verify_prm_install.py" ;;
+    prm-gt-backfill) echo "cw.sh prm-gt-backfill --prereg FILE --gt FILE --out FILE | --selftest   # PRM ground-truth backfill face (byte-surgical single-token replacement, JSON round-trip verified, md5 re-pin) -> tools/prm_gt_backfill.py" ;;
+    prm-vocab-bridge) echo "cw.sh prm-vocab-bridge --route {MATCH,MISMATCH,INSUFFICIENT} [--grade {G1,G2,G3}] | --selftest   # PRM route-to-ledger vocabulary bridge (auto-translate with the mapping logged, zero silent rewording) -> tools/prm_vocab_bridge.py" ;;
+    prm-mirror-census) echo "cw.sh prm-mirror-census --dir DIR [--verbose] | --selftest   # PRM mirror-face census pre-flight (eight expected faces tri-state, per-face md5) -> tools/prm_mirror_census.py" ;;
+    statement-coq-gate) echo "cw.sh statement-coq-gate --file FILE [--verbose] | --selftest   # Coq/Rocq statement-face grammar gate (statement extraction plus the toy-proof scan) -> tools/statement_coq_gate.py" ;;
     ci-knowledge-validate) echo "cw.sh ci-knowledge-validate [--knowledge FILE] [--crosswalk FILE] [--phases FILE] [--anchor-ledger FILE] [--out FILE] | --selftest   # knowledge-intake gate: validate a ci-knowledge.json update against the schema, the anchor forms, the S07 crosswalk references, the phase vocabulary, and the anchor ledger (schema rocqwash-ci-knowledge-validate/1; findings are data, pass/fail travels in the report's ok field) -> tools/ci_knowledge_validate.py" ;;
     count-faces-gen) echo "cw.sh count-faces-gen [--repo DIR] [--print] [--apply] [--json OUT] | --selftest   # count-face derivation source (generate / verify / apply; count_guard is the check-only gate) -> tools/count_faces_gen.py" ;;
     prm-ci-knowledge) echo "cw.sh prm-ci-knowledge --symptom TEXT [--phase PH00-PH05] [--gate NAME] [--id ID] [--limit N] [--out FILE] [--knowledge FILE] | --selftest   # CI knowledge query face (symptom/phase -> constraints, gates, techniques, fixes) -> tools/prm_ci_knowledge.py" ;;
@@ -623,6 +651,8 @@ hint_for() {  # $1=tool
     solve-check) echo "cw.sh solve-check --report PATH [--repo DIR] [--emit-card DIR] [--json OUT] [--pr-net] | --selftest   # SOLVE entry-gate checker and draft-card minter (five checks C1 completeness / C2 command word-faces / C3 roster face names / C4 physical evidence / C5 fuzzy duplicate; --emit-card drafts the promote-inbox skeleton; network leg gated --pr-net + ROCQWASH_MCP_ALLOW_NET default deny) -> tools/solve_check.py" ;;
     change-card-gen) echo "cw.sh change-card-gen [--repo DIR] [--anchor-sha SHA] [--out-dir DIR] [--json OUT] | --selftest   # CHANGE card generator and VERSIONS.json refresher (anchor-to-HEAD range plus roster/census deltas, one bilingual card with BREAKING markers; measured fields only, unmeasurable input exit 9; three frozen selftest vectors; zero network) -> tools/change_card_gen.py" ;;
     repo-sync-apply) echo "cw.sh repo-sync-apply --mode check|apply|verify [--repo DIR] [--target-sha SHA] [--json OUT] | --selftest   # repository alignment executor (check the net-gated offset+delta measurement, apply the elicitation-gated fast-forward pull with credential gate and rollback, verify the post-restart selftest+count_guard re-check; network faces gated ROCWASH_MCP_ALLOW_NET default deny) -> tools/repo_sync_apply.py" ;;
+    rsi-state)   echo "cw.sh rsi-state [--repo DIR] [--state] [--json OUT] | --selftest   # read-only RSI domain state face (rsi-state/1: eight-anchor md5 verdict over the RSI-SetCI single tree, ledger rows + last ts, registry E-id roster, prescription count, PRM RSI-domain rows; red is data; zero network) -> tools/rsi_state.py" ;;
+    rsi-exec)    echo "cw.sh rsi-exec --mode dry-run [--repo DIR] [--prescription push-canon|repair-canon] [--files LIST] [--branch B] [--seat NAME] [--json OUT] | --selftest   # RSI prescription execution face (rsi-exec/1 dry-run: eight-anchor md5 gate first, P1-P3 local pre-flight legs, P4-P8 would_execute with the fire-time command list, never fires; constitution anchor drift = E-ANCHOR-CONSTITUTION refusal, EVOLUTION drift = lawful-growth row; zero network by default) -> tools/rsi_exec.py" ;;
     *) return 1 ;;
   esac
 }
@@ -723,6 +753,10 @@ case "${1:-}" in
   prm-route) shift; run_tool prm-route "tools/prm_route.py" "$@" ;;
   prm-score) shift; run_tool prm-score "tools/prm_score.py" "$@" ;;
   verify-prm-install) shift; run_tool verify-prm-install "tools/verify_prm_install.py" "$@" ;;
+  prm-gt-backfill) shift; run_tool prm-gt-backfill "tools/prm_gt_backfill.py" "$@" ;;
+  prm-vocab-bridge) shift; run_tool prm-vocab-bridge "tools/prm_vocab_bridge.py" "$@" ;;
+  prm-mirror-census) shift; run_tool prm-mirror-census "tools/prm_mirror_census.py" "$@" ;;
+  statement-coq-gate) shift; run_tool statement-coq-gate "tools/statement_coq_gate.py" "$@" ;;
   ci-knowledge-validate) shift; run_tool ci-knowledge-validate "tools/ci_knowledge_validate.py" "$@" ;;
   count-faces-gen) shift; run_tool count-faces-gen "tools/count_faces_gen.py" "$@" ;;
   prm-ci-knowledge) shift; run_tool prm-ci-knowledge "tools/prm_ci_knowledge.py" "$@" ;;
@@ -762,6 +796,8 @@ case "${1:-}" in
   solve-check) shift; run_tool solve-check "tools/solve_check.py" "$@" ;;
   change-card-gen) shift; run_tool change-card-gen "tools/change_card_gen.py" "$@" ;;
   repo-sync-apply) shift; run_tool repo-sync-apply "tools/repo_sync_apply.py" "$@" ;;
+  rsi-state)   shift; run_tool rsi-state "tools/rsi_state.py" "$@" ;;
+  rsi-exec)    shift; run_tool rsi-exec "tools/rsi_exec.py" "$@" ;;
   help|-h|--help)
     if [ "$#" -ge 2 ]; then
       if hint_for "$2"; then

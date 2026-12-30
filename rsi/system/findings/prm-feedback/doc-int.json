@@ -1,0 +1,46 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "doc-int",
+  "leg": "noise refresh: 8-furnace window close + sibling noise-face adoption + stratified floor recompute (read-only, zero CPU)",
+  "round": "r1 (first doc-int noise pass this wave)",
+  "batch": "SETCI-RSI-INTEG-001",
+  "base": "51c0fce",
+  "verdict": "OK — floors refreshed, append-only respected, freshness double-read fresh",
+  "counts": {
+    "furnace_window_runs": 8,
+    "furnace_completed": 6,
+    "furnace_in_flight": 2,
+    "new_floor_all_furnace_rm_pct": 95.7,
+    "new_floor_all_furnace_n": 9,
+    "new_floor_success_only_rm_pct": 21.1,
+    "new_floor_success_only_n": 4,
+    "new_floor_gate7_rm_pct": 49.6,
+    "new_floor_gate7_cv_pct": 16.7,
+    "new_floor_gate7_n": 8,
+    "old_floor_pct_intact": 74.1,
+    "sibling_noise_faces_byte_identical": 4,
+    "sibling_noise_local_increment": 0,
+    "noise_samples_appended": 12,
+    "freshness_age_days_docobs": 2.0,
+    "freshness_age_days_refreshed": 0.12
+  },
+  "noise_floor_verdict": "refreshed current readings: all-furnace wall r/m 95.7% (n=9, new member 50286088272 failure 403.2min infra-red after gate7 9801s GREEN + coqchk 7557s success); success-only 21.1% (n=4, no new member this window, #85 in flight); gate7 step r/m 49.6% / CV 16.7% (n=8, new member 9801s longest on record); old 74.1% kept byte-intact per append-only (dated block integ_wave_20261219 governs); freshness 2.0d / 0.12d both < 7d, stale-after 2026-12-23T20:55Z / 2026-12-25T18:13:16Z",
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_append"],
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "no candidate judging chain in this seat (noise refresh, not judging)", "substitute": "eight-field feedback file per contract prm_dependency.feedback"},
+    {"face": "prm_score", "reason": "no blind-judge rows produced by this seat", "substitute": "none needed"},
+    {"face": "prm_route", "reason": "no judge outcome triple to route", "substitute": "none needed"},
+    {"face": "prm_ledger", "reason": "no admission round for this seat", "substitute": "none needed"},
+    {"face": "tree_audit", "reason": "read-window + parse seat, zero .v tree audit task", "substitute": "none needed"}
+  ],
+  "cli_face_registrations": [
+    {"face": "gh api", "reason": "gh CLI absent on this machine (PATH + common install paths, no GH_TOKEN)", "substitute": "curl anonymous GET api.github.com runs/jobs (read-only), same shape as doc-obs precedent inside noise.json"}
+  ],
+  "observations": [
+    "wave-order '5 runs 3 green' corrected honestly: the 3 greens are self-heal/triage maintenance quick passes (0.3-2.3min), not furnace burns; excluded from floors by the >=100min full-burn criterion",
+    "workflow path drift registered observation-side: live .github/workflows/set-ci-main.yml vs contract.json:23 pin set-ci-core.yml (no write authority on contract/registry)",
+    "sibling homes snapshot-read-only at 2026-12-18T20:59:26Z; all four noise.json byte-identical to home (fork-time copy, zero local increment); doctor freshness reading 1.24d adopted from _m2s317-inv119-prep-20261218/findings/prm-feedback/rsi-doctor.json:14"
+  ],
+  "updated": "2026-12-19"
+}

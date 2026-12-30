@@ -5,10 +5,10 @@
 
 [![CI](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/ci.yml) [![macOS advisory](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml/badge.svg?branch=main)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/actions/workflows/mac-verify.yml) [![certification](https://img.shields.io/badge/certification-machine--checked-brightgreen)](docs/ci-whitepaper-recursive-era-v1-20261116.md) [![Rocq](https://img.shields.io/badge/Rocq-9.3.0-blue)](https://rocq-prover.org) [![tag](https://img.shields.io/badge/tag-rw--v0.1.1--20261117-blue)](https://github.com/hy7pc8gfmf-dotcom/rocqwash/tree/rw-v0.1.1-20261117)
 
-**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: every diagnostic is a type-theoretic structural property, every fix is idempotent and replayable, every verification is independently reproducible.
+**rocqwash** is a mechanical diagnosis, washing, verification, and certification toolchain for Coq/Rocq constructive mathematics projects. Where proof-unblocking is concerned, it replaces probabilistic guessing with mechanically verifiable checks: every diagnostic is a mechanical application of type-theoretic structural criteria (verdict scope bounded by the honest-boundaries register in README_EN.md), every fix is idempotent and replayable, every verification is independently reproducible.
 
-> **Core Principle**: 凡可用类型论结构性判据机检的，一律不交给概率模型猜。
-> (What can be mechanically verified via type-theoretic structural criteria shall never be delegated to probabilistic models.)
+> **Core Principle**: 仓库内凡可由类型论结构性机械判据机检的，一律不交给概率模型猜；判据判定范围以 [README_EN.md](README_EN.md) 的 honest-boundaries 节为界。
+> (Within this repository, what can be mechanically verified via the in-repo type-theoretic structural criteria shall never be delegated to probabilistic models; the verdict scope of those criteria is bounded by the honest-boundaries register in [README_EN.md](README_EN.md).)
 
 > **服务层总览**: [docs/service-layer-overview-v1.0-20261111.md](docs/service-layer-overview-v1.0-20261111.md)（三链一图全景＋器面索引）· [docs/rocqwash-service-campaign-total-v1.0-20261111.md](docs/rocqwash-service-campaign-total-v1.0-20261111.md)（v35-v41 七波累账总报告）· [docs/ops-live-run-log-20261111.md](docs/ops-live-run-log-20261111.md)（conclude / close三闸实录）· [docs/roadmap-v43-plus-20261111.md](docs/roadmap-v43-plus-20261111.md)（v43+ 候选池·决策料非排程令：①②④⑦ 已执行--④ 见下方 v47 增补、①②⑦ 见下方 v48 增补；③⑤⑥⑧ 待指派）· [docs/ops-sentinel-长驻手册-v1.0-20261112.md](docs/ops-sentinel-长驻手册-v1.0-20261112.md)（哨长驻运维手册 v1.0·部署/使用/轮转恢复）· [docs/勘形-multi-repo-Main仓适配-20261112.md](docs/勘形-multi-repo-Main仓适配-20261112.md)（路线图⑦ Main repository CI 形制勘察·适配分级即用 4／小改 3／中改 2）
 
@@ -95,12 +95,12 @@ rocqwash/
 ├── seam/                 # seam_probe.py W13 四机制指纹探针 - W13 four-mechanism fingerprint probe
 ├── certify/              # freeze_manifest.py 两层冻结 + push_gate.py 推窗四判据/UNION v2 + frozen8.py 八件冻结名单 - two-tier freeze + push-window gate + UNION v2 + frozen-eight registry
 ├── watch/                # watch.py CI 监控/钉 IP 推送/ls-remote 确证 - CI monitoring / pin-IP push / ls-remote confirm
-├── tests/  workflows/    # 自测套件（93 例）/ CI 工作流占位 - test suite (93 cases) / CI placeholder
+├── tests/  workflows/    # 自测套件（例数以 tests/README.md 为正）/ CI 工作流占位 - test suite (case count: tests/README.md is the live authority) / CI placeholder
 └── README.md  LICENSE  .gitignore
 ```
 
 > 状态快照 2026-11-01（巡检打磨席 rqsup4）：`scan/`、`names/`、`tools/cpu_guard.sh`、
-> `cli/`、`examples/`、`docs/`、`tests/`（34 例自测套件）已实现并实测；`wash/`
+> `cli/`、`examples/`、`docs/`、`tests/`（34 例自测套件，快照时点值；现势例数以 tests/README.md 为正）已实现并实测；`wash/`
 > （`wash_engine.py` 基于 ledger 的洗引擎＋`_abl1_wash.py` 战役件＋`world_hook.py` 世界基校验钩子）、
 > `verify/`（`verify_vo.py` four-point pass criterion＋战役工装＋`verify_gate6.py` gate6 薄包装）、
 > `seam/`（`seam_probe.py` W13 四机制指纹probe (tool citation) / check (generic sense)）、`certify/`（`freeze_manifest.py`
@@ -115,7 +115,7 @@ rocqwash/
 > `verify/` 统一入口已conclude / close（显式子动词分派 `cli/rocqwash verify gate4|verify_vo|verify_gate6|retrofit`·
 > rqadapt 落三子动词 2026-10-31·rqsup4 四巡补 verify_gate6 20261101）；`certify/`
 > 同款显式分派 `cli/rocqwash certify freeze|push_gate|frozen8`（rqsup4 五巡补
-> frozen8 20261101）--冻结件零改动；R4 提取侧三源为待办。
+> frozen8 20261101）--冻结件零改动；R4 提取侧三源已于 20261224 落岸（RW-UPG6 V-1：`verified/extraction-products/` 产物在库·两五形站点 false_positive 裁决并修正·覆盖边界随产物记录）。
 > v30 增补（20261103·探测战役工具化轮）：`wash/probe_engine.py` 批量闭包相容
 > probe (tool citation) / check (generic sense)引擎＋`tools/chain_graph.py` 多账合并链根图＋`tools/ledger_sync.py`
 > probe×状态ledger同步器（E1 去重/E3 幽灵/列校验 fail-loud）--承 W13/W25/ledger
@@ -306,11 +306,11 @@ rocqwash/
 2026-11-19 起工具链闭合自身环路：审计自己的树、修复自己的红例、验证自己的验证器。
 
 - **递归代工具族**（`tools/`）：`tree_audit.py`（只读树健康普查·`.v`/`.lean` 源树）、`axiom_guard.py`（全仓公理守卫·逐定理一枚 `Print Assumptions` 判决）、`auto_round.py`（轮次准入/提交/账本/回滚）、`scheduler_lite.py`（TODO-SEAT 阈值触发器）、`repair_scope.py`（修复面共享排除名册）、`repair_weekly.py`（修复结果周分布）、`selfevolve_round.py`（单发确定性机械轮：survey→apply→验证→提交→push→CI 判读）。
-- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙--83 器非 `_` 前缀 `tools/*.py`（86 件减 3 件 `_` 助手）--逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
+- **元验证层**：`tests/test_tool_selftests.py` 枚举 selftest 宇宙--103 器非 `_` 前缀 `tools/*.py`（106 件减 3 件 `_` 助手）--逐器运行声明的 `--selftest`，failing、缺失或未豁免即响亮失败；套件挂载为 `t_tool_selftests` 例。
 - **方法论正典**：[docs/recursive-evolution-whitepaper-v1.0-20261121.md](docs/recursive-evolution-whitepaper-v1.0-20261121.md)--七律、七支柱、§7 2026-11-19/21 链实录。
 - **CI 红例分类表**：[docs/ci-triage-table.json](docs/ci-triage-table.json) v1.5--19 类（R1–R19），上方递归代 CI 白皮书徽章背后的分类表。
 - **逐器契约面**：[docs/CAPABILITY-INDEX.md](docs/CAPABILITY-INDEX.md)--一器一条目，每条七字段（路径、一行用途、调用形、可复制示例、imports、网络面、SKIP 面）。
-- **MCP stdio 服务器**：`tools/mcp_server.py`--stdio 上换行分隔 JSON-RPC 2.0、三方法、79 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 79` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)；客户端布线走查见 [docs/mcp-clients.md](docs/mcp-clients.md)。
+- **MCP stdio 服务器**：`tools/mcp_server.py`--stdio 上换行分隔 JSON-RPC 2.0、三方法、84 能力名册（冻结 `SELFTEST_ROSTER_COUNT`；`tests/t_mcp_face.py` `EXPECTED_TOOLS = 84` 机检）；协议面与安全面见 [docs/mcp.md](docs/mcp.md)；客户端布线走查见 [docs/mcp-clients.md](docs/mcp-clients.md)。
 
 ## Quick Start
 
@@ -390,7 +390,7 @@ cli/rocqwash certify push_gate union-check --manifest union.json
 python3 watch/watch.py ci --runs-json runs.json
 
 # Pin-IP push wrapper: pins git push to a fixed pre-resolved remote address - --pin-ip rewrites the remote URL host to that IP, --url-host keeps the original name as the Host header - so the push does not depend on DNS resolution at push time (dry-run by default; masked output; --yes actually pushes)
-python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com
+python3 watch/watch.py push --repo . --remote origin --pin-ip 140.82.113.3 --url-host github.com  # 示例值；使用时以 GitHub 当前 IP 为准
 
 # Post-push ls-remote double-read confirmation
 python3 watch/watch.py confirm --repo . --remote origin --branch main --sha <sha>
@@ -506,7 +506,7 @@ git clone --depth 1 --branch rw-v0.1.1-20261117 https://github.com/hy7pc8gfmf-do
 1. **cp source into sandbox** (write-isolation)
 2. **Three-state triage** (true-wash / bridge-retain=exception-registry / UNCERTAIN=probe-first)
 3. **Canonical face-mapping wash** (Qlt→QltT / Qle→QleT' / ==→QeqT / bare=→Id+id_cong / nat≤→NatLe)
-4. **Compile verification** (RC=0 / magic `436f7121000160bc`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none)
+4. **Compile verification** (RC=0 / magic `436f7121000160bc`＝`.vo` 文件头魔数 / vo newer than v / PA Closed＝Print Assumptions 审计无公理 / coqchk Axioms:none；PA Closed 与 coqchk Axioms:none 的当前证据范围仅限本仓 `verified/` 叶族，不自动泛化到任意 `--v`/`--vo` 输入)
 5. **R4 three-source conjunction** (bare full-extraction magic=0 + probe dual-face magic=0 + five-pattern grep=0)
 6. **gate7 English化 adaptation** (CJK→0 + five-field header 30-line cap)
 7. **N=N name-table assertion** (mac_stmt_names.py ordinal full-equality) + freeze md5
@@ -547,7 +547,7 @@ verifies and certifies.
 | N=N name-table | LLM may miscount | `mac_stmt_names.py` ordinal full-equality assertion = mechanical |
 | UNION world integrity | LLM may skip dependency copies | Per-piece md5 manifest = mechanical leak-proof |
 
-**Core barrier**: These capabilities are not "better prompts" - they are structural properties of Coq/Rocq type theory. QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion. No prompt engineering can override type theory.
+**Core barrier**: These capabilities are not "better prompts" - they are mechanical checks run inside this repository, with verdict scope bounded by the honest-boundaries register in [README_EN.md](README_EN.md). QeqT-goal Qeq-rewrite impossibility is a corollary of Set/Prop type-theoretic mutual exclusion, stated for the canonical wash forms of this repository. No prompt engineering can override those in-repo mechanical criteria.
 
 ## License
 
@@ -555,4 +555,4 @@ verifies and certifies.
 - **Audit documents:** `docs/audits/**` and release assets of tags `f1p-audit-*` are CC-BY-4.0, free to reuse with attribution.
 - Zenodo record (audit package): DOI 10.5281/zenodo.24238998
 - Zenodo (tool release v0.1.0): DOI 10.5281/zenodo.24225678
-- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L500]
+- ERRATUM 20261130: magic anchor migrated 9.1(436f712100015ff4) -> 9.3.0(436f7121000160bc), 0x160BC=90300 matches the pinned toolchain; evidence: probe16 red run 46299484165 local self-hosted 20261129; old anchor retained in history. [migrated in this file: L509]

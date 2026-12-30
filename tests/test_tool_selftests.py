@@ -4,19 +4,29 @@
 Purpose.  The meta-verification layer for the tools/ selftest face: enumerate
   every tool under tools/*.py (leading-`_` helpers excluded) and require each
   to hold a declared --selftest face (the quoted flag literal in source)
-  exiting rc=0, or a registered in-file exemption marker
-  "# selftest-exempt: <basis>" (basis non-empty); a red, missing, or
-  undeclared selftest fails the meta test and lists the names, so any
-  self-proof absence stays visible in every suite run on both CI faces.
+  exiting rc=0, a registered in-file exemption marker
+  "# selftest-exempt: <basis>" (basis non-empty), or - the GOV-WAVE-20261225
+  B-4 dedup increment - a valid "# selftest-covered-by: <case>" marker whose
+  rostered suite case really drives the face (validated against the
+  run_tests.sh CASES roster and the case's runner legs); a red, missing,
+  undeclared, or invalidly-covered selftest fails the meta test and lists
+  the names, so any self-proof absence stays visible in every suite run on
+  both CI faces and the coverage marker can never quietly waive a face into
+  zero coverage.
 Interface.  python3 tests/test_tool_selftests.py [--repo DIR] [--timeout N]
-  [--selftest] | [--prove]; suite entries via run_tests.sh t_tool_selftests
-  and t_tool_probes.  --repo defaults to the repo root (tests/' parent);
-  --timeout is the per-attempt cap seconds (default 120); one cap overrun
-  grants one retry; an exempted tool never runs; --selftest runs the vector
+  [--workers N] [--selftest] | [--prove]; suite entries via run_tests.sh
+  t_tool_selftests and t_tool_probes.  --repo defaults to the repo root
+  (tests/' parent); --timeout is the per-attempt cap seconds (default 1800);
+  one cap overrun grants one retry; an exempted or validly-covered tool
+  never runs here; --workers is the concurrent declared-face count (default
+  1, the 20261226 W1-B2 inner-layer governance; --workers N raises the pool
+  for a standalone diagnostic run); --selftest runs the vector
   face; --prove runs the planted-fault probe proof face over PROBE_ROSTER.
 Dependencies.  Python 3 standard library only; one subprocess per declared
-  face with python -B (an overrunning run is started once more); zero
-  network; zero writes (temp fixtures only; vector stubs under tempfile).
+  face with python -B (an overrunning run is started once more; declared
+  faces run concurrently in a bounded thread pool, the report staying in
+  the sorted universe order); zero network; zero writes (temp fixtures
+  only; vector stubs under tempfile).
 Evidence.  One line per tool: PASS, SKIP (rc=111, the suite's standing
   environment-absent code, with the tool's own reason), EXEMPT with the
   registered basis, or FAIL with class and detail; plus a bounded excerpt,
@@ -39,10 +49,33 @@ import subprocess
 import sys
 import tempfile
 
+from concurrent import futures
+
 # The registered exemption marker: one line, "# selftest-exempt: <basis>",
 # basis non-empty (leading indentation tolerated, the shape after "#" is
 # literal).
 EXEMPT_RE = re.compile(r"^\s*# selftest-exempt: (\S.*)$")
+
+# The registered coverage marker (the GOV-WAVE-20261225 B-4 dedup
+# increment): one line, "# selftest-covered-by: <case>", naming the one
+# rostered suite case that drives this tool's --selftest face.  A tool
+# carrying it is NOT re-run by this enumerator - the rostered case is the
+# runner - but the registration is validated against tests/run_tests.sh
+# (the case must sit on the CASES roster and a non-comment runner leg
+# must actually drive the tool's --selftest, directly or through the
+# tests/ face it invokes); an invalid marker answers a loud FAIL, so the
+# marker can never quietly waive a selftest into zero coverage.
+COVERED_BY_RE = re.compile(r"^\s*# selftest-covered-by: (\S.*)$")
+
+# The suite entry the coverage validation reads (CASES roster + the t_*
+# runner functions), and the invocation-literal face it accepts as
+# "drives the tool" (line-initial on a non-comment runner line, or the
+# tests/*.py file the runner invokes carrying the tool stem plus a
+# quoted --selftest literal).
+SUITE_RUN_SH = os.path.join("tests", "run_tests.sh")
+SUITE_CASES_RX = re.compile(r'(?ms)^CASES="(.*?)"')
+RUNNER_BODY_RX = re.compile(r"(?ms)^(%s)\(\) \{(.*?)^\}" % r"[A-Za-z0-9_]+")
+TESTS_FILE_RX = re.compile(r'"\$REPO/tests/([A-Za-z0-9_]+)\.py"')
 
 # A quoted "--selftest" literal in the source (an argparse flag name or a
 # pre-argparse argv membership form) declares the face.  The declaration is
@@ -86,9 +119,42 @@ PROBE_ABSENT_RC = 2
 # overrun under machine load does not decide the outcome.
 MAX_TIMEOUT_ATTEMPTS = 2
 
-DEFAULT_TIMEOUT = 120
+# 20261220 remediation-wave bump (PRM-REM-20261220, audit gap family
+# "evolve.py 超时边际"): the audited唯一败因 of this suite item was the 120 s
+# per-tool cap - tools/evolve.py --selftest runs rc 0 in ~94 s direct and
+# overruns under suite machine load (one measured CI face), which reds a
+# green tool.  The cap is an environment margin, never a quality gate, so
+# it rolls to the audit-verified 300 s; the retry-on-overrun contract and
+# every rc semantics stay untouched.
+#
+# 20261225 second bump (CI-DUR-02, run 51777382779): the suite's parallel
+# roster era genuinely loads the box (this case runs beside five other
+# cases), and the same evolve.py leg needed >180 s again - its inner
+# borrowed cap starved first (fixed on the evolve face by giving the cli
+# leg its own 600 s cap), and the remaining binding constraint is this
+# outer window.  Same audit rule as 20261220: environment margin, never a
+# quality gate; the retry-on-overrun contract is unchanged, and only a
+# pathologically hung tool ever burns the window (normal selftests pass in
+# seconds).
+#
+# 20261226 third bump (TG-WAVE-20261226 W1-B2, the work order Wave-1
+# acceptance's inner-layer timeout governance): the roster grew to 114
+# cases and the suite runs at ROCWASH_SUITE_JOBS=6, so this case now
+# shares the box with five sibling cases that themselves spawn native
+# toolchain children; the cap is still an environment margin, so it
+# triples (600 -> 1800) and the declared-face pool below defaults to one
+# (the suite's own worker pool stays the only parallelism).  The
+# retry-on-overrun contract and every rc semantics stay untouched.
+DEFAULT_TIMEOUT = 1800
 EXCERPT_LINES = 3
 EXCERPT_WIDTH = 160
+
+# Declared faces run sequentially by default: the 20261226 W1-B2 inner-layer
+# governance pins the default pool at one face, because the suite itself
+# already fans cases out (ROCWASH_SUITE_JOBS) and a nested pool doubles the
+# contention the per-attempt cap then has to absorb.  --workers N still
+# raises the pool explicitly for a standalone diagnostic run.
+DEFAULT_WORKERS = 1
 
 # The vector face (--selftest): its own small cap and stub sleep, so a real
 # cap overrun is exercised without inflating the runtime; the stub sleep
@@ -124,6 +190,75 @@ def exempt_basis(text):
     return None
 
 
+def covered_by_case(text):
+    """The registered covered-by case name (first marker line wins), or
+    None.  A marker registers only when the case name after the colon is
+    non-empty."""
+    for line in text.splitlines():
+        m = COVERED_BY_RE.match(line)
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def _runner_lines(body):
+    """The non-comment lines of one runner function body (comment
+    citations never count as an invocation, the same discipline as the
+    doc_lint wiring check's line-initial anchor)."""
+    return [ln for ln in body.splitlines() if ln.lstrip() and
+            not ln.lstrip().startswith("#")]
+
+
+def validate_covered_by(repo, tool_rel, case):
+    """Anti-abuse validation for one covered-by registration.
+
+    Returns None when the registration holds - the named case sits on the
+    tests/run_tests.sh CASES roster and a non-comment leg of its runner
+    actually drives the tool's --selftest (the runner line carries both
+    the tool stem and the flag, or the runner invokes a tests/<file>.py
+    whose source carries the tool stem plus a quoted --selftest literal) -
+    else the loud human reason the marker cannot be honored.  A missing
+    suite entry file, roster block, or runner function is a loud failure,
+    never a silent accept.
+    """
+    run_sh = os.path.join(repo, SUITE_RUN_SH)
+    if not os.path.isfile(run_sh):
+        return ("covered-by marker names case '%s' but %s is missing"
+                % (case, SUITE_RUN_SH))
+    with io.open(run_sh, "r", encoding="utf-8") as fh:
+        rt_text = fh.read()
+    m = SUITE_CASES_RX.search(rt_text)
+    if m is None:
+        return ("covered-by marker names case '%s' but %s carries no"
+                " CASES roster block" % (case, SUITE_RUN_SH))
+    roster = m.group(1).replace("\\\n", " ").split()
+    if case not in roster:
+        return ("covered-by marker names case '%s' but the case is not on"
+                " the CASES roster" % case)
+    body = None
+    for fm in RUNNER_BODY_RX.finditer(rt_text):
+        if fm.group(1) == case:
+            body = fm.group(2)
+            break
+    if body is None:
+        return ("covered-by marker names case '%s' but no %s() runner"
+                " function exists in %s" % (case, case, SUITE_RUN_SH))
+    stem = os.path.basename(tool_rel)
+    for ln in _runner_lines(body):
+        if stem in ln and "--selftest" in ln:
+            return None
+    for tname in sorted(set(TESTS_FILE_RX.findall(body))):
+        tpath = os.path.join(repo, "tests", tname + ".py")
+        if not os.path.isfile(tpath):
+            continue
+        with io.open(tpath, "r", encoding="utf-8") as fh:
+            ttext = fh.read()
+        if stem in ttext and QUOTED_SELFTEST_RE.search(ttext):
+            return None
+    return ("covered-by marker names case '%s' but no non-comment leg of"
+            " that runner drives %s --selftest" % (case, tool_rel))
+
+
 def run_selftest(path, timeout, full=False):
     """One declared --selftest face, with one retry on a cap overrun.
 
@@ -156,6 +291,29 @@ def run_selftest(path, timeout, full=False):
         lines = [ln[:EXCERPT_WIDTH] for ln in out.splitlines()[:EXCERPT_LINES]]
         return pr.returncode, " | ".join(lines)
     return None, ""
+
+
+def _run_faces(jobs, timeout, workers):
+    """The declared faces of one face-run, executed concurrently.
+
+    jobs is the (rel, path) list in report order; each job's run_selftest
+    call (per-attempt cap, one granted retry) runs in a bounded thread
+    pool - subprocess.run releases the GIL, so threads carry the waits
+    without a process fan-out.  Returns {rel: (rc, out)} decided per job;
+    workers=1 (or a single-job list) keeps the sequential form.  A child
+    that cannot spawn raises from the waiting loop, the same loud
+    propagation as the sequential enumerator.
+    """
+    if not jobs:
+        return {}
+    results = {}
+    with futures.ThreadPoolExecutor(
+            max_workers=min(workers, len(jobs))) as pool:
+        futs = {pool.submit(run_selftest, path, timeout, True): rel
+                for rel, path in jobs}
+        for fut in futures.as_completed(futs):
+            results[futs[fut]] = fut.result()
+    return results
 
 
 def _stub_body(marker, sleep_always):
@@ -216,7 +374,7 @@ def _marker_count(marker):
 def selftest_vectors():
     """The meta layer's own vector face: retry semantics over slow stubs.
 
-    Three vector groups, each in its own tempfile directory (offline, zero
+    Five vector groups, each in its own tempfile directory (offline, zero
     repository writes):
 
     1. retry-once: a stub over the cap on its first start only comes back
@@ -228,6 +386,10 @@ def selftest_vectors():
     3. output contract: the enumeration over a synthetic repository exits
        1 and prints the standing timeout FAIL line for the double-overrun
        stub, and prints the standing PASS line for a fast stub.
+    4. probe proof face: the roster contract over synthetic carriers.
+    5. covered-by registration: a valid marker hands the face to its
+       rostered runner without a re-run, and every invalid marker form
+       (off-roster case, idle runner, faceless tool) answers the loud FAIL.
 
     Prints one [SELFTEST] line per check plus a [SELFTEST-SUMMARY] line;
     returns 0 all green, 1 any check red.
@@ -314,6 +476,65 @@ def selftest_vectors():
                        "[SKIPPED-TOOLCHAIN] tools/probe_skip.py" in
                        buf.getvalue()))
 
+    # 5. covered-by registration face (the GOV-WAVE-20261225 B-4 dedup
+    #    increment): a valid marker hands the face to its rostered runner
+    #    (the tool is not re-run - the marker-counting stub records zero
+    #    starts); a marker naming a case off the CASES roster, a marker
+    #    naming a rostered case whose runner never drives the face, and a
+    #    marker on a faceless tool each answer the loud FAIL, and the
+    #    enumeration exits 1.
+    with tempfile.TemporaryDirectory(prefix="t_tool_selftests_covered_") as tmp:
+        tools = os.path.join(tmp, "tools")
+        os.makedirs(tools)
+        tests = os.path.join(tmp, "tests")
+        os.mkdir(tests)
+        marker = os.path.join(tmp, "attempts.txt")
+        _write_stub(tools, "cover_ok.py",
+                    _stub_body(marker, sleep_always=False)
+                    + "# selftest-covered-by: t_cover\n")
+        _write_stub(tools, "cover_roster_gone.py",
+                    FAST_STUB_BODY
+                    + "# selftest-covered-by: t_absent\n")
+        _write_stub(tools, "cover_idle.py",
+                    FAST_STUB_BODY
+                    + "# selftest-covered-by: t_idle\n")
+        _write_stub(tools, "cover_faceless.py",
+                    "import sys\n"
+                    'print("no declared face here")\n'
+                    + "# selftest-covered-by: t_cover\n")
+        _write_stub(tests, "run_tests.sh",
+                    'CASES="t_cover t_idle"\n'
+                    "\n"
+                    "t_cover() {\n"
+                    '  "$PY" -B "$REPO/tools/cover_ok.py" --selftest\n'
+                    "}\n"
+                    "\n"
+                    "t_idle() {\n"
+                    '  echo "idle runner, drives nothing"\n'
+                    "}\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main(["--repo", tmp, "--timeout", str(VECTOR_CAP)])
+        out = buf.getvalue()
+        checks.append(("valid marker skips the re-run and counts covered",
+                       "[COVERED] tools/cover_ok.py covered-by t_cover" in out
+                       and "covered=1" in out))
+        checks.append(("covered tool's face never ran here",
+                       _marker_count(marker) == 0))
+        checks.append(("marker naming an off-roster case fails loud",
+                       ("[FAIL] tools/cover_roster_gone.py covered-by marker"
+                        " names case 't_absent' but the case is not on the"
+                        " CASES roster") in out))
+        checks.append(("marker naming an idle runner fails loud",
+                       "[FAIL] tools/cover_idle.py" in out
+                       and "no non-comment leg" in out))
+        checks.append(("marker on a faceless tool fails loud",
+                       "[FAIL] tools/cover_faceless.py carries a"
+                       " selftest-covered-by marker but declares no"
+                       " --selftest face" in out))
+        checks.append(("covered-by enumeration exits 1 on the bad markers",
+                       code == 1))
+
     bad = [name for name, ok in checks if not ok]
     for name, ok in checks:
         print("[SELFTEST] %s: %s" % (name, "PASS" if ok else "FAIL"))
@@ -322,7 +543,7 @@ def selftest_vectors():
     return 1 if bad else 0
 
 
-def prove_face(tools_dir, timeout, roster=None):
+def prove_face(tools_dir, timeout, roster=None, workers=DEFAULT_WORKERS):
     """The planted-fault probe proof face (--prove): every rostered
     carrier's --selftest must be green AND carry its declared probe
     literals in the output - a planted known-bad input the guard actually
@@ -332,19 +553,31 @@ def prove_face(tools_dir, timeout, roster=None):
     never counted green, never a FAIL); 1 a carrier selftest ran red;
     2 CANNOT-FAIL - a green carrier with an absent probe literal, or a
     roster entry whose file is missing/unreadable.  Deterministic:
-    roster iterated sorted; zero network; the carriers' own write faces
-    are their selftests' temp fixtures."""
+    roster iterated sorted, the report in that one order while the
+    carriers' faces run concurrently (workers, as the enumeration face);
+    zero network; the carriers' own write faces are their selftests'
+    temp fixtures."""
     rost = dict(PROBE_ROSTER if roster is None else roster)
     proven, absent, red, skipped_toolchain, cannot = [], [], [], [], []
+    statics = {}
+    jobs = []
     for name in sorted(rost):
-        literals = rost[name]
         path = os.path.join(tools_dir, name)
         rel = "tools/" + name
         if not os.path.isfile(path):
-            cannot.append(rel)
-            print("[CANNOT-FAIL] %s: rostered carrier file missing" % rel)
+            statics[rel] = (
+                "[CANNOT-FAIL] %s: rostered carrier file missing" % rel)
             continue
-        rc, out = run_selftest(path, timeout, full=True)
+        jobs.append((rel, path))
+    results = _run_faces(jobs, timeout, workers)
+    for name in sorted(rost):
+        literals = rost[name]
+        rel = "tools/" + name
+        if rel in statics:
+            cannot.append(rel)
+            print(statics[rel])
+            continue
+        rc, out = results[rel]
         if rc == SKIP_RC:
             skipped_toolchain.append(rel)
             print("[SKIPPED-TOOLCHAIN] %s rc=111 (honest toolchain skip;%s"
@@ -391,6 +624,10 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
                     help="per-attempt subprocess cap in seconds (default %d)"
                          % DEFAULT_TIMEOUT)
+    ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
+                    help="concurrent declared-face faces (default %d; the"
+                         " suite's own ROCWASH_SUITE_JOBS pool stays the"
+                         " only parallelism)" % DEFAULT_WORKERS)
     ap.add_argument("--selftest", action="store_true",
                     help="run this meta layer's own vector face (retry"
                          " semantics over tempfile slow stubs) instead of"
@@ -406,6 +643,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.timeout <= 0:
         ap.error("--timeout must be a positive number of seconds")
+    if args.workers <= 0:
+        ap.error("--workers must be a positive number of faces")
     if args.selftest:
         return selftest_vectors()
     repo = args.repo or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -414,39 +653,82 @@ def main(argv=None):
         print("META-ENUMERATOR-ERROR: no tools/ directory under %s" % repo)
         return 2
     if args.prove:
-        return prove_face(tools_dir, args.timeout)
+        return prove_face(tools_dir, args.timeout, workers=args.workers)
     names = tool_universe(tools_dir)
     if not names:
         print("META-ENUMERATOR-ERROR: no tools/*.py found under %s" % tools_dir)
         return 2
     fails = []
-    passed = skipped = exempted = failed = 0
-    print("[META] universe=%d tools, per-tool cap %ds (failures are re-listed"
-          " at the end; the per-tool log below is alphabetical)" % (len(names), args.timeout))
+    passed = skipped = exempted = failed = covered = 0
+    print("[META] universe=%d tools, per-tool cap %ds, workers=%d (failures"
+          " are re-listed at the end; the per-tool log below is alphabetical)"
+          % (len(names), args.timeout, args.workers))
+    # Plan in universe order: a tool without a declared face settles from
+    # the file text alone (its verdict line queued verbatim), a tool with
+    # a face queues for the pool - unless a valid covered-by registration
+    # hands the face to its rostered runner case.  All lines print in one
+    # report pass, so the log shape stays the sequential enumerator's
+    # byte for byte.
+    statics = {}
+    jobs = []
     for name in names:
         rel = "tools/" + name
         path = os.path.join(tools_dir, name)
         try:
             text = read_text(path)
         except (OSError, UnicodeDecodeError) as e:
-            failed += 1
-            fails.append(rel)
-            print("[FAIL] %s unreadable: %s" % (rel, e))
+            statics[rel] = ("[FAIL] %s unreadable: %s" % (rel, e), True)
             continue
-        if not QUOTED_SELFTEST_RE.search(text):
-            # No declared face: the contract requires a registered exemption.
-            # Judged statically from the file text; the tool is not invoked.
-            basis = exempt_basis(text)
+        has_face = bool(QUOTED_SELFTEST_RE.search(text))
+        case = covered_by_case(text)
+        basis = exempt_basis(text)
+        if case is not None and basis is not None:
+            statics[rel] = (
+                "[FAIL] %s carries both a selftest-exempt and a"
+                " selftest-covered-by registration; one form per tool"
+                % rel, True)
+            continue
+        if case is not None:
+            if not has_face:
+                statics[rel] = (
+                    "[FAIL] %s carries a selftest-covered-by marker but"
+                    " declares no --selftest face to cover" % rel, True)
+                continue
+            reason = validate_covered_by(repo, rel, case)
+            if reason is not None:
+                statics[rel] = ("[FAIL] %s %s" % (rel, reason), True)
+                continue
+            statics[rel] = (
+                "[COVERED] %s covered-by %s (the rostered case drives this"
+                " face; not re-run here)" % (rel, case), False)
+            continue
+        if not has_face:
+            # No declared face: the contract requires a registered
+            # exemption.  Judged statically from the file text; the tool
+            # is not invoked.
             if basis is not None:
-                exempted += 1
-                print("[EXEMPT] %s basis=%s" % (rel, basis))
+                statics[rel] = ("[EXEMPT] %s basis=%s" % (rel, basis), False)
             else:
+                statics[rel] = (
+                    "[FAIL] %s missing: no --selftest face declared in"
+                    " source and no registered exemption marker" % rel, True)
+            continue
+        jobs.append((rel, path))
+    results = _run_faces(jobs, args.timeout, args.workers)
+    for name in names:
+        rel = "tools/" + name
+        if rel in statics:
+            line, red = statics[rel]
+            print(line)
+            if red:
                 failed += 1
                 fails.append(rel)
-                print("[FAIL] %s missing: no --selftest face declared in"
-                      " source and no registered exemption marker" % rel)
+            elif line.startswith("[COVERED]"):
+                covered += 1
+            else:
+                exempted += 1
             continue
-        rc, excerpt = run_selftest(path, args.timeout, full=True)
+        rc, excerpt = results[rel]
         if rc == 0:
             passed += 1
             print("[PASS] %s" % rel)
@@ -470,9 +752,10 @@ def main(argv=None):
             # (keeper, same class as run_tests.sh FAIL-detail block).
             for ln in run_out.splitlines()[:200]:
                 print("  %s" % ln)
-    print("[SUMMARY] pass=%d skip=%d exempt=%d fail=%d total=%d"
+    print("[SUMMARY] pass=%d skip=%d exempt=%d covered=%d fail=%d total=%d"
           " universe=tools/*.py (leading-'_' names excluded) timeout=%ss"
-          % (passed, skipped, exempted, failed, len(names), args.timeout))
+          % (passed, skipped, exempted, covered, failed, len(names),
+             args.timeout))
     if fails:
         print("[FAILURES] %d: %s" % (len(fails), ", ".join(fails)))
         return 1

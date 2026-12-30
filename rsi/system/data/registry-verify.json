@@ -1,0 +1,206 @@
+{
+  "schema": "setci-rsi-registry-verify/1",
+  "seat": "reg1-登记册签名实测",
+  "batch": "SETCI-RSI-MINT-20261216",
+  "generated": "2026-12-16",
+  "source_registry": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json",
+  "first_action": {
+    "command": "python -I -c \"import json;r=json.load(open(r'D:/ComplexAnalysis/attn/_setci-rsi-20261216/errors/registry.json',encoding='utf-8'));print([c['id'] for c in r['classes']])\"",
+    "output": "['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7']"
+  },
+  "scan_basis": {
+    "set_head_measured": "4297fe2d3c232662a57a8710599322549bea4012",
+    "set_head_short": "4297fe2",
+    "set_head_subject": "fix(gate5): resolve the control file through the active 9.3 library root",
+    "frozen_files_worktree_state": "clean (git status --porcelain on both files: empty)",
+    "yml_md5_measured": "0de98f10e67486b1820c4527adba8ff8",
+    "yml_md5_matches_contract_pin": true,
+    "gate5_md5_measured": "de29352bd9755299d4c8f8beeeae90e0",
+    "gate5_md5_matches_contract_pin": true,
+    "note": "本席扫描的字节＝冻结字节：主 yml 与 gate5 脚本 md5 双双与 contract.json frozen_surface pin 逐字一致，HEAD 与 WAVE-ORDER §1 首闸锚值 4297fe2 一致。md5 系本席实测（引用正本前先实测指纹）。"
+  },
+  "classes": [
+    {
+      "id": "E1",
+      "name": "dead-path-legacy-91",
+      "signature_type": "path-probe",
+      "status_on_record": "fixed 20261216 commit 4297fe2",
+      "executed": "ls -la 经 scan_yml.py os.path.exists/getsize/md5 实测 E1 doctor_signature.paths[0]（即 E6 布局 A 同件）",
+      "observed": {
+        "path": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq/user-contrib/Stdlib/Reals/ClassicalDedekindReals.vo",
+        "exists": true,
+        "bytes": 105484,
+        "md5": "81b77eaa580ee511dba14e9e5256f121"
+      },
+      "fire": false,
+      "expectation": "fixed 态 ⇒ 期望 not-fire",
+      "expectation_verdict": "consistent",
+      "note": "机械闸已由波 init 步先行跑（wf-setci-rsi.dwf.ts:65-76）；本席为同一控件补留独立盘面实测。HEAD 4297fe2 提交主题即 gate5 对照件解析修复，与 status 文本互证。"
+    },
+    {
+      "id": "E2",
+      "name": "yml-env-injection-missing",
+      "signature_type": "yml-scan",
+      "status_on_record": "fixed 20261216 commit 4297fe2 (yml +4 lines)",
+      "executed": "scan_yml.py 对 set-ci-core.yml 全 31 步扫描（25 步含 run），scope 规则＝非注释 run 体命中 coqc.exe|/bin/coqc|COQC=|coqchk.exe|/bin/coqchk|COQCHK=|gate5_vodep_quarantine.py|ci_build_live|ci_coqchk_live",
+      "observed": {
+        "in_scope_steps": [
+          {"line": 272, "name": "Build Live tree (order topology, cold, thermal-guarded)", "coqlib": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq", "rocqlib_export": true},
+          {"line": 339, "name": "gate7 extraction execution (post-build, red-on-growth) [win]", "coqlib": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq", "rocqlib_export": true},
+          {"line": 386, "name": "gate5 vo-binary quarantine [win]", "coqlib": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq", "rocqlib_export": true},
+          {"line": 417, "name": "coqchk full-tree certification [win]", "coqlib": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq", "rocqlib_export": true},
+          {"line": 608, "name": "Build Live tree (fingerprint SKIP, thermal-guarded, macOS)", "coqlib": "${MAC_ROCQ93_ROOT}/lib/coq", "rocqlib_export": true},
+          {"line": 651, "name": "gate7 extraction execution [mac]", "coqlib": "${MAC_ROCQ93_ROOT}/lib/coq", "rocqlib_export": true},
+          {"line": 679, "name": "gate5 vo-binary quarantine [mac]", "coqlib": "${MAC_ROCQ93_ROOT}/lib/coq", "rocqlib_export": true},
+          {"line": 744, "name": "coqchk full-tree certification [mac]", "coqlib": "${MAC_ROCQ93_ROOT}/lib/coq", "rocqlib_export": true}
+        ],
+        "rocqlib_export_field_note": "rocqlib_export＝该步 export ROCQLIB 在场布尔",
+        "missing_env_steps": [],
+        "win93_root_live": {"coqc_exe_exists": true, "lib_coq_exists": true},
+        "mac_root_job_env_line": 549,
+        "mac_root_value": "/Users/apple/Desktop/mac93_install_work/opam93/rocq93",
+        "mac_root_live_check": "mac 路径本 Windows 席不可实探（跨机）——由 job env 钉值＋yml:546 banner 注记（9.3.0 验收 20261103）承载，如实登记"
+      },
+      "fire": false,
+      "expectation": "fixed 态 ⇒ 期望 not-fire（全部在_scope gate 步 declare COQLIB+ROCQLIB 指 9.3 根）",
+      "expectation_verdict": "consistent",
+      "note": "8/8 在_scope 步（Win 4＋mac 4）COQLIB/ROCQLIB 双 export 齐全且指 9.3 根；gate2（仅解析日志）与 gate1/4/6、seed、harvest、attest（纯 python 零编译）按签名范围不入_scope。coqchk_attest.py 词面含 coqchk 但不调 coqchk 二进制，scope 规则显式排除（report-only 面防误报）。"
+    },
+    {
+      "id": "E3",
+      "name": "inline-python-missing-import",
+      "signature_type": "ast-parse",
+      "status_on_record": "open-class",
+      "executed": "extract_inline.py（对两模板 world.run(\"python\",[\"-I\",\"-c\",EXPR]) 调用点逐字符tokenizer·以文件自身 const 值求值重构 python 源）→ ast_verify.py（ast.parse＋py_compile doraise＋绑定名/加载名差集＝未定义名分析）",
+      "observed": {
+        "blocks_total": 4,
+        "blocks": [
+          {"file": "wf-setci-rsi.dwf.ts", "block": 0, "bytes": 894, "ast_parse": "OK", "py_compile": "OK", "loads_total": 17, "unbound_names": []},
+          {"file": "wf-setci-rsi.dwf.ts", "block": 1, "bytes": 212, "ast_parse": "OK", "py_compile": "OK", "loads_total": 7, "unbound_names": []},
+          {"file": "wf-setci-rsi.dwf.ts", "block": 2, "bytes": 95, "ast_parse": "OK", "py_compile": "OK", "loads_total": 1, "unbound_names": []},
+          {"file": "wf-setci-rsi-mint-20261216.dwf.ts", "block": 3, "bytes": 507, "ast_parse": "OK", "py_compile": "OK", "loads_total": 9, "unbound_names": []}
+        ],
+        "imports_present": "block0 import json,hashlib,os；block1 import os,time；block2 import subprocess,sys；block3 import os,hashlib——os 在使用它的三块全部显式导入"
+      },
+      "fire": false,
+      "expectation": "open-class ⇒ 预检须执行并留痕，现势无该类发作",
+      "expectation_verdict": "consistent-check-recorded",
+      "note": "原病案（PRB1 首轮 os 未导入）属更早工作流；现两模板 4 块零未定义名。open-class 不由本席闭合（registry append-only，修正走带日期块）。"
+    },
+    {
+      "id": "E4",
+      "name": "inline-def-syntax",
+      "signature_type": "ast-parse",
+      "status_on_record": "open-class",
+      "executed": "同 E3 抽取＋ast_verify.py；inline def 面＝block0 的 def md5(p)（wf-setci-rsi.dwf.ts:69）；type-strip 解析面按 mint 工单 L87 归 tmpl1 正典",
+      "observed": {
+        "inline_defs": {"wf-setci-rsi.dwf.ts:block0": ["md5"]},
+        "def_blocks_compile": "OK（ast.parse＋py_compile 双过）",
+        "type_strip_parse_of_dwf_ts": "本席未跑：node 不在本机（bash: node: command not found；C:/Program Files/nodejs 与 (x86) 均无 node.exe；where node 无果）——正典面归 tmpl1 席（mint wf:87），如实登记并提示 tmpl1 可能撞同墙"
+      },
+      "fire": false,
+      "expectation": "open-class ⇒ 预检须执行并留痕；python 侧（内联 def 编译）已测",
+      "expectation_verdict": "consistent-check-recorded",
+      "note": "python 侧全绿；type-strip 面缺失不构成 E4 发作（该面属模板五查 L1，tmpl1 承载），按不适用/待归属登记。"
+    },
+    {
+      "id": "E5",
+      "name": "timeout-cap-too-low",
+      "signature_type": "timeout-audit",
+      "status_on_record": "open-class (b3 pending)",
+      "executed": "scan_yml.py 扫 yml timeout-minutes/--timeout/-MaxWaitSec 全部出现位＋order.txt 注册干计数（与 yml:237-239 同口径解析）",
+      "observed": {
+        "timeout_minutes_faces": [{"line": 35, "value": 720, "job": "coq-build"}],
+        "timeout_seconds_flags": [
+          {"line": 355, "seconds": 1800, "step": "gate7 [win]"},
+          {"line": 668, "seconds": 1800, "step": "gate7 [mac]"}
+        ],
+        "maxwaitsec_command_faces": [
+          {"line": 306, "seconds": 14400, "step": "Build [win] guard"},
+          {"line": 440, "seconds": 14400, "step": "coqchk [win] guard"},
+          {"line": 643, "seconds": 600, "step": "Build [mac] guard bash>=4 分支"},
+          {"line": 647, "seconds": 600, "step": "Build [mac] guard bash3.2 分支"},
+          {"line": 772, "seconds": 7200, "step": "coqchk [mac] guard"}
+        ],
+        "maxwaitsec_comment_face_only": [{"line": 640, "seconds": 600, "note": "注释面非命令面"}],
+        "order_txt_registered_stems": 1400,
+        "graded_floor": ">50 件档 ⇒ 600s",
+        "raise_classification_face": {"lines": [33, 34], "text": "20261104: Set had no wall (Main has 960) - run #176 ground 5h in a gate7 pipe deadlock with zero ceiling. 720min >= cold build + gate7 worst case."}
+      },
+      "fire": false,
+      "expectation": "open-class (b3 pending) ⇒ yml 面不应有未分级帽或无分类提帽；b3 提帽属本地 runner 面（未落 yml）",
+      "expectation_verdict": "consistent",
+      "note": "全部命令面 ≥600s 梯度地板（1400 干 >50 件档）；唯一提帽（720min）在位注释载实证（run #176）＝分类面在场。b3/certs_face19 待提帽件不在本 yml，与 status (b3 pending) 相符。"
+    },
+    {
+      "id": "E6",
+      "name": "dual-layout-control-vo",
+      "signature_type": "path-probe",
+      "status_on_record": "open-class",
+      "executed": "scan_yml.py 双布局并测（os.path.exists/getsize/md5）＋lib 下 Reals 目录全列举＋gate5_vodep_quarantine.py CONTROL_BASES/解析序解析",
+      "observed": {
+        "layout_A_user_contrib_Stdlib_Reals": {"path": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/coq/user-contrib/Stdlib/Reals/ClassicalDedekindReals.vo", "exists": true, "bytes": 105484, "md5": "81b77eaa580ee511dba14e9e5256f121"},
+        "layout_B_rocq_d_Reals": {"path": "D:/ComplexAnalysis/attn/ocaml_work_20261101/opam-root/default/lib/rocq-stdlib/rocq.d/Reals/ClassicalDedekindReals.vo", "exists": true, "bytes": 105484, "md5": "81b77eaa580ee511dba14e9e5256f121"},
+        "specimen_bytes_identical_across_layouts": true,
+        "reals_dirs_under_lib": "恰两处（lib/coq/user-contrib/Stdlib/Reals 与 lib/rocq-stdlib/rocq.d/Reals），无第三布局",
+        "resolver_order_recorded": {
+          "CONTROL_BASES": "gate5_vodep_quarantine.py:81-86 有序：[9.3 active root(SW2 绝对路径律), C:/Rocq-Platform~9.1~2026.01/lib/coq(钉代优先), os.environ COQLIB, os.environ ROCQLIB]",
+          "rel_candidates": "gate5:196-199 依次试 user-contrib/Stdlib/Reals/<CONTROL_NAME> → Stdlib/Reals/<CONTROL_NAME>",
+          "walk_fallback": "gate5:203 os.walk 全兜底在位",
+          "CONTROL_NAME": "ClassicalDedekindReals.vo"
+        }
+      },
+      "fire": false,
+      "expectation": "open-class ⇒ 预检须双布局并测＋解析序在案",
+      "expectation_verdict": "consistent-check-recorded",
+      "note": "双布局现势双活且字节同一；解析序在 gate5 配置在案。诚实观察项（不构成发作）：布局 B 位于全部 CONTROL_BASES 根之外——仅 os.walk 兜底且仅当某 base 含它时可达；今日 SELF-HIT 由布局 A 经 CONTROL_BASES[0] 确定性承载。"
+    },
+    {
+      "id": "E7",
+      "name": "blind-push-non-fast-forward",
+      "signature_type": "push-law",
+      "status_on_record": "open-class",
+      "executed": "读 contract.json frozen_surface.push_law 文本＋读两舞步载荷全文＋scan_yml.py 对两模板 grep 舞步|对齐先行|align-first|推后双验|git push|git fetch 面",
+      "observed": {
+        "contract_push_law_verbatim": "protection dance six steps (GET snap -> PUT relax -> push -> PUT restore -> GET reverify -> trace) + GPG signed commits + align-first three-point; payloads attn/_prot_v3c_relaxed_20261210.json / _prot_v3c_restore_20261210.json",
+        "payload_relaxed": {"exists": true, "bytes": 487, "enforce_admins": false, "allow_force_pushes": true},
+        "payload_restore": {"exists": true, "bytes": 487, "enforce_admins": true, "allow_force_pushes": false},
+        "payload_pair_semantics": "relaxed=松保护体·restore=复原体——与舞步六步 relax→push→restore 文本对应",
+        "template_law_face": "wf-setci-rsi.dwf.ts:153 apply 席令：涉仓面改动才走舞步直推（GPG·对齐先行三时点·推后双验）",
+        "literal_git_push_commands_in_templates": 0
+      },
+      "fire": false,
+      "expectation": "open-class ⇒ push 律文本在案＋载荷在场＋无绕律 push 码路",
+      "expectation_verdict": "consistent-check-recorded",
+      "note": "律文本三处在案（contract/模板席令/载荷体）；两模板字面 git push 命令＝0——现势不存在不 fetch 先行的盲推码路（push 只经 apply 席令下舞步律执行）。"
+    }
+  ],
+  "verdict_line": "登记册 E1-E7 签名实测：7/7 not-fire·与 status 预期全一致（E1/E2 fixed 态获盘面证实；E3-E7 open 态预检留痕无发作）；扫描字节＝冻结字节（双 md5 对 pin 全符·HEAD=4297fe2）。",
+  "mcp_consumption_register": {
+    "consumed_live": [
+      "mcp__rocqwash__skills_get ×2（rocqwash-mcp-calling 与 rocqwash-net-ops 全文——第零步①）",
+      "mcp__rocqwash__capability_index mode=summary（89 器行读数）",
+      "mcp__rocqwash__exp_list 无滤全量（26 行索引：症状串 RSI／冻结面 pin／温控探测／模板校验 零命中——查无如实登记）",
+      "mcp__rocqwash__exp_get ×1（ENG-verify-fingerprint-before-citing-canonical：相邻方法卡非症状命中——本席 md5 全实测对 pin 正合其法）",
+      "mcp__rocqwash__exp_append ×1（batch=SETCI-RSI-MINT-20261216·actor=reg1-登记册签名实测·落账见回执）"
+    ],
+    "non_applicable_register": [
+      {"face": "net_probe", "reason": "波前闸已由 net0 席先行实弹（data/net-probe.json：github.com 三面 2/2 轮全 200·all-up；findings/prm-feedback/net0.json）；reg1 任务零网络（全本地盘读）"},
+      {"face": "tree_audit", "reason": "审计对象＝.v/.lean 树；reg1 scope＝yml/ts/py/vo 探针面；Set scripts/gates 树审计归 pin1 席（mint wf:54 ③）"},
+      {"face": "prm_pack / prm_score / prm_route", "reason": "reg1 产出＝doctor 签名机械预检数据（无候选主张·无受判 rows）；PRM 五点链归 packcaster/fcast/oj 席（mint wf:119-138）"},
+      {"face": "prm_ledger", "reason": "append 面归 oj 准入环；reg1 只写反馈环件 findings/prm-feedback/reg1.json（net0 先例 not_a_ledger_append 同形）"},
+      {"face": "温控 v3 cpu_guard_v3 包裹", "reason": "reg1 零编译（ast/py_compile 为纯解析·毫秒级·无 coqc/coqchk 调用）——温控律对象不适用"}
+    ]
+  },
+  "cli_face_register": [
+    {"cli": "python -I", "use": "首动作＋extract_inline.py＋ast_verify.py＋scan_yml.py（两轮，其一为扫描器修正重跑）——脚本存 C:/Users/Live/AppData/Local/Temp/reg1-verify-20261216/（临时工作区，非波目录产出）"},
+    {"cli": "git", "use": "git -C ConstructiveWorld-Set rev-parse HEAD＋log -1＋status --porcelain（两冻结件）——输出已录 scan_basis"},
+    {"cli": "node", "use": "尝试定位失败：PATH 无·标准安装位无·where 无果——E4 type-strip 面未跑（归 tmpl1）"},
+    {"cli": "gh / curl", "use": "未用（零网络任务）"}
+  ],
+  "lessons": [
+    "扫描器正则缺陷新证：首轮 scan_yml.py 的 export 提取正则 COQ[A-Z]+ 不匹配 ROCQLIB（R 前缀不在词首），产出假 missing_env 清单——按 fail-loud 修工具重测，不修数；修正后 8/8 双 export 齐（本教训与 E3 类同构：校验器自身即病源面）。",
+    "node 全机缺席：mint 工单 tmpl1 首动作（node type-strip 解析）在本壳必撞 command not found——已如实登记并提示 tmpl1；如 tmpl1 同墙，模板五查 L1 需替代形（如 tsc/tsx 在位检查或文字面降级申报）。",
+    "E6 布局 B 在 CONTROL_BASES 根之外、仅 os.walk 兜底可达——今日不发作（布局 A 确定性承载 SELF-HIT），如未来 9.x 布局迁徙（lib/coq 别名消失）此面即转红，候选登记观察项。"
+  ]
+}

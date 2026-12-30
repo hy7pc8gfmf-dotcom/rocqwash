@@ -1,0 +1,99 @@
+(* GENERATED FILE - do not edit by hand: heavy_gates_v3_gen_pa_check *)
+(* generator_sha256: 9012a7a80882ca5fcbac9172899713b696ae7301c245f960e3df1e4db6d92e75 *)
+(* expected_theorem_lemma_count: 86 *)
+(* example_count_not_pa_printed: 12 *)
+(* Every Theorem/Lemma of the heavy_gates_v3 model family is
+   PA-printed below in declaration order; the compile stdout
+   must carry exactly 86 "Closed under the global context"
+   lines and zero "Axioms:" sections. *)
+
+Require Export grade_token_bridge.
+Require Export joint_heavy_gate.
+Require Export split_release_gate.
+
+Print Assumptions grade_GT_implies_positive_t_evidence.
+Print Assumptions grade_masked_quartet.
+Print Assumptions kpi_iff_audit_T.
+Print Assumptions audit_U_never_delivered.
+Print Assumptions annotation_U_never_delivered.
+Print Assumptions delivery_ok_implies_equal_not_U.
+Print Assumptions empty_def_table_never_g5_hard_red.
+Print Assumptions g5_v2_T_hard_red_requires_zero_consumption.
+Print Assumptions g5_v2_T_red_iff_policy.
+Print Assumptions mask_shape_nil.
+Print Assumptions mask_shape_normal.
+Print Assumptions mask_shape_comment.
+Print Assumptions mask_shape_string.
+Print Assumptions mask_aux_length_bound.
+Print Assumptions mask_codes_preserves_length.
+Print Assumptions string_of_codes_aux_length.
+Print Assumptions codes_to_string_length.
+Print Assumptions str_codes_aux_length.
+Print Assumptions str_codes_length.
+Print Assumptions mask_preserves_length.
+Print Assumptions grade_raw_codes_quartet.
+Print Assumptions grade_raw_quartet.
+Print Assumptions queued_or_estimated_never_time_flags.
+Print Assumptions time_gate_embedded_in_heavy_confirm.
+Print Assumptions wall_ge2_never_leafify.
+Print Assumptions no_cutpoint_never_leafify_or_letshare.
+Print Assumptions let_spec_vm_forbids_letshare.
+Print Assumptions provenance_changes_joint_decision.
+Print Assumptions a_rule_exec_requires_program_preserved.
+Print Assumptions print_prune_without_consumer_clearance_never_exec.
+Print Assumptions print_prune_with_decl_change_never_exec.
+Print Assumptions retry_token_sound.
+Print Assumptions two_consecutive_failures_never_pace_retry.
+Print Assumptions round3_same_tactic_no_new_ev_never_retry.
+Print Assumptions retry_token_never_without_three_ok.
+Print Assumptions green_leaf_without_owner_auth_never_repaired.
+Print Assumptions stale_leaf_never_dispatched_to_agent.
+Print Assumptions silent_but_cpu_progressing_never_declared_dead.
+Print Assumptions step0_true_iff_all_seven.
+Print Assumptions self_declared_read_without_disk_hash_match_refused.
+Print Assumptions persona_change_preserves_cache_key.
+Print Assumptions append_only_preserves_prefix.
+Print Assumptions budget_gate_green_implies_within_fuel.
+Print Assumptions finite_bite_never_universal_proof.
+Print Assumptions non_effective_external_threshold_never_uniform_bound.
+Print Assumptions kernel_claim_requires_exact_stmt.
+Print Assumptions all_true_in.
+Print Assumptions all_true_false_in.
+Print Assumptions valid_layer_assignment_sound.
+Print Assumptions valid_layer_assignment_complete_nodes.
+Print Assumptions mset_count_pos_in.
+Print Assumptions count_lt_breaks_msets_equal.
+Print Assumptions msets_equal_refl.
+Print Assumptions context_count_deficit_breaks_conservation.
+Print Assumptions decl_count_deficit_breaks_conservation.
+Print Assumptions slim_v2_pin_sha_missing_refuses.
+Print Assumptions slim_v2_pin_sha_mismatch_refuses.
+Print Assumptions slim_v2_unhashed_bridge_refuses.
+Print Assumptions slim_v2_green_pin_sha_expected.
+Print Assumptions slim_v2_green_stmt_heads_preserved.
+Print Assumptions active_status_never_registry_migrated.
+Print Assumptions frozen_orig_in_order_breaks_inflow.
+Print Assumptions inflow_requested_but_not_ready_is_red_exit1.
+Print Assumptions audit_pass_only_is_never_set_inflow_authorization.
+Print Assumptions set_inflow_authorized_requires_value_gate.
+Print Assumptions set_inflow_authorized_requires_registry_migration.
+Print Assumptions qed_alone_keeps_full_statement_cost.
+Print Assumptions qed_saves_body_only_not_statement.
+Print Assumptions a_rule_removes_single_proof_const_all_cost.
+Print Assumptions program_consts_kept_by_a_rule.
+Print Assumptions proof_consts_excluded_by_a_rule.
+Print Assumptions mem_nat_true_iff.
+Print Assumptions module_coverage_sound.
+Print Assumptions uncovered_model_module_refuses_r4.
+Print Assumptions stale_capture_never_bridge_green.
+Print Assumptions missing_capture_arg_never_bridge_green.
+Print Assumptions zero_vector_bridge_never_green.
+Print Assumptions allows_leafify_class_implies_leafify_disp.
+Print Assumptions disposition_tag_inj.
+Print Assumptions disposition_eqb_true_iff.
+Print Assumptions ticket_model_md5_wrong_never_allows.
+Print Assumptions ticket_explicit_obs_sha_inconsistent_never_allows.
+Print Assumptions ticket_self_mint_disagreeing_route_never_allows.
+Print Assumptions ticket_allows_leafify_sound.
+Print Assumptions leafify_ticket_end_to_end_example.
+Print Assumptions inflow_green_requires_disk_receipts_and_leaf_deps.

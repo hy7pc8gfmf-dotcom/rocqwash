@@ -1,0 +1,57 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "survey-分家普查",
+  "leg": "cross-home branch census (read-only): ledger reflow list + new candidates + new-class preregistrations + snapshot timestamps",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-001",
+  "base": "live ledger unchanged (2 rows furnace-49815017981/furnace-50003738686); branch homes snapshot 2026-12-19T04:24-04:32+08:00",
+  "verdict": "census-complete-with-inflight-drift",
+  "counts": {
+    "homes_scanned": 4,
+    "ledger_rows_total_branch": 18,
+    "rows_duplicate_of_live_excluded": 8,
+    "rows_to_integrate": 10,
+    "rows_schema_9field_ok": 10,
+    "rows_appended_inflight_during_census": 1,
+    "new_candidates": 2,
+    "new_class_preregistrations": 2,
+    "new_class_registry_writes_expected": 0,
+    "new_distills": 0,
+    "new_noise_samples": 0,
+    "homes_md5_identical_shared_faces": 8,
+    "live_ledger_rows": 2,
+    "live_home_writes_by_this_seat": 3,
+    "live_home_protected_face_writes": 0
+  },
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_get", "exp_append"],
+  "exp_ledger_id": "EXP-20261218-0103",
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "read-only census seat, no candidate claim to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "reflow/judge seats carry their own packs; this receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same as above"},
+    {"face": "prm_ledger", "reason": "no calibration round to append (census seat is not an admission face)", "substitute": "same as above"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed by this census (objects are ledger/candidates/findings/bank metadata; zero-CPU law)", "substitute": "per-home tree_audit receipts already on disk (e.g. _m2s317-inv119-prep-20261218/findings/treeaudit-stage119-doctor.json, _m2s317-monsterclean-20261219/data/tree_audit-inventory-mc-stage.json)"}
+  ],
+  "cli_face_registrations": [
+    "python -I ledger.jsonl parsing (dup-equality check, 9-field schema check, in-flight row extraction) = CLI-face registered (parsing, not a rocqwash tool CLI live call)",
+    "find/stat/grep/md5sum = directory census, mtime snapshot, word-face search, fingerprint cross-table (CLI-face registered); gh api: zero calls"
+  ],
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: zero hits over the full 26-row index (honest no-hit registration); consumed card ENG-report-slice-truncation-kills-pending-items (exp_get, decision fields written to disk in full)",
+  "observations": [
+    "in-flight drift: skirtprep ledger appended skirtfix-init-20261218 (round SKIRTFIX-20261218) at 04:28:38+08:00 while the census was running - snapshot first-read 5 rows, recheck 6 rows; reflow seat must re-read ledgers at integration time",
+    "inv119 home carries an INV120 wave face (WAVE-ORDER-INV120.md 16:54, prereg-fcast-inv120.json 17:11, pack-inv120.json, wf-inv120-land-20261218.dwf.ts 17:52) with NO corresponding ledger rows in that home - registered as-is",
+    "branch homes all carry the pre-amendment contract.json (ef2fb1ea); reflow prov semantics follow the amended live contract (97091ac5, prov field + baseline 1463)",
+    "E10-c/E11-c are findings-only pre-registrations (inv119 findings/rsi-doctor.md); registry.json md5 d73f9a5633274fc121a4a8b0f22ac75f identical in all five homes = registry untouched, registration after born-compile S14 per growth law",
+    "branch noise.json files are byte-identical copies of the live one (690ac5e5) - no new noise samples; noise refresh stays doctor-exclusive"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/data/integ-inventory-001.json",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/survey-integ.md"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/survey-分家普查.json",
+    "count": 5
+  },
+  "updated": "2026-12-19"
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "setci-rsi-obs-map/1",
+  "wave": "SETCI-RSI-OBS-001",
+  "seat": "map-obs",
+  "minted_at_utc": "2026-12-16T20:57:25Z",
+  "minted_at_local": "2026-12-17T04:57:25+08:00",
+  "purpose": "波令①（wf-setci-rsi-obs-001.dwf.ts:73-77）：映射建档——炉#77（run 49815017981·head 4297fe2）↔ 迭代行；cand-002↔#77 终态签名；cand-003↔合格炉签名（pending·expires 2026-12-24）；cand-001↔deferred 留痕",
+  "zero_cpu_declaration": "零编译·零提取·零认证（波令最高律）。本席本机动作＝读文件/解析文本/一次匿名只读 GET；gh 不在 PATH 实测（command -v gh→GH-NOT-IN-PATH）→gh api 只读探由 curl 匿名 GET 承载＝【CLI-face 登记】（doc-obs 同波判例 findings/doc-obs.md:67）。",
+  "furnace77": {
+    "run_id": 49815017981,
+    "run_number": 77,
+    "head_sha7": "4297fe2",
+    "head_sha_verified_by_probe": true,
+    "repo_api": "hy7pc8gfmf-dotcom/ConstructiveWorld-Set",
+    "workflow_name": "Set CI (main)",
+    "event": "push",
+    "head_branch": "main",
+    "iteration_row": {
+      "ledger_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/ledger.jsonl",
+      "schema": "setci-rsi-ledger-row/1",
+      "row_line_no": 1,
+      "row_bytes": 195,
+      "run_id": "furnace-49815017981",
+      "cand_id": "cand-002",
+      "round": "SETCI-RSI-OBS-001",
+      "wall_ms": null,
+      "compiled": null,
+      "keep": null,
+      "judge_pack_md5": null,
+      "verdict": "pending",
+      "ts": "2026-12-16T20:57:25Z",
+      "frozen_field_set": "{run_id, cand_id, round, wall_ms, compiled, keep, judge_pack_md5, verdict, ts}＝contract.json:59（GAP-5 冻结·新字段需日期化契约修订）——本行零增字段",
+      "backfill_note": "wall_ms/compiled=null 按波令原文「待终态回填」；回填属 watch-obs-77 终态四读数（run conclusion／gate5 步日志 SELF-HIT／gate7 我方 5 件 0/0／COQCHK 结论行）",
+      "append_verified": "pre 0 bytes/0 lines → post 195 bytes/1 line；python -I 逐行解析 1 行·keys_ok=True"
+    }
+  },
+  "probe_77": {
+    "asked": "gh api repos/hy7pc8gfmf-dotcom/ConstructiveWorld-Set/actions/runs/49815017981（status/conclusion/attempt）",
+    "carried_by": "curl 匿名 GET（零写·零认证·单发非轮询；User-Agent: map-obs-readonly-probe）",
+    "probed_at_utc": "2026-12-16T20:56:40Z",
+    "http_code": 200,
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": null,
+    "attempt_note": "runs API 响应未回 attempt 值（d.get('attempt')=None）——如实登记不补值",
+    "head_sha7": "4297fe2",
+    "head_sha_match": true,
+    "run_started_at": "2026-12-16T14:04:55Z",
+    "updated_at": "2026-12-16T19:35:31Z",
+    "run_duration_ms_in_response": null,
+    "cross_ref_timing": "墙钟 330.6min／run_duration_ms=19,836,000 出自 doc-obs timing 面采样（noise.json observation_wave #77 样本·data_source=observation:runs-api+timing+jobs-api）；本席响应体未含该字段——两读数面如实分记"
+  },
+  "candidates": [
+    {
+      "cand_id": "cand-002",
+      "full_id": "cand-002-gate5-selfhit-77",
+      "card": "candidates/cand-002-gate5-selfhit-77.json",
+      "link": "furnace77 终态签名（波令：cand-002↔#77 终态签名）",
+      "signature": {
+        "segment": "S3-scan-face",
+        "target": "furnace 49815017981 (Set CI #77, head 4297fe2)",
+        "observable": "gate5 step reports CONTROL-SELF-HIT-PASS (no CONTROL-ABSENT) and run conclusion success; gate7 keeps our 5 modules 0/0",
+        "check_signature": "gh api read-only: run conclusion + gate5 job log line + gate7 roster reading",
+        "expires": "2026-12-24"
+      },
+      "answer_state": {
+        "conclusion_half": "success 已由本席现势探直证（probe_77.conclusion=success·HTTP 200 匿名只读）",
+        "gate5_gate7_half": "gate5 SELF-HIT-PASS／gate7 我方 5 件 0/0 逐行读数本席未直证——logs API 匿名 403「Must have admin rights」（doc-obs 5 次登记判例 findings/doc-obs.md:58）；jobs API 全步 success 仅为旁证",
+        "keep_discard_owner": "对答案判 keep/discard 属波主/判定席（依附 PRM·零自设评判）——本映射只挂签名与读数面，不判"
+      }
+    },
+    {
+      "cand_id": "cand-003",
+      "full_id": "cand-003-cache-skip-78",
+      "card": "candidates/cand-003-cache-skip-78.json",
+      "link": "合格炉签名（pending·expires 2026-12-24）",
+      "signature": {
+        "segment": "S1-cache-face",
+        "target": "first Set CI main furnace after the next cache-writeback push",
+        "observable": "skip count grows vs 1397 baseline AND sampled _X.vobuild.md5 sidecars match on-disk .vo digests (triple-check sample, read-only)",
+        "check_signature": "gh api artifact + run log read-only parse",
+        "expires": "2026-12-24"
+      },
+      "qualified_furnace": null,
+      "status": "pending",
+      "pending_reason": "合格炉未现：#77 head 4297fe2 系 gate5 CONTROL_BASES 修复提交（cand-002 卡 one_change 载），非 cache-writeback push 之后的首炉签名载体；签名触发件＝下一次 cache-writeback push 后首炉，截至本表建档（2026-12-16T20:57Z）未现",
+      "expiry_law": "scored-or-expired：expires 2026-12-24 前无合格炉即如实 expired（cand-003 卡 note 载）"
+    },
+    {
+      "cand_id": "cand-001",
+      "full_id": "cand-001-s1-parallel-3",
+      "card": "candidates/cand-001-s1-parallel-3.json",
+      "link": "deferred 留痕",
+      "status": "deferred-needs-execution",
+      "deferred_reason": "需真本地编译方可验证（S1 build-shot 并发 2→3·shadow-local runner copy）——观测模式零 CPU 律（用户令 2026-12-17·影子执行仍烧第二份 CPU 撤回判例 WAVE-ORDER-OBS-001.md:8）不可提供；卡原文 note：低热窗复访或搭兄弟会话 runner 参数决策便车，此前不可评分",
+      "trace": "留痕＝本表本条＋candidates/cand-001-s1-parallel-3.json 原样；零执行零评分"
+    }
+  ],
+  "cross_refs": {
+    "noise_floor": {
+      "file": "noise.json（observation_wave·doc-obs-历史噪声 唯一合法写手 contract.json:58）",
+      "noise_floor_pct": 74.1,
+      "furnace77_sample": "noise.json observation_wave.samples[7]（#77 带 furnace_run_id·success·330.6min·19,836,000ms）",
+      "furnace76_red_floor": "#76 run 49742630566·failure·gate5 CONTROL-ABSENT exit2·落盘日志 attn/_furnace49742630566/（噪声地板红炉对照面）"
+    },
+    "wave_order": "findings/WAVE-ORDER-OBS-001.md",
+    "ask_source": "wf-setci-rsi-obs-001.dwf.ts:73-77",
+    "contract": "contract.json:59（ledger schema 冻结）·contract.json:74-79（PRM 依附·八字段反馈）"
+  },
+  "mcp_consumption": {
+    "faces_consumed": [
+      "mcp__rocqwash__skills_get ×2（rocqwash-mcp-calling·rocqwash-net-ops 两全文回读）",
+      "mcp__rocqwash__capability_index（mode=summary·活名册 90+ 器行）",
+      "mcp__rocqwash__exp_list（全索引 26 卡·本席症状串匹配命中 2）",
+      "mcp__rocqwash__exp_get ×2（ENG-ci-green-watch-sentinel-three-states·ENG-canonical-first-release-claim）",
+      "mcp__rocqwash__exp_append（batch=SETCI-RSI-OBS-001·actor=map-obs·见 findings/prm-feedback/map-obs.json exp_row）"
+    ],
+    "not_applicable": [
+      "prm_pack／prm_score／prm_route／prm_ledger：本席＝映射建档席·零评分对象（无 blind-judge pack 可铸/无 calibration rows 可评/无 judge triple 可路由/无校准轮可记账）→【不适用登记】（doc-obs/bank1 判例同形）",
+      "tree_audit：本波零编译·零树面新增→【不适用登记】（波令原文同判）",
+      "net_diag／net_probe：网络面零红（唯一匿名 GET 200）→不适用"
+    ]
+  },
+  "cli_face_registration": {
+    "gh": "不在 PATH（command -v gh 实测 GH-NOT-IN-PATH）→ gh api 只读探由 curl 匿名 GET 承载（1 次·零写·零认证·单发非轮询）",
+    "python": "python -I 纯文本解析（响应体字段提取＋ledger 行 schema 校验）",
+    "printf": "ledger.jsonl 追加一行（append-only·pre 0 bytes 实测后追加·禁重写既有行）"
+  }
+}

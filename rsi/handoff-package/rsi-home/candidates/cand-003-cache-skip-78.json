@@ -1,0 +1,17 @@
+{
+  "schema": "setci-rsi-candidate/1",
+  "id": "cand-003-cache-skip-78",
+  "type": "observation",
+  "tier": "seed-explore",
+  "one_change": "proposal (not yet landed): §20 cache writeback trust - next furnace after a writeback push should show skip growth with GENUINE md5 sidecars",
+  "prediction": {
+    "segment": "S1-cache-face",
+    "target": "first Set CI main furnace after the next cache-writeback push",
+    "observable": "skip count grows vs 1397 baseline AND sampled _X.vobuild.md5 sidecars match on-disk .vo digests (triple-check sample, read-only)",
+    "check_signature": "gh api artifact + run log read-only parse",
+    "expires": "2026-12-24"
+  },
+  "advisory_if_kept": "cache trust path certified for the landing wave",
+  "minted": "2026-12-17",
+  "note": "scored-or-expired law: if no qualifying furnace occurs before expiry, the candidate expires honestly"
+}

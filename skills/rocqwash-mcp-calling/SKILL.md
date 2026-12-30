@@ -93,3 +93,24 @@ Table rule: this table expands the contract §2 group map with canonical face na
 - Verify consumption: `usage_audit` (the sticky-consumption audit face, landed 2026-11-29 by the usage-audit registration increment) — one read-only pass over a receipt or workflow markdown extracting every `mcp__rocqwash__` word-face hit, counting the law-2 not-applicable registration sections, classifying every hit against the live roster, rendering the five-scenario coverage report (frozen groups A-E), and checking the stickiness four propositions (the `exp_append` ledger line with its actor and batch values); unknown faces and stale scenario-table names are loud RED rows, never a silent skip. Auxiliary carriers: `exp_list`/`exp_get` read-back, `learning_feedback` (the feedback edge closed/partial/open), `capability_ratchet` (append-only readings that only roll forward). Errata note: at this seat's start-of-ask sweep the word was unregistered repo-wide (zero hits; registered then as a missing face under law 2 with a gap ticket), and it landed the same day — the pre-landing prohibition (never call it as a registered face before its ticket lands) is thereby released; this is the live case of the §2 table rule "the live reading governs", and historical readings are never rewritten.
 
 **5. Self-check sentence.** "This file carries no roster count; every face name defers to the live `tools/list` and `capability_index` readings. Run the contract §5 three-reading one-number check before and after consuming: `python -I tools/mcp_server.py --selftest` (word face), `python -I -B tests/t_mcp_face.py` (suite line), `python -I tools/capability_index.py --mode summary` (per-tool lines) — any disagreement on the number is red: stop consumption. This file's self-drift guard: `grep -nE "[0-9]+ (tools|capabilities|faces|specs)" skills/rocqwash-mcp-calling/SKILL.md` expects no hits."
+
+
+## 关联索引（xlink·文档交联）
+
+> pilot 账号级修订段（20261228·用户令·SHARED-BRIEF-XLINK-20261228 §5+§8 授权·追加式落形·既有 95 行零字节改动）。坐标一律 roots.json 别名形（§8·2·解析唯一入口=xlink_query 读 roots.json·人读行禁绝对路径）。
+
+①`pkg:白皮书-PRM调用与理解-20261212.md`（entry-point·seed）——PRM 白皮书正本（包根实勘在册）。
+②`pkg:faces/prm_pack.py`·`pkg:faces/prm_route.py`·`pkg:faces/prm_score.py`·`pkg:faces/verify_prm_install.py`（depends·seed）——PRM faces 实现件（faces/ 实勘在册）。
+③`vlt:organ/CHARTER.md`·`vlt:docs/CANON.md`·`vlt:docs/USAGE.md`（canon-chain·seed）——RSI-SetCI 正典三件。
+④`vlt:organ/census_build.py`·`vlt:organ/census_query.py`（depends·seed）——organ census 构建/查询双面（向量配方与 census 同源·SHARED-BRIEF §4）。
+⑤`repo:docs/mcp.md`（canon-chain·seed·repo 相对径+origin/main 版注）——MCP 契约正典（repo 面）。
+⑥查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related skl:SKILL.md`｜`--backlinks skl:SKILL.md`｜`--hotspots skl:SKILL.md`——xlink 查询 CLI（机械面落岸 vlt:xlink/）。
+⑦经验域热点（index-only 零触·§8·3）：`knowledge:cards/E-STAGING-1578-CISOPV2-SKILLSEDIMENT-20261016.md`——技能沉积经验卡（cards 2,617 无直引本技能者·取技能域最近邻）。
+
+候选对齐注：其余技能夹候本账号级修订后对齐（§5·本波只做一只 pilot=rocqwash-mcp-calling）。
+canon lag 注：repo 正本 `repo:skills/rocqwash-mcp-calling/SKILL.md` 动前与四镜像同 md5，本修订后 lag=候 repo PR 波（§5·不越权写 repo）。
+
+<!-- xlink:auto-v1 begin · builder=xlink_build/1 · 机械生成·rebuild 置换本块·既有字节零改动 -->
+**关联索引（xlink）** ①`pkg:白皮书-PRM调用与理解-20261212.md`（entry-point·seed）②`repo:docs/exp-ledger.jsonl`（entry-point·seed）③`knowledge:skills/rocqwash-net-ops/SKILL.md`（depends·seed）④`vlt:organ/SHARED-BRIEF-CENSUS-20261227.md`（depends·seed）⑤`vlt:organ/census_query.py`（depends·seed）（top≤5·种子边优先按 kind 序 entry-point>depends>lineage>canon-chain>source-system>inferred）
+检索：`python -I D:/CI/RSI-SetCI/xlink/xlink_query.py --search "<本文档标题词>"` ｜ 总索引：`knowledge:xlink/INDEX.md` ｜ 排查树：`python -I D:/CI/RSI-SetCI/xlink/xlink_query.py --tree "<症状>"`
+<!-- xlink:auto-v1 end -->

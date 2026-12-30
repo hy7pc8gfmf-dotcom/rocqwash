@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_tests.sh - rocqwash tests/ self-test suite entry point
 #
-# Purpose.  Run the statically rostered 94-case suite one case at a time with a
+# Purpose.  Run the statically rostered 114-case suite one case at a time with a
 #   per-case PASS/FAIL/SKIP line and a final summary; all green exits 0, any red
 #   exits 1.  Idempotent: zero bytes written into the repository, byte-identical
 #   reruns; sole exception: ROCWASH_GATE_LEDGER_DIR opts into the gate-ledger
@@ -21,17 +21,33 @@
 #   and the guarded compile-arc switch (ROCWASH_ROCQ / GATE7_PROBE_SCRIPT /
 #   GATE6_SCRIPT / BORN_WORLD_ROCQ), probed by default and overridable by env.
 #
-# Evidence.  One case per t_* function below; the per-case contract tables (94
-#   rows) live in tests/README.md; the CASES roster count is pinned by
-#   tools/doc_lint.py check 2 against the tests/README.md count lines; the roster
-#   is never written at run time.
+# Evidence.  One case per t_* function below; the per-case contract tables
+#   live in tests/README.md; the CASES roster count is pinned by
+#   tools/doc_lint.py check 2 against the tests/README.md count lines and by
+#   count_guard R7 against the tests/README.md title and Coverage header; the
+#   roster is never written at run time.
 #
 # Exit-codes.  0 = all green (SKIP not counted red); 1 = any red (the failing
-#   case's first 40 log lines print); 2 = selection error; case rc 111 = SKIP.
+#   case's log excerpt prints: first 120 lines, FAIL-detail lines (up to 60), last 20); 2 = selection error; case rc 111 = SKIP.
 set -u
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 FIX="$REPO/tests/fixtures"
+
+# ---------- test isolation: fixture commits never gpg-sign (20261224) ----------
+#   The host's global git config carries commit.gpgsign=true; every fixture
+#   `git commit` inside the cases then calls gpg, and on a cold gpg-agent
+#   the passphrase prompt has no TTY - the case hangs forever with zero
+#   CPU (the 20261224 local-lane stall family: t_watch/t_push_gate/
+#   t_destructive_matrix each pinned the suite 30+ minutes).  Point
+#   GIT_CONFIG_GLOBAL at an empty file for the whole case tree: fixture
+#   commits run unsigned, fast, and environment-independent.  The suite's
+#   own outputs and judgments are unaffected (cases set identities via
+#   per-call -c flags).
+GIT_CONFIG_GLOBAL_FILE="$(mktemp "${TMPDIR:-/tmp}/rw-suite-empty-global.XXXXXX")"
+: > "$GIT_CONFIG_GLOBAL_FILE"
+export GIT_CONFIG_GLOBAL="$GIT_CONFIG_GLOBAL_FILE"
+
 PY=${ROCWASH_PY:-}
 # Interpreter fallback chain (20261211): when ROCWASH_PY is unset, probe the
 # candidates in order and keep the first that actually runs.  The Windows
@@ -230,7 +246,27 @@ t_dual_scan \
  t_anchor_guard_shape \
  t_lean_parity \
  t_detached_safe_derive \
- t_rwf_battery"
+ t_rwf_battery \
+ t_rsi_anchors \
+ t_rsi_exec \
+ t_r4_conjunction_selftest \
+ t_r4_conjunction_live \
+ t_r4_conjunction_repo_pass \
+ t_net_diag_selftest \
+ t_net_diag_regression \
+ t_prm_faces_regression \
+ t_exp_list_antiloop \
+ t_exp_list_batch_filter \
+ t_repair_pin \
+ t_rubric_c4_selftest \
+ t_route_score_diff_bridge_selftest \
+ t_native_cwscan_parity \
+ t_prm_heavy_gates \
+ t_heavy_route_ticket \
+ t_rsi_heavy_exec \
+ t_mcp_heavy_gate \
+ t_heavy_gates_v3 \
+ t_split_release_v3"
 NCASES=$(echo $CASES | wc -w | tr -d ' ')
 if [ "${ROCQWASH_TESTS_FAIL_PROBE:-0}" = "1" ]; then
   CASES="$CASES t_fail_probe"
@@ -843,7 +879,7 @@ t_red_dispatch() {
   # routes, zero new engines; family A content red never auto-repaired, a
   # fix list is emitted; schema rocqwash-red-route/1;
   # tests/test_red_dispatch.py minimal shell three checks: --selftest frozen
-  # marker RED-DISPATCH-SELFTEST PASS (twelve vectors self-attested by the
+  # marker RED-DISPATCH-SELFTEST PASS (thirteen vectors self-attested by the
   # casting agent's --selftest) + --help smoke + exit-code spot checks 2/2/9
   # (bogus / dry-run mistaken tier = 2 / missing event file = 9, verified by
   # this integration agent's real runs); zero network, zero compile, zero
@@ -1248,7 +1284,12 @@ t_tool_selftests() {
   # in-file "# selftest-exempt: <basis>" registration.  Any red, missing, or
   # unregistered selftest fails with the tool names listed, so a tool
   # self-proof absence stays visible on every suite run and on both CI
-  # faces.  Per-tool subprocess cap 120 seconds; zero network; zero writes
+  # faces.  Per-tool subprocess cap 1800 seconds (the 20261226 third bump,
+  # TG-WAVE-20261226 W1-B2: DEFAULT_TIMEOUT in tests/test_tool_selftests.py;
+  # the 20261220 bump set 300, the 20261225 CI-DUR-02 bump set 600); the
+  # concurrent declared-face pool defaults to one face (the same increment)
+  # so the suite's own ROCWASH_SUITE_JOBS pool stays the only parallelism;
+  # zero network; zero writes
   # (python -B child runs; offline vector faces only).
   "$PY" -B "$REPO/tests/test_tool_selftests.py"
 }
@@ -1345,32 +1386,512 @@ t_rwf_battery() {
   "$PY" -B "$REPO/engine/selftest/battery.py"
 }
 
+t_rsi_anchors() {
+  # 20261220 remediation-wave hookup (PRM-REM-20261220, audit gap family
+  # "RSI 未接线"): the SETCI-RSI eight-anchor smoke case.  The SETCI-RSI
+  # system (rsi/system/, canon-recursive self-improvement, PR #245) pins
+  # its external anchor file rsi/system/anchors.json (schema
+  # setci-rsi-anchors/1) by the K4 law - "every wave init gate re-measures
+  # these md5s; mismatch = redline stop" - but before this case no
+  # standing suite face re-measured them, so anchor drift showed only at
+  # wave init.  The smoke re-measures the md5 of every pinned anchor path
+  # under rsi/system/ (the frozen eight: contract.json, CHARTER.md,
+  # errors/registry.json, wf-setci-rsi.dwf.ts, candidates/README.md,
+  # judge/pack-spec-template.json, CANON.md, prescriptions.md), asserts
+  # the anchors file itself parses to schema setci-rsi-anchors/1 with
+  # exactly 8 anchors, and reds loudly on any mismatch, naming every
+  # drifted anchor path (a redline stop is data, never a silent pass).
+  # Zero network, zero writes, zero compile (byte-level md5 only); rc 0 =
+  # 8/8 anchors verified; rc 1 = any red.
+  "$PY" -B "$REPO/tests/t_rsi_anchors.py"
+}
+
+t_rsi_exec() {
+  # 20261224 RW-UPG6-20261224 wave hookup (V-2), comment re-synced by the
+  # GOV-WAVE-20261225 B-4 mount (the B-1 fire-authorization restoration
+  # extended the case body; the runner invocation is unchanged): the
+  # SETCI-RSI prescription execution face (tools/rsi_exec.py; the V-2
+  # item that advances U-2b's read-only rsi-state face to a callable
+  # prescription face, now with the restored fire-authorization layer).
+  # The standalone case body (tests/t_rsi_exec.py) runs five stanzas,
+  # each keeping its own rc so no red masks another: (1) the face's
+  # frozen W1-W21 selftest over temp fixtures (W1-W8 the green full
+  # chain, the constitution-face md5 drift refusing with the typed
+  # E-ANCHOR-CONSTITUTION code, the lawful evolution-face drift logged
+  # as a lawful-growth row per the anchors.json 2026-12-20b/2026-12-23
+  # amendments, the dead-window liveness probe mock, the exactly-N
+  # over-stage refusal, evidence-on-red plus byte determinism, the
+  # repair-canon registered-not-implemented typed refusal, and the
+  # born-clean precheck; W9-W16 the heavy prescription group with the
+  # boundary-required contract; W17-W21 the restored fire-authorization
+  # group: the unsigned seat refusing rc 1 with E-FIRE-NOT-AUTHORIZED
+  # and a full JSON receipt, the schema-failed request, the missing or
+  # cross-branch stale prior dry-run receipt, the constitution anchor
+  # drift, and the valid request authorizing with the AUTH step);
+  # (2) the live PASS shape over the real tree: the frozen acceptance
+  # invocation (--mode dry-run --prescription push-canon) answers rc 0
+  # PASS with the eight-anchor gate 8/8 green and the full P1-P8 +
+  # NET-HEAL step roster (the same resolve-root join as t_rsi_anchors) -
+  # the standing proof the SETCI-RSI prescriptions are callable;
+  # (3) the live refusal shape: a manifest naming an absent file refuses
+  # rc 1 with E-STAGE-MISMATCH and the receipt still lands; (4) the fire
+  # domain-refusal contract over the real tree (--mode fire-authorize
+  # without a request answers rc 1 with E-FIRE-NOT-AUTHORIZED and a
+  # parseable JSON receipt, never the argparse rc 2 shape); (5) the
+  # static anti-fake-merge scan (the four E_FIRE_* constants carry real
+  # reference sites beyond their definitions).  Zero network by default,
+  # spawned children ride -I -B with PYTHONDONTWRITEBYTECODE=1, writes
+  # only to caller-named temp paths outside the repository.
+  "$PY" -B "$REPO/tests/t_rsi_exec.py"
+}
+
+t_r4_conjunction_selftest() {
+  # 20261222 RW-UPG3-20261222 wave hookup (U-3b): the R4 three-source
+  # extraction-audit conjunction gate selftest (verify/r4_conjunction.py).
+  # Ten judgments over temp fixtures in three classes: class 1 all three
+  # sources clean -> PASS rc 0 with four parseable evidence files; class 2
+  # each single dirty source in turn -> RED rc 1 (bare .ml Obj.magic, probe
+  # .mli Obj.magic, .v five-pattern station); class 3 one source missing ->
+  # PARTIAL rc 3 (absent and empty directory shapes, never PASS); plus the
+  # CLI code set (help 0, unknown flag 2, missing --scope 2, missing scope
+  # path 9).  Zero compile, zero network, temp-only writes (the tool's own
+  # finally-cleanup tempdir).
+  # 20261223 RW-UPG4-20261223 wave hookup (N-4 registration): the rubric
+  # sec.C.4 machine-check selftest (verify/rubric_c4_machine_check.py, the
+  # face the RW-UPG3-20261222 wave item U3-6 / advisory N-4 minted with no
+  # roster or census registration).  rc 0 = every fixture vector green
+  # including the negative controls; any other rc reds this case.  The
+  # checker rides this existing case instead of a new CASES entry so the
+  # roster count faces move exactly once (the RT-01 count segment owns
+  # that move); a standalone entry would move them a second time.  Each
+  # stanza keeps its own rc and the case reds when either stanza reds, so
+  # no red is masked by the other stanza's pass.
+  _rc=0
+  "$PY" -B "$REPO/verify/r4_conjunction.py" --selftest || _rc=1
+  "$PY" -I -B "$REPO/verify/rubric_c4_machine_check.py" --selftest || _rc=1
+  return "$_rc"
+}
+
+t_r4_conjunction_live() {
+  # 20261222 RW-UPG3-20261222 wave hookup (U-3b): the gate's live-run pair
+  # over the bundled extraction fixtures (verify/fixtures/r4_live_pass/ and
+  # verify/fixtures/r4_live_red/).  The clean fixture must read PASS rc 0
+  # and print VERDICT: PASS; the paired red fixture (one Obj.magic on the
+  # bare .ml face) must exit exactly 1 and print VERDICT: RED - the RED
+  # fixture is what pins the gate's dual-face magic accounting externally,
+  # not decoration.  The repo-scoped run over the verified/ tree moved to its
+  # own case t_r4_conjunction_repo_pass (20261224 wave V-1: canonical
+  # extraction products under verified/extraction-products/); this case
+  # never runs that scope.  Stdout is
+  # captured in a shell variable and --out-dir is never pointed into the
+  # repository (the suite's zero-write contract holds).  Zero compile, zero
+  # network, zero repository writes.
+  local out rc
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verify/fixtures/r4_live_pass/scope" \
+        --bare-dir "$REPO/verify/fixtures/r4_live_pass/bare_products" \
+        --probe-dir "$REPO/verify/fixtures/r4_live_pass/probe_products" 2>/dev/null)
+  rc=$?
+  [ "$rc" -eq 0 ] || { echo "clean fixture should read PASS exit 0, got $rc"; printf '%s\n' "$out"; return 1; }
+  case "$out" in
+    *"VERDICT: PASS"*) : ;;
+    *) echo "clean fixture output is missing the VERDICT: PASS line"; printf '%s\n' "$out"; return 1 ;;
+  esac
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verify/fixtures/r4_live_red/scope" \
+        --bare-dir "$REPO/verify/fixtures/r4_live_red/bare_products" \
+        --probe-dir "$REPO/verify/fixtures/r4_live_red/probe_products" 2>/dev/null)
+  rc=$?
+  [ "$rc" -eq 1 ] || { echo "dirty fixture should read RED exit 1, got $rc"; printf '%s\n' "$out"; return 1; }
+  printf '%s' "$out" | grep -q 'VERDICT: RED' || { echo "dirty fixture output is missing the VERDICT: RED line"; printf '%s\n' "$out"; return 1; }
+}
+
+t_r4_conjunction_repo_pass() {
+  # 20261224 RW-UPG6-20261224 wave hookup (V-1): the repo-scoped three-source
+  # conjunction over the verified/ tree with the canonical extraction products
+  # (verified/extraction-products/bare_products and probe_products, emitted by
+  # verify/_r4_extract_emit.py under the pinned Rocq 9.3.0 coqc).  The two
+  # former five-pattern stations (verified/cure/cure_invariants.v:91,
+  # verified/protocol/RoundSupport.v:33) were adjudicated false_positive (P5
+  # implicit-binder shape) and corrected; the artifact and the per-module
+  # emission boundary live beside the products
+  # (verified/extraction-products/ADJUDICATION-five-pattern-stations-20261224.md:
+  # the products cover the 35 modules that compile; the former cure_invariants
+  # baseline compile red was cured after the landing and the coverage addendum
+  # in the artifact carries the record).  The gate reads VERDICT: PASS rc 0.
+  # Stdout is captured in a
+  # shell variable and --out-dir never points into the repository (the
+  # suite's zero-write contract holds).  Zero compile, zero network, zero
+  # repository writes.
+  local out rc tmp
+  tmp=$(mktemp -d)
+  out=$("$PY" -B "$REPO/verify/r4_conjunction.py" \
+        --scope "$REPO/verified" \
+        --bare-dir "$REPO/verified/extraction-products/bare_products" \
+        --probe-dir "$REPO/verified/extraction-products/probe_products" \
+        --out-dir "$tmp" 2>/dev/null)
+  rc=$?
+  rm -rf "$tmp"
+  [ "$rc" -eq 0 ] || { echo "repo-scoped run should read PASS exit 0, got $rc"; printf '%s\n' "$out"; return 1; }
+  case "$out" in
+    *"VERDICT: PASS"*) : ;;
+    *) echo "repo-scoped output is missing the VERDICT: PASS line"; printf '%s\n' "$out"; return 1 ;;
+  esac
+}
+
+t_rubric_c4_selftest() {
+  # 20261223 RW-UPG5-20261223 wave hookup (N-4b): the rubric C4 machine check
+  # (verify/rubric_c4_machine_check.py) joins the gate as a resident suite
+  # case in standalone form.  This row is the GAP-[RWUPG4]-[26] cure by that
+  # gap's own promotion path (the UPg4 riding stanza inside
+  # t_r4_conjunction_selftest becomes its own roster row, restoring
+  # one-face-per-case failure attribution).  The frozen 29-vector selftest
+  # covers criteria 1-5 green/red/no-data paths, typed refusals, the sec.S.2
+  # ban, and the prm_pack face-guard crosscheck; a DRAFT name misused as a
+  # pack rubric_ver stays RED on the checker face (promotion_gate
+  # redname=DRAFT_MARKER, exit 1).  The live-ledger judgment stays out of
+  # the suite by the item's own Direction: while the rubric is DRAFT and
+  # calibration is pending the honest live reading is RED/NOT-GREEN, so a
+  # permanent-green live assertion is impossible by design.  Zero network,
+  # zero compile, temp-only writes (the checker's own temp discipline).
+  "$PY" -I -B "$REPO/verify/rubric_c4_machine_check.py" --selftest
+}
+
+t_route_score_diff_bridge_selftest() {
+  # 20261223 RW-UPG5-20261223 wave hookup (N-6): the KEEP7 route_score
+  # differential bridge (verified/route_score/diff_bridge.py) joins the
+  # gate as a resident suite case, curing GAP-[RWUPG3]-[1] (the
+  # coq-verify route_score lane's REGISTERED-ABSENT differential leg).
+  # The frozen 35-vector selftest covers the item's three required
+  # classes in named form: agreement (golden positive control 35/35
+  # plus the GRID27 transcription, distribution and severity-ladder
+  # pins against tools/prm_route.py frozen tables), disagreement (a
+  # corrupted capture line is bitten as exactly one face_divergent RED
+  # row - red is data, never downgraded), and implementation-absent (a
+  # missing capture file yields the honest single-line JSON verdict
+  # with reason coq_file_absent on every row, never a guessed green).
+  # Constraints bridged: the route envelope (the route_of decision path
+  # never reads the caller-carried REF_FIELDS, single form and batch
+  # restamp alike) and highest_scrutiny (the batch severity ceiling
+  # fold agreeing with the kernel arbitrate faces of
+  # verified/route/route_arb_theorems.v section 7 and the SEAT-FAILED
+  # floor of verified/route_score/route_score_seat_failed.v).  Zero
+  # float, zero wall clock, zero network, zero compile, temp-only
+  # writes (the bridge imports the tool and reads the capture file by
+  # explicit path; the kernel capture itself is the coq-verify CI leg).
+  "$PY" -I -B "$REPO/verified/route_score/diff_bridge.py" --selftest
+}
+
+t_native_cwscan_parity() {
+  # 20261225 S-1 addendum (the C/C++ rewrite maturity assessment's
+  # highest-ROI item): the shared C masking kernel (scan/native/cwscan.c,
+  # built by scan/native/build_native.py, dispatched by
+  # scan/native_bridge.py) joins the gate as a resident parity case.
+  # The kernel replicates the two standing Python reference state
+  # machines 1:1 (mss = scan/mac_stmt_scan.py strip_comments_strings,
+  # tolerant; msn = names/mac_stmt_names.py strip_comments_strings,
+  # fail-loud at EOF with a byte-identical SystemExit message).  The
+  # frozen 26-vector adversarial group (nested/tricky comment shapes,
+  # string escape classes including the msn double-backslash
+  # does-not-close face, unterminated inputs on both flavors, CRLF,
+  # UTF-8 mask regions) is byte-compared engine-vs-engine on both
+  # flavors, then the whole readable repo .v corpus runs both engines
+  # (any divergence is red is data, never downgraded), then the
+  # four-mode dispatch matrix (off/auto/shadow/required) with typed
+  # refusals (NATIVE-REQUIRED on a dead lib pointer via a hermetic
+  # subprocess, SHADOW-DIVERGENCE on an injected corrupted native).
+  # Tier gate: the lib is built into a temp dir when a compiler exists
+  # (the zero-repository-write contract; $ROCWASH_CWSCAN_OUT /
+  # --out); no compiler and no lib -> exit 111 = SKIP with the loud
+  # reason.  The ABI pin 20261225 is probed at every load (stale-lib
+  # detection).  Zero network, zero .v compile, temp-only writes.
+  "$PY" -I -B "$REPO/tests/t_native_cwscan_parity.py"
+}
+
+t_net_diag_selftest() {
+  # 20261222 RW-UPG3-20261222 wave hookup (N-1): the net_diag face's own
+  # frozen vector group (tools/net_diag.py --selftest, V1-V9): verdict
+  # fixtures over the five families, the insteadOf bridge-row parse, the
+  # offline prescription tree, the temp-hosts repin walk, the confirm
+  # refusals, the budget-degraded shapes (the clamp law plus one
+  # end-to-end zero-budget diagnose), the must-answer law on injected
+  # failures, and the bounded timeout reap.  Zero network, zero real
+  # files (every write rides a temporary path).
+  "$PY" -B "$REPO/tools/net_diag.py" --selftest
+}
+
+t_net_diag_regression() {
+  # 20261222 RW-UPG3-20261222 wave hookup (N-1): the independent
+  # zero-network regression face (tests/test_net_diag_regression.py,
+  # vector groups W1-W6) - a standalone face, not a t_mcp_face token
+  # reuse: W1 the offline prescribe contract (seven families, negative
+  # shapes, the U2-23 pool-state coupling), W2 the zero-budget diagnose
+  # shape (ROCWASH_NET_DIAG_BUDGET=0.001 with GIT_CONFIG_GLOBAL/SYSTEM
+  # pinned at temporary empty files; every lane slice below the 0.5s
+  # spawn floor, honestly zero-wire), W3 the schema-token constants read
+  # AST-level, W4 the verdict-family closure, W5 the repin confirm
+  # refusals with the pinned hosts/git-config/audit paths asserted never
+  # created, W6 the AST-level zero-subprocess pin over mode_prescribe /
+  # build_prescription.  Zero network by construction, temp-only writes,
+  # no sys.path surgery.
+  "$PY" -B "$REPO/tests/test_net_diag_regression.py"
+}
+
+t_prm_faces_regression() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01, the Q01 full-repo roster):
+  # the four legacy PRM faces' regression suite
+  # (tests/t_prm_faces_regression.py): each face's own --selftest with the
+  # frozen single-line PASS mark (route/score/pack/ledger), the SCHEMA
+  # constant pinned verbatim at its source line, the usage face rc 2, and
+  # the red-input probes (malformed rows, unreadable files, a
+  # verification-red spec, a corrupt ledger record) expecting the face's
+  # documented loud exit with nothing written.  Read-only toward the four
+  # faces, temp-only writes, zero network.
+  "$PY" -B "$REPO/tests/t_prm_faces_regression.py"
+}
+
+t_exp_list_antiloop() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01): the anti-attractor guard
+  # regression (tests/test_exp_list_antiloop.py, the 20261210 client-loop
+  # incident): consecutive zero-hit exp_list lookups escalate from
+  # structured guidance to a session-local lock, any other tool invocation
+  # resets the run, and exp_append's dedup_tag folds the pre-append dedup
+  # lookup into one atomic call.  The in-repo docs/exp-ledger.jsonl is
+  # never touched (appended miss-branch rows land under the temporary
+  # ROCQWASH_HOME); zero network.
+  "$PY" -B "$REPO/tests/test_exp_list_antiloop.py"
+}
+
+t_exp_list_batch_filter() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01, the u17 batch-filter
+  # contract): tests/test_exp_list_batch_filter.py - the optional batch
+  # filter exact-matches the index row batch field, a row without the
+  # batch key never matches, the filter composes with tag/type, zero
+  # match is a legal outcome, the no-parameter wire face stays
+  # byte-stable (pinned payload), and the wire face declares batch with
+  # the six-parameter closed schema (the bogus argument still answers
+  # -32602).  Fixture index under a temporary ROCQWASH_HOME; zero
+  # network, zero repository writes.
+  "$PY" -B "$REPO/tests/test_exp_list_batch_filter.py"
+}
+
+t_repair_pin() {
+  # 20261223 RW-UPG4-20261223 wave hookup (RT-01): the provenance v2 pin
+  # repair executor's suite hookup shell (tests/test_repair_pin.py,
+  # tools/pin_repair.py, the R15 class): re-sign a drifted provenance pin
+  # only after the sync tool's zero-write plan verdicts IN-SYNC; the
+  # apply-path seed carries verbatim standing seed entries (IN-SYNC by
+  # construction) plus fixture sources in the provenance v2 form, and the
+  # exit-3 path rides a synthetic single entry the standing md table
+  # cannot cover.  Zero network, temp-only writes.
+  "$PY" -B "$REPO/tests/test_repair_pin.py"
+}
+
+t_prm_heavy_gates() {
+  # 20261225 GOV-WAVE-20261225 wave B-2 mount: the PRM heavy-gate
+  # regression suite (tests/t_prm_heavy_gates.py) over the three repaired
+  # PRM faces (engine/plugins/prm_close.py ledger-driven applicability +
+  # leafify-forge argument forwarding with the local preflight, the
+  # parser's hard_reds[*].code -> top-level "code" -> exit-code-tail
+  # reading order that never emits <unparsable>, task_intake.py's
+  # recipe_profile required-field sets, zeroth_decl_check.py's skill_md5
+  # reconciliation) plus engine/rwf_run.py's consumption of the zeroth
+  # declaration check.  Every vector is a live in-process face run over
+  # temp fixtures: the caller-side proof_grade_required=False cannot
+  # switch the managed gate off, a clean leafify-forge split closes
+  # without the standing E-ORIG-MISSING deadlock, the typed codes
+  # survive the PRM parse, and an incomplete split spec answers the
+  # local E-HEAVY-SPLIT-SPEC-INCOMPLETE with zero face subprocesses.
+  # Temp-only writes, zero network, zero compile.
+  "$PY" -B "$REPO/tests/t_prm_heavy_gates.py"
+}
+
+t_heavy_route_ticket() {
+  # 20261225 GOV-WAVE-20261225 wave B-3 mount (the case body was cast
+  # earlier with 14 vectors and stayed off the roster; this mount wires
+  # it and the B-3 orchestrator increment extended it): the route-ticket
+  # refusal suite (tests/t_heavy_route_ticket.py) over
+  # engine/orchestrator/route_ticket.py and rwf_orchestrator.py's
+  # conservative_heavy_class - the absent/stale/class-mismatch refusals
+  # answering before round 1 with zero child spawns, the explicit
+  # heavy_class label no longer overriding the cmd-scan verdict
+  # (E-CLASS-MISLABEL), the executor-token families (leafify /
+  # extract-filter-a / algorithm-switch), the forged decision token
+  # refused at issuance, and the InsufficientEvidence route JSON
+  # disqualified as a ticket-issuance authority.  Zero network,
+  # zero spawns by contract, temp-only writes.
+  "$PY" -B "$REPO/tests/t_heavy_route_ticket.py"
+}
+
+t_rsi_heavy_exec() {
+  # 20261225 GOV-WAVE-20261225 wave B-4 mount: the heavy prescription
+  # dry-run case (tests/t_rsi_heavy_exec.py, cast in the SETCI-RSI heavy
+  # wave and run manually since; this roster hookup makes its six
+  # stanzas resident): extract-filter-a / print-block-prune /
+  # leafify-plan all require the explicit --boundary main|set, the
+  # leafify-plan ticket verification distinguishes E-ROUTE-TICKET-ABSENT
+  # / E-ROUTE-PRECONDITION / E-ROUTE-TICKET-STALE, and the heavy
+  # selftest vectors W9-W16 stay green beside the restored fire face.
+  # Zero network, zero spawns beyond the tool's own dry-run children,
+  # temp-only writes.
+  "$PY" -B "$REPO/tests/t_rsi_heavy_exec.py"
+}
+
+t_mcp_heavy_gate() {
+  # 20261225 GOV-WAVE-20261225 wave B-4 mount (the case body was cast in
+  # RW-UPG8 with nine vectors and stayed off the roster; the B-4
+  # machine-gate/2 and split-audit schema increment extended it): the
+  # MCP heavy-gate contract case (tests/t_mcp_heavy_gate.py) - the
+  # roster face, the structured E-BOUNDARY-REQUIRED refusal, the enum
+  # guard envelope, the skills_get byte-pure text plus _meta.machine_gate
+  # pair (now the machine-gate/2 shape with gate_spec_sha256 and
+  # requires_route_ticket_for), the joint/empty hard-rule pins, the
+  # meta=None zero-change contract, the skill-gate loop closure, the
+  # split-audit argument pass-through agreeing with the direct CLI run,
+  # and the model_md5 follow-the-bytes check (a changed model file moves
+  # the pin - no static hardcoded md5).
+  # One stdio server session per vector group, temp fixture homes only;
+  # zero network.
+  "$PY" -B "$REPO/tests/t_mcp_heavy_gate.py"
+}
+
+t_heavy_gates_v3() {
+  # 20261226 TG-WAVE-20261226 wave W1-A1 mount: the heavy_gates_v3 model
+  # family shell (tests/t_heavy_gates_v3.py) - the generated Print
+  # Assumptions driver freshness plus its Closed-count contract, the
+  # generator selftest, the differential bridge selftest with the
+  # bridge-mode label, the fail-closed hard gate on a missing capture
+  # (E-COQ-GATE-NATIVE-UNAVAILABLE, rc=1, never a Python fallback), and
+  # - when the pinned Rocq 9.3.0 toolchain is present - the four-piece
+  # kernel battery (coqc rc=0 + .vo magic 436f7121000160bc + coqchk
+  # Axioms:<none> + the PA Closed count equal to the generator pin).
+  # The in-tree compile legs refresh the untracked .vo/.glob build
+  # residue under verified/heavy_gates_v3/ (tracked bytes untouched);
+  # the toolchain-absent face exits 111 = SKIP with the loud reason;
+  # the standing capture differential (check 7) reads the capture file
+  # when present and prints one NOTE data line when absent, never a
+  # fake pass.  Zero network.
+  "$PY" -B "$REPO/tests/t_heavy_gates_v3.py"
+}
+
+t_split_release_v3() {
+  # 20261226 TG-WAVE-20261226 wave W1-A3 mount: the split-audit
+  # attack-and-legit matrix (tests/t_split_release_v3.py) over the
+  # true-migration semantics - the work-order 4.1 forged end-to-end
+  # fixture collapsing to RelRed with --require-set-inflow rc=1, the
+  # 4.5 dropped-Section-Variable/Ltac escape going CONTEXT-ITEM-MISMATCH
+  # red while the legal Section unwrap stays green, the 4.2 slim F1-F4
+  # matrix (no-pin/unpinned-bridge refusals, the legal pin+md5+PA form
+  # passing all eight conjuncts), the disk-verified receipt triplet and
+  # the consumer-census forms, and the dual-registration transitional
+  # red against the real dual-book migration pass.  In-process judgment
+  # stanzas plus CLI subprocess stanzas; temp-only writes, zero network.
+  "$PY" -B "$REPO/tests/t_split_release_v3.py"
+}
+
 # ---------- summary execution ----------
 
 echo "== rocqwash tests/ self-test suite (repo=${REPO}) =="
-for c in $CASES; do
-  TOTAL=$((TOTAL + 1))
-  if "$c" >"$LOG" 2>&1; then
-    PASS=$((PASS + 1))
-    printf '[%d/%d] %-26s PASS\n' "$TOTAL" "$NCASES" "$c"
+# ---------- case execution: serial (default) or parallel (opt-in) ----------
+#   ROCWASH_SUITE_JOBS=N (N>=2) runs N cases at a time - the 114 cases are
+#   mutually independent (each a selftest with temp-only writes and no
+#   fixed ports), so the parallel form compresses the wall time ~Nx on an
+#   idle multi-core host while the report stays byte-identical to the
+#   serial form: per-case logs, then one report pass in roster order.
+#   Default 1 keeps the serial loop untouched (the flaky_guard/advisory
+#   parsing contract rides these same output shapes).
+SUITE_JOBS="${ROCWASH_SUITE_JOBS:-1}"
+case "$SUITE_JOBS" in ''|*[!0-9]*) SUITE_JOBS=1 ;; esac
+if [ "$SUITE_JOBS" -gt 1 ]; then
+  SUITE_PAR="$(mktemp -d "${TMPDIR:-/tmp}/rw-suite-par.XXXXXX")"
+  TOTAL=0
+  # CI-DUR-02 (2026-12-25): the batch-barrier dispatch stalled on
+  # stragglers - a single slow case froze its whole batch of N while the
+  # other N-1 slots sat idle behind the barrier (run 51777382779:
+  # t_tool_selftests stretched and dragged its batch; suite step 750s
+  # serial -> 930s "parallel").  The worker-pool form keeps every one of
+  # the N slots busy until the roster drains.  `wait -n` needs bash 4.3+;
+  # older bash (the macOS advisory lane's 3.2 contract - which never sets
+  # SUITE_JOBS anyway) falls back to the batch-barrier form.  The report
+  # pass below is untouched: it reads the per-case .rc/.log files in
+  # CASES order, so the verdict shape stays byte-identical.
+  if bash -c 'true & wait -n' 2>/dev/null; then
+    for c in $CASES; do
+      TOTAL=$((TOTAL + 1))
+      while [ "$(jobs -rp | wc -l)" -ge "$SUITE_JOBS" ]; do
+        wait -n
+      done
+      (
+        if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
+          echo 0 >"$SUITE_PAR/$c.rc"
+        else
+          echo $? >"$SUITE_PAR/$c.rc"
+        fi
+      ) &
+    done
   else
-    rc=$?
-    if [ "$rc" -eq 111 ]; then
+    for c in $CASES; do
+      TOTAL=$((TOTAL + 1))
+      (
+        if "$c" >"$SUITE_PAR/$c.log" 2>&1; then
+          echo 0 >"$SUITE_PAR/$c.rc"
+        else
+          echo $? >"$SUITE_PAR/$c.rc"
+        fi
+      ) &
+      if [ "$((TOTAL % SUITE_JOBS))" -eq 0 ]; then wait; fi
+    done
+  fi
+  wait
+  IDX=0
+  for c in $CASES; do
+    IDX=$((IDX + 1))
+    rc="$(cat "$SUITE_PAR/$c.rc" 2>/dev/null || echo 1)"
+    CASE_LOG="$SUITE_PAR/$c.log"
+    if [ "$rc" -eq 0 ]; then
+      PASS=$((PASS + 1))
+      printf '[%d/%d] %-26s PASS\n' "$IDX" "$NCASES" "$c"
+    elif [ "$rc" -eq 111 ]; then
       SKIP=$((SKIP + 1)); SKIPS="$SKIPS $c"
-      printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$TOTAL" "$NCASES" "$c"
+      printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$IDX" "$NCASES" "$c"
     else
       FAIL=$((FAIL + 1)); REDS="$REDS $c"
-      printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$TOTAL" "$NCASES" "$c" "$rc"
+      printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$IDX" "$NCASES" "$c" "$rc"
       echo "-------- $c output (first 120 lines) --------"
-      sed -n '1,120p' "$LOG"
+      sed -n '1,120p' "$CASE_LOG"
       echo "-------- $c FAIL-detail lines --------"
-      grep -nE 'FAIL|RED|Error|Traceback' "$LOG" | head -60
+      grep -nE 'FAIL|RED|Error|Traceback' "$CASE_LOG" | head -60
       echo "-------- $c output (last 20 lines) --------"
-      tail -20 "$LOG"
+      tail -20 "$CASE_LOG"
       echo "------------------------------------"
     fi
-  fi
-done
+  done
+  rm -rf "$SUITE_PAR"
+else
+  for c in $CASES; do
+    TOTAL=$((TOTAL + 1))
+    if "$c" >"$LOG" 2>&1; then
+      PASS=$((PASS + 1))
+      printf '[%d/%d] %-26s PASS\n' "$TOTAL" "$NCASES" "$c"
+    else
+      rc=$?
+      if [ "$rc" -eq 111 ]; then
+        SKIP=$((SKIP + 1)); SKIPS="$SKIPS $c"
+        printf '[%d/%d] %-26s SKIP (canonical environment absent, rc=111)\n' "$TOTAL" "$NCASES" "$c"
+      else
+        FAIL=$((FAIL + 1)); REDS="$REDS $c"
+        printf '[%d/%d] %-26s FAIL (rc=%s)\n' "$TOTAL" "$NCASES" "$c" "$rc"
+        echo "-------- $c output (first 120 lines) --------"
+        sed -n '1,120p' "$LOG"
+        echo "-------- $c FAIL-detail lines --------"
+        grep -nE 'FAIL|RED|Error|Traceback' "$LOG" | head -60
+        echo "-------- $c output (last 20 lines) --------"
+        tail -20 "$LOG"
+        echo "------------------------------------"
+      fi
+    fi
+  done
+fi
 
 echo "== summary: $PASS pass / $FAIL failing / $SKIP skipped / $TOTAL cases total =="
 if [ "$SKIP" -ne 0 ]; then

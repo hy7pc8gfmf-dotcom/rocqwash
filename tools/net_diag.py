@@ -173,6 +173,15 @@ DIAG_LANE_SUB_GIT_S = 6.0
 DIAG_LANE_SUB_API_CANDIDATE_S = 2.0
 DIAG_LANE_SUB_BROWSER_S = 6.0
 DIAG_MIN_SLICE_S = 0.5
+# U2-23 budget knobs (PRM-FBUP2-20261221, ZB58:12): the lane caps are
+# env-tunable so a 6s git-lane cap can no longer report unavailable over a
+# round that passes at 16.2s inside the 20s total - raise the lane cap to
+# the total (or lower it to shrink a lane) per invocation.  Env-only, no
+# new flag; invalid values follow the total-budget convention (loud
+# stderr note + default: the must-answer law outranks a bad knob).
+DIAG_LANE_GIT_ENV = "ROCWASH_NET_DIAG_LANE_GIT_S"
+DIAG_LANE_API_ENV = "ROCWASH_NET_DIAG_LANE_API_S"
+DIAG_LANE_BROWSER_ENV = "ROCWASH_NET_DIAG_LANE_BROWSER_S"
 
 DEAD_PATTERNS = (
     "could not resolve", "connection timed out", "failed to connect",
@@ -464,6 +473,43 @@ def _diag_budget():
     return max(value, 0.0), "env:{0}".format(DIAG_BUDGET_ENV)
 
 
+def _diag_lane_budget(env_key, default_s):
+    """One lane sub-budget knob (U2-23): env value wins as a non-negative
+    float; an invalid value is the loud stderr note plus the standing
+    default (the same convention as the total budget, never a refusal -
+    the diagnose must-answer law).  Returns (cap_s, source)."""
+    raw = os.environ.get(env_key, "")
+    if not raw:
+        return float(default_s), "default"
+    try:
+        value = float(raw)
+    except ValueError:
+        sys.stderr.write(
+            "NET-DIAG-LANE-BUDGET-INVALID: {0}={1!r} is not a number; using "
+            "the default {2}s\n".format(env_key, raw, default_s))
+        return float(default_s), "default (invalid env fallback)"
+    return max(value, 0.0), "env:{0}".format(env_key)
+
+
+def _pool_state(api_lane):
+    """The measured candidate-pool state, coupled into the diagnose and
+    prescribe output (U2-23).  Pure over one api-lane result: hot/cold
+    counts, the unprobed remainder, and the one-word state - "hot" when
+    any candidate measured hot, "cold" when candidates measured and none
+    is hot, "unmeasured" when the budget never funded a probe (an
+    unprobed candidate is never counted cold)."""
+    hot = len(api_lane.get("hot") or [])
+    cold = len(api_lane.get("cold") or [])
+    unprobed = len(api_lane.get("unprobed") or [])
+    if hot:
+        state = "hot"
+    elif cold:
+        state = "cold"
+    else:
+        state = "unmeasured"
+    return {"state": state, "hot": hot, "cold": cold, "unprobed": unprobed}
+
+
 def _lane_answered(lane):
     """True when the lane produced a real measurement: not budget-skipped
     (the probe never spawned) and not internal-error (the runner raised).
@@ -474,7 +520,7 @@ def _lane_answered(lane):
     return not lane.get("budget_skipped") and not lane.get("internal_error")
 
 
-def lane_git(host, budget=None):
+def lane_git(host, budget=None, cap_s=DIAG_LANE_SUB_GIT_S):
     """The git lane: the real insteadOf bridge check first (read-only,
     against the real global config; a local file read, standing timeout),
     then the direct ls-remote with GIT_CONFIG_GLOBAL/GIT_CONFIG_SYSTEM
@@ -496,16 +542,16 @@ def lane_git(host, budget=None):
         "hijack_rows": hijack_rows,
         "url": url,
     }
-    if budget is not None and budget.below_floor(DIAG_LANE_SUB_GIT_S):
+    if budget is not None and budget.below_floor(cap_s):
         lane["transport"] = "unavailable"
         lane["evidence"] = (
             "budget slice {0:.3f}s below the {1}s spawn floor; git "
             "ls-remote not probed".format(
-                budget.slice(DIAG_LANE_SUB_GIT_S), DIAG_MIN_SLICE_S))
+                budget.slice(cap_s), DIAG_MIN_SLICE_S))
         lane["budget_skipped"] = True
         return lane
     timeout_s = LANE_TIMEOUT_GIT if budget is None \
-        else budget.slice(DIAG_LANE_SUB_GIT_S)
+        else budget.slice(cap_s)
     rc2, out2, err2 = _run(
         ["git", "ls-remote", url, "HEAD"], timeout_s,
         extra_env_remove=("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM"))
@@ -543,7 +589,7 @@ def _curl_resolve(host, ip, timeout_s=20.0):
     return False, None, (err.strip().splitlines() or [""])[-1][:160]
 
 
-def lane_api(host, pool, budget=None):
+def lane_api(host, pool, budget=None, cap_s=DIAG_LANE_SUB_API_CANDIDATE_S):
     """The api lane: walk the candidate pool with curl --resolve; the
     diagnose budget walks the first DIAG_POOL_WALK candidates with each
     curl timeout clamped to min(api per-candidate sub-budget, remaining
@@ -555,19 +601,19 @@ def lane_api(host, pool, budget=None):
         probe_ip, probe_host = (ip.split("=", 1) + [host])[:2] \
             if "=" in ip else (ip, host)
         if budget is not None:
-            if budget.below_floor(DIAG_LANE_SUB_API_CANDIDATE_S):
+            if budget.below_floor(cap_s):
                 unprobed.append({
                     "ip": probe_ip, "host": probe_host,
                     "evidence": "budget slice {0:.3f}s below the {1}s spawn "
                                 "floor; candidate not probed".format(
                                     budget.slice(
-                                        DIAG_LANE_SUB_API_CANDIDATE_S),
+                                        cap_s),
                                     DIAG_MIN_SLICE_S),
                 })
                 continue
             got, code, evidence = _curl_resolve(
                 probe_host, probe_ip,
-                timeout_s=budget.slice(DIAG_LANE_SUB_API_CANDIDATE_S))
+                timeout_s=budget.slice(cap_s))
         else:
             got, code, evidence = _curl_resolve(probe_host, probe_ip)
         if got:
@@ -588,7 +634,7 @@ def lane_api(host, pool, budget=None):
     return lane
 
 
-def lane_browser(host, budget=None):
+def lane_browser(host, budget=None, cap_s=DIAG_LANE_SUB_BROWSER_S):
     """The browser lane: PowerShell Invoke-WebRequest (HEAD); the .NET
     stack reads the real hosts file, so this lane disagrees with the
     cleared-env git lane exactly when a local pin intercepts.  Under a
@@ -600,14 +646,14 @@ def lane_browser(host, budget=None):
                 "evidence": "powershell lane is the Windows face; "
                             "non-windows platform",
                 "status": None}
-    if budget is not None and budget.below_floor(DIAG_LANE_SUB_BROWSER_S):
+    if budget is not None and budget.below_floor(cap_s):
         return {
             "transport": "unavailable",
             "budget_skipped": True,
             "status": None,
             "evidence": "budget slice {0:.3f}s below the {1}s spawn floor; "
                         "browser lane not probed".format(
-                            budget.slice(DIAG_LANE_SUB_BROWSER_S),
+                            budget.slice(cap_s),
                             DIAG_MIN_SLICE_S),
         }
     script = (
@@ -616,7 +662,7 @@ def lane_browser(host, budget=None):
         "Write-Output ('ERR ' + $_.Exception.Message); exit 1 }}".format(host)
     )
     timeout_s = LANE_TIMEOUT_PS if budget is None \
-        else budget.slice(DIAG_LANE_SUB_BROWSER_S)
+        else budget.slice(cap_s)
     rc, out, err = _run(
         ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
         timeout_s)
@@ -876,12 +922,21 @@ def _mode_diagnose_body(args):
     pool = _pool()
     budget_s, budget_source = _diag_budget()
     budget = _DiagBudget(budget_s)
+    # U2-23 knobs: the lane caps resolve per invocation; the resolution is
+    # recorded in the budget block (source per lane).
+    git_cap, git_src = _diag_lane_budget(DIAG_LANE_GIT_ENV,
+                                         DIAG_LANE_SUB_GIT_S)
+    api_cap, api_src = _diag_lane_budget(DIAG_LANE_API_ENV,
+                                         DIAG_LANE_SUB_API_CANDIDATE_S)
+    browser_cap, browser_src = _diag_lane_budget(DIAG_LANE_BROWSER_ENV,
+                                                 DIAG_LANE_SUB_BROWSER_S)
     lanes = {}
     internal_errors = []
     for name, runner in (
-        ("git", lambda: lane_git(host, budget)),
-        ("api", lambda: lane_api(host, pool[:DIAG_POOL_WALK], budget)),
-        ("browser", lambda: lane_browser(host, budget)),
+        ("git", lambda: lane_git(host, budget, cap_s=git_cap)),
+        ("api", lambda: lane_api(host, pool[:DIAG_POOL_WALK], budget,
+                                 cap_s=api_cap)),
+        ("browser", lambda: lane_browser(host, budget, cap_s=browser_cap)),
     ):
         try:
             lanes[name] = runner()
@@ -924,6 +979,18 @@ def _mode_diagnose_body(args):
     for key in ("unprobed", "budget_skipped", "evidence"):
         if key in api_lane:
             api_report[key] = api_lane[key]
+    # U2-23 pool-state coupling: the measured candidate-pool state rides
+    # every diagnose answer, and a degraded verdict contradicted by a hot
+    # pool names the contradiction loudly (the budget is the suspect, not
+    # the window).
+    pool_state = _pool_state(api_report)
+    if degraded and pool_state["state"] == "hot":
+        reasons.append(
+            "pool-state-contradiction: {0} hot candidate(s) measured while "
+            "the verdict degraded - suspect the lane budget, not the window "
+            "(raise {1} or {2})".format(pool_state["hot"],
+                                        DIAG_LANE_GIT_ENV, DIAG_BUDGET_ENV))
+    lane_sources = {"git": git_src, "api": api_src, "browser": browser_src}
     report = {
         "schema": SCHEMA_DIAG,
         "at": _now(),
@@ -932,10 +999,17 @@ def _mode_diagnose_body(args):
         "verdict_families": list(VERDICT_FAMILIES),
         "degraded": degraded,
         "degraded_reasons": reasons,
+        "pool_state": pool_state,
         "budget": {
             "budget_s": budget_s,
             "elapsed_s": round(budget.elapsed(), 3),
             "source": budget_source,
+            "lane_s": {
+                "git": git_cap,
+                "api": api_cap,
+                "browser": browser_cap,
+                "source": lane_sources,
+            },
         },
         "lanes": {
             "git": git_lane,
@@ -971,21 +1045,43 @@ def mode_pool(args):
 
 
 def mode_prescribe(args):
-    """The offline pure decision tree; zero subprocess, zero network."""
+    """The offline pure decision tree; zero subprocess, zero network.
+    U2-23 pool-state coupling: an optional --pool-state hot|cold (the
+    caller's measured candidate-pool state, e.g. copied from a diagnose
+    answer's pool_state block) adjusts the deep-window prescription - a
+    hot pool contradicts the closed-window reading, so the prescription
+    says to re-measure with a wider lane budget before waiting."""
     symptom = args.symptom or ""
     if symptom not in SYMPTOM_FAMILIES:
         sys.stderr.write(
             "USAGE: --symptom must be one of: {0}\n".format(
                 ", ".join(SYMPTOM_FAMILIES)))
         return 2
+    pool_state = getattr(args, "pool_state", None)
+    if pool_state is not None and pool_state not in ("hot", "cold"):
+        sys.stderr.write(
+            "USAGE: --pool-state must be hot or cold (the measured "
+            "candidate-pool state)\n")
+        return 2
     body = build_prescription(symptom)
+    steps = list(body["steps"])
+    note = body["note"]
+    if symptom == "deep-window" and pool_state == "hot":
+        steps.append(
+            "pool-state contradiction: a hot candidate was measured - "
+            "re-run diagnose with a wider lane budget ({0}) before "
+            "waiting; the window reading may be budget-shaped".format(
+                DIAG_LANE_GIT_ENV))
+        note = ("closed-window reading contradicted by a hot candidate: "
+                "re-measure before waiting")
     report = {
         "schema": SCHEMA_PRESCRIBPTION,
         "at": _now(),
         "symptom": symptom,
+        "pool_state": pool_state,
         "self_heal": body["self_heal"],
-        "steps": body["steps"],
-        "note": body["note"],
+        "steps": steps,
+        "note": note,
     }
     print(json.dumps(report, sort_keys=True))
     _maybe_json(args, report)
@@ -1311,16 +1407,16 @@ def selftest():
     saved_lane_browser = globals()["lane_browser"]
     saved_compose = globals()["compose_verdict"]
 
-    def _v8_stub_git(host, budget=None):
+    def _v8_stub_git(host, budget=None, cap_s=None):
         return {"transport": "ok", "evidence": "", "hijack_rows": []}
 
-    def _v8_stub_api(host, pool, budget=None):
+    def _v8_stub_api(host, pool, budget=None, cap_s=None):
         return {"hot": ["140.82.112.3"], "cold": [], "rows": []}
 
-    def _v8_stub_browser(host, budget=None):
+    def _v8_stub_browser(host, budget=None, cap_s=None):
         return {"transport": "ok", "evidence": "", "hijack_rows": []}
 
-    def _v8_boom_lane(host, budget=None):
+    def _v8_boom_lane(host, budget=None, cap_s=None):
         raise RuntimeError("v8 injected lane failure")
 
     def _v8_boom_compose(git_lane, api_lane, browser_lane):
@@ -1442,6 +1538,13 @@ def main(argv=None):
     parser.add_argument("--confirm-ip", dest="confirm_ip", default=None,
                         help="repin: must equal --target-ip verbatim (the "
                              "CLI-side twin of the server release law)")
+    parser.add_argument("--pool-state", dest="pool_state", default=None,
+                        choices=("hot", "cold"),
+                        help="prescribe only (U2-23): the measured "
+                             "candidate-pool state from the last diagnose; "
+                             "a hot pool contradicts the deep-window "
+                             "reading and the prescription says to "
+                             "re-measure first")
     parser.add_argument("--pool", dest="pool", default=None,
                         help="pool mode: comma separated candidate IPs "
                              "(env ROCWASH_NET_POOL is the default source)")

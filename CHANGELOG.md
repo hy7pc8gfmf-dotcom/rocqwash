@@ -2,7 +2,7 @@
 
 > **CHANGELOG.md**: the distilled, reader-facing change ledger of the rocqwash
 > tool faces, Keep-a-Changelog style; the `[Unreleased]` section distills the
-> key points of the v35-v39 work streams.
+> key points of the v35-v66 work streams.
 >
 > Purpose.  Index the repository's user-visible changes on one public surface.
 >   Per-round detail lives in `更新账.md` and in each tool's docstring /
@@ -26,8 +26,6 @@
 >
 > Exit-codes.  Not applicable: this face carries no execution surface; the
 >   tools it indexes keep their own 0/1/2/9 exit-code contracts.
-
-## [Unreleased]
 
 ## [Unreleased]
 

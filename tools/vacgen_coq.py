@@ -281,6 +281,17 @@ def scan_group_end(s, start):
 STATEMENT_DECL_RE = re.compile(
     r"^[ \t]*(Theorem|Lemma|Corollary|Proposition|Example|Remark|Fact)"
     r"[ \t]+([A-Za-z_][A-Za-z0-9_']*)")
+# U3-9 (PRM-FBUP3-20261229, the GAP-[PRMFBUP2]-[29] cure): a Prop-valued
+# definition head is a statement carrier.  `Definition name : Prop := body.`
+# (optionally with parenthesized binders before the type colon) enumerates
+# alongside the assertion set; the pre-assign type face decomposes as the
+# assertion face.  Non-Prop definitions never enumerate, so definition-heavy
+# real files keep their coverage counts unchanged.  The Prop type face must
+# sit on the decl line itself (a wrapped type face does not enumerate -
+# declared limitation, word-face level, same as the attribute-prefixed
+# spellings above).
+DEFINITION_HEAD_RE = re.compile(
+    r"^[ \t]*(Definition)[ \t]+([A-Za-z_][A-Za-z0-9_']*)")
 # Full names via the namespace/section/end stack (the tree_audit pattern):
 # Module / Section / Namespace openers push a frame, End <name> pops it.
 # `Module Type ...` frames carry no statements and are skipped.
@@ -289,11 +300,43 @@ MODULE_OPEN_RE = re.compile(
 MODULE_END_RE = re.compile(r"^[ \t]*End[ \t]+([A-Za-z_][A-Za-z0-9_']*)")
 
 
+def definition_prop_line(line):
+    """True when a Definition decl line carries the Prop-valued spelling:
+    the first bracket-depth-zero ':' on the line (binders are parenthesized,
+    so their colons sit at depth one) is followed by the exact word `Prop`
+    before any top-level ':='; a colon-less or non-Prop definition line is
+    False.  Bracket-depth aware over the single line, never raises."""
+    dm = DEFINITION_HEAD_RE.match(line)
+    if not dm:
+        return False
+    depth = 0
+    i = dm.end()
+    n = len(line)
+    while i < n:
+        c = line[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth > 0:
+                depth -= 1
+        elif depth == 0 and c == ":":
+            rest = line[i + 1:].lstrip()
+            if rest.startswith("Prop") and (
+                    len(rest) == 4
+                    or not (rest[4].isalnum() or rest[4] == "_")):
+                return True
+            return False
+        i += 1
+    return False
+
+
 def collect_v_decls(src):
     """(masked, decls) - line-start assertion enumeration over the masked text.
 
     Each decl carries its open-stack snapshot and the assembled full name at
-    enumeration time (Module/Section/Namespace frames joined with '.')."""
+    enumeration time (Module/Section/Namespace frames joined with '.').
+    U3-9: Prop-valued Definition heads enumerate too (definition_prop_line
+    gate); non-Prop definitions stay outside the enumeration."""
     masked = mask_coq_text(src)
     decls = []
     stack = []
@@ -302,6 +345,8 @@ def collect_v_decls(src):
     for line in masked.split("\n"):
         line_no += 1
         dm = STATEMENT_DECL_RE.match(line)
+        if dm is None and definition_prop_line(line):
+            dm = DEFINITION_HEAD_RE.match(line)
         if dm:
             decls.append({"kw": dm.group(1), "name": dm.group(2),
                           "line1": line_no,
@@ -496,9 +541,16 @@ def decompose_statement(text):
     Returns {kw, name, binders:{data, hypotheses}, premises, conclusion,
     premiseShape}.  A ':=' in the assertion face (an Example-definition
     spelling) raises non-assertion-declaration - an honest UNPARSED row,
-    mirroring the sibling's C4.2 front gate (vacgen.py:674-681)."""
+    mirroring the sibling's C4.2 front gate (vacgen.py:674-681) - except a
+    Definition head with a Prop type face, which splits at the assign and
+    decomposes the pre-assign face (U3-9, the GAP-[PRMFBUP2]-[29] cure)."""
     masked = mask_coq_text(text).strip()
     m = STATEMENT_DECL_RE.match(masked)
+    if m is None:
+        # U3-9: the Prop-valued definition spelling decomposes too - the
+        # enumeration gate guarantees only `Definition name ... : Prop ...`
+        # heads reach here on this branch.
+        m = DEFINITION_HEAD_RE.match(masked)
     if not m:
         raise ParseError("statement head is not a Rocq assertion keyword face")
     kw, name = m.group(1), m.group(2)
@@ -513,8 +565,22 @@ def decompose_statement(text):
     else:
         raise ParseError("statement face does not end at its terminating period")
     if find_top_assign(type_text) >= 0:
-        raise ParseError("non-assertion-declaration: ':=' in the assertion face "
-                         "(definition spelling, not a statement face)")
+        # U3-9 (PRM-FBUP3-20261229, GAP-[PRMFBUP2]-[29] cure): a Definition
+        # head splits at the top-level ':=' - the pre-assign type face is the
+        # assertion face - when that face is a Prop type face (the
+        # Prop-valued definition spelling this face enumerates); every other
+        # definition spelling keeps the honest non-assertion rejection.
+        if kw == "Definition":
+            pre = type_text[:find_top_assign(type_text)].strip()
+            if re.search(r"(^|[^\w'])Prop$", pre):
+                type_text = pre
+            else:
+                raise ParseError(
+                    "non-assertion-declaration: ':=' in the assertion face "
+                    "(definition spelling without a Prop type face)")
+        else:
+            raise ParseError("non-assertion-declaration: ':=' in the assertion "
+                             "face (definition spelling, not a statement face)")
     group_binders = parse_binder_region(binder_region)
     forall_binders, legs, conclusion = split_type_chain(type_text)
     data, hypotheses = [], []
@@ -1168,9 +1234,13 @@ SELFTEST_FIXTURE_V = (
     "Proof. Admitted.\n"
 )
 
-# Batch end-to-end fixture: the fixture above plus one unterminated statement
+# Batch end-to-end fixture: the fixture above plus the U3-9 Definition:Prop
+# carrier (enumerated, decomposed at its pre-assign Prop type face), one
+# non-Prop definition that must NOT enumerate, and one unterminated statement
 # that must surface as an honest UNPARSED row (never a crash, never a drop).
 BATCH_SELFTEST_FIXTURE_V = SELFTEST_FIXTURE_V + (
+    "Definition coqst_defprop_carrier : Prop := 1 = 1.\n"
+    "Definition coqst_defnat_hidden : nat := 3.\n"
     "Lemma coqst_bad_unclosed : forall x : nat, (x <= x\n"
 )
 
@@ -1411,6 +1481,9 @@ def do_selftest(ts_utc):
             with open(os.path.join(out_root, "reports", "stmt_005.json"),
                       encoding="utf-8") as fh:
                 rep5 = json.load(fh)
+            with open(os.path.join(out_root, "reports", "stmt_006.json"),
+                      encoding="utf-8") as fh:
+                rep6 = json.load(fh)
             with open(os.path.join(out_root, "summary.json"),
                       encoding="utf-8") as fh:
                 summ = json.load(fh)
@@ -1418,15 +1491,21 @@ def do_selftest(ts_utc):
             conds = {
                 "rc": rc == 0,
                 "statuses": [r["status"] for r in summ["rows"]]
-                == ["OK", "OK", "OK", "OK", "UNPARSED"],
-                "summary-counts": (summ["counts"]["statements"] == 5
-                                   and summ["counts"]["ok"] == 4
+                == ["OK", "OK", "OK", "OK", "OK", "UNPARSED"],
+                "summary-counts": (summ["counts"]["statements"] == 6
+                                   and summ["counts"]["ok"] == 5
                                    and summ["counts"]["unparsed"] == 1),
-                "unparsed-row": (rep5["status"] == "UNPARSED"
-                                 and bool(rep5["parseError"])
-                                 and rep5["l3"] is None),
+                "unparsed-row": (rep6["status"] == "UNPARSED"
+                                 and bool(rep6["parseError"])
+                                 and rep6["l3"] is None),
                 "statement-evidence": os.path.isfile(
-                    os.path.join(out_root, "sources", "stmt_005.v")),
+                    os.path.join(out_root, "sources", "stmt_006.v")),
+                "definition-prop-face": (
+                    rep5["status"] == "OK"
+                    and rep5["head"]["kw"] == "Definition"
+                    and rep5["head"]["name"] == "coqst_defprop_carrier"
+                    and rep5["conclusionFace"] == "Prop"
+                    and rep5["premises"] == []),
                 "l1-face": (rep1["head"]["fullName"]
                             == "CoqstWrap.coqst_real_lt_prem_ne_concl"
                             and rep1["premiseFace"] == "(Hq : real_lt real_zero q)"
@@ -1450,6 +1529,50 @@ def do_selftest(ts_utc):
         vec("batch-e2e-summary-consistency", ok, detail)
     except Exception as exc:  # a vector crash is a RED, not a crash
         vec("batch-e2e-summary-consistency", False, "vector raised: %r" % (exc,))
+
+    # T9 - U3-9 Definition:Prop enumeration gate (PRM-FBUP3-20261229, the
+    # GAP-[PRMFBUP2]-[29] cure): the Prop-valued spelling enumerates and
+    # decomposes at its pre-assign Prop type face (binders ride the premise
+    # side); a non-Prop definition never enumerates; an assign with no type
+    # face never enumerates.
+    def definition_prop_vector():
+        probe = (
+            "Definition defp_bare : Prop := 1 = 1.\n"
+            "Definition defp_binder (x : A) : Prop := x = x.\n"
+            "Definition defn_hidden : nat := 3.\n"
+            "Definition defn_notype := 3.\n"
+        )
+        masked, stmts = fixture_statements(probe)
+        names = [d["full"] for d, _, _ in stmts]
+        by_name = {d["name"]: (d, cap, err) for d, cap, err in stmts}
+        d_bare, cap_bare, err_bare = by_name["defp_bare"]
+        d_binder, cap_binder, err_binder = by_name["defp_binder"]
+        stmt_bare = decompose_statement(cap_bare)
+        stmt_binder = decompose_statement(cap_binder)
+        conds = {
+            "enumerated-exactly-two": names
+            == ["defp_bare", "defp_binder"],
+            "kw": (d_bare["kw"] == "Definition"
+                   and d_binder["kw"] == "Definition"),
+            "bare-decomposed": (err_bare is None
+                                and stmt_bare["conclusion"] == "Prop"
+                                and stmt_bare["premises"] == []),
+            "binder-decomposed": (err_binder is None
+                                  and stmt_binder["conclusion"] == "Prop"
+                                  and stmt_binder["binders"]["data"]
+                                  == [{"name": "x", "type": "A"}]
+                                  and stmt_binder["premises"] == []),
+            "hidden-not-enumerated": ("defn_hidden" not in names
+                                      and "defn_notype" not in names),
+        }
+        return all(conds.values()), \
+            " ".join("%s=%s" % (k, conds[k]) for k in sorted(conds))
+
+    try:
+        ok, detail = definition_prop_vector()
+        vec("definition-prop-enumeration-gate", ok, detail)
+    except Exception as exc:  # a vector crash is a RED, not a crash
+        vec("definition-prop-enumeration-gate", False, "vector raised: %r" % (exc,))
 
     print("== vacgen-coq selftest: %d vectors, %d pass, %d fail, %d skip =="
           % (total[0], total[0] - len(failures) - len(skips),

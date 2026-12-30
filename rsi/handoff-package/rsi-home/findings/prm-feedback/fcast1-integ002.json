@@ -1,0 +1,10 @@
+{
+  "seat": "fcast1-integ002",
+  "batch": "SETCI-RSI-INTEG-002",
+  "role": "CP2-blind-prereg",
+  "pack_md5": "c55fa76989960d594a062152b6ccf042",
+  "forecast": "MATCH",
+  "grade": "G2",
+  "confidence": "MED",
+  "prereg_path": "findings/prereg-integ002.json"
+}

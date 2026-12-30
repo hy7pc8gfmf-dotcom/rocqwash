@@ -652,13 +652,24 @@ def automerge_leg(token, repo):
         # (verified live, e73a34a: zero runs). workflow_dispatch
         # is the documented suppression exception - trigger ci.yml at the
         # base branch so the merge commit is judged on its own.
+        # RED-CI-02 (20261223): the same suppression starves the Rocq
+        # certification battery. coq-verify.yml now carries
+        # workflow_dispatch (plus push: [main] for the manual-merge path),
+        # so the judge dispatches it at the same base ref beside ci.yml,
+        # and one output line reports both dispatch outcomes.
+        base_ref = (pr.get("base") or {}).get("ref") or "main"
         _, perr = gh_api(token, "/repos/%s/actions/workflows/%s/dispatches"
                          % (repo, WF_FILE), method="POST",
-                         body={"ref": (pr.get("base") or {}).get("ref")
-                               or "main"})
-        out.append("#%d post-merge CI %s"
-                   % (num, "dispatched@main" if not perr
-                      else "dispatch refused: %s" % perr))
+                         body={"ref": base_ref})
+        _, cerr = gh_api(token, "/repos/%s/actions/workflows/%s/dispatches"
+                         % (repo, "coq-verify.yml"), method="POST",
+                         body={"ref": base_ref})
+        out.append("#%d post-merge CI %s / battery %s"
+                   % (num,
+                      "dispatched@" + base_ref if not perr
+                      else "dispatch refused: %s" % perr,
+                      "dispatched@" + base_ref if not cerr
+                      else "dispatch refused: %s" % cerr))
     if not out:
         out = ["no open supply/* PRs"]
     return out

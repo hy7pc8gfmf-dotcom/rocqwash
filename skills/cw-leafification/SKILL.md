@@ -104,3 +104,38 @@ description: ConstructiveWorld heavy-artifact identification and leafification S
 ## 9. 诚实边界
 
 全部阈值是单战役/单件回归实证（KB70·pn2/pn5·qwall_cp89·P1-B），非机制推导；「同墙族跨代复发⟹陈述形态嫌疑」是判别规则非因果证明——改层裁决仍须逐案读上游规格本意。在飞结果不预记；先读盘面与账面，再读规程与本文。
+
+
+## 10. dated 路由增补（20261221·wave SETCI-RSI-EXTRACT-DESIGN-001）
+
+- gate7 提取面 1800s 帽族八件（LW3FamScale/LW3JointFill/cwb_skirt_b27/32/33/34/40/42·CI_Set §七 D5）：**Tier-SKIP 先行**（closure-fp 基线跳过·写侧捷径·RX-18·CI_Set §八 E-1）；叶化＝fp 恒变件（基线不收敛）时的结构根治后手。判据＝跳过机器活后仍帽烧 → 叶化候令升格（帽烧响红进 triage·禁静默吞）。锚：卡 E-CI-EXTRACTION-TIERSKIP-ATOMICPROMO-20261221·cw-ci-sop §6·J。
+
+
+## 11. dated 前提校验增补（20261222·证书面提取爆炸病·派发席双例实弹）
+
+- **叶化前提=文件尺寸先测**（≥120KB/2500 行确诊线）：**提取重件级效果（30min 帽烧/干磨/每炉复发）不构成叶化前提**——小文件（10-15KB）可因证明常量误入 Separate Extraction 名单产生提取爆炸（白皮书 `extraction-cert-explosion-whitepaper-v1.0-20261221.md` §2 误诊史·八重件实测推翻叶化全案）。
+- 症状→先走判决树（cw-ci-sop §4 禁忌 26·卡 E-CI-EXTRACTION-CERT-EXPLOSION-20261221）：小文件+零 stderr+确定性超时+名单含证明常量=提取爆炸病→A 规则名单过滤（非叶化）；真重提取件（名单纯程序常量仍磨）→本技能叶化轨道照旧。
+
+## 12. dated 判例增补（20261229·aux_c 三叶拆分·墙链+fold40 收官批·EXP-20261228-0001）
+
+- **拆刀位=实测电池定，线性外推禁**：fz 桥点成本非单调（pt39 29.2min＞pt40 16.4min·n↑ 次数↑ 但系数结构可反直觉）——候选刀位先跑本地 del-vo 电池（帽=CI 帽 2700s×0.8 安全线），全叶过线才落刀（c1={37,38} 724s/c2={39} 1750s/c3={40} 987s 全过·aux_c 单叶 4308s 必炸 CI 帽案）。
+- **语句面零丢失机检形**：桥逐段 verbatim 迁移+Lemma multiset 等集断言（36/36）——机检断言代替人眼逐桥比对；桥名不动仅换消费者 Require 行=改动面最小形。
+- **退役双册同步**：被拆母件退役=git rm+order.txt 删行+_CoqProject 裸基名删行三件同批（禁忌 23 在拆分场景的重申）。
+- **险绿记账义务**：实测离 CI 帽 <10min 的绿叶必须记 GAP 险绿账（b 叶 {33..36} 38.4min/帽 45min 案·下波轮换重验或预拆）。
+- 详 CI_Set.md §十三 D-W3·prescriptions RX-35。
+
+
+## 关联索引（xlink·文档交联）
+
+> 技能席修订段（20261229·SKILL-XLINK-RESTORE-20261229 P4 十二技能交联·SHARED-BRIEF-RESTORE-20261229 §5＋wf 脚本 HUB 授权·追加式落形·既有 125 行零字节改动）。坐标一律 roots.json 别名形（解析唯一入口=`vlt:xlink/xlink_query.py` 读 `vlt:xlink/roots.json`·人读行禁绝对路径）。
+
+①`ciroot:whitepapers/heavy-artifact-leafification-whitepaper-v2.0.md`（canon-chain·seed）——重件识别与叶子化拆分技术规程 v2.0＝CI-12 名册条目（重件判定/叶面化三律/禁薄壳/工程价值闸·本技能蒸馏底本）。
+②`knowledge:docs/重件识别与叶子化拆分技术规程-v2.0-20261205.md`（canon-chain·seed）——本技能正典单源（内容 v2.2·文件名按路径稳定惯例保持 v2.0 名·修订链见该件 §0 头）。
+③`ciroot:cards/E-CI-BORNEDGE-GRADECANON-MAGICCURE-20261217.md`（depends·seed）——CI-114 卡：Born 边律/GRADE CLEAN4B/提取面 magic 载体特化术（§5 提取双面 magic 0/0 同域判例·提取秒表 1368s→8.1s）。
+④`ciroot:docs/extraction-cert-explosion-whitepaper-v1.0-20261221.md`＋`ciroot:cards/E-CI-EXTRACTION-CERT-EXPLOSION-20261221.md`（depends·seed）——提取爆炸病档案与卡（§11 叶化前提=文件尺寸先测·小文件误诊史八重件实测推翻叶化全案）。
+⑤`ciroot:cards/E-CI-EXTRACTION-TIERSKIP-ATOMICPROMO-20261221.md`＋`ciroot:CI_Set.md`（depends·seed）——§10 gate7 帽族 Tier-SKIP 先行路由锚（RX-18·CI_Set §八 E-1）；CI_Set §十三 D-W3/RX-35 aux_c 三叶拆分判例（§12·拆刀位实测电池/险绿 GAP 账）。
+⑥查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related`｜`--backlinks`｜`--hotspots`——xlink 查询 CLI（总索引 `knowledge:xlink/INDEX.md`·排查树 `--tree "<症状>"`）。
+⑦经验域热点（index-only 零触）：`knowledge:cards/E-STAGING-919-B6KERNEL-OOM重件单发-锁名sed瑕疵-20261004.md`——OOM 重件单发亡体形（§4 发射序「重件单叶独占温控守卫」同域·delta-CPU 判活≠能完赛·判死双检物证分账）。
+
+候选对齐注：本波十二技能夹并组交联（各席 hub-map 席内自铸·SHARED-BRIEF §5）；姊妹夹 cw-heavy-piece-joint 同规程同卡（联合判定入口→本夹施工面）。
+canon lag 注：zcode master=本席唯一写面（镜像三步与 repo `repo:skills/` 回刷归 P5 driver/P3 ②车厢·禁自同步）——repo 侧现=旧快照，本修订 lag 候 P3 回刷＋P5 注入 xlink:auto 块＋四址矩阵对齐。

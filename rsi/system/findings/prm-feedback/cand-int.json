@@ -1,0 +1,60 @@
+{
+  "schema": "prm-feedback/1",
+  "wave": "SETCI-RSI-INTEG-001",
+  "seat": "cand-int",
+  "leg": "cross-home candidate backflow (add-only): re-scan 4 sibling homes' candidates/ at integration time, md5-dedup against live home, land new candidates with source field per ask, byte-verified",
+  "round": "r1",
+  "batch": "SETCI-RSI-INTEG-001",
+  "base": "live candidates/ pre-state 5 cand + README; sibling re-scan window 2026-12-19T04:43-04:47+08:00 (inventory snapshot 04:32:02 re-read per its in-flight note); origin md5s re-measured before copy = zero drift vs inventory pins",
+  "verdict": "reflow-2-candidates-landed-1-blocker-source-key-conflict",
+  "counts": {
+    "homes_reread": 4,
+    "shared_copies_deduped_out": 8,
+    "new_candidates_found": 2,
+    "new_candidates_beyond_inventory": 0,
+    "candidates_integrated": 2,
+    "source_field_added_exact_per_ask": 1,
+    "verbatim_copy_source_blocked": 1,
+    "origin_fields_modified": 0,
+    "existing_live_files_modified": 0,
+    "byte_verbatim_proof": "cand-101 strip-insert==origin bytes; cand-skirt-201 live_md5==origin_md5==0b05ad5e1548c5ab746ca1a37eddfc30",
+    "live_candidates_files_after": 7,
+    "protected_face_writes": 0
+  },
+  "mcp_faces_consumed": ["skills_get", "capability_index", "exp_list", "exp_append", "usage_audit"],
+  "usage_audit": {"verdict": "CONSUMED", "faces_hit_count": 3, "red_rows": 0, "unknown_faces": 0, "stickiness": "p1-p4 all present", "scan": "findings/cand-int.md"},
+  "exp_ledger_id": "EXP-20261218-0117",
+  "blockers": [
+    "cand-skirt-201.json: origin already carries \"source\": \"SKIRTPREP-20261218 report step (rsi-cand-skirt)\" at :189 (minting-step provenance, not a home address); adding source=D:/ComplexAnalysis/attn/_m2s317-skirtprep-20261218 would require overwriting that field (violates keep-rest-verbatim) or emitting a duplicate JSON key (malformed); sibling homes are read-only to this seat. Landed byte-verbatim (data complete, home provenance carried by ledger prov row + inventory + findings/cand-int.md). Ruling options: (a) keep as-is; (b) wave-owner dated order to rename the origin step-provenance key or authorize an alias key (e.g. source_home) on the live copy, then the field can be added."
+  ],
+  "not_applicable_registrations": [
+    {"face": "prm_pack", "reason": "integration seat, no candidate claim of its own to pack (PRM five-point chain belongs to candidate/judge/apply steps)", "substitute": "receipt rides prm_feedback={path,count}"},
+    {"face": "prm_score", "reason": "no blind-judge rows exist to score (zero judging rounds by this seat)", "substitute": "same as above"},
+    {"face": "prm_route", "reason": "no judge verdict x grade x confidence triple to route", "substitute": "same as above"},
+    {"face": "prm_ledger", "reason": "this seat's write face is candidates/ add-only files, not the PRM calibration ledger; no admission round of its own", "substitute": "admission bookkeeping stays with apply-seat prm_ledger appends"},
+    {"face": "tree_audit", "reason": "zero .v tree face consumed (backflow objects are candidates JSON metadata files; zero-CPU law: no compile/extract/attest)", "substitute": "per-home tree_audit receipts already on disk (e.g. _m2s317-inv119-prep-20261218/findings/treeaudit-stage119-doctor.json)"}
+  ],
+  "cli_face_registrations": [
+    "python -I binary copy + source-line surgical insertion + 4-way verification (byte-strip==origin, JSON deep-equal minus source, key-order, no-collision pre-check) = CLI-face registered (parsing/copy face, not a rocqwash tool CLI live call)",
+    "find/stat/md5sum/ls = directory census, mtime and fingerprint cross-tables (CLI-face registered); gh api: zero calls (no network need this seat)"
+  ],
+  "exp_search_result": "symptom strings 回流整合/cross-home/分家: zero hits over the full 26-row exp_list index (independent re-check, honest no-hit registration); consumed card ENG-report-slice-truncation-kills-pending-items (decision fields carried in full); applied card ENG-verify-fingerprint-before-citing-canonical (origin md5 re-measured before copy, zero drift)",
+  "observations": [
+    "re-scan at integration time confirms exactly the inventory's 2 new candidates; monsterclean/res87 carry only the shared 5-copy set (+README) = zero new faces",
+    "skirtfix wave in flight at skirtprep home (wf 04:24:01, ledger row 04:28:38) - its candidates/ showed no new file at 04:44+08:00; later mints need a future snapshot",
+    "cand-101 embedded PRM face carried verbatim (prm_pack.md5=7b1cd4e8…, claimed_outcome=no-advance-claimed -> mechanical L0 route); cand-skirt-201 judge_pack_md5=b286ad99… carried verbatim; keep/discard still belongs to blind judge / wave owner per attach-to-PRM law - this seat integrates, never judges",
+    "candidates/README.md and existing cand-001..005 untouched (md5-identical before/after) = add-only discipline held",
+    "E10-c/E11-c remain findings-only (registry untouched); noise refresh stays doctor-exclusive; neither touched by this seat"
+  ],
+  "deliverables": [
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/candidates/cand-101-inv119-wound-prescriptions.json (new, source-inserted, md5 2f6c8f4c267713f35b406bd425245433)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/candidates/cand-skirt-201.json (new, byte-verbatim, md5 0b05ad5e1548c5ab746ca1a37eddfc30)",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/cand-int.md",
+    "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/cand-int.json"
+  ],
+  "prm_feedback": {
+    "path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/prm-feedback/cand-int.json",
+    "count": 5
+  },
+  "updated": "2026-12-19"
+}

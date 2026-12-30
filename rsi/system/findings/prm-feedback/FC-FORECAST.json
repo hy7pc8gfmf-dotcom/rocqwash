@@ -1,0 +1,26 @@
+{
+  "round": "SETCI-RSI-MINT-20261216-fcast1-blind-prereg",
+  "rubric_ver": "R-PRM-1.4",
+  "domain": "setci-rsi-mint-blind-prereg",
+  "pilot_n": 1,
+  "metrics": {
+    "pack_md5": "736f33a396703c91834fcdd2e02e947a",
+    "pack_rubric_stamp": "R-PRM-1.2",
+    "judged_under": "R-PRM-1.4",
+    "rubric_stamp_discrepancy_registered": 1,
+    "evidence_items": 16,
+    "evidence_verify_ok": 16,
+    "facets_total": 4,
+    "facets_direct_evidence": 3,
+    "facets_partial_evidence": 1,
+    "adverse_evidence_items": 2,
+    "forecast": "MATCH",
+    "grade": "G2",
+    "confidence": "MED",
+    "predicted_route": "spot-check",
+    "ground_truth": null
+  },
+  "verdict": "pending",
+  "actor": "FC-FORECAST",
+  "batch": "SETCI-RSI-MINT-20261216"
+}

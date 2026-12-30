@@ -40,7 +40,9 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 
 TOOL = "ai_flavor.py"
 SCHEMA = "rocqwash.ai-flavor.report/1"
@@ -271,12 +273,35 @@ def collect_tree(root):
 
 
 def scan_tree(root, word_map, exempted):
-    """Scan a tree; aggregates battery line counts and per-file hits."""
+    """Scan a tree; aggregates battery line counts and per-file hits.
+
+    U2-22 (PRM-FBUP2-20261221, ZB52:6): an undecodable file is a per-file
+    error row, not a run abort - tree mode stops conflating usage error
+    with data error, so one bad byte cannot erase the census of the
+    remaining faces and the exit code no longer reads as a usage error.
+    The report carries the error rows under "errors" (key absent when
+    empty) and each one is named on stderr.  Exit-code contract pin: the
+    verdict stays computed from the scanned bytes (CLEAN/RED as before);
+    error rows are data on this report-only face, read from
+    report["errors"], never a silent skip.  Single-file mode keeps the
+    loud unreadable-target refusal (a single undecodable target is a
+    genuine usage error, unchanged)."""
     batteries = {}
     em_total = 0
     hits = []
+    errors = []
     for path in collect_tree(root):
-        text = read_text(path)
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                text = handle.read()
+        except (OSError, UnicodeDecodeError) as exc:
+            relative = os.path.relpath(path, root).replace(os.sep, "/")
+            reason = "undecodable or unreadable target: %s (%s)" % (relative, exc)
+            errors.append({"file": relative, "error": reason})
+            sys.stderr.write("TREE-ERROR: %s (the file is skipped as a "
+                             "named error row; the census of the remaining "
+                             "faces continues)\n" % reason)
+            continue
         report = detect_text(text, word_map)
         relative = os.path.relpath(path, root).replace(os.sep, "/")
         if os.path.realpath(path) in exempted:
@@ -294,13 +319,16 @@ def scan_tree(root, word_map, exempted):
         if wording or report["em_dash_count"]:
             print("%s wording_lines=%d em_dash=%d"
                   % (relative, wording, report["em_dash_count"]))
-    return {
+    result = {
         "schema": SCHEMA,
         "file": root,
         "batteries": batteries,
         "em_dash_count": em_total,
         "hits": hits,
     }
+    if errors:
+        result["errors"] = errors
+    return result
 
 
 def print_battery_summary(report):
@@ -428,6 +456,30 @@ def run_selftest(word_map_path, word_map):
            verdict_of(clean_report) == ("CLEAN", EXIT_CLEAN)
            and verdict_of(polluted_report) == ("RED", EXIT_HITS)
            and verdict_of(em_report) == ("RED", EXIT_HITS))
+
+    # tree continuity (U2-22, PRM-FBUP2-20261221): one undecodable file in
+    # a tree lands a named error row and the remaining faces still census
+    # (the ZB52:6 abort erased the whole run and answered exit 2).
+    tree_dir = tempfile.mkdtemp(prefix="ai_flavor_tree_")
+    try:
+        clean_name = os.path.join(tree_dir, "clean_probe.py")
+        with open(clean_name, "w", encoding="utf-8") as handle:
+            handle.write("def add(a, b):\n    return a + b\n")
+        bad_name = os.path.join(tree_dir, "broken_face.py")
+        with open(bad_name, "wb") as handle:
+            handle.write(b"\xd5\xfe not utf-8\n")
+        tree_report = scan_tree(tree_dir, word_map, set())
+        rel_bad = "broken_face.py"
+        record("tree_undecodable_is_error_row",
+               tree_report.get("errors")
+               and tree_report["errors"][0]["file"] == rel_bad
+               and "undecodable" in tree_report["errors"][0]["error"]
+               and not tree_report["hits"]
+               and tree_report["em_dash_count"] == 0
+               and verdict_of(tree_report) == ("CLEAN", EXIT_CLEAN),
+               "errors=%r" % (tree_report.get("errors"),))
+    finally:
+        shutil.rmtree(tree_dir, ignore_errors=True)
 
     # seed-guard refusal vectors: mutated copies of the live map must be
     # refused by the load_word_map validation core (corrupt seed is a typed

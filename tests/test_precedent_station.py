@@ -42,7 +42,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATION = os.path.join(REPO, "wrapper", "precedent_station.py")
 NAMES = os.path.join(REPO, "names", "mac_stmt_names.py")
 GATE4 = os.path.join(REPO, "verify", "gate4_comment_guard.py")
-NAMES_FROZEN_MD5 = "9e26c0db2c60ced3629a13a821bdf615"   # frozen value registered in the update ledger section three
+NAMES_FROZEN_MD5 = "b1535887c2b6e13bba43168f2232c752"   # frozen value registered in the update ledger section three; rt-GOV-1 re-pin 20261226 (heavy-piece transparency gate wave S-1, prior value 9e26c0db2c60ced3629a13a821bdf615 = the generation-7 freeze)
 GATE4_FROZEN_MD5 = "c044b2b3179e5717afb760750db2f84c"   # frozen value registered in the update ledger section three
 
 HEADER = """(* precedent_station_fixture.v - 三判例验收站夹具（rocqwash tests/自造·零外部素材）。

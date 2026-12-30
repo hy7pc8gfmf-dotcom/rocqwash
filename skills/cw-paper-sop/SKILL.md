@@ -193,3 +193,19 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## EN summary
 
 Ten stages turn a certified codebase into a submittable paper: mining topology, topic outline, verbatim archive and verdict verification, literature benchmarking, six master-template laws, proof-body verification, three-tier review, revision, re-review, citation confluence, and a mechanical final gate with five checks. Claims are graded in three tiers, and the honesty face routes open items explicitly instead of hiding them. Literature evidence carries A/B/C confidence tiers, and no-evidence cases are registered rather than padded.
+
+## 关联索引（xlink·文档交联）
+
+> P4 席位修订段（20261229·SKILL-XLINK-RESTORE-20261229 波·SHARED-BRIEF-RESTORE-20261229 §5 授权·pilot mcp-calling 先例逐字·追加式落形·既有字节零改动）。坐标一律 roots.json 别名形（alias:relpath·解析唯一入口=xlink_query 读 roots.json·人读行禁绝对路径）。
+
+①`knowledge:docs/从零论文构建方法论白皮书-v1.0-20260927.md`（entry-point·seed）——论文构建纲领白皮书正本：本技能=其执行级浓缩（白皮书「上位关系」条款明文互指）。
+②`ciroot:CI_Set.md`（canon-chain·seed）——Set 仓 CI 工艺总索引：素材源（已认证代码库）的认证基线与 gate 全案，W2 引用资格核验对照面。
+③`knowledge:docs/技术白皮书-审稿驱动论文学术化修订方法论-20260904.md`（depends·seed）——审稿驱动学术化修订方法论：段 6 修订/段 7-8 审稿复审与外部评审消化的方法论同族。
+④`knowledge:docs/纯构造性纲领与红线律白皮书-v2.0-20261008.md`（canon-chain·seed）——纯构造性纲领与红线律：素材面认证红线与诚实面强制的法理上游（§1 六条宪法同源）。
+⑤`knowledge:cards/E147-发表版docx生成-md2docx中文排版流程.md`（source-system·seed·经验域热点·index-only 零触）——发表版 docx 中文排版流程卡：晋升正本后随稿产出段。
+⑥`knowledge:cards/E-STAGING-1810-MUTUALBLIND-REVIEW-SIXCHECK-20261012.md`（depends·seed·经验域热点·index-only 零触）——互盲复核六项法卡：独立复核形（判据只来自原典与盘面机械实测·回执是对账对象非判据源）——复审×修正交叉滚动（§8）的经验卡近邻。
+
+查询命令形：`python -I vlt:xlink/xlink_query.py --search "<词>"`｜`--related <alias:relpath>`｜`--backlinks <alias:relpath>`｜`--hotspots <alias:relpath>`——xlink 查询 CLI（机械面 vlt:xlink/·总索引 knowledge:xlink/INDEX.md）。
+
+候选对齐注：其余 11 技能夹候本波 P4 十二席各自修订后对齐（pilot mcp-calling=前波已携块）；镜像同步归 P5 driver（xlink_build 注入之后三步镜像·本席禁自同步）。
+canon lag 注：repo 正本 `repo:skills/cw-paper-sop/SKILL.md` 系旧快照（12-14/15 代），本修订后 lag 候 P3 车厢回刷＋P5 注入；本席不越权写 repo 与 knowledge 镜像（KNW 域只按职写 registry 种子边）。

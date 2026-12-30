@@ -85,17 +85,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS_DIR = os.path.join(ROOT, "tools")
 
 SCHEMA_ANCHORS = {
-    "route": ("prm_route.py", 53, 'SCHEMA = "rocqwash-prm-route/1"'),
-    "score": ("prm_score.py", 82, 'SCHEMA = "rocqwash-prm-score/1"'),
-    "pack": ("prm_pack.py", 128, 'SCHEMA = "rocqwash-prm-pack/1"'),
-    "ledger": ("prm_ledger.py", 75, 'SCHEMA = "rocqwash-prm-ledger/1"'),
+    # Line pins re-measured at PRM-FBUP3-20261229 (the fbup2 pins rotted the
+    # same way their fbup1 predecessors did: the fbup3 face features shifted
+    # score +9 / pack +16 / ledger +4; route stayed put).
+    "route": ("prm_route.py", 249, 'SCHEMA = "rocqwash-prm-route/1"'),
+    "score": ("prm_score.py", 222, 'SCHEMA = "rocqwash-prm-score/1"'),
+    "pack": ("prm_pack.py", 154, 'SCHEMA = "rocqwash-prm-pack/1"'),
+    "ledger": ("prm_ledger.py", 152, 'SCHEMA = "rocqwash-prm-ledger/1"'),
 }
 
 PASS_MARKS = {
     "route": "prm_route selftest: PASS",
     "score": "prm_score selftest: PASS",
     "pack": "prm_pack selftest: PASS",
-    "ledger": "PRM-LEDGER-SELFTEST PASS (11 vectors)",
+    # Vector-count mark re-frozen at PRM-FBUP2-20261221: the ledger
+    # selftest grew 21 -> 26 vectors (the U2-4 stale-pending group V22-V26).
+    "ledger": "PRM-LEDGER-SELFTEST PASS (26 vectors)",
 }
 
 SELFTEST_RED_MARKS = ("SELFTEST RED", "SELFTEST FAIL")

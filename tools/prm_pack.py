@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""prm_pack.py (v1.5, C01 falsy-scalar cure merged) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
+"""prm_pack.py (v1.8, U3-23 carrier-form line + U3-25 blindness-leak watch + U3-15 optional-key markings, on the v1.7 U2-2 rubric_ver admission guard) - PRM evidence-pack packer face (schema rocqwash-prm-pack/1).
 
 Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   written spec: resolve logical source names to local paths, verify every
@@ -9,15 +9,36 @@ Purpose.  Mechanically assemble one blind judge evidence pack from a caller
   and claimed_facets from post_deltas (R-PRM-1.2 schema v2.1), and emit the
   pack JSON plus its md5.  LLM-zero-touch by construction: the pack is the
   judge's sole permitted input, and nothing unverifiable ever reaches one.
+  U2-2 rubric_ver admission guard (proposal sec.2.1.1): a DRAFT-marked
+  rubric_ver is refused as pack consumption - fail loud, never a silent
+  stamp; and an implicit run that omits --rubric-ver names the built-in
+  default it is about to stamp on stderr before stamping it (the corpus
+  caught packs silently carrying the default while the wave pin differed).
+  U3-23/U3-25/U3-15 (PRM-FBUP3-20261229): (a) carrier form - --spec is a
+  path to the caller-written spec file; an inline JSON string opens as a
+  relative path and exits 9 (spec unreadable), so write the spec to disk
+  first (three waves re-derived this through typed refusals; the face now
+  states it); (b) blindness-leak watch - an evidence quote whose verified
+  line carries a machine-path face (drive-letter / UNC / unix-home; the
+  registered vocabulary sits at MACHINE_PATH_RE) prints one PACK-WARN line
+  naming the evidence index and the pattern family (never the path value)
+  and rides the summary "warnings" key (absent when empty; the quote still
+  verifies verbatim, the pack still emits, pack md5 bytes unchanged - a
+  warning family, never a red); (c) the spec schema marks chain.step_no and
+  action.recipe_step_ref optional - the face accepts a spec omitting them
+  (pi-red32-023-pack:1 accepted the omission while the docs marked them
+  required; now marked as the behavior already is).
 
-Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`,
+Interface.  `prm_pack.py --spec SPEC [--out P] [--rubric-ver V] [--selftest]`
+  (SPEC is a path to the spec json file - an inline JSON string is read as
+  a path and exits 9, the U3-23 carrier form),
   or the batch form `--spec-dir DIR`: every top-level `*.json` in DIR is
   packed to `DIR/_packs/<name>.pack.json` with one summary line per pack;
   subdirectories (including packs/outputs and _packs itself) are never
   scanned, so reruns are idempotent.
-  Spec json fields: chain{chain_id,chain_type,step_no,round,step_id?,step_kind?},
+  Spec json fields: chain{chain_id,chain_type,step_no?,round,step_id?,step_kind?},
   post_deltas{wound_closed,gates_delta,ledger_delta,artifact_delta},
-  action{diff_hunks,recipe_step_ref,auth_span}, pre_state (optional passthrough),
+  action{diff_hunks,recipe_step_ref?,auth_span}, pre_state (optional passthrough),
   evidence[{file,line|volume_line,text,note?}], evidence_md5[{file,md5}]
   (required pins since v1.2), resolve{logical: absolute_path},
   emit_paths{logical: emitted_path} (optional).  v1.2 strict spec top-level
@@ -52,11 +73,13 @@ Evidence.  --selftest on temporary fixtures: happy-path advance-claimed pack
   naming the field (v1.4 T10), resolve-map red wording for a path separator
   in an unresolved logical name (v1.4 T10, genuine missing-target reds keep
   their original wording byte for byte), batch dir happy and one-red partial
-  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), usage face.
+  (v1.4 T12a), falsy-scalar and wrong-shape required-key reds with the v1.2 empty wording preserved (v1.5 C01 V14), the self-describing evidence-file pointer with its leak-free control and the cross-copy divergence warning both ways (v1.6 UPG-21 V15/V16), the DRAFT-rubric_ver refusal with its ASCII and CJK markers and the non-draft negative control, and the implicit-default stderr naming with its pack-bytes byte-identity control (v1.7 U2-2 V17), usage face.
 
 Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
   verification red - every red quote or pin is named on stderr and no out is
-  written (fail loud, never a partial pack); in --spec-dir form a red pack
+  written (fail loud, never a partial pack); a DRAFT-marked rubric_ver is
+  verification red 1 (U2-2: refused before any pin or quote check, the
+  offending ver named); in --spec-dir form a red pack
   fails alone (its pack is not written, the others continue) and exit 0
   requires every pack green; 2 usage error.
 """
@@ -79,8 +102,11 @@ Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
 #   of silently packing an empty-evidence pack - also when the caller left
 #   an empty top-level copy in place next to the real evidence stashed in
 #   post_deltas (the machine-gate vector of 2026-12-12).  Regression pins:
-#   V1 happy pack md5 64020ba2e1ae33a93a9b02feec07cb2e and drift pack md5
-#   5a2733841655284c2614533c34014c9b are byte-unchanged (evidence_md5 never
+#   V1 happy pack md5 4996ab69456c2b114a3a8c2b8bdfdf5d and drift pack md5
+#   7ed20fa8584a610cd9d26e8a8c26bed7 are the current content keys (the
+#   v1.2-wave note read 64020ba2.../5a273384...; re-derived at v1.6 when
+#   evidence_file_resolution entered the pack body - see UPG-21 below)
+#   (evidence_md5 never
 #   enters the pack dict, so keeping the V1 pin on the V3/V4/V6 fixtures
 #   after making it a required key leaves their packs byte-identical; the
 #   three pop("evidence_md5") lines were removed solely so those vectors
@@ -107,8 +133,8 @@ Exit-codes.  0 pack emitted (duplicate verification notes are data); 1
 #   is removed when its spec now reds, and the removal is named on the
 #   summary line.
 #
-# Regression pins.  V1 happy pack md5 64020ba2e1ae33a93a9b02feec07cb2e and
-#   drift pack md5 5a2733841655284c2614533c34014c9b stay byte-identical;
+# Regression pins.  V1 happy pack md5 4996ab69456c2b114a3a8c2b8bdfdf5d and
+#   drift pack md5 7ed20fa8584a610cd9d26e8a8c26bed7 stay byte-identical;
 #   both are asserted in the selftest.
 #
 # T10-R vector numbering.  V1-V10 keep the v1.2 canonical names (V9 =
@@ -127,6 +153,12 @@ import tempfile
 
 SCHEMA = "rocqwash-prm-pack/1"
 DEFAULT_RUBRIC_VER = "R-PRM-1.2"
+# U2-2 (proposal sec.2.1.1): a DRAFT rubric generation is refused as pack
+# consumption.  The marker test is shape-only (ASCII draft, CJK 草案,
+# case-insensitive) - it is mechanically decidable at pack time; the full
+# "admitted generation" lookup belongs to the rubric half's sec.C.4
+# machine-check block plus the calibration-ledger promotion line, not here.
+DRAFT_MARKER_RE = re.compile(r"draft|草案", re.IGNORECASE)
 DRIFT_WINDOW = 3
 FACET_FIELDS = ("wound_closed", "gates_delta", "ledger_delta", "artifact_delta")
 SPEC_TOP_KEYS = (
@@ -144,6 +176,22 @@ MISPLACED_EVIDENCE_MSG = "misplaced evidence: evidence/evidence_md5 must be spec
 EMPTY_EVIDENCE_MSG = "empty evidence pack"
 RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑名位·见病理库案三)"
 
+# Self-describing evidence-file pointer (PRM-FBUP-20261220 UPG-21, r1
+# D.1 residual): a pack consumer can map evidence[].file back to its
+# logical source without out-of-band knowledge of the builder, because
+# the pack body now states the naming contract itself.  The wording
+# deliberately avoids the substring "resolve" (the blindness-leak
+# self-check greps the serialized pack for it) and carries no path
+# values - only the contract.
+EVIDENCE_FILE_RESOLUTION = (
+    "evidence[].file carries the emitted name: the emit_paths value for "
+    "the logical source name when the spec maps one, else the logical "
+    "source name verbatim; the on-disk path never ships (blindness "
+    "contract). A consumer holding the builder's name maps joins a file "
+    "back to its logical source by inverting emit_paths, then to the "
+    "on-disk source through the builder's private logical-to-path map."
+)
+
 # C01 cure (2026-12-15, v1.5).  Falsy scalars and wrong-shape values used to
 #   ride the v1.2 required-key gate: _is_empty treated only None and
 #   zero-length containers as empty, so evidence:false packed an empty
@@ -158,10 +206,26 @@ RESOLVE_MAP_RED = "logical name not in resolve map: %s (绝对路径禁入逻辑
 #   empty wording byte for byte for the correct-shape empty forms.  The
 #   spec.get(...) or [] coercions at the pin and evidence loops are now
 #   unreachable for the required keys (the gate above guarantees type and
-#   content before build_pack iterates).  Regression pins: V1
-#   64020ba2e1ae33a93a9b02feec07cb2e and drift
-#   5a2733841655284c2614533c34014c9b stay byte-identical; V14 pins the
+#   content before build_pack iterates).  Regression pins: V1 and drift
+#   kept their v1.5 values 64020ba2e1ae33a93a9b02feec07cb2e /
+#   5a2733841655284c2614533c34014c9b at that increment; V14 pins the
 #   falsy grid and the shape reds.
+#
+# UPG-21 (PRM-FBUP-20261220, v1.6).  Two increments.  (a) The pack body
+#   now self-describes the evidence-file naming contract
+#   (evidence_file_resolution, a constant string; no path values, no
+#   builder-local facts) so a receipt consumer maps evidence[].file back
+#   through the emit_paths map without out-of-band knowledge; the
+#   wording avoids the literal substring the blindness self-check greps
+#   for.  This changes pack bytes by design, so the frozen md5
+#   regression pins were re-derived at this increment (V1 and drift
+#   values updated below; the pin mechanics unchanged - same fixtures,
+#   same assertion, new content key).  (b) cross_copy_warnings: a spec
+#   under <root>/scripts/ with a divergent same-named twin at the work
+#   root prints one PACK-WARN line naming both copies and rides the run
+#   summary as "warnings" (key absent when empty); byte-identical
+#   agreement stays silent.  V15 pins (a) with its leak-free negative
+#   control; V16 pins (b) both ways.
 
 
 def _fail(messages):
@@ -304,8 +368,33 @@ def _validate_spec_top(spec):
     return reds
 
 
+def rubric_ver_reds(rubric_ver):
+    """U2-2 rubric_ver admission guard (proposal sec.2.1.1): reds when the
+    ver carries a DRAFT marker.
+
+    DRAFT 禁消费: a pack stamped with a DRAFT rubric generation cites a
+    promotion-pending rubric as if it were consumable - exactly the misuse
+    the proposal's acceptance names ("a misused draft answers RED").  The
+    refusal is verification red 1, named, before any pin or quote check.
+    Non-DRAFT vers (including the built-in default) pass unchanged; their
+    admitted-state question stays with the rubric half and the calibration
+    ledger promotion row, never guessed here.
+    """
+    text = "" if rubric_ver is None else str(rubric_ver)
+    if DRAFT_MARKER_RE.search(text):
+        return [
+            "rubric_ver %r carries a DRAFT marker: DRAFT rubric generations "
+            "are refused as pack rubric_ver consumption (proposal sec.2.1.1 / "
+            "U2-2); stamp the admitted generation instead" % text,
+        ]
+    return []
+
+
 def build_pack(spec, rubric_ver):
     """Verify the spec and return (pack_dict, stats) or raise PackRed(messages)."""
+    ver_reds = rubric_ver_reds(rubric_ver)
+    if ver_reds:
+        raise PackRed(ver_reds)
     key_reds = _validate_spec_top(spec)
     if key_reds:
         raise PackRed(key_reds)
@@ -364,11 +453,18 @@ def build_pack(spec, rubric_ver):
         "claimed_facets": claimed_facets,
         "action": spec.get("action", {}),
         "evidence": evidence_out,
+        # UPG-21: the pack describes its own evidence-file naming
+        # contract, so a receipt consumer resolves without out-of-band
+        # knowledge (r1 section D.1 residual).
+        "evidence_file_resolution": EVIDENCE_FILE_RESOLUTION,
     }
     stats = {
         "evidence_verified": sum(1 for e in evidence_out if e["verify"] == "ok"),
         "evidence_drift": sum(1 for e in evidence_out if e["verify"] == "drift"),
         "md5_pins": len(spec.get("evidence_md5", []) or []),
+        # U3-25: the blindness-leak watch rides the stats, never the pack
+        # body - the pack md5 bytes stay unchanged.
+        "path_leak_warnings": path_leak_warnings(evidence_out),
     }
     return pack, stats
 
@@ -377,6 +473,79 @@ class PackRed(Exception):
     def __init__(self, messages):
         super().__init__("; ".join(messages))
         self.messages = messages
+
+
+def cross_copy_warnings(spec_path):
+    """Typed cross-copy guard (PRM-FBUP-20261220 UPG-21 / CL-10): when the
+    spec path sits under <root>/scripts/ and a same-named spec exists at
+    the work root with different bytes, the divergence is named (both
+    copies).  Byte-identical agreement stays silent; the guard is a
+    warning family, never a red - the packed bytes stay the caller's
+    chosen path."""
+    warnings = []
+    path = os.path.abspath(spec_path)
+    parent = os.path.dirname(path)
+    if os.path.basename(parent) != "scripts":
+        return warnings
+    twin = os.path.join(os.path.dirname(parent), os.path.basename(path))
+    if not os.path.isfile(twin):
+        return warnings
+    with open(path, "rb") as handle:
+        here_bytes = handle.read()
+    with open(twin, "rb") as handle:
+        twin_bytes = handle.read()
+    if here_bytes == twin_bytes:
+        return warnings
+    warnings.append(
+        "cross-copy spec divergence: %s and %s carry different bytes; "
+        "reconcile before consumption" % (path, twin))
+    return warnings
+
+
+def _emit_warnings(warnings):
+    """One PACK-WARN stderr line per warning; returns them for the summary."""
+    for message in warnings:
+        sys.stderr.write("PACK-WARN: %s\n" % message)
+    return warnings
+
+
+# U3-25 (PRM-FBUP3-20261229): blindness-leak watch.  The pack body carries
+# no local paths by construction - but a verified quote rides its SOURCE
+# line verbatim, and that line can embed a machine path (the
+# pi-red32-029-prm-pack:3 leak: a coqc.exe command line inside a verified
+# quote; the face answered GREEN while a seat-side scan caught it).  This
+# is the face-teeth version of the three-wave blind-pack grep practice
+# (017-pack:1).  It is a warning family, never a red: the quote still
+# verifies and the pack still emits; the caller decides whether to
+# re-quote.  The pattern vocabulary is pinned here (registered): Windows
+# drive-letter faces, UNC share faces, and unix home-absolute faces.
+# Warnings ride the run summary "warnings" key (absent when empty) - the
+# pack md5 bytes are unchanged by design.
+MACHINE_PATH_RE = re.compile(
+    r"\b[A-Za-z]:[/\\][^\s\"']{0,120}"              # drive-letter face
+    r"|\\\\[A-Za-z0-9_.-]+\\[^\s\"']{0,120}"        # unc share face
+    r"|/(?:home|Users|root)/[A-Za-z0-9_.-]{1,64}"   # unix home-absolute face
+)
+
+
+def path_leak_warnings(evidence_out):
+    """One warning message per evidence quote whose verified line carries a
+    machine-path face (U3-25).  The message names the evidence index and
+    the pattern family only - never the path value - so the warning
+    itself stays blindness-safe."""
+    out = []
+    for i, item in enumerate(evidence_out):
+        m = MACHINE_PATH_RE.search(item.get("text", ""))
+        if m:
+            head = m.group(0)
+            family = ("drive-letter" if len(head) > 1 and head[1] == ":"
+                      else "unc" if head.startswith("\\\\")
+                      else "unix-home")
+            out.append(
+                "evidence %d quote carries a machine-path face (%s); the "
+                "quote verified verbatim - re-quote or accept the leak"
+                % (i, family))
+    return out
 
 
 def _write_json(path, payload):
@@ -394,24 +563,29 @@ def run(spec_path, out_path, rubric_ver):
     except (OSError, ValueError) as exc:
         sys.stderr.write("spec unreadable: %s\n" % exc)
         return 9
+    warnings = _emit_warnings(cross_copy_warnings(spec_path))
     try:
         pack, stats = build_pack(spec, rubric_ver)
     except PackRed as red:
         return _fail(red.messages)
+    warnings = warnings + _emit_warnings(stats.get("path_leak_warnings", []))
     payload = json.dumps(pack, ensure_ascii=False, indent=1)
     digest = hashlib.md5(payload.encode("utf-8")).hexdigest()
     if out_path:
         _write_json(out_path, pack)
+    summary = {
+        "pack_md5": digest,
+        "pack": out_path or "",
+        "claimed_outcome": pack["claimed_outcome"],
+        "evidence_verified": stats["evidence_verified"],
+        "evidence_drift": stats["evidence_drift"],
+        "md5_pins": stats["md5_pins"],
+    }
+    if warnings:
+        summary["warnings"] = warnings
     print(
         json.dumps(
-            {
-                "pack_md5": digest,
-                "pack": out_path or "",
-                "claimed_outcome": pack["claimed_outcome"],
-                "evidence_verified": stats["evidence_verified"],
-                "evidence_drift": stats["evidence_drift"],
-                "md5_pins": stats["md5_pins"],
-            },
+            summary,
             ensure_ascii=False,
         )
     )
@@ -447,6 +621,7 @@ def run_dir(dir_path, rubric_ver):
             )
             all_green = False
             continue
+        warnings = _emit_warnings(cross_copy_warnings(spec_path))
         try:
             pack, stats = build_pack(spec, rubric_ver)
         except PackRed as red:
@@ -460,19 +635,23 @@ def run_dir(dir_path, rubric_ver):
             print(json.dumps(summary, ensure_ascii=False))
             all_green = False
             continue
+        warnings = warnings + _emit_warnings(stats.get("path_leak_warnings", []))
         _write_json(out_path, pack)
+        summary = {
+            "spec": name,
+            "rc": 0,
+            "pack": out_path,
+            "pack_md5": _pack_digest(pack),
+            "claimed_outcome": pack["claimed_outcome"],
+            "evidence_verified": stats["evidence_verified"],
+            "evidence_drift": stats["evidence_drift"],
+            "md5_pins": stats["md5_pins"],
+        }
+        if warnings:
+            summary["warnings"] = warnings
         print(
             json.dumps(
-                {
-                    "spec": name,
-                    "rc": 0,
-                    "pack": out_path,
-                    "pack_md5": _pack_digest(pack),
-                    "claimed_outcome": pack["claimed_outcome"],
-                    "evidence_verified": stats["evidence_verified"],
-                    "evidence_drift": stats["evidence_drift"],
-                    "md5_pins": stats["md5_pins"],
-                },
+                summary,
                 ensure_ascii=False,
             )
         )
@@ -559,7 +738,7 @@ def _selftest():
     pack_md5_1 = _pack_digest(pack)
     check(
         "V1 pack md5 regression pin",
-        pack_md5_1 == "64020ba2e1ae33a93a9b02feec07cb2e",
+        pack_md5_1 == "4996ab69456c2b114a3a8c2b8bdfdf5d",
         pack_md5_1,
     )
 
@@ -623,7 +802,7 @@ def _selftest():
     pack_md5_6 = _pack_digest(pack6)
     check(
         "drift pack md5 regression pin",
-        pack_md5_6 == "5a2733841655284c2614533c34014c9b",
+        pack_md5_6 == "7ed20fa8584a610cd9d26e8a8c26bed7",
         pack_md5_6,
     )
 
@@ -781,7 +960,7 @@ def _selftest():
     check("V13 line rcs", [l["rc"] for l in lines13] == [0, 1], str([l.get("rc") for l in lines13]))
     check(
         "V13 batch md5 equals single-form pin",
-        lines13[0].get("pack_md5") == "64020ba2e1ae33a93a9b02feec07cb2e",
+        lines13[0].get("pack_md5") == "4996ab69456c2b114a3a8c2b8bdfdf5d",
         str(lines13[0].get("pack_md5")),
     )
     batch2 = os.path.join(work, "batch2")
@@ -840,18 +1019,213 @@ def _selftest():
             err14c.strip().splitlines()[:1],
         )
 
+    # V15 (v1.6 UPG-21a): the pack body self-describes the evidence-file
+    # naming contract, and the pointer carries no leak - no resolve-key
+    # value, no on-disk path (negative control rides the same pack).
+    check(
+        "V15 evidence-file pointer present",
+        pack.get("evidence_file_resolution") == EVIDENCE_FILE_RESOLUTION
+        and "emit_paths" in pack["evidence_file_resolution"],
+        str(pack.get("evidence_file_resolution"))[:80],
+    )
+    pack15_text = json.dumps(pack, ensure_ascii=False)
+    check(
+        "V15 pointer leak-free negative control",
+        "resolve" not in pack15_text
+        and src not in pack15_text
+        and probe not in pack15_text
+        and work not in pack15_text,
+        [t for t in (src, probe, work) if t in pack15_text],
+    )
+
+    # V16 (v1.6 UPG-21b): a scripts/ spec with a divergent same-named
+    # twin at the work root warns naming both copies; a byte-identical
+    # twin stays silent (negative control).
+    def run_capture16(spec_path, out_path):
+        buf_out = io.StringIO()
+        buf_err = io.StringIO()
+        old_out, old_err = sys.stdout, sys.stderr
+        sys.stdout, sys.stderr = buf_out, buf_err
+        try:
+            rc = run(spec_path, out_path, DEFAULT_RUBRIC_VER)
+        finally:
+            sys.stdout, sys.stderr = old_out, old_err
+        return rc, buf_out.getvalue(), buf_err.getvalue()
+
+    scripts_dir = os.path.join(work, "scripts")
+    os.makedirs(scripts_dir)
+    spec_scripts = os.path.join(scripts_dir, "twin.json")
+    json.dump(spec, open(spec_scripts, "w", encoding="utf-8"))
+    spec_twin_same = os.path.join(work, "twin.json")
+    json.dump(spec, open(spec_twin_same, "w", encoding="utf-8"))
+    rc16a, out16a, err16a = run_capture16(spec_scripts,
+                                          os.path.join(work, "pack16a.json"))
+    summary16a = [json.loads(l) for l in out16a.splitlines() if l.strip()]
+    check(
+        "V16 identical twin silent",
+        rc16a == 0 and "PACK-WARN" not in err16a
+        and "warnings" not in summary16a[0],
+        err16a.strip().splitlines()[:1],
+    )
+    divergent = dict(spec)
+    divergent["post_deltas"] = {"wound_closed": False, "gates_delta": 1,
+                                "ledger_delta": None, "artifact_delta": None}
+    json.dump(divergent, open(spec_twin_same, "w", encoding="utf-8"))
+    rc16b, out16b, err16b = run_capture16(spec_scripts,
+                                          os.path.join(work, "pack16b.json"))
+    summary16b = [json.loads(l) for l in out16b.splitlines() if l.strip()]
+    check(
+        "V16 divergent twin warns both copies",
+        rc16b == 0
+        and "PACK-WARN: cross-copy spec divergence" in err16b
+        and os.path.abspath(spec_scripts) in err16b
+        and os.path.abspath(spec_twin_same) in err16b
+        and bool(summary16b[0].get("warnings"))
+        and "cross-copy spec divergence" in summary16b[0]["warnings"][0],
+        err16b.strip().splitlines()[:1],
+    )
+
+    # V17 (v1.7 U2-2): a DRAFT-marked rubric_ver is refused as pack
+    # consumption (fail loud before any pin or quote check, no out
+    # written); the non-draft negative control stays rc 0; the implicit
+    # --rubric-ver CLI path names the built-in default on stderr while the
+    # pack bytes stay identical to the explicit-default run.
+    cap_spec17 = os.path.join(work, "_cap_spec17.json")
+    json.dump(spec, open(cap_spec17, "w", encoding="utf-8"))
+    for marker in ("R-PRM-1.4-draft", "R-PRM-1.4-r2-DRAFT", "R-PRM-1.4-草案"):
+        out17 = os.path.join(work, "pack17_%d.json" % len(marker))
+        buf_err17 = io.StringIO()
+        old_err17 = sys.stderr
+        sys.stderr = buf_err17
+        try:
+            rc17 = run(cap_spec17, out17, marker)
+        finally:
+            sys.stderr = old_err17
+        check(
+            "V17 DRAFT refused %s" % marker,
+            rc17 == 1 and not os.path.isfile(out17)
+            and "DRAFT marker" in buf_err17.getvalue()
+            and marker in buf_err17.getvalue(),
+            "rc=%s err=%r" % (rc17, buf_err17.getvalue().strip().splitlines()[:1]),
+        )
+    out17neg = os.path.join(work, "pack17_neg.json")
+    rc17neg = run(cap_spec17, out17neg, "R-PRM-1.4")
+    check(
+        "V17 non-draft negative control",
+        rc17neg == 0 and os.path.isfile(out17neg),
+        "rc=%s" % rc17neg,
+    )
+    out17_exp = os.path.join(work, "pack17_explicit_default.json")
+    rc17exp = run(cap_spec17, out17_exp, DEFAULT_RUBRIC_VER)
+    check(
+        "V17 explicit-default control green",
+        rc17exp == 0 and os.path.isfile(out17_exp),
+        "rc=%s" % rc17exp,
+    )
+    pack17_exp_bytes = open(out17_exp, "rb").read()
+    out17_def = os.path.join(work, "pack17_def.json")
+    buf_out17 = io.StringIO()
+    buf_err17 = io.StringIO()
+    old_out17, old_err17 = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = buf_out17, buf_err17
+    try:
+        rc17def = main(["--spec", cap_spec17, "--out", out17_def])
+    finally:
+        sys.stdout, sys.stderr = old_out17, old_err17
+    check(
+        "V17 implicit default named on stderr",
+        rc17def == 0
+        and "PACK-WARN: --rubric-ver not given" in buf_err17.getvalue()
+        and DEFAULT_RUBRIC_VER in buf_err17.getvalue(),
+        "rc=%s err=%r" % (rc17def, buf_err17.getvalue().strip().splitlines()[:1]),
+    )
+    check(
+        "V17 implicit default pack bytes identical",
+        open(out17_def, "rb").read() == pack17_exp_bytes,
+    )
+
+    # V18 (v1.8 U3-25): an evidence quote whose verified source line
+    # carries a machine-path face prints one PACK-WARN naming the evidence
+    # index and the pattern family (never the path value), rides the
+    # summary "warnings" key, and the pack still emits rc 0 with the pack
+    # body unchanged by the watch (the leak rides the quote text, exactly
+    # the pi-red32-029-prm-pack:3 leak shape).  Negative control: a clean
+    # quote set stays warning-free.
+    leak_line = "ran D:/tools/coqc.exe -q fixture.v"
+    src18 = os.path.join(work, "vol18.md")
+    with open(src18, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(["# header", leak_line, "clean tail line"]))
+    spec18 = dict(spec)
+    spec18["evidence"] = [
+        {"file": "vol18", "volume_line": "L2", "text": "D:/tools/coqc.exe"},
+    ]
+    spec18["evidence_md5"] = spec["evidence_md5"]
+    spec18["resolve"] = {"vol18": src18, "probe": probe}
+    spec_path18 = os.path.join(work, "spec18.json")
+    json.dump(spec18, open(spec_path18, "w", encoding="utf-8"))
+    out18 = os.path.join(work, "pack18.json")
+    buf_out18 = io.StringIO()
+    buf_err18 = io.StringIO()
+    old_out18, old_err18 = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = buf_out18, buf_err18
+    try:
+        rc18 = run(spec_path18, out18, DEFAULT_RUBRIC_VER)
+    finally:
+        sys.stdout, sys.stderr = old_out18, old_err18
+    summary18 = [json.loads(l) for l in buf_out18.getvalue().splitlines() if l.strip()]
+    check(
+        "V18 leak warns and pack still emits",
+        rc18 == 0 and os.path.isfile(out18)
+        and "PACK-WARN: evidence 0 quote carries a machine-path face "
+            "(drive-letter)" in buf_err18.getvalue()
+        and bool(summary18) and bool(summary18[0].get("warnings"))
+        and "drive-letter" in summary18[0]["warnings"][0]
+        and "D:/tools" not in summary18[0]["warnings"][0],
+        "rc=%s err=%r" % (rc18, buf_err18.getvalue().strip().splitlines()[:1]),
+    )
+    pack18 = json.load(open(out18, encoding="utf-8"))
+    check(
+        "V18 leak rides quote verbatim in pack body",
+        pack18["evidence"][0]["text"] == leak_line
+        and "warnings" not in json.dumps(pack18),
+        pack18["evidence"][0]["text"][:40],
+    )
+    spec18n = dict(spec)
+    spec18n["evidence"] = [
+        {"file": "vol18", "volume_line": "L3", "text": "clean tail line"},
+    ]
+    spec18n["resolve"] = {"vol18": src18, "probe": probe}
+    spec_path18n = os.path.join(work, "spec18n.json")
+    json.dump(spec18n, open(spec_path18n, "w", encoding="utf-8"))
+    out18n = os.path.join(work, "pack18n.json")
+    buf_err18n = io.StringIO()
+    old_err18n = sys.stderr
+    sys.stderr = buf_err18n
+    try:
+        rc18n = run(spec_path18n, out18n, DEFAULT_RUBRIC_VER)
+    finally:
+        sys.stderr = old_err18n
+    check(
+        "V18 clean quotes stay warning-free",
+        rc18n == 0 and "PACK-WARN" not in buf_err18n.getvalue(),
+        "rc=%s err=%r" % (rc18n, buf_err18n.getvalue().strip().splitlines()[:1]),
+    )
+
     print("prm_pack selftest:", "PASS" if ok else "RED")
     return 0 if ok else 1
 
 
 def main(argv=None):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError):
+            pass   # in-process capture streams carry no reconfigure
     parser = argparse.ArgumentParser(description="PRM evidence-pack packer face")
     parser.add_argument("--spec", help="pack spec json (required unless --spec-dir/--selftest)")
     parser.add_argument("--spec-dir", help="batch form: pack every top-level *.json in this dir")
     parser.add_argument("--out", help="emit the pack json to this path (single-spec form only)")
-    parser.add_argument("--rubric-ver", default=DEFAULT_RUBRIC_VER, help="rubric version stamped into the pack")
+    parser.add_argument("--rubric-ver", default=None, help="rubric version stamped into the pack (default: the built-in %s; an implicit run names the default on stderr before stamping it)" % DEFAULT_RUBRIC_VER)
     parser.add_argument("--selftest", action="store_true", help="run the frozen fixture group in-process and exit")
     args = parser.parse_args(argv)
     if args.selftest:
@@ -860,9 +1234,20 @@ def main(argv=None):
         parser.error("--spec and --spec-dir are mutually exclusive")
     if not args.spec and not args.spec_dir:
         parser.error("--spec or --spec-dir is required unless --selftest")
+    rubric_ver = args.rubric_ver
+    if rubric_ver is None:
+        # U2-2: the corpus caught packs silently carrying the built-in
+        # default while the wave pin differed - the implicit stamp is now
+        # named loudly on stderr before it happens (pack bytes unchanged).
+        rubric_ver = DEFAULT_RUBRIC_VER
+        sys.stderr.write(
+            "PACK-WARN: --rubric-ver not given; stamping the built-in "
+            "default %s (pass --rubric-ver explicitly to pin the "
+            "generation)\n" % DEFAULT_RUBRIC_VER
+        )
     if args.spec_dir:
-        return run_dir(args.spec_dir, args.rubric_ver)
-    return run(args.spec, args.out, args.rubric_ver)
+        return run_dir(args.spec_dir, rubric_ver)
+    return run(args.spec, args.out, rubric_ver)
 
 
 if __name__ == "__main__":

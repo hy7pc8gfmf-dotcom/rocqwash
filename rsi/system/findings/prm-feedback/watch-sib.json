@@ -1,0 +1,47 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "watch-sib",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 watch-obs 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-OBS-002/watch-sib-interim-furnace-absent",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "setci-rsi-watch-sib-furnace-watch-interim",
+      "pilot_n": 3,
+      "metrics": {
+        "redrun_id": 50003738686,
+        "redrun_workflow": "Set CI (main)",
+        "redrun_run_number": 81,
+        "redrun_conclusion": "failure",
+        "redrun_head_sha7": "6908b47",
+        "new_main_furnace_count_at_1522Z": 0,
+        "main_head_still_redrun_head": true,
+        "sidelane_runs_observed": 3,
+        "sidelane_names": ["rocqwash_triage_watch #125 success", "Set_self-heal #239 failure", "Set_self-heal #240 success"],
+        "poll_rounds_used": 2,
+        "poll_rounds_none": 2,
+        "poll_cap": 60,
+        "poll_interval_s": 95,
+        "poll_backoff_s": 125,
+        "pin_precal_match": 10,
+        "pin_precal_total": 10,
+        "pin_baseline_source": "data/pin-audit-002.json measurements[].origin_blob_md5",
+        "roster_order_v_rows": 1463,
+        "roster_coqproject_v_rows": 1380,
+        "six_items_in_roster": 6,
+        "gh_verbatim_first_action": "command not found (exit 127)",
+        "anonymous_gets": 4,
+        "netrc_gets": 12,
+        "self_set_judgement": 0
+      },
+      "verdict": "pending",
+      "verdict_semantics": "verdict=pending 仅指本席盯守环中场状态：redrun 之后零新 Set CI (main) 炉、main head 仍钉 6908b47＝兄弟修复未落岸；轮询腿在途（60 轮帽×95s·退避 125s·后台）。非终态判定、非修法三判据终判（三判据①RECAST/②删件/③闸动的基线已备：pin 预校准 10/10、roster 基线 1463/1380 六件全在）。终判权在波主（依附 PRM·零自设评判）。轮询器退出后本件将覆写为终态版并同步 findings/watch-sib-002.md。",
+      "actor": "watch-sib",
+      "batch": "SETCI-RSI-OBS-002"
+    }
+  ],
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：只读盯守席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（watch-obs OBS-001 判例同形——盯守无评分对象）。tree_audit 不适用（零编译·零树面动作·波令原文同判）。net_diag/net_probe 不适用（API 面 GET 全 200 零网络红）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/work/watch-sib-002-api/（runs_p3.json·runs_p20.json·redrun.json·poll_rounds.log·pincheck-precal-6908b47/10 件 contents·fetch_codes.log·raw_order_base6908.json·raw_coqproject_base6908.json）",
+  "exp_row": "EXP-20261217-0017 (exp_append batch=SETCI-RSI-OBS-002·actor=watch-sib·ledger=D:/ComplexAnalysis/rocqwash/docs/exp-ledger.jsonl)",
+  "written_at": "2026-12-17T23:24:00+08:00"
+}

@@ -24,7 +24,7 @@ Interface.  --tree DIR | --file PATH [--jargon-map P] [--cjk-threshold F]
 Dependencies.  Python 3 standard library only; the mapping table and the
   optional CJK whitelist are path-parameterized data faces.
 
-Evidence.  --selftest covers twelve vectors on temporary fixtures (jargon hit,
+Evidence.  --selftest covers the frozen vector group on temporary fixtures (jargon hit,
   fields missing, substring and technical-usage exemption, link-destination exemption, whitelist
   exemption, compliant English triple, Coq comment face; byte-identical reruns;
   three loader anchor-shape rejections: separator, boundary whitespace, non-compiling).
@@ -62,7 +62,7 @@ Exit-codes.  0 accounted (findings are data); 1 instrument failure; 2 usage; 9 m
 #                    file is exempt from the wording battery only (it carries
 #                    the faces by design); the em-dash count is exempt nowhere.
 # --json P / --md P  report targets, schema rocqwash-norm-lint/1.
-# --selftest         twelve vectors on temporary fixtures; runs standalone.
+# --selftest         the frozen vector group on temporary fixtures; runs standalone.
 # --gate / --strict  reserved for the future gated form; passing either
 #                    today is a usage error (exit 2).  Grading follows the
 #                    annotation standard card: header and jargon findings are
@@ -91,7 +91,12 @@ import tokenize
 
 SCHEMA = "rocqwash-norm-lint/1"
 TOOL = "norm_lint"
-FACES = (".py", ".sh", ".md", ".v")
+# .ts joins the face set at PRM-FBUP2-20261221 (U2-21 part 2, zt118:6):
+# the dispatch-package wave manifest (*.dwf.ts) is lintable; a .ts
+# face takes the prose content faces (jargon/forbidden/cjk) without
+# the annotation-header demands - a dispatch face is code, and the
+# header standard scopes tool-face annotation (part 5 scope note).
+FACES = (".py", ".sh", ".md", ".v", ".ts")
 FIELDS = ("Purpose.", "Interface.", "Dependencies.", "Evidence.", "Exit-codes.")
 DEFAULT_JARGON_MAP = "docs/jargon-to-standard-mapping-v1.md"
 HEADER_BUDGET = 30  # annotation card: gate4 length_cap=30 review-grade default
@@ -503,6 +508,18 @@ def jargon_findings(segs, terms):
     return findings
 
 
+# U2-21 date-stamp exemption class (zt118:8, ZB95:4): a verbatim cited
+# canon filename (the SHARED-zb98-20261219.md shape: name chars, one
+# hyphen, an 8-digit stamp, a real extension) is an identifier, not a
+# prose date stamp.  The token is blanked with the position-preserving
+# mask on the forbidden and CJK faces alike, matching the backtick-mask
+# philosophy already declared at the module head; a bare prose date
+# (no filename shape) stays flagged.
+RE_DATESTAMP_FILENAME = re.compile(
+    r"[\w][\w.\-]*-20\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])"
+    r"\.(?:md|json|jsonl|txt|py|ts|log)\b")
+
+
 def forbidden_findings(segs):
     findings = []
     for ln, txt in segs:
@@ -511,6 +528,7 @@ def forbidden_findings(segs):
         # mask so a cited path is never read as a prose date stamp, while a
         # bare prose date outside backticks stays flagged
         txt = mask_md_links(mask_backticks(txt))
+        txt = RE_DATESTAMP_FILENAME.sub(lambda m: NULCH * len(m.group(0)), txt)
         seen = set()
         for rx, suggest in FORBIDDEN:
             for m in rx.finditer(txt):
@@ -528,6 +546,8 @@ def cjk_stats(segs):
     first = None
     for ln, txt in segs:
         work = mask_backticks(txt)
+        work = RE_DATESTAMP_FILENAME.sub(lambda m: NULCH * len(m.group(0)),
+                                         work)
         nonws = "".join(work.split())
         total += len(nonws)
         k = len(RE_CJK.findall(nonws))
@@ -636,14 +656,19 @@ def scan_file(rel, abspath, kind, terms, threshold, whitelist, map_abspath,
             budget = len(block)
     else:
         segs = [(i + 1, l) for i, l in enumerate(text.splitlines())]
-        region = md_region(text)
-        if region:
-            header_text = "\n".join(region)
-            budget = len(region)
-    findings.extend(header_findings(kind, header_text, 1))
-    if budget is not None and budget > HEADER_BUDGET:
-        findings.append(mk(1, "budget", "header-budget",
-                           "compress the header block to the 30-line budget (banner + doc block)"))
+        if kind == "md":
+            region = md_region(text)
+            if region:
+                header_text = "\n".join(region)
+                budget = len(region)
+    if kind != "ts":
+        # U2-21 part 5 scope note: the annotation-header standard scopes
+        # tool-face annotation (py/sh/v/md); a .ts dispatch-package face
+        # is code and takes the content faces only, never header demands.
+        findings.extend(header_findings(kind, header_text, 1))
+        if budget is not None and budget > HEADER_BUDGET:
+            findings.append(mk(1, "budget", "header-budget",
+                               "compress the header block to the 30-line budget (banner + doc block)"))
     if abspath != map_abspath:
         findings.extend(jargon_findings(segs, terms))
     if af_map is not None:
@@ -763,7 +788,7 @@ def run_scan(args):
         if not os.path.isfile(args.file):
             fail("file not found: " + args.file, 9)
         if os.path.splitext(args.file)[1].lower() not in FACES:
-            fail("unsupported face (need .py/.sh/.md/.v): " + args.file, 2)
+            fail("unsupported face (need .py/.sh/.md/.v/.ts): " + args.file, 2)
         files_root = os.path.dirname(os.path.abspath(args.file))
     map_path = resolve_input(args.jargon_map, root_abs, "jargon map")
     terms = load_jargon_map(map_path)
@@ -1125,6 +1150,67 @@ def run_selftest():
               len(f7) == 1 and f7[0]["term"] == "2026-11-26"
               and f7[0]["line"] == want_line7,
               "forbidden findings: " + json.dumps(f7, ensure_ascii=False))
+
+        # vector 8 (U2-21 part 4): a BARE (unbackticked) verbatim canon
+        # filename carrying an 8-digit stamp is exempt on the forbidden
+        # and CJK faces alike, while a bare prose date on another line
+        # stays flagged.
+        p8 = os.path.join(tmp, "v8_stamped_citation.md")
+        write_text(p8,
+                   "# v8 stamped citation\n\n"
+                   "The wave canon is SHARED-zb98-20261219.md and the rubric "
+                   "copy is PRM-rubric-r1-草案-20261213.md.\n"
+                   "Prose cast happened on 2026-12-19.\n")
+        r8 = scan_file("v8_stamped_citation.md", p8, "md", terms, 0.0,
+                       set(), map_path)
+        f8 = [f for f in r8["findings"] if f["kind"] == "forbidden"]
+        c8 = [f for f in r8["findings"] if f["kind"] == "cjk"]
+        check("stamped-filename-exempt-prose-date-flagged",
+              len(f8) == 1 and f8[0]["term"] == "2026-12-19"
+              and not c8 and r8["cjk_chars"] == 0,
+              "forbidden: " + json.dumps(f8, ensure_ascii=False)
+              + " cjk: " + json.dumps(c8, ensure_ascii=False)
+              + " cjk_chars=" + str(r8["cjk_chars"]))
+
+        # vector 9 (U2-21 part 2): a .ts dispatch face is lintable and
+        # takes the content faces without header demands.
+        p9 = os.path.join(tmp, "v9_wave.dwf.ts")
+        write_text(p9,
+                   "// v9 dispatch face\n"
+                   "const batch = \"the wave lane ships the pack\";\n")
+        r9 = scan_file("v9_wave.dwf.ts", p9, "ts", terms, 0.0, set(),
+                       map_path)
+        k9 = sorted(set(f["kind"] for f in r9["findings"]))
+        j9 = [f for f in r9["findings"] if f["kind"] == "jargon"
+              and f["term"] == "wave"]
+        check("ts-face-content-only",
+              "header" not in k9 and "budget" not in k9
+              and len(j9) == 1,
+              "kinds: " + str(k9) + " wave hits: " + str(len(j9)))
+
+        # vector 10 (U2-21 part 3): the shipped package-context artifacts
+        # load through the existing parameters and clear the canon lane
+        # nouns they name.
+        pkg_map_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "norm-lint-package-context-jargon-map.json")
+        pkg_wl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "norm-lint-package-context-cjk-whitelist.txt")
+        check("package-context-artifacts-load",
+              os.path.isfile(pkg_map_path) and os.path.isfile(pkg_wl_path),
+              "map=%s wl=%s" % (pkg_map_path, pkg_wl_path))
+        pkg_terms = load_jargon_map(pkg_map_path)
+        pkg_wl = load_whitelist(pkg_wl_path)
+        p10 = os.path.join(tmp, "v10_pkg_face.md")
+        write_text(p10,
+                   "# v10 package face\n\n"
+                   "The wave PRM-FBUP2-20261221 assigns seat impl2-faces "
+                   "the pack of record; the ledger stays append-only.\n")
+        r10 = scan_file("v10_pkg_face.md", p10, "md", pkg_terms, 0.0,
+                        pkg_wl, pkg_map_path)
+        j10 = [f for f in r10["findings"] if f["kind"] == "jargon"]
+        check("package-context-map-clears-canon-nouns",
+              not j10,
+              "jargon findings: " + json.dumps(j10, ensure_ascii=False))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     ok_all = all(ok for _, ok, _ in results)
@@ -1158,7 +1244,7 @@ def main(argv=None):
                          " em_dash findings (data, error level)")
     ap.add_argument("--md", metavar="P", help="write the human-readable report there")
     ap.add_argument("--selftest", action="store_true",
-                    help="run the twelve selftest vectors on temporary fixtures")
+                    help="run the frozen selftest vector group on temporary fixtures")
     args = ap.parse_args(argv)
     if args.selftest:
         if args.tree or args.file or args.json or args.md or args.cjk_whitelist:

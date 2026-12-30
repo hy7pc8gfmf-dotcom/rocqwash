@@ -12,6 +12,18 @@ Interface.  CLI:
   python -I prm_gt_backfill.py --prereg <prereg.json> --gt <gt.json> --out <output.json>
   python -I prm_gt_backfill.py --selftest
 
+Token contract (U3-15, contract of record docs/spec/SPEC-prm-gt-backfill.md).
+  The prereg key universe is NOT pinned here - it drifts by design across runs
+  (15/9/5 keys counted in-row, pi-red32-029:19); the face is key-agnostic by
+  construction (single-token surgery reads no key other than the one token).
+  The GT shape is convention, not schema: the face validates only a JSON
+  round-trippable object; the GT key set belongs to the wave prereg.  Pass
+  --gt as a file path: the inline-json-string fallback form hits JSON escape
+  decoding on Coq notation (rc1 Invalid escape, pi-red32-010-oj:2) - the file
+  path is the carrier form of record.  Battery-parameter reconstructability
+  (K34) and the prm_pack optional keys (chain.step_no, action.recipe_step_ref)
+  are pinned in the same SPEC card.
+
 Dependencies.  stdlib only (json, hashlib, os).  No PRM face imports.
 """
 import argparse, hashlib, json, os, sys

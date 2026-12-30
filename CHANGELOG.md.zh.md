@@ -1,7 +1,7 @@
 # Changelog
 
 rocqwash 对外可见器面变更总账（Keep a Changelog 简式·`[Unreleased]` 段蒸馏
-v35-v39 五波要点）。逐轮细账以 [`更新账.md`](更新账.md) 各段与各器 docstring／
+v35-v66 各波要点）。逐轮细账以 [`更新账.md`](更新账.md) 各段与各器 docstring／
 `--help` 为正本，本文件只作蒸馏索引；与器不一致视为 bug（CONTRIBUTING §1.5
 同律）。版本号沿用仓库「vNN work stream / work stream-number (deleted from prose)」口径，commit 哈希随附。
 

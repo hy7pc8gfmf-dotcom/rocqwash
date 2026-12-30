@@ -1,0 +1,43 @@
+{
+  "schema": "setci-rsi-prm-feedback/1",
+  "seat": "canon-reviewer",
+  "fields_contract": "PRM 反馈八字段＝tools/prm_ledger.py append 契约形（rocqwash-prm-ledger/1）：round, rubric_ver, domain, pilot_n, metrics, verdict, actor, batch——照 rx-librarian/mod-forensics 判例落反馈环盘面件，非校准账 append",
+  "rows": [
+    {
+      "round": "SETCI-RSI-CANON-001/canon-reviewer-adversarial-critique",
+      "rubric_ver": "R-PRM-1.2",
+      "domain": "setci-rsi-canon-001-canon-critique",
+      "pilot_n": 31,
+      "metrics": {
+        "findings_bypass": 6,
+        "findings_ambiguity": 9,
+        "findings_conflict": 9,
+        "findings_missing": 7,
+        "findings_total": 31,
+        "every_finding_anchored": true,
+        "anchor_files_read_full": ["CANON.md", "prescriptions.md", "contract.json", "CHARTER.md", "anchors.json", "errors/registry.json", "findings/WAVE-ORDER-CANON-001.md", "findings/prm-feedback/rx-librarian.json"],
+        "whitepaper_family_located": 2,
+        "whitepaper_universal_md5_measured": "d2caecbba8d748d98587e476cecc1527",
+        "clause_o_located": "cw-dispatch-protocol SKILL.md:149-150/:301",
+        "anchor_pins_re-measured": 7,
+        "anchor_pins_matched": 7,
+        "prescriptions_md_pinned": false,
+        "prescriptions_md_md5_measured": "3966fce938f7624b58e6ece65e16c4eb",
+        "canon_footer_stale": true,
+        "existing_files_modified": 0,
+        "compile_or_extract_or_attest_runs": 0,
+        "gh_api_calls": 0,
+        "pushes_or_reruns": 0,
+        "self_set_judgement": 0
+      },
+      "verdict": "admitted",
+      "actor": "canon-reviewer",
+      "batch": "SETCI-RSI-CANON-001"
+    }
+  ],
+  "verdict_semantics": "verdict=admitted 仅指本席对抗审读环完成且发现作为数据收账：31 条（可绕 6·歧义 9·冲突 9·缺失 7）全带 file:line/条款锚，七锚实测全配对＋白皮书两件定位指纹在案。非认证绿判、非正典裁决、非任何修法执行、非 CANON 字面的最终解释——裁决序与 dated 修正案权在波主/用户（CANON.md:4/:39）；发现全部以波主裁决或 dated 修正案收口，本席零改文件。",
+  "not_a_ledger_append": "本件＝反馈环落盘件（findings/prm-feedback/），非 docs/prm-calibration-ledger.jsonl append。prm_pack/prm_score/prm_route/prm_ledger 对本席不适用：对抗审席无 blind-judge pack 可铸、无 calibration rows 可评、无 judge triple 可路由、无校准轮可记账（rx-librarian.json §not_a_ledger_append 同形）。tree_audit 不适用（零编译·零树动作）。net_diag/net_probe 不适用（gh api 0 次·全素材在盘）。",
+  "evidence_path": "D:/ComplexAnalysis/attn/_setci-rsi-20261216/findings/canon-critique.md（§一实勘基座＝全部命令与读数；§二-§五＝31 条逐条锚；§六 N-1 附记；§七不适用/CLI-face 登记；§八未覆盖如实）",
+  "exp_row": "exp_append batch=SETCI-RSI-CANON-001·actor=canon-reviewer·dedup_tag=setci-rsi-canon-001-canon-reviewer-critique（本席实弹·幂等）",
+  "written_at": "2026-12-19T00:00:00+08:00"
+}

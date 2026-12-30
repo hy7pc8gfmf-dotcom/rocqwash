@@ -30,7 +30,7 @@ Proof.
 Defined.
 
 (* Generic occurrence counter over a boolean equality. *)
-Fixpoint count_with {A : Type} (eqb : A -> A -> bool) (x : A) (l : list A) : nat :=
+Fixpoint count_with {A} (eqb : A -> A -> bool) (x : A) (l : list A) : nat :=
   match l with
   | nil => 0
   | y :: t => (if eqb x y then 1 else 0) + count_with eqb x t

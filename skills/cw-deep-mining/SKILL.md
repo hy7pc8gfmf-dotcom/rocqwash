@@ -1,11 +1,31 @@
 ---
 name: cw-deep-mining
 description: >-
-  Deep exploration and frontier-reach methodology that counters the default avoidance bias of models and agent workflows. Five mandatory rules: every difficulty verdict records its judgment date and the infrastructure state of that moment, and is re-estimated whenever infrastructure expands; every wall verdict carries a re-review trigger, without which it does not close; an inventory of currently usable machinery must precede any difficulty judgment, and historical difficulty conclusions may not be cited with an empty inventory; for quantitative frontiers, measure the current implicit level before discussing the gap; outputs are graded reachable, needs-breakthrough, or true-wall with evidence duties rising per tier, and needs-breakthrough may not be downgraded to true-wall without a per-route argument. Adds the W-1 to W-6 redline for wall claims and the five-element task-order template. Load before assigning deep-exploration agents, before any wall-candidate, true-wall, or open-frontier verdict, and at effort start for historical wall re-review.
+  Deep exploration and frontier-reach methodology countering the default avoidance bias of models
+  and agent workflows. Five mandatory rules: difficulty verdicts record judgment date plus the then-
+  current infrastructure state, re-estimated on infrastructure expansion; wall verdicts carry a re-
+  review trigger or do not close; an inventory of currently usable machinery precedes any difficulty
+  judgment - historical difficulty conclusions may not be cited on an empty inventory; quantitative
+  frontiers: measure the current implicit level before discussing the gap; outputs graded reachable
+  / needs-breakthrough / true-wall, evidence duties rising per tier; needs-breakthrough must not be
+  downgraded to true-wall without a per-route argument. Adds the W-1 to W-6 redline for wall claims
+  and the five-element task-order template. Load before assigning deep-exploration agents, before
+  any wall-candidate, true-wall, or open-frontier verdict, and at effort start for historical wall
+  re-review.
 descriptionZh: >-
   ConstructiveWorld 深度探索与前沿直抵方法论（v1.0·20261007 用户令立律）——对抗模型默认回避偏置的全套规则：①反陈旧难度锚（墙判定随基建扩张强制重估·判当时与判现在分离）②墙判定附复审条件（无复审条件的墙判定不予收口）③杠杆清单先行（判难度前必先盘点当前基建能借的力·禁零杠杆清单下引用历史难度结论）④量化距离法（先量当前隐含水平再谈与国际前沿差距）⑤可行性三档分级义务（可及/需突破/真墙·证据义务逐档递增·「需突破」禁降档「真墙」除非逐路论证）⑥深挖席任务书五要素（反向提取/前沿勘形/杠杆清单/可行性分级/切片施工图）。凡派发深度探索/深度挖掘/前沿攻坚类席位、凡立「墙候选/真墙/开放前沿」判定、凡战役开工时的历史墙复审，必先加载本技能。
 descriptionEn: >-
-  Deep exploration and frontier-reach methodology that counters the default avoidance bias of models and agent workflows. Five mandatory rules: every difficulty verdict records its judgment date and the infrastructure state of that moment, and is re-estimated whenever infrastructure expands; every wall verdict carries a re-review trigger, without which it does not close; an inventory of currently usable machinery must precede any difficulty judgment, and historical difficulty conclusions may not be cited with an empty inventory; for quantitative frontiers, measure the current implicit level before discussing the gap; outputs are graded reachable, needs-breakthrough, or true-wall with evidence duties rising per tier, and needs-breakthrough may not be downgraded to true-wall without a per-route argument. Adds the W-1 to W-6 redline for wall claims and the five-element task-order template. Load before assigning deep-exploration agents, before any wall-candidate, true-wall, or open-frontier verdict, and at effort start for historical wall re-review.
+  Deep exploration and frontier-reach methodology countering the default avoidance bias of models
+  and agent workflows. Five mandatory rules: difficulty verdicts record judgment date plus the then-
+  current infrastructure state, re-estimated on infrastructure expansion; wall verdicts carry a re-
+  review trigger or do not close; an inventory of currently usable machinery precedes any difficulty
+  judgment - historical difficulty conclusions may not be cited on an empty inventory; quantitative
+  frontiers: measure the current implicit level before discussing the gap; outputs graded reachable
+  / needs-breakthrough / true-wall, evidence duties rising per tier; needs-breakthrough must not be
+  downgraded to true-wall without a per-route argument. Adds the W-1 to W-6 redline for wall claims
+  and the five-element task-order template. Load before assigning deep-exploration agents, before
+  any wall-candidate, true-wall, or open-frontier verdict, and at effort start for historical wall
+  re-review.
 ---
 
 # ConstructiveWorld 深度探索与前沿直抵方法论 v1.0（20261007 用户令立律）
@@ -62,3 +82,7 @@ Exit-codes.  None of its own; this file is an instruction face and defines no pr
 ## EN summary
 
 A methodology that counters the default avoidance bias when judging difficulty and frontiers. Difficulty verdicts carry their judgment date and the infrastructure state of that moment, and are re-estimated whenever infrastructure grows. Every wall claim carries a re-review trigger or it does not close. An inventory of usable machinery precedes any difficulty judgment, quantitative gaps are measured before they are discussed, and outputs are graded reachable, needs-breakthrough, or true wall with evidence duties rising per tier.
+
+## description 迁入存照（20261215 压缩前全文）
+
+Deep exploration and frontier-reach methodology that counters the default avoidance bias of models and agent workflows. Five mandatory rules: every difficulty verdict records its judgment date and the infrastructure state of that moment, and is re-estimated whenever infrastructure expands; every wall verdict carries a re-review trigger, without which it does not close; an inventory of currently usable machinery must precede any difficulty judgment, and historical difficulty conclusions may not be cited with an empty inventory; for quantitative frontiers, measure the current implicit level before discussing the gap; outputs are graded reachable, needs-breakthrough, or true-wall with evidence duties rising per tier, and needs-breakthrough may not be downgraded to true-wall without a per-route argument. Adds the W-1 to W-6 redline for wall claims and the five-element task-order template. Load before assigning deep-exploration agents, before any wall-candidate, true-wall, or open-frontier verdict, and at effort start for historical wall re-review.

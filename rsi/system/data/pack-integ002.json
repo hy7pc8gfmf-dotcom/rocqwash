@@ -1,0 +1,142 @@
+{
+ "schema": "rocqwash-prm-pack/1",
+ "rubric_ver": "R-PRM-1.2",
+ "chain": {
+  "chain_id": "SETCI-RSI-INTEG-002",
+  "chain_type": "setci-rsi-integration-closeout",
+  "step_no": 1,
+  "round": 1,
+  "step_id": "CP1-integ-pack",
+  "step_kind": "integration-closeout"
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-INTEG-002",
+  "mint_date": "2026-12-19",
+  "set_head_at_mint": "6684d20"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "claimed_outcome": "no-advance-claimed",
+ "claimed_facets": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER-INTEG-002.md 使命/验收（findings/WAVE-ORDER-INTEG-002.md:4,6）",
+  "auth_span": "SETCI-RSI-INTEG-002 CP1 integration-closeout pack. Claim under judgement: the second cross-home integration wave (9 sibling homes) landed complete per the wave-order acceptance line - (1) fingerprint-dedup ledger backflow: row fingerprint = md5 of the normalized nine-field JSON (prov stripped), two-gate dedup (gate1 = live-home 12-row set, gate2 = in-batch cross-home mutual check); raw 92 sibling rows -> gate1 excluded 78 = exactly 12 clusters (every live-home row copied whole-den, ts zero-drift, zero field change) -> gate2 zero hits -> M=14 unique -> M'=14 integrated; skirtland-rsi confirmed as an aggregation den (13 rows = 12 copies + 1 own); live ledger.jsonl now 26 rows = 2 originals + 10 INTEG-001 + 14 INTEG-002 backflow rows, append-only, all INTEG-002 rows integrated_at=2026-12-19T16:23:53+08:00, 9 of 14 carrying prov, 5 without (registered as landed); (2) new candidates entered the live candidates/ dir (7 -> 10 files): cand-prsi-401 finalized (upload-ETIMEDOUT remedy; source = SETCI-PUSH-RSI-20261219 packcaster seat CP1 draft + oj-prsi judgment seat CP4/CP5 finalization), cand-prsi-draft (predecessor, kept verbatim), cand-res87-301 (late from INTEG-001, now integrated); cand-101 stale variant retained in inv119 and registered; (3) new-class preregistration adjudicated: E12-c upload-channel-etimedout proposed independently at two sibling sites (push-rsi findings/rsi-doctor.md:31-37 type upload-channel-audit; uploadfix findings/rsi-doctor.md:74-96 structured type channel-probe) adjudicated by the registry-int seat into registry class E12 (true-class standard = upload-step red while every certification step green; case materialized furnace runs #84/#85), dated append 2026-12-19, batch SETCI-RSI-INTEG-002, classes E1-E11 untouched; (4) noise refreshed by doc-int (exclusive noise writer) as the INTEG-002 dated block: all-furnace wall r/m 93.5% (n=10, new member #85 328.1min upload-red), success-only 21.1% (n=4), gate7 step r/m 50.1% CV(pop) 16.2% (n=9); 6684d20 two fails = startup-death ghost furnaces (zero steps, empty jobs face) and its one green 50459945154 is a maintenance-family fast pass, not a furnace green - neither enters the pool; nine home noise faces v1 x4 / v2 x4 / v3 x1 read and adopted; three freshness readings < 7d fresh (stale-after 2026-12-26); (5) bank distill-2 minted (distill-integration-20261219b, SETCI-RSI-INTEG-002); (6) handoff package: the wave order named v3, but a v4 had already landed from the CANON-001 wave, so the version chain continued honestly v4 -> v5 (v3 never fabricated): snapshot 191 files with whole-tree md5 equality PASS, anchors 8/8 PASS, README v5 block (head line names 波令名 v3; the v4 block registers the v3-chain miss fail-loud), QUICKSTART v5 status header, MANIFEST v5 recompute 194 files. Snapshot discipline: all readings are snapshots of live faces possibly in flight (remint seat observed the anchors face change 7-pin drift state -> 8-pin green between its reads; registry.json md5 494af4e9... and noise.json md5 acc1dac5... pin the states this pack was minted from). keep/discard is NOT claimed by this pack - per the attach-to-PRM law it belongs to the blind judge / wave owner; post_deltas stay null so claimed_outcome=no-advance-claimed (mechanical L0 route)."
+ },
+ "evidence": [
+  {
+   "file": "survey_integ",
+   "line": 8,
+   "text": "**9 家分家实扫确认（与波令 9 家一致·逐字首动作 8 行触帽后无帽复扫＝第 9 家 _setci-uploadfix-20261219）；原始 92 行→九字段指纹闸一（活家址 12 行一查）命中 78 条＝恰聚 12 簇（活家址 12 行逐行被整窝拷贝·ts 零漂移·零字段改动）→闸二（批内跨家互查）零互抄→去重 M=14→回流 M'=14（9 带 prov·5 缺）；skirtland-rsi 汇总窝实证（13 行=12 拷+1 自有）；新候选 3 件（cand-prsi-401 finalized／cand-prsi-draft 前身·家根 data 面／cand-res87-301）＋cand-101 旧变体滞留 inv119；新类预注册 E12-c upload-channel-etimedout 双窝独立（push-rsi＋uploadfix·registry 两窝 E1-E11 未动）；零新蒸馏（distill-integration 5fea8284 五窝与活家址逐字节同）；noise 三版（v3 cbba73da 独 uploadfix＝6684d20 败炉刷新面·doctor 独占写）。**",
+   "verify": "ok",
+   "note": "inventory 判定行（survey-integ-002 §判定行·9 家实扫与波令一致·指纹去重对账 92→闸一 78 命中恰 12 簇→闸二 0→M=14→M'=14·skirtland-rsi 汇总窝 13 行=12 拷+1 自有·新候选 3·新类预注册 E12-c 双窝·零新蒸馏·noise 三版）"
+  },
+  {
+   "file": "inventory",
+   "line": 1555,
+   "text": "  \"raw_N\": 92,",
+   "verify": "ok",
+   "note": "指纹去重对账行·raw_N=92（integ-inventory-002 reconciliation·九家原始行总量）"
+  },
+  {
+   "file": "inventory",
+   "line": 1556,
+   "text": "  \"gate1_excluded\": 78,",
+   "verify": "ok",
+   "note": "指纹去重对账行·gate1_excluded=78（活家址 12 行一查整窝拷贝剔除面）"
+  },
+  {
+   "file": "inventory",
+   "line": 1559,
+   "text": "  \"unique_M\": 14,",
+   "verify": "ok",
+   "note": "指纹去重对账行·unique_M=14（双闸后去重 M）"
+  },
+  {
+   "file": "inventory",
+   "line": 1560,
+   "text": "  \"backflow_Mp\": 14,",
+   "verify": "ok",
+   "note": "指纹去重对账行·backflow_Mp=14（回流 M'·原始 92→去重 14→回流 14）"
+  },
+  {
+   "file": "ledger",
+   "line": 13,
+   "text": "{\"run_id\": \"res87-data-report-20261219\", \"cand_id\": \"cand-res87-301\", \"round\": \"RES87-DATA-20261219\", \"wall_ms\": null, \"compiled\": null, \"keep\": null, \"judge_pack_md5\": \"9a84bb0a6054d669b454f33446c3f356\", \"verdict\": \"report-317ledger-57-122-137-1-monster-proposal-2case-devtree-precedent-no-advance-claimed\", \"ts\": \"2026-12-19T05:01:19+08:00\", \"prov\": {\"source_home\": \"_m2s317-res87-data-20261219\", \"integrated_at\": \"2026-12-19T16:23:53+08:00\"}}",
+   "verify": "ok",
+   "note": "ledger 回流行样例（行 13/26·res87-data-report 行·9 字段 schema＋judge_pack_md5 带＋prov={source_home, integrated_at=2026-12-19T16:23:53+08:00} 全带·INTEG-002 回流段首行·append-only 落账）"
+  },
+  {
+   "file": "ledger",
+   "line": 19,
+   "text": "{\"run_id\": \"skirtland-init-20261219\", \"cand_id\": \"init\", \"round\": \"SKIRTLAND-RSI-20261219\", \"wall_ms\": null, \"compiled\": null, \"keep\": null, \"judge_pack_md5\": null, \"verdict\": \"init-pass-anchors-6of6-registry-anchor-recast-E10E11\", \"ts\": \"2026-12-19T15:40:32+08:00\", \"prov\": {\"source_home\": \"_m2s317-skirtland-rsi-20261219\", \"integrated_at\": \"2026-12-19T16:23:53+08:00\"}}",
+   "verify": "ok",
+   "note": "ledger 回流·去重实证行（行 19/26·skirtland-rsi 汇总窝 13 行中唯一自有行以 run_id skirtland-init-20261219 回流·12 拷贝行被指纹闸一剔除·汇总窝实证落账面）"
+  },
+  {
+   "file": "cand_prsi",
+   "line": 81,
+   "text": "  \"source\": \"SETCI-PUSH-RSI-20261219 packcaster seat (CP1 draft) + oj-prsi judgment seat (CP4/CP5 finalization); PRM pack spec writer data/_writer-pack-spec-prsi.py\"",
+   "verify": "ok",
+   "note": "新候选 source 字段行（cand-prsi-401 末键 source=SETCI-PUSH-RSI packcaster CP1 草案＋oj-prsi 判定席 CP4/CP5 终定·候选带 source 入册＝契约 2026-12-19 修正案落地面）"
+  },
+  {
+   "file": "registry",
+   "line": 99,
+   "text": "      \"status\": \"registered 2026-12-19 (dated append by registry-int seat, batch SETCI-RSI-INTEG-002, adjudicated from E12-c pre-registration at two independent sites: _setci-push-rsi-20261219 findings/rsi-doctor.md:31-37 (proposed type upload-channel-audit) and _setci-uploadfix-20261219 findings/rsi-doctor.md:74-96 (structured JSON type channel-probe, exp card EXP-20261219-0006); no registered class E1-E11 covers the injury; case materialized furnace runs #84/#85 2026-12-18/19)\",",
+   "verify": "ok",
+   "note": "registry 审判判语行·E12 upload-channel-etimedout（registry-int 席 2026-12-19 dated append·batch SETCI-RSI-INTEG-002·E12-c 双窝独立预注册转正：push-rsi upload-channel-audit＋uploadfix channel-probe·真类标准＝上传步红而认证步全绿·病案炉 #84/#85）"
+  },
+  {
+   "file": "noise",
+   "line": 974,
+   "text": "    \"verdict_line\": \"判定：噪声地板刷新（SETCI-RSI-INTEG-002·doc-int·读窗 2026-12-19T08:38-08:53Z）——全炉墙钟 r/m=93.5%（n=10·新员 #85 328.1min 上传红·精算 93.5244）；成功炉 21.1%（n=4 不变·本窗无新成功炉员）；gate7 步 r/m=50.1%/CV(pop)=16.2%（n=9·新员 #85 6469s）；与 doctor v3 面（cbba73da 独面）三层逐位互证＝双源同数；6684d20 两败＝启动即死幽灵炉（零步骤·jobs 空面·归因转引 skirtland-rsi dup-path 修复链）＋一绿 50459945154 系维护族快过非炉烧绿——按全烧判据均不入池；九家 noise 面 v1×4/v2×4/v3×1 读毕并采（独立复读与 survey 点数吻合）；新鲜度三读 2.50/0.28/0.0d 均 <7d fresh（本块 stale-after 2026-12-26）。\"",
+   "verify": "ok",
+   "note": "noise 新地板行（doc-int 独占写·INTEG-002 块 verdict_line·全炉 r/m 93.5% n=10 新员 #85 上传红／成功炉 21.1% n=4／gate7 步 50.1% CV(pop)=16.2% n=9·6684d20 两败＝启动即死幽灵炉零步骤＋一绿系维护族非炉烧绿不入池·九家 noise 面读毕·三读 fresh <7d stale-after 2026-12-26）"
+  },
+  {
+   "file": "distill",
+   "line": 1,
+   "text": "# distill-integration-20261219b · 跨家整合蒸馏第二轮（SETCI-RSI-INTEG-002 · 2026-12-19）",
+   "verify": "ok",
+   "note": "distill 头行（bank/distill-integration-20261219b.md L1·跨家整合蒸馏第二轮·SETCI-RSI-INTEG-002 落盘件·波令使命⑤ bank 蒸馏②）"
+  },
+  {
+   "file": "readme",
+   "line": 3,
+   "text": "## 修订块（v4 2026-12-19 → v5 2026-12-19b·INTEG-002 补落·波令名 v3）",
+   "verify": "ok",
+   "note": "README 修订块行（波令名 v3·live 面 v5 块头 L3『v4→v5·INTEG-002 补落·波令名 v3』＝本波包面修订块·版本链 v4 已先行落岸故 v3 名分由 v5 块兑现·不虚记 v3 存在）"
+  },
+  {
+   "file": "readme",
+   "line": 52,
+   "text": "> **v3 线如实登记（fail-loud）**：INTEG-002 波令使命⑥＝**外发包 v3**（remint-外发包v3 席·快照刷新＋README v3 修订块＋QUICKSTART 状态面＋MANIFEST 重算）——本席开工实勘（2026-12-19 16:4x 时点）：findings/ 无 remint-002.md、包内 README/MANIFEST/QUICKSTART 均仍 v2（mtime 05:22-05:23）＝**v3 包件未落盘**。本 v4 快照刷新自活家址现势整目录重灌，INTEG-002 各数据席已落活家址的回流成果全部随快照带入——v3 使命的包面由本 v4 修订一并兑现，版本号如实越序 v3 直上 v4（不虚记 v3 存在）。",
+   "verify": "ok",
+   "note": "README v3 线如实登记行（v4 块内 fail-loud 注册·v3 包件未落盘·v4 快照自活家址现势整目录重灌·INTEG-002 回流成果随快照带入·版本号如实越序）"
+  },
+  {
+   "file": "manifest",
+   "line": 3,
+   "text": "> Full md5 table, package integrity credential, 194 files (v4: 175; v2: 137; v1: 119). MANIFEST.md itself is not listed (self-reference; v1 convention). Verify any file against this table to detect a corrupted handoff.",
+   "verify": "ok",
+   "note": "MANIFEST 计数行（v5 重算·194 件全量 md5（v4:175／v2:137／v1:119）·MANIFEST 自身不入表沿 v1 惯例）"
+  },
+  {
+   "file": "wave_order",
+   "line": 6,
+   "text": "> **验收**：inventory（含指纹去重对账表：原始 N→去重 M→回流 M'）＋回流行 prov 全带＋新候选/新类/噪声/蒸馏/外发包 v3 三件齐＋PRM admitted（或如实）。",
+   "verify": "ok",
+   "note": "WAVE-ORDER 验收行（本波验收条款·inventory 含指纹去重对账表 N→M→M'＋回流行 prov 全带＋新候选/新类/噪声/蒸馏/外发包 v3 三件齐＋PRM admitted（或如实））"
+  }
+ ]
+}

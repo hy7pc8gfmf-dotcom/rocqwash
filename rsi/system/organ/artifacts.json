@@ -1,0 +1,12 @@
+{
+  "updated": "2026-12-27",
+  "source": "_session-handoff-20261225 topology (campaign-scoped registry; append per wave)",
+  "artifacts": {
+    "red47-build.json": "D:/SET-CI-推送队列-更强界闭合-20261219/red47-build.json",
+    "timeout7-verdict.json": "D:/SET-CI-推送队列-更强界闭合-20261219/wash-repair/timeout7-verdict.json",
+    "red47-changed.json": "D:/SET-CI-推送队列-更强界闭合-20261219/wash-repair/red47-changed.json",
+    "red47-g1.json": "D:/SET-CI-推送队列-更强界闭合-20261219/wash-repair/red47-g1.json",
+    "red47-g4.json": "D:/SET-CI-推送队列-更强界闭合-20261219/wash-repair/red47-g4.json",
+    "red47-g6.json": "D:/SET-CI-推送队列-更强界闭合-20261219/wash-repair/red47-g6.json"
+  }
+}

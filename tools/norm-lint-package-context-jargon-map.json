@@ -1,0 +1,81 @@
+{
+  "schema": "rocqwash-jargon-map/1",
+  "note": "Canonical package-context jargon map (U2-21 part 3, PRM-FBUP2-20261221). The package lane's own nouns (wave, seat, pack, ledger, landing) are canon lane structure on package faces, not jargon: a package-context lint run passes this map via the existing --jargon-map parameter, and the sibling artifact tools/norm-lint-package-context-cjk-whitelist.txt rides --cjk-whitelist. JSON seed form (ASCII only) so a default tree scan of this artifact itself stays clean; the exempt anchors are regexes per the loader's _check_anchor contract (no '|' or ';' character anywhere, no boundary whitespace, must compile) - alternations are split into one anchor per shape. The base detection table (docs/jargon-to-standard-mapping-v1.md) stays the tool-face canon; this map replaces it only while linting package faces.",
+  "entries": [
+    {
+      "face": "wave",
+      "standard": "canon package-lane noun: the batch lane label (PRM-FBUP2-20261221); keep verbatim in package faces",
+      "exempts": [
+        "\\bwave[ -_]?name\\b",
+        "\\bwave[ -_]?key\\b",
+        "\\bwave[ -_]?tag\\b",
+        "\\bwave[ -_]?label\\b",
+        "\\bwave[ -_]?lane\\b",
+        "\\bwave\\b.{0,40}\\bSHARED\\b",
+        "\\bwave\\b.{0,40}\\bINDEX\\b",
+        "\\bwave\\b.{0,40}\\bpackage\\b",
+        "\\bwave\\b.{0,40}\\blane\\b",
+        "\\bwave\\b.{0,40}\\bbatch\\b",
+        "PRM-FBUP\\d*",
+        "SHARED-COMMON"
+      ]
+    },
+    {
+      "face": "seat",
+      "standard": "canon package-lane noun: the worker label of one package slot; keep verbatim in package faces",
+      "exempts": [
+        "\\bseat[ -_]?name\\b",
+        "\\bseat[ -_]?slot\\b",
+        "\\bseat[ -_]?roster\\b",
+        "\\bseat[ -_]?label\\b",
+        "\\bseat[ -_]?file\\b",
+        "\\bseat\\b.{0,40}\\bpackage\\b",
+        "\\bseat\\b.{0,40}\\broster\\b",
+        "\\bseat\\b.{0,40}\\bslot\\b",
+        "\\bseats\\b.{0,40}\\blane\\b",
+        "\\bseats\\b.{0,40}\\bpackage\\b",
+        "impl[12]-",
+        "fb\\d\\b"
+      ]
+    },
+    {
+      "face": "pack",
+      "standard": "canon package-lane noun: the evidence pack of record (rocqwash-prm-pack/1); keep verbatim in package faces",
+      "exempts": [
+        "\\bpack\\b.{0,40}\\b(?:record)\\b",
+        "\\bpack md5\\b",
+        "\\bpack of record\\b",
+        "\\bpack face\\b",
+        "\\bpack\\b.{0,40}\\bPRM\\b",
+        "_fc_[A-Za-z0-9_-]*pack",
+        "pack_md5"
+      ]
+    },
+    {
+      "face": "ledger",
+      "standard": "canon package-lane noun: the append-only ledger surface; keep verbatim in package faces",
+      "exempts": [
+        "\\bcalibration ledger\\b",
+        "\\bfeedback ledger\\b",
+        "\\bupgrade ledger\\b",
+        "\\bexperience ledger\\b",
+        "\\bledger\\b.{0,30}\\bappend\\b",
+        "\\bledger\\b.{0,30}\\brow\\b",
+        "\\bledger\\b.{0,30}\\bface\\b",
+        "\\bledger\\b.{0,30}\\bdomain\\b"
+      ]
+    },
+    {
+      "face": "landing",
+      "standard": "canon package-lane noun: a change merged into the clone tree; keep verbatim in package faces",
+      "exempts": [
+        "\\blanding\\b",
+        "\\blanding state\\b",
+        "\\blanding seat\\b",
+        "\\blanding time\\b",
+        "\\blanded\\b",
+        "\\bunlanded\\b"
+      ]
+    }
+  ]
+}

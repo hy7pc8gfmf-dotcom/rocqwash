@@ -1,0 +1,455 @@
+DIGEST e45f5e8fa0f572b7a3eea233320b3395
+Fseries_rec_equiv
+R1783:1788 Stdlib.QArith.QArith <> <> lib
+R1790:1793 Stdlib.Lists.List <> <> lib
+R1795:1799 Stdlib.Arith.Arith <> <> lib
+R1801:1803 Stdlib.micromega.Lia <> <> lib
+R1813:1825 Stdlib.Lists.List ListNotations <> mod
+def 1864:1871 <> dot_from
+R1881:1884 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1878:1880 Corelib.Init.Datatypes <> nat ind
+R1885:1885 Stdlib.QArith.QArith_base <> Q rec
+binder 1874:1874 <> f:1
+R1893:1895 Corelib.Init.Datatypes <> nat ind
+binder 1889:1889 <> k:2
+R1903:1906 Corelib.Init.Datatypes <> list ind
+R1908:1908 Stdlib.QArith.QArith_base <> Q rec
+binder 1899:1899 <> l:3
+R1913:1913 Stdlib.QArith.QArith_base <> Q rec
+R1926:1926 series_rec_equiv <> l:3 var
+R1937:1938 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R1950:1953 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R1967:1969 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R1963:1965 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R1960:1960 series_rec_equiv <> f:1 var
+R1962:1962 series_rec_equiv <> k:2 var
+R1970:1977 series_rec_equiv <> dot_from:4 def
+R1982:1982 Corelib.Init.Datatypes <> S constr
+R1984:1984 series_rec_equiv <> k:2 var
+R1979:1979 series_rec_equiv <> f:1 var
+def 2009:2016 <> dot_tail
+R2026:2029 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2023:2025 Corelib.Init.Datatypes <> nat ind
+R2030:2030 Stdlib.QArith.QArith_base <> Q rec
+binder 2019:2019 <> b:6
+R2038:2041 Corelib.Init.Datatypes <> list ind
+R2043:2043 Stdlib.QArith.QArith_base <> Q rec
+binder 2034:2034 <> l:7
+R2048:2048 Stdlib.QArith.QArith_base <> Q rec
+R2053:2060 series_rec_equiv <> dot_from def
+binder 2067:2067 <> i:8
+R2072:2072 series_rec_equiv <> b:6 var
+R2075:2075 Corelib.Init.Datatypes <> S constr
+R2077:2077 series_rec_equiv <> i:8 var
+R2087:2087 series_rec_equiv <> l:7 var
+def 2100:2106 <> gen_rev
+R2116:2119 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2113:2115 Corelib.Init.Datatypes <> nat ind
+R2120:2120 Stdlib.QArith.QArith_base <> Q rec
+binder 2109:2109 <> a:9
+R2131:2134 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2128:2130 Corelib.Init.Datatypes <> nat ind
+R2135:2135 Stdlib.QArith.QArith_base <> Q rec
+binder 2124:2124 <> b:10
+R2143:2145 Corelib.Init.Datatypes <> nat ind
+binder 2139:2139 <> n:11
+R2150:2153 Corelib.Init.Datatypes <> list ind
+R2155:2155 Stdlib.QArith.QArith_base <> Q rec
+R2168:2168 series_rec_equiv <> n:11 var
+R2179:2179 Corelib.Init.Datatypes <> O constr
+R2184:2185 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R2191:2191 Corelib.Init.Datatypes <> S constr
+R2214:2220 series_rec_equiv <> gen_rev:12 def
+R2224:2224 series_rec_equiv <> b:10 var
+R2222:2222 series_rec_equiv <> a:9 var
+binder 2208:2209 <> rc:14
+R2237:2237 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R2273:2277 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R2249:2252 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R2272:2272 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R2238:2240 Stdlib.QArith.QArith_base <> ::Q_scope:'/'_x not
+R2248:2248 Stdlib.QArith.QArith_base <> ::Q_scope:'/'_x not
+R2241:2241 series_rec_equiv <> b:10 var
+R2256:2258 Stdlib.QArith.QArith_base <> ::Q_scope:x_'-'_x not
+R2253:2253 series_rec_equiv <> a:9 var
+R2259:2266 series_rec_equiv <> dot_tail def
+R2268:2268 series_rec_equiv <> b:10 var
+R2270:2271 series_rec_equiv <> rc:14 var
+R2278:2279 series_rec_equiv <> rc:14 var
+prf 2295:2308 <> gen_rev_length
+R2329:2332 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2326:2328 Corelib.Init.Datatypes <> nat ind
+R2333:2333 Stdlib.QArith.QArith_base <> Q rec
+binder 2320:2320 <> a:15
+binder 2322:2322 <> b:16
+R2341:2343 Corelib.Init.Datatypes <> nat ind
+binder 2337:2337 <> n:17
+R2369:2371 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2347:2352 Corelib.Init.Datatypes <> length def
+R2355:2361 series_rec_equiv <> gen_rev def
+R2363:2363 series_rec_equiv <> a:15 var
+R2365:2365 series_rec_equiv <> b:16 var
+R2367:2367 series_rec_equiv <> n:17 var
+R2372:2372 series_rec_equiv <> n:17 var
+prf 2478:2489 <> gen_rev_tail
+R2510:2513 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2507:2509 Corelib.Init.Datatypes <> nat ind
+R2514:2514 Stdlib.QArith.QArith_base <> Q rec
+binder 2501:2501 <> a:18
+binder 2503:2503 <> b:19
+R2522:2524 Corelib.Init.Datatypes <> nat ind
+binder 2518:2518 <> n:20
+R2550:2552 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2528:2529 Stdlib.Lists.List <> tl def
+R2532:2538 series_rec_equiv <> gen_rev def
+R2540:2540 series_rec_equiv <> a:18 var
+R2542:2542 series_rec_equiv <> b:19 var
+R2545:2545 Corelib.Init.Datatypes <> S constr
+R2547:2547 series_rec_equiv <> n:20 var
+R2553:2559 series_rec_equiv <> gen_rev def
+R2561:2561 series_rec_equiv <> a:18 var
+R2563:2563 series_rec_equiv <> b:19 var
+R2565:2565 series_rec_equiv <> n:20 var
+prf 2699:2726 <> linear_recurrence_step_valid
+R2747:2750 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2744:2746 Corelib.Init.Datatypes <> nat ind
+R2751:2751 Stdlib.QArith.QArith_base <> Q rec
+binder 2738:2738 <> a:21
+binder 2740:2740 <> b:22
+R2759:2761 Corelib.Init.Datatypes <> nat ind
+binder 2755:2755 <> n:23
+R2787:2792 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2767:2769 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R2786:2786 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R2770:2770 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R2778:2782 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R2771:2771 series_rec_equiv <> b:22 var
+R2860:2863 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R2831:2833 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R2793:2793 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R2801:2805 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R2830:2830 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R2794:2794 series_rec_equiv <> b:22 var
+R2806:2807 Stdlib.Lists.List <> hd def
+R2812:2818 series_rec_equiv <> gen_rev def
+R2820:2820 series_rec_equiv <> a:21 var
+R2822:2822 series_rec_equiv <> b:22 var
+R2825:2825 Corelib.Init.Datatypes <> S constr
+R2827:2827 series_rec_equiv <> n:23 var
+R2834:2841 series_rec_equiv <> dot_tail def
+R2843:2843 series_rec_equiv <> b:22 var
+R2846:2852 series_rec_equiv <> gen_rev def
+R2854:2854 series_rec_equiv <> a:21 var
+R2856:2856 series_rec_equiv <> b:22 var
+R2858:2858 series_rec_equiv <> n:23 var
+R2864:2864 series_rec_equiv <> a:21 var
+R2866:2866 series_rec_equiv <> n:23 var
+R2900:2906 series_rec_equiv <> gen_rev def
+R2908:2909 Stdlib.Lists.List <> hd def
+def 2949:2955 <> add_red
+R2966:2966 Stdlib.QArith.QArith_base <> Q rec
+binder 2958:2958 <> q:24
+binder 2960:2962 <> acc:25
+R2971:2971 Stdlib.QArith.QArith_base <> Q rec
+R2976:2979 Stdlib.QArith.Qreduction <> Qred def
+R2985:2987 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R2982:2984 series_rec_equiv <> acc:25 var
+R2988:2988 series_rec_equiv <> q:24 var
+def 3002:3009 <> fold_red
+R3020:3023 Corelib.Init.Datatypes <> list ind
+R3025:3025 Stdlib.QArith.QArith_base <> Q rec
+binder 3012:3016 <> terms:26
+R3035:3035 Stdlib.QArith.QArith_base <> Q rec
+binder 3029:3031 <> acc:27
+R3040:3040 Stdlib.QArith.QArith_base <> Q rec
+R3053:3057 series_rec_equiv <> terms:26 var
+R3068:3069 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R3074:3076 series_rec_equiv <> acc:27 var
+R3083:3086 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R3093:3100 series_rec_equiv <> fold_red:28 def
+R3106:3112 series_rec_equiv <> add_red def
+R3116:3118 series_rec_equiv <> acc:27 var
+prf 3135:3149 <> add_red_correct
+R3169:3169 Stdlib.QArith.QArith_base <> Q rec
+binder 3161:3161 <> q:30
+binder 3163:3165 <> acc:31
+R3186:3189 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R3173:3179 series_rec_equiv <> add_red def
+R3181:3181 series_rec_equiv <> q:30 var
+R3183:3185 series_rec_equiv <> acc:31 var
+R3193:3195 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R3190:3192 series_rec_equiv <> acc:31 var
+R3196:3196 series_rec_equiv <> q:30 var
+R3227:3233 series_rec_equiv <> add_red def
+R3242:3253 Stdlib.QArith.Qreduction <> Qred_correct thm
+prf 3270:3284 <> fold_red_eq_sum
+R3304:3307 Corelib.Init.Datatypes <> list ind
+R3309:3309 Stdlib.QArith.QArith_base <> Q rec
+binder 3296:3300 <> terms:32
+R3319:3319 Stdlib.QArith.QArith_base <> Q rec
+binder 3313:3315 <> acc:33
+R3343:3346 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R3325:3332 series_rec_equiv <> fold_red def
+R3334:3338 series_rec_equiv <> terms:32 var
+R3340:3342 series_rec_equiv <> acc:33 var
+R3371:3373 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R3347:3356 Stdlib.Lists.List <> fold_right def
+R3366:3370 series_rec_equiv <> terms:32 var
+R3358:3362 Stdlib.QArith.QArith_base <> Qplus def
+R3374:3376 series_rec_equiv <> acc:33 var
+R3455:3462 series_rec_equiv <> fold_red def
+R3471:3480 Stdlib.Lists.List <> fold_right def
+R3508:3522 series_rec_equiv <> add_red_correct thm
+R3555:3582 series_rec_equiv <> linear_recurrence_step_valid thm
+R3603:3617 series_rec_equiv <> fold_red_eq_sum thm
+prf 4358:4366 <> nth_slide
+R4387:4390 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4384:4386 Corelib.Init.Datatypes <> nat ind
+R4391:4391 Stdlib.QArith.QArith_base <> Q rec
+binder 4378:4378 <> a:34
+binder 4380:4380 <> b:35
+R4401:4403 Corelib.Init.Datatypes <> nat ind
+binder 4395:4395 <> d:36
+binder 4397:4397 <> n:37
+R4442:4444 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4409:4411 Corelib.Lists.ListDef <> nth def
+R4416:4422 series_rec_equiv <> gen_rev def
+R4424:4424 series_rec_equiv <> a:34 var
+R4426:4426 series_rec_equiv <> b:35 var
+R4429:4429 Corelib.Init.Datatypes <> S constr
+R4433:4435 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R4432:4432 series_rec_equiv <> n:37 var
+R4436:4436 series_rec_equiv <> d:36 var
+R4413:4413 series_rec_equiv <> d:36 var
+R4445:4446 Stdlib.Lists.List <> hd def
+R4451:4457 series_rec_equiv <> gen_rev def
+R4459:4459 series_rec_equiv <> a:34 var
+R4461:4461 series_rec_equiv <> b:35 var
+R4464:4464 Corelib.Init.Datatypes <> S constr
+R4466:4466 series_rec_equiv <> n:37 var
+R4541:4551 Stdlib.Arith.PeanoNat Nat add_0_r thm
+R4559:4565 series_rec_equiv <> gen_rev def
+R4567:4569 Corelib.Lists.ListDef <> nth def
+R4571:4572 Stdlib.Lists.List <> hd def
+R4650:4670 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4609:4611 Corelib.Lists.ListDef <> nth def
+R4621:4627 series_rec_equiv <> gen_rev def
+R4634:4634 Corelib.Init.Datatypes <> S constr
+R4638:4640 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R4641:4641 Corelib.Init.Datatypes <> S constr
+R4614:4614 Corelib.Init.Datatypes <> S constr
+R4671:4673 Corelib.Lists.ListDef <> nth def
+R4679:4685 series_rec_equiv <> gen_rev def
+R4693:4695 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R4696:4696 Corelib.Init.Datatypes <> S constr
+R4718:4724 series_rec_equiv <> gen_rev def
+R4726:4728 Corelib.Lists.ListDef <> nth def
+R4766:4779 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+prf 5091:5101 <> skipn_slide
+R5122:5125 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5119:5121 Corelib.Init.Datatypes <> nat ind
+R5126:5126 Stdlib.QArith.QArith_base <> Q rec
+binder 5113:5113 <> a:38
+binder 5115:5115 <> b:39
+R5136:5138 Corelib.Init.Datatypes <> nat ind
+binder 5130:5130 <> d:40
+binder 5132:5132 <> n:41
+R5173:5175 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5144:5148 Corelib.Lists.ListDef <> skipn def
+R5153:5159 series_rec_equiv <> gen_rev def
+R5161:5161 series_rec_equiv <> a:38 var
+R5163:5163 series_rec_equiv <> b:39 var
+R5167:5169 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5166:5166 series_rec_equiv <> n:41 var
+R5170:5170 series_rec_equiv <> d:40 var
+R5150:5150 series_rec_equiv <> d:40 var
+R5176:5182 series_rec_equiv <> gen_rev def
+R5184:5184 series_rec_equiv <> a:38 var
+R5186:5186 series_rec_equiv <> b:39 var
+R5188:5188 series_rec_equiv <> n:41 var
+R5261:5271 Stdlib.Arith.PeanoNat Nat add_0_r thm
+R5279:5283 Corelib.Lists.ListDef <> skipn def
+R5312:5325 Stdlib.Arith.PeanoNat Nat add_succ_r thm
+R5333:5339 series_rec_equiv <> gen_rev def
+R5341:5345 Corelib.Lists.ListDef <> skipn def
+prf 5553:5565 <> skipn_slide_s
+R5586:5589 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5583:5585 Corelib.Init.Datatypes <> nat ind
+R5590:5590 Stdlib.QArith.QArith_base <> Q rec
+binder 5577:5577 <> a:42
+binder 5579:5579 <> b:43
+R5600:5602 Corelib.Init.Datatypes <> nat ind
+binder 5594:5594 <> d:44
+binder 5596:5596 <> n:45
+R5645:5647 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5608:5612 Corelib.Lists.ListDef <> skipn def
+R5621:5627 series_rec_equiv <> gen_rev def
+R5629:5629 series_rec_equiv <> a:42 var
+R5631:5631 series_rec_equiv <> b:43 var
+R5634:5634 Corelib.Init.Datatypes <> S constr
+R5638:5640 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R5637:5637 series_rec_equiv <> n:45 var
+R5641:5641 series_rec_equiv <> d:44 var
+R5615:5615 Corelib.Init.Datatypes <> S constr
+R5617:5617 series_rec_equiv <> d:44 var
+R5648:5654 series_rec_equiv <> gen_rev def
+R5656:5656 series_rec_equiv <> a:42 var
+R5658:5658 series_rec_equiv <> b:43 var
+R5660:5660 series_rec_equiv <> n:45 var
+R5693:5699 series_rec_equiv <> gen_rev def
+R5701:5705 Corelib.Lists.ListDef <> skipn def
+R5715:5725 series_rec_equiv <> skipn_slide thm
+prf 5959:5970 <> dot_from_app
+R5989:5992 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5986:5988 Corelib.Init.Datatypes <> nat ind
+R5993:5993 Stdlib.QArith.QArith_base <> Q rec
+binder 5982:5982 <> b:46
+R6002:6005 Corelib.Init.Datatypes <> list ind
+R6007:6007 Stdlib.QArith.QArith_base <> Q rec
+binder 5997:5998 <> l1:47
+R6015:6017 Corelib.Init.Datatypes <> nat ind
+binder 6011:6011 <> k:48
+R6026:6029 Corelib.Init.Datatypes <> list ind
+R6031:6031 Stdlib.QArith.QArith_base <> Q rec
+binder 6021:6022 <> l2:49
+R6060:6063 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R6037:6044 series_rec_equiv <> dot_from def
+R6046:6046 series_rec_equiv <> b:46 var
+R6048:6048 series_rec_equiv <> k:48 var
+R6053:6056 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6051:6052 series_rec_equiv <> l1:47 var
+R6057:6058 series_rec_equiv <> l2:49 var
+R6079:6081 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R6064:6071 series_rec_equiv <> dot_from def
+R6073:6073 series_rec_equiv <> b:46 var
+R6075:6075 series_rec_equiv <> k:48 var
+R6077:6078 series_rec_equiv <> l1:47 var
+R6082:6089 series_rec_equiv <> dot_from def
+R6091:6091 series_rec_equiv <> b:46 var
+R6095:6097 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6094:6094 series_rec_equiv <> k:48 var
+R6098:6103 Corelib.Init.Datatypes <> length def
+R6105:6106 series_rec_equiv <> l1:47 var
+R6109:6110 series_rec_equiv <> l2:49 var
+R6193:6203 Stdlib.Arith.PeanoNat Nat add_0_r thm
+R6221:6223 Corelib.Init.Datatypes <> app def
+R6225:6232 series_rec_equiv <> dot_from def
+R6234:6239 Corelib.Init.Datatypes <> length def
+R6256:6256 Corelib.Init.Datatypes <> S constr
+R6304:6306 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6287:6289 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6284:6284 Corelib.Init.Datatypes <> S constr
+R6290:6295 Corelib.Init.Datatypes <> length def
+R6309:6311 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6312:6312 Corelib.Init.Datatypes <> S constr
+R6315:6320 Corelib.Init.Datatypes <> length def
+prf 6821:6842 <> later_prefix_sum_split
+R6863:6866 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6860:6862 Corelib.Init.Datatypes <> nat ind
+R6867:6867 Stdlib.QArith.QArith_base <> Q rec
+binder 6854:6854 <> a:50
+binder 6856:6856 <> b:51
+R6877:6879 Corelib.Init.Datatypes <> nat ind
+binder 6871:6871 <> n:52
+binder 6873:6873 <> d:53
+R6917:6922 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R6885:6892 series_rec_equiv <> dot_tail def
+R6894:6894 series_rec_equiv <> b:51 var
+R6897:6903 series_rec_equiv <> gen_rev def
+R6905:6905 series_rec_equiv <> a:50 var
+R6907:6907 series_rec_equiv <> b:51 var
+R6911:6913 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6910:6910 series_rec_equiv <> n:52 var
+R6914:6914 series_rec_equiv <> d:53 var
+R6985:6991 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R6923:6930 series_rec_equiv <> dot_from def
+binder 6937:6937 <> i:54
+R6942:6942 series_rec_equiv <> b:51 var
+R6945:6945 Corelib.Init.Datatypes <> S constr
+R6947:6947 series_rec_equiv <> i:54 var
+R6954:6959 Corelib.Lists.ListDef <> firstn def
+R6964:6970 series_rec_equiv <> gen_rev def
+R6972:6972 series_rec_equiv <> a:50 var
+R6974:6974 series_rec_equiv <> b:51 var
+R6978:6980 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R6977:6977 series_rec_equiv <> n:52 var
+R6981:6981 series_rec_equiv <> d:53 var
+R6961:6961 series_rec_equiv <> d:53 var
+R6992:6999 series_rec_equiv <> dot_from def
+binder 7006:7006 <> i:55
+R7011:7011 series_rec_equiv <> b:51 var
+R7014:7014 Corelib.Init.Datatypes <> S constr
+R7016:7016 series_rec_equiv <> i:55 var
+R7020:7020 series_rec_equiv <> d:53 var
+R7023:7029 series_rec_equiv <> gen_rev def
+R7031:7031 series_rec_equiv <> a:50 var
+R7033:7033 series_rec_equiv <> b:51 var
+R7035:7035 series_rec_equiv <> n:52 var
+R7071:7078 series_rec_equiv <> dot_tail def
+R7095:7106 Stdlib.Lists.List <> firstn_skipn thm
+R7111:7117 series_rec_equiv <> gen_rev def
+R7125:7127 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7149:7160 series_rec_equiv <> dot_from_app thm
+R7163:7173 series_rec_equiv <> skipn_slide thm
+R7176:7186 Stdlib.Arith.PeanoNat Nat add_0_l thm
+R7189:7201 Stdlib.Lists.List <> firstn_length abbrev
+R7204:7217 series_rec_equiv <> gen_rev_length thm
+R7252:7254 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7235:7241 Stdlib.Arith.PeanoNat Nat min def
+R7247:7249 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7268:7276 Stdlib.Arith.PeanoNat Nat min_l thm
+prf 7798:7822 <> prefix_satisfies_all_conv
+R7843:7846 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7840:7842 Corelib.Init.Datatypes <> nat ind
+R7847:7847 Stdlib.QArith.QArith_base <> Q rec
+binder 7834:7834 <> a:56
+binder 7836:7836 <> b:57
+R7857:7859 Corelib.Init.Datatypes <> nat ind
+binder 7851:7851 <> n:58
+binder 7853:7853 <> d:59
+R7885:7890 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7865:7867 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R7884:7884 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R7868:7868 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R7876:7880 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R7869:7869 series_rec_equiv <> b:57 var
+R7993:7996 Stdlib.QArith.QArith_base <> ::Q_scope:x_'=='_x not
+R7936:7942 Stdlib.QArith.QArith_base <> ::Q_scope:x_'+'_x not
+R7891:7891 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R7899:7902 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R7892:7892 series_rec_equiv <> b:57 var
+R7903:7905 Corelib.Lists.ListDef <> nth def
+R7910:7916 series_rec_equiv <> gen_rev def
+R7918:7918 series_rec_equiv <> a:56 var
+R7920:7920 series_rec_equiv <> b:57 var
+R7923:7923 Corelib.Init.Datatypes <> S constr
+R7927:7929 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7926:7926 series_rec_equiv <> n:58 var
+R7930:7930 series_rec_equiv <> d:59 var
+R7907:7907 series_rec_equiv <> d:59 var
+R7943:7950 series_rec_equiv <> dot_tail def
+R7952:7952 series_rec_equiv <> b:57 var
+R7955:7959 Corelib.Lists.ListDef <> skipn def
+R7968:7974 series_rec_equiv <> gen_rev def
+R7976:7976 series_rec_equiv <> a:56 var
+R7978:7978 series_rec_equiv <> b:57 var
+R7981:7981 Corelib.Init.Datatypes <> S constr
+R7985:7987 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R7984:7984 series_rec_equiv <> n:58 var
+R7988:7988 series_rec_equiv <> d:59 var
+R7962:7962 Corelib.Init.Datatypes <> S constr
+R7964:7964 series_rec_equiv <> d:59 var
+R7997:7997 series_rec_equiv <> a:56 var
+R7999:7999 series_rec_equiv <> n:58 var
+R8040:8048 series_rec_equiv <> nth_slide thm
+R8051:8063 series_rec_equiv <> skipn_slide_s thm
+R8075:8102 series_rec_equiv <> linear_recurrence_step_valid thm
+R8262:8270 series_rec_equiv <> nth_slide thm
+R8291:8301 series_rec_equiv <> skipn_slide thm
+R8322:8334 series_rec_equiv <> skipn_slide_s thm
+R8355:8366 series_rec_equiv <> dot_from_app thm
+R8387:8408 series_rec_equiv <> later_prefix_sum_split thm
+R8429:8453 series_rec_equiv <> prefix_satisfies_all_conv thm
+R8474:8487 series_rec_equiv <> gen_rev_length thm
+R8508:8519 series_rec_equiv <> gen_rev_tail thm
+R8540:8554 series_rec_equiv <> add_red_correct thm

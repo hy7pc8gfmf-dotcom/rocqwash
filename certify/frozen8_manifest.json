@@ -3,10 +3,10 @@
   "certify/frozen8.py",
   "certify/push_gate.py"
  ],
- "freeze_commit": "af93e9f7c3ccc7b2df5ba33f0a15a0ead4f5fa7f",
+ "freeze_commit": "c8126d0561c154d4b4a3ffe6067255f66c63c3f4",
  "ledger_source": "更新账.md §三（在役八组件冻结自证·账载口径）",
  "n_files": 10,
- "root": "D:\\ComplexAnalysis\\rqw-wt-f8re-20261202",
+ "root": "D:\\ComplexAnalysis\\attn\\_rw-govgates-20261225\\clone-b",
  "schema": "rocqwash-frozen8-manifest/2",
  "tier1": [
   [
@@ -15,7 +15,7 @@
   ],
   [
    "certify/frozen8.py",
-   "9f7239ca3ebbd7260b5ffd4dc96da8ca"
+   "ca13ae66c2ac85c25bcd8b08180e9062"
   ],
   [
    "certify/push_gate.py",
@@ -23,11 +23,11 @@
   ],
   [
    "names/mac_stmt_names.py",
-   "9e26c0db2c60ced3629a13a821bdf615"
+   "b1535887c2b6e13bba43168f2232c752"
   ],
   [
    "scan/mac_stmt_scan.py",
-   "56ff0fb371f9684cc865023f6f5d0f4a"
+   "7b013019d39fed6affb572de8998e32a"
   ],
   [
    "seam/seam_probe.py",
@@ -50,5 +50,5 @@
    "7a24b59eed17c54acea38238d16017dd"
   ]
  ],
- "tier2_md5_of_tier1_text": "b1d3aeea2f05911aafce0788029d0829"
+ "tier2_md5_of_tier1_text": "ed6553547099382e7a7f263c0701240a"
 }

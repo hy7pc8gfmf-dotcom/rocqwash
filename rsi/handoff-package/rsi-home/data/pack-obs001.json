@@ -1,0 +1,128 @@
+{
+ "schema": "rocqwash-prm-pack/1",
+ "rubric_ver": "R-PRM-1.2",
+ "chain": {
+  "chain_id": "SETCI-RSI-OBS-001",
+  "chain_type": "setci-rsi-observation-verification",
+  "step_no": 1,
+  "round": 1,
+  "step_id": "CP1-obs-pack",
+  "step_kind": "observation-closeout"
+ },
+ "pre_state": {
+  "wave": "SETCI-RSI-OBS-001",
+  "mint_date": "2026-12-17",
+  "set_head_at_mint": "4297fe2"
+ },
+ "post_deltas": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "claimed_outcome": "no-advance-claimed",
+ "claimed_facets": {
+  "wound_closed": null,
+  "gates_delta": null,
+  "ledger_delta": null,
+  "artifact_delta": null
+ },
+ "action": {
+  "diff_hunks": [],
+  "recipe_step_ref": "WAVE-ORDER-OBS-001.md 使命/验收（findings/WAVE-ORDER-OBS-001.md:3-7）",
+  "auth_span": "SETCI-RSI-OBS-001 CP1 observation-closeout pack. Claim under judgement: the RSI first observation loop truly turned - furnace #77 (run 49815017981, head 4297fe2) reached final state completed success (attempt 1); gate5 SELF-HIT PASS holds on the semantic triple (SELF-HIT PASS / control SELF-HIT pass / GATE5-VERDICT: CLEAN exit 0) with zero CONTROL-ABSENT literal hits; gate7 keeps our 5 modules all rc=0 magic=0/0 missing=0 with GATE7-GREEN modules=1400; COQCHK_ALL_PASS lanes=10 modules=1383 fail=0; cand-002 prediction hits 4/4 (3 verbatim + 1 semantic variant, expires 2026-12-24 unexpired); noise floor 74.1% is derived from real completed-furnace history (success-only subfloor 21.1%); the observation map is filed and the frozen nine-field ledger iteration row sits at verdict=pending. keep/discard is NOT claimed by this pack - per the attach-to-PRM law it belongs to the blind judge; post_deltas stay null so claimed_outcome=no-advance-claimed (mechanical L0 route)."
+ },
+ "evidence": [
+  {
+   "file": "cand_002",
+   "line": 9,
+   "text": "    \"target\": \"furnace 49815017981 (Set CI #77, head 4297fe2)\",",
+   "verify": "ok",
+   "note": "cand-002 预测签名行·target（furnace #77·head 4297fe2）"
+  },
+  {
+   "file": "cand_002",
+   "line": 10,
+   "text": "    \"observable\": \"gate5 step reports CONTROL-SELF-HIT-PASS (no CONTROL-ABSENT) and run conclusion success; gate7 keeps our 5 modules 0/0\",",
+   "verify": "ok",
+   "note": "cand-002 预测签名行·observable（预测本体：gate5 SELF-HIT-PASS＋success＋gate7 5件0/0）"
+  },
+  {
+   "file": "cand_002",
+   "line": 12,
+   "text": "    \"expires\": \"2026-12-24\"",
+   "verify": "ok",
+   "note": "cand-002 预测签名行·expires（盯守席实测未过期）"
+  },
+  {
+   "file": "watch_obs",
+   "line": 35,
+   "text": "| 1 | run conclusion success | completed success | ✅命中（逐字） |",
+   "verify": "ok",
+   "note": "watch 对答案命中表·第1行（run conclusion 逐字命中）"
+  },
+  {
+   "file": "watch_obs",
+   "line": 36,
+   "text": "| 2 | gate5 步报 `CONTROL-SELF-HIT-PASS` | 逐字 0 命中；语义等价三行齐（`SELF-HIT PASS`／`control SELF-HIT pass`／`GATE5-VERDICT: CLEAN exit 0`） | ⚠️语义命中·字面变体（fail-loud：预测字面非日志词表字面） |",
+   "verify": "ok",
+   "note": "watch 对答案命中表·第2行（gate5 语义变体命中·字面变体 fail-loud 登记）"
+  },
+  {
+   "file": "watch_obs",
+   "line": 38,
+   "text": "| 4 | gate7 我方 5 件 0/0 | 五件全 `rc=0 magic=0/0 missing=0` | ✅命中（逐字） |",
+   "verify": "ok",
+   "note": "watch 对答案命中表·第4行（gate7 我方 5 件 0/0 逐字命中）"
+  },
+  {
+   "file": "watch_obs",
+   "line": 40,
+   "text": "**→ 3 项逐字命中＋1 项语义变体命中＝4/4 命中·环真转了**；expires 2026-12-24 未过期；**keep/discard 判定属波主/判定席**（依附 PRM·本席零自设评判·discard 同样计胜条款备知）。",
+   "verify": "ok",
+   "note": "watch 对答案总判行（3 逐字＋1 语义变体＝4/4 命中·环真转了）"
+  },
+  {
+   "file": "watch_obs",
+   "line": 44,
+   "text": "**判定：#77（49815017981·head 4297fe2·attempt 1）终态 success·四读数齐（gate5 SELF-HIT PASS 语义面＋CONTROL-ABSENT 零命中／gate7 我方五件 0/0＋GATE7-GREEN modules=1400／COQCHK_ALL_PASS·lanes=10 modules=1383 fail=0）·cand-002 对答案 3 逐字＋1 语义变体＝4/4 命中·环真转了·keep/discard 属波主。**",
+   "verify": "ok",
+   "note": "#77 终态读数行·watch 判定行（四读数齐：gate5 语义面＋gate7 0/0＋COQCHK_ALL_PASS）"
+  },
+  {
+   "file": "doc_obs",
+   "line": 42,
+   "text": "**#77 终态读数（对答案面·本席只呈事实）**：completed **success**·head 4297fe2·14:04:55Z→19:35:31Z·烧 330.6min（官方 timing 19,836,000ms）；分步全绿 19 步（gate5 88s·coqchk 8188s·gate7 8469s＝全样本最长 gate7 步）。cand-002 预测之「success」半边与终态相符；gate5 SELF-HIT PASS/gate7 5/0 两读数因 logs 403 本席未直证（jobs API 全步 success 为旁证）——判 keep/discard 属波主，零自设评判。",
+   "verify": "ok",
+   "note": "#77 终态读数行·doc-obs 对答案面（330.6min／19,836,000ms·gate5/gate7 逐行 logs403 未直证如实申报）"
+  },
+  {
+   "file": "doc_obs",
+   "line": 53,
+   "text": "**判定：噪声地板＝74.1%（现行炉形 8 全烧波墙钟极差比均值 74.1%＋可重复计数面代内离散 0.0%）；离散主源＝红绿出口差（failure 148–290min vs success 269–333min）；RSI 墙钟预测可用子地板：success-only 21.1%·gate7 步 32.8%。**",
+   "verify": "ok",
+   "note": "doc 噪声判定行（噪声地板＝74.1%·出自真实历史数据·子地板 success-only 21.1%）"
+  },
+  {
+   "file": "obs_map",
+   "line": 43,
+   "text": "    \"conclusion\": \"success\",",
+   "verify": "ok",
+   "note": "映射表关键行·probe_77.conclusion=success（HTTP 200 匿名只读直证）"
+  },
+  {
+   "file": "obs_map",
+   "line": 62,
+   "text": "        \"observable\": \"gate5 step reports CONTROL-SELF-HIT-PASS (no CONTROL-ABSENT) and run conclusion success; gate7 keeps our 5 modules 0/0\",",
+   "verify": "ok",
+   "note": "映射表关键行·cand-002↔#77 终态签名挂接 observable（S3-scan-face）"
+  },
+  {
+   "file": "ledger_row",
+   "line": 1,
+   "text": "{\"run_id\":\"furnace-49815017981\",\"cand_id\":\"cand-002\",\"round\":\"SETCI-RSI-OBS-001\",\"wall_ms\":null,\"compiled\":null,\"keep\":null,\"judge_pack_md5\":null,\"verdict\":\"pending\",\"ts\":\"2026-12-16T20:57:25Z\"}",
+   "verify": "ok",
+   "note": "ledger 迭代行·第1行（冻结九字段 setci-rsi-ledger-row/1·verdict=pending）"
+  }
+ ]
+}

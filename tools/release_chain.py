@@ -1007,13 +1007,15 @@ def selftest():
         env_gh = {"ROCQWASH_MCP_ALLOW_NET": "1", "GH_TOKEN": "fixture-t"}
         env_zen = {"ROCQWASH_MCP_ALLOW_NET": "1", "ZENODO_TOKEN": "fixture-z"}
         try:
-            run(dict(base, confirm_publish=True, stage=1, dry_run=False),
+            run(dict(base, confirm_publish=True, stage=1, dry_run=False,
+                     repo="fixture/audit"),
                 env={"ROCQWASH_MCP_ALLOW_NET": "1"})
             check("creds rc9", False, "no PreflightError raised")
         except PreflightError as exc:
             check("creds rc9", "GH_TOKEN" in str(exc), str(exc))
         try:
-            run(dict(base, confirm_publish=True, stage=3, dry_run=False), env=env_gh)
+            run(dict(base, confirm_publish=True, stage=3, dry_run=False,
+                     repo="fixture/audit"), env=env_gh)
             check("zenodo-creds rc9", False, "no PreflightError raised")
         except PreflightError as exc:
             check("zenodo-creds rc9", "ZENODO_TOKEN" in str(exc), str(exc))
@@ -1027,7 +1029,8 @@ def selftest():
                                                 "repo/issues/21"}
         send1 = CannedZen([("GET", 200, issue_json),
                            ("PATCH", 200, patch_json)])
-        rep, rc = run(dict(base, confirm_publish=True, stage=1, dry_run=False),
+        rep, rc = run(dict(base, confirm_publish=True, stage=1,
+                           dry_run=False, repo="fixture/audit"),
                       env=env_gh, _send=send1)
         check("stage1 rc3", rc == STOP_GATE_RC, rc)
         check("stage1 steps",
